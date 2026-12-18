@@ -243,7 +243,7 @@ private theorem momentScale_split (c : Parameters) (i : Fin 2) :
 theorem exp_log_inverse_nat {lam : ℝ} (hlam : 0 < lam) (n : ℕ) :
     Real.exp (-(n : ℝ) * Real.log (1 / lam)) = lam ^ n := by
   rw [one_div, Real.log_inv]
-  rw [neg_mul_neg, Real.exp_nat_mul, Real.exp_log hlam]
+  rw [neg_mul_neg, Real.exp_natCast_mul, Real.exp_log hlam]
 
 /-- With `T_w = 60 log(1/λ)` and `λ ≤ 1/120`, `e^{-βᵢT_w} ≤ λ^29`. -/
 private theorem wait_decay (c : Parameters) (hwait : c.wait = 60 * Real.log (1 / c.lam))

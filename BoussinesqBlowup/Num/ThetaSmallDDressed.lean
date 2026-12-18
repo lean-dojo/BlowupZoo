@@ -196,6 +196,25 @@ theorem dressed_angle {ψ₀ σv D sv : ℝ} {d : Dressing} {xv : St} {y : ℝ �
     have hϑ' := (hiff ϑ).mp hϑ
     exact ⟨prufer_antitone hϑ' hA0 hG0, prufer_polar hP hΘsv hϑ'⟩
 
+/-- `sin² ϑ ≤ r²` for `0 < ϑ ≤ arctan r`, a step of `dressed_angle_barrier`. -/
+private theorem sin_sq_le_of_le_arctan {ϑ r : ℝ} (hr : 0 < r) (hϑpos : 0 < ϑ)
+    (hϑub : ϑ ≤ arctan r) : sin ϑ ^ 2 ≤ r ^ 2 := by
+  have hsin0 : 0 ≤ sin ϑ := Real.sin_nonneg_of_nonneg_of_le_pi hϑpos.le
+    (by linarith only [hϑub, Real.arctan_lt_pi_div_two r, Real.pi_pos])
+  have hsin1 : sin ϑ ≤ r := by
+    have h1 : sin ϑ ≤ sin (arctan r) :=
+      Real.sin_le_sin_of_le_of_le_pi_div_two (by linarith only [hϑpos, Real.pi_pos])
+        (Real.arctan_lt_pi_div_two r).le hϑub
+    have h2 : sin (arctan r) ≤ r := by
+      rw [Real.sin_arctan]
+      have hs : 1 ≤ Real.sqrt (1 + r ^ 2) :=
+        calc (1 : ℝ) = Real.sqrt 1 := Real.sqrt_one.symm
+          _ ≤ Real.sqrt (1 + r ^ 2) :=
+            Real.sqrt_le_sqrt (le_add_of_nonneg_right (sq_nonneg r))
+      exact div_le_self hr.le hs
+    linarith only [h1, h2]
+  exact pow_le_pow_left₀ hsin0 hsin1 2
+
 /-- A lower barrier for the Prüfer angle in the dressed window: it starts at `arctan r(s_v)` and
 falls at most quadratically in `s - s_v`, with constants from the additive box, `σ` and `D`, as long
 as the barrier is positive at the end of the window. -/
@@ -365,21 +384,7 @@ theorem dressed_angle_barrier {ψ₀ σv D sv εbar ηbar : ℝ} {d : Dressing} 
           have := hFmono (t - sv) hu0 huD
           linarith only [this, hP, hPε]
         have hϑub := hϑle t htI
-        have hsin0 : 0 ≤ sin (ϑ t) := Real.sin_nonneg_of_nonneg_of_le_pi hϑpos.le
-          (by linarith only [hϑub, Real.arctan_lt_pi_div_two rv, Real.pi_pos])
-        have hsin1 : sin (ϑ t) ≤ rv := by
-          have h1 : sin (ϑ t) ≤ sin (arctan rv) :=
-            Real.sin_le_sin_of_le_of_le_pi_div_two (by linarith only [hϑpos, Real.pi_pos])
-              (Real.arctan_lt_pi_div_two rv).le hϑub
-          have h2 : sin (arctan rv) ≤ rv := by
-            rw [Real.sin_arctan]
-            have hs : 1 ≤ Real.sqrt (1 + rv ^ 2) :=
-              calc (1 : ℝ) = Real.sqrt 1 := Real.sqrt_one.symm
-                _ ≤ Real.sqrt (1 + rv ^ 2) :=
-                  Real.sqrt_le_sqrt (le_add_of_nonneg_right (sq_nonneg rv))
-            exact div_le_self hrv0.le hs
-          linarith only [h1, h2]
-        have hsin2 : sin (ϑ t) ^ 2 ≤ rv ^ 2 := pow_le_pow_left₀ hsin0 hsin1 2
+        have hsin2 : sin (ϑ t) ^ 2 ≤ rv ^ 2 := sin_sq_le_of_le_arctan hrv0 hϑpos hϑub
         have hcos2 : cos (ϑ t) ^ 2 ≤ 1 := Real.cos_sq_le_one (ϑ t)
         have hCt := hCub t htI
         have hγ : flatPruferGamma ψ₀ (flatBeta ψ₀ σv D (t - sv) (y t).C) (y t).C

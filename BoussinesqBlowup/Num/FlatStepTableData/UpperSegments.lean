@@ -71,6 +71,8 @@ bounds. -/
 /-- The certified upper bound on the normalising integral `Z = ∫₀¹ g`. -/
 @[expose] def flatZhi : ℚ := mkRat 8702543192300203760357117 1237940039285380274899124224
 
+-- Certificate data, kept in one command.
+set_option linter.longDeclaration false in
 /-- March data for the first segment, from `y = 1/2` down to `49/128`: for each cell, the sub-steps
 with their length and the polynomials above and below the bump. -/
 @[expose] def gSeg1 : List (List (ℚ × List ℚ × List ℚ)) :=
@@ -368,6 +370,8 @@ with their length and the polynomials above and below the bump. -/
           mkRat (-2131329499258996105) 72057594037927936,
           mkRat (-3899141012185735967) 72057594037927936])]]
 
+-- Certificate data, kept in one command.
+set_option linter.longDeclaration false in
 /-- March data for the second segment, from `49/128` down to `34/128`. -/
 @[expose] def gSeg2 : List (List (ℚ × List ℚ × List ℚ)) :=
   [
@@ -670,6 +674,8 @@ with their length and the polynomials above and below the bump. -/
           mkRat (-1691729381349113491) 36028797018963968, mkRat 327148902117836931 4503599627370496,
           mkRat 3791116649522461665 4503599627370496, mkRat 1011862045508660075 281474976710656])]]
 
+-- Certificate data, kept in one command.
+set_option linter.longDeclaration false in
 /-- March data for the third segment, from `34/128` down to `19/128`. -/
 @[expose] def gSeg3 : List (List (ℚ × List ℚ × List ℚ)) :=
   [
@@ -963,6 +969,8 @@ with their length and the polynomials above and below the bump. -/
           mkRat (-3173100579582228719) 70368744177664, mkRat (-4267564999112820817) 17592186044416,
           mkRat (-1704191212990423117) 4398046511104])]]
 
+-- Certificate data, kept in one command.
+set_option linter.longDeclaration false in
 /-- March data for the fourth segment, from `19/128` down to `12/128`. -/
 @[expose] def gSeg4 : List (List (ℚ × List ℚ × List ℚ)) :=
   [

@@ -111,7 +111,7 @@ local notation "MP" => HierarchyTwistedProfile T k End
 local notation "VP" => HierarchyTwistedProfile T k Vec3
 
 private def terminalRankOne : Vec3 →L[ℝ] Vec3 →L[ℝ] End :=
-  (ContinuousLinearMap.smulRightL ℝ Vec3 Vec3).comp (innerSL ℝ)
+  (ContinuousLinearMap.smulRightL ℝ ℝ ℝ Vec3 Vec3).comp (innerSL ℝ)
 
 private theorem terminalRankOne_eq (v : Vec3) :
     terminalRankOne v v = InnerProductSpace.rankOne ℝ v v := rfl

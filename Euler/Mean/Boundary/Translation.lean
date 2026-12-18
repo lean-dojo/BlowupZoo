@@ -97,7 +97,7 @@ theorem gradientTranslation_homogeneous (a : ℝ^3) (u : homogeneousSpace) :
     gradientTranslation a (u : GradientTensor) ∈ homogeneousSpace := by
   refine homogeneousGradient_dense.induction_on u ?_ ?_
   · exact Euler.MeanGradientTest.testGradient.range.isClosed_topologicalClosure.preimage
-      ((gradientTranslation a).continuous.comp continuous_subtype_val)
+      ((gradientTranslation a).continuous.comp continuous_subtypeVal)
   · intro f
     change gradientTranslation a (Euler.MeanGradientTest.testGradient f) ∈ homogeneousSpace
     rw [← testGradient_translated]

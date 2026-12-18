@@ -616,7 +616,7 @@ theorem exists_physical_gapped_cut_bounds {h qbig : ℝ}
       change ‖iteratedFDeriv ℝ m
         (fun z ↦ SmoothCutoffs.scaledCutoff (a j) (PhysicalWaveSum.physicalQ h z) •
           positiveStages (A i) j z) w‖ ≤ _
-      rw [hjz, iteratedFDeriv_fun_zero, Pi.zero_apply, norm_zero]
+      rw [hjz, iteratedFDeriv_fun_zero, norm_zero]
       exact mul_nonneg (by positivity)
         (Real.rpow_nonneg (PhysicalWaveSum.physicalQ_pos hh hh1 (hS hw)).le _)
   · have hstage : ∀ j, ContDiffOn ℝ ∞

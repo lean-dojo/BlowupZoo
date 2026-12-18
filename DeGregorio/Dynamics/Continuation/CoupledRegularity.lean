@@ -74,7 +74,7 @@ theorem coupled_spatial_traces_on_Icc {s : ℝ} (hs : s ∈ Ioo 0 a.duration) :
       funext fun y ↦ (hud t y).deriv]
     exact hder x t
   have hdc : Continuous (fun q : ℝ × Icc (0 : ℝ) s ↦ d q.1 q.2) :=
-    hd.comp (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd))
+    hd.comp (continuous_fst.prodMk (continuous_subtypeVal.comp continuous_snd))
   refine ⟨?_, (continuous_representative_and_deriv_of_hkBaseBall hbase
     (fun t ↦ (hB t t.property).1)
     (fun t ↦ (h.spatial_vorticity t t.property).continuous) hrep).2, ?_,
@@ -88,7 +88,7 @@ theorem coupled_spatial_traces_on_Icc {s : ℝ} (hs : s ∈ Ioo 0 a.duration) :
     exact (hdc.comp (continuous_id.prodMk continuous_const)).congr
       fun x ↦ (hudd τ x).deriv.symm
   · exact (hc.comp
-      (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd))).congr
+      (continuous_fst.prodMk (continuous_subtypeVal.comp continuous_snd))).congr
         (fun q ↦ (hud q.2 q.1).deriv.symm)
 
 end DeGregorio.NormalizedH2Segment

@@ -1433,7 +1433,7 @@ private lemma eval_flipPoly (σ : ℂ) (R : MvPolynomial (Fin 2) ℂ) (t x : ℂ
   | mul_X p i hp =>
     simp only [flipPoly, map_mul] at *
     rw [hp]
-    fin_cases i <;> simp
+    fin_cases i <;> simp [MvPolynomial.bind₁]
 
 private def locPoly (S : Spline) (odd b : Bool) (i j : ℕ) : MvPolynomial (Fin 2) ℂ :=
   MvPolynomial.C (if odd && b then -1 else 1) * flipPoly (if b then -1 else 1) (S.piece i j)
@@ -1682,14 +1682,14 @@ private lemma locPoly_odd_split (S : Spline) (b : Bool) (i j : ℕ) (g : ℂ) (R
       MvPolynomial.X 0 * (MvPolynomial.C (if b then -1 else 1) * flipPoly (if b then -1 else 1) R) := by
   unfold locPoly flipPoly
   rw [h]
-  cases b <;> simp; ring
+  cases b <;> simp [MvPolynomial.bind₁]; ring
 
 private lemma locPoly_even_split (S : Spline) (b : Bool) (i j : ℕ) (g : ℂ) (R : MvPolynomial (Fin 2) ℂ)
     (h : S.piece i j = MvPolynomial.C g + MvPolynomial.X 0 * R) :
     locPoly S false b i j = MvPolynomial.C g + MvPolynomial.X 0 * flipPoly (if b then -1 else 1) R := by
   unfold locPoly flipPoly
   rw [h]
-  cases b <;> simp
+  cases b <;> simp [MvPolynomial.bind₁]
 
 private def meanGuardX (g w : ℝ) (c : Fin 3) (x : ℝ) : ℝ :=
   ![-(g * (1 - 3 * x ^ 2)), -(3 * g * x), w] c

@@ -14,6 +14,7 @@ public import AffineCore.Skeleton.Leaves.R05
 import AffineCore.Skeleton.Framework.StageAux.SlopeTop
 import AffineCore.Skeleton.Framework.StageAux.SteerAcoefState
 import AffineCore.Skeleton.Framework.StageAux.RecoverSPamp
+import AffineCore.Skeleton.Framework.StageAux.RecoverGParent
 import AffineCore.Skeleton.Framework.StageAux.SteerSystemBridge
 import AffineCore.Skeleton.Framework.StageAux.Angles
 import AffineCore.Skeleton.Framework.InstanceFacts
@@ -237,23 +238,8 @@ private theorem slope_top_along_steer_z1 (d : LeafData) (hst : GenStanding d)
     rw [abs_of_nonneg (norm_nonneg _)]
     exact h.2
   have hramp : ∀ s ∈ Ioo (S.t1 d.pd.pr d.pd.th) c,
-      Readings.ramp d.pd.pr.eta S.P s (prevIdx d.j) = 1 := by
-    intro s hs
-    have hprev : (prevIdx d.j : Fin (d.j + 1)) = ⟨d.j - 1, by omega⟩ := Fin.ext (by simp [prevIdx])
-    rw [hprev, ← (StageAux.Bridge.stage_times_eq d.pd d.j).2.2.2.2.2.2]
-    change Readings.ramp d.P.eta (Readout.stageOut (protocolData d.W.CS d.P d.N1 d.k) d.j).P s
-      ⟨d.j - 1, by omega⟩ = 1
-    have hr := ReadoutDict.readout_ramp_succ d.W d.P d.N1 d.k d.j ⟨d.j - 1, by omega⟩ s
-    simp only at hr
-    rw [show d.j - 1 + 1 = d.j by omega] at hr
-    rw [← hr]
-    refine SteerSystemBridge.ramp_eq_one_of_hypH hst.hH hP.eta_one ?_ d.j
-      (Finset.mem_Ico.2 ⟨hj, by omega⟩)
-    change (Protocol.readout d.W d.P d.N1 d.k).tIn (d.j + 1) ≤ s
-    rw [StageAux.Bridge.readout_tIn_succ,
-      (StageAux.Bridge.stage_times_eq (protocolData d.W.CS d.P d.N1 d.k) d.j).1]
-    change S.tin ≤ s
-    linarith [hs.1, hta, hta1]
+      Readings.ramp d.pd.pr.eta S.P s (prevIdx d.j) = 1 := fun s hs ↦
+    RecoverGParent.ramp_prev_eq_one_of d hst (by linarith [hs.1, hta, hta1])
   have hac : ∀ s ∈ Ioo (S.t1 d.pd.pr d.pd.th) c,
       0 < Readings.acoef d.pd.pr.eta S.P s (x s) (Fin.last d.j) := by
     intro s hs

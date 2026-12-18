@@ -129,14 +129,15 @@ theorem spread_memℓp {m : ℕ} (hm : 1 ≤ m) (x : ℤ → ℂ) (hx : Summable
 
 def lift {m : ℕ} (hm : 1 ≤ m) (x : ℤ → ℂ) (hx : Summable (fun n => ‖x n‖ ^ 2)) :
     Lp ℂ 2 (AddCircle.haarAddCircle (T := T)) :=
-  fourierBasis.repr.symm ⟨spread m x, spread_memℓp hm x hx⟩
+  AddCircle.fourierBasis.repr.symm ⟨spread m x, spread_memℓp hm x hx⟩
 
 theorem lift_coeff {m : ℕ} (hm : 1 ≤ m) (x : ℤ → ℂ) (hx : Summable (fun n => ‖x n‖ ^ 2)) (j : ℤ) :
-    fourierCoeff (lift (T := T) hm x hx) j = spread m x j := by
-  rw [← fourierBasis_repr, lift, LinearIsometryEquiv.apply_symm_apply]
+    AddCircle.fourierCoeff (lift (T := T) hm x hx) j = spread m x j := by
+  rw [← AddCircle.fourierBasis_repr, lift, LinearIsometryEquiv.apply_symm_apply]
+  rfl
 
 theorem lift_coeff_mul {m : ℕ} (hm : 1 ≤ m) (x : ℤ → ℂ) (hx : Summable (fun n => ‖x n‖ ^ 2)) (n : ℤ) :
-    fourierCoeff (lift (T := T) hm x hx) (n * m) = x n := by
+    AddCircle.fourierCoeff (lift (T := T) hm x hx) (n * m) = x n := by
   rw [lift_coeff, spread_mul hm]
 
 theorem lift_sq {m : ℕ} (hm : 1 ≤ m) (x : ℤ → ℂ) (hx : Summable (fun n => ‖x n‖ ^ 2)) :
@@ -151,8 +152,8 @@ theorem lift_sq {m : ℕ} (hm : 1 ≤ m) (x : ℤ → ℂ) (hx : Summable (fun n
 
 theorem inner_hasSum {m : ℕ} (hm : 1 ≤ m) (F : AddCircle T → ℂ) (hF : AEStronglyMeasurable F AddCircle.haarAddCircle)
     (C : ℝ) (hC : ∀ t, ‖F t‖ ≤ C) (y : ℤ → ℂ) (hy : Summable (fun n => ‖y n‖ ^ 2)) (n : ℤ) :
-    HasSum (fun n' : ℤ => fourierCoeff F ((n - n') * m) * y n')
-      (fourierCoeff (fun t => F t * lift (T := T) hm y hy t) (n * m)) := by
+    HasSum (fun n' : ℤ => AddCircle.fourierCoeff F ((n - n') * m) * y n')
+      (AddCircle.fourierCoeff (fun t => F t * lift (T := T) hm y hy t) (n * m)) := by
   have H := hasSum_fourierCoeff_mul_of_bounded F hF C hC (lift hm y hy) (n * m)
   rw [← (int_mul_natCast_injective hm).hasSum_iff (fun j hj => by simp [lift_coeff, spread_off m y j hj])] at H
   convert H using 1
@@ -163,7 +164,7 @@ theorem inner_hasSum {m : ℕ} (hm : 1 ≤ m) (F : AddCircle T → ℂ) (hF : AE
 
 theorem outer_hasSum {m : ℕ} (hm : 1 ≤ m) (x : ℤ → ℂ) (hx : Summable (fun n => ‖x n‖ ^ 2))
     (Z : AddCircle T → ℂ) (hZ : MemLp Z 2 AddCircle.haarAddCircle) :
-    HasSum (fun n : ℤ => conj (x n) * fourierCoeff Z (n * m))
+    HasSum (fun n : ℤ => conj (x n) * AddCircle.fourierCoeff Z (n * m))
       (∫ t, conj (lift (T := T) hm x hx t) * Z t ∂AddCircle.haarAddCircle) := by
   have H := hasSum_conj_mul_fourierCoeff (lift hm x hx) Z hZ
   rw [← (int_mul_natCast_injective hm).hasSum_iff (fun j hj => by simp [lift_coeff, spread_off m x j hj])] at H
@@ -172,7 +173,7 @@ theorem outer_hasSum {m : ℕ} (hm : 1 ≤ m) (x : ℤ → ℂ) (hx : Summable (
   simp only [Function.comp_apply, lift_coeff_mul]
 
 def bandPairing {m : ℕ} (F : Fin 3 → Fin 3 → AddCircle T → ℂ) (ω : ℤ → Fin 3 → ℂ) (n n' : ℤ) : ℂ :=
-  ∑ a, conj (ω n a) * ∑ b, fourierCoeff (F a b) ((n - n') * m) * ω n' b
+  ∑ a, conj (ω n a) * ∑ b, AddCircle.fourierCoeff (F a b) ((n - n') * m) * ω n' b
 
 theorem bandPairing_bound {m : ℕ} (hm : 1 ≤ m) (F : Fin 3 → Fin 3 → AddCircle T → ℂ)
     (hFm : ∀ a b, AEStronglyMeasurable (F a b) AddCircle.haarAddCircle) (C : ℝ) (hC : ∀ a b t, ‖F a b t‖ ≤ C)
@@ -185,18 +186,18 @@ theorem bandPairing_bound {m : ℕ} (hm : 1 ≤ m) (F : Fin 3 → Fin 3 → AddC
   have hZ : ∀ a b, MemLp (fun t => F a b t * X b t) 2 AddCircle.haarAddCircle :=
     fun a b => memLp_two_bounded_mul_haarAddCircle (F a b) (hFm a b) C (hC a b) (X b)
   have hin : ∀ n, HasSum (fun n' => bandPairing (m := m) F ω n n')
-      (∑ a, conj (ω n a) * ∑ b, fourierCoeff (fun t => F a b t * X b t) (n * m)) := by
+      (∑ a, conj (ω n a) * ∑ b, AddCircle.fourierCoeff (fun t => F a b t * X b t) (n * m)) := by
     intro n
     refine hasSum_sum fun a _ => ?_
     refine HasSum.mul_left _ ?_
     exact hasSum_sum fun b _ => inner_hasSum hm (F a b) (hFm a b) C (hC a b) (fun n => ω n b) (hω b) n
-  have hout : HasSum (fun n => ∑ a, conj (ω n a) * ∑ b, fourierCoeff (fun t => F a b t * X b t) (n * m))
+  have hout : HasSum (fun n => ∑ a, conj (ω n a) * ∑ b, AddCircle.fourierCoeff (fun t => F a b t * X b t) (n * m))
       (∑ a, ∑ b, ∫ t, conj (X a t) * (F a b t * X b t) ∂AddCircle.haarAddCircle) := by
     refine hasSum_sum fun a _ => ?_
     simp_rw [Finset.mul_sum]
     exact hasSum_sum fun b _ => outer_hasSum hm (fun n => ω n a) (hω a) _ (hZ a b)
   have htsum : ∀ n, ∑' n', bandPairing (m := m) F ω n n'
-      = ∑ a, conj (ω n a) * ∑ b, fourierCoeff (fun t => F a b t * X b t) (n * m) := fun n => (hin n).tsum_eq
+      = ∑ a, conj (ω n a) * ∑ b, AddCircle.fourierCoeff (fun t => F a b t * X b t) (n * m) := fun n => (hin n).tsum_eq
   refine ⟨fun n => (hin n).summable, ?_, ?_⟩
   · simp_rw [htsum]; exact hout.summable
   · simp_rw [htsum]
@@ -244,15 +245,15 @@ theorem frame_sq (θ : ℝ) (u : Fin 3 → ℝ) : ‖∑ a, u a • frameUnit θ
 attribute [local instance] fact_zero_lt_pi_sub_neg_pi
 
 theorem mode_coeff (m : ℕ) (β : ℤ) (G : Space → (Space →L[ℝ] Space)) (a b : Fin 3) (p : ℝ × ℝ) :
-    modeMat m β G p.1 p.2 a b = fourierCoeff (AddCircle.liftIoc (π - -π) (-π)
+    modeMat m β G p.1 p.2 a b = AddCircle.fourierCoeff (AddCircle.liftIoc (π - -π) (-π)
       (fun θ => (frameMat θ (G (cylPoint p.1 θ p.2)) a b : ℂ))) (β * m) := by
   have hab : -π < π := by linarith [Real.pi_pos]
   have hT2 : π - -π = 2 * π := by ring
-  have e0 : fourierCoeff (T := π - -π) (AddCircle.liftIoc (π - -π) (-π)
+  have e0 : AddCircle.fourierCoeff (T := π - -π) (AddCircle.liftIoc (π - -π) (-π)
       (fun θ => (frameMat θ (G (cylPoint p.1 θ p.2)) a b : ℂ))) (β * m)
-      = fourierCoeffOn hab (fun θ => (frameMat θ (G (cylPoint p.1 θ p.2)) a b : ℂ)) (β * m) := rfl
+      = AddCircle.fourierCoeffOn hab (fun θ => (frameMat θ (G (cylPoint p.1 θ p.2)) a b : ℂ)) (β * m) := rfl
   rw [e0, fourierCoeffOn_eq_integral _ _ hab]
-  set g : ℝ → ℂ := fun θ => fourier (-(β * (m : ℤ))) (θ : AddCircle (π - -π)) •
+  set g : ℝ → ℂ := fun θ => AddCircle.fourier (-(β * (m : ℤ))) (θ : AddCircle (π - -π)) •
     (frameMat θ (G (cylPoint p.1 θ p.2)) a b : ℂ) with hg
   have hper : Function.Periodic g (π - -π) := by
     intro θ

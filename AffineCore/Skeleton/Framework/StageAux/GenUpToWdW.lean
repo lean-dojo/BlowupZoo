@@ -35,6 +35,110 @@ namespace GenUpToWdW
 
 open StageAnalysis
 
+/-- The layers `i` with `i + 1 ≤ j` keep their landed vorticity window across stage `j + 1`. -/
+private theorem dW_continue_old {W : StageWindows} {L : StageLetters} {P : DesignParams}
+    {ε εs N1 : ℝ} {k : ℕ → ℕ} {C : HypConsts} {S : SkeletonReadout} {j : ℕ} (hLv : L.Valid)
+    (hεs : 0 ≤ εs) (hsm : SmallEnough W L P ε εs)
+    (hs : ∀ i, 2 ≤ i → i ≤ j + 1 → 0 ≤ S.sTilt P N1 k i ∧ S.sTilt P N1 k i ≤ εs)
+    (hH : HypH C P N1 k S (j + 1)) (tCLo : 1 / 3 - L.kOmegaLand * εs ≤ C.OmegaLandLo)
+    (tCHi : C.OmegaLandHi ≤ 1 + W.vbar + L.kOmegaLand * εs)
+    (hII : HoldOlderLayers W L P ε εs N1 k S (j + 1))
+    (htB_le : ∀ i, 1 ≤ i → i ≤ j → S.tB i ≤ S.tIn (j + 1)) :
+    ∀ i, 1 ≤ i → i + 1 ≤ j → ∀ t ∈ Icc (S.tIn (j + 1)) (S.tB (j + 1)),
+      S.Omega i t - S.Omega i (S.tB (i + 1)) ≤ ε * S.sigma i ∧
+      (1 / 3 - ε) * S.sigma i ≤ S.Omega i t ∧
+      S.Omega i t ≤ (1 + W.vbar + 2 * ε) * S.sigma i ∧
+      W.cW * S.sigma i ≤ S.Omega i t ∧ S.Omega i t ≤ W.CW * S.sigma i := by
+  unfold HoldOlderLayers at hII
+  have hkI : 0 ≤ L.kOmegaIncr := hLv.kOmegaIncr_pos.le
+  have hΩL := hsm.omegaLand_eps
+  obtain ⟨hwinLo, hwinHi⟩ := hsm.omega_window
+  have hkIεs : 0 ≤ L.kOmegaIncr * εs := mul_nonneg hkI hεs
+  have hcW' : W.cW ≤ 1 / 3 - L.kOmegaLand * εs := by
+    have h1 : (L.kOmegaLand + L.kOmegaIncr) * εs ≤
+        max L.kWitness (L.kOmegaLand + L.kOmegaIncr) * εs :=
+      mul_le_mul_of_nonneg_right (le_max_right _ _) hεs
+    have h2 : (L.kOmegaLand + L.kOmegaIncr) * εs = L.kOmegaLand * εs + L.kOmegaIncr * εs := by ring
+    linarith only [hwinLo, h1, h2, hkIεs]
+  intro i hi hij t ht
+  have hσi := (hH.sigma_pos i (by omega)).le
+  obtain ⟨-, hmonoW, hincW⟩ := hII.1 i hi (by omega)
+  obtain ⟨-, hinc2, hinc3⟩ := hincW t ht
+  have hmono : MonotoneOn (S.Omega i) (Icc (S.tB (i + 1)) (S.tB (j + 1))) :=
+    CloseCarry.monotoneOn_Icc_union (hH.Omega_monotone i hi (by omega)) hmonoW
+  have hanc := hH.Omega_anchor i hi (by omega)
+  have hbi : S.tB (i + 1) ≤ S.tIn (j + 1) := htB_le (i + 1) (by omega) hij
+  have hlow : S.Omega i (S.tB (i + 1)) ≤ S.Omega i t :=
+    hmono ⟨le_rfl, hbi.trans (ht.1.trans ht.2)⟩ ⟨hbi.trans ht.1, ht.2⟩ (hbi.trans ht.1)
+  have hs1 := hs (i + 1) (by omega) (by omega)
+  have h1 : (1 / 3 - L.kOmegaLand * εs) * S.sigma i ≤ S.Omega i (S.tB (i + 1)) :=
+    (mul_le_mul_of_nonneg_right tCLo hσi).trans hanc.1
+  have h2 : S.Omega i (S.tB (i + 1)) ≤ (1 + W.vbar + L.kOmegaLand * εs) * S.sigma i :=
+    hanc.2.trans (mul_le_mul_of_nonneg_right tCHi hσi)
+  have h3 :
+      L.kOmegaIncr * S.sTilt P N1 k (i + 1) * S.sigma i ≤ L.kOmegaIncr * εs * S.sigma i :=
+    mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hs1.2 hkI) hσi
+  refine ⟨hinc3, ?_, ?_, ?_, ?_⟩
+  · have : (1 / 3 - ε) * S.sigma i ≤ (1 / 3 - L.kOmegaLand * εs) * S.sigma i :=
+      mul_le_mul_of_nonneg_right (by linarith) hσi
+    exact this.trans (h1.trans hlow)
+  · have : (1 + W.vbar + L.kOmegaLand * εs) * S.sigma i + ε * S.sigma i ≤
+        (1 + W.vbar + 2 * ε) * S.sigma i := by
+      rw [← add_mul]
+      exact mul_le_mul_of_nonneg_right (by linarith only [hΩL]) hσi
+    linarith only [this, hinc3, h2]
+  · exact ((mul_le_mul_of_nonneg_right hcW' hσi).trans h1).trans hlow
+  · have : (1 + W.vbar + L.kOmegaLand * εs) * S.sigma i + L.kOmegaIncr * εs * S.sigma i ≤
+        W.CW * S.sigma i := by
+      rw [← add_mul]
+      exact mul_le_mul_of_nonneg_right (by linarith only [hwinHi]) hσi
+    linarith only [this, hinc2, h2, h3]
+
+/-- The new layer `j + 1` meets its clock and amplitude bounds at `tB (j + 1)`. -/
+private theorem dW_continue_new {W : StageWindows} {L : StageLetters} {P : DesignParams}
+    {ε εs N1 : ℝ} {k : ℕ → ℕ} {S : SkeletonReadout} {j : ℕ} (hLv : L.Valid) (hε : 0 < ε)
+    (hεs : 0 ≤ εs) (hsm : SmallEnough W L P ε εs) (hClk : ClockStep W L P ε εs N1 k S (j + 1))
+    (hN : 0 ≤ N P N1 (j + 1)) :
+    W.cSig * N P N1 (j + 1) ^ beta ≤ S.sigma (j + 1) ^ 2 ∧
+    S.sigma (j + 1) ^ 2 ≤ W.CSig * N P N1 (j + 1) ^ beta ∧
+    (1 - ε) * S.sigma (j + 1) ^ 2 ≤ S.Aamp P N1 (j + 1) (S.tB (j + 1)) ∧
+    S.Aamp P N1 (j + 1) (S.tB (j + 1)) ≤ S.sigma (j + 1) ^ 2 ∧
+    (∀ t ∈ Ico (S.tB (j + 1)) (S.tB (j + 1)), (1 - ε) * S.sigma (j + 1) ^ 2 ≤
+      S.Aamp P N1 (j + 1) t ∧ S.Aamp P N1 (j + 1) t ≤ (1 + ε) * S.sigma (j + 1) ^ 2) ∧
+    ε⁻¹ * S.sigma (j + 1 - 1) ≤ S.sigma (j + 1) ∧ S.sigma (j + 1 - 1) ^ 3 ≤ S.sigma (j + 1) := by
+  simp only [ClockStep, Nat.add_sub_cancel] at hClk
+  have hkC : 0 ≤ L.kClock := hLv.kClock_pos.le
+  obtain ⟨-, -, ⟨hAlo, hAhi⟩, -, ⟨-, hσpos, hAle, hσle, hrlo, -⟩, ⟨-, hsepε, hcube⟩⟩ :=
+    hClk
+  have hσ2 : 0 < S.sigma (j + 1) ^ 2 := pow_pos hσpos 2
+  obtain ⟨hcwLo, hcwHi⟩ := hsm.clock_window
+  have hNb : 0 ≤ N P N1 (j + 1) ^ beta := Real.rpow_nonneg hN _
+  have h1kC : 0 ≤ 1 + L.kClock * εs := add_nonneg zero_le_one (mul_nonneg hkC hεs)
+  refine ⟨?_, ?_, ?_, hAle, ?_, ?_, hcube⟩
+  · calc W.cSig * N P N1 (j + 1) ^ beta
+        ≤ (1 - L.kAmpLand * εs) * Real.exp (1 + I0) * N P N1 (j + 1) ^ beta :=
+          mul_le_mul_of_nonneg_right hcwLo hNb
+      _ ≤ S.sigma (j + 1) ^ 2 := hAlo.trans hAle
+  · calc S.sigma (j + 1) ^ 2
+        ≤ (1 + L.kClock * εs) * S.Aamp P N1 (j + 1) (S.tB (j + 1)) := hσle
+      _ ≤ (1 + L.kClock * εs) * ((3 / 2 + L.kAmpLand * εs) *
+            Real.exp (1 + W.vbar + L.kAmpLand * εs) * N P N1 (j + 1) ^ beta) :=
+          mul_le_mul_of_nonneg_left hAhi h1kC
+      _ = (1 + L.kClock * εs) * ((3 / 2 + L.kAmpLand * εs) *
+            Real.exp (1 + W.vbar + L.kAmpLand * εs)) * N P N1 (j + 1) ^ beta := by ring
+      _ ≤ W.CSig * N P N1 (j + 1) ^ beta := mul_le_mul_of_nonneg_right hcwHi hNb
+  · have hkCε := hsm.clock_eps
+    have : 1 - ε ≤ S.Aamp P N1 (j + 1) (S.tB (j + 1)) / S.sigma (j + 1) ^ 2 := by linarith
+    rw [le_div_iff₀ hσ2] at this
+    linarith only [this]
+  · intro t ht
+    rw [Set.Ico_self] at ht
+    exact absurd ht (Set.notMem_empty t)
+  · rw [Nat.add_sub_cancel]
+    calc ε⁻¹ * S.sigma j ≤ ε⁻¹ * (ε * S.sigma (j + 1)) :=
+          mul_le_mul_of_nonneg_left hsepε (inv_pos.2 hε).le
+      _ = S.sigma (j + 1) := by rw [← mul_assoc, inv_mul_cancel₀ hε.ne', one_mul]
+
 /-- Extends `VorticityScaleBoundsUpTo` across stage `j + 1` from `HypH`, the hold steps, the landing
 facts and the gradient ratio bound `kEpsA εs ≤ ε`. -/
 private theorem dW_continue {W : StageWindows} {L : StageLetters} {P : DesignParams} {ε εs N1 : ℝ}
@@ -76,54 +180,10 @@ private theorem dW_continue {W : StageWindows} {L : StageLetters} {P : DesignPar
   have hσ : ∀ i, i ≤ j → 0 ≤ S.sigma i := fun i hi ↦ (hH.sigma_pos i (by omega)).le
   have hcW0 : 0 ≤ W.cW := hW.cW_pos.le
   have hkI : 0 ≤ L.kOmegaIncr := hLv.kOmegaIncr_pos.le
-  have hkC : 0 ≤ L.kClock := hLv.kClock_pos.le
   have hΩL := hsm.omegaLand_eps
-  obtain ⟨hwinLo, hwinHi⟩ := hsm.omega_window
+  obtain ⟨-, hwinHi⟩ := hsm.omega_window
   have hkIεs : 0 ≤ L.kOmegaIncr * εs := mul_nonneg hkI hεs
-  have hcW' : W.cW ≤ 1 / 3 - L.kOmegaLand * εs := by
-    have h1 : (L.kOmegaLand + L.kOmegaIncr) * εs ≤
-        max L.kWitness (L.kOmegaLand + L.kOmegaIncr) * εs :=
-      mul_le_mul_of_nonneg_right (le_max_right _ _) hεs
-    have h2 : (L.kOmegaLand + L.kOmegaIncr) * εs = L.kOmegaLand * εs + L.kOmegaIncr * εs := by ring
-    linarith only [hwinLo, h1, h2, hkIεs]
-  have hOld : ∀ i, 1 ≤ i → i + 1 ≤ j → ∀ t ∈ Icc (S.tIn (j + 1)) (S.tB (j + 1)),
-      S.Omega i t - S.Omega i (S.tB (i + 1)) ≤ ε * S.sigma i ∧
-      (1 / 3 - ε) * S.sigma i ≤ S.Omega i t ∧
-      S.Omega i t ≤ (1 + W.vbar + 2 * ε) * S.sigma i ∧
-      W.cW * S.sigma i ≤ S.Omega i t ∧ S.Omega i t ≤ W.CW * S.sigma i := by
-    intro i hi hij t ht
-    have hσi := hσ i (by omega)
-    obtain ⟨-, hmonoW, hincW⟩ := hII.1 i hi (by omega)
-    obtain ⟨-, hinc2, hinc3⟩ := hincW t ht
-    have hmono : MonotoneOn (S.Omega i) (Icc (S.tB (i + 1)) (S.tB (j + 1))) :=
-      CloseCarry.monotoneOn_Icc_union (hH.Omega_monotone i hi (by omega)) hmonoW
-    have hanc := hH.Omega_anchor i hi (by omega)
-    have hbi : S.tB (i + 1) ≤ S.tIn (j + 1) := htB_le (i + 1) (by omega) hij
-    have hlow : S.Omega i (S.tB (i + 1)) ≤ S.Omega i t :=
-      hmono ⟨le_rfl, hbi.trans (ht.1.trans ht.2)⟩ ⟨hbi.trans ht.1, ht.2⟩ (hbi.trans ht.1)
-    have hs1 := hs (i + 1) (by omega) (by omega)
-    have h1 : (1 / 3 - L.kOmegaLand * εs) * S.sigma i ≤ S.Omega i (S.tB (i + 1)) :=
-      (mul_le_mul_of_nonneg_right tCLo hσi).trans hanc.1
-    have h2 : S.Omega i (S.tB (i + 1)) ≤ (1 + W.vbar + L.kOmegaLand * εs) * S.sigma i :=
-      hanc.2.trans (mul_le_mul_of_nonneg_right tCHi hσi)
-    have h3 :
-        L.kOmegaIncr * S.sTilt P N1 k (i + 1) * S.sigma i ≤ L.kOmegaIncr * εs * S.sigma i :=
-      mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hs1.2 hkI) hσi
-    refine ⟨hinc3, ?_, ?_, ?_, ?_⟩
-    · have : (1 / 3 - ε) * S.sigma i ≤ (1 / 3 - L.kOmegaLand * εs) * S.sigma i :=
-        mul_le_mul_of_nonneg_right (by linarith) hσi
-      exact this.trans (h1.trans hlow)
-    · have : (1 + W.vbar + L.kOmegaLand * εs) * S.sigma i + ε * S.sigma i ≤
-          (1 + W.vbar + 2 * ε) * S.sigma i := by
-        rw [← add_mul]
-        exact mul_le_mul_of_nonneg_right (by linarith only [hΩL]) hσi
-      linarith only [this, hinc3, h2]
-    · exact ((mul_le_mul_of_nonneg_right hcW' hσi).trans h1).trans hlow
-    · have : (1 + W.vbar + L.kOmegaLand * εs) * S.sigma i + L.kOmegaIncr * εs * S.sigma i ≤
-          W.CW * S.sigma i := by
-        rw [← add_mul]
-        exact mul_le_mul_of_nonneg_right (by linarith only [hwinHi]) hσi
-      linarith only [this, hinc2, h2, h3]
+  have hOld := dW_continue_old hLv hεs hsm hs hH tCLo tCHi hII htB_le
   obtain ⟨⟨hParLo, hParHi⟩, hHold, -, -, -⟩ := hIII
   obtain ⟨⟨hLand, -, -⟩, ⟨-, -, hParUp⟩, -⟩ := hLV
   have hσj := hσ j le_rfl
@@ -247,36 +307,7 @@ private theorem dW_continue {W : StageWindows} {L : StageLetters} {P : DesignPar
         linarith only [this]
     · have ei : i = j + 1 := le_antisymm hi1 hge
       subst ei
-      obtain ⟨-, -, ⟨hAlo, hAhi⟩, -, ⟨-, hσpos, hAle, hσle, hrlo, -⟩, ⟨-, hsepε, hcube⟩⟩ :=
-        hClk
-      have hσ2 : 0 < S.sigma (j + 1) ^ 2 := pow_pos hσpos 2
-      obtain ⟨hcwLo, hcwHi⟩ := hsm.clock_window
-      have hNb : 0 ≤ N P N1 (j + 1) ^ beta := Real.rpow_nonneg hN _
-      have h1kC : 0 ≤ 1 + L.kClock * εs := add_nonneg zero_le_one (mul_nonneg hkC hεs)
-      refine ⟨?_, ?_, ?_, hAle, ?_, ?_, hcube⟩
-      · calc W.cSig * N P N1 (j + 1) ^ beta
-            ≤ (1 - L.kAmpLand * εs) * Real.exp (1 + I0) * N P N1 (j + 1) ^ beta :=
-              mul_le_mul_of_nonneg_right hcwLo hNb
-          _ ≤ S.sigma (j + 1) ^ 2 := hAlo.trans hAle
-      · calc S.sigma (j + 1) ^ 2
-            ≤ (1 + L.kClock * εs) * S.Aamp P N1 (j + 1) (S.tB (j + 1)) := hσle
-          _ ≤ (1 + L.kClock * εs) * ((3 / 2 + L.kAmpLand * εs) *
-                Real.exp (1 + W.vbar + L.kAmpLand * εs) * N P N1 (j + 1) ^ beta) :=
-              mul_le_mul_of_nonneg_left hAhi h1kC
-          _ = (1 + L.kClock * εs) * ((3 / 2 + L.kAmpLand * εs) *
-                Real.exp (1 + W.vbar + L.kAmpLand * εs)) * N P N1 (j + 1) ^ beta := by ring
-          _ ≤ W.CSig * N P N1 (j + 1) ^ beta := mul_le_mul_of_nonneg_right hcwHi hNb
-      · have hkCε := hsm.clock_eps
-        have : 1 - ε ≤ S.Aamp P N1 (j + 1) (S.tB (j + 1)) / S.sigma (j + 1) ^ 2 := by linarith
-        rw [le_div_iff₀ hσ2] at this
-        linarith only [this]
-      · intro t ht
-        rw [Set.Ico_self] at ht
-        exact absurd ht (Set.notMem_empty t)
-      · rw [Nat.add_sub_cancel]
-        calc ε⁻¹ * S.sigma j ≤ ε⁻¹ * (ε * S.sigma (j + 1)) :=
-              mul_le_mul_of_nonneg_left hsepε (inv_pos.2 hε).le
-          _ = S.sigma (j + 1) := by rw [← mul_assoc, inv_mul_cancel₀ hε.ne', one_mul]
+      exact dW_continue_new hLv hε hεs hsm hClk hN
   · refine ⟨h5.1, fun n hPB ↦ ?_⟩
     have hn1 := hPB1.mp hPB
     rcases Nat.lt_or_ge n (j + 1) with hlt | hge

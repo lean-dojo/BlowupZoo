@@ -528,7 +528,6 @@ private theorem zero_germ_jets {f : D → E} {x : D} (h : f =ᶠ[𝓝 x] fun _ �
     ContDiffAt ℝ ∞ f x ∧ ∀ n, iteratedFDeriv ℝ n f x = 0 := by
   refine ⟨contDiffAt_const.congr_of_eventuallyEq h, fun n ↦ ?_⟩
   rw [(h.iteratedFDeriv ℝ n).eq_of_nhds, iteratedFDeriv_fun_zero]
-  rfl
 
 end ZeroGerms
 

@@ -11,6 +11,7 @@ module
 import BoussinesqBlowup.Analysis.PresentationCalculus
 import Mathlib.Analysis.Calculus.BumpFunction.Basic
 import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
+import Mathlib.Analysis.Calculus.TangentCone.Prod
 
 public import BoussinesqBlowup.Layer.Iteration.Support
 
@@ -178,15 +179,15 @@ theorem piece_smooth_auxX (R : RecipeKin κ M B) :
   have hXij : ∀ ij : Analysis.Idx M, ContinuousOn (fun t ↦ R.Xt t ij) (Icc B.tIn B.τ) := fun ij ↦
     (continuous_apply ij).comp_continuousOn hXt
   have hXf : ∀ t, R.X t = fun x ↦ ∑ ij : Analysis.Idx M,
-      (R.Xt t ij / ((Nat.factorial (ij.1.1 : ℕ) : ℝ) * (Nat.factorial (ij.1.2 : ℕ) : ℝ))) *
-        Analysis.monom ij.1.1 ij.1.2 x := by
+      (R.Xt t ij / ((Nat.factorial (ij.val.1 : ℕ) : ℝ) * (Nat.factorial (ij.val.2 : ℕ) : ℝ))) *
+        Analysis.monom ij.val.1 ij.val.2 x := by
     intro t; funext x
     simp only [RecipeKin.X, Analysis.Poly.eval, Analysis.monom]
     exact Finset.sum_congr rfl fun ij _ ↦ by ring
   have h := Analysis.Reg_auxD_sum (A := Icc B.tIn B.τ) (Finset.univ : Finset (Analysis.Idx M))
     (F := fun ij t x ↦
-      (R.Xt t ij / ((Nat.factorial (ij.1.1 : ℕ) : ℝ) * (Nat.factorial (ij.1.2 : ℕ) : ℝ))) *
-      Analysis.monom ij.1.1 ij.1.2 x)
+      (R.Xt t ij / ((Nat.factorial (ij.val.1 : ℕ) : ℝ) * (Nat.factorial (ij.val.2 : ℕ) : ℝ))) *
+      Analysis.monom ij.val.1 ij.val.2 x)
     (fun ij _ ↦ Analysis.Reg_auxD_smul ((hXij ij).div_const _)
       (Analysis.Reg_auxD_xonly (Analysis.monom_contDiff _ _)))
   exact Analysis.Reg_auxD_congr (fun t _ ↦ hXf t) h
@@ -1189,6 +1190,51 @@ theorem piece_smooth_auxDuh (R : RecipeKin κ M B) (N : ℝ) (hwf : B.WellFormed
   · exact key (fun t s x ↦ (solOp R N s H).om.g l q t x) hKω (fun t ht s hs' x hx ↦
         (hvan t ht s hs' x hx).2)
 
+/-- The partial sums `Def46.sumTo Z n` of pieces with smooth slices and jointly continuous jets,
+supported in the closed ball of radius `r`, have smooth slices and jointly continuous jets and
+vanish outside that ball. -/
+private theorem piece_smooth_auxSumTo {r : ℝ}
+    {Z : ℕ → Pres2} (hZ : ∀ i,
+      (∀ (l : ℕ) (sl : Fin 2),
+        ((∀ tt ∈ Icc B.tIn B.τ, ContDiff ℝ (⊤ : ℕ∞) ((((Z i).th).g l sl) tt)) ∧ ∀ w : List (Fin 2),
+          ContinuousOn (fun qz : ℝ × R2 ↦ iteratedPartialDeriv w ((((Z i).th).g l sl) qz.1) qz.2)
+          (Icc B.tIn B.τ ×ˢ univ))) ∧
+      (∀ (l : ℕ) (sl : Fin 2),
+        ((∀ tt ∈ Icc B.tIn B.τ, ContDiff ℝ (⊤ : ℕ∞) ((((Z i).om).g l sl) tt)) ∧ ∀ w : List (Fin 2),
+          ContinuousOn (fun qz : ℝ × R2 ↦ iteratedPartialDeriv w ((((Z i).om).g l sl) qz.1) qz.2)
+          (Icc B.tIn B.τ ×ˢ univ))))
+    (hZs : ∀ i, (∀ t ∈ Icc B.tIn B.τ, ∀ (l : ℕ) (sl : Fin 2), ∀ x ∉ Metric.closedBall (0 : R2) r,
+      ((Z i).th).g l sl t x = 0) ∧
+      (∀ t ∈ Icc B.tIn B.τ, ∀ (l : ℕ) (sl : Fin 2), ∀ x ∉ Metric.closedBall (0 : R2) r,
+        ((Z i).om).g l sl t x = 0))
+    (n : ℕ) :
+    ((∀ (l : ℕ) (sl : Fin 2),
+      ((∀ tt ∈ Icc B.tIn B.τ, ContDiff ℝ (⊤ : ℕ∞) ((((Def46.sumTo Z n).th).g l sl) tt)) ∧
+        ∀ w : List (Fin 2), ContinuousOn (fun qz : ℝ × R2 ↦
+          iteratedPartialDeriv w ((((Def46.sumTo Z n).th).g l sl) qz.1) qz.2)
+        (Icc B.tIn B.τ ×ˢ univ))) ∧
+    (∀ (l : ℕ) (sl : Fin 2),
+      ((∀ tt ∈ Icc B.tIn B.τ, ContDiff ℝ (⊤ : ℕ∞) ((((Def46.sumTo Z n).om).g l sl) tt)) ∧
+        ∀ w : List (Fin 2), ContinuousOn (fun qz : ℝ × R2 ↦
+          iteratedPartialDeriv w ((((Def46.sumTo Z n).om).g l sl) qz.1) qz.2)
+        (Icc B.tIn B.τ ×ˢ univ)))) ∧
+    ((∀ t ∈ Icc B.tIn B.τ, ∀ (l : ℕ) (sl : Fin 2), ∀ x ∉ Metric.closedBall (0 : R2) r,
+      ((Def46.sumTo Z n).th).g l sl t x = 0) ∧
+      (∀ t ∈ Icc B.tIn B.τ, ∀ (l : ℕ) (sl : Fin 2), ∀ x ∉ Metric.closedBall (0 : R2) r,
+        ((Def46.sumTo Z n).om).g l sl t x = 0)) := by
+  induction n with
+  | zero =>
+      exact ⟨⟨fun _ _ ↦ Analysis.Reg_auxD_zero2 _, fun _ _ ↦ Analysis.Reg_auxD_zero2 _⟩,
+        fun t _ l sl x _ ↦ rfl, fun t _ l sl x _ ↦ rfl⟩
+  | succ n ih =>
+      refine ⟨⟨Analysis.Reg_auxD_P_add ih.1.1 (hZ (n + 1)).1,
+          Analysis.Reg_auxD_P_add ih.1.2 (hZ (n + 1)).2⟩,
+        fun t ht ↦ ?_, fun t ht ↦ ?_⟩
+      · exact pres_add_eq_zero_off (fun l sl x hx ↦ ih.2.1 t ht l sl x hx) (fun l sl x hx ↦
+            (hZs (n + 1)).1 t ht l sl x hx)
+      · exact pres_add_eq_zero_off (fun l sl x hx ↦ ih.2.2 t ht l sl x hx) (fun l sl x hx ↦
+            (hZs (n + 1)).2 t ht l sl x hx)
+
 /-- Each term of the error `Def46.Ft` passed on by piece `j` has smooth slices with jointly
 continuous jets, when all pieces have them and are supported in the closed ball of radius `r` where
 the phase gradient does not vanish. -/
@@ -1256,35 +1302,7 @@ theorem piece_smooth_auxFtParts (R : RecipeKin κ M B) (N : ℝ) (hN : N ≠ 0)
             iteratedPartialDeriv w (((Def46.FtOm_torqueEnv R N Z j).g l sl) qz.1) qz.2)
           (Icc B.tIn B.τ ×ˢ univ))) := by
   obtain ⟨-, -, -, hPMTh, hPMU, hPMOm, hG⟩ := piece_smooth_auxBg hwf
-  have hS :
-      ∀ n,
-      ((∀ (l : ℕ) (sl : Fin 2),
-        ((∀ tt ∈ Icc B.tIn B.τ, ContDiff ℝ (⊤ : ℕ∞) ((((Def46.sumTo Z n).th).g l sl) tt)) ∧
-          ∀ w : List (Fin 2), ContinuousOn (fun qz : ℝ × R2 ↦
-            iteratedPartialDeriv w ((((Def46.sumTo Z n).th).g l sl) qz.1) qz.2)
-          (Icc B.tIn B.τ ×ˢ univ))) ∧
-      (∀ (l : ℕ) (sl : Fin 2),
-        ((∀ tt ∈ Icc B.tIn B.τ, ContDiff ℝ (⊤ : ℕ∞) ((((Def46.sumTo Z n).om).g l sl) tt)) ∧
-          ∀ w : List (Fin 2), ContinuousOn (fun qz : ℝ × R2 ↦
-            iteratedPartialDeriv w ((((Def46.sumTo Z n).om).g l sl) qz.1) qz.2)
-          (Icc B.tIn B.τ ×ˢ univ)))) ∧
-      ((∀ t ∈ Icc B.tIn B.τ, ∀ (l : ℕ) (sl : Fin 2), ∀ x ∉ Metric.closedBall (0 : R2) r,
-        ((Def46.sumTo Z n).th).g l sl t x = 0) ∧
-        (∀ t ∈ Icc B.tIn B.τ, ∀ (l : ℕ) (sl : Fin 2), ∀ x ∉ Metric.closedBall (0 : R2) r,
-          ((Def46.sumTo Z n).om).g l sl t x = 0)) := by
-    intro n
-    induction n with
-    | zero =>
-        exact ⟨⟨fun _ _ ↦ Analysis.Reg_auxD_zero2 _, fun _ _ ↦ Analysis.Reg_auxD_zero2 _⟩,
-          fun t _ l sl x _ ↦ rfl, fun t _ l sl x _ ↦ rfl⟩
-    | succ n ih =>
-        refine ⟨⟨Analysis.Reg_auxD_P_add ih.1.1 (hZ (n + 1)).1,
-            Analysis.Reg_auxD_P_add ih.1.2 (hZ (n + 1)).2⟩,
-          fun t ht ↦ ?_, fun t ht ↦ ?_⟩
-        · exact pres_add_eq_zero_off (fun l sl x hx ↦ ih.2.1 t ht l sl x hx) (fun l sl x hx ↦
-              (hZs (n + 1)).1 t ht l sl x hx)
-        · exact pres_add_eq_zero_off (fun l sl x hx ↦ ih.2.2 t ht l sl x hx) (fun l sl x hx ↦
-              (hZs (n + 1)).2 t ht l sl x hx)
+  have hS := piece_smooth_auxSumTo hZ hZs
   have hUMj : ∀ m, (∀ (l : ℕ) (sl : Fin 2),
       ((∀ tt ∈ Icc B.tIn B.τ, ContDiff ℝ (⊤ : ℕ∞) (((uMpres M R.X N (Z j).om m).g l sl) tt)) ∧
         ∀ w : List (Fin 2), ContinuousOn (fun qz : ℝ × R2 ↦

@@ -364,7 +364,7 @@ private theorem dyadic_closed_locallyFinite :
     LocallyFinite fun n : ℕ ↦ {q : Ioi (0 : ℝ) |
       (q : ℝ) ∈ tsupport (SquaredPartition.dyadicMask (n : ℤ))} := by
   have hc : Continuous (fun q : Ioi (0 : ℝ) ↦ SquaredPartition.logCoordinate q) :=
-    ((continuous_subtype_val.log (fun q ↦ q.property.ne')).neg).div_const (Real.log 2)
+    ((continuous_subtypeVal.log (fun q ↦ q.property.ne')).neg).div_const (Real.log 2)
   have hl :=
     (SquaredPartition.lineMask_locallyFinite.comp_injective
       Int.ofNat_injective).preimage_continuous hc
@@ -510,14 +510,14 @@ private theorem positiveParams_continuous {h : ℝ} (hh : 0 < h) (hh1 : h < 1 / 
   have hq : Continuous (fun w : preterminal ↦ physicalQ h w) := by
     apply continuous_iff_continuousAt.mpr
     intro w
-    exact (physicalQ_smoothAt hh hh1 w.property).continuousAt.comp continuousAt_subtype_val
-  exact (hq.subtype_mk _).prodMk (physicalPosition_continuous.comp continuous_subtype_val)
+    exact (physicalQ_smoothAt hh hh1 w.property).continuousAt.comp continuousAt_subtypeVal
+  exact (hq.subtype_mk _).prodMk (physicalPosition_continuous.comp continuous_subtypeVal)
 
 /-- The label region of a wave index is closed in `PositiveParam`. -/
 private theorem waveRegion_closed (D : ℝ) {H : ℕ} (I : WaveIndex H) :
     IsClosed {z : PositiveParam | ((z.1 : ℝ), z.2) ∈ labelRegion D I.1.val} :=
   (labelRegion_closed D I.1.val).preimage
-    ((continuous_subtype_val.comp continuous_fst).prodMk continuous_snd)
+    ((continuous_subtypeVal.comp continuous_fst).prodMk continuous_snd)
 
 /-- For a locally finite family of closed sets, the indices whose set contains `x` form a finite set
 `s`, and near `x` only indices from `s` occur. -/

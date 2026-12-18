@@ -267,7 +267,7 @@ theorem phiField_bound (hTS : TrigHs) :
           rw [ENNReal.ofReal_rpow_of_nonneg (norm_nonneg _) (by norm_num),
             ENNReal.ofReal_rpow_of_nonneg (norm_nonneg _) (by norm_num),
             ← ENNReal.ofReal_mul (by positivity), Real.sqrt_eq_rpow, Real.sqrt_eq_rpow]
-  refine ⟨memLp_iff.2 (key.trans_lt ENNReal.ofReal_lt_top), ?_⟩
+  refine ⟨(memLp_iff_eLpNorm_of_ne_zero three_ne_zero).2 (key.trans_lt ENNReal.ofReal_lt_top), ?_⟩
   refine (ENNReal.toReal_le_of_le_ofReal (by positivity) key).trans ?_
   set u := s ^ (-(1 / 4 : ℝ)) with hu_def
   have hu : 0 < u := Real.rpow_pos_of_pos hs _

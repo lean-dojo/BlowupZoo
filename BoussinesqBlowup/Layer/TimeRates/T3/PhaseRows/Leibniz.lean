@@ -10,6 +10,7 @@ module
 
 import BoussinesqBlowup.Analysis.DiffToolkit
 import BoussinesqBlowup.Kit.SmoothODE
+import Mathlib.Analysis.Calculus.TangentCone.Prod
 
 public import BoussinesqBlowup.Layer.TimeRates.Core.Propagator
 import CAS.CEGA
@@ -273,7 +274,6 @@ private theorem timeRows_recip_aux_ids {a b : ℝ} (hab : a < b) (q f : ℝ → 
       change derivWithin (fun s ↦ q s y * f s y) (Icc a b) t = 0
       rw [derivWithin_congr (f := fun _ ↦ (1 : ℝ)) (fun s hs ↦ hprod s hs y hy) (hprod t ht y hy),
           derivWithin_fun_const]
-      rfl
     have h1 := (hqd.hasDerivWithinAt.mul hfd.hasDerivWithinAt).derivWithin (hU t ht)
     rw [h0] at h1
     have hp := hprod t ht y hy

@@ -717,6 +717,20 @@ theorem insertionForce_real {κ : ℝ} (Pr : Profiles) (p : LayerParams) {B : Ba
     rw [hL2]
     simp [Finset.sum_range_succ, Fin.sum_univ_two, h00, h01, h11]
 
+/-- The four parts `vParS`, `vParC`, `vPerpS`, `vPerpC` of the local velocity of a packet are
+smooth. -/
+private theorem contDiff_vParts (X : R2 → ℝ) (M : ℕ) (γ CX ℓ' : ℝ) (h : PhaseHyp X M γ CX ℓ')
+    (N : ℝ) (hN : 1 ≤ N) (l : ℕ) (hl : 1 ≤ l) (g : R2 → ℝ) (hg : ContDiff ℝ ∞ g)
+    (hsupp : tsupport g ⊆ Metric.ball (0 : R2) ℓ') (K : ℕ) :
+    ContDiff ℝ ∞ (vParS N l X g K) ∧ ContDiff ℝ ∞ (vParC N l X g K) ∧
+    ContDiff ℝ ∞ (vPerpS N l X g K) ∧ ContDiff ℝ ∞ (vPerpC N l X g K) := by
+  obtain ⟨hre, him, -, -, -, -⟩ :=
+    contDiff_parAK_re_im X M γ CX ℓ' h N hN l hl g hg hsupp K
+  have hPX := contDiff_perpGrad (contDiff_of_phaseHyp X M γ CX ℓ' h)
+  refine ⟨by fun_prop [vParS], by fun_prop [vParC], ?_, ?_⟩
+  · unfold vPerpS; exact (contDiff_perpGrad him).neg
+  · unfold vPerpC; exact contDiff_perpGrad hre
+
 /-- The sine and cosine coefficients `vS`, `vC` of the local velocity of a packet are smooth and
 supported in the ball of radius `ℓ'`. -/
 theorem contDiff_vS_vC (X : R2 → ℝ) (M : ℕ) (γ CX ℓ' : ℝ) (h : PhaseHyp X M γ CX ℓ')
@@ -725,16 +739,8 @@ theorem contDiff_vS_vC (X : R2 → ℝ) (M : ℕ) (γ CX ℓ' : ℝ) (h : PhaseH
     ContDiff ℝ ∞ (vS N l X g K) ∧ ContDiff ℝ ∞ (vC N l X g K) ∧
     (∀ i : Fin 2, tsupport (fun x ↦ vS N l X g K x i) ⊆ Metric.ball (0 : R2) ℓ') ∧
     (∀ i : Fin 2, tsupport (fun x ↦ vC N l X g K x i) ⊆ Metric.ball (0 : R2) ℓ') := by
-  obtain ⟨hre, him, -, -, -, -⟩ :=
-    contDiff_parAK_re_im X M γ CX ℓ' h N hN l hl g hg hsupp K
-  have hXs := contDiff_of_phaseHyp X M γ CX ℓ' h
-  have hPX := contDiff_perpGrad hXs
-  have hParS : ContDiff ℝ ∞ (vParS N l X g K) := by fun_prop [vParS]
-  have hParC : ContDiff ℝ ∞ (vParC N l X g K) := by fun_prop [vParC]
-  have hPerpS : ContDiff ℝ ∞ (vPerpS N l X g K) := by
-    unfold vPerpS; exact (contDiff_perpGrad him).neg
-  have hPerpC : ContDiff ℝ ∞ (vPerpC N l X g K) := by
-    unfold vPerpC; exact contDiff_perpGrad hre
+  obtain ⟨hParS, hParC, hPerpS, hPerpC⟩ :=
+    contDiff_vParts X M γ CX ℓ' h N hN l hl g hg hsupp K
   have hvS : ContDiff ℝ ∞ (vS N l X g K) := by unfold vS; exact hParS.add hPerpS
   have hvC : ContDiff ℝ ∞ (vC N l X g K) := by unfold vC; exact hParC.add hPerpC
   have hsup := vParts_eq_zero_of_notMem X M γ CX ℓ' h N hN l hl g hg hsupp K
@@ -747,6 +753,35 @@ theorem contDiff_vS_vC (X : R2 → ℝ) (M : ℕ) (γ CX ℓ' : ℝ) (h : PhaseH
     obtain ⟨-, h2, -, h4⟩ := hsup y hy
     change (vParC N l X g K y + vPerpC N l X g K y) i = 0
     rw [h2, h4]; simp
+
+/-- The `C^k` norm of a component of a plane vector field is at most its `cnormV k`. -/
+private theorem cnorm_apply_le_cnormV (k : ℕ) (F : R2 → R2) (i : Fin 2) :
+    Analysis.cnorm k (fun x ↦ F x i) ≤ cnormV k F := by
+  unfold cnormV
+  fin_cases i
+  · exact le_max_left _ _
+  · exact le_max_right _ _
+
+/-- For smooth plane fields `P`, `Q` vanishing off `tsupport g`, with `g` supported in a ball,
+`cnormV i' P ≤ a` and `cnormV i' Q ≤ b` give `cn i' ≤ a + b` for each component of `P + Q`. -/
+private theorem cn_apply_add_le_of_cnormV_le {g : R2 → ℝ} {ℓ' : ℝ}
+    (hsupp : tsupport g ⊆ Metric.ball (0 : R2) ℓ') {P Q : R2 → R2} (hP : ContDiff ℝ ∞ P)
+    (hQ : ContDiff ℝ ∞ Q) (hPz : ∀ y, y ∉ tsupport g → P y = 0)
+    (hQz : ∀ y, y ∉ tsupport g → Q y = 0) {i' : ℕ} (i : Fin 2) {a b : ℝ} (ha : 0 ≤ a)
+    (hb : 0 ≤ b) (hPa : cnormV i' P ≤ ENNReal.ofReal a) (hQb : cnormV i' Q ≤ ENNReal.ofReal b) :
+    Analysis.cn i' (fun x ↦ P x i + Q x i) ≤ a + b := by
+  have hi'top : ((i' : ℕ∞) : WithTop ℕ∞) ≤ ((⊤ : ℕ∞) : WithTop ℕ∞) := by exact_mod_cast le_top
+  have hc : ∀ F : R2 → R2, ContDiff ℝ ∞ F → ContDiff ℝ i' (fun x ↦ F x i) := fun F hF ↦
+    ((EuclideanSpace.proj (𝕜 := ℝ) (ι := Fin 2) i).contDiff.comp hF).of_le hi'top
+  have hfin : ∀ F : R2 → R2, ContDiff ℝ ∞ F → (∀ y, y ∉ tsupport g → F y = 0) →
+      Analysis.cnorm i' (fun x ↦ F x i) ≠ ⊤ := fun F hF hz ↦
+    (Analysis.cnorm_lt_top (hc F hF) (hasCompactSupport_of_tsupport_subset_ball
+      ((tsupport_subset_tsupport_of_eq_zero fun y hy ↦ by simp [hz y hy]).trans hsupp))).ne
+  have hcn : ∀ (F : R2 → R2) (r : ℝ), 0 ≤ r → cnormV i' F ≤ ENNReal.ofReal r →
+      Analysis.cn i' (fun x ↦ F x i) ≤ r := fun F r hr hF ↦
+    cn_le_of_cnorm_le hr ((cnorm_apply_le_cnormV i' F i).trans hF)
+  exact (Analysis.cn_add_le (hc P hP) (hc Q hQ) (hfin P hP hPz) (hfin Q hQ hQz)).trans
+    (add_le_add (hcn P a ha hPa) (hcn Q b hb hQb))
 
 /-- Velocity norm of a packet. For each `m` and `K` the Biot–Savart velocity of a packet
 `g cos (N l X + ϑ)` has `velCnorm m` at most
@@ -807,11 +842,7 @@ theorem exists_velCnorm_biotSavart_packet_le : ∀ m K : ℕ, ∃ C : ℝ,
     have hfun : (fun x ↦ bs x i - U x i) =
         fun x ↦ (biotSavart (packet N l X ϑ g) x - uK N (phiL l X) ϑ g K x) i := by cas
     rw [hfun]
-    refine le_trans ?_ hz
-    unfold cnormV
-    fin_cases i
-    · exact le_max_left _ _
-    · exact le_max_right _ _
+    exact (cnorm_apply_le_cnormV m _ i).trans hz
   have hcnv : ∀ (i' : ℕ), i' ≤ m → ∀ i : Fin 2,
       Analysis.cn i' (fun x ↦ VS x i) ≤ 2 * Cs * (γ + CX) ^ es * (G0 / (N * l)) * (N * l) ^ i' ∧
       Analysis.cn i' (fun x ↦ VC x i) ≤ 2 * Cs * (γ + CX) ^ es * (G0 / (N * l)) * (N * l) ^ i' := by
@@ -820,19 +851,6 @@ theorem exists_velCnorm_biotSavart_packet_le : ∀ m K : ℕ, ∃ C : ℝ,
     have hlampow : lam ^ i' ≤ (N * l) ^ i' := pow_le_pow_left₀ (by linarith) hlamNl i'
     have hA0 : 0 ≤ Cs * (γ + CX) ^ es * (G0 / (N * l) * lam ^ i') := by positivity
     have hB0 : 0 ≤ Cs * (γ + CX) ^ es * (G0 / (N * l) * (lam / (N * l)) * lam ^ i') := by positivity
-    have hcomp_le : ∀ (F : R2 → R2) (r : ℝ), 0 ≤ r → cnormV i' F ≤ ENNReal.ofReal r →
-        Analysis.cn i' (fun x ↦ F x i) ≤ r := by
-      intro F r hr hF
-      apply cn_le_of_cnorm_le hr
-      refine le_trans ?_ hF
-      unfold cnormV
-      fin_cases i
-      · exact le_max_left _ _
-      · exact le_max_right _ _
-    have e1 := hcomp_le _ _ hA0 hPS
-    have e2 := hcomp_le _ _ hA0 hPC
-    have e3 := hcomp_le _ _ hB0 hQS
-    have e4 := hcomp_le _ _ hB0 hQC
     have hB_le_A : Cs * (γ + CX) ^ es * (G0 / (N * l) * (lam / (N * l)) * lam ^ i') ≤
         Cs * (γ + CX) ^ es * (G0 / (N * l) * lam ^ i') := by
       apply mul_le_mul_of_nonneg_left _ (by positivity)
@@ -843,67 +861,21 @@ theorem exists_velCnorm_biotSavart_packet_le : ∀ m K : ℕ, ∃ C : ℝ,
       rw [mul_assoc (Cs * (γ + CX) ^ es)]
       exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hlampow (by positivity))
         (by positivity)
-    have hi'top : ((i' : ℕ∞) : WithTop ℕ∞) ≤ ((⊤ : ℕ∞) : WithTop ℕ∞) := by exact_mod_cast le_top
+    obtain ⟨hParS, hParC, hPerpS, hPerpC⟩ :=
+      contDiff_vParts X M γ CX ℓ' h N hN l hl g hg hsupp K
     have hsup0 := vParts_eq_zero_of_notMem X M γ CX ℓ' h N hN l hl g hg hsupp K
-    have hcpt : ∀ f : R2 → ℝ, (∀ y, y ∉ tsupport g → f y = 0) → HasCompactSupport f := fun f hf ↦
-      IsCompact.of_isClosed_subset (isCompact_closedBall (0 : R2) ℓ') (isClosed_tsupport _)
-        (((tsupport_subset_tsupport_of_eq_zero hf).trans hsupp).trans Metric.ball_subset_closedBall)
-    have hfin : ∀ f : R2 → ℝ, ContDiff ℝ i' f → (∀ y, y ∉ tsupport g → f y = 0) →
-        Analysis.cnorm i' f ≠ ⊤ := fun f hf hz ↦ (Analysis.cnorm_lt_top hf (hcpt f hz)).ne
     constructor
-    · have hsplit : (fun x ↦ VS x i) = fun x ↦ vParS N l X g K x i + vPerpS N l X g K x i := by
-        rfl
-      rw [hsplit]
-      have hs1 : ContDiff ℝ i' (fun x ↦ vParS N l X g K x i) := by
-        have hXs := contDiff_of_phaseHyp X M γ CX ℓ' h
-        obtain ⟨hre, -, -, -, -, -⟩ :=
-          contDiff_parAK_re_im X M γ CX ℓ' h N hN l hl g hg hsupp K
-        have : ContDiff ℝ ∞ (vParS N l X g K) := by
-          unfold vParS; exact ((contDiff_const.mul hre).neg).smul
-              (contDiff_perpGrad hXs)
-        exact (hcomp _ this i).of_le hi'top
-      have hs2 : ContDiff ℝ i' (fun x ↦ vPerpS N l X g K x i) := by
-        obtain ⟨-, him, -, -, -, -⟩ :=
-          contDiff_parAK_re_im X M γ CX ℓ' h N hN l hl g hg hsupp K
-        have : ContDiff ℝ ∞ (vPerpS N l X g K) := by
-          unfold vPerpS; exact (contDiff_perpGrad him).neg
-        exact (hcomp _ this i).of_le hi'top
-      have hz1 : ∀ y, y ∉ tsupport g → vParS N l X g K y i = 0 := fun y hy ↦ by cas
-      have hz2 : ∀ y, y ∉ tsupport g → vPerpS N l X g K y i = 0 := fun y hy ↦ by cas
-      calc Analysis.cn i' (fun x ↦ vParS N l X g K x i + vPerpS N l X g K x i)
-          ≤ Analysis.cn i' (fun x ↦ vParS N l X g K x i) + Analysis.cn i' (fun x ↦
-            vPerpS N l X g K x i) :=
-            Analysis.cn_add_le hs1 hs2 (hfin _ hs1 hz1) (hfin _ hs2 hz2)
-        _ ≤ Cs * (γ + CX) ^ es * (G0 / (N * l)) * (N * l) ^ i' +
-            Cs * (γ + CX) ^ es * (G0 / (N * l)) * (N * l) ^ i' :=
-            add_le_add (e1.trans hA_le) ((e3.trans hB_le_A).trans hA_le)
+    · calc Analysis.cn i' (fun x ↦ VS x i)
+          = Analysis.cn i' (fun x ↦ vParS N l X g K x i + vPerpS N l X g K x i) := rfl
+        _ ≤ _ := cn_apply_add_le_of_cnormV_le hsupp hParS hPerpS (fun y hy ↦ (hsup0 y hy).1)
+            (fun y hy ↦ (hsup0 y hy).2.2.1) i hA0 hB0 hPS hQS
+        _ ≤ _ := add_le_add hA_le (hB_le_A.trans hA_le)
         _ = _ := by ring
-    · have hsplit : (fun x ↦ VC x i) = fun x ↦ vParC N l X g K x i + vPerpC N l X g K x i := by
-        rfl
-      rw [hsplit]
-      have hs1 : ContDiff ℝ i' (fun x ↦ vParC N l X g K x i) := by
-        have hXs := contDiff_of_phaseHyp X M γ CX ℓ' h
-        obtain ⟨-, him, -, -, -, -⟩ :=
-          contDiff_parAK_re_im X M γ CX ℓ' h N hN l hl g hg hsupp K
-        have : ContDiff ℝ ∞ (vParC N l X g K) := by
-          unfold vParC; exact ((contDiff_const.mul him).neg).smul
-              (contDiff_perpGrad hXs)
-        exact (hcomp _ this i).of_le hi'top
-      have hs2 : ContDiff ℝ i' (fun x ↦ vPerpC N l X g K x i) := by
-        obtain ⟨hre, -, -, -, -, -⟩ :=
-          contDiff_parAK_re_im X M γ CX ℓ' h N hN l hl g hg hsupp K
-        have : ContDiff ℝ ∞ (vPerpC N l X g K) := by
-          unfold vPerpC; exact contDiff_perpGrad hre
-        exact (hcomp _ this i).of_le hi'top
-      have hz1 : ∀ y, y ∉ tsupport g → vParC N l X g K y i = 0 := fun y hy ↦ by cas
-      have hz2 : ∀ y, y ∉ tsupport g → vPerpC N l X g K y i = 0 := fun y hy ↦ by cas
-      calc Analysis.cn i' (fun x ↦ vParC N l X g K x i + vPerpC N l X g K x i)
-          ≤ Analysis.cn i' (fun x ↦ vParC N l X g K x i) + Analysis.cn i' (fun x ↦
-            vPerpC N l X g K x i) :=
-            Analysis.cn_add_le hs1 hs2 (hfin _ hs1 hz1) (hfin _ hs2 hz2)
-        _ ≤ Cs * (γ + CX) ^ es * (G0 / (N * l)) * (N * l) ^ i' +
-            Cs * (γ + CX) ^ es * (G0 / (N * l)) * (N * l) ^ i' :=
-            add_le_add (e2.trans hA_le) ((e4.trans hB_le_A).trans hA_le)
+    · calc Analysis.cn i' (fun x ↦ VC x i)
+          = Analysis.cn i' (fun x ↦ vParC N l X g K x i + vPerpC N l X g K x i) := rfl
+        _ ≤ _ := cn_apply_add_le_of_cnormV_le hsupp hParC hPerpC (fun y hy ↦ (hsup0 y hy).2.1)
+            (fun y hy ↦ (hsup0 y hy).2.2.2) i hA0 hB0 hPC hQC
+        _ ≤ _ := add_le_add hA_le (hB_le_A.trans hA_le)
         _ = _ := by ring
   set T1 : ℝ := C45 * (γ + CX) ^ e45 *
       (((m : ℝ) + 1) * (2 * Cs * (γ + CX) ^ es * (G0 / (N * l)) * (N * l) ^ m)) with hT1

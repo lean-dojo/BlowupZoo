@@ -76,7 +76,7 @@ theorem monomialCost_eq_exp (J d B : ℕ) (a b c C : ℝ) (p q : ℕ)
         c * (x n / ((J - d + n : ℕ) : ℝ)^B) +
         log C + p * log ((J + n : ℕ) : ℝ) + q * log (x n)) := by
   have hj : (0 : ℝ) < (J + n : ℕ) := by exact_mod_cast (show 0 < J+n by omega)
-  simp only [monomialCost, exp_add, exp_log hC, exp_nat_mul, exp_log hj, exp_log hx]
+  simp only [monomialCost, exp_add, exp_log hC, exp_natCast_mul, exp_log hj, exp_log hx]
   ring
 
 /-- Multiplying a monomial cost by `Θᴬ` gives a monomial cost with coefficient `D(2C)ᴬ` and both

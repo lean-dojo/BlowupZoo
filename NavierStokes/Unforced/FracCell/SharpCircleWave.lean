@@ -264,16 +264,16 @@ variable {T : ℝ} [hT : Fact (0 < T)] {m : ℕ} (hm : 1 ≤ m)
 
 include hwm hwb in
 theorem form_first_inner (n : ℤ) :
-    HasSum (fun n' => entryPairing (couplingMap (fun x y => fourierCoeff (w x y) ((n - n') * m)) (v n')) (s n))
+    HasSum (fun n' => entryPairing (couplingMap (fun x y => AddCircle.fourierCoeff (w x y) ((n - n') * m)) (v n')) (s n))
       (∑ i, ∑ l, ∑ x, ∑ y, ∑ z, couplingCoef i l x y z * (conj (s n i l) *
-        fourierCoeff (fun t => w x y t * lift (T := T) hm (fun n => v n z) (hv z) t) (n * m))) := by
+        AddCircle.fourierCoeff (fun t => w x y t * lift (T := T) hm (fun n => v n z) (hv z) t) (n * m))) := by
   simp_rw [pairing_expand]
   exact hasSum_fivefold_sum_fin_three fun i l x y z =>
     ((inner_hasSum hm (w x y) (hwm x y) δ (hwb x y) _ (hv z) n).mul_left (conj (s n i l))).mul_left _
 
 include hwm hwb in
 theorem form_first :
-    HasSum (fun n => ∑' n', entryPairing (couplingMap (fun x y => fourierCoeff (w x y) ((n - n') * m)) (v n')) (s n))
+    HasSum (fun n => ∑' n', entryPairing (couplingMap (fun x y => AddCircle.fourierCoeff (w x y) ((n - n') * m)) (v n')) (s n))
       (∫ t, ∑ i, ∑ l, ∑ x, ∑ y, ∑ z, couplingCoef i l x y z *
         (conj (lift (T := T) hm (fun n => s n i l) (hs i l) t) * (w x y t * lift (T := T) hm (fun n => v n z) (hv z) t))
         ∂AddCircle.haarAddCircle) := by
@@ -287,18 +287,18 @@ theorem form_first :
 
 include hwm hwb in
 theorem form_second_inner (hw : ∀ x y t, conj (w x y t) = w x y t) (n : ℤ) :
-    HasSum (fun n' => entryPairing (s n') (couplingMap (fun x y => fourierCoeff (w x y) ((n' - n) * m)) (v n)))
+    HasSum (fun n' => entryPairing (s n') (couplingMap (fun x y => AddCircle.fourierCoeff (w x y) ((n' - n) * m)) (v n)))
       (∑ i, ∑ l, ∑ x, ∑ y, ∑ z, couplingCoef i l x y z * (conj (v n z) *
-        fourierCoeff (fun t => w x y t * lift (T := T) hm (fun n => s n i l) (hs i l) t) (n * m))) := by
-  have hc : ∀ x y k, conj (fourierCoeff (w x y) k) = fourierCoeff (w x y) (-k) := by
+        AddCircle.fourierCoeff (fun t => w x y t * lift (T := T) hm (fun n => s n i l) (hs i l) t) (n * m))) := by
+  have hc : ∀ x y k, conj (AddCircle.fourierCoeff (w x y) k) = AddCircle.fourierCoeff (w x y) (-k) := by
     intro x y k
-    simp only [fourierCoeff, neg_neg]
+    simp only [AddCircle.fourierCoeff, neg_neg]
     rw [← integral_conj]
     refine integral_congr_ae (ae_of_all _ fun t => ?_)
     simp [hw]
-  have e : ∀ n' : ℤ, entryPairing (s n') (couplingMap (fun x y => fourierCoeff (w x y) ((n' - n) * m)) (v n))
+  have e : ∀ n' : ℤ, entryPairing (s n') (couplingMap (fun x y => AddCircle.fourierCoeff (w x y) ((n' - n) * m)) (v n))
       = ∑ i, ∑ l, ∑ x, ∑ y, ∑ z, couplingCoef i l x y z * (conj (v n z) *
-        (fourierCoeff (w x y) ((n - n') * m) * s n' i l)) := by
+        (AddCircle.fourierCoeff (w x y) ((n - n') * m) * s n' i l)) := by
     intro n'
     rw [CellCert.CellAnalysis.pairing_swap, pairing_expand_swap]
     simp only [hc]
@@ -319,7 +319,7 @@ variable {T : ℝ} [hT : Fact (0 < T)] {m : ℕ} (hm : 1 ≤ m)
 
 include hwm hwb in
 theorem form_second (hw : ∀ x y t, conj (w x y t) = w x y t) :
-    HasSum (fun n => ∑' n', entryPairing (s n') (couplingMap (fun x y => fourierCoeff (w x y) ((n' - n) * m)) (v n)))
+    HasSum (fun n => ∑' n', entryPairing (s n') (couplingMap (fun x y => AddCircle.fourierCoeff (w x y) ((n' - n) * m)) (v n)))
       (∫ t, ∑ i, ∑ l, ∑ x, ∑ y, ∑ z, couplingCoef i l x y z *
         (conj (lift (T := T) hm (fun n => v n z) (hv z) t) * (w x y t * lift (T := T) hm (fun n => s n i l) (hs i l) t))
         ∂AddCircle.haarAddCircle) := by
@@ -439,9 +439,9 @@ theorem form_total (hw : ∀ x y t, conj (w x y t) = w x y t)
     (Wr : AddCircle T → Fin 3 → Fin 3 → ℝ) (hWr : ∀ a b t, w a b t = (Wr t a b : ℂ))
     (htr : ∀ t, Wr t 0 0 + Wr t 1 1 + Wr t 2 2 = 0) (hδ : 0 ≤ δ)
     (hopR : ∀ t, OpBound (fun a b => (Wr t a b : ℂ)) δ) (ℓ : ℝ) (hℓ : 0 < ℓ) (Q : ℤ → ℤ → ℂ)
-    (hQ : ∀ n n', Q n n' = (1 / 2 : ℂ) * entryPairing (couplingMap (fun x y => fourierCoeff (w x y) ((n - n') * m))
+    (hQ : ∀ n n', Q n n' = (1 / 2 : ℂ) * entryPairing (couplingMap (fun x y => AddCircle.fourierCoeff (w x y) ((n - n') * m))
         (v n')) (s n)
-      + (1 / 2 : ℂ) * entryPairing (s n') (couplingMap (fun x y => fourierCoeff (w x y) ((n' - n) * m)) (v n))) :
+      + (1 / 2 : ℂ) * entryPairing (s n') (couplingMap (fun x y => AddCircle.fourierCoeff (w x y) ((n' - n) * m)) (v n))) :
     (∀ n, Summable (Q n)) ∧ Summable (fun n => ∑' n', Q n n') ∧
       -(Exterior.traceFreeConst * δ * ((ℓ * ∑' n, sumSq (s n) + (∑' n, vecSq (v n)) / ℓ) / 2))
         ≤ (∑' n, ∑' n', Q n n').re := by
@@ -454,8 +454,8 @@ theorem form_total (hw : ∀ x y t, conj (w x y t) = w x y t)
     exact ((HI1 n).mul_left (1 / 2 : ℂ)).add ((HI2 n).mul_left (1 / 2 : ℂ))
   refine ⟨fun n => (HQ n).summable, ?_⟩
   have hrow : (fun n => ∑' n', Q n n') = fun n =>
-      (1 / 2 : ℂ) * (∑' n', entryPairing (couplingMap (fun x y => fourierCoeff (w x y) ((n - n') * m)) (v n')) (s n))
-      + (1 / 2 : ℂ) * (∑' n', entryPairing (s n') (couplingMap (fun x y => fourierCoeff (w x y) ((n' - n) * m)) (v n))) := by
+      (1 / 2 : ℂ) * (∑' n', entryPairing (couplingMap (fun x y => AddCircle.fourierCoeff (w x y) ((n - n') * m)) (v n')) (s n))
+      + (1 / 2 : ℂ) * (∑' n', entryPairing (s n') (couplingMap (fun x y => AddCircle.fourierCoeff (w x y) ((n' - n) * m)) (v n))) := by
     funext n
     rw [(HQ n).tsum_eq, (HI1 n).tsum_eq, (HI2 n).tsum_eq]
   have HT := (HT1.mul_left (1 / 2 : ℂ)).add (HT2.mul_left (1 / 2 : ℂ))
@@ -544,12 +544,12 @@ theorem sharpCircleWave_holds : SharpCircleWaveStatement := by
     Integrable.of_bound (hFm a b) (δ + ‖g0 a b‖) (ae_of_all _ fun t => hFb a b t)
   have hwm : ∀ a b, AEStronglyMeasurable (w a b) AddCircle.haarAddCircle := fun a b =>
     (hFm a b).sub aestronglyMeasurable_const
-  have hmode : ∀ β a b, modeMat c.order β c.modelCurlGrad p.1 p.2 a b = fourierCoeff (F a b) (β * c.order) :=
+  have hmode : ∀ β a b, modeMat c.order β c.modelCurlGrad p.1 p.2 a b = AddCircle.fourierCoeff (F a b) (β * c.order) :=
     fun β a b => mode_coeff c.order β c.modelCurlGrad a b p
-  have hcoef : ∀ β a b, fourierCoeff (w a b) (β * c.order)
+  have hcoef : ∀ β a b, AddCircle.fourierCoeff (w a b) (β * c.order)
       = if β = 0 then 0 else CellScalars.curlGradMode c β p a b := by
     intro β a b
-    have e : fourierCoeff (w a b) (β * c.order) = fourierCoeff (fun t => F a b t - g0 a b) (β * c.order) := rfl
+    have e : AddCircle.fourierCoeff (w a b) (β * c.order) = AddCircle.fourierCoeff (fun t => F a b t - g0 a b) (β * c.order) := rfl
     rw [e, fourierCoeff_sub_const (F a b) (hFi a b) (g0 a b), ← hmode]
     by_cases hβ : β = 0
     · subst hβ
@@ -590,7 +590,7 @@ theorem sharpCircleWave_holds : SharpCircleWaveStatement := by
     have e4 := e1.trans (e3.trans e2)
     exact_mod_cast e4
   have hg0sum : g0 0 0 + g0 1 1 + g0 2 2 = 0 := by
-    have e : ∀ a, g0 a a = fourierCoeff (F a a) 0 := by
+    have e : ∀ a, g0 a a = AddCircle.fourierCoeff (F a a) 0 := by
       intro a
       simp only [hg0]
       rw [hmode]
@@ -602,7 +602,7 @@ theorem sharpCircleWave_holds : SharpCircleWaveStatement := by
       funext t
       exact hFsum t
     rw [e, e, e, ← a1, ← a2, this]
-    simp [fourierCoeff]
+    simp [AddCircle.fourierCoeff]
   have htr : ∀ t, Wr t 0 0 + Wr t 1 1 + Wr t 2 2 = 0 := by
     intro t
     simp only [hWrdef, hwdef, Complex.sub_re]
@@ -622,10 +622,10 @@ theorem sharpCircleWave_holds : SharpCircleWaveStatement := by
   have hvv : ∀ z, Summable (fun n => ‖sharpVel c K S x n p z‖ ^ 2) := fun z =>
     Summable.of_nonneg_of_le (fun n => sq_nonneg _) (fun n => sq_vec_le _ z) hv
   have hoff : ∀ n n', offWave c K S x n n' p
-      = (1 / 2 : ℂ) * entryPairing (couplingMap (fun a b => fourierCoeff (w a b) ((n - n') * c.order))
+      = (1 / 2 : ℂ) * entryPairing (couplingMap (fun a b => AddCircle.fourierCoeff (w a b) ((n - n') * c.order))
           (sharpVel c K S x n' p)) (sharpGrad c K S x n p)
         + (1 / 2 : ℂ) * entryPairing (sharpGrad c K S x n' p)
-          (couplingMap (fun a b => fourierCoeff (w a b) ((n' - n) * c.order)) (sharpVel c K S x n p)) := by
+          (couplingMap (fun a b => AddCircle.fourierCoeff (w a b) ((n' - n) * c.order)) (sharpVel c K S x n p)) := by
     intro n n'
     simp only [hcoef]
     unfold offWave couplingWave

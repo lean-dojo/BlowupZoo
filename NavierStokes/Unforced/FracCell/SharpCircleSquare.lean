@@ -84,7 +84,7 @@ theorem coef_summable {f : ℝ → ℂ} (hf : MemLp f 2 (volume.restrict (Ioo (-
     have hm0 : (m : ℤ) ≠ 0 := by exact_mod_cast (show m ≠ 0 by omega)
     exact mul_right_cancel₀ hm0 h
   have hπ : (π : ℂ) ≠ 0 := Complex.ofReal_ne_zero.2 Real.pi_ne_zero
-  have e : ∀ n : ℤ, fourierCoeffOn hab f (n * (m : ℤ)) = (1 / (2 * π) : ℂ) *
+  have e : ∀ n : ℤ, AddCircle.fourierCoeffOn hab f (n * (m : ℤ)) = (1 / (2 * π) : ℂ) *
       ∫ θ in Ioo (-π) π, Complex.exp (-((azimuth m n * θ : ℝ) : ℂ) * Complex.I) * f θ := by
     intro n
     rw [fourierCoeffOn_eq_integral _ _ hab, intervalIntegral.integral_of_le hab.le,
@@ -123,7 +123,7 @@ theorem slice_memLp {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {X : 
   have hae := ae_lt_top' hH.lintegral_prod_right' (by rw [hint]; exact hfin.ne)
   filter_upwards [hslice, hae, ae_restrict_mem (measurableSet_Ioi.prod MeasurableSet.univ)] with p h1 h2 h3
   have hr : 0 < p.1 := h3.1
-  refine memLp_iff.2 ?_
+  refine (memLp_iff_eLpNorm_of_ne_zero hq0).2 ?_
   rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal hq0 hqt (f := fun θ => X (cylPoint p.1 θ p.2)) h1]
   refine ENNReal.rpow_lt_top_of_nonneg (by positivity) ?_
   rw [lintegral_const_mul' _ _ ENNReal.ofReal_ne_top] at h2

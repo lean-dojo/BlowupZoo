@@ -299,7 +299,7 @@ theorem norm_shell_le (p : ℝ≥0∞) [Fact (1 ≤ p)] (hp : p ≠ ⊤) {μ b a
   have hmem : MemLp ((Metric.closedBall (0 : Space) b).indicator
       (fun y => μ ^ a • Freq.realVec (g (center + Real.sqrt μ • y)))) p volume :=
     (memLp_indicator_iff_restrict measurableSet_closedBall.nullMeasurableSet).2
-      (memLp_iff.2 (hn.trans_lt (Lp.eLpNorm_lt_top g)))
+      ((memLp_iff_eLpNorm_of_pos (zero_lt_one.trans_le Fact.out)).2 (hn.trans_lt (Lp.eLpNorm_lt_top g)))
   refine ⟨hmem, ?_⟩
   rw [Lp.norm_def g]
   refine norm_toLpOrZero_le (Lp.eLpNorm_ne_top g) ?_
@@ -519,7 +519,7 @@ theorem advect_bound {φ : Space → Space} (hφ : IsTestField φ) {M0 M1 : ℝ}
     ring
   rw [memLp_indicator_iff_restrict measurableSet_closedBall.nullMeasurableSet,
     eLpNorm_indicator_eq_eLpNorm_restrict measurableSet_closedBall.nullMeasurableSet]
-  exact ⟨memLp_iff.2 (hmain.trans_lt (ENNReal.mul_lt_top (advK_ne_top M0 M1 b).lt_top eNorm_lt_top)), hmain⟩
+  exact ⟨(memLp_iff_eLpNorm_of_ne_zero two_ne_zero).2 (hmain.trans_lt (ENNReal.mul_lt_top (advK_ne_top M0 M1 b).lt_top eNorm_lt_top)), hmain⟩
 
 theorem advIntegrand_add_ae (φ : Space → Space) (ζ ζ' : ShellData) :
     advIntegrand φ (ζ + ζ') =ᵐ[volume] advIntegrand φ ζ + advIntegrand φ ζ' := by
@@ -688,7 +688,7 @@ theorem finite_cell : volume cell ≠ ⊤ := isCompact_cell.measure_lt_top.ne
 theorem memLp_sim {μ : ℝ} (hμ : 0 < μ) (A : Freq.L2R) :
     MemLp (fun x => (A : Space → Space) (simCoord μ x)) 2 (volume.restrict cell) := by
   obtain ⟨-, hn⟩ := eLpNorm_simCoord_le hμ A
-  refine memLp_iff.2 (hn.trans_lt ?_)
+  refine (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).2 (hn.trans_lt ?_)
   refine ENNReal.mul_lt_top ?_ eNorm_lt_top
   exact (ENNReal.rpow_lt_top_of_nonneg ENNReal.toReal_nonneg ENNReal.ofReal_ne_top)
 

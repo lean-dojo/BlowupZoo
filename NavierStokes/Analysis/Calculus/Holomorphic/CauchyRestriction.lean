@@ -47,16 +47,16 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
 /-- Translating a point of the radius-`ρ` disk by `(σ - ρ) e^{iθ}` lands in the radius-`σ` disk. -/
 theorem translated_mem (c : ℂ) {ρ σ : ℝ} (hgap : ρ < σ)
-    (z : Disk c ρ) (θ : ℝ) : z.1 + circleMap 0 (σ - ρ) θ ∈ closedBall c σ := by
-  refine closedBall_subset_closedBall' (x := z.1) (ε₁ := σ - ρ)
-    (by linarith [mem_closedBall.mp z.2]) (mem_closedBall.mpr ?_)
+    (z : Disk c ρ) (θ : ℝ) : z.val + circleMap 0 (σ - ρ) θ ∈ closedBall c σ := by
+  refine closedBall_subset_closedBall' (x := z.val) (ε₁ := σ - ρ)
+    (by linarith [mem_closedBall.mp z.property]) (mem_closedBall.mpr ?_)
   simp [dist_eq_norm, abs_of_pos (sub_pos.mpr hgap)]
 
 /-- The translation `z ↦ z + (σ - ρ) e^{iθ}` from the smaller disk into the larger one. -/
 def sample (c : ℂ) {ρ σ : ℝ} (hgap : ρ < σ) (θ : ℝ) :
     C(Disk c ρ, Disk c σ) where
-  toFun z := ⟨z.1 + circleMap 0 (σ - ρ) θ, translated_mem c hgap z θ⟩
-  continuous_toFun := (continuous_subtype_val.add continuous_const).subtype_mk _
+  toFun z := ⟨z.val + circleMap 0 (σ - ρ) θ, translated_mem c hgap z θ⟩
+  continuous_toFun := (continuous_subtypeVal.add continuous_const).subtype_mk _
 
 /-- The Cauchy weight `i / (δ e^{iθ})` for the first derivative on a circle of radius `δ`. -/
 def weight (δ θ : ℝ) : ℂ := I / circleMap 0 δ θ
@@ -79,10 +79,10 @@ private theorem continuous_integrand (c : ℂ) {ρ σ : ℝ} (hgap : ρ < σ)
     (f : C(Disk c σ, E)) : Continuous (integrand c hgap f) := by
   apply ContinuousMap.continuous_of_continuous_uncurry
   change Continuous (fun p : ℝ × Disk c ρ ↦
-    weight (σ - ρ) p.1 • f ⟨p.2.1 + circleMap 0 (σ - ρ) p.1,
+    weight (σ - ρ) p.1 • f ⟨p.2.val + circleMap 0 (σ - ρ) p.1,
       translated_mem c hgap p.2 p.1⟩)
   apply ((continuous_weight (sub_pos.mpr hgap)).comp continuous_fst).smul
-  exact f.continuous.comp ((continuous_snd.subtype_val.add
+  exact f.continuous.comp ((continuous_snd.subtypeVal.add
     ((continuous_circleMap 0 (σ - ρ)).comp continuous_fst)).subtype_mk _)
 
 /-- The Cauchy integrand has sup norm at most `(σ - ρ)⁻¹ ‖f‖`. -/
@@ -158,7 +158,7 @@ private theorem derivativeCLM_apply_integral (c : ℂ) {ρ σ : ℝ} (hgap : ρ 
       ∫ θ : ℝ in (0)..(2 * Real.pi),
         weight (σ - ρ) θ • f (sample c hgap θ z) := by
   change cauchyMap c hgap f z = _
-  rw [cauchyMap, ContinuousMap.smul_apply]
+  rw [cauchyMap, smul_apply]
   exact congrArg _ ((ContinuousMap.evalCLM ℂ z).intervalIntegral_comp_comm
     ((continuous_integrand c hgap f).intervalIntegrable _ _)).symm
 
@@ -182,7 +182,7 @@ theorem derivativeCLM_apply_of_eq (c : ℂ) {ρ σ : ℝ} (hgap : ρ < σ)
     (hvalues : ∀ w : Disk c σ, f w = F w) (z : Disk c ρ) :
     derivativeCLM c hgap f z = deriv F z := by
   have hci := DiffContOnCl.deriv_eq_smul_circleIntegral
-    (sub_pos.mpr hgap) (hF.mono (ball_subset_ball' (by linarith [mem_closedBall.mp z.2])))
+    (sub_pos.mpr hgap) (hF.mono (ball_subset_ball' (by linarith [mem_closedBall.mp z.property])))
   have hfactor : (2 * (Real.pi : ℂ) * I) ≠ 0 := by simp [Real.pi_ne_zero]
   have hder : deriv F z = (2 * (Real.pi : ℂ) * I)⁻¹ •
       ∮ w in C(z, σ - ρ), (1 / (w - z) ^ 2) • F w := by

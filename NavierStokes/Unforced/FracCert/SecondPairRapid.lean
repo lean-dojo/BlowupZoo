@@ -86,10 +86,10 @@ open SchwartzMap LineDeriv
 open Freq.Internal.NiceApprox (stdBump)
 
 def IsRapidPairable (f : Space → Space) : Prop :=
-  ∀ w : Space → ℝ, (∀ q : ℝ≥0∞, MemLp w q volume) → Integrable (fun y => w y * ‖f y‖)
+  ∀ w : Space → ℝ, (∀ q : ℝ≥0∞, q ≠ 0 → MemLp w q volume) → Integrable (fun y => w y * ‖f y‖)
 
 theorem pairable_two {f : Space → Space} (hf : MemLp f 2 volume) : IsRapidPairable f :=
-  fun _ hw => (hw 2).integrable_mul hf.norm
+  fun _ hw => (hw 2 two_ne_zero).integrable_mul hf.norm
 
 theorem pairable_six {f : Space → Space} (hf : MemLp f 6 volume) : IsRapidPairable f := by
   intro w hw
@@ -99,15 +99,15 @@ theorem pairable_six {f : Space → Space} (hf : MemLp f 6 volume) : IsRapidPair
       rw [ENNReal.ofReal_div_of_pos (by norm_num)]; simp
     rw [h6, ← ENNReal.ofReal_inv_of_pos (by norm_num), ← ENNReal.ofReal_add (by norm_num) (by norm_num)]
     norm_num
-  exact (hw (ENNReal.ofReal (6 / 5))).integrable_mul hf.norm
+  exact (hw (ENNReal.ofReal (6 / 5)) (by norm_num)).integrable_mul hf.norm
 
 theorem integrable_smul {f : Space → Space} (hd : IsRapidPairable f) (hm : AEStronglyMeasurable f volume)
-    {w : Space → ℝ} (hw : ∀ q : ℝ≥0∞, MemLp w q volume) : Integrable (fun y => w y • f y) :=
-  (hd _ fun q => (hw q).norm).mono' ((hw 1).aestronglyMeasurable.smul hm) (ae_of_all _ fun _ => (norm_smul _ _).le)
+    {w : Space → ℝ} (hw : ∀ q : ℝ≥0∞, q ≠ 0 → MemLp w q volume) : Integrable (fun y => w y • f y) :=
+  (hd _ fun q hq => (hw q hq).norm).mono' ((hw 1 one_ne_zero).aestronglyMeasurable.smul hm) (ae_of_all _ fun _ => (norm_smul _ _).le)
 
 theorem integrable_inner {f : Space → Space} (hd : IsRapidPairable f) (hm : AEStronglyMeasurable f volume)
     (Φ : 𝓢(Space, Space)) : Integrable (fun y => inner ℝ (f y) (Φ y)) := by
-  refine (hd (fun y => ‖Φ y‖) fun q => (Φ.memLp q).norm).mono'
+  refine (hd (fun y => ‖Φ y‖) fun q hq => (Φ.memLp q hq).norm).mono'
     (hm.inner Φ.continuous.aestronglyMeasurable) (ae_of_all _ fun y => ?_)
   rw [Real.norm_eq_abs, mul_comm]
   exact abs_real_inner_le_norm _ _
@@ -196,7 +196,7 @@ theorem weak_ext {f f' : Space → Space} {k : Fin 3} (hd : IsRapidPairable f)
       (fun n => ?_) ?_
     · exact (((contDiff_cut hψ _).continuous_fderiv (by simp)).clm_apply
         continuous_const).aestronglyMeasurable.smul hm
-    · exact hd _ fun q => ((∂_{unitVector k} ψ).memLp q).norm.add ((ψ.memLp q).norm.const_mul B)
+    · exact hd _ fun q hq => ((∂_{unitVector k} ψ).memLp q hq).norm.add ((ψ.memLp q hq).norm.const_mul B)
     · refine ae_of_all _ fun y => ?_
       rw [norm_smul]
       gcongr
@@ -209,7 +209,7 @@ theorem weak_ext {f f' : Space → Space} {k : Fin 3} (hd : IsRapidPairable f)
     refine tendsto_integral_of_dominated_convergence (fun y => ‖ψ y‖ * ‖f' y‖) (fun n => ?_) ?_
       (fun n => ?_) ?_
     · exact (contDiff_cut hψ _).continuous.aestronglyMeasurable.smul hm'
-    · exact hd' _ fun q => (ψ.memLp q).norm
+    · exact hd' _ fun q hq => (ψ.memLp q hq).norm
     · refine ae_of_all _ fun y => ?_
       rw [norm_smul]
       gcongr
@@ -241,9 +241,9 @@ theorem weak_vec {f f' : Space → Space} {k : Fin 3} (hd : IsRapidPairable f)
       (Φ.differentiableAt).hasFDerivAt).fderiv]
     simp [SchwartzMap.lineDerivOp_apply_eq_fderiv]
   have hL : ∀ i, Integrable (fun y => fderiv ℝ (ψ i : Space → ℝ) y (unitVector k) • f y) :=
-    fun i => integrable_smul hd hm fun q => (∂_{unitVector k} (ψ i)).memLp q volume
+    fun i => integrable_smul hd hm fun q hq => (∂_{unitVector k} (ψ i)).memLp q hq volume
   have hR : ∀ i, Integrable (fun y => ψ i y • f' y) :=
-    fun i => integrable_smul hd' hm' fun q => (ψ i).memLp q
+    fun i => integrable_smul hd' hm' fun q hq => (ψ i).memLp q hq
   calc ∫ y, inner ℝ (f y) ((∂_{unitVector k} Φ) y)
       = ∫ y, ∑ i, inner ℝ (unitVector i) (fderiv ℝ (ψ i : Space → ℝ) y (unitVector k) • f y) := by
         congr 1

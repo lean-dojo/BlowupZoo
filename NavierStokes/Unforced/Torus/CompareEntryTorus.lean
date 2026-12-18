@@ -191,7 +191,6 @@ theorem torusEntryFormula (hCh : TorusChainFormula) (hL : TorusLambdaFormula) (h
     refine Finset.sum_congr rfl fun l _ => ?_
     rw [pow_zero (θ⁻¹), one_smul, ite_eq_left rfl]
     refine intervalIntegral.integral_congr fun σ _ => ?_
-    simp only []
     have e : (1 : ℝ) - σ - 1 * (1 - (s : ℝ)) = s - σ := by ring
     simp only [pow_zero lam, one_rpow, one_smul]
     simp only [e]

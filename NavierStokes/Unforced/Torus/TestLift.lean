@@ -137,6 +137,7 @@ theorem toV_coe {f : Space → Space}
     ((toV f : Seq) : Lattice → Coef) = weightedCoef f := by
   unfold toV
   rw [dite_eq_left h]
+  rfl
 
 theorem toV_of_not {f : Space → Space}
     (h : ¬ ∃ hm : Memℓp (weightedCoef f) 2, (⟨weightedCoef f, hm⟩ : Seq) ∈ fieldSpace) :

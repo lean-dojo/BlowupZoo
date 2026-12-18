@@ -278,7 +278,7 @@ private theorem decay_le_power (c : Parameters) (n : ℕ) (ht : waitForPower c n
   have hmul := (div_le_iff₀ (hold_rate_pos c)).mp ht
   calc
     _ ≤ Real.exp ((n : ℝ) * Real.log c.lam) := Real.exp_le_exp.mpr (by nlinarith)
-    _ = _ := by rw [Real.exp_nat_mul, Real.exp_log c.lam_pos]
+    _ = _ := by rw [Real.exp_natCast_mul, Real.exp_log c.lam_pos]
 
 /-- With a long enough wait, the canonical `Qs` at the pulse start is within `19 λⁿ` of the
 equilibrium: it is within `19 e^{-(1-λ) wait}` by the hold error. -/
@@ -460,7 +460,7 @@ private theorem angular_hold (c : Parameters) (η : ℝ) {t : ℝ} (ht : 0 ≤ t
 private theorem weighted_angular_square_hold (c : Parameters) (η : ℝ) {t : ℝ} (ht : 0 ≤ t) :
     Real.exp t * angular c.P c.dropLength c.lam (c.holdStart + t, η) ^ 2 =
       angular c.P c.dropLength c.lam (c.holdStart, η) ^ 2 * Real.exp (-2 * c.lam * t) := by
-  rw [angular_hold c η ht, mul_pow, ← Real.exp_nat_mul]
+  rw [angular_hold c η ht, mul_pow, ← Real.exp_natCast_mul]
   have he : -2 * c.lam * t = t + 2 * (-(1 / 2 + c.lam) * t) := by ring
   rw [he, Real.exp_add]
   norm_num

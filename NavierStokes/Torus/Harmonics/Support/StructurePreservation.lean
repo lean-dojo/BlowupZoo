@@ -96,7 +96,7 @@ theorem zeroMode_addBlock {a b : CorrectionState.HarmonicBlock D}
     (ha : ZeroMode a) (hb : ZeroMode b) : ZeroMode (addBlock a b) := by
   intro n i
   change (a.velocity n i + b.velocity n i) 0 = 0
-  rw [AddMonoidAlgebra.coeff_add, Finsupp.add_apply, ha n i, hb n i, add_zero]
+  rw [AddMonoidAlgebra.coeff_add, _root_.add_apply, ha n i, hb n i, add_zero]
 
 omit [NormedAddCommGroup D] [NormedSpace ℝ D] in
 /-- Pressure has the same algebraic preservation without any derivative
@@ -106,6 +106,6 @@ theorem zeroPressure_addBlock {a b : CorrectionState.HarmonicBlock D}
     ∀ n, (addBlock a b).pressure n 0 = 0 := by
   intro n
   change (a.pressure n + b.pressure n) 0 = 0
-  rw [AddMonoidAlgebra.coeff_add, Finsupp.add_apply, ha n, hb n, add_zero]
+  rw [AddMonoidAlgebra.coeff_add, _root_.add_apply, ha n, hb n, add_zero]
 
 end NavierStokes.HarmonicStructurePreservation

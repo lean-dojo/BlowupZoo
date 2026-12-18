@@ -332,7 +332,7 @@ private theorem stretch_bound_extend_aux {a b : ℝ} (hab : a < b) {g : ℝ → 
   have hgEb : ∀ s, |gE s| ≤ Bg := by
     intro s
     simp only [hgE, IccExtend, Function.comp]
-    exact hBg _ (projIcc a b hab.le s).2
+    exact hBg _ (projIcc a b hab.le s).property
   set ρ : ℝ → ℝ := fun s ↦ max 0 (min 1 (min (1 + (s - a) / δ) (1 + (b - s) / δ))) with hρ
   have hρc : Continuous ρ := by simp only [hρ]; fun_prop
   have hρ01 : ∀ s, 0 ≤ ρ s ∧ ρ s ≤ 1 := fun s ↦

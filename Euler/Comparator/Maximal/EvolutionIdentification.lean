@@ -101,7 +101,7 @@ theorem evolution_field_eq_of_local_evolution
   have hcv (x : Space) : Continuous (fun r : ℝ ↦ v x (projIcc 0 S hS r)) := by
     have hc : Continuous (fun r : Icc (0 : ℝ) S ↦ v x r) :=
       h.velocity_smooth.continuousOn.comp_continuous
-        (continuous_const.prodMk continuous_subtype_val)
+        (continuous_const.prodMk continuous_subtypeVal)
         (fun r ↦ ⟨mem_univ x, r.property.1⟩)
     exact hc.comp continuous_projIcc
   have hs : IsClosed s := by

@@ -9,6 +9,7 @@ This file has been modified from its original form in fluid_lean
 module
 
 public import BoussinesqBlowup.Kit.Bootstrap
+import Mathlib.Analysis.Calculus.TangentCone.Prod
 import Mathlib.Algebra.Order.Floor.Extended
 import Mathlib.Algebra.Order.Floor.Semifield
 import Mathlib.Algebra.Order.Interval.Basic

@@ -41,7 +41,7 @@ attribute [local instance] compactInterval
 /-- The elapsed time `t ↦ t - τ` from `[τ, S]` to `[0, S - τ]`. -/
 @[expose] def elapsedTime (S τ : ℝ) : C(Icc τ S, Icc (0 : ℝ) (S-τ)) :=
   ⟨fun t ↦ ⟨(t:ℝ)-τ, sub_nonneg.mpr t.property.1, sub_le_sub_right t.property.2 τ⟩,
-    (continuous_subtype_val.sub continuous_const).subtype_mk _⟩
+    (continuous_subtypeVal.sub continuous_const).subtype_mk _⟩
 
 /-- Precomposition with the elapsed time, turning a path on `[0, S - τ]`
 into a path on `[τ, S]`. -/

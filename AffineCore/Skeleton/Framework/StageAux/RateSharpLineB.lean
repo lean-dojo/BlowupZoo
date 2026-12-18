@@ -524,42 +524,37 @@ private theorem OmSharp_eq (d : Leaves.LeafData) :
         (sigAt d.pd (d.j - 1)) ^ 2 * (BlendParentSharp.PhiSharp d.cG d.cB d.pd d.j) *
       (1 / (setupAt d.pd d.j).inp.Gam) := rfl
 
-/-- Line B in standing at `j ≥ 2`: the feedback difference cap at `OmSharp` and `PhiSharp`, divided
-by the sine of the lowest top tilt, is at most `kLogCoef frakSAt j`. -/
-theorem line_b_of_standing (d : Leaves.LeafData) (hst : Leaves.GenStanding d) (hj2 : 2 ≤ d.j) :
-    BlendReadings.feedbackDiffCapWith d.cG d.cB d.pd d.j
-        (BlendParentSharp.OmSharp d.cG d.cB d.pd d.j)
-        (BlendParentSharp.PhiSharp d.cG d.cB d.pd d.j) /
-        Real.sin (BlendReadings.phiTopLoBlend d.cG d.cB d.pd d.j) ≤
-      d.L.kLogCoef * (BlendTrackReadback.frakSAt d.pd d.j) := by
+/-- In standing at `j ≥ 2`, the sum over the older layers in the feedback difference cap at
+`PhiSharp` is at most `3 vthTopCap` times the older vorticity bound against the sums of `sigAt`
+and of `sigAt` times the older tilt sum. -/
+private theorem oldLayers_feedback_le (d : Leaves.LeafData) (hst : Leaves.GenStanding d)
+    (hj2 : 2 ≤ d.j) :
+    (∑ q : Fin (d.j + 1), if q < prevIdx d.j then
+        (BlendRates.omOldAbsB d.cB) * sigAt d.pd q
+            * ((BlendParentSharp.PhiSharp d.cG d.cB d.pd d.j)
+            + BlendRates.oldTiltSumB d.cB d.pd d.j q) *
+          ((BlendCaps.vthTopCap d.cG d.cB d.pd d.j) /
+              (Real.cos (BlendReadings.phiTopHiBlend d.cG d.cB d.pd d.j))
+              + BlendRates.oldTiltSumB d.cB d.pd d.j q
+              * (BlendCaps.vthTopCap d.cG d.cB d.pd d.j) /
+                ((Real.cos (BlendReadings.phiTopHiBlend d.cG d.cB d.pd d.j)) *
+                  Real.cos (BlendParentSharp.PhiSharp d.cG d.cB d.pd d.j)))
+        else 0) ≤
+      3 * (BlendCaps.vthTopCap d.cG d.cB d.pd d.j) * ((BlendRates.omOldAbsB d.cB) *
+          (BlendParentSharp.PhiSharp d.cG d.cB d.pd d.j) * (∑ q : Fin (d.j
+          + 1), if q < prevIdx d.j then sigAt d.pd q.val else 0) + (BlendRates.omOldAbsB d.cB)
+          * (∑ q : Fin (d.j + 1), if q < prevIdx d.j then
+        sigAt d.pd q.val * BlendRates.oldTiltSumB d.cB d.pd d.j q else 0)) := by
   obtain ⟨hω0, hω⟩ := omOldAbsB_le d hst
   obtain ⟨hε16, hs0, hsε, hVlo, hVhi⟩ := cap_window d hst
   obtain ⟨hsin, hcH⟩ := topTilt_window d hst
   obtain ⟨hΦ0, hΦ, hΦ8, hcΦ⟩ := PhiSharp_le d hst hj2
-  obtain ⟨hW0, hW⟩ := OmSharp_le d hst hj2
   rw [← PhiSharp_eq] at hΦ0 hΦ hΦ8 hcΦ
-  rw [← PhiSharp_eq, ← OmSharp_eq] at hW0 hW
-  have hB := sum_sig_prev_le d hst hj2
-  have hσppε := sig_pp_le_eps_sig d hst hj2
-  have hfrε := frakSAt_le_eps_s_sig d hst hj2
   have htiny := CW_Cvth_sq_eps_le d hst
-  have hdom := hst.hDom.kLogCoef_dom
   have hεs := hst.hεs
-  have hfr := frakSAt_pos d hst hj2
-  have hσ : 0 < (sigAt d.pd (d.j - 1))
-      := InitBSFactsBOfStanding.sigAt_prev_pos d hst.toSubStanding
-  have hs : 0 < (tiltScaleAt d.pd d.j) := by
-    rw [tiltScaleAt_eq_tiltAlong]; exact (tilt_window d hst (d.j + 1) (by omega) le_rfl).1
   have hCW : 1 ≤ d.W.CW := by have := hst.hW.CW_gt; have := hst.hW.vbar_gt; linarith
   have hCv := hst.hW.Cvth_gt
   have hV0 : 0 ≤ (BlendCaps.vthTopCap d.cG d.cB d.pd d.j) := hs0.trans hVlo
-  have hB0 : 0 ≤ (∑ q : Fin (d.j + 1), if q < prevIdx d.j then sigAt d.pd q.val else 0) := by
-    refine Finset.sum_nonneg fun q _ ↦ ?_
-    split_ifs with hq
-    · rw [Construction.StageAnalysis.RecoverBCompactSchedAux.rbcs_sigAt_eq]; exact
-        (hst.hH.sigma_pos _ (by
-        omega)).le
-    · exact le_rfl
   have hcH0 : 0 < (Real.cos (BlendReadings.phiTopHiBlend d.cG d.cB d.pd d.j)) := by linarith
   have hcΦ0 : 0 < Real.cos (BlendParentSharp.PhiSharp d.cG d.cB d.pd d.j) := by linarith
   have hCWCvε : d.W.CW * d.W.Cvth * d.epsS ≤ 1 / 65536 := by
@@ -612,49 +607,76 @@ theorem line_b_of_standing (d : Leaves.LeafData) (hst : Leaves.GenStanding d) (h
         linarith
       linarith
     linarith
-  have hsum : (∑ q : Fin (d.j + 1), if q < prevIdx d.j then
+  have hrhs : 3 * (BlendCaps.vthTopCap d.cG d.cB d.pd d.j) * ((BlendRates.omOldAbsB d.cB) *
+      (BlendParentSharp.PhiSharp d.cG d.cB d.pd d.j) * (∑ q : Fin (d.j
+      + 1), if q < prevIdx d.j then sigAt d.pd q.val else 0) + (BlendRates.omOldAbsB d.cB)
+      * (∑ q : Fin (d.j + 1), if q < prevIdx d.j then
+      sigAt d.pd q.val * BlendRates.oldTiltSumB d.cB d.pd d.j q else 0)) =
+      ∑ q : Fin (d.j + 1), if q < prevIdx d.j then
         (BlendRates.omOldAbsB d.cB) * sigAt d.pd q
             * ((BlendParentSharp.PhiSharp d.cG d.cB d.pd d.j)
-            + BlendRates.oldTiltSumB d.cB d.pd d.j q) *
-          ((BlendCaps.vthTopCap d.cG d.cB d.pd d.j) /
-              (Real.cos (BlendReadings.phiTopHiBlend d.cG d.cB d.pd d.j))
-              + BlendRates.oldTiltSumB d.cB d.pd d.j q
-              * (BlendCaps.vthTopCap d.cG d.cB d.pd d.j) /
-                ((Real.cos (BlendReadings.phiTopHiBlend d.cG d.cB d.pd d.j)) *
-                  Real.cos (BlendParentSharp.PhiSharp d.cG d.cB d.pd d.j)))
-        else 0) ≤
-      3 * (BlendCaps.vthTopCap d.cG d.cB d.pd d.j) * ((BlendRates.omOldAbsB d.cB) *
-          (BlendParentSharp.PhiSharp d.cG d.cB d.pd d.j) * (∑ q : Fin (d.j
-          + 1), if q < prevIdx d.j then sigAt d.pd q.val else 0) + (BlendRates.omOldAbsB d.cB)
-          * (∑ q : Fin (d.j + 1), if q < prevIdx d.j then
-        sigAt d.pd q.val * BlendRates.oldTiltSumB d.cB d.pd d.j q else 0)) := by
-    have hrhs : 3 * (BlendCaps.vthTopCap d.cG d.cB d.pd d.j) * ((BlendRates.omOldAbsB d.cB) *
-        (BlendParentSharp.PhiSharp d.cG d.cB d.pd d.j) * (∑ q : Fin (d.j
-        + 1), if q < prevIdx d.j then sigAt d.pd q.val else 0) + (BlendRates.omOldAbsB d.cB)
-        * (∑ q : Fin (d.j + 1), if q < prevIdx d.j then
-        sigAt d.pd q.val * BlendRates.oldTiltSumB d.cB d.pd d.j q else 0)) =
-        ∑ q : Fin (d.j + 1), if q < prevIdx d.j then
-          (BlendRates.omOldAbsB d.cB) * sigAt d.pd q
-              * ((BlendParentSharp.PhiSharp d.cG d.cB d.pd d.j)
-              + BlendRates.oldTiltSumB d.cB d.pd d.j q) * (3
-              * (BlendCaps.vthTopCap d.cG d.cB d.pd d.j)) else 0 := by
-      rw [Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib, Finset.mul_sum]
-      refine Finset.sum_congr rfl fun q _ ↦ ?_
-      by_cases hq : q < prevIdx d.j
-      · rw [ite_eq_left hq, ite_eq_left hq, ite_eq_left hq]; ring
-      · rw [ite_eq_right hq, ite_eq_right hq, ite_eq_right hq]; ring
-    rw [hrhs]
-    refine Finset.sum_le_sum fun q _ ↦ ?_
+            + BlendRates.oldTiltSumB d.cB d.pd d.j q) * (3
+            * (BlendCaps.vthTopCap d.cG d.cB d.pd d.j)) else 0 := by
+    rw [Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib, Finset.mul_sum]
+    refine Finset.sum_congr rfl fun q _ ↦ ?_
     by_cases hq : q < prevIdx d.j
-    · rw [ite_eq_left hq, ite_eq_left hq]
-      have hσq : 0 ≤ sigAt d.pd q := by
-        rw [Construction.StageAnalysis.RecoverBCompactSchedAux.rbcs_sigAt_eq];
-            exact (hst.hH.sigma_pos _ (by
-          omega)).le
-      have hT0 := (oldTiltSumB_le d hst q (by
-        have := Fin.lt_def.1 hq; simp [prevIdx] at this; omega)).1
-      exact mul_le_mul_of_nonneg_left (hbr q hq) (by positivity)
-    · rw [ite_eq_right hq, ite_eq_right hq]
+    · rw [ite_eq_left hq, ite_eq_left hq, ite_eq_left hq]; ring
+    · rw [ite_eq_right hq, ite_eq_right hq, ite_eq_right hq]; ring
+  rw [hrhs]
+  refine Finset.sum_le_sum fun q _ ↦ ?_
+  by_cases hq : q < prevIdx d.j
+  · rw [ite_eq_left hq, ite_eq_left hq]
+    have hσq : 0 ≤ sigAt d.pd q := by
+      rw [Construction.StageAnalysis.RecoverBCompactSchedAux.rbcs_sigAt_eq];
+          exact (hst.hH.sigma_pos _ (by
+        omega)).le
+    have hT0 := (oldTiltSumB_le d hst q (by
+      have := Fin.lt_def.1 hq; simp [prevIdx] at this; omega)).1
+    exact mul_le_mul_of_nonneg_left (hbr q hq) (by positivity)
+  · rw [ite_eq_right hq, ite_eq_right hq]
+
+/-- Line B in standing at `j ≥ 2`: the feedback difference cap at `OmSharp` and `PhiSharp`, divided
+by the sine of the lowest top tilt, is at most `kLogCoef frakSAt j`. -/
+theorem line_b_of_standing (d : Leaves.LeafData) (hst : Leaves.GenStanding d) (hj2 : 2 ≤ d.j) :
+    BlendReadings.feedbackDiffCapWith d.cG d.cB d.pd d.j
+        (BlendParentSharp.OmSharp d.cG d.cB d.pd d.j)
+        (BlendParentSharp.PhiSharp d.cG d.cB d.pd d.j) /
+        Real.sin (BlendReadings.phiTopLoBlend d.cG d.cB d.pd d.j) ≤
+      d.L.kLogCoef * (BlendTrackReadback.frakSAt d.pd d.j) := by
+  obtain ⟨hω0, hω⟩ := omOldAbsB_le d hst
+  obtain ⟨hε16, hs0, hsε, hVlo, hVhi⟩ := cap_window d hst
+  obtain ⟨hsin, hcH⟩ := topTilt_window d hst
+  obtain ⟨hΦ0, hΦ, hΦ8, hcΦ⟩ := PhiSharp_le d hst hj2
+  obtain ⟨hW0, hW⟩ := OmSharp_le d hst hj2
+  rw [← PhiSharp_eq] at hΦ0 hΦ hΦ8 hcΦ
+  rw [← PhiSharp_eq, ← OmSharp_eq] at hW0 hW
+  have hB := sum_sig_prev_le d hst hj2
+  have hσppε := sig_pp_le_eps_sig d hst hj2
+  have hfrε := frakSAt_le_eps_s_sig d hst hj2
+  have htiny := CW_Cvth_sq_eps_le d hst
+  have hdom := hst.hDom.kLogCoef_dom
+  have hεs := hst.hεs
+  have hfr := frakSAt_pos d hst hj2
+  have hσ : 0 < (sigAt d.pd (d.j - 1))
+      := InitBSFactsBOfStanding.sigAt_prev_pos d hst.toSubStanding
+  have hs : 0 < (tiltScaleAt d.pd d.j) := by
+    rw [tiltScaleAt_eq_tiltAlong]; exact (tilt_window d hst (d.j + 1) (by omega) le_rfl).1
+  have hCW : 1 ≤ d.W.CW := by have := hst.hW.CW_gt; have := hst.hW.vbar_gt; linarith
+  have hCv := hst.hW.Cvth_gt
+  have hV0 : 0 ≤ (BlendCaps.vthTopCap d.cG d.cB d.pd d.j) := hs0.trans hVlo
+  have hB0 : 0 ≤ (∑ q : Fin (d.j + 1), if q < prevIdx d.j then sigAt d.pd q.val else 0) := by
+    refine Finset.sum_nonneg fun q _ ↦ ?_
+    split_ifs with hq
+    · rw [Construction.StageAnalysis.RecoverBCompactSchedAux.rbcs_sigAt_eq]; exact
+        (hst.hH.sigma_pos _ (by
+        omega)).le
+    · exact le_rfl
+  have hcH0 : 0 < (Real.cos (BlendReadings.phiTopHiBlend d.cG d.cB d.pd d.j)) := by linarith
+  have hCWCvε : d.W.CW * d.W.Cvth * d.epsS ≤ 1 / 65536 := by
+    have hc2 : d.W.Cvth ≤ d.W.Cvth ^ 2 := by nlinarith
+    have : d.W.CW * d.W.Cvth ≤ d.W.CW * d.W.Cvth ^ 2 := mul_le_mul_of_nonneg_left hc2 (by linarith)
+    nlinarith
+  have hsum := oldLayers_feedback_le d hst hj2
   have hP1 : 3 * (BlendCaps.vthTopCap d.cG d.cB d.pd d.j) * ((BlendRates.omOldAbsB d.cB) *
       (BlendParentSharp.PhiSharp d.cG d.cB d.pd d.j) * (∑ q : Fin (d.j
       + 1), if q < prevIdx d.j then sigAt d.pd q.val else 0)) ≤ 1910 * d.W.CW * d.W.Cvth

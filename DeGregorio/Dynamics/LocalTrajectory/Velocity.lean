@@ -53,7 +53,7 @@ private theorem IsHkFrozenOutput.exists_normalized_velocity_second_derivative
     fun x τ ↦ d (n.data.spatialScale τ * x) (n.data.physicalTime τ)
   refine ⟨D, hd.comp
     (((n.continuous_spatialScale.comp continuous_snd).mul continuous_fst).prodMk
-      (continuous_subtype_val.comp (n.continuous_physicalTime.comp continuous_snd))),
+      (continuous_subtypeVal.comp (n.continuous_physicalTime.comp continuous_snd))),
     ?_, fun x τ ↦ hbound _ _⟩
   intro x τ
   have heq :

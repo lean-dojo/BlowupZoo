@@ -496,7 +496,7 @@ private theorem cnorm_transport_term_le_ring (g : RingGeom) (Kop : (R2 → ℝ) 
           linarith
       _ ≤ p.N ^ (4 * β) * p.N ^ (-2 - 4 * p.β) := mul_le_mul_of_nonneg_right habs (by positivity)
       _ = p.N ^ (-(2 : ℝ)) := by rw [← Real.rpow_add hNpos, hp]; congr 1; ring
-  have hCv0 : (0 : ℝ) ≤ Cv := Cv.2
+  have hCv0 : (0 : ℝ) ≤ Cv := Cv.val_nonneg
   constructor
   · refine hθ.trans (ENNReal.ofReal_le_ofReal (hX.trans ?_))
     have : 0 ≤ (3 * A + 4 * ((Cv : ℝ) + 1) * (A + A')) * Y := by positivity

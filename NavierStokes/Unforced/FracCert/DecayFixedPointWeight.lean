@@ -72,7 +72,7 @@ open Breakdown.Freq Breakdown.SmoothFlow Breakdown.SteadyCert
 namespace DecayWeightInternal
 
 def gradOf (U : X) (y : Space) : Space →L[ℝ] Space :=
-  ∑ j : Fin 3, ContinuousLinearMap.smulRightL ℝ Space Space (EuclideanSpace.proj (𝕜 := ℝ) j)
+  ∑ j : Fin 3, ContinuousLinearMap.smulRightL ℝ ℝ ℝ Space Space (EuclideanSpace.proj (𝕜 := ℝ) j)
     ((partialX j U : Space → Space) y)
 
 theorem gradOf_apply (U : X) (y : Space) (j : Fin 3) :

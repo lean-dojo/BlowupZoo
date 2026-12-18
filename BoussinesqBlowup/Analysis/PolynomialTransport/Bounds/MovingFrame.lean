@@ -86,7 +86,7 @@ theorem jet_linForm (l : ℕ) (θ : ℝ^2) (i j : ℕ) :
 theorem abs_vjet_le_jetNorm (k : ℕ) (v : ℝ^2 → ℝ^2) (m : Fin 2) (p q : ℕ) (h : p + q ≤ k) :
     |vjet v m p q| ≤ jetNorm k v := by
   unfold jetNorm
-  exact le_ciSup (f := fun mij : Fin 2 × Idx k ↦ |vjet v mij.1 mij.2.1.1 mij.2.1.2|)
+  exact le_ciSup (f := fun mij : Fin 2 × Idx k ↦ |vjet v mij.1 mij.2.val.1 mij.2.val.2|)
     (Set.finite_range _).bddAbove ⟨m, ⟨(⟨p, by omega⟩, ⟨q, by omega⟩), h⟩⟩
 
 /-- When the velocity and its gradient vanish at the origin on `[t, T]` and the data at `T` is the
@@ -307,8 +307,8 @@ theorem LA8 (l l' : ℕ) (H : Poly l') (Am : Matrix (Fin 2) (Fin 2) ℝ) :
     taylorTrunc l (fun x ↦ Poly.eval H (linMap Am x)) = fun x ↦
       taylorTrunc l (Poly.eval H) (linMap Am x) := by
   have he : Poly.eval H = fun y ↦ ∑ ij : Idx l',
-      (H ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))) *
-        monom ij.1.1 ij.1.2 y := by
+      (H ij / ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ))) *
+        monom ij.val.1 ij.val.2 y := by
     funext y; unfold Poly.eval monom
     exact Finset.sum_congr rfl fun _ _ ↦ by ring
   have hmon : ∀ (i j : ℕ) (x : ℝ^2), monom i j (linMap Am x) =
@@ -349,22 +349,24 @@ theorem LA8 (l l' : ℕ) (H : Poly l') (Am : Matrix (Fin 2) (Fin 2) ℝ) :
     funext x
     simp only [he']
   have hR : taylorTrunc l (Poly.eval H) = fun y ↦ ∑ ij : Idx l',
-      if (ij.1.1 : ℕ) + ij.1.2 ≤ l then
-        (H ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))) *
-            monom ij.1.1 ij.1.2 y else 0 := by
+      if (ij.val.1 : ℕ) + ij.val.2 ≤ l then
+        (H ij / ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ))) *
+            monom ij.val.1 ij.val.2 y else 0 := by
     rw [he, LA8_aux1 l Finset.univ
-      (fun (ij : Idx l') y ↦ (H ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))) *
-        monom ij.1.1 ij.1.2 y)
+      (fun (ij : Idx l') y ↦ (H ij / ((Nat.factorial ij.val.1 : ℝ) *
+        (Nat.factorial ij.val.2 : ℝ))) *
+        monom ij.val.1 ij.val.2 y)
       (fun _ _ ↦ const_mul_monom_contDiff _ _ _)]
     funext y
     simp only [LA8_aux2]
   have hcomp : (fun x ↦ Poly.eval H (linMap Am x)) = fun x ↦ ∑ ij : Idx l',
-      (H ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))) * monom ij.1.1 ij.1.2
+      (H ij / ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ))) *
+        monom ij.val.1 ij.val.2
         (linMap Am x) := by
     grind
   rw [hcomp, LA8_aux1 l Finset.univ
-    (fun (ij : Idx l') x ↦ (H ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))) *
-      monom ij.1.1 ij.1.2 (linMap Am x))
+    (fun (ij : Idx l') x ↦ (H ij / ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ))) *
+      monom ij.val.1 ij.val.2 (linMap Am x))
     (fun ij _ ↦ hsm _ _ _)]
   funext x
   rw [hR]
@@ -393,9 +395,9 @@ theorem hasDerivWithinAt_eval_linMap (k l : ℕ) (u : ℝ → ℝ^2 → ℝ^2) (
       (uIcc t T) s :=
     fun ij ↦ hasDerivWithinAt_pi.mp (hG s hs) ij
   have hf : (fun r ↦ (G r).eval (linMap (Φ r) x)) = fun r ↦ ∑ ij : Idx l,
-      G r ij * (Φ r 0 0 * x 0 + Φ r 0 1 * x 1) ^ (ij.1.1 : ℕ) *
-        (Φ r 1 0 * x 0 + Φ r 1 1 * x 1) ^ (ij.1.2 : ℕ) /
-        ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ)) := by rfl
+      G r ij * (Φ r 0 0 * x 0 + Φ r 0 1 * x 1) ^ (ij.val.1 : ℕ) *
+        (Φ r 1 0 * x 0 + Φ r 1 1 * x 1) ^ (ij.val.2 : ℕ) /
+        ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ)) := by rfl
   rw [hf]
   refine (HasDerivWithinAt.fun_sum fun ij _ ↦
     ((((hGd ij).fun_mul ((hy 0).fun_pow _)).fun_mul ((hy 1).fun_pow _)).div_const _)).congr_deriv ?_
@@ -404,18 +406,18 @@ theorem hasDerivWithinAt_eval_linMap (k l : ℕ) (u : ℝ → ℝ^2 → ℝ^2) (
   have hevneg : ∀ (P : Poly l) (y : ℝ^2), Poly.eval (-P) y = -Poly.eval P y := by
     intro P y; simp only [Poly.eval, Pi.neg_apply, neg_mul, neg_div, Finset.sum_neg_distrib]
   have he : ∀ P : Poly l, Poly.eval P = fun y ↦ ∑ ij : Idx l,
-      (P ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))) *
-        monom ij.1.1 ij.1.2 y := by
+      (P ij / ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ))) *
+        monom ij.val.1 ij.val.2 y := by
     intro P; funext y; unfold Poly.eval monom
     exact Finset.sum_congr rfl fun _ _ ↦ by ring
   have hd0 : ∂[0] (G s).eval = fun y ↦ ∑ ij : Idx l,
-      (G s ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))) *
-        (((ij.1.1 : ℕ) : ℝ) * monom (ij.1.1 - 1) ij.1.2 y) := by
+      (G s ij / ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ))) *
+        (((ij.val.1 : ℕ) : ℝ) * monom (ij.val.1 - 1) ij.val.2 y) := by
     rw [he, partialDeriv_finset_sum _ _ (fun _ _ ↦ (monom_differentiable _ _).const_mul _)]
     funext y; simp only [partialDeriv_const_mul, partialDeriv_zero_monom]
   have hd1 : ∂[1] (G s).eval = fun y ↦ ∑ ij : Idx l,
-      (G s ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))) *
-        (((ij.1.2 : ℕ) : ℝ) * monom ij.1.1 (ij.1.2 - 1) y) := by
+      (G s ij / ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ))) *
+        (((ij.val.2 : ℕ) : ℝ) * monom ij.val.1 (ij.val.2 - 1) y) := by
     rw [he, partialDeriv_finset_sum _ _ (fun _ _ ↦ (monom_differentiable _ _).const_mul _)]
     funext y; simp only [partialDeriv_const_mul, partialDeriv_one_monom]
   have hP1 : ∀ m : Fin 2, taylorTruncVec 1 (u s) (linMap (Φ s) x) m =
@@ -517,7 +519,7 @@ theorem contDiff_eval_linMap {l' : ℕ} (H : Poly l') (A : Matrix (Fin 2) (Fin 2
 private theorem L3_7_b_aux4 (l : ℕ) (F : ℝ^2 → ℝ) : jet l (taylorTrunc l F) = jet l F := by
   funext ij
   simp only [jet]
-  rw [D3_1_jet, ite_eq_left ij.2]
+  rw [D3_1_jet, ite_eq_left ij.property]
 
 /-- The jet of order `l` of `(T_l H) ∘ A` is that of `H ∘ A`, for a polynomial function `H`. -/
 theorem jet_taylorTrunc_comp_linMap (l l' : ℕ) (H : Poly l') (A : Matrix (Fin 2) (Fin 2) ℝ) :
@@ -574,31 +576,33 @@ theorem taylorTrunc_advect_poly (k' l : ℕ) (v : ℝ^2 → ℝ^2) (G : Poly l) 
       taylorTrunc k' (fun y ↦ v y m) y := by
     intro y m; fin_cases m <;> simp [taylorTruncVec]
   have he : Poly.eval G = fun y ↦
-      ∑ ij : Idx l, (G ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))) *
-      monom ij.1.1 ij.1.2 y := by
+      ∑ ij : Idx l, (G ij / ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ))) *
+      monom ij.val.1 ij.val.2 y := by
     funext y; unfold Poly.eval monom
     exact Finset.sum_congr rfl fun _ _ ↦ by ring
   have hd0 : ∂[0] (Poly.eval G) = fun y ↦ ∑ ij : Idx l,
-      (G ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))) *
-        (((ij.1.1 : ℕ) : ℝ) * monom ((ij.1.1 : ℕ) - 1) ij.1.2 y) := by
+      (G ij / ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ))) *
+        (((ij.val.1 : ℕ) : ℝ) * monom ((ij.val.1 : ℕ) - 1) ij.val.2 y) := by
     rw [he, partialDeriv_finset_sum _ _ (fun _ _ ↦ (monom_differentiable _ _).const_mul _)]
     funext y; simp only [partialDeriv_const_mul, partialDeriv_zero_monom]
   have hd1 : ∂[1] (Poly.eval G) = fun y ↦ ∑ ij : Idx l,
-      (G ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))) *
-        (((ij.1.2 : ℕ) : ℝ) * monom ij.1.1 ((ij.1.2 : ℕ) - 1) y) := by
+      (G ij / ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ))) *
+        (((ij.val.2 : ℕ) : ℝ) * monom ij.val.1 ((ij.val.2 : ℕ) - 1) y) := by
     rw [he, partialDeriv_finset_sum _ _ (fun _ _ ↦ (monom_differentiable _ _).const_mul _)]
     funext y; simp only [partialDeriv_const_mul, partialDeriv_one_monom]
   have hA : advect (taylorTruncVec k' v) (Poly.eval G) = fun y ↦
       (∑ a ∈ Finset.range (k' + 1), ∑ b ∈ Finset.range (a + 1), ∑ ij : Idx l,
         (mixedPartial b (a - b) (fun y ↦ v y 0) 0 /
           ((Nat.factorial b : ℝ) * (Nat.factorial (a - b) : ℝ)) *
-          (G ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))) * ((ij.1.1 : ℕ) : ℝ)) *
-            monom (b + ((ij.1.1 : ℕ) - 1)) (a - b + (ij.1.2 : ℕ)) y) +
+          (G ij / ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ))) *
+            ((ij.val.1 : ℕ) : ℝ)) *
+            monom (b + ((ij.val.1 : ℕ) - 1)) (a - b + (ij.val.2 : ℕ)) y) +
       (∑ a ∈ Finset.range (k' + 1), ∑ b ∈ Finset.range (a + 1), ∑ ij : Idx l,
         (mixedPartial b (a - b) (fun y ↦ v y 1) 0 /
           ((Nat.factorial b : ℝ) * (Nat.factorial (a - b) : ℝ)) *
-          (G ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))) * ((ij.1.2 : ℕ) : ℝ)) *
-            monom (b + (ij.1.1 : ℕ)) (a - b + ((ij.1.2 : ℕ) - 1)) y) := by
+          (G ij / ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ))) *
+            ((ij.val.2 : ℕ) : ℝ)) *
+            monom (b + (ij.val.1 : ℕ)) (a - b + ((ij.val.2 : ℕ) - 1)) y) := by
     funext y
     simp only [advect, hTV, taylorTrunc_eq_sum_monom, hd0, hd1]
     simp only [Finset.sum_mul]
@@ -614,36 +618,44 @@ theorem taylorTrunc_advect_poly (k' l : ℕ) (v : ℝ^2 → ℝ^2) (G : Poly l) 
       ∑ b ∈ Finset.range (a + 1), ∑ ij : Idx l,
         (mixedPartial b (a - b) (fun y ↦ v y 0) 0 /
           ((Nat.factorial b : ℝ) * (Nat.factorial (a - b) : ℝ)) *
-          (G ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))) * ((ij.1.1 : ℕ) : ℝ)) *
-            monom (b + ((ij.1.1 : ℕ) - 1)) (a - b + (ij.1.2 : ℕ)) y) = fun y ↦
+          (G ij / ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ))) *
+            ((ij.val.1 : ℕ) : ℝ)) *
+            monom (b + ((ij.val.1 : ℕ) - 1)) (a - b + (ij.val.2 : ℕ)) y) = fun y ↦
             ∑ a ∈ Finset.range (k' + 1), ∑ b ∈ Finset.range (a + 1), ∑ ij : Idx l,
         (mixedPartial b (a - b) (fun y ↦ v y 0) 0 /
           ((Nat.factorial b : ℝ) * (Nat.factorial (a - b) : ℝ)) *
-          (G ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))) * ((ij.1.1 : ℕ) : ℝ)) *
-            monom (b + ((ij.1.1 : ℕ) - 1)) (a - b + (ij.1.2 : ℕ)) y :=
+          (G ij / ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ))) *
+            ((ij.val.1 : ℕ) : ℝ)) *
+            monom (b + ((ij.val.1 : ℕ) - 1)) (a - b + (ij.val.2 : ℕ)) y :=
     L3_7_b_aux7 (k' + l) k' Finset.univ
       (fun a b (ij : Idx l) ↦ mixedPartial b (a - b) (fun y ↦ v y 0) 0 /
         ((Nat.factorial b : ℝ) * (Nat.factorial (a - b) : ℝ)) *
-        (G ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))) * ((ij.1.1 : ℕ) : ℝ))
-      (fun a b (ij : Idx l) ↦ b + ((ij.1.1 : ℕ) - 1)) (fun a b (ij : Idx l) ↦ a - b + (ij.1.2 : ℕ))
-      (by intro a ha b hb ij _; simp only [Finset.mem_range] at ha hb; have := ij.2; omega)
+        (G ij / ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ))) *
+          ((ij.val.1 : ℕ) : ℝ))
+      (fun a b (ij : Idx l) ↦ b + ((ij.val.1 : ℕ) - 1)) (fun a b (ij : Idx l) ↦ a - b +
+        (ij.val.2 : ℕ))
+      (by intro a ha b hb ij _; simp only [Finset.mem_range] at ha hb; have := ij.property; omega)
   have h7b : taylorTrunc (k' + l) (fun y ↦ ∑ a ∈ Finset.range (k' + 1),
       ∑ b ∈ Finset.range (a + 1), ∑ ij : Idx l,
         (mixedPartial b (a - b) (fun y ↦ v y 1) 0 /
           ((Nat.factorial b : ℝ) * (Nat.factorial (a - b) : ℝ)) *
-          (G ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))) * ((ij.1.2 : ℕ) : ℝ)) *
-            monom (b + (ij.1.1 : ℕ)) (a - b + ((ij.1.2 : ℕ) - 1)) y) = fun y ↦
+          (G ij / ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ))) *
+            ((ij.val.2 : ℕ) : ℝ)) *
+            monom (b + (ij.val.1 : ℕ)) (a - b + ((ij.val.2 : ℕ) - 1)) y) = fun y ↦
             ∑ a ∈ Finset.range (k' + 1), ∑ b ∈ Finset.range (a + 1), ∑ ij : Idx l,
         (mixedPartial b (a - b) (fun y ↦ v y 1) 0 /
           ((Nat.factorial b : ℝ) * (Nat.factorial (a - b) : ℝ)) *
-          (G ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))) * ((ij.1.2 : ℕ) : ℝ)) *
-            monom (b + (ij.1.1 : ℕ)) (a - b + ((ij.1.2 : ℕ) - 1)) y :=
+          (G ij / ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ))) *
+            ((ij.val.2 : ℕ) : ℝ)) *
+            monom (b + (ij.val.1 : ℕ)) (a - b + ((ij.val.2 : ℕ) - 1)) y :=
     L3_7_b_aux7 (k' + l) k' Finset.univ
       (fun a b (ij : Idx l) ↦ mixedPartial b (a - b) (fun y ↦ v y 1) 0 /
         ((Nat.factorial b : ℝ) * (Nat.factorial (a - b) : ℝ)) *
-        (G ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))) * ((ij.1.2 : ℕ) : ℝ))
-      (fun _ b (ij : Idx l) ↦ b + (ij.1.1 : ℕ)) (fun a b (ij : Idx l) ↦ a - b + ((ij.1.2 : ℕ) - 1))
-      (by intro a ha b hb ij _; simp only [Finset.mem_range] at ha hb; have := ij.2; omega)
+        (G ij / ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ))) *
+          ((ij.val.2 : ℕ) : ℝ))
+      (fun _ b (ij : Idx l) ↦ b + (ij.val.1 : ℕ)) (fun a b (ij : Idx l) ↦ a - b +
+        ((ij.val.2 : ℕ) - 1))
+      (by intro a ha b hb ij _; simp only [Finset.mem_range] at ha hb; have := ij.property; omega)
   rw [hA, L3_7_b3_aux2 _ _ _
     (ContDiff.sum fun a _ ↦ ContDiff.sum fun b _ ↦ ContDiff.sum fun ij _ ↦
       const_mul_monom_contDiff _ _ _)
@@ -659,6 +671,148 @@ theorem taylorTrunc_taylorTrunc_comp_linMap (k k' : ℕ) (g : ℝ^2 → ℝ)
   rw [show taylorTrunc k' g = Poly.eval (jet k' g) from (D3_1_eval_jet k' g).symm,
       LA8, D3_1_eval_jet,
     D3_1_min]
+
+/-- The polynomial `G r` composed with the linear map `Φ r`, expanded by the binomial theorem
+into monomials, a step of `conjJet_solvesTrunc`. -/
+private theorem conjJet_solvesTrunc_auxE (l : ℕ) (G : ℝ → Poly l)
+    (Φ : ℝ → Matrix (Fin 2) (Fin 2) ℝ) (r : ℝ) (x : ℝ^2) :
+    (G r).eval (linMap (Φ r) x) =
+      ∑ ij : Idx l, ∑ a ∈ Finset.range ((ij.val.1 : ℕ) + 1), ∑ b ∈ Finset.range
+        ((ij.val.2 : ℕ) + 1),
+        ((G r ij / ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ))) *
+          (Φ r 0 0 ^ a * Φ r 0 1 ^ ((ij.val.1 : ℕ) - a) * ((ij.val.1 : ℕ).choose a : ℝ)) *
+          (Φ r 1 0 ^ b * Φ r 1 1 ^ ((ij.val.2 : ℕ) - b) * ((ij.val.2 : ℕ).choose b : ℝ))) *
+        monom (a + b) ((ij.val.1 : ℕ) - a + ((ij.val.2 : ℕ) - b)) x := by
+  have he' : ∀ (P : Poly l) (y : ℝ^2), Poly.eval P y = ∑ ij : Idx l,
+      (P ij / ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ))) *
+      monom ij.val.1 ij.val.2 y := by
+    intro P y; unfold Poly.eval monom
+    exact Finset.sum_congr rfl fun _ _ ↦ by ring
+  have hmon : ∀ (Am : Matrix (Fin 2) (Fin 2) ℝ) (i j : ℕ) (x : ℝ^2), monom i j (linMap Am x) =
+      (Am 0 0 * x 0 + Am 0 1 * x 1) ^ i * (Am 1 0 * x 0 + Am 1 1 * x 1) ^ j := by
+    intro Am i j x; simp [monom, linMap]
+  rw [he' (G r)]
+  refine Finset.sum_congr rfl fun ij _ ↦ ?_
+  rw [hmon, add_pow, add_pow, Finset.sum_mul_sum, Finset.mul_sum]
+  refine Finset.sum_congr rfl fun a _ ↦ ?_
+  rw [Finset.mul_sum]
+  refine Finset.sum_congr rfl fun b _ ↦ ?_
+  simp only [monom]; ring
+
+/-- The conjugated jet as a sum of coefficients times jets of monomials, a step of
+`conjJet_solvesTrunc`. -/
+private theorem conjJet_solvesTrunc_auxF (l : ℕ) (G : ℝ → Poly l)
+    (Φ : ℝ → Matrix (Fin 2) (Fin 2) ℝ) (r : ℝ) :
+    conjJet l G Φ r =
+      ∑ ij : Idx l, ∑ a ∈ Finset.range ((ij.val.1 : ℕ) + 1), ∑ b ∈ Finset.range
+        ((ij.val.2 : ℕ) + 1),
+        ((G r ij / ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ))) *
+          (Φ r 0 0 ^ a * Φ r 0 1 ^ ((ij.val.1 : ℕ) - a) * ((ij.val.1 : ℕ).choose a : ℝ)) *
+          (Φ r 1 0 ^ b * Φ r 1 1 ^ ((ij.val.2 : ℕ) - b) * ((ij.val.2 : ℕ).choose b : ℝ))) •
+        jet l (monom (a + b) ((ij.val.1 : ℕ) - a + ((ij.val.2 : ℕ) - b))) := by
+  unfold conjJet
+  rw [show (fun x ↦ (G r).eval (linMap (Φ r) x)) = fun x ↦
+      ∑ ij : Idx l, ∑ a ∈ Finset.range ((ij.val.1 : ℕ) + 1), ∑ b ∈ Finset.range
+        ((ij.val.2 : ℕ) + 1),
+      ((G r ij / ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ))) *
+        (Φ r 0 0 ^ a * Φ r 0 1 ^ ((ij.val.1 : ℕ) - a) * ((ij.val.1 : ℕ).choose a : ℝ)) *
+        (Φ r 1 0 ^ b * Φ r 1 1 ^ ((ij.val.2 : ℕ) - b) * ((ij.val.2 : ℕ).choose b : ℝ))) *
+      monom (a + b) ((ij.val.1 : ℕ) - a + ((ij.val.2 : ℕ) - b)) x
+    from funext (conjJet_solvesTrunc_auxE l G Φ r)]
+  exact jet_sum_monom l Finset.univ (fun ij : Idx l ↦ Finset.range ((ij.val.1 : ℕ) + 1))
+    (fun ij : Idx l ↦ Finset.range ((ij.val.2 : ℕ) + 1)) (fun (ij : Idx l) a b ↦
+      (G r ij / ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ))) *
+      (Φ r 0 0 ^ a * Φ r 0 1 ^ ((ij.val.1 : ℕ) - a) * ((ij.val.1 : ℕ).choose a : ℝ)) *
+      (Φ r 1 0 ^ b * Φ r 1 1 ^ ((ij.val.2 : ℕ) - b) * ((ij.val.2 : ℕ).choose b : ℝ)))
+    (fun (_ : Idx l) a b ↦ a + b) (fun (ij : Idx l) a b ↦ (ij.val.1 : ℕ) - a +
+      ((ij.val.2 : ℕ) - b))
+
+/-- The jet of the transported advection terms is minus the jet of the advection by `wField`, a
+step of `conjJet_solvesTrunc`. -/
+private theorem conjJet_solvesTrunc_auxJ (k l : ℕ) (u : ℝ → ℝ^2 → ℝ^2) (G : ℝ → Poly l)
+    (Φ : ℝ → Matrix (Fin 2) (Fin 2) ℝ) (s : ℝ) (hdetne : (Φ s).det ≠ 0) :
+    jet l (fun x : ℝ^2 ↦
+      -(Poly.eval (jet l (advect (taylorTruncVec k (u s)) (G s).eval)) (linMap (Φ s) x)) +
+        advect (taylorTruncVec 1 (u s)) (G s).eval (linMap (Φ s) x)) =
+      -(jet l (advect (wField k u Φ s) (fun y ↦ (G s).eval (linMap (Φ s) y)))) := by
+  have htop : ∀ n : ℕ, ((n : ℕ∞) : WithTop ℕ∞) ≤ ((⊤ : ℕ∞) : WithTop ℕ∞) := fun n ↦ by norm_num
+  obtain ⟨Hk, hAk⟩ : ∃ H : Poly (k + l), Poly.eval H = advect (taylorTruncVec k (u s)) (G s).eval :=
+    ⟨_, by rw [D3_1_eval_jet, taylorTrunc_advect_poly]⟩
+  obtain ⟨H1, hA1⟩ : ∃ H : Poly (1 + l), Poly.eval H = advect (taylorTruncVec 1 (u s)) (G s).eval :=
+    ⟨_, by rw [D3_1_eval_jet, taylorTrunc_advect_poly]⟩
+  have hC1 : ContDiff ℝ 1 (G s).eval := by
+    rw [show (G s).eval = fun y ↦
+        ∑ ij : Idx l, (G s ij / ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ))) *
+        monom ij.val.1 ij.val.2 y from D3_2_equiv_aux1 (G s)]
+    exact (ContDiff.sum fun _ _ ↦ const_mul_monom_contDiff _ _ _).of_le (htop 1)
+  have hsmk : ContDiff ℝ l (fun x ↦ taylorTrunc l (Poly.eval Hk) (linMap (Φ s) x)) := by
+    rw [← D3_1_eval_jet]; exact (contDiff_eval_linMap _ _).of_le (htop l)
+  have hsmk' : ContDiff ℝ l (fun x ↦ Poly.eval Hk (linMap (Φ s) x)) :=
+    (contDiff_eval_linMap _ _).of_le (htop l)
+  have hsm1 : ContDiff ℝ l (fun x ↦ Poly.eval H1 (linMap (Φ s) x)) :=
+    (contDiff_eval_linMap _ _).of_le (htop l)
+  have hptw : ∀ x : ℝ^2, -1 * Poly.eval Hk (linMap (Φ s) x) + 1 * Poly.eval H1 (linMap (Φ s) x) =
+      -1 * advect (wField k u Φ s) (fun y ↦ (G s).eval (linMap (Φ s) y)) x := by
+    intro x
+    rw [hAk, hA1]
+    have hb := advect_linMap_eq (G s).eval hC1 (fun z ↦
+        taylorTruncVec k (u s) z - taylorTruncVec 1 (u s) z) (Φ s) hdetne x
+    have hw : advect (wField k u Φ s) (fun y ↦ (G s).eval (linMap (Φ s) y)) x =
+        advect (fun y ↦
+          linMap (Φ s)⁻¹ ((fun z ↦ taylorTruncVec k (u s) z -
+            taylorTruncVec 1 (u s) z) (linMap (Φ s) y)))
+          (fun y ↦ (G s).eval (linMap (Φ s) y)) x := rfl
+    rw [hw, ← hb]
+    simp only [advect, WithLp.ofLp_sub, Pi.sub_apply]
+    ring
+  rw [← hAk, ← hA1, D3_1_eval_jet]
+  have e1 : (fun x : ℝ^2 ↦ -(taylorTrunc l (Poly.eval Hk) (linMap (Φ s) x)) +
+      Poly.eval H1 (linMap (Φ s) x)) =
+      fun x ↦ -1 * taylorTrunc l (Poly.eval Hk) (linMap (Φ s) x) +
+        1 * Poly.eval H1 (linMap (Φ s) x) := by
+    norm_num
+  rw [e1, D3_1_linear l _ _ hsmk hsm1, jet_taylorTrunc_comp_linMap,
+      ← D3_1_linear l _ _ hsmk' hsm1,
+    show (fun x ↦ -1 * Poly.eval Hk (linMap (Φ s) x) + 1 * Poly.eval H1 (linMap (Φ s) x)) =
+      fun x ↦ -1 * advect (wField k u Φ s) (fun y ↦ (G s).eval (linMap (Φ s) y))
+        x from funext hptw,
+    jet_const_mul, neg_one_smul]
+
+/-- The velocity `wField k u Φ s` is its own Taylor truncation of order `k`, a step of
+`conjJet_solvesTrunc`. -/
+private theorem conjJet_solvesTrunc_auxW (k : ℕ) (hk : 1 ≤ k) (u : ℝ → ℝ^2 → ℝ^2)
+    (Φ : ℝ → Matrix (Fin 2) (Fin 2) ℝ) (s : ℝ) :
+    taylorTruncVec k (wField k u Φ s) = wField k u Φ s := by
+  have htop : ∀ n : ℕ, ((n : ℕ∞) : WithTop ℕ∞) ≤ ((⊤ : ℕ∞) : WithTop ℕ∞) := fun n ↦ by norm_num
+  have hTsm' : ∀ (k' : ℕ) (n : Fin 2), ContDiff ℝ (⊤ : ℕ∞)
+      (fun x ↦ taylorTrunc k' (fun y ↦ u s y n) (linMap (Φ s) x)) := by
+    intro k' n; rw [← D3_1_eval_jet]; exact contDiff_eval_linMap _ _
+  have hTsm : ∀ (k' : ℕ) (n : Fin 2),
+      ContDiff ℝ k (fun x ↦ taylorTrunc k' (fun y ↦ u s y n) (linMap (Φ s) x)) :=
+    fun k' n ↦ (hTsm' k' n).of_le (htop k)
+  have hWm : ∀ m : Fin 2, (fun x ↦ wField k u Φ s x m) = fun x ↦ ∑ n : Fin 2,
+      ((Φ s)⁻¹ m n * taylorTrunc k (fun y ↦ u s y n) (linMap (Φ s) x) +
+        (-(Φ s)⁻¹ m n) * taylorTrunc 1 (fun y ↦ u s y n) (linMap (Φ s) x)) := by
+    intro m; funext x
+    fin_cases m <;> simp [wField, linMap, taylorTruncVec, Fin.sum_univ_two] <;> ring
+  have hPkW : ∀ m : Fin 2, taylorTrunc k (fun x ↦ wField k u Φ s x m) = fun x ↦
+      wField k u Φ s x m := by
+    intro m
+    rw [hWm m, LA8_aux1 k Finset.univ
+      (fun n x ↦ (Φ s)⁻¹ m n * taylorTrunc k (fun y ↦ u s y n) (linMap (Φ s) x) +
+        (-(Φ s)⁻¹ m n) * taylorTrunc 1 (fun y ↦ u s y n) (linMap (Φ s) x))
+      (fun n _ ↦ (contDiff_const.mul (hTsm' k n)).add (contDiff_const.mul (hTsm' 1 n)))]
+    funext x
+    refine Finset.sum_congr rfl fun n _ ↦ ?_
+    rw [taylorTrunc_linear k _ _ (hTsm k n) (hTsm 1 n), taylorTrunc_taylorTrunc_comp_linMap,
+        taylorTrunc_taylorTrunc_comp_linMap,
+        min_self, min_eq_right hk]
+  funext x; ext m
+  fin_cases m
+  · change taylorTrunc k (fun y ↦ wField k u Φ s y 0) x = wField k u Φ s x 0
+    rw [hPkW 0]
+  · change taylorTrunc k (fun y ↦ wField k u Φ s y 1) x = wField k u Φ s x 1
+    rw [hPkW 1]
 
 /-- Conjugation by the linearised flow: for an odd `C^k` velocity with continuous jets and a
 solution `G` of the truncated equation with data the jet of `θ · x` at `T`, the conjugated jet
@@ -676,50 +830,6 @@ theorem conjJet_solvesTrunc (k l : ℕ) (hk : 1 ≤ k) (u : ℝ → ℝ^2 → �
     conjJet l G Φ T = jet l (linForm θ) := by
   have h0 : ∀ s ∈ uIcc t T, u s 0 = 0 := fun s hs ↦ by ext m; exact (hodd s hs m).apply_zero
   have hT : T ∈ uIcc t T := right_mem_uIcc
-  have htop : ∀ n : ℕ, ((n : ℕ∞) : WithTop ℕ∞) ≤ ((⊤ : ℕ∞) : WithTop ℕ∞) := fun n ↦ by norm_num
-  have he' : ∀ (P : Poly l) (y : ℝ^2), Poly.eval P y = ∑ ij : Idx l,
-      (P ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))) *
-      monom ij.1.1 ij.1.2 y := by
-    intro P y; unfold Poly.eval monom
-    exact Finset.sum_congr rfl fun _ _ ↦ by ring
-  have hmon : ∀ (Am : Matrix (Fin 2) (Fin 2) ℝ) (i j : ℕ) (x : ℝ^2), monom i j (linMap Am x) =
-      (Am 0 0 * x 0 + Am 0 1 * x 1) ^ i * (Am 1 0 * x 0 + Am 1 1 * x 1) ^ j := by
-    intro Am i j x; simp [monom, linMap]
-  have hexp : ∀ (r : ℝ) (x : ℝ^2), (G r).eval (linMap (Φ r) x) =
-      ∑ ij : Idx l, ∑ a ∈ Finset.range ((ij.1.1 : ℕ) + 1), ∑ b ∈ Finset.range ((ij.1.2 : ℕ) + 1),
-        ((G r ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))) *
-          (Φ r 0 0 ^ a * Φ r 0 1 ^ ((ij.1.1 : ℕ) - a) * ((ij.1.1 : ℕ).choose a : ℝ)) *
-          (Φ r 1 0 ^ b * Φ r 1 1 ^ ((ij.1.2 : ℕ) - b) * ((ij.1.2 : ℕ).choose b : ℝ))) *
-        monom (a + b) ((ij.1.1 : ℕ) - a + ((ij.1.2 : ℕ) - b)) x := by
-    intro r x
-    rw [he' (G r)]
-    refine Finset.sum_congr rfl fun ij _ ↦ ?_
-    rw [hmon, add_pow, add_pow, Finset.sum_mul_sum, Finset.mul_sum]
-    refine Finset.sum_congr rfl fun a _ ↦ ?_
-    rw [Finset.mul_sum]
-    refine Finset.sum_congr rfl fun b _ ↦ ?_
-    simp only [monom]; ring
-  have hF : ∀ r : ℝ, conjJet l G Φ r =
-      ∑ ij : Idx l, ∑ a ∈ Finset.range ((ij.1.1 : ℕ) + 1), ∑ b ∈ Finset.range ((ij.1.2 : ℕ) + 1),
-        ((G r ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))) *
-          (Φ r 0 0 ^ a * Φ r 0 1 ^ ((ij.1.1 : ℕ) - a) * ((ij.1.1 : ℕ).choose a : ℝ)) *
-          (Φ r 1 0 ^ b * Φ r 1 1 ^ ((ij.1.2 : ℕ) - b) * ((ij.1.2 : ℕ).choose b : ℝ))) •
-        jet l (monom (a + b) ((ij.1.1 : ℕ) - a + ((ij.1.2 : ℕ) - b))) := by
-    intro r
-    unfold conjJet
-    rw [show (fun x ↦ (G r).eval (linMap (Φ r) x)) = fun x ↦
-        ∑ ij : Idx l, ∑ a ∈ Finset.range ((ij.1.1 : ℕ) + 1), ∑ b ∈ Finset.range ((ij.1.2 : ℕ) + 1),
-        ((G r ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))) *
-          (Φ r 0 0 ^ a * Φ r 0 1 ^ ((ij.1.1 : ℕ) - a) * ((ij.1.1 : ℕ).choose a : ℝ)) *
-          (Φ r 1 0 ^ b * Φ r 1 1 ^ ((ij.1.2 : ℕ) - b) * ((ij.1.2 : ℕ).choose b : ℝ))) *
-        monom (a + b) ((ij.1.1 : ℕ) - a + ((ij.1.2 : ℕ) - b)) x
-      from funext (hexp r)]
-    exact jet_sum_monom l Finset.univ (fun ij : Idx l ↦ Finset.range ((ij.1.1 : ℕ) + 1))
-      (fun ij : Idx l ↦ Finset.range ((ij.1.2 : ℕ) + 1)) (fun (ij : Idx l) a b ↦
-        (G r ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))) *
-        (Φ r 0 0 ^ a * Φ r 0 1 ^ ((ij.1.1 : ℕ) - a) * ((ij.1.1 : ℕ).choose a : ℝ)) *
-        (Φ r 1 0 ^ b * Φ r 1 1 ^ ((ij.1.2 : ℕ) - b) * ((ij.1.2 : ℕ).choose b : ℝ)))
-      (fun (_ : Idx l) a b ↦ a + b) (fun (ij : Idx l) a b ↦ (ij.1.1 : ℕ) - a + ((ij.1.2 : ℕ) - b))
   refine ⟨fun s hs ↦ ?_, ?_⟩
   swap
   · have h1 : ∀ x : ℝ^2, linMap (Φ T) x = x := by
@@ -752,170 +862,110 @@ theorem conjJet_solvesTrunc (k l : ℕ) (hk : 1 ≤ k) (u : ℝ → ℝ^2 → �
   have hΦd := hΦ.2 s hs
   have hE : ∀ (ij : Idx l) (a b : ℕ), ∃ E' : ℝ,
       HasDerivWithinAt (fun r ↦
-        (G r ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))) *
-        (Φ r 0 0 ^ a * Φ r 0 1 ^ ((ij.1.1 : ℕ) - a) * ((ij.1.1 : ℕ).choose a : ℝ)) *
-        (Φ r 1 0 ^ b * Φ r 1 1 ^ ((ij.1.2 : ℕ) - b) * ((ij.1.2 : ℕ).choose b : ℝ))) E'
+        (G r ij / ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ))) *
+        (Φ r 0 0 ^ a * Φ r 0 1 ^ ((ij.val.1 : ℕ) - a) * ((ij.val.1 : ℕ).choose a : ℝ)) *
+        (Φ r 1 0 ^ b * Φ r 1 1 ^ ((ij.val.2 : ℕ) - b) * ((ij.val.2 : ℕ).choose b : ℝ))) E'
       (uIcc t T) s :=
     fun ij a b ↦ ⟨_, (((hGd ij).div_const _).fun_mul ((((hΦd 0 0).fun_pow _).fun_mul
       ((hΦd 0 1).fun_pow _)).mul_const _)).fun_mul ((((hΦd 1 0).fun_pow _).fun_mul
       ((hΦd 1 1).fun_pow _)).mul_const _)⟩
   have hEd : ∀ (ij : Idx l) (a b : ℕ),
       HasDerivWithinAt (fun r ↦
-        (G r ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))) *
-        (Φ r 0 0 ^ a * Φ r 0 1 ^ ((ij.1.1 : ℕ) - a) * ((ij.1.1 : ℕ).choose a : ℝ)) *
-        (Φ r 1 0 ^ b * Φ r 1 1 ^ ((ij.1.2 : ℕ) - b) * ((ij.1.2 : ℕ).choose b : ℝ)))
-      (derivWithin (fun r ↦ (G r ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))) *
-        (Φ r 0 0 ^ a * Φ r 0 1 ^ ((ij.1.1 : ℕ) - a) * ((ij.1.1 : ℕ).choose a : ℝ)) *
-        (Φ r 1 0 ^ b * Φ r 1 1 ^ ((ij.1.2 : ℕ) - b) * ((ij.1.2 : ℕ).choose b : ℝ))) (uIcc t T) s)
+        (G r ij / ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ))) *
+        (Φ r 0 0 ^ a * Φ r 0 1 ^ ((ij.val.1 : ℕ) - a) * ((ij.val.1 : ℕ).choose a : ℝ)) *
+        (Φ r 1 0 ^ b * Φ r 1 1 ^ ((ij.val.2 : ℕ) - b) * ((ij.val.2 : ℕ).choose b : ℝ)))
+      (derivWithin (fun r ↦ (G r ij / ((Nat.factorial ij.val.1 : ℝ) *
+        (Nat.factorial ij.val.2 : ℝ))) *
+        (Φ r 0 0 ^ a * Φ r 0 1 ^ ((ij.val.1 : ℕ) - a) * ((ij.val.1 : ℕ).choose a : ℝ)) *
+        (Φ r 1 0 ^ b * Φ r 1 1 ^ ((ij.val.2 : ℕ) - b) *
+          ((ij.val.2 : ℕ).choose b : ℝ))) (uIcc t T) s)
         (uIcc t T) s :=
     fun ij a b ↦ (hE ij a b).choose_spec.differentiableWithinAt.hasDerivWithinAt
-  have hsum : HasDerivWithinAt (fun r ↦ ∑ ij : Idx l, ∑ a ∈ Finset.range ((ij.1.1 : ℕ) + 1),
-      ∑ b ∈ Finset.range ((ij.1.2 : ℕ) + 1),
-      ((G r ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))) *
-        (Φ r 0 0 ^ a * Φ r 0 1 ^ ((ij.1.1 : ℕ) - a) * ((ij.1.1 : ℕ).choose a : ℝ)) *
-        (Φ r 1 0 ^ b * Φ r 1 1 ^ ((ij.1.2 : ℕ) - b) * ((ij.1.2 : ℕ).choose b : ℝ))) •
-      jet l (monom (a + b) ((ij.1.1 : ℕ) - a + ((ij.1.2 : ℕ) - b))))
-      (∑ ij : Idx l, ∑ a ∈ Finset.range ((ij.1.1 : ℕ) + 1), ∑ b ∈ Finset.range ((ij.1.2 : ℕ) + 1),
-        (derivWithin (fun r ↦ (G r ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))) *
-          (Φ r 0 0 ^ a * Φ r 0 1 ^ ((ij.1.1 : ℕ) - a) * ((ij.1.1 : ℕ).choose a : ℝ)) *
-          (Φ r 1 0 ^ b * Φ r 1 1 ^ ((ij.1.2 : ℕ) - b) * ((ij.1.2 : ℕ).choose b : ℝ))) (uIcc t T)
-        s) • jet l (monom (a + b) ((ij.1.1 : ℕ) - a + ((ij.1.2 : ℕ) - b)))) (uIcc t T) s :=
+  have hsum : HasDerivWithinAt (fun r ↦ ∑ ij : Idx l, ∑ a ∈ Finset.range ((ij.val.1 : ℕ) + 1),
+      ∑ b ∈ Finset.range ((ij.val.2 : ℕ) + 1),
+      ((G r ij / ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ))) *
+        (Φ r 0 0 ^ a * Φ r 0 1 ^ ((ij.val.1 : ℕ) - a) * ((ij.val.1 : ℕ).choose a : ℝ)) *
+        (Φ r 1 0 ^ b * Φ r 1 1 ^ ((ij.val.2 : ℕ) - b) * ((ij.val.2 : ℕ).choose b : ℝ))) •
+      jet l (monom (a + b) ((ij.val.1 : ℕ) - a + ((ij.val.2 : ℕ) - b))))
+      (∑ ij : Idx l, ∑ a ∈ Finset.range ((ij.val.1 : ℕ) + 1), ∑ b ∈ Finset.range
+        ((ij.val.2 : ℕ) + 1),
+        (derivWithin (fun r ↦ (G r ij / ((Nat.factorial ij.val.1 : ℝ) *
+          (Nat.factorial ij.val.2 : ℝ))) *
+          (Φ r 0 0 ^ a * Φ r 0 1 ^ ((ij.val.1 : ℕ) - a) * ((ij.val.1 : ℕ).choose a : ℝ)) *
+          (Φ r 1 0 ^ b * Φ r 1 1 ^ ((ij.val.2 : ℕ) - b) * ((ij.val.2 : ℕ).choose b : ℝ))) (uIcc t T)
+        s) • jet l (monom (a + b) ((ij.val.1 : ℕ) - a + ((ij.val.2 : ℕ) - b)))) (uIcc t T) s :=
     HasDerivWithinAt.fun_sum fun ij _ ↦ HasDerivWithinAt.fun_sum fun a _ ↦
       HasDerivWithinAt.fun_sum fun b _ ↦ (hEd ij a b).smul_const _
-  have hderF := hsum.congr_of_mem (fun r _ ↦ hF r) hs
+  have hderF := hsum.congr_of_mem (fun r _ ↦ conjJet_solvesTrunc_auxF l G Φ r) hs
   have hpt : ∀ x : ℝ^2, HasDerivWithinAt (fun r ↦ (G r).eval (linMap (Φ r) x))
-      (∑ ij : Idx l, ∑ a ∈ Finset.range ((ij.1.1 : ℕ) + 1), ∑ b ∈ Finset.range ((ij.1.2 : ℕ) + 1),
-        (derivWithin (fun r ↦ (G r ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))) *
-          (Φ r 0 0 ^ a * Φ r 0 1 ^ ((ij.1.1 : ℕ) - a) * ((ij.1.1 : ℕ).choose a : ℝ)) *
-          (Φ r 1 0 ^ b * Φ r 1 1 ^ ((ij.1.2 : ℕ) - b) * ((ij.1.2 : ℕ).choose b : ℝ))) (uIcc t T)
-        s) * monom (a + b) ((ij.1.1 : ℕ) - a + ((ij.1.2 : ℕ) - b)) x) (uIcc t T) s := by
+      (∑ ij : Idx l, ∑ a ∈ Finset.range ((ij.val.1 : ℕ) + 1), ∑ b ∈ Finset.range
+        ((ij.val.2 : ℕ) + 1),
+        (derivWithin (fun r ↦ (G r ij / ((Nat.factorial ij.val.1 : ℝ) *
+          (Nat.factorial ij.val.2 : ℝ))) *
+          (Φ r 0 0 ^ a * Φ r 0 1 ^ ((ij.val.1 : ℕ) - a) * ((ij.val.1 : ℕ).choose a : ℝ)) *
+          (Φ r 1 0 ^ b * Φ r 1 1 ^ ((ij.val.2 : ℕ) - b) * ((ij.val.2 : ℕ).choose b : ℝ))) (uIcc t T)
+        s) * monom (a + b) ((ij.val.1 : ℕ) - a + ((ij.val.2 : ℕ) - b)) x) (uIcc t T) s := by
     intro x
-    have hsx : HasDerivWithinAt (fun r ↦ ∑ ij : Idx l, ∑ a ∈ Finset.range ((ij.1.1 : ℕ) + 1),
-        ∑ b ∈ Finset.range ((ij.1.2 : ℕ) + 1),
-        ((G r ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))) *
-          (Φ r 0 0 ^ a * Φ r 0 1 ^ ((ij.1.1 : ℕ) - a) * ((ij.1.1 : ℕ).choose a : ℝ)) *
-          (Φ r 1 0 ^ b * Φ r 1 1 ^ ((ij.1.2 : ℕ) - b) * ((ij.1.2 : ℕ).choose b : ℝ))) *
-        monom (a + b) ((ij.1.1 : ℕ) - a + ((ij.1.2 : ℕ) - b)) x)
-        (∑ ij : Idx l, ∑ a ∈ Finset.range ((ij.1.1 : ℕ) + 1), ∑ b ∈ Finset.range ((ij.1.2 : ℕ) + 1),
+    have hsx : HasDerivWithinAt (fun r ↦ ∑ ij : Idx l, ∑ a ∈ Finset.range ((ij.val.1 : ℕ) + 1),
+        ∑ b ∈ Finset.range ((ij.val.2 : ℕ) + 1),
+        ((G r ij / ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ))) *
+          (Φ r 0 0 ^ a * Φ r 0 1 ^ ((ij.val.1 : ℕ) - a) * ((ij.val.1 : ℕ).choose a : ℝ)) *
+          (Φ r 1 0 ^ b * Φ r 1 1 ^ ((ij.val.2 : ℕ) - b) * ((ij.val.2 : ℕ).choose b : ℝ))) *
+        monom (a + b) ((ij.val.1 : ℕ) - a + ((ij.val.2 : ℕ) - b)) x)
+        (∑ ij : Idx l, ∑ a ∈ Finset.range ((ij.val.1 : ℕ) + 1), ∑ b ∈ Finset.range
+          ((ij.val.2 : ℕ) + 1),
           (derivWithin (fun r ↦
-            (G r ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))) *
-            (Φ r 0 0 ^ a * Φ r 0 1 ^ ((ij.1.1 : ℕ) - a) * ((ij.1.1 : ℕ).choose a : ℝ)) *
-            (Φ r 1 0 ^ b * Φ r 1 1 ^ ((ij.1.2 : ℕ) - b) * ((ij.1.2 : ℕ).choose b : ℝ))) (uIcc t T)
-          s) * monom (a + b) ((ij.1.1 : ℕ) - a + ((ij.1.2 : ℕ) - b)) x) (uIcc t T) s :=
+            (G r ij / ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ))) *
+            (Φ r 0 0 ^ a * Φ r 0 1 ^ ((ij.val.1 : ℕ) - a) * ((ij.val.1 : ℕ).choose a : ℝ)) *
+            (Φ r 1 0 ^ b * Φ r 1 1 ^ ((ij.val.2 : ℕ) - b) *
+              ((ij.val.2 : ℕ).choose b : ℝ))) (uIcc t T)
+          s) * monom (a + b) ((ij.val.1 : ℕ) - a + ((ij.val.2 : ℕ) - b)) x) (uIcc t T) s :=
       HasDerivWithinAt.fun_sum fun ij _ ↦ HasDerivWithinAt.fun_sum fun a _ ↦
         HasDerivWithinAt.fun_sum fun b _ ↦ (hEd ij a b).mul_const _
-    exact hsx.congr_of_mem (fun r _ ↦ hexp r x) hs
-  have hD : (fun x : ℝ^2 ↦ ∑ ij : Idx l, ∑ a ∈ Finset.range ((ij.1.1 : ℕ) + 1),
-      ∑ b ∈ Finset.range ((ij.1.2 : ℕ) + 1),
-      (derivWithin (fun r ↦ (G r ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))) *
-        (Φ r 0 0 ^ a * Φ r 0 1 ^ ((ij.1.1 : ℕ) - a) * ((ij.1.1 : ℕ).choose a : ℝ)) *
-        (Φ r 1 0 ^ b * Φ r 1 1 ^ ((ij.1.2 : ℕ) - b) * ((ij.1.2 : ℕ).choose b : ℝ))) (uIcc t T) s) *
-      monom (a + b) ((ij.1.1 : ℕ) - a + ((ij.1.2 : ℕ) - b)) x) = fun x ↦
+    exact hsx.congr_of_mem (fun r _ ↦ conjJet_solvesTrunc_auxE l G Φ r x) hs
+  have hD : (fun x : ℝ^2 ↦ ∑ ij : Idx l, ∑ a ∈ Finset.range ((ij.val.1 : ℕ) + 1),
+      ∑ b ∈ Finset.range ((ij.val.2 : ℕ) + 1),
+      (derivWithin (fun r ↦ (G r ij / ((Nat.factorial ij.val.1 : ℝ) *
+        (Nat.factorial ij.val.2 : ℝ))) *
+        (Φ r 0 0 ^ a * Φ r 0 1 ^ ((ij.val.1 : ℕ) - a) * ((ij.val.1 : ℕ).choose a : ℝ)) *
+        (Φ r 1 0 ^ b * Φ r 1 1 ^ ((ij.val.2 : ℕ) - b) * ((ij.val.2 : ℕ).choose b : ℝ)))
+          (uIcc t T) s) *
+      monom (a + b) ((ij.val.1 : ℕ) - a + ((ij.val.2 : ℕ) - b)) x) = fun x ↦
       -(Poly.eval (jet l (advect (taylorTruncVec k (u s)) (G s).eval)) (linMap (Φ s) x)) +
         advect (taylorTruncVec 1 (u s)) (G s).eval (linMap (Φ s) x) :=
     funext fun x ↦ UniqueDiffWithinAt.eq_deriv _ hud (hpt x)
       (hasDerivWithinAt_eval_linMap k l u t T h0 G hG Φ hΦ s hs x)
-  obtain ⟨Hk, hAk⟩ : ∃ H : Poly (k + l), Poly.eval H = advect (taylorTruncVec k (u s)) (G s).eval :=
-    ⟨_, by rw [D3_1_eval_jet, taylorTrunc_advect_poly]⟩
-  obtain ⟨H1, hA1⟩ : ∃ H : Poly (1 + l), Poly.eval H = advect (taylorTruncVec 1 (u s)) (G s).eval :=
-    ⟨_, by rw [D3_1_eval_jet, taylorTrunc_advect_poly]⟩
-  have hC1 : ContDiff ℝ 1 (G s).eval := by
-    rw [show (G s).eval = fun y ↦
-        ∑ ij : Idx l, (G s ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))) *
-        monom ij.1.1 ij.1.2 y from funext (he' (G s))]
-    exact (ContDiff.sum fun _ _ ↦ const_mul_monom_contDiff _ _ _).of_le (htop 1)
-  have hsmk : ContDiff ℝ l (fun x ↦ taylorTrunc l (Poly.eval Hk) (linMap (Φ s) x)) := by
-    rw [← D3_1_eval_jet]; exact (contDiff_eval_linMap _ _).of_le (htop l)
-  have hsmk' : ContDiff ℝ l (fun x ↦ Poly.eval Hk (linMap (Φ s) x)) :=
-    (contDiff_eval_linMap _ _).of_le (htop l)
-  have hsm1 : ContDiff ℝ l (fun x ↦ Poly.eval H1 (linMap (Φ s) x)) :=
-    (contDiff_eval_linMap _ _).of_le (htop l)
-  have hptw : ∀ x : ℝ^2, -1 * Poly.eval Hk (linMap (Φ s) x) + 1 * Poly.eval H1 (linMap (Φ s) x) =
-      -1 * advect (wField k u Φ s) (fun y ↦ (G s).eval (linMap (Φ s) y)) x := by
-    intro x
-    rw [hAk, hA1]
-    have hb := advect_linMap_eq (G s).eval hC1 (fun z ↦
-        taylorTruncVec k (u s) z - taylorTruncVec 1 (u s) z) (Φ s) hdetne x
-    have hw : advect (wField k u Φ s) (fun y ↦ (G s).eval (linMap (Φ s) y)) x =
-        advect (fun y ↦
-          linMap (Φ s)⁻¹ ((fun z ↦ taylorTruncVec k (u s) z -
-            taylorTruncVec 1 (u s) z) (linMap (Φ s) y)))
-          (fun y ↦ (G s).eval (linMap (Φ s) y)) x := rfl
-    rw [hw, ← hb]
-    simp only [advect, WithLp.ofLp_sub, Pi.sub_apply]
-    ring
-  have hJD : jet l (fun x : ℝ^2 ↦
-      -(Poly.eval (jet l (advect (taylorTruncVec k (u s)) (G s).eval)) (linMap (Φ s) x)) +
-        advect (taylorTruncVec 1 (u s)) (G s).eval (linMap (Φ s) x)) =
-      -(jet l (advect (wField k u Φ s) (fun y ↦ (G s).eval (linMap (Φ s) y)))) := by
-    rw [← hAk, ← hA1, D3_1_eval_jet]
-    have e1 : (fun x : ℝ^2 ↦ -(taylorTrunc l (Poly.eval Hk) (linMap (Φ s) x)) +
-        Poly.eval H1 (linMap (Φ s) x)) =
-        fun x ↦ -1 * taylorTrunc l (Poly.eval Hk) (linMap (Φ s) x) +
-          1 * Poly.eval H1 (linMap (Φ s) x) := by
-      norm_num
-    rw [e1, D3_1_linear l _ _ hsmk hsm1, jet_taylorTrunc_comp_linMap,
-        ← D3_1_linear l _ _ hsmk' hsm1,
-      show (fun x ↦ -1 * Poly.eval Hk (linMap (Φ s) x) + 1 * Poly.eval H1 (linMap (Φ s) x)) =
-        fun x ↦ -1 * advect (wField k u Φ s) (fun y ↦ (G s).eval (linMap (Φ s) y))
-          x from funext hptw,
-      jet_const_mul, neg_one_smul]
-  have hTsm' : ∀ (k' : ℕ) (n : Fin 2), ContDiff ℝ (⊤ : ℕ∞)
-      (fun x ↦ taylorTrunc k' (fun y ↦ u s y n) (linMap (Φ s) x)) := by
-    intro k' n; rw [← D3_1_eval_jet]; exact contDiff_eval_linMap _ _
-  have hTsm : ∀ (k' : ℕ) (n : Fin 2),
-      ContDiff ℝ k (fun x ↦ taylorTrunc k' (fun y ↦ u s y n) (linMap (Φ s) x)) :=
-    fun k' n ↦ (hTsm' k' n).of_le (htop k)
-  have hWm : ∀ m : Fin 2, (fun x ↦ wField k u Φ s x m) = fun x ↦ ∑ n : Fin 2,
-      ((Φ s)⁻¹ m n * taylorTrunc k (fun y ↦ u s y n) (linMap (Φ s) x) +
-        (-(Φ s)⁻¹ m n) * taylorTrunc 1 (fun y ↦ u s y n) (linMap (Φ s) x)) := by
-    intro m; funext x
-    fin_cases m <;> simp [wField, linMap, taylorTruncVec, Fin.sum_univ_two] <;> ring
-  have hPkW : ∀ m : Fin 2, taylorTrunc k (fun x ↦ wField k u Φ s x m) = fun x ↦
-      wField k u Φ s x m := by
-    intro m
-    rw [hWm m, LA8_aux1 k Finset.univ
-      (fun n x ↦ (Φ s)⁻¹ m n * taylorTrunc k (fun y ↦ u s y n) (linMap (Φ s) x) +
-        (-(Φ s)⁻¹ m n) * taylorTrunc 1 (fun y ↦ u s y n) (linMap (Φ s) x))
-      (fun n _ ↦ (contDiff_const.mul (hTsm' k n)).add (contDiff_const.mul (hTsm' 1 n)))]
-    funext x
-    refine Finset.sum_congr rfl fun n _ ↦ ?_
-    rw [taylorTrunc_linear k _ _ (hTsm k n) (hTsm 1 n), taylorTrunc_taylorTrunc_comp_linMap,
-        taylorTrunc_taylorTrunc_comp_linMap,
-        min_self, min_eq_right hk]
-  have hPkWvec : taylorTruncVec k (wField k u Φ s) = wField k u Φ s := by
-    funext x; ext m
-    fin_cases m
-    · change taylorTrunc k (fun y ↦ wField k u Φ s y 0) x = wField k u Φ s x 0
-      rw [hPkW 0]
-    · change taylorTrunc k (fun y ↦ wField k u Φ s y 1) x = wField k u Φ s x 1
-      rw [hPkW 1]
+  have hJD := conjJet_solvesTrunc_auxJ k l u G Φ s hdetne
+  have hPkWvec := conjJet_solvesTrunc_auxW k hk u Φ s
   have hevalF : Poly.eval (conjJet l G Φ s) = (fun y ↦ (G s).eval (linMap (Φ s) y)) := by
     unfold conjJet
     rw [D3_1_eval_jet, LA8]
     funext y
     rw [← D3_1_eval_jet l (Poly.eval (G s)), D3_1_jet_eval]
   refine hderF.congr_deriv ?_
-  calc ∑ ij : Idx l, ∑ a ∈ Finset.range ((ij.1.1 : ℕ) + 1), ∑ b ∈ Finset.range ((ij.1.2 : ℕ) + 1),
-        (derivWithin (fun r ↦ (G r ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))) *
-          (Φ r 0 0 ^ a * Φ r 0 1 ^ ((ij.1.1 : ℕ) - a) * ((ij.1.1 : ℕ).choose a : ℝ)) *
-          (Φ r 1 0 ^ b * Φ r 1 1 ^ ((ij.1.2 : ℕ) - b) * ((ij.1.2 : ℕ).choose b : ℝ))) (uIcc t T)
-        s) • jet l (monom (a + b) ((ij.1.1 : ℕ) - a + ((ij.1.2 : ℕ) - b)))
-      = jet l (fun x : ℝ^2 ↦ ∑ ij : Idx l, ∑ a ∈ Finset.range ((ij.1.1 : ℕ) + 1),
-        ∑ b ∈ Finset.range ((ij.1.2 : ℕ) + 1),
-        (derivWithin (fun r ↦ (G r ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))) *
-          (Φ r 0 0 ^ a * Φ r 0 1 ^ ((ij.1.1 : ℕ) - a) * ((ij.1.1 : ℕ).choose a : ℝ)) *
-          (Φ r 1 0 ^ b * Φ r 1 1 ^ ((ij.1.2 : ℕ) - b) * ((ij.1.2 : ℕ).choose b : ℝ))) (uIcc t T)
-        s) * monom (a + b) ((ij.1.1 : ℕ) - a + ((ij.1.2 : ℕ) - b)) x) :=
-        (jet_sum_monom l Finset.univ (fun ij : Idx l ↦ Finset.range ((ij.1.1 : ℕ) + 1))
-          (fun ij : Idx l ↦ Finset.range ((ij.1.2 : ℕ) + 1)) (fun (ij : Idx l) a b ↦
+  calc ∑ ij : Idx l, ∑ a ∈ Finset.range ((ij.val.1 : ℕ) + 1), ∑ b ∈ Finset.range
+        ((ij.val.2 : ℕ) + 1),
+        (derivWithin (fun r ↦ (G r ij / ((Nat.factorial ij.val.1 : ℝ) *
+          (Nat.factorial ij.val.2 : ℝ))) *
+          (Φ r 0 0 ^ a * Φ r 0 1 ^ ((ij.val.1 : ℕ) - a) * ((ij.val.1 : ℕ).choose a : ℝ)) *
+          (Φ r 1 0 ^ b * Φ r 1 1 ^ ((ij.val.2 : ℕ) - b) * ((ij.val.2 : ℕ).choose b : ℝ))) (uIcc t T)
+        s) • jet l (monom (a + b) ((ij.val.1 : ℕ) - a + ((ij.val.2 : ℕ) - b)))
+      = jet l (fun x : ℝ^2 ↦ ∑ ij : Idx l, ∑ a ∈ Finset.range ((ij.val.1 : ℕ) + 1),
+        ∑ b ∈ Finset.range ((ij.val.2 : ℕ) + 1),
+        (derivWithin (fun r ↦ (G r ij / ((Nat.factorial ij.val.1 : ℝ) *
+          (Nat.factorial ij.val.2 : ℝ))) *
+          (Φ r 0 0 ^ a * Φ r 0 1 ^ ((ij.val.1 : ℕ) - a) * ((ij.val.1 : ℕ).choose a : ℝ)) *
+          (Φ r 1 0 ^ b * Φ r 1 1 ^ ((ij.val.2 : ℕ) - b) * ((ij.val.2 : ℕ).choose b : ℝ))) (uIcc t T)
+        s) * monom (a + b) ((ij.val.1 : ℕ) - a + ((ij.val.2 : ℕ) - b)) x) :=
+        (jet_sum_monom l Finset.univ (fun ij : Idx l ↦ Finset.range ((ij.val.1 : ℕ) + 1))
+          (fun ij : Idx l ↦ Finset.range ((ij.val.2 : ℕ) + 1)) (fun (ij : Idx l) a b ↦
             derivWithin (fun r ↦
-              (G r ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))) *
-              (Φ r 0 0 ^ a * Φ r 0 1 ^ ((ij.1.1 : ℕ) - a) * ((ij.1.1 : ℕ).choose a : ℝ)) *
-              (Φ r 1 0 ^ b * Φ r 1 1 ^ ((ij.1.2 : ℕ) - b) *
-                ((ij.1.2 : ℕ).choose b : ℝ))) (uIcc t T) s)
+              (G r ij / ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ))) *
+              (Φ r 0 0 ^ a * Φ r 0 1 ^ ((ij.val.1 : ℕ) - a) * ((ij.val.1 : ℕ).choose a : ℝ)) *
+              (Φ r 1 0 ^ b * Φ r 1 1 ^ ((ij.val.2 : ℕ) - b) *
+                ((ij.val.2 : ℕ).choose b : ℝ))) (uIcc t T) s)
           (fun (_ : Idx l) a b ↦ a + b) (fun (ij : Idx l) a b ↦
-            (ij.1.1 : ℕ) - a + ((ij.1.2 : ℕ) - b))).symm
+            (ij.val.1 : ℕ) - a + ((ij.val.2 : ℕ) - b))).symm
     _ = jet l (fun x : ℝ^2 ↦
         -(Poly.eval (jet l (advect (taylorTruncVec k (u s)) (G s).eval)) (linMap (Φ s) x)) +
         advect (taylorTruncVec 1 (u s)) (G s).eval (linMap (Φ s) x)) := by rw [hD]
@@ -1067,27 +1117,29 @@ theorem LA9_iii (k : ℕ) (hk : 1 ≤ k) (u : ℝ → ℝ^2 → ℝ^2)
 by the binomial theorem in the entries of `A`. A step of `LA9_iv_auxB`. -/
 private theorem LA9_iv_auxE {l' : ℕ} (H : Poly l') (A : Matrix (Fin 2) (Fin 2) ℝ) (p q : ℕ) :
     mixedPartial p q (fun x ↦ Poly.eval H (linMap A x)) 0 =
-      ∑ ij : Idx l', ∑ a ∈ Finset.range ((ij.1.1 : ℕ) + 1), ∑ b ∈ Finset.range ((ij.1.2 : ℕ) + 1),
-        (if p = a + b ∧ q = (ij.1.1 : ℕ) - a + ((ij.1.2 : ℕ) - b) then
-          (H ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))) *
-              (A 0 0 ^ a * A 0 1 ^ ((ij.1.1 : ℕ) - a) * ((ij.1.1 : ℕ).choose a : ℝ)) *
-              (A 1 0 ^ b * A 1 1 ^ ((ij.1.2 : ℕ) - b) * ((ij.1.2 : ℕ).choose b : ℝ)) *
+      ∑ ij : Idx l', ∑ a ∈ Finset.range ((ij.val.1 : ℕ) + 1), ∑ b ∈ Finset.range
+        ((ij.val.2 : ℕ) + 1),
+        (if p = a + b ∧ q = (ij.val.1 : ℕ) - a + ((ij.val.2 : ℕ) - b) then
+          (H ij / ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ))) *
+              (A 0 0 ^ a * A 0 1 ^ ((ij.val.1 : ℕ) - a) * ((ij.val.1 : ℕ).choose a : ℝ)) *
+              (A 1 0 ^ b * A 1 1 ^ ((ij.val.2 : ℕ) - b) * ((ij.val.2 : ℕ).choose b : ℝ)) *
             (Nat.factorial (a + b) : ℝ) *
-              (Nat.factorial ((ij.1.1 : ℕ) - a + ((ij.1.2 : ℕ) - b)) : ℝ) else 0) := by
+              (Nat.factorial ((ij.val.1 : ℕ) - a + ((ij.val.2 : ℕ) - b)) : ℝ) else 0) := by
   have he' : ∀ y : ℝ^2, Poly.eval H y = ∑ ij : Idx l',
-      (H ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))) *
-        monom ij.1.1 ij.1.2 y := by
+      (H ij / ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ))) *
+        monom ij.val.1 ij.val.2 y := by
     intro y; unfold Poly.eval monom
     exact Finset.sum_congr rfl fun _ _ ↦ by ring
   have hmon : ∀ (i j : ℕ) (x : ℝ^2), monom i j (linMap A x) =
       (A 0 0 * x 0 + A 0 1 * x 1) ^ i * (A 1 0 * x 0 + A 1 1 * x 1) ^ j := by
     intro i j x; simp [monom, linMap]
   have hexp : (fun x ↦ Poly.eval H (linMap A x)) = fun x ↦
-      ∑ ij : Idx l', ∑ a ∈ Finset.range ((ij.1.1 : ℕ) + 1), ∑ b ∈ Finset.range ((ij.1.2 : ℕ) + 1),
-        ((H ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))) *
-          (A 0 0 ^ a * A 0 1 ^ ((ij.1.1 : ℕ) - a) * ((ij.1.1 : ℕ).choose a : ℝ)) *
-          (A 1 0 ^ b * A 1 1 ^ ((ij.1.2 : ℕ) - b) * ((ij.1.2 : ℕ).choose b : ℝ))) *
-          monom (a + b) ((ij.1.1 : ℕ) - a + ((ij.1.2 : ℕ) - b)) x := by
+      ∑ ij : Idx l', ∑ a ∈ Finset.range ((ij.val.1 : ℕ) + 1), ∑ b ∈ Finset.range
+        ((ij.val.2 : ℕ) + 1),
+        ((H ij / ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ))) *
+          (A 0 0 ^ a * A 0 1 ^ ((ij.val.1 : ℕ) - a) * ((ij.val.1 : ℕ).choose a : ℝ)) *
+          (A 1 0 ^ b * A 1 1 ^ ((ij.val.2 : ℕ) - b) * ((ij.val.2 : ℕ).choose b : ℝ))) *
+          monom (a + b) ((ij.val.1 : ℕ) - a + ((ij.val.2 : ℕ) - b)) x := by
     funext x
     rw [he']
     refine Finset.sum_congr rfl fun ij _ ↦ ?_
@@ -1111,64 +1163,65 @@ private theorem LA9_iv_auxT {l' : ℕ} (H : Poly l') (A : Matrix (Fin 2) (Fin 2)
     (M S : ℝ) (hM : 0 ≤ M)
     (hS : 0 ≤ S) (hA : ∀ i j : Fin 2, |A i j| ≤ M) (p q d : ℕ) (hd : p + q = d)
     (hH : ∀ i j : ℕ, i + j = d → |H.coeff i j| ≤ S) (ij : Idx l') (a b : ℕ)
-    (ha : a ∈ Finset.range ((ij.1.1 : ℕ) + 1)) (hb : b ∈ Finset.range ((ij.1.2 : ℕ) + 1)) :
-    |(if p = a + b ∧ q = (ij.1.1 : ℕ) - a + ((ij.1.2 : ℕ) - b) then
-          (H ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))) *
-              (A 0 0 ^ a * A 0 1 ^ ((ij.1.1 : ℕ) - a) * ((ij.1.1 : ℕ).choose a : ℝ)) *
-              (A 1 0 ^ b * A 1 1 ^ ((ij.1.2 : ℕ) - b) * ((ij.1.2 : ℕ).choose b : ℝ)) *
+    (ha : a ∈ Finset.range ((ij.val.1 : ℕ) + 1)) (hb : b ∈ Finset.range ((ij.val.2 : ℕ) + 1)) :
+    |(if p = a + b ∧ q = (ij.val.1 : ℕ) - a + ((ij.val.2 : ℕ) - b) then
+          (H ij / ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ))) *
+              (A 0 0 ^ a * A 0 1 ^ ((ij.val.1 : ℕ) - a) * ((ij.val.1 : ℕ).choose a : ℝ)) *
+              (A 1 0 ^ b * A 1 1 ^ ((ij.val.2 : ℕ) - b) * ((ij.val.2 : ℕ).choose b : ℝ)) *
             (Nat.factorial (a + b) : ℝ) *
-              (Nat.factorial ((ij.1.1 : ℕ) - a + ((ij.1.2 : ℕ) - b)) : ℝ) else 0)| ≤
-      (if (ij.1.1 : ℕ) + (ij.1.2 : ℕ) = d then (1 : ℝ) else 0) *
+              (Nat.factorial ((ij.val.1 : ℕ) - a + ((ij.val.2 : ℕ) - b)) : ℝ) else 0)| ≤
+      (if (ij.val.1 : ℕ) + (ij.val.2 : ℕ) = d then (1 : ℝ) else 0) *
               (S * M ^ d * 2 ^ d * (Nat.factorial d : ℝ)) := by
   have ha' := Finset.mem_range.mp ha
   have hb' := Finset.mem_range.mp hb
   split_ifs with hc hijd
   · obtain ⟨hp, hq⟩ := hc
     have hHij : |H ij| ≤ S := by
-      have h := hH ij.1.1 ij.1.2 hijd
-      rw [Poly.coeff, dite_eq_left ij.2] at h
+      have h := hH ij.val.1 ij.val.2 hijd
+      rw [Poly.coeff, dite_eq_left ij.property] at h
       exact h
     have hfac : (Nat.factorial (a + b) : ℝ) *
-        (Nat.factorial ((ij.1.1 : ℕ) - a + ((ij.1.2 : ℕ) - b)) : ℝ) ≤ Nat.factorial d := by
+        (Nat.factorial ((ij.val.1 : ℕ) - a + ((ij.val.2 : ℕ) - b)) : ℝ) ≤ Nat.factorial d := by
       rw [← hp, ← hq, ← hd]
       exact_mod_cast Nat.le_of_dvd (Nat.factorial_pos _)
           (Nat.factorial_mul_factorial_dvd_factorial_add p q)
-    have h1 : |H ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))| ≤ S := by
+    have h1 : |H ij / ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ))| ≤ S := by
       rw [abs_div,
           abs_of_pos
-          (by positivity : (0 : ℝ) < (Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))]
+          (by positivity : (0 : ℝ) < (Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ))]
       refine (div_le_self (abs_nonneg _) ?_).trans hHij
-      have h1' : (1 : ℝ) ≤ Nat.factorial (ij.1.1 : ℕ) := by
+      have h1' : (1 : ℝ) ≤ Nat.factorial (ij.val.1 : ℕ) := by
         exact_mod_cast Nat.one_le_iff_ne_zero.mpr (Nat.factorial_ne_zero _)
-      have h2' : (1 : ℝ) ≤ Nat.factorial (ij.1.2 : ℕ) := by
+      have h2' : (1 : ℝ) ≤ Nat.factorial (ij.val.2 : ℕ) := by
         exact_mod_cast Nat.one_le_iff_ne_zero.mpr (Nat.factorial_ne_zero _)
       nlinarith
-    have h2 : |A 0 0 ^ a * A 0 1 ^ ((ij.1.1 : ℕ) - a) * ((ij.1.1 : ℕ).choose a : ℝ)| ≤
-        M ^ (ij.1.1 : ℕ) * 2 ^ (ij.1.1 : ℕ) := by
+    have h2 : |A 0 0 ^ a * A 0 1 ^ ((ij.val.1 : ℕ) - a) * ((ij.val.1 : ℕ).choose a : ℝ)| ≤
+        M ^ (ij.val.1 : ℕ) * 2 ^ (ij.val.1 : ℕ) := by
       rw [abs_mul, abs_mul, abs_pow, abs_pow, Nat.abs_cast]
-      have hc2 : (((ij.1.1 : ℕ).choose a : ℕ) : ℝ) ≤ 2 ^ (ij.1.1 : ℕ) := by
+      have hc2 : (((ij.val.1 : ℕ).choose a : ℕ) : ℝ) ≤ 2 ^ (ij.val.1 : ℕ) := by
         exact_mod_cast Nat.choose_le_two_pow _ _
-      calc |A 0 0| ^ a * |A 0 1| ^ ((ij.1.1 : ℕ) - a) * (((ij.1.1 : ℕ).choose a : ℕ) : ℝ)
-          ≤ M ^ a * M ^ ((ij.1.1 : ℕ) - a) * 2 ^ (ij.1.1 : ℕ) :=
+      calc |A 0 0| ^ a * |A 0 1| ^ ((ij.val.1 : ℕ) - a) * (((ij.val.1 : ℕ).choose a : ℕ) : ℝ)
+          ≤ M ^ a * M ^ ((ij.val.1 : ℕ) - a) * 2 ^ (ij.val.1 : ℕ) :=
             mul_le_mul (mul_le_mul (pow_le_pow_left₀ (abs_nonneg _) (hA 0 0) _)
               (pow_le_pow_left₀ (abs_nonneg _) (hA 0 1) _) (by positivity) (by positivity)) hc2
               (by positivity) (by positivity)
-        _ = M ^ (ij.1.1 : ℕ) * 2 ^ (ij.1.1 : ℕ) := by
-          rw [← pow_add, show a + ((ij.1.1 : ℕ) - a) = (ij.1.1 : ℕ) by omega]
-    have h3 : |A 1 0 ^ b * A 1 1 ^ ((ij.1.2 : ℕ) - b) * ((ij.1.2 : ℕ).choose b : ℝ)| ≤
-        M ^ (ij.1.2 : ℕ) * 2 ^ (ij.1.2 : ℕ) := by
+        _ = M ^ (ij.val.1 : ℕ) * 2 ^ (ij.val.1 : ℕ) := by
+          rw [← pow_add, show a + ((ij.val.1 : ℕ) - a) = (ij.val.1 : ℕ) by omega]
+    have h3 : |A 1 0 ^ b * A 1 1 ^ ((ij.val.2 : ℕ) - b) * ((ij.val.2 : ℕ).choose b : ℝ)| ≤
+        M ^ (ij.val.2 : ℕ) * 2 ^ (ij.val.2 : ℕ) := by
       rw [abs_mul, abs_mul, abs_pow, abs_pow, Nat.abs_cast]
-      have hc2 : (((ij.1.2 : ℕ).choose b : ℕ) : ℝ) ≤ 2 ^ (ij.1.2 : ℕ) := by
+      have hc2 : (((ij.val.2 : ℕ).choose b : ℕ) : ℝ) ≤ 2 ^ (ij.val.2 : ℕ) := by
         exact_mod_cast Nat.choose_le_two_pow _ _
-      calc |A 1 0| ^ b * |A 1 1| ^ ((ij.1.2 : ℕ) - b) * (((ij.1.2 : ℕ).choose b : ℕ) : ℝ)
-          ≤ M ^ b * M ^ ((ij.1.2 : ℕ) - b) * 2 ^ (ij.1.2 : ℕ) :=
+      calc |A 1 0| ^ b * |A 1 1| ^ ((ij.val.2 : ℕ) - b) * (((ij.val.2 : ℕ).choose b : ℕ) : ℝ)
+          ≤ M ^ b * M ^ ((ij.val.2 : ℕ) - b) * 2 ^ (ij.val.2 : ℕ) :=
             mul_le_mul (mul_le_mul (pow_le_pow_left₀ (abs_nonneg _) (hA 1 0) _)
               (pow_le_pow_left₀ (abs_nonneg _) (hA 1 1) _) (by positivity) (by positivity)) hc2
               (by positivity) (by positivity)
-        _ = M ^ (ij.1.2 : ℕ) * 2 ^ (ij.1.2 : ℕ) := by
-          rw [← pow_add, show b + ((ij.1.2 : ℕ) - b) = (ij.1.2 : ℕ) by omega]
+        _ = M ^ (ij.val.2 : ℕ) * 2 ^ (ij.val.2 : ℕ) := by
+          rw [← pow_add, show b + ((ij.val.2 : ℕ) - b) = (ij.val.2 : ℕ) by omega]
     rw [one_mul, abs_mul, abs_mul, Nat.abs_cast, Nat.abs_cast, abs_mul, abs_mul]
-    calc _ ≤ S * (M ^ (ij.1.1 : ℕ) * 2 ^ (ij.1.1 : ℕ)) * (M ^ (ij.1.2 : ℕ) * 2 ^ (ij.1.2 : ℕ)) *
+    calc _ ≤ S * (M ^ (ij.val.1 : ℕ) * 2 ^ (ij.val.1 : ℕ)) * (M ^ (ij.val.2 : ℕ) * 2 ^
+      (ij.val.2 : ℕ)) *
           (Nat.factorial d : ℝ) := by
           rw [mul_assoc (|_| * |_| * |_|)]
           exact mul_le_mul (mul_le_mul (mul_le_mul h1 h2 (abs_nonneg _) hS) h3 (abs_nonneg _)
@@ -1188,57 +1241,60 @@ theorem LA9_iv_auxB {l' : ℕ} (H : Poly l') (A : Matrix (Fin 2) (Fin 2) ℝ) (M
       ((d : ℝ) + 1) ^ 3 * 2 ^ d * (Nat.factorial d : ℝ) * M ^ d * S := by
   rw [LA9_iv_auxE]
   have hK : (0 : ℝ) ≤ (S * M ^ d * 2 ^ d * (Nat.factorial d : ℝ)) := by positivity
-  calc |∑ ij : Idx l', ∑ a ∈ Finset.range ((ij.1.1 : ℕ) + 1), ∑ b ∈ Finset.range ((ij.1.2 : ℕ) + 1),
-        (if p = a + b ∧ q = (ij.1.1 : ℕ) - a + ((ij.1.2 : ℕ) - b) then
-          (H ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))) *
-              (A 0 0 ^ a * A 0 1 ^ ((ij.1.1 : ℕ) - a) * ((ij.1.1 : ℕ).choose a : ℝ)) *
-              (A 1 0 ^ b * A 1 1 ^ ((ij.1.2 : ℕ) - b) * ((ij.1.2 : ℕ).choose b : ℝ)) *
+  calc |∑ ij : Idx l', ∑ a ∈ Finset.range ((ij.val.1 : ℕ) + 1), ∑ b ∈ Finset.range
+        ((ij.val.2 : ℕ) + 1),
+        (if p = a + b ∧ q = (ij.val.1 : ℕ) - a + ((ij.val.2 : ℕ) - b) then
+          (H ij / ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ))) *
+              (A 0 0 ^ a * A 0 1 ^ ((ij.val.1 : ℕ) - a) * ((ij.val.1 : ℕ).choose a : ℝ)) *
+              (A 1 0 ^ b * A 1 1 ^ ((ij.val.2 : ℕ) - b) * ((ij.val.2 : ℕ).choose b : ℝ)) *
             (Nat.factorial (a + b) : ℝ) *
-              (Nat.factorial ((ij.1.1 : ℕ) - a + ((ij.1.2 : ℕ) - b)) : ℝ) else 0)|
-      ≤ ∑ ij : Idx l', |∑ a ∈ Finset.range ((ij.1.1 : ℕ) + 1),
-              ∑ b ∈ Finset.range ((ij.1.2 : ℕ) + 1),
-              (if p = a + b ∧ q = (ij.1.1 : ℕ) - a + ((ij.1.2 : ℕ) - b) then
-          (H ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))) *
-              (A 0 0 ^ a * A 0 1 ^ ((ij.1.1 : ℕ) - a) * ((ij.1.1 : ℕ).choose a : ℝ)) *
-              (A 1 0 ^ b * A 1 1 ^ ((ij.1.2 : ℕ) - b) * ((ij.1.2 : ℕ).choose b : ℝ)) *
+              (Nat.factorial ((ij.val.1 : ℕ) - a + ((ij.val.2 : ℕ) - b)) : ℝ) else 0)|
+      ≤ ∑ ij : Idx l', |∑ a ∈ Finset.range ((ij.val.1 : ℕ) + 1),
+              ∑ b ∈ Finset.range ((ij.val.2 : ℕ) + 1),
+              (if p = a + b ∧ q = (ij.val.1 : ℕ) - a + ((ij.val.2 : ℕ) - b) then
+          (H ij / ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ))) *
+              (A 0 0 ^ a * A 0 1 ^ ((ij.val.1 : ℕ) - a) * ((ij.val.1 : ℕ).choose a : ℝ)) *
+              (A 1 0 ^ b * A 1 1 ^ ((ij.val.2 : ℕ) - b) * ((ij.val.2 : ℕ).choose b : ℝ)) *
             (Nat.factorial (a + b) : ℝ) *
-              (Nat.factorial ((ij.1.1 : ℕ) - a + ((ij.1.2 : ℕ) - b)) : ℝ) else 0)| :=
+              (Nat.factorial ((ij.val.1 : ℕ) - a + ((ij.val.2 : ℕ) - b)) : ℝ) else 0)| :=
         Finset.abs_sum_le_sum_abs _ _
-    _ ≤ ∑ ij : Idx l', ∑ a ∈ Finset.range ((ij.1.1 : ℕ) + 1), |∑ b ∈
-        Finset.range ((ij.1.2 : ℕ) + 1),
-        (if p = a + b ∧ q = (ij.1.1 : ℕ) - a + ((ij.1.2 : ℕ) - b) then
-          (H ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))) *
-              (A 0 0 ^ a * A 0 1 ^ ((ij.1.1 : ℕ) - a) * ((ij.1.1 : ℕ).choose a : ℝ)) *
-              (A 1 0 ^ b * A 1 1 ^ ((ij.1.2 : ℕ) - b) * ((ij.1.2 : ℕ).choose b : ℝ)) *
+    _ ≤ ∑ ij : Idx l', ∑ a ∈ Finset.range ((ij.val.1 : ℕ) + 1), |∑ b ∈
+        Finset.range ((ij.val.2 : ℕ) + 1),
+        (if p = a + b ∧ q = (ij.val.1 : ℕ) - a + ((ij.val.2 : ℕ) - b) then
+          (H ij / ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ))) *
+              (A 0 0 ^ a * A 0 1 ^ ((ij.val.1 : ℕ) - a) * ((ij.val.1 : ℕ).choose a : ℝ)) *
+              (A 1 0 ^ b * A 1 1 ^ ((ij.val.2 : ℕ) - b) * ((ij.val.2 : ℕ).choose b : ℝ)) *
             (Nat.factorial (a + b) : ℝ) *
-              (Nat.factorial ((ij.1.1 : ℕ) - a + ((ij.1.2 : ℕ) - b)) : ℝ) else 0)| :=
+              (Nat.factorial ((ij.val.1 : ℕ) - a + ((ij.val.2 : ℕ) - b)) : ℝ) else 0)| :=
         Finset.sum_le_sum fun ij _ ↦ Finset.abs_sum_le_sum_abs _ _
-    _ ≤ ∑ ij : Idx l', ∑ a ∈ Finset.range ((ij.1.1 : ℕ) + 1), ∑ b ∈ Finset.range ((ij.1.2 : ℕ) + 1),
-        |(if p = a + b ∧ q = (ij.1.1 : ℕ) - a + ((ij.1.2 : ℕ) - b) then
-          (H ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))) *
-              (A 0 0 ^ a * A 0 1 ^ ((ij.1.1 : ℕ) - a) * ((ij.1.1 : ℕ).choose a : ℝ)) *
-              (A 1 0 ^ b * A 1 1 ^ ((ij.1.2 : ℕ) - b) * ((ij.1.2 : ℕ).choose b : ℝ)) *
+    _ ≤ ∑ ij : Idx l', ∑ a ∈ Finset.range ((ij.val.1 : ℕ) + 1), ∑ b ∈ Finset.range
+      ((ij.val.2 : ℕ) + 1),
+        |(if p = a + b ∧ q = (ij.val.1 : ℕ) - a + ((ij.val.2 : ℕ) - b) then
+          (H ij / ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ))) *
+              (A 0 0 ^ a * A 0 1 ^ ((ij.val.1 : ℕ) - a) * ((ij.val.1 : ℕ).choose a : ℝ)) *
+              (A 1 0 ^ b * A 1 1 ^ ((ij.val.2 : ℕ) - b) * ((ij.val.2 : ℕ).choose b : ℝ)) *
             (Nat.factorial (a + b) : ℝ) *
-              (Nat.factorial ((ij.1.1 : ℕ) - a + ((ij.1.2 : ℕ) - b)) : ℝ) else 0)| :=
+              (Nat.factorial ((ij.val.1 : ℕ) - a + ((ij.val.2 : ℕ) - b)) : ℝ) else 0)| :=
         Finset.sum_le_sum fun ij _ ↦ Finset.sum_le_sum fun a _ ↦ Finset.abs_sum_le_sum_abs _ _
-    _ ≤ ∑ ij : Idx l', ∑ a ∈ Finset.range ((ij.1.1 : ℕ) + 1), ∑ b ∈ Finset.range ((ij.1.2 : ℕ) + 1),
-          (if (ij.1.1 : ℕ) + (ij.1.2 : ℕ) = d then (1 : ℝ) else 0) *
+    _ ≤ ∑ ij : Idx l', ∑ a ∈ Finset.range ((ij.val.1 : ℕ) + 1), ∑ b ∈ Finset.range
+      ((ij.val.2 : ℕ) + 1),
+          (if (ij.val.1 : ℕ) + (ij.val.2 : ℕ) = d then (1 : ℝ) else 0) *
             (S * M ^ d * 2 ^ d * (Nat.factorial d : ℝ)) :=
         Finset.sum_le_sum fun ij _ ↦ Finset.sum_le_sum fun a ha ↦ Finset.sum_le_sum fun b hb ↦
           LA9_iv_auxT H A M S hM hS hA p q d hd hH ij a b ha hb
-    _ = ∑ ij : Idx l', (if (ij.1.1 : ℕ) + (ij.1.2 : ℕ) = d then (1 : ℝ) else 0) *
-          ((((ij.1.1 : ℕ) : ℝ) + 1) * (((ij.1.2 : ℕ) : ℝ) + 1) *
+    _ = ∑ ij : Idx l', (if (ij.val.1 : ℕ) + (ij.val.2 : ℕ) = d then (1 : ℝ) else 0) *
+          ((((ij.val.1 : ℕ) : ℝ) + 1) * (((ij.val.2 : ℕ) : ℝ) + 1) *
             (S * M ^ d * 2 ^ d * (Nat.factorial d : ℝ))) := by
         refine Finset.sum_congr rfl fun ij _ ↦ ?_
         simp only [Finset.sum_const, Finset.card_range]
         ring
-    _ ≤ ∑ ij : Idx l', (if (ij.1.1 : ℕ) + (ij.1.2 : ℕ) = d then (1 : ℝ) else 0) *
+    _ ≤ ∑ ij : Idx l', (if (ij.val.1 : ℕ) + (ij.val.2 : ℕ) = d then (1 : ℝ) else 0) *
         (((d : ℝ) + 1) ^ 2 * (S * M ^ d * 2 ^ d * (Nat.factorial d : ℝ))) := by
         refine Finset.sum_le_sum fun ij _ ↦ ?_
         split_ifs with h
         · rw [one_mul, one_mul]
-          have hi : ((ij.1.1 : ℕ) : ℝ) + 1 ≤ (d : ℝ) + 1 := by cas
-          have hj : ((ij.1.2 : ℕ) : ℝ) + 1 ≤ (d : ℝ) + 1 := by cas
+          have hi : ((ij.val.1 : ℕ) : ℝ) + 1 ≤ (d : ℝ) + 1 := by cas
+          have hj : ((ij.val.2 : ℕ) : ℝ) + 1 ≤ (d : ℝ) + 1 := by cas
           have := mul_le_mul hi hj (by positivity) (by positivity)
           nlinarith
         · simp
@@ -1273,7 +1329,7 @@ theorem LA9_iv_auxV {l' : ℕ} (H : Poly l') (A : Matrix (Fin 2) (Fin 2) ℝ) (p
   rw [LA9_iv_auxE]
   refine Finset.sum_eq_zero fun ij _ ↦ Finset.sum_eq_zero fun a ha ↦
       Finset.sum_eq_zero fun b hb ↦ ?_
-  have := Finset.mem_range.mp ha; have := Finset.mem_range.mp hb; have := ij.2
+  have := Finset.mem_range.mp ha; have := Finset.mem_range.mp hb; have := ij.property
   rw [ite_eq_right (by omega)]
 
 /-- The jets of the moved field are bounded by powers of the bound `M` on `Φ` and `Φ⁻¹`: there are
@@ -1377,7 +1433,7 @@ theorem LA9_iv : ∃ C : ℕ → ℝ,
       2 * ((((k : ℕ) : ℝ) + 1) ^ 3 * 2 ^ k * (Nat.factorial k : ℝ)) * M ^ (k + 1) * U := by
     have : Nonempty (Fin 2 × Idx k) := ⟨(0, ⟨(0, 0), by simp⟩)⟩
     unfold jetNorm
-    exact ciSup_le fun mij ↦ hjet mij.1 mij.2.1.1 mij.2.1.2 mij.2.2
+    exact ciSup_le fun mij ↦ hjet mij.1 mij.2.val.1 mij.2.val.2 mij.2.property
   refine ⟨fun m p q _ h3 hk ↦ hpart1 m p q h3 hk, h2, ?_⟩
   have hB0 : (0 : ℝ) ≤ 2 * ((((k : ℕ) : ℝ) + 1) ^ 3 * 2 ^ k * (Nat.factorial k : ℝ)) * M ^
       (k + 1) := by positivity

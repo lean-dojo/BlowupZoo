@@ -591,6 +591,179 @@ private theorem tilt {P : DesignParams} (hP : P.Admissible) {W : StageWindows} {
               ← Real.rpow_natCast (N P N1 (k + 1)) (Q P (k + 2)),
             ← Real.rpow_mul hx0.le]
 
+/-- The tail of `LargenessN3`: `160 Q_{l-1} log log N_{l-2} ≤ log N_{l-2}` for every `l ≥ 3`. -/
+private theorem proof_n3Tail {P : DesignParams} (hP : P.Admissible) {N1 : ℝ}
+    (h2 : 1 ≤ Real.log N1) (h5' : 320 * (Q P 2 : ℝ) * Real.log (Real.log N1) ≤ Real.log N1)
+    (h23 : 1280 * Real.log (Q P 2 : ℝ) ≤ Real.log N1) (h24 : (1280 : ℝ) ≤ Real.log N1) :
+    ∀ l : ℕ, 3 ≤ l → 160 * (Q P (l - 1) : ℝ) * Real.log (Real.log (N P N1 (l - 2))) ≤
+      Real.log (N P N1 (l - 2)) := by
+  intro l hl
+  obtain ⟨j, rfl⟩ : ∃ j, l = j + 3 := ⟨l - 3, by omega⟩
+  change 160 * (Q P (j + 2) : ℝ) * Real.log (Real.log (N P N1 (j + 1))) ≤
+      Real.log (N P N1 (j + 1))
+  have ht := tail_ratio hP h5' h23 h24 j
+  have hll0 : 0 ≤ Real.log (Real.log (N P N1 (j + 1))) :=
+    Real.log_nonneg (log_N_ge hP h2 j).1
+  have hQ0 : (0 : ℝ) ≤ (Q P (j + 2) : ℝ) := Nat.cast_nonneg _
+  nlinarith [ht, mul_nonneg hQ0 hll0]
+
+/-- `LargenessN6`: the first gauge bounds the duration of the first stage plus `C_T / σ₀`, once
+`|A| + |B| ≤ N₀^4 (log N₁)^9` for the coefficients `A`, `B` of `log N₁` and `1`. -/
+private theorem proof_n6 {W : StageWindows} {P : DesignParams} {N1 : ℝ}
+    (hsig : 0 < P.sigma0) (hsin : 0 < Real.sin P.sStar) (h2 : 1 ≤ Real.log N1)
+    (h7 : |(((Q P 1 / 120 : ℕ) : ℝ) + 5 + beta) / (P.sigma0 * Real.sin P.sStar)| +
+      |(2 + P.Lambda1⁻¹) / (P.sigma0 * Real.sin P.sStar) + W.CT / P.sigma0| ≤
+        P.N0 ^ 4 * Real.log N1 ^ 9) :
+    LargenessN6 W P N1 := by
+  set A5 : ℝ := ((((Q P 1 / 120 : ℕ) : ℝ) + 5 + beta)) / (P.sigma0 * Real.sin P.sStar) with hA5
+  set B5 : ℝ := (2 + P.Lambda1⁻¹) / (P.sigma0 * Real.sin P.sStar) + W.CT / P.sigma0 with hB5
+  change ((((Q P 1 / 120 : ℕ) : ℝ) + 5 + beta) * Real.log N1 + 2 + P.Lambda1⁻¹)
+        / (P.sigma0 * Real.sin P.sStar) + W.CT / P.sigma0 ≤ P.N0 ^ 4 * Real.log N1 ^ 10
+  have e : ((((Q P 1 / 120 : ℕ) : ℝ) + 5 + beta) * Real.log N1 + 2 + P.Lambda1⁻¹)
+        / (P.sigma0 * Real.sin P.sStar) + W.CT / P.sigma0 = A5 * Real.log N1 + B5 := by
+    rw [hA5, hB5]; field_simp; ring
+  rw [e]
+  have hA : A5 * Real.log N1 ≤ |A5| * Real.log N1 :=
+    mul_le_mul_of_nonneg_right (le_abs_self _) (by linarith only [h2])
+  have hB : B5 ≤ |B5| * Real.log N1 := by
+    calc B5 ≤ |B5| := le_abs_self _
+      _ = |B5| * 1 := (mul_one _).symm
+      _ ≤ |B5| * Real.log N1 := mul_le_mul_of_nonneg_left h2 (abs_nonneg _)
+  have hy9 : 0 ≤ Real.log N1 := by linarith only [h2]
+  calc A5 * Real.log N1 + B5 ≤ (|A5| + |B5|) * Real.log N1 := by linarith only [hA, hB]
+    _ ≤ P.N0 ^ 4 * Real.log N1 ^ 9 * Real.log N1 := mul_le_mul_of_nonneg_right h7 hy9
+    _ = P.N0 ^ 4 * Real.log N1 ^ 10 := by ring
+
+/-- The level-gain clause of `LargenessN8`: `7 K_0 δ_m ≤ s₀ / 2` for every stage `m ≥ 1`. -/
+private theorem proof_levelGain {P : DesignParams} (hP : P.Admissible) {N1 : ℝ} {K : ℕ → ℝ}
+    (h1 : 1 < N1) (hgauge : StagesGauge P N1)
+    (h17 : |7 * K 0| * N1 ^ (-(3 / 4 : ℝ)) < P.s0 / 2) :
+    ∀ m : ℕ, 1 ≤ m → 7 * K 0 * levelGain P N1 m ≤ P.s0 / 2 := by
+  intro m hm
+  obtain ⟨j, rfl⟩ : ∃ j, m = j + 1 := ⟨m - 1, by omega⟩
+  have hδ : 0 ≤ levelGain P N1 (j + 1) := by
+    change 0 ≤ gaugePi P N1 (j + 1) ^ 5 * N P N1 (j + 1) ^ (-(7 / 8 : ℝ))
+    exact mul_nonneg (pow_nonneg (gaugePi_nonneg P N1 j) 5)
+        (Real.rpow_nonneg (by
+      linarith only [Construction.Cascade.OrderChoice.one_lt_N_succ P h1 j]) _)
+  calc 7 * K 0 * levelGain P N1 (j + 1)
+      ≤ |7 * K 0| * levelGain P N1 (j + 1) :=
+        mul_le_mul_of_nonneg_right (le_abs_self _) hδ
+    _ ≤ |7 * K 0| * N1 ^ (-(3 / 4 : ℝ)) :=
+        mul_le_mul_of_nonneg_left
+          (levelGain_le hP h1 hgauge j) (abs_nonneg _)
+    _ ≤ P.s0 / 2 := h17.le
+
+/-- The `C_ψ` letter clause: `C_ψ + 2 C_W E_{m-1} ≤ Π_m` for every stage `m ≥ 2`. -/
+private theorem proof_cpsiClock {W : StageWindows} {P : DesignParams} (hP : P.Admissible)
+    {N1 : ℝ} (h1 : 1 < N1) (h2 : 1 ≤ Real.log N1)
+    (h30 : |P.Cpsi| + |2 * W.CW * Real.sqrt W.CSig| ≤ N1 ^ (4 - beta / 2)) :
+    ∀ m : ℕ, 2 ≤ m →
+      P.Cpsi + 2 * W.CW * Cascade.cascadeClockEnv W P N1 (m - 1) ≤ gaugePi P N1 m := by
+  intro m hm
+  obtain ⟨k, rfl⟩ : ∃ k, m = k + 2 := ⟨m - 2, by omega⟩
+  change P.Cpsi + 2 * W.CW * Cascade.cascadeClockEnv W P N1 (k + 1) ≤ gaugePi P N1 (k + 2)
+  rw [cascadeClockEnv_succ]
+  have hx := Construction.Cascade.OrderChoice.one_lt_N_succ P h1 k
+  have hp1 : 1 ≤ N P N1 (k + 1) ^ (beta / 2) :=
+    Real.one_le_rpow hx.le (by unfold beta; norm_num)
+  have hp0 : 0 ≤ N P N1 (k + 1) ^ (beta / 2) := by linarith only [hp1]
+  calc P.Cpsi + 2 * W.CW * (Real.sqrt W.CSig * N P N1 (k + 1) ^ (beta / 2))
+      ≤ |P.Cpsi| * N P N1 (k + 1) ^ (beta / 2)
+          + |2 * W.CW * Real.sqrt W.CSig| * N P N1 (k + 1) ^ (beta / 2) := by
+        have h1' : P.Cpsi ≤ |P.Cpsi| * N P N1 (k + 1) ^ (beta / 2) := by
+          calc P.Cpsi ≤ |P.Cpsi| := le_abs_self _
+            _ = |P.Cpsi| * 1 := (mul_one _).symm
+            _ ≤ |P.Cpsi| * N P N1 (k + 1) ^ (beta / 2) :=
+              mul_le_mul_of_nonneg_left hp1 (abs_nonneg _)
+        have h2' : 2 * W.CW * (Real.sqrt W.CSig * N P N1 (k + 1) ^ (beta / 2))
+            ≤ |2 * W.CW * Real.sqrt W.CSig| * N P N1 (k + 1) ^ (beta / 2) := by
+          rw [show 2 * W.CW * (Real.sqrt W.CSig * N P N1 (k + 1) ^ (beta / 2))
+              = (2 * W.CW * Real.sqrt W.CSig) * N P N1 (k + 1) ^ (beta / 2) by ring]
+          exact mul_le_mul_of_nonneg_right (le_abs_self _) hp0
+        linarith only [h1', h2']
+    _ = (|P.Cpsi| + |2 * W.CW * Real.sqrt W.CSig|) * N P N1 (k + 1) ^ (beta / 2) := by ring
+    _ ≤ gaugePi P N1 (k + 2) :=
+        const_rpow_le_gaugePi hP h1 h2 (by unfold beta; norm_num) h30 k
+
+/-- The clock-product clause `LargenessAfterLanding`: `C_W E_{m-1} E_m ≤ ε N_m^β` for every
+stage `m ≥ 1`. -/
+private theorem proof_afterLanding {W : StageWindows} {P : DesignParams} (hP : P.Admissible)
+    {ε N1 : ℝ} (hε : 0 < ε) (h1 : 1 < N1)
+    (h31 : W.CW * P.sigma0 * Real.sqrt W.CSig ≤ ε * N1 ^ (beta / 2))
+    (h32 : W.CW * Real.sqrt W.CSig * Real.sqrt W.CSig ≤ ε * N1) :
+    Cascade.LargenessAfterLanding W P ε N1 := by
+  change ∀ m : ℕ, 1 ≤ m →
+    W.CW * Cascade.cascadeClockEnv W P N1 (m - 1) * Cascade.cascadeClockEnv W P N1 m ≤
+      ε * N P N1 m ^ beta
+  intro m hm
+  obtain ⟨j, rfl⟩ : ∃ j, m = j + 1 := ⟨m - 1, by omega⟩
+  have hx := Construction.Cascade.OrderChoice.one_lt_N_succ P h1 j
+  have hx0 : 0 < N P N1 (j + 1) := by linarith only [hx]
+  have hsplit : N P N1 (j + 1) ^ beta = N P N1 (j + 1) ^ (beta / 2) * N P N1 (j + 1) ^
+      (beta / 2) := by
+    rw [← Real.rpow_add hx0]; ring_nf
+  have hq0 : 0 ≤ N P N1 (j + 1) ^ (beta / 2) := Real.rpow_nonneg hx0.le _
+  cases j with
+  | zero =>
+    change W.CW * Cascade.cascadeClockEnv W P N1 0 * Cascade.cascadeClockEnv W P N1 1 ≤
+      ε * N P N1 1 ^ beta
+    rw [cascadeClockEnv_zero, cascadeClockEnv_succ, hsplit]
+    calc W.CW * P.sigma0 * (Real.sqrt W.CSig * N P N1 1 ^ (beta / 2))
+        = (W.CW * P.sigma0 * Real.sqrt W.CSig) * N P N1 1 ^ (beta / 2) := by ring
+      _ ≤ (ε * N1 ^ (beta / 2)) * N P N1 1 ^ (beta / 2) := mul_le_mul_of_nonneg_right h31 hq0
+      _ = ε * (N P N1 1 ^ (beta / 2) * N P N1 1 ^ (beta / 2)) := by
+          rw [Construction.Cascade.OrderChoice.N_one]; ring
+  | succ k =>
+    change W.CW * Cascade.cascadeClockEnv W P N1 (k + 1) *
+        Cascade.cascadeClockEnv W P N1 (k + 2) ≤ ε * N P N1 (k + 2) ^ beta
+    rw [cascadeClockEnv_succ, cascadeClockEnv_succ, hsplit]
+    have core : W.CW * Real.sqrt W.CSig * Real.sqrt W.CSig * N P N1 (k + 1) ^ (beta / 2)
+        ≤ ε * N P N1 (k + 2) ^ (beta / 2) :=
+      const_rpow_le_next hP h1 hε (by unfold beta; norm_num) h32 k
+    calc W.CW * (Real.sqrt W.CSig * N P N1 (k + 1) ^ (beta / 2))
+          * (Real.sqrt W.CSig * N P N1 (k + 2) ^ (beta / 2))
+        = (W.CW * Real.sqrt W.CSig * Real.sqrt W.CSig * N P N1 (k + 1) ^ (beta / 2))
+          * N P N1 (k + 2) ^ (beta / 2) := by ring
+      _ ≤ (ε * N P N1 (k + 2) ^ (beta / 2)) * N P N1 (k + 2) ^ (beta / 2) :=
+          mul_le_mul_of_nonneg_right core hq0
+      _ = ε * (N P N1 (k + 2) ^ (beta / 2) * N P N1 (k + 2) ^ (beta / 2)) := by ring
+
+/-- The first letter clause: `C_Σ N_{m-1}^β ≤ Π_m`, `E_{m-1} ≤ Π_m` and `1 ≤ Π_m` for `m ≥ 1`. -/
+private theorem proof_letters {W : StageWindows} {P : DesignParams} (hP : P.Admissible)
+    {N1 : ℝ} (h1 : 1 < N1) (h2 : 1 ≤ Real.log N1)
+    (h16 : W.CSig ≤ N1 ^ (4 - beta)) (h21 : W.CSig * P.N0 ^ beta ≤ P.N0 ^ 4 * Real.log N1 ^ 10)
+    (h26 : P.sigma0 ≤ P.N0 ^ 4 * Real.log N1 ^ 10)
+    (h27 : Real.sqrt W.CSig ≤ N1 ^ (4 - beta / 2)) :
+    ∀ m : ℕ, 1 ≤ m → W.CSig * N P N1 (m - 1) ^ beta ≤ gaugePi P N1 m ∧
+      Cascade.cascadeClockEnv W P N1 (m - 1) ≤ gaugePi P N1 m ∧ 1 ≤ gaugePi P N1 m := by
+  intro m hm
+  obtain ⟨j, rfl⟩ : ∃ j, m = j + 1 := ⟨m - 1, by omega⟩
+  refine ⟨lettersA_of hP h1 h2 h21 h16 (j + 1) (by omega), ?_, (gaugePi_ge hP h1 h2 j).1⟩
+  cases j with
+  | zero => exact h26
+  | succ k =>
+    change Cascade.cascadeClockEnv W P N1 (k + 1) ≤ gaugePi P N1 (k + 2)
+    rw [cascadeClockEnv_succ]
+    exact const_rpow_le_gaugePi hP h1 h2 (by unfold beta; norm_num) h27 k
+
+/-- The `ζ` letter clause: `max(ζ_hi, (1 + ε) ζ_lo⁻¹) E_{m-1} ≤ Π_m` for every stage `m ≥ 1`. -/
+private theorem proof_zetaClock {W : StageWindows} {P : DesignParams} (hP : P.Admissible)
+    {ε N1 : ℝ} (h1 : 1 < N1) (h2 : 1 ≤ Real.log N1)
+    (h38 : max W.zetaHi ((1 + ε) * W.zetaLo⁻¹) * P.sigma0 ≤ P.N0 ^ 4 * Real.log N1 ^ 10)
+    (h39 : max W.zetaHi ((1 + ε) * W.zetaLo⁻¹) * Real.sqrt W.CSig ≤ N1 ^ (4 - beta / 2)) :
+    ∀ m : ℕ, 1 ≤ m → max W.zetaHi ((1 + ε) * W.zetaLo⁻¹) *
+      Cascade.cascadeClockEnv W P N1 (m - 1) ≤ gaugePi P N1 m := by
+  intro m hm
+  obtain ⟨j, rfl⟩ : ∃ j, m = j + 1 := ⟨m - 1, by omega⟩
+  cases j with
+  | zero => exact h38
+  | succ k =>
+    change max W.zetaHi ((1 + ε) * W.zetaLo⁻¹) * Cascade.cascadeClockEnv W P N1 (k + 1) ≤
+      gaugePi P N1 (k + 2)
+    rw [cascadeClockEnv_succ, ← mul_assoc]
+    exact const_rpow_le_gaugePi hP h1 h2 (by unfold beta; norm_num) h39 k
+
 end AffineCore.Interface.ThresholdExists
 
 namespace AffineCore.Interface
@@ -740,15 +913,7 @@ theorem ThresholdExists.proof : ThresholdExists := by
       ⟨hgauge, hlog⟩, ⟨h14, ?_, ?_⟩,
         ⟨h15, ⟨h1.le, h18, h19, ?_⟩, stagesSq_of hP h2, ?_⟩,
       ?_, ?_, ?_, ?_, ?_, ?_⟩
-    · intro l hl
-      obtain ⟨j, rfl⟩ : ∃ j, l = j + 3 := ⟨l - 3, by omega⟩
-      change 160 * (Q P (j + 2) : ℝ) * Real.log (Real.log (N P N1 (j + 1))) ≤
-          Real.log (N P N1 (j + 1))
-      have ht := tail_ratio hP h5' h23 h24 j
-      have hll0 : 0 ≤ Real.log (Real.log (N P N1 (j + 1))) :=
-        Real.log_nonneg (log_N_ge hP h2 j).1
-      have hQ0 : (0 : ℝ) ≤ (Q P (j + 2) : ℝ) := Nat.cast_nonneg _
-      nlinarith [ht, mul_nonneg hQ0 hll0]
+    · exact proof_n3Tail hP h2 h5' h23 h24
     · rw [hPi1]; exact h33
     · intro m hm
       obtain ⟨j, rfl⟩ : ∃ j, m = j + 1 := ⟨m - 1, by omega⟩
@@ -759,37 +924,8 @@ theorem ThresholdExists.proof : ThresholdExists := by
         linarith only [this, h28]
     · rw [hPi1]; linarith only [h9]
     · rw [hPi1]; exact h35
-    · change ((((Q P 1 / 120 : ℕ) : ℝ) + 5 + beta) * Real.log N1 + 2 + P.Lambda1⁻¹)
-          / (P.sigma0 * Real.sin P.sStar) + W.CT / P.sigma0 ≤ gaugePi P N1 1
-      rw [hPi1]
-      have e : ((((Q P 1 / 120 : ℕ) : ℝ) + 5 + beta) * Real.log N1 + 2 + P.Lambda1⁻¹)
-            / (P.sigma0 * Real.sin P.sStar) + W.CT / P.sigma0 = A5 * Real.log N1 + B5 := by
-        rw [hA5, hB5]; field_simp; ring
-      rw [e]
-      have hA : A5 * Real.log N1 ≤ |A5| * Real.log N1 :=
-        mul_le_mul_of_nonneg_right (le_abs_self _) (by linarith only [h2])
-      have hB : B5 ≤ |B5| * Real.log N1 := by
-        calc B5 ≤ |B5| := le_abs_self _
-          _ = |B5| * 1 := (mul_one _).symm
-          _ ≤ |B5| * Real.log N1 := mul_le_mul_of_nonneg_left h2 (abs_nonneg _)
-      have hy9 : 0 ≤ Real.log N1 := by linarith only [h2]
-      calc A5 * Real.log N1 + B5 ≤ (|A5| + |B5|) * Real.log N1 := by linarith only [hA, hB]
-        _ ≤ P.N0 ^ 4 * Real.log N1 ^ 9 * Real.log N1 := mul_le_mul_of_nonneg_right h7 hy9
-        _ = P.N0 ^ 4 * Real.log N1 ^ 10 := by ring
-    · intro m hm
-      obtain ⟨j, rfl⟩ : ∃ j, m = j + 1 := ⟨m - 1, by omega⟩
-      have hδ : 0 ≤ levelGain P N1 (j + 1) := by
-        change 0 ≤ gaugePi P N1 (j + 1) ^ 5 * N P N1 (j + 1) ^ (-(7 / 8 : ℝ))
-        exact mul_nonneg (pow_nonneg (gaugePi_nonneg P N1 j) 5)
-            (Real.rpow_nonneg (by
-          linarith only [Construction.Cascade.OrderChoice.one_lt_N_succ P h1 j]) _)
-      calc 7 * K 0 * levelGain P N1 (j + 1)
-          ≤ |7 * K 0| * levelGain P N1 (j + 1) :=
-            mul_le_mul_of_nonneg_right (le_abs_self _) hδ
-        _ ≤ |7 * K 0| * N1 ^ (-(3 / 4 : ℝ)) :=
-            mul_le_mul_of_nonneg_left
-              (levelGain_le hP h1 hgauge j) (abs_nonneg _)
-        _ ≤ P.s0 / 2 := h17.le
+    · exact proof_n6 hsig hsin h2 h7
+    · exact proof_levelGain hP h1 hgauge h17
     · intro m hm
       obtain ⟨j, rfl⟩ : ∃ j, m = j + 1 := ⟨m - 1, by omega⟩
       have hx1 := Construction.Cascade.OrderChoice.N1_le_N P h1.le (Nat.le_add_left 1 j)
@@ -805,93 +941,15 @@ theorem ThresholdExists.proof : ThresholdExists := by
     · intro m hm
       obtain ⟨j, rfl⟩ : ∃ j, m = j + 2 := ⟨m - 2, by omega⟩
       exact Q_le_logN hP h36 h37 j
-    · intro m hm
-      obtain ⟨j, rfl⟩ : ∃ j, m = j + 1 := ⟨m - 1, by omega⟩
-      refine ⟨lettersA_of hP h1 h2 h21 h16 (j + 1) (by omega), ?_,
-        (gaugePi_ge hP h1 h2 j).1⟩
-      cases j with
-      | zero =>
-        change Cascade.cascadeClockEnv W P N1 0 ≤ gaugePi P N1 1
-        rw [cascadeClockEnv_zero, hPi1]; exact h26
-      | succ k =>
-        change Cascade.cascadeClockEnv W P N1 (k + 1) ≤ gaugePi P N1 (k + 2)
-        rw [cascadeClockEnv_succ]
-        exact const_rpow_le_gaugePi hP h1 h2 (by unfold beta; norm_num) h27 k
+    · exact proof_letters hP h1 h2 h16 h21 h26 h27
     · intro m hm
       obtain ⟨j, rfl⟩ : ∃ j, m = j + 2 := ⟨m - 2, by omega⟩
       change 4 * W.CSig * N P N1 (j + 1) ^ beta ≤ ε * W.cSig * N P N1 (j + 2) ^ beta
       exact const_rpow_le_next hP h1 (mul_pos hε hcs)
           (by unfold beta; norm_num) h22 j
-    · intro m hm
-      obtain ⟨k, rfl⟩ : ∃ k, m = k + 2 := ⟨m - 2, by omega⟩
-      change P.Cpsi + 2 * W.CW * Cascade.cascadeClockEnv W P N1 (k + 1) ≤ gaugePi P N1 (k + 2)
-      rw [cascadeClockEnv_succ]
-      have hx := Construction.Cascade.OrderChoice.one_lt_N_succ P h1 k
-      have hp1 : 1 ≤ N P N1 (k + 1) ^ (beta / 2) :=
-        Real.one_le_rpow hx.le (by unfold beta; norm_num)
-      have hp0 : 0 ≤ N P N1 (k + 1) ^ (beta / 2) := by linarith only [hp1]
-      calc P.Cpsi + 2 * W.CW * (Real.sqrt W.CSig * N P N1 (k + 1) ^ (beta / 2))
-          ≤ |P.Cpsi| * N P N1 (k + 1) ^ (beta / 2)
-              + |2 * W.CW * Real.sqrt W.CSig| * N P N1 (k + 1) ^ (beta / 2) := by
-            have h1' : P.Cpsi ≤ |P.Cpsi| * N P N1 (k + 1) ^ (beta / 2) := by
-              calc P.Cpsi ≤ |P.Cpsi| := le_abs_self _
-                _ = |P.Cpsi| * 1 := (mul_one _).symm
-                _ ≤ |P.Cpsi| * N P N1 (k + 1) ^ (beta / 2) :=
-                  mul_le_mul_of_nonneg_left hp1 (abs_nonneg _)
-            have h2' : 2 * W.CW * (Real.sqrt W.CSig * N P N1 (k + 1) ^ (beta / 2))
-                ≤ |2 * W.CW * Real.sqrt W.CSig| * N P N1 (k + 1) ^ (beta / 2) := by
-              rw [show 2 * W.CW * (Real.sqrt W.CSig * N P N1 (k + 1) ^ (beta / 2))
-                  = (2 * W.CW * Real.sqrt W.CSig) * N P N1 (k + 1) ^ (beta / 2) by ring]
-              exact mul_le_mul_of_nonneg_right (le_abs_self _) hp0
-            linarith only [h1', h2']
-        _ = (|P.Cpsi| + |2 * W.CW * Real.sqrt W.CSig|) * N P N1 (k + 1) ^ (beta / 2) := by ring
-        _ ≤ gaugePi P N1 (k + 2) :=
-            const_rpow_le_gaugePi hP h1 h2 (by unfold beta; norm_num) h30 k
-    · intro m hm
-      obtain ⟨j, rfl⟩ : ∃ j, m = j + 1 := ⟨m - 1, by omega⟩
-      cases j with
-      | zero =>
-        change c4 * Cascade.cascadeClockEnv W P N1 0 ≤ gaugePi P N1 1
-        rw [cascadeClockEnv_zero, hPi1]; exact h38
-      | succ k =>
-        change c4 * Cascade.cascadeClockEnv W P N1 (k + 1) ≤ gaugePi P N1 (k + 2)
-        rw [cascadeClockEnv_succ, ← mul_assoc]
-        exact const_rpow_le_gaugePi hP h1 h2 (by unfold beta; norm_num) h39 k
-    · change ∀ m : ℕ, 1 ≤ m →
-        W.CW * Cascade.cascadeClockEnv W P N1 (m - 1) * Cascade.cascadeClockEnv W P N1 m ≤
-          ε * N P N1 m ^ beta
-      intro m hm
-      obtain ⟨j, rfl⟩ : ∃ j, m = j + 1 := ⟨m - 1, by omega⟩
-      have hx := Construction.Cascade.OrderChoice.one_lt_N_succ P h1 j
-      have hx0 : 0 < N P N1 (j + 1) := by linarith only [hx]
-      have hsplit : N P N1 (j + 1) ^ beta = N P N1 (j + 1) ^ (beta / 2) * N P N1 (j + 1) ^
-          (beta / 2) := by
-        rw [← Real.rpow_add hx0]; ring_nf
-      have hq0 : 0 ≤ N P N1 (j + 1) ^ (beta / 2) := Real.rpow_nonneg hx0.le _
-      cases j with
-      | zero =>
-        change W.CW * Cascade.cascadeClockEnv W P N1 0 * Cascade.cascadeClockEnv W P N1 1 ≤
-          ε * N P N1 1 ^ beta
-        rw [cascadeClockEnv_zero, cascadeClockEnv_succ, hsplit]
-        calc W.CW * P.sigma0 * (Real.sqrt W.CSig * N P N1 1 ^ (beta / 2))
-            = (W.CW * P.sigma0 * Real.sqrt W.CSig) * N P N1 1 ^ (beta / 2) := by ring
-          _ ≤ (ε * N1 ^ (beta / 2)) * N P N1 1 ^ (beta / 2) := mul_le_mul_of_nonneg_right h31 hq0
-          _ = ε * (N P N1 1 ^ (beta / 2) * N P N1 1 ^ (beta / 2)) := by
-              rw [Construction.Cascade.OrderChoice.N_one]; ring
-      | succ k =>
-        change W.CW * Cascade.cascadeClockEnv W P N1 (k + 1) *
-            Cascade.cascadeClockEnv W P N1 (k + 2) ≤ ε * N P N1 (k + 2) ^ beta
-        rw [cascadeClockEnv_succ, cascadeClockEnv_succ, hsplit]
-        have core : W.CW * Real.sqrt W.CSig * Real.sqrt W.CSig * N P N1 (k + 1) ^ (beta / 2)
-            ≤ ε * N P N1 (k + 2) ^ (beta / 2) :=
-          const_rpow_le_next hP h1 hε (by unfold beta; norm_num) h32 k
-        calc W.CW * (Real.sqrt W.CSig * N P N1 (k + 1) ^ (beta / 2))
-              * (Real.sqrt W.CSig * N P N1 (k + 2) ^ (beta / 2))
-            = (W.CW * Real.sqrt W.CSig * Real.sqrt W.CSig * N P N1 (k + 1) ^ (beta / 2))
-              * N P N1 (k + 2) ^ (beta / 2) := by ring
-          _ ≤ (ε * N P N1 (k + 2) ^ (beta / 2)) * N P N1 (k + 2) ^ (beta / 2) :=
-              mul_le_mul_of_nonneg_right core hq0
-          _ = ε * (N P N1 (k + 2) ^ (beta / 2) * N P N1 (k + 2) ^ (beta / 2)) := by ring
+    · exact proof_cpsiClock hP h1 h2 h30
+    · exact proof_zetaClock hP h1 h2 h38 h39
+    · exact proof_afterLanding hP hε h1 h31 h32
     · have hb : ((((Q P 2 / 120 : ℕ) : ℝ) + 5 + beta) * ((Q P 2 : ℝ) * Real.log N1)) * P.sigma0
           ≤ Real.sqrt W.cSig * N1 ^ (beta / 2) := by
         have e : ((((Q P 2 / 120 : ℕ) : ℝ) + 5 + beta) * ((Q P 2 : ℝ) * Real.log N1)) * P.sigma0

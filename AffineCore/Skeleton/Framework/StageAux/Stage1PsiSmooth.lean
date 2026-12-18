@@ -188,6 +188,163 @@ private theorem Zsteer_zero_near_end {pr : SteerProfiles} (hη1 : ∀ y : ℝ, 1
   rw [hη1 _ hA, hvan _ hB]
   ring
 
+/-- The angle formula `ψ = s - arcsin Z` on `[0, T]` from its pieces: `ψ = 0` up to `t1`, where
+`Z = sin s`, the steering formula on `[t1, tB]`, `Z = 0` from `tB - δ` on, and the hold after
+`tB`. -/
+private theorem psi_formula_of_pieces {ψ Z : ℝ → ℝ} {s tin t1 tB T δ : ℝ} (hs0 : 0 < s)
+    (hs : s ≤ Real.pi / 2) (h01 : tin ≤ t1) (h1B : t1 ≤ tB) (hδ : 0 < δ)
+    (hψ0 : ∀ t, t < tin → ψ t = 0) (hψ1 : ∀ t ∈ Icc tin t1, ψ t = 0)
+    (hψ2 : ∀ t ∈ Icc t1 tB, ψ t = s - Real.arcsin (Z t))
+    (hZle : ∀ t, t ≤ t1 → Z t = Real.sin s) (hZend : ∀ t, tB - δ ≤ t → Z t = 0)
+    (hhold : ∀ t ∈ Ioc tB T, ψ t = ψ tB) :
+    ∀ t ∈ Icc 0 T, ψ t = s - Real.arcsin (Z t) := by
+  have harc0 : s - Real.arcsin (Real.sin s) = 0 := by
+    rw [Real.arcsin_sin (by linarith [Real.pi_pos]) hs, sub_self]
+  have hψB : ψ tB = s := by
+    rw [hψ2 _ ⟨h1B, le_rfl⟩, hZend _ (by linarith), Real.arcsin_zero, sub_zero]
+  intro t ht
+  by_cases hlt : t < tin
+  · rw [hψ0 t hlt, hZle t (hlt.le.trans h01), harc0]
+  push Not at hlt
+  by_cases hle : t ≤ t1
+  · rw [hψ1 t ⟨hlt, hle⟩, hZle t hle, harc0]
+  push Not at hle
+  by_cases hle' : t ≤ tB
+  · exact hψ2 t ⟨hle.le, hle'⟩
+  push Not at hle'
+  rw [hhold t ⟨hle', ht.2⟩, hψB, hZend t (by linarith), Real.arcsin_zero, sub_zero]
+
+/-- A function smooth on `[0, T]` that is zero on `[tin, t1]`, constant just after `c` and constant
+after `tB` has vanishing derivatives of every positive order at `ta`, `t1`, `c` and `tB`. -/
+private theorem iteratedDerivWithin_zero_of_flat {ψ : ℝ → ℝ} {tin ta t1 c tB T δ s : ℝ} {n : ℕ}
+    (hn : 1 ≤ n) (hT : 0 < T) (hsmooth : ContDiffOn ℝ ∞ ψ (Icc 0 T)) (hpos0 : 0 < tin)
+    (hA1 : tin ≤ ta) (hA2 : ta < t1) (hc : t1 < c) (hA3 : c < tB) (h12 : tB < T) (hδ : 0 < δ)
+    (hψ1 : ∀ t ∈ Icc tin t1, ψ t = 0) (hψc : ∀ t ∈ Ioo c (min (c + δ) tB), ψ t = s)
+    (hhold : ∀ t ∈ Ioc tB T, ψ t = ψ tB) :
+    iteratedDerivWithin n ψ (Icc 0 T) ta = 0 ∧ iteratedDerivWithin n ψ (Icc 0 T) t1 = 0 ∧
+    iteratedDerivWithin n ψ (Icc 0 T) c = 0 ∧ iteratedDerivWithin n ψ (Icc 0 T) tB = 0 := by
+  have hn' : n ≠ 0 := by omega
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · exact iteratedDerivWithin_eq_zero_of_const_right hn' hT hsmooth
+      ⟨hpos0.le.trans hA1, by linarith⟩ hA2 (by linarith)
+      (fun t ht ↦ hψ1 t ⟨hA1.trans ht.1.le, ht.2.le⟩)
+  · exact iteratedDerivWithin_eq_zero_of_const_left hn' hT hsmooth ⟨by linarith, by linarith⟩ hA2
+      (hpos0.le.trans hA1) (fun t ht ↦ hψ1 t ⟨hA1.trans ht.1.le, ht.2.le⟩)
+  · exact iteratedDerivWithin_eq_zero_of_const_right hn' hT hsmooth ⟨by linarith, by linarith⟩
+      (lt_min (lt_add_of_pos_right _ hδ) hA3) ((min_le_right _ _).trans h12.le) hψc
+  · exact iteratedDerivWithin_eq_zero_of_const_right hn' hT hsmooth ⟨by linarith, h12.le⟩ h12
+      le_rfl (fun t ht ↦ hhold t ⟨ht.1, ht.2.le⟩)
+
+/-- The first steering field is smooth, bounded by `zPlus`, and equal to `sin sStar` up to
+`t1`. -/
+private theorem firstLandingAngle_Zsteer {W : StageWindows} {P : DesignParams} {N1 : ℝ}
+    {k : ℕ → ℕ} (h : Stage1RowsA.GrowthHyps W P N1 k) (hS : Stage1RowsA.SteerHyps W P)
+    (hP : P.Admissible) {D : Protocol.StageSetup.StageRunData 0}
+    (hC : Protocol.StageSetup.StageConclusions (Protocol.protocolData W.CS P N1 k).pr
+      (Protocol.protocolData W.CS P N1 k).th
+      (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0) D)
+    (hbox : ∀ l ∈ Icc 0 (Protocol.Readout.stageSetup
+      (Protocol.protocolData W.CS P N1 k) 0).inp.lamMax,
+      ∀ t ∈ Icc ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).t1
+        (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th)
+      ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).tb
+        (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th),
+      ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).family
+        (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th l t).psi ∈
+        Icc (P.sStar - 1) (P.sStar + 1)) :
+    ContDiff ℝ ∞ (StageField.Zsteer (Protocol.protocolData W.CS P N1 k).pr
+      (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).clock
+      ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).frozenAt
+        (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th
+        ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).lam
+          (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th))) ∧
+    (∀ t : ℝ, |StageField.Zsteer (Protocol.protocolData W.CS P N1 k).pr
+      (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).clock
+      ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).frozenAt
+        (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th
+        ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).lam
+          (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th)) t| ≤
+      P.zPlus) ∧
+    ∀ t : ℝ, t ≤ (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).t1
+      (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th →
+      StageField.Zsteer (Protocol.protocolData W.CS P N1 k).pr
+        (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).clock
+        ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).frozenAt
+          (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th
+          ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).lam
+            (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th)) t =
+        Real.sin P.sStar := by
+  have hγ := h.gam_pos
+  have hs := h.sin_pos
+  have hcl : (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).clock =
+      ⟨P.sigma0 * Real.sin P.sStar, P.Lambda1⟩ := Stage1Readout.clock_zero W P N1 k
+  have hclG : (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).clock.Gam =
+      P.sigma0 * Real.sin P.sStar := by rw [hcl]
+  have hclL : (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).clock.Lam =
+      P.Lambda1 := by rw [hcl]
+  have hΓ0 : 0 < (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).clock.Gam := by
+    rw [hclG]; exact hγ
+  have hΛ0 : 0 < (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).clock.Lam := by
+    rw [hclL]; exact h.Lambda1_pos
+  have hlam : (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).lam
+      (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th ∈
+      Icc 0 (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).inp.lamMax :=
+    ⟨hC.lam_mem.1.le, hC.lam_mem.2⟩
+  have SR := Stage1Run.steerRun_of_conclusions W P hP hS.sStar_le_eighth N1
+      h.one_lt_N1.le k D hC _ hlam
+    (hbox _ hlam)
+  have hz1 :
+      ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).frozenAt
+        (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th
+        ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).lam
+          (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th)).z1 =
+      Real.sin P.sStar := SR.z1_eq
+  have hchi :
+      ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).frozenAt
+        (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th
+        ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).lam
+          (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th)).chi1 =
+      1 := SR.chi1_eq
+  have hZsmooth :
+      ContDiff ℝ ∞ (StageField.Zsteer (Protocol.protocolData W.CS P N1 k).pr
+        (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).clock
+        ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).frozenAt
+          (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th
+          ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).lam
+            (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th))) :=
+    Regularity.contDiff_Zsteer _ _ _ h.profiles.eta_smooth h.profiles.eta2_smooth
+  have hlamMax : (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).inp.lamMax =
+      P.cLam * P.Lambda1 * Real.sin P.sStar := by
+    rw [Stage1Readout.stageSetup_zero_inp, Stage1Readout.inputs_zero_lamMax]
+  have hcZl : (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).inp.lamMax *
+      P.H2 ≤ P.zPlus := by
+    rw [hlamMax]; unfold DesignParams.zPlus; exact le_of_eq (by ring)
+  have hZb : ∀ t : ℝ, |StageField.Zsteer (Protocol.protocolData W.CS P N1 k).pr
+      (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).clock
+      ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).frozenAt
+        (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th
+        ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).lam
+          (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th)) t| ≤
+      P.zPlus := fun t ↦
+    (Stage1SteerBridge.Zsteer_abs_le SR.prof SR.eta2_bound hΓ0 hΛ0 _ hz1 hs.le hchi
+      SR.lam_nonneg SR.lam_le t).1.trans
+      (max_le hS.sin_le_zPlus hcZl)
+  have hZle : ∀ t : ℝ, t ≤ (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).t1
+      (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th →
+      StageField.Zsteer (Protocol.protocolData W.CS P N1 k).pr
+      (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).clock
+      ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).frozenAt
+        (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th
+        ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).lam
+          (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th)) t =
+      Real.sin P.sStar := fun t ht ↦ by
+    rw [Regularity.Zsteer_eq_z1 h.profiles hΓ0.le hΛ0.le
+        (F := (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).frozenAt
+          (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th
+          ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).lam
+            (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th)) ht, hz1]
+  exact ⟨hZsmooth, hZb, hZle⟩
+
 /-- Proposition 4.12 (d) for the readout from the first-stage hypotheses, the stage index facts and
 the hold of `psi` during the second growth. -/
 private theorem firstLandingAngle_of_conclusions {W : StageWindows} {P : DesignParams} {N1 : ℝ}
@@ -215,7 +372,6 @@ private theorem firstLandingAngle_of_conclusions {W : StageWindows} {P : DesignP
       (Protocol.readout W P N1 k).psi ((Protocol.readout W P N1 k).tB 1)) :
     StageAnalysis.FirstLandingAngle P N1 k (Protocol.readout W P N1 k) := by
   have hγ := h.gam_pos
-  have hs := h.sin_pos
   have hcl : (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).clock =
       ⟨P.sigma0 * Real.sin P.sStar, P.Lambda1⟩ := Stage1Readout.clock_zero W P N1 k
   have hclG : (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).clock.Gam =
@@ -305,44 +461,7 @@ private theorem firstLandingAngle_of_conclusions {W : StageWindows} {P : DesignP
     rw [Stage1Readout.lam_one]
     exact Stage1Readout.ZsteerAt_one_eq W P N1 k (Protocol.readout W P N1 k) _ t hγ.ne' hR.tOne
         hR.sigma hz1R hchi1R
-  have hZsmooth :
-      ContDiff ℝ ∞ (StageField.Zsteer (Protocol.protocolData W.CS P N1 k).pr
-        (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).clock
-        ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).frozenAt
-          (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th
-          ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).lam
-            (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th))) :=
-    Regularity.contDiff_Zsteer _ _ _ h.profiles.eta_smooth h.profiles.eta2_smooth
-  have hlamMax : (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).inp.lamMax =
-      P.cLam * P.Lambda1 * Real.sin P.sStar := by
-    rw [Stage1Readout.stageSetup_zero_inp, Stage1Readout.inputs_zero_lamMax]
-  have hcZl : (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).inp.lamMax *
-      P.H2 ≤ P.zPlus := by
-    rw [hlamMax]; unfold DesignParams.zPlus; exact le_of_eq (by ring)
-  have hZb : ∀ t : ℝ, |StageField.Zsteer (Protocol.protocolData W.CS P N1 k).pr
-      (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).clock
-      ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).frozenAt
-        (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th
-        ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).lam
-          (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th)) t| ≤
-      P.zPlus := fun t ↦
-    (Stage1SteerBridge.Zsteer_abs_le SR.prof SR.eta2_bound hΓ0 hΛ0 _ hz1 hs.le hchi
-      SR.lam_nonneg SR.lam_le t).1.trans
-      (max_le hS.sin_le_zPlus hcZl)
-  have hZle : ∀ t : ℝ, t ≤ (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).t1
-      (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th →
-      StageField.Zsteer (Protocol.protocolData W.CS P N1 k).pr
-      (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).clock
-      ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).frozenAt
-        (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th
-        ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).lam
-          (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th)) t =
-      Real.sin P.sStar := fun t ht ↦ by
-    rw [Regularity.Zsteer_eq_z1 h.profiles hΓ0.le hΛ0.le
-        (F := (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).frozenAt
-          (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th
-          ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).lam
-            (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th)) ht, hz1]
+  obtain ⟨hZsmooth, hZb, hZle⟩ := firstLandingAngle_Zsteer h hS hP hC hbox
   obtain ⟨δ1, hδ1, hZhand⟩ :=
     Zsteer_zero_after_handoff h.profiles h.eta_one hΓ0 hΛ0
         ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).frozenAt
@@ -401,62 +520,24 @@ private theorem firstLandingAngle_of_conclusions {W : StageWindows} {P : DesignP
     intro t ht
     rw [ht1R, htBR] at ht
     rw [hR.psi t ht, (SR.follow t ht).2.2.1]
-  have harc0 : P.sStar - Real.arcsin (Real.sin P.sStar) = 0 := by
-    rw [Real.arcsin_sin (by linarith [h.sStar_pos, Real.pi_pos]) h.sStar_le, sub_self]
-  have hψB : (Protocol.readout W P N1 k).psi ((Protocol.readout W P N1 k).tB 1) = P.sStar := by
-    rw [hψ2 _ ⟨by rw [ht1R, htBR]; exact ht1tb, le_rfl⟩, hZend _ (by linarith),
-        Real.arcsin_zero, sub_zero]
-  have hformula : ∀ t ∈ Icc 0 ((Protocol.readout W P N1 k).tOne 2),
-      (Protocol.readout W P N1 k).psi t =
-        P.sStar - Real.arcsin (StageField.Zsteer (Protocol.protocolData W.CS P N1 k).pr
-          (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).clock
-          ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).frozenAt
-            (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th
-            ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).lam
-              (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th))
-          t) := by
-    intro t ht
-    by_cases hlt : t < (Protocol.readout W P N1 k).tIn 1
-    · rw [hψ0 t hlt, hZle t (by rw [← ht1R]; exact hlt.le.trans (hA1.trans hA2.le)), harc0]
-    push Not at hlt
-    by_cases hle : t ≤ (Protocol.readout W P N1 k).tOne 1
-    · rw [hψ1 t ⟨hlt, hle⟩, hZle t (by rw [← ht1R]; exact hle), harc0]
-    push Not at hle
-    by_cases hle' : t ≤ (Protocol.readout W P N1 k).tB 1
-    · exact hψ2 t ⟨hle.le, hle'⟩
-    push Not at hle'
-    rw [hhold t ⟨hle', ht.2⟩, hψB, hZend t (by linarith), Real.arcsin_zero, sub_zero]
+  have hformula := psi_formula_of_pieces h.sStar_pos h.sStar_le (hA1.trans hA2.le)
+    (by rw [ht1R, htBR]; exact ht1tb) hδ2 hψ0 hψ1 hψ2
+    (fun t ht ↦ hZle t (by rw [← ht1R]; exact ht)) hZend hhold
   have hsmooth : ContDiffOn ℝ ∞ (Protocol.readout W P N1 k).psi
       (Icc 0 ((Protocol.readout W P N1 k).tOne 2)) :=
     (contDiff_const_sub_arcsin hZsmooth hZb (hS.zPlus_le.trans_lt (by norm_num))).contDiffOn.congr
       hformula
   refine ⟨fun t ht ↦ by rw [RZ]; exact hformula t ht, hsmooth,
-    fun n ↦ Analysis.exists_bound_iteratedDerivWithin hT hsmooth n, fun n hn ↦ ?_⟩
-  have hn' : n ≠ 0 := by omega
-  have hA4 : (Protocol.readout W P N1 k).tB 1 ≤ (Protocol.readout W P N1 k).tOne 2 := h12.le
-  refine ⟨?_, ?_, ?_, ?_⟩
-  · exact iteratedDerivWithin_eq_zero_of_const_right hn' hT hsmooth
-        ⟨hpos0.le.trans hA1, by linarith⟩ hA2
-      (by linarith) (fun t ht ↦ hψ1 t ⟨hA1.trans ht.1.le, ht.2.le⟩)
-  · exact iteratedDerivWithin_eq_zero_of_const_left hn' hT hsmooth ⟨by linarith, by linarith⟩ hA2
-      (hpos0.le.trans hA1) (fun t ht ↦ hψ1 t ⟨hA1.trans ht.1.le, ht.2.le⟩)
-  · have hd : (Protocol.readout W P N1 k).tOne 1 + ((Protocol.readout W P N1 k).Gam P N1 k 1)⁻¹ <
-        min ((Protocol.readout W P N1 k).tOne 1 + ((Protocol.readout W P N1 k).Gam P N1 k 1)⁻¹ + δ1)
-        ((Protocol.readout W P N1 k).tB 1) :=
-      lt_min (lt_add_of_pos_right _ hδ1) hA3
-    refine iteratedDerivWithin_eq_zero_of_const_right (c := P.sStar) hn' hT hsmooth
-      ⟨by have := inv_pos.mpr (hΓR ▸ hγ); linarith, by linarith⟩ hd
-        ((min_le_right _ _).trans hA4) ?_
-    intro t ht
-    have htB : t < (Protocol.readout W P N1 k).tB 1 := ht.2.trans_le (min_le_right _ _)
-    have hinv : 0 ≤ ((Protocol.readout W P N1 k).Gam P N1 k 1)⁻¹ :=
-      inv_nonneg.mpr (by rw [hΓR]; exact hγ.le)
-    rw [hψ2 t ⟨by linarith [ht.1], htB.le⟩,
-        hZhand t ⟨ht.1.le, (ht.2.trans_le (min_le_left _ _)).le⟩,
-      Real.arcsin_zero, sub_zero]
-  · exact iteratedDerivWithin_eq_zero_of_const_right
-        (c := (Protocol.readout W P N1 k).psi ((Protocol.readout W P N1 k).tB 1)) hn' hT hsmooth
-      ⟨by linarith, hA4⟩ h12 le_rfl (fun t ht ↦ hhold t ⟨ht.1, ht.2.le⟩)
+    fun n ↦ Analysis.exists_bound_iteratedDerivWithin hT hsmooth n, fun n hn ↦
+      iteratedDerivWithin_zero_of_flat (s := P.sStar) hn hT hsmooth hpos0 hA1 hA2
+        (lt_add_of_pos_right _ (inv_pos.mpr (hΓR ▸ hγ))) hA3 h12 hδ1 hψ1 ?_ hhold⟩
+  intro t ht
+  have htB : t < (Protocol.readout W P N1 k).tB 1 := ht.2.trans_le (min_le_right _ _)
+  have hinv : 0 ≤ ((Protocol.readout W P N1 k).Gam P N1 k 1)⁻¹ :=
+    inv_nonneg.mpr (by rw [hΓR]; exact hγ.le)
+  rw [hψ2 t ⟨by linarith [ht.1], htB.le⟩,
+      hZhand t ⟨ht.1.le, (ht.2.trans_le (min_le_left _ _)).le⟩,
+    Real.arcsin_zero, sub_zero]
 
 /-- During the second growth up to `tOne 2`, the readout angle `psi` keeps its value at `tB 1`. -/
 private theorem hold_of_stage2 {W : StageWindows} {P : DesignParams} {N1 : ℝ} {k : ℕ → ℕ}

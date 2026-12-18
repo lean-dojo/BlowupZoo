@@ -65,7 +65,7 @@ private theorem accelerationPath_smul :
       ((D.frame P t).adjoint (f t-(2 : ℝ) • D.frameDerivative P t
         (D.velocityPath P (pathLp T D.time_pos.le f) t)))
   rw [D.continuousVelocity_smul P a f]
-  simp only [ContinuousMap.smul_apply,map_smul]
+  simp only [smul_apply,map_smul]
   rw [smul_comm (2 : ℝ) a,← smul_sub,map_smul,map_smul]
 
 /-- The physical velocity is homogeneous in the forcing. -/
@@ -74,7 +74,7 @@ theorem physicalVelocity_smul : D.physicalVelocity P (a • f) = a • D.physica
   intro t
   change D.frame P t (D.velocityPath P (pathLp T D.time_pos.le (a • f)) t) =
     a • D.frame P t (D.velocityPath P (pathLp T D.time_pos.le f) t)
-  rw [D.continuousVelocity_smul P a f,ContinuousMap.smul_apply,map_smul]
+  rw [D.continuousVelocity_smul P a f,smul_apply,map_smul]
 
 /-- The physical derivative is homogeneous in the forcing. -/
 theorem physicalDerivative_smul : D.physicalDerivative P (a • f) = a •
@@ -86,7 +86,7 @@ theorem physicalDerivative_smul : D.physicalDerivative P (a • f) = a •
     a • (D.frameDerivative P t (D.velocityPath P (pathLp T D.time_pos.le f) t)+
       D.frame P t (D.accelerationPath P f t))
   rw [D.continuousVelocity_smul P a f,D.accelerationPath_smul P a f]
-  simp only [ContinuousMap.smul_apply,map_smul,smul_add]
+  simp only [smul_apply,map_smul,smul_add]
 
 end Euler.CylinderDirichlet.Coefficients
 

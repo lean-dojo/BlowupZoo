@@ -761,7 +761,6 @@ theorem outer_cutoff {β : ℝ} (hβ : 0 < β) {f : Space → ℂ} (hf : IsWeigh
       rw [mem_ball_zero_iff] at hv
       simp [hK', hψ1 v hv.le]
     rw [(he.iteratedFDeriv (𝕜 := ℝ) i).eq_of_nhds, iteratedFDeriv_fun_zero]
-    rfl
   have hK'b : ∀ i : ℕ, ∃ B : ℝ, ∀ u, ‖iteratedFDeriv ℝ i K' u‖ ≤ B := by
     intro i
     obtain ⟨B, hB⟩ := hψb i

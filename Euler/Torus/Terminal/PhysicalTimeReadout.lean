@@ -415,7 +415,7 @@ theorem geometricGraphJet_of_weightedSeminorms_closedSupport
       exact timeJet_zero_outside_closed f hSupp hZero j ht htS _
     rw [hEq]
     change ‖iteratedFDeriv ℝ m (fun _ : Vec3 => (0 : Vec3)) x‖ ≤ _
-    simp only [iteratedFDeriv_fun_zero, Pi.zero_apply, norm_zero]
+    simp only [iteratedFDeriv_fun_zero, norm_zero]
     unfold materialGraphFactor
     positivity
 

@@ -724,13 +724,16 @@ theorem FiveMomentCertificate.congr {U E V G : Field} {powerH : ℝ → ℝ} {P0
     (h : FiveMomentCertificate U E powerH P0 eta)
     (he : ∀ x : ℝ, 0 < x → V (x, eta) = U (x, eta) ∧ G (x, eta) = E (x, eta)) :
     FiveMomentCertificate V G powerH P0 eta := by
-  refine ⟨h.1.congr_fun ?_ measurableSet_Ioi, h.2.congr_fun ?_ measurableSet_Ioi,
-    h.3.congr_fun ?_ measurableSet_Ioi, h.4.congr_fun ?_ measurableSet_Ioi,
-    h.5.congr_fun ?_ measurableSet_Ioi, (setIntegral_congr_fun measurableSet_Ioi ?_).trans h.6,
-    (setIntegral_congr_fun measurableSet_Ioi ?_).trans h.7,
-    (setIntegral_congr_fun measurableSet_Ioi ?_).trans h.8,
-    (setIntegral_congr_fun measurableSet_Ioi ?_).trans h.9,
-    h.10.trans (congrArg Neg.neg (setIntegral_congr_fun measurableSet_Ioi ?_))⟩
+  refine ⟨h.mass_integrable.congr_fun ?_ measurableSet_Ioi,
+    h.transport_integrable.congr_fun ?_ measurableSet_Ioi,
+    h.energy_integrable.congr_fun ?_ measurableSet_Ioi,
+    h.angular_integrable.congr_fun ?_ measurableSet_Ioi,
+    h.pressure_integrable.congr_fun ?_ measurableSet_Ioi,
+    (setIntegral_congr_fun measurableSet_Ioi ?_).trans h.mass_zero,
+    (setIntegral_congr_fun measurableSet_Ioi ?_).trans h.transport_zero,
+    (setIntegral_congr_fun measurableSet_Ioi ?_).trans h.energy_zero,
+    (setIntegral_congr_fun measurableSet_Ioi ?_).trans h.angular_zero,
+    h.pressure_datum.trans (congrArg Neg.neg (setIntegral_congr_fun measurableSet_Ioi ?_))⟩
   all_goals intro x hx; simp only [density, halfKernel, (he x hx).1, (he x hx).2]
 
 /-- One common nominal profile. All functions of `Witness` are computed from these

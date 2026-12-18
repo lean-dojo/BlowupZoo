@@ -107,16 +107,16 @@ theorem Regular.mul {R : ℝ} {U : Set ℂ} {F G : Raw}
 abbrev AxisFunction (R : ℝ) (U : Set ℂ) : Type := ↥(regularAlgebra R U)
 
 /-- An axis function is applied through its underlying raw function. -/
-instance {R : ℝ} {U : Set ℂ} : CoeFun (AxisFunction R U) (fun _ ↦ Raw) := ⟨fun F ↦ F.1⟩
+instance {R : ℝ} {U : Set ℂ} : CoeFun (AxisFunction R U) (fun _ ↦ Raw) := ⟨fun F ↦ F.val⟩
 
 /-- An axis function is smooth on its rectangle. -/
 theorem AxisFunction.smooth {R : ℝ} {U : Set ℂ} (F : AxisFunction R U) :
-    ContDiffOn ℝ ∞ F (Ioo (-R) R ×ˢ U) := F.2.smooth
+    ContDiffOn ℝ ∞ F (Ioo (-R) R ×ˢ U) := F.property.smooth
 
 /-- An axis function is even in the radius. -/
 theorem AxisFunction.even {R : ℝ} {U : Set ℂ} (F : AxisFunction R U)
     {r : ℝ} (hr : r ∈ Ioo (-R) R) {z : ℂ} (hz : z ∈ U) : F (-r, z) = F (r, z) :=
-  F.2.even z hz r hr
+  F.property.even z hz r hr
 
 /-- The constant axis function with real value `c`. -/
 @[expose] noncomputable def realConstant (R : ℝ) (U : Set ℂ) (c : ℝ) : AxisFunction R U :=
@@ -169,10 +169,10 @@ private theorem interval_mono {R S : ℝ} (hSR : S ≤ R) : Ioo (-S) S ⊆ Ioo (
 noncomputable def restrict {R S : ℝ} {U : Set ℂ} (hSR : S ≤ R)
     (F : AxisFunction R U) : AxisFunction S U :=
   ⟨F, {
-    smooth := F.2.smooth.mono (Set.prod_mono (interval_mono hSR) Subset.rfl)
-    holomorphic := fun r hr ↦ F.2.holomorphic r (interval_mono hSR hr)
-    even := fun z hz r hr ↦ F.2.even z hz r (interval_mono hSR hr)
-    real := fun r hr eta heta ↦ F.2.real r (interval_mono hSR hr) eta heta }⟩
+    smooth := F.property.smooth.mono (Set.prod_mono (interval_mono hSR) Subset.rfl)
+    holomorphic := fun r hr ↦ F.property.holomorphic r (interval_mono hSR hr)
+    even := fun z hz r hr ↦ F.property.even z hz r (interval_mono hSR hr)
+    real := fun r hr eta heta ↦ F.property.real r (interval_mono hSR hr) eta heta }⟩
 
 /-- Restriction does not change values. -/
 @[simp] theorem restrict_apply {R S : ℝ} {U : Set ℂ} (hSR : S ≤ R)
@@ -182,10 +182,10 @@ noncomputable def restrict {R S : ℝ} {U : Set ℂ} (hSR : S ≤ R)
 @[expose] noncomputable def inverse {R : ℝ} {U : Set ℂ} (F : AxisFunction R U)
     (hF : ∀ p ∈ Ioo (-R) R ×ˢ U, F p ≠ 0) : AxisFunction R U :=
   ⟨fun p ↦ (F p)⁻¹, {
-    smooth := F.2.smooth.inv hF
-    holomorphic := fun r hr ↦ (F.2.holomorphic r hr).inv (fun z hz ↦ hF (r, z) ⟨hr, hz⟩)
-    even := fun z hz r hr ↦ congrArg Inv.inv (F.2.even z hz r hr)
-    real := fun r hr eta heta ↦ by simp [Complex.inv_im, F.2.real r hr eta heta] }⟩
+    smooth := F.property.smooth.inv hF
+    holomorphic := fun r hr ↦ (F.property.holomorphic r hr).inv (fun z hz ↦ hF (r, z) ⟨hr, hz⟩)
+    even := fun z hz r hr ↦ congrArg Inv.inv (F.property.even z hz r hr)
+    real := fun r hr eta heta ↦ by simp [Complex.inv_im, F.property.real r hr eta heta] }⟩
 
 /-- All derivatives of a real-valued smooth function have zero imaginary part. -/
 private theorem im_iteratedDeriv_zero {S : Set ℝ} (hS : IsOpen S) {f : ℝ → ℂ}
@@ -209,7 +209,7 @@ private theorem radialJet_one_real {R : ℝ} {U : Set ℂ} (F : AxisFunction R U
     (BoundaryAxisJets.radialJet F 1 r (eta : ℂ)).im = 0 := by
   let f : ℝ → ℂ := fun s ↦ F (s, (eta : ℂ))
   have hf : ContDiffOn ℝ ∞ f (Ioo (-R) R) :=
-    F.2.smooth.comp (contDiff_id.prodMk contDiff_const).contDiffOn (fun s hs ↦ ⟨hs, heta⟩)
+    F.property.smooth.comp (contDiff_id.prodMk contDiff_const).contDiffOn (fun s hs ↦ ⟨hs, heta⟩)
   have hd := VolterraRegularity.real_iteratedDeriv_contDiffOn isOpen_Ioo hf 2
   have hi : IntervalIntegrable (fun t ↦ iteratedDeriv 2 f (t * r))
       MeasureTheory.volume 0 1 := by
@@ -221,7 +221,7 @@ private theorem radialJet_one_real {R : ℝ} {U : Set ℂ} (F : AxisFunction R U
   rw [map_smul, ← Complex.imCLM.intervalIntegral_comp_comm hi]
   rw [intervalIntegral.integral_congr (f := fun t ↦ Complex.imCLM (iteratedDeriv 2 f (t * r)))
     (g := fun _ ↦ (0 : ℝ)) fun t ht ↦
-    im_iteratedDeriv_zero isOpen_Ioo hf (fun s hs ↦ F.2.real s hs eta heta)
+    im_iteratedDeriv_zero isOpen_Ioo hf (fun s hs ↦ F.property.real s hs eta heta)
       (BoundaryAxisJets.scaled_mem_Ioo hr (by simpa only [uIcc_of_le zero_le_one] using ht)) 2]
   simp
 
@@ -229,10 +229,10 @@ private theorem radialJet_one_real {R : ℝ} {U : Set ℂ} (F : AxisFunction R U
 noncomputable def radialDerivative {R : ℝ} (hR : 0 < R) {U : Set ℂ} (hU : IsOpen U)
     (F : AxisFunction R U) : AxisFunction R U :=
   ⟨fun p ↦ BoundaryAxisJets.radialJet F 1 p.1 p.2, {
-    smooth := BoundaryAxisJets.radialJet_joint_contDiffOn_full hR hU F.2.smooth 1
+    smooth := BoundaryAxisJets.radialJet_joint_contDiffOn_full hR hU F.property.smooth 1
     holomorphic := fun _ hr ↦ BoundaryAxisJets.radialJet_holomorphic_full hR hU
-      F.2.smooth F.2.holomorphic 1 hr
-    even := fun z hz _ hr ↦ BoundaryAxisJets.radialJet_even_full hR (F.2.even z hz) 1 hr
+      F.property.smooth F.property.holomorphic 1 hr
+    even := fun z hz _ hr ↦ BoundaryAxisJets.radialJet_even_full hR (F.property.even z hz) 1 hr
     real := fun _ hr _ heta ↦ radialJet_one_real F hr heta }⟩
 
 /-- The parameter derivative of an axis function is real on real parameters. -/
@@ -240,12 +240,13 @@ private theorem parameterDerivative_real {R : ℝ} {U : Set ℂ} (hU : IsOpen U)
     (F : AxisFunction R U) {r : ℝ} (hr : r ∈ Ioo (-R) R)
     {eta : ℝ} (heta : (eta : ℂ) ∈ U) :
     (BoundaryAxisJets.complexPartial F (r, (eta : ℂ))).im = 0 := by
-  have hd := ((F.2.holomorphic r hr).differentiableAt (hU.mem_nhds heta)).hasDerivAt.comp_ofReal
+  have hd :=
+    ((F.property.holomorphic r hr).differentiableAt (hU.mem_nhds heta)).hasDerivAt.comp_ofReal
   have hi := (Complex.imCLM.hasFDerivAt.comp_hasDerivAt eta hd).deriv
   have he : (fun t : ℝ ↦ (F (r, (t : ℂ))).im) =ᶠ[𝓝 eta] fun _ ↦ (0 : ℝ) := by
     filter_upwards [Complex.continuous_ofReal.continuousAt.preimage_mem_nhds (hU.mem_nhds heta)]
       with t ht
-    exact F.2.real r hr t ht
+    exact F.property.real r hr t ht
   change deriv (fun t : ℝ ↦ (F (r, (t : ℂ))).im) eta = _ at hi
   rw [he.deriv_eq, deriv_const] at hi
   exact hi.symm
@@ -254,10 +255,11 @@ private theorem parameterDerivative_real {R : ℝ} {U : Set ℂ} (hU : IsOpen U)
 @[expose] noncomputable def parameterDerivative {R : ℝ} {U : Set ℂ} (hU : IsOpen U)
     (F : AxisFunction R U) : AxisFunction R U :=
   ⟨BoundaryAxisJets.complexPartial F, {
-    smooth := BoundaryAxisJets.complexPartial_contDiffOn isOpen_Ioo hU F.2.smooth F.2.holomorphic
-    holomorphic := fun r hr ↦ (F.2.holomorphic r hr).deriv hU
+    smooth := BoundaryAxisJets.complexPartial_contDiffOn isOpen_Ioo hU F.property.smooth
+      F.property.holomorphic
+    holomorphic := fun r hr ↦ (F.property.holomorphic r hr).deriv hU
     even := fun _ hz r hr ↦ Filter.EventuallyEq.deriv_eq <|
-      eventually_of_mem (hU.mem_nhds hz) fun w hw ↦ F.2.even w hw r hr
+      eventually_of_mem (hU.mem_nhds hz) fun w hw ↦ F.property.even w hw r hr
     real := fun _ hr _ heta ↦ by exact parameterDerivative_real hU F hr heta }⟩
 
 /-- The conjugate of a function at the conjugate point has the conjugate derivative. -/
@@ -329,7 +331,7 @@ private theorem complexProfile_real {R : ℝ} (hR : 0 < R) {U : Set ℂ} (F : Ax
     complexProfile F (X, (eta : ℂ)) = (profile F (X, eta) : ℂ) := by
   apply Complex.ext
   · rfl
-  · exact F.2.real _ (sqrt_mem hR hX) eta heta
+  · exact F.property.real _ (sqrt_mem hR hX) eta heta
 
 /-- `complexProfile F (r², z) = F (r, z)`, by evenness. -/
 private theorem complexProfile_square {R : ℝ} {U : Set ℂ} (F : AxisFunction R U)
@@ -339,7 +341,7 @@ private theorem complexProfile_square {R : ℝ} {U : Set ℂ} (F : AxisFunction 
   rw [Real.sqrt_sq_eq_abs]
   rcases le_or_gt 0 r with hs | hs
   · rw [abs_of_nonneg hs]
-  · rw [abs_of_neg hs, F.2.even z hz r hr]
+  · rw [abs_of_neg hs, F.property.even z hz r hr]
 
 /-- The real profile is smooth up to the axis `X = 0`, by evenness in `r`. -/
 private theorem profile_smooth {R : ℝ} (hR : 0 < R) {U : Set ℂ} (hU : IsOpen U)
@@ -349,12 +351,12 @@ private theorem profile_smooth {R : ℝ} (hR : 0 < R) {U : Set ℂ} (hU : IsOpen
   let G : ℝ × ℝ → ℝ := fun p ↦ (F (p.2, (p.1 : ℂ))).re
   have hg : ContDiffOn ℝ ∞ G
       (PositiveAxisExistence.realParameterDomain U ×ˢ Ioo (-R) R) :=
-    Complex.reCLM.contDiff.comp_contDiffOn (F.2.smooth.comp
+    Complex.reCLM.contDiff.comp_contDiffOn (F.property.smooth.comp
       (contDiff_snd.prodMk (Complex.ofRealCLM.contDiff.comp contDiff_fst)).contDiffOn
       (fun p hp ↦ ⟨hp.2, hp.1⟩))
   have he : ∀ eta ∈ PositiveAxisExistence.realParameterDomain U,
       ∀ r ∈ Ioo (-R) R, G (eta, -r) = G (eta, r) := fun _ heta r hr ↦
-    congrArg Complex.re (F.2.even _ heta r hr)
+    congrArg Complex.re (F.property.even _ heta r hr)
   exact (ParametricEvenDescent.contDiffOn_descend_local
     (PositiveAxisExistence.realParameterDomain_isOpen hU) hR hg he).comp
       (contDiff_snd.prodMk contDiff_fst).contDiffOn (fun p hp ↦ ⟨hp.2, hp.1⟩)
@@ -378,7 +380,8 @@ private theorem radialDerivative_value {R : ℝ} (hR : 0 < R) {U : Set ℂ} (hU 
     (heta : (eta : ℂ) ∈ U) :
     complexProfile (radialDerivative hR hU F) (X, (eta : ℂ)) =
       (SimilarityProfile.partialX (profile F) (X, eta) : ℂ) := by
-  have hb := BoundaryAxisJets.axisJet_eq_ordinary_full hR hU F.2.smooth F.2.even 1 hX heta
+  have hb :=
+    BoundaryAxisJets.axisJet_eq_ordinary_full hR hU F.property.smooth F.property.even 1 hX heta
   have hd := ((profile_contDiffAt hR hU F hX heta).differentiableAt
     (by simp)).hasFDerivAt.comp_hasDerivAt X
     ((hasDerivAt_id X).prodMk (hasDerivAt_const X eta))
@@ -398,7 +401,7 @@ private theorem parameterDerivative_value {R : ℝ} (hR : 0 < R) {U : Set ℂ} (
     complexProfile (parameterDerivative hU F) (X, (eta : ℂ)) =
       (SimilarityProfile.partialEta (profile F) (X, eta) : ℂ) := by
   have hr := sqrt_mem hR ⟨hX.1.le, hX.2⟩
-  have hdC := ((F.2.holomorphic _ hr).differentiableAt (hU.mem_nhds heta)).hasDerivAt
+  have hdC := ((F.property.holomorphic _ hr).differentiableAt (hU.mem_nhds heta)).hasDerivAt
   have hdR := PositiveAxisSystem.hasDerivAt_parameterProfile
     ((profile_contDiffAt hR hU F hX heta).differentiableAt (by simp))
   apply Complex.ext
@@ -678,7 +681,7 @@ private theorem sourceData_regular {R : ℝ} {U : Set ℂ} {h : ℝ} (c : Domain
     PositiveAxisExistence.LowerInputRegularity R U (h : ℂ) (sourceData c phi u beta n) := by
   refine ⟨?_, ?_, c.denominator⟩
   · intro i
-    have hs := (sourceFunctions c phi u beta n i).2.smooth
+    have hs := (sourceFunctions c phi u beta n i).property.smooth
     have hs' : ContDiffOn ℝ ∞ (fun p : ℝ × ℂ ↦ sourceData c phi u beta n i (p.1 ^ 2, p.2))
         (Ioo (-R) R ×ˢ U) := hs.congr (fun p hp ↦ complexProfile_square _ hp.1 hp.2)
     simpa only [VolterraRegularity.radialDomain, Real.ball_eq_Ioo, sub_self, zero_sub,
@@ -686,7 +689,7 @@ private theorem sourceData_regular {R : ℝ} {U : Set ℂ} {h : ℝ} (c : Domain
   · intro r hr i
     have hr' : r ∈ Ioo (-R) R := by
       simpa [VolterraRegularity.radialDomain, Real.ball_eq_Ioo] using hr
-    exact ((sourceFunctions c phi u beta n i).2.holomorphic r hr').congr
+    exact ((sourceFunctions c phi u beta n i).property.holomorphic r hr').congr
       (fun z hz ↦ complexProfile_square _ hr' hz)
 
 /-- On real parameters the source data agrees with the real lower history, on every radius

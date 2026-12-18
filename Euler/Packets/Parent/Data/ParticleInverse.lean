@@ -101,7 +101,7 @@ theorem normalized_right (t : Icc (0 : ℝ) A.T) (x : ℝ^3) :
 /-- The normalized inverse is jointly continuous. -/
 theorem normalized_continuous : Continuous (Function.uncurry I.normalized) :=
   (A.packetInverse_joint_continuous I.field I.continuous).comp
-    ((continuous_subtype_val.comp continuous_fst).prodMk continuous_snd)
+    ((continuous_subtypeVal.comp continuous_fst).prodMk continuous_snd)
 
 /-- The inverse of the parent restricted to `[0,S]`. -/
 @[expose] def restrictTime (S : ℝ) (hS : 0 < S) (hST : S ≤ A.T) :

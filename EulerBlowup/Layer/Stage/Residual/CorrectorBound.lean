@@ -563,7 +563,7 @@ theorem corrector_residual_small_N (g : RingGeom) (Kop : (R2 → ℝ) → R2 →
   have hWc0 : 0 ≤ Wc := by positivity
   set Λ0 : ℝ := 2 ^ (m + 1) + cχ0 + cχ1 + |Cθ| + |Cω0| + |Cω1| + (CK : ℝ) + Wc + g.r₀ + 72 with hΛ0
   set emax : ℝ := |Cg| * (m + 2) + |Cθ| + |Cω0| + |Cω1| + 1 with hemax
-  have hCK0 : (0 : ℝ) ≤ CK := CK.2
+  have hCK0 : (0 : ℝ) ≤ CK := CK.val_nonneg
   have hΛ16 : 64 ≤ Λ0 := by
     have : (0 : ℝ) ≤ 2 ^ (m + 1) := by positivity
     linarith [abs_nonneg Cθ, abs_nonneg Cω0, abs_nonneg Cω1]

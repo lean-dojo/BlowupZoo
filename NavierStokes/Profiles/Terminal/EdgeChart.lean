@@ -117,7 +117,7 @@ private theorem chartPoint_contDiff (d : TailData) (y0 : ℝ) : ContDiff ℝ ∞
 private theorem radius_square (d : TailData) (y0 : ℝ) (y : EdgeParam × ℝ) :
     radius d y0 y ^ 2 = 2 * chartQ d y.1 * Real.exp (y0 + 3 - y.2) := by
   have hq := chartQ_pos d y.1
-  rw [radius, mul_pow, outerRadius, Real.sq_sqrt (by positivity), ← Real.exp_nat_mul, mul_assoc,
+  rw [radius, mul_pow, outerRadius, Real.sq_sqrt (by positivity), ← Real.exp_natCast_mul, mul_assoc,
     ← Real.exp_add]
   congr 2
   norm_num

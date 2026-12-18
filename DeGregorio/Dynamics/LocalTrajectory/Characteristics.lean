@@ -58,7 +58,7 @@ theorem IsHkFrozenOutput.vorticity_eq_mul_jacobian
   have hc : ContinuousOn (fun s ↦ w (X x s) s * Real.exp (-P s)) (Icc 0 T) := by
     apply continuousOn_iff_continuous_domRestrict.mpr
     exact (h.continuous.comp (hXc.prodMk continuous_id)).mul
-      ((hPc.comp continuous_subtype_val).neg.rexp)
+      ((hPc.comp continuous_subtypeVal).neg.rexp)
   have hd (s : ℝ) (hs : s ∈ Ioo 0 T) :
       HasDerivAt (fun r ↦ w (X x r) r * Real.exp (-P r)) 0 s := by
     apply hasDerivAt_vorticity_integratingFactor h.isClassicalSolutionOn.regularity

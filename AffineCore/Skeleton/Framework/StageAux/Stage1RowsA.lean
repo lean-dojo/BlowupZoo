@@ -855,6 +855,236 @@ theorem recordOnSteer_readout (W : StageWindows) (P : DesignParams) (N1 : ℝ) (
         have hlo : (Protocol.readout W P N1 k).tIn 1 ≤ t := by rw [htin]; exact h1.trans ht.1.le
         exact Stage1Readout.psidot_eq W P N1 k hlo (hidx t ⟨hlo, by rw [htB]; exact ht.2⟩) }
 
+/-- The stage-1 steer coefficient vanishes on a final stretch of the stage window. -/
+private theorem Zsteer_zero_near_tb {W : StageWindows} {P : DesignParams} {N1 : ℝ}
+    {k : ℕ → ℕ} (h : GrowthHyps W P N1 k) (hS : SteerHyps W P) (l : ℝ) :
+    ∃ δ : ℝ, 0 < δ ∧ ∀ t : ℝ,
+      (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).tb
+          (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th - δ ≤ t →
+        StageField.Zsteer (Protocol.protocolData W.CS P N1 k).pr
+          (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).clock
+          ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).frozenAt
+            (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th l) t =
+          0 := by
+  have hγ := h.gam_pos
+  have hs := h.sin_pos
+  have hcl : (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).clock =
+      ⟨P.sigma0 * Real.sin P.sStar, P.Lambda1⟩ := Stage1Readout.clock_zero W P N1 k
+  have he : (Protocol.protocolData W.CS P N1 k).pr.eta = P.eta := rfl
+  have he' : (Protocol.protocolData W.CS P N1 k).pr.eta2 = P.eta2 := rfl
+  have htbeq := Stage1Run.tb0_eq W P N1 k
+  obtain ⟨δ₀, hδ₀, hvan⟩ := Junction.eta2_right_vanish_of_tsupport hS.eta2_support
+  have hΛ := h.Lambda1_pos
+  refine ⟨min δ₀ 1 / (P.Lambda1 * (P.sigma0 * Real.sin P.sStar)),
+    div_pos (lt_min hδ₀ one_pos) (mul_pos hΛ hγ), fun t ht ↦ ?_⟩
+  rw [htbeq] at ht
+  have hmin1 : min δ₀ 1 ≤ 1 := min_le_right _ _
+  have hmin0 : min δ₀ 1 ≤ δ₀ := min_le_left _ _
+  have h1 : (1 + 1 / P.Lambda1) / (P.sigma0 * Real.sin P.sStar) -
+      min δ₀ 1 / (P.Lambda1 * (P.sigma0 * Real.sin P.sStar)) ≤
+        t - (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).t1
+        (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th := by
+        linarith [ht]
+  have hσ0 : P.sigma0 ≠ 0 := h.sigma0_pos.ne'
+  have hsn : Real.sin P.sStar ≠ 0 := hs.ne'
+  have hΛne : P.Lambda1 ≠ 0 := hΛ.ne'
+  have e1 : P.sigma0 * Real.sin P.sStar * ((1 + 1 / P.Lambda1) / (P.sigma0 * Real.sin P.sStar) -
+      min δ₀ 1 / (P.Lambda1 * (P.sigma0 * Real.sin P.sStar))) =
+        1 + (1 - min δ₀ 1) / P.Lambda1 := by
+    cas
+  have h2 : 1 + (1 - min δ₀ 1) / P.Lambda1 ≤
+      P.sigma0 * Real.sin P.sStar *
+      (t - (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).t1
+        (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th) := by
+    rw [← e1]; exact mul_le_mul_of_nonneg_left h1 hγ.le
+  have h3 : 0 ≤ (1 - min δ₀ 1) / P.Lambda1 := div_nonneg (by linarith) hΛ.le
+  have hA : 1 ≤ P.sigma0 * Real.sin P.sStar *
+      (t - (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).t1
+        (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th) := by
+    linarith
+  have hB : 1 - δ₀ ≤ P.Lambda1 *
+      (P.sigma0 * Real.sin P.sStar *
+        (t - (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).t1
+          (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th) -
+        1) := by
+    have h4 : (1 - min δ₀ 1) / P.Lambda1 ≤
+        P.sigma0 * Real.sin P.sStar *
+        (t - (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).t1
+          (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th) - 1 := by
+      linarith
+    have h5 := mul_le_mul_of_nonneg_left h4 hΛ.le
+    have e2 : P.Lambda1 * ((1 - min δ₀ 1) / P.Lambda1) = 1 - min δ₀ 1 := by field_simp
+    rw [e2] at h5
+    linarith
+  unfold StageField.Zsteer
+  simp only [hcl, Protocol.StageSetup.frozenAt, Protocol.StageSetup.frozenWith, he, he']
+  rw [h.eta_one _ hA, hvan _ hB]
+  ring
+
+/-- The derivative laws of Proposition 4.8 inside the steer window, for a readout that records
+a steer run. -/
+private theorem firstStageSteerAt_of_recordOnSteer_derivs {W : StageWindows} {P : DesignParams}
+    {N1 : ℝ} {k : ℕ → ℕ} (h : GrowthHyps W P N1 k) (hS : SteerHyps W P) {R : SkeletonReadout}
+    {l : ℝ}
+    (SR : Stage1SteerRecover.SteerRun (Protocol.protocolData W.CS P N1 k).pr
+      (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).P
+      (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).clock
+      ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).frozenAt
+        (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th l)
+      ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).U
+        (Protocol.protocolData W.CS P N1 k).th)
+      ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).family
+        (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th l) P.sStar
+        (P.sigma0 * Real.sin P.sStar)
+        (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).inp.lamMax P.H2
+        ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).t1
+          (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th)
+        ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).tb
+          (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th))
+    (hR : RecordOnSteer W P N1 k R l)
+    (hz1R : (R.zeta 1 (R.tOne 1)) 0 =
+      (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).z1
+      (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th)
+    (hchi1R : ‖R.zeta 1 (R.tOne 1)‖ =
+      (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).chi1
+      (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th) :
+    ∀ t ∈ Ioo (R.tOne 1) (R.tB 1),
+      R.psidot t = -(R.ZdotAt P N1 k 1 l t) / Real.cos (P.sStar - R.psi t) ∧
+      (R.Theta 1 t ≠ 0 → HasDerivAt (R.Pamp 1)
+        (R.Gam P N1 k 1 * StageAnalysis.firstStageSlope P N1 R t * R.Pamp 1 t) t) ∧
+      HasDerivAt (R.Theta 1) (R.Gam P N1 k 1 * (R.sigma 0 / N P N1 1) * R.Omega 1 t) t ∧
+      HasDerivAt (fun r ↦ R.Gam P N1 k 1 * (R.sigma 0 / N P N1 1) * R.Omega 1 r)
+        (R.Gam P N1 k 1 ^ 2 * StageAnalysis.firstStagePrescription P N1 k R l t * R.Theta 1 t) t ∧
+      (R.Theta 1 t ≠ 0 → HasDerivAt (StageAnalysis.firstStageSlope P N1 R)
+        (R.Gam P N1 k 1 * (StageAnalysis.firstStagePrescription P N1 k R l t -
+          StageAnalysis.firstStageSlope P N1 R t ^ 2)) t) := by
+  have hγ := h.gam_pos
+  have hs := h.sin_pos
+  obtain ⟨hp, hNl, -, -, hA0⟩ := Stage1Readout.P_zero W P N1 k
+  have hσ : P.sigma0 = Real.sqrt P.A0 := rfl
+  have hA0σ : P.A0 = P.sigma0 ^ 2 := (Real.sq_sqrt h.A0_pos.le).symm
+  have hsq : Real.sqrt P.A0 ≠ 0 := (Real.sqrt_pos.mpr h.A0_pos).ne'
+  have hN1 : N1 ≠ 0 := h.N1_pos.ne'
+  have hcZl : (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).inp.lamMax *
+      P.H2 ≤ P.zPlus := by
+    change P.cLam * P.Lambda1 * Real.sin P.sStar * P.H2 ≤ P.zPlus
+    unfold DesignParams.zPlus; exact le_of_eq (by ring)
+  have RZd := fun t ↦ Stage1Readout.ZdotAt_one_eq W P N1 k R l t h.profiles hγ.ne' hR.tOne
+    hR.sigma hz1R hchi1R
+  have Rz := fun t ↦ Stage1Readout.firstStagePrescription_eq W P N1 k R l t hγ.ne' hR.tOne
+    hR.sigma hz1R hchi1R
+  have Rv := Stage1Readout.firstStageSlope_eq W P N1 k R hR.sigma
+  have hfol := SR.follow
+  have hpw := SR.psi_window (cZ := P.zPlus)
+      (psiPlus := P.psiPlus) hS.sin_le_zPlus hcZl hS.zPlus_le le_rfl
+  have hframe := Stage1SteerFrame.frame (Protocol.protocolData W.CS P N1 k).pr
+      (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).P
+      (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).clock
+      ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).frozenAt
+        (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th l) hp SR.sol
+      SR.psi_init SR.M_init
+  have hsolW :
+      ODE.SolvesOn (StageField.fieldWith (Protocol.protocolData W.CS P N1 k).pr.eta
+        (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).P
+      (StageField.control (Protocol.protocolData W.CS P N1 k).pr
+        (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).P
+        (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).clock
+        ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).frozenAt
+          (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th l)))
+        ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).U
+          (Protocol.protocolData W.CS P N1 k).th)
+        ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).t1
+          (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th)
+        ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).tb
+          (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th)
+      ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).family
+        (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th l) := SR.sol
+  intro t ht
+  rw [hR.tOne, hR.tB] at ht
+  have htI : t ∈ Icc ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).t1
+      (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th)
+      ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).tb
+        (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th) :=
+    ⟨ht.1.le, ht.2.le⟩
+  obtain ⟨_, -, -⟩ := hpw t htI
+  obtain ⟨_, -, -, -, hb⟩ := hfol t htI
+  obtain ⟨-, -, -, hζ1c, -, hac, -⟩ := hframe t htI
+  have hbZ : Readings.bcoef (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).P
+      ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).family
+        (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th l t) 0 =
+      N1 * StageField.Zsteer (Protocol.protocolData W.CS P N1 k).pr
+        (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).clock
+        ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).frozenAt
+          (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th l) t := by
+        rw [hb, hNl]
+  rw [hNl, hA0] at hac
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · rw [hR.psidot t ht, Stage1Controls.control_one_eq, hζ1c, hR.psi t htI, RZd, neg_div]
+  · intro hΘR
+    have hΘ :
+        ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).family
+          (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th l t).Theta
+        0 ≠ 0 := by rwa [hR.Theta t htI] at hΘR
+    have hg := Along.hasDerivAt_Pamp hsolW ht 0
+    have heq : ∀ s ∈ Icc ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).t1
+        (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th)
+        ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).tb
+          (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th),
+        R.Pamp 1 s = Readings.Pamp
+        ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).family
+          (Protocol.protocolData W.CS P N1 k).pr
+          (Protocol.protocolData W.CS P N1 k).th l s) 0 := by
+      intro s hs'; unfold SkeletonReadout.Pamp Readings.Pamp; rw [hR.Theta s hs']
+    refine (ReadoutAlong.hasDerivAt_of_eqOn_Icc heq ht hg).congr_deriv ?_
+    rw [hac, hR.Gam, Rv, heq t htI]
+    unfold SkeletonReadout.slope Readings.Pamp
+    rw [hR.Omega t htI, hR.Theta t htI, ← hσ, hA0σ]
+    field_simp
+  · have hg := Along.hasDerivAt_Theta hsolW ht 0
+    refine (ReadoutAlong.hasDerivAt_of_eqOn_Icc hR.Theta ht hg).congr_deriv ?_
+    rw [hac, hR.Gam, hR.sigma, Stage1Readout.sigma_zero, Construction.Cascade.OrderChoice.N_one,
+        hR.Omega t htI, ← hσ, hA0σ]
+    ring
+  · have hg := (Along.hasDerivAt_Omega hsolW ht 0).const_mul
+      (R.Gam P N1 k 1 * (R.sigma 0 / N P N1 1))
+    have heq : ∀ s ∈ Icc ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).t1
+        (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th)
+        ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).tb
+          (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th),
+        R.Gam P N1 k 1 * (R.sigma 0 / N P N1 1) * R.Omega 1 s =
+          R.Gam P N1 k 1 * (R.sigma 0 / N P N1 1) *
+            ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).family
+              (Protocol.protocolData W.CS P N1 k).pr
+              (Protocol.protocolData W.CS P N1 k).th l s).Omega 0 := by
+      intro s hs'; rw [hR.Omega s hs']
+    refine (ReadoutAlong.hasDerivAt_of_eqOn_Icc heq ht hg).congr_deriv ?_
+    rw [hbZ, hR.Gam, hR.sigma, Stage1Readout.sigma_zero,
+        Construction.Cascade.OrderChoice.N_one, Rz,
+        hR.Theta t htI, ← hσ]
+    field_simp
+  · intro hΘR
+    have hΘ :
+        ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).family
+          (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th l t).Theta
+        0 ≠ 0 := by rwa [hR.Theta t htI] at hΘR
+    have hg := ((Along.hasDerivAt_slope hsolW ht 0 hΘ).const_mul (Real.sqrt P.A0)).div_const N1
+    have heq : ∀ s ∈ Icc ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).t1
+        (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th)
+        ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).tb
+          (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th),
+        StageAnalysis.firstStageSlope P N1 R s =
+          Real.sqrt P.A0 * Readings.slope
+          ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).family
+            (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th l s) 0 /
+          N1 := by
+      intro s hs'
+      rw [Rv]
+      unfold SkeletonReadout.slope Readings.slope
+      rw [hR.Omega s hs', hR.Theta s hs']
+    refine (ReadoutAlong.hasDerivAt_of_eqOn_Icc heq ht hg).congr_deriv ?_
+    rw [hbZ, hac, hR.Gam, Rz, heq t htI, ← hσ, hA0σ]
+    field_simp
+
 /-- Proposition 4.8 for a readout that records a steer run, under the growth and steer
 hypotheses. -/
 private theorem firstStageSteerAt_of_recordOnSteer {W : StageWindows} {P : DesignParams} {N1 : ℝ}
@@ -895,14 +1125,8 @@ private theorem firstStageSteerAt_of_recordOnSteer {W : StageWindows} {P : Desig
   have hN1 : N1 ≠ 0 := h.N1_pos.ne'
   have he : (Protocol.protocolData W.CS P N1 k).pr.eta = P.eta := rfl
   have he' : (Protocol.protocolData W.CS P N1 k).pr.eta2 = P.eta2 := rfl
-  have hz1 :
-      ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).frozenAt
-        (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th l).z1 =
-      Real.sin P.sStar := SR.z1_eq
-  have hchi :
-      ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).frozenAt
-        (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th l).chi1 =
-      1 := SR.chi1_eq
+  have hz1 := SR.z1_eq
+  have hchi := SR.chi1_eq
   have htbeq := Stage1Run.tb0_eq W P N1 k
   have ht1tb : (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).t1
       (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th ≤
@@ -910,12 +1134,10 @@ private theorem firstStageSteerAt_of_recordOnSteer {W : StageWindows} {P : Desig
       (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th := by
     rw [htbeq]; exact le_add_of_nonneg_right
         (div_nonneg (by have := h.Lambda1_pos; positivity) hγ.le)
-  have hlamMax : (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).inp.lamMax =
-      P.cLam * P.Lambda1 * Real.sin P.sStar := by
-    rfl
   have hcZl : (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).inp.lamMax *
       P.H2 ≤ P.zPlus := by
-    rw [hlamMax]; unfold DesignParams.zPlus; exact le_of_eq (by ring)
+    change P.cLam * P.Lambda1 * Real.sin P.sStar * P.H2 ≤ P.zPlus
+    unfold DesignParams.zPlus; exact le_of_eq (by ring)
   have hz0 : 0 ≤ P.zPlus := hs.le.trans hS.sin_le_zPlus
   have hz1R : (R.zeta 1 (R.tOne 1)) 0 =
       (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).z1
@@ -929,113 +1151,23 @@ private theorem firstStageSteerAt_of_recordOnSteer {W : StageWindows} {P : Desig
     rw [hR.tOne, hR.zeta _ ⟨le_rfl, ht1tb⟩, Stage1Controls.zeta_eq_unitAt hp SR.M_init,
         Stage1Basics.norm_unitAt]
     exact hchi.symm
-  have RZ : ∀ t : ℝ, R.ZsteerAt P N1 k 1 l t =
-      StageField.Zsteer (Protocol.protocolData W.CS P N1 k).pr
-      (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).clock
-      ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).frozenAt
-        (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th l) t :=
-    fun t ↦ Stage1Readout.ZsteerAt_one_eq W P N1 k R l t hγ.ne' hR.tOne hR.sigma hz1R hchi1R
-  have RZd : ∀ t : ℝ, R.ZdotAt P N1 k 1 l t =
-      StageField.Zdot (Protocol.protocolData W.CS P N1 k).pr
-      (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).clock
-      ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).frozenAt
-        (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th l) t :=
-    fun t ↦ Stage1Readout.ZdotAt_one_eq W P N1 k R l t h.profiles hγ.ne' hR.tOne
-      hR.sigma hz1R hchi1R
-  have Rτ : ∀ t : ℝ, StageAnalysis.firstStageClock P N1 k R t =
-      P.sigma0 * Real.sin P.sStar *
-      (t - (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).t1
-        (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th) :=
-    Stage1Readout.firstStageClock_eq W P N1 k R hR.tOne hR.sigma
-  have Rz : ∀ t : ℝ, StageAnalysis.firstStagePrescription P N1 k R l t =
-      StageField.Zsteer (Protocol.protocolData W.CS P N1 k).pr
-        (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).clock
-        ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).frozenAt
-          (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th l) t /
-        Real.sin P.sStar :=
-    fun t ↦ Stage1Readout.firstStagePrescription_eq W P N1 k R l t hγ.ne' hR.tOne
-      hR.sigma hz1R hchi1R
-  have Rv : ∀ t : ℝ, StageAnalysis.firstStageSlope P N1 R t = Real.sqrt P.A0 * R.slope 1 t / N1 :=
-    Stage1Readout.firstStageSlope_eq W P N1 k R hR.sigma
+  have RZ := fun t ↦ Stage1Readout.ZsteerAt_one_eq W P N1 k R l t hγ.ne' hR.tOne hR.sigma
+    hz1R hchi1R
+  have Rτ := Stage1Readout.firstStageClock_eq W P N1 k R hR.tOne hR.sigma
+  have Rz := fun t ↦ Stage1Readout.firstStagePrescription_eq W P N1 k R l t hγ.ne' hR.tOne
+    hR.sigma hz1R hchi1R
+  have Rv := Stage1Readout.firstStageSlope_eq W P N1 k R hR.sigma
   have hfol := SR.follow
   have hpw := SR.psi_window (cZ := P.zPlus)
       (psiPlus := P.psiPlus) hS.sin_le_zPlus hcZl hS.zPlus_le le_rfl
-  have hframe := Stage1SteerFrame.frame (Protocol.protocolData W.CS P N1 k).pr
-      (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).P
-      (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).clock
-      ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).frozenAt
-        (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th l) hp SR.sol
-      SR.psi_init SR.M_init
-  have hsolW :
-      ODE.SolvesOn (StageField.fieldWith (Protocol.protocolData W.CS P N1 k).pr.eta
-        (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).P
-      (StageField.control (Protocol.protocolData W.CS P N1 k).pr
-        (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).P
-        (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).clock
-        ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).frozenAt
-          (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th l)))
-        ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).U
-          (Protocol.protocolData W.CS P N1 k).th)
-        ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).t1
-          (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th)
-        ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).tb
-          (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th)
-      ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).family
-        (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th l) := SR.sol
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · intro t ht
     rw [hR.tOne] at ht
     rw [RZ, Regularity.Zsteer_eq_z1 h.profiles hΓ0.le hΛ0.le
         (F := (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).frozenAt
           (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th l) ht, hz1]
-  · obtain ⟨δ₀, hδ₀, hvan⟩ := Junction.eta2_right_vanish_of_tsupport hS.eta2_support
-    have hΛ := h.Lambda1_pos
-    refine ⟨min δ₀ 1 / (P.Lambda1 * (P.sigma0 * Real.sin P.sStar)),
-      div_pos (lt_min hδ₀ one_pos) (mul_pos hΛ hγ), fun t ht ↦ ?_⟩
-    rw [hR.tB, htbeq] at ht
-    have hmin1 : min δ₀ 1 ≤ 1 := min_le_right _ _
-    have hmin0 : min δ₀ 1 ≤ δ₀ := min_le_left _ _
-    have h1 : (1 + 1 / P.Lambda1) / (P.sigma0 * Real.sin P.sStar) -
-        min δ₀ 1 / (P.Lambda1 * (P.sigma0 * Real.sin P.sStar)) ≤
-          t - (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).t1
-          (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th := by
-          linarith [ht]
-    have hσ0 : P.sigma0 ≠ 0 := h.sigma0_pos.ne'
-    have hsn : Real.sin P.sStar ≠ 0 := hs.ne'
-    have hΛne : P.Lambda1 ≠ 0 := hΛ.ne'
-    have e1 : P.sigma0 * Real.sin P.sStar * ((1 + 1 / P.Lambda1) / (P.sigma0 * Real.sin P.sStar) -
-        min δ₀ 1 / (P.Lambda1 * (P.sigma0 * Real.sin P.sStar))) =
-          1 + (1 - min δ₀ 1) / P.Lambda1 := by
-      cas
-    have h2 : 1 + (1 - min δ₀ 1) / P.Lambda1 ≤
-        P.sigma0 * Real.sin P.sStar *
-        (t - (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).t1
-          (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th) := by
-      rw [← e1]; exact mul_le_mul_of_nonneg_left h1 hγ.le
-    have h3 : 0 ≤ (1 - min δ₀ 1) / P.Lambda1 := div_nonneg (by linarith) hΛ.le
-    have hA : 1 ≤ P.sigma0 * Real.sin P.sStar *
-        (t - (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).t1
-          (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th) := by
-      linarith
-    have hB : 1 - δ₀ ≤ P.Lambda1 *
-        (P.sigma0 * Real.sin P.sStar *
-          (t - (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).t1
-            (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th) -
-          1) := by
-      have h4 : (1 - min δ₀ 1) / P.Lambda1 ≤
-          P.sigma0 * Real.sin P.sStar *
-          (t - (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).t1
-            (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th) - 1 := by
-        linarith
-      have h5 := mul_le_mul_of_nonneg_left h4 hΛ.le
-      have e2 : P.Lambda1 * ((1 - min δ₀ 1) / P.Lambda1) = 1 - min δ₀ 1 := by field_simp
-      rw [e2] at h5
-      linarith
-    rw [RZ]
-    unfold StageField.Zsteer
-    simp only [hcl, Protocol.StageSetup.frozenAt, Protocol.StageSetup.frozenWith, he, he']
-    rw [h.eta_one _ hA, hvan _ hB]
-    ring
+  · obtain ⟨δ, hδ, hv⟩ := Zsteer_zero_near_tb h hS l
+    exact ⟨δ, hδ, fun t ht ↦ by rw [RZ]; exact hv t (by rwa [hR.tB] at ht)⟩
   · intro t ht
     rw [hR.tOne, hR.Gam] at ht
     have ht' : t ≤ ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).frozenAt
@@ -1085,12 +1217,7 @@ private theorem firstStageSteerAt_of_recordOnSteer {W : StageWindows} {P : Desig
         ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).frozenAt
           (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th l)
       hz1 hs.le hchi SR.lam_nonneg SR.lam_le t
-    have hZb : |StageField.Zsteer (Protocol.protocolData W.CS P N1 k).pr
-        (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).clock
-        ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).frozenAt
-          (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th l) t| ≤
-        P.zPlus :=
-      habs.trans (max_le hS.sin_le_zPlus hcZl)
+    have hZb := habs.trans (max_le hS.sin_le_zPlus hcZl)
     obtain ⟨hZl, hZu⟩ := abs_le.mp hZb
     have hφ : R.phi 1 t = Real.arcsin
         (StageField.Zsteer (Protocol.protocolData W.CS P N1 k).pr
@@ -1105,11 +1232,7 @@ private theorem firstStageSteerAt_of_recordOnSteer {W : StageWindows} {P : Desig
     · rw [hR.psi t ht]; exact hψI.2
     · rw [hφ, RZ]
     · rw [hφ]
-      calc |Real.arcsin (StageField.Zsteer (Protocol.protocolData W.CS P N1 k).pr
-            (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).clock
-            ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).frozenAt
-              (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th l) t)| ≤
-            Real.arcsin P.zPlus := by
+      calc _ ≤ Real.arcsin P.zPlus := by
             rw [abs_le]
             constructor
             · rw [← Real.arcsin_neg]; exact Real.arcsin_le_arcsin hZl
@@ -1122,102 +1245,13 @@ private theorem firstStageSteerAt_of_recordOnSteer {W : StageWindows} {P : Desig
     · rw [hR.zeta t ht]; exact hS.zeta2Lo_le.trans hfloor
     · rw [hR.bcoef t ht, hb, hNl, Construction.Cascade.OrderChoice.N_one, RZ]
   · rw [hR.tOne, hR.psi _ ⟨le_rfl, ht1tb⟩]; exact SR.psi_init
-  · have hΘ :
-        ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).family
-          (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th l
-          ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).t1
-            (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th)).Theta
-        0 ≠ 0 := SR.Theta_init.ne
+  · have hΘ := SR.Theta_init.ne
     rw [Rv, hR.tOne]
     unfold SkeletonReadout.slope
     rw [hR.Omega _ ⟨le_rfl, ht1tb⟩, hR.Theta _ ⟨le_rfl, ht1tb⟩, SR.Omega_init, hNl, hA0,
       mul_div_cancel_right₀ _ hΘ]
     field_simp
-  · intro t ht
-    rw [hR.tOne, hR.tB] at ht
-    have htI : t ∈ Icc ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).t1
-        (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th)
-        ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).tb
-          (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th) :=
-      ⟨ht.1.le, ht.2.le⟩
-    obtain ⟨_, -, -⟩ := hpw t htI
-    obtain ⟨_, -, -, -, hb⟩ := hfol t htI
-    obtain ⟨-, -, -, hζ1c, -, hac, -⟩ := hframe t htI
-    have hbZ : Readings.bcoef (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).P
-        ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).family
-          (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th l t) 0 =
-        N1 * StageField.Zsteer (Protocol.protocolData W.CS P N1 k).pr
-          (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).clock
-          ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).frozenAt
-            (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th l) t := by
-          rw [hb, hNl]
-    rw [hNl, hA0] at hac
-    refine ⟨?_, ?_, ?_, ?_, ?_⟩
-    · rw [hR.psidot t ht, Stage1Controls.control_one_eq, hζ1c, hR.psi t htI, RZd, neg_div]
-    · intro hΘR
-      have hΘ :
-          ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).family
-            (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th l t).Theta
-          0 ≠ 0 := by rwa [hR.Theta t htI] at hΘR
-      have hg := Along.hasDerivAt_Pamp hsolW ht 0
-      have heq : ∀ s ∈ Icc ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).t1
-          (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th)
-          ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).tb
-            (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th),
-          R.Pamp 1 s = Readings.Pamp
-          ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).family
-            (Protocol.protocolData W.CS P N1 k).pr
-            (Protocol.protocolData W.CS P N1 k).th l s) 0 := by
-        intro s hs'; unfold SkeletonReadout.Pamp Readings.Pamp; rw [hR.Theta s hs']
-      refine (ReadoutAlong.hasDerivAt_of_eqOn_Icc heq ht hg).congr_deriv ?_
-      rw [hac, hR.Gam, Rv, heq t htI]
-      unfold SkeletonReadout.slope Readings.Pamp
-      rw [hR.Omega t htI, hR.Theta t htI, ← hσ, hA0σ]
-      field_simp
-    · have hg := Along.hasDerivAt_Theta hsolW ht 0
-      refine (ReadoutAlong.hasDerivAt_of_eqOn_Icc hR.Theta ht hg).congr_deriv ?_
-      rw [hac, hR.Gam, hR.sigma, Stage1Readout.sigma_zero, Construction.Cascade.OrderChoice.N_one,
-          hR.Omega t htI, ← hσ, hA0σ]
-      ring
-    · have hg := (Along.hasDerivAt_Omega hsolW ht 0).const_mul
-        (R.Gam P N1 k 1 * (R.sigma 0 / N P N1 1))
-      have heq : ∀ s ∈ Icc ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).t1
-          (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th)
-          ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).tb
-            (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th),
-          R.Gam P N1 k 1 * (R.sigma 0 / N P N1 1) * R.Omega 1 s =
-            R.Gam P N1 k 1 * (R.sigma 0 / N P N1 1) *
-              ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).family
-                (Protocol.protocolData W.CS P N1 k).pr
-                (Protocol.protocolData W.CS P N1 k).th l s).Omega 0 := by
-        intro s hs'; rw [hR.Omega s hs']
-      refine (ReadoutAlong.hasDerivAt_of_eqOn_Icc heq ht hg).congr_deriv ?_
-      rw [hbZ, hR.Gam, hR.sigma, Stage1Readout.sigma_zero,
-          Construction.Cascade.OrderChoice.N_one, Rz,
-          hR.Theta t htI, ← hσ]
-      field_simp
-    · intro hΘR
-      have hΘ :
-          ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).family
-            (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th l t).Theta
-          0 ≠ 0 := by rwa [hR.Theta t htI] at hΘR
-      have hg := ((Along.hasDerivAt_slope hsolW ht 0 hΘ).const_mul (Real.sqrt P.A0)).div_const N1
-      have heq : ∀ s ∈ Icc ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).t1
-          (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th)
-          ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).tb
-            (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th),
-          StageAnalysis.firstStageSlope P N1 R s =
-            Real.sqrt P.A0 * Readings.slope
-            ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 0).family
-              (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th l s) 0 /
-            N1 := by
-        intro s hs'
-        rw [Rv]
-        unfold SkeletonReadout.slope Readings.slope
-        rw [hR.Omega s hs', hR.Theta s hs']
-      refine (ReadoutAlong.hasDerivAt_of_eqOn_Icc heq ht hg).congr_deriv ?_
-      rw [hbZ, hac, hR.Gam, Rz, heq t htI, ← hσ, hA0σ]
-      field_simp
+  · exact firstStageSteerAt_of_recordOnSteer_derivs h hS SR hR hz1R hchi1R
 
 /-- `cos s > 1/2` for `0 ≤ s ≤ 1/8`. -/
 private theorem half_lt_cos_of_le_eighth {s : ℝ} (hs : s ≤ 1 / 8) (hs0 : 0 ≤ s) :

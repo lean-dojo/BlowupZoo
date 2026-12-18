@@ -399,6 +399,17 @@ private theorem aux_lt {C d e : ℝ} (hC : 0 ≤ C) (hd : 0 < d)
     rw [mul_div_assoc', div_lt_iff₀ (by linarith)]; nlinarith
   exact lt_of_le_of_lt h1 h2
 
+/-- Finitely many positive reals have a positive common lower bound. -/
+private theorem exists_pos_le_all :
+    ∀ l : List ℝ, (∀ x ∈ l, 0 < x) → ∃ ε₀ > 0, ∀ x ∈ l, ε₀ ≤ x
+  | [], _ => ⟨1, one_pos, fun _ hx ↦ absurd hx List.not_mem_nil⟩
+  | a :: l, h => by
+    obtain ⟨ε, hε, hle⟩ := exists_pos_le_all l fun x hx ↦ h x (List.mem_cons_of_mem a hx)
+    refine ⟨min a ε, lt_min (h a List.mem_cons_self) hε, fun x hx ↦ ?_⟩
+    rcases List.mem_cons.1 hx with rfl | hx
+    · exact min_le_left _ _
+    · exact (min_le_right _ _).trans (hle x hx)
+
 end ModelLinksInhabited
 
 open StageAnalysis.ModelLinksInhabited in
@@ -439,439 +450,64 @@ theorem ModelLinksInhabited.proof : ModelLinksInhabited := by
   set κ : ModelLinksInhabitedKs :=
     ⟨K_landingW, K_rhoSteer, K_landingGain, K_mu, K_endSign, K_C1, K_C2, K_C3, K_C5, K_C11, K_C12,
         K_C13, K_C14, K_steerMass⟩
-  have hBnn : (0 : ℝ) ≤ (1 + modelLinksInhabitedKRed W P + kChi1 W +
-      modelLinksInhabitedKW0 W + modelLinksInhabitedKV0 W P) := by
-    have g1 := kRed_ge W P
-    have g2 := kChi1_ge W
-    have g3 := kW0_ge W
-    have g4 := kV0_ge W P
-    linarith
-  have hp0 : 0 < δ_landingW /
-      ((1 + (modelLinksInhabitedKRed W P) + (kChi1 W) +
-        (modelLinksInhabitedKW0 W) + (modelLinksInhabitedKV0 W P)) + 1) :=
-    div_pos hδ_landingW (by have hC := hBnn; positivity)
-  have hp1 : 0 < δ_rhoSteer /
-      ((1 + (modelLinksInhabitedKRed W P) + (kChi1 W) +
-        (modelLinksInhabitedKW0 W) + (modelLinksInhabitedKV0 W P)) + 1) :=
-    div_pos hδ_rhoSteer (by have hC := hBnn; positivity)
-  have hp2 : 0 < δ_landingGain /
-      ((1 + (modelLinksInhabitedKRed W P) + (kChi1 W) +
-        (modelLinksInhabitedKW0 W) + (modelLinksInhabitedKV0 W P)) + 1) :=
-    div_pos hδ_landingGain (by have hC := hBnn; positivity)
-  have hp3 :
-      0 < δ_mu / ((1 + (modelLinksInhabitedKRed W P) + (kChi1 W) +
-        (modelLinksInhabitedKW0 W) + (modelLinksInhabitedKV0 W P)) + 1) :=
-    div_pos hδ_mu (by have hC := hBnn; positivity)
-  have hp4 :
-      0 <
-      (1 / 2) /
-      (2 * (κ.endSign * (1 + (modelLinksInhabitedKRed W P) + (kChi1 W) +
-        (modelLinksInhabitedKW0 W) + (modelLinksInhabitedKV0 W P)) + 1)) :=
-    div_pos (show (0 : ℝ) < 1 / 2 by norm_num)
-        (by have hC := (mul_nonneg hK_endSign hBnn); positivity)
-  have hp5 : 0 < (P.cLam - W.vbar) /
-      (2 * (κ.endSign * (1 + (modelLinksInhabitedKRed W P) + (kChi1 W) +
-        (modelLinksInhabitedKW0 W) + (modelLinksInhabitedKV0 W P)) + 1)) :=
-    div_pos (sub_pos.2 hvc) (by have hC := (mul_nonneg hK_endSign hBnn); positivity)
-  have hp6 : 0 < δ_endSign /
-      ((1 + (modelLinksInhabitedKRed W P) + (kChi1 W) +
-        (modelLinksInhabitedKW0 W) + (modelLinksInhabitedKV0 W P)) + 1) :=
-    div_pos hδ_endSign (by have hC := hBnn; positivity)
-  have hp7 :
-      0 < δ_C1 / ((1 + (modelLinksInhabitedKRed W P) + (kChi1 W) +
-        (modelLinksInhabitedKW0 W) + (modelLinksInhabitedKV0 W P)) + 1) :=
-    div_pos hδ_C1 (by have hC := hBnn; positivity)
-  have hp8 :
-      0 < δ_C2 / ((1 + (modelLinksInhabitedKRed W P) + (kChi1 W) +
-        (modelLinksInhabitedKW0 W) + (modelLinksInhabitedKV0 W P)) + 1) :=
-    div_pos hδ_C2 (by have hC := hBnn; positivity)
-  have hp9 :
-      0 < δ_C3 / ((1 + (modelLinksInhabitedKRed W P) + (kChi1 W) +
-        (modelLinksInhabitedKW0 W) + (modelLinksInhabitedKV0 W P)) + 1) :=
-    div_pos hδ_C3 (by have hC := hBnn; positivity)
-  have hp10 :
-      0 < δ_C5 / ((1 + (modelLinksInhabitedKRed W P) + (kChi1 W) +
-        (modelLinksInhabitedKW0 W) + (modelLinksInhabitedKV0 W P)) + 1) :=
-    div_pos hδ_C5 (by have hC := hBnn; positivity)
-  have hp11 :
-      0 < δ_C7 / ((1 + (modelLinksInhabitedKRed W P) + (kChi1 W) +
-        (modelLinksInhabitedKW0 W) + (modelLinksInhabitedKV0 W P)) + 1) :=
-    div_pos hδ_C7 (by have hC := hBnn; positivity)
-  have hp12 :
-      0 < δ_C10 / ((1 + (modelLinksInhabitedKRed W P) + (kChi1 W) +
-        (modelLinksInhabitedKW0 W) + (modelLinksInhabitedKV0 W P)) + 1) :=
-    div_pos hδ_C10 (by have hC := hBnn; positivity)
-  have hp13 :
-      0 < δ_C11 / ((1 + (modelLinksInhabitedKRed W P) + (kChi1 W) +
-        (modelLinksInhabitedKW0 W) + (modelLinksInhabitedKV0 W P)) + 1) :=
-    div_pos hδ_C11 (by have hC := hBnn; positivity)
-  have hp14 :
-      0 < δ_C12 / ((1 + (modelLinksInhabitedKRed W P) + (kChi1 W) +
-        (modelLinksInhabitedKW0 W) + (modelLinksInhabitedKV0 W P)) + 1) :=
-    div_pos hδ_C12 (by have hC := hBnn; positivity)
-  have hp15 :
-      0 < δ_C13 / ((1 + (modelLinksInhabitedKRed W P) + (kChi1 W) +
-        (modelLinksInhabitedKW0 W) + (modelLinksInhabitedKV0 W P)) + 1) :=
-    div_pos hδ_C13 (by have hC := hBnn; positivity)
-  have hp16 :
-      0 < δ_C14 / ((1 + (modelLinksInhabitedKRed W P) + (kChi1 W) +
-        (modelLinksInhabitedKW0 W) + (modelLinksInhabitedKV0 W P)) + 1) :=
-    div_pos hδ_C14 (by have hC := hBnn; positivity)
-  have hp17 :
-      0 <
-      (1) / (κ.steerMass * (1 + (modelLinksInhabitedKRed W P) + (kChi1 W) +
-        (modelLinksInhabitedKW0 W) + (modelLinksInhabitedKV0 W P)) + 1) :=
-    div_pos one_pos (by have hC := (mul_nonneg hK_steerMass hBnn); positivity)
-  have hp18 : 0 < (1 / 2) / (((modelLinksInhabitedKEpsA W) +
-      2 * (modelLinksInhabitedKGrowthDrift W) + (modelLinksInhabitedKBlendDrift W)) + 1) :=
-    div_pos (show (0 : ℝ) < 1 / 2 by norm_num) (by
-      have hC := (show (0 : ℝ) ≤ ((modelLinksInhabitedKEpsA W) +
-          2 * (modelLinksInhabitedKGrowthDrift W) + (modelLinksInhabitedKBlendDrift W)) by
-        linarith [kEpsA_ge W, kGrowthDrift_ge W,
-          kBlendDrift_ge W])
-      positivity)
-  have hp19 : 0 < (1 / 2) / ((kChi1 W) + 1) :=
-    div_pos (show (0 : ℝ) < 1 / 2 by norm_num)
-        (by have hC := (show (0 : ℝ) ≤
-             (kChi1
-               W) by linarith [kChi1_ge W]); positivity)
-  have hp20 : 0 < δ_steerMass /
-      ((1 + (modelLinksInhabitedKRed W P) + (kChi1 W) +
-        (modelLinksInhabitedKW0 W) + (modelLinksInhabitedKV0 W P)) + 1) :=
-    div_pos hδ_steerMass (by have hC := hBnn; positivity)
-  refine ⟨modelLinksInhabitedWit W P κ, wit_valid W P κ,
-    wit_dominates W P κ,
-      min (δ_landingW / ((1 + (modelLinksInhabitedKRed W P) + (kChi1 W) +
-        (modelLinksInhabitedKW0 W) + (modelLinksInhabitedKV0 W P)) + 1))
-      (min (δ_rhoSteer / ((1 + (modelLinksInhabitedKRed W P) + (kChi1 W) +
-        (modelLinksInhabitedKW0 W) + (modelLinksInhabitedKV0 W P)) + 1))
-      (min (δ_landingGain / ((1 + (modelLinksInhabitedKRed W P) + (kChi1 W) +
-        (modelLinksInhabitedKW0 W) + (modelLinksInhabitedKV0 W P)) + 1))
-      (min (δ_mu / ((1 + (modelLinksInhabitedKRed W P) + (kChi1 W) +
-        (modelLinksInhabitedKW0 W) + (modelLinksInhabitedKV0 W P)) + 1))
-      (min
-        ((1 / 2) /
-          (2 * (κ.endSign * (1 + (modelLinksInhabitedKRed W P) + (kChi1 W) +
-            (modelLinksInhabitedKW0 W) + (modelLinksInhabitedKV0 W P)) + 1)))
-        (min ((P.cLam - W.vbar) /
-          (2 * (κ.endSign * (1 + (modelLinksInhabitedKRed W P) + (kChi1 W) +
-            (modelLinksInhabitedKW0 W) + (modelLinksInhabitedKV0 W P)) + 1)))
-      (min (δ_endSign / ((1 + (modelLinksInhabitedKRed W P) + (kChi1 W) +
-        (modelLinksInhabitedKW0 W) + (modelLinksInhabitedKV0 W P)) + 1))
-      (min (δ_C1 / ((1 + (modelLinksInhabitedKRed W P) + (kChi1 W) +
-        (modelLinksInhabitedKW0 W) + (modelLinksInhabitedKV0 W P)) + 1))
-      (min (δ_C2 / ((1 + (modelLinksInhabitedKRed W P) + (kChi1 W) +
-        (modelLinksInhabitedKW0 W) + (modelLinksInhabitedKV0 W P)) + 1))
-      (min (δ_C3 / ((1 + (modelLinksInhabitedKRed W P) + (kChi1 W) +
-        (modelLinksInhabitedKW0 W) + (modelLinksInhabitedKV0 W P)) + 1))
-      (min (δ_C5 / ((1 + (modelLinksInhabitedKRed W P) + (kChi1 W) +
-        (modelLinksInhabitedKW0 W) + (modelLinksInhabitedKV0 W P)) + 1))
-      (min (δ_C7 / ((1 + (modelLinksInhabitedKRed W P) + (kChi1 W) +
-        (modelLinksInhabitedKW0 W) + (modelLinksInhabitedKV0 W P)) + 1))
-      (min (δ_C10 / ((1 + (modelLinksInhabitedKRed W P) + (kChi1 W) +
-        (modelLinksInhabitedKW0 W) + (modelLinksInhabitedKV0 W P)) + 1))
-      (min (δ_C11 / ((1 + (modelLinksInhabitedKRed W P) + (kChi1 W) +
-        (modelLinksInhabitedKW0 W) + (modelLinksInhabitedKV0 W P)) + 1))
-      (min (δ_C12 / ((1 + (modelLinksInhabitedKRed W P) + (kChi1 W) +
-        (modelLinksInhabitedKW0 W) + (modelLinksInhabitedKV0 W P)) + 1))
-      (min (δ_C13 / ((1 + (modelLinksInhabitedKRed W P) + (kChi1 W) +
-        (modelLinksInhabitedKW0 W) + (modelLinksInhabitedKV0 W P)) + 1))
-      (min (δ_C14 / ((1 + (modelLinksInhabitedKRed W P) + (kChi1 W) +
-        (modelLinksInhabitedKW0 W) + (modelLinksInhabitedKV0 W P)) + 1))
-      (min
-        ((1) / (κ.steerMass * (1 + (modelLinksInhabitedKRed W P) +
-          (kChi1 W) + (modelLinksInhabitedKW0 W) +
-          (modelLinksInhabitedKV0 W P)) + 1))
-        (min
-          ((1 / 2) / (((modelLinksInhabitedKEpsA W) + 2 * (modelLinksInhabitedKGrowthDrift W) +
-            (modelLinksInhabitedKBlendDrift W)) + 1))
-          (min ((1 / 2) / ((kChi1 W) + 1))
-            (δ_steerMass / ((1 + (modelLinksInhabitedKRed W P) + (kChi1 W) +
-              (modelLinksInhabitedKW0 W) + (modelLinksInhabitedKV0 W P)) +
-      1))))))))))))))))))))), lt_min hp0
-      (lt_min hp1
-        (lt_min hp2
-          (lt_min hp3
-            (lt_min hp4
-              (lt_min hp5
-                (lt_min hp6
-                  (lt_min hp7
-                    (lt_min hp8
-                      (lt_min hp9
-                        (lt_min hp10 (lt_min hp11
-                          (lt_min hp12 (lt_min hp13
-                            (lt_min hp14 (lt_min hp15
-                              (lt_min hp16 (lt_min hp17
-                                (lt_min hp18 (lt_min hp19 (hp20)))))))))))))))))))),
-      fun εs _ hle ↦ ?_⟩
-  have he_landingW_3 : (1 + (modelLinksInhabitedKRed W P) + (kChi1 W) +
-      (modelLinksInhabitedKW0 W) + (modelLinksInhabitedKV0 W P)) * εs ≤ δ_landingW :=
-    aux_le hBnn hδ_landingW (hle.trans (min_le_left _ _))
-  have he_rhoSteer_1 : (1 + (modelLinksInhabitedKRed W P) + (kChi1 W) +
-      (modelLinksInhabitedKW0 W) + (modelLinksInhabitedKV0 W P)) * εs ≤ δ_rhoSteer :=
-    aux_le hBnn hδ_rhoSteer
-      (hle.trans (le_trans (min_le_right _ _) (min_le_left _ _)))
-  have he_landingGain_3 : (1 + (modelLinksInhabitedKRed W P) + (kChi1 W) +
-      (modelLinksInhabitedKW0 W) + (modelLinksInhabitedKV0 W P)) * εs ≤ δ_landingGain :=
-    aux_le hBnn hδ_landingGain
-      (hle.trans (le_trans (min_le_right _ _) (le_trans (min_le_right _ _) (min_le_left _ _))))
-  have he_mu_1 : (1 + (modelLinksInhabitedKRed W P) + (kChi1 W) +
-      (modelLinksInhabitedKW0 W) + (modelLinksInhabitedKV0 W P)) * εs ≤ δ_mu :=
-    aux_le hBnn hδ_mu
-      (hle.trans (le_trans (min_le_right _ _)
-        (le_trans (min_le_right _ _) (le_trans (min_le_right _ _) (min_le_left _ _)))))
-  have he_endSign_0 : κ.endSign *
-      (1 + (modelLinksInhabitedKRed W P) + (kChi1 W) +
-        (modelLinksInhabitedKW0 W) + (modelLinksInhabitedKV0 W P)) * εs < (1 / 2) :=
-    aux_lt (mul_nonneg hK_endSign hBnn) (show (0 : ℝ) < 1 / 2 by norm_num)
-      (hle.trans (le_trans (min_le_right _ _)
-        (le_trans (min_le_right _ _)
-          (le_trans (min_le_right _ _) (le_trans (min_le_right _ _) (min_le_left _ _))))))
-  have he_endSign_1 : κ.endSign *
-      (1 + (modelLinksInhabitedKRed W P) + (kChi1 W) +
-        (modelLinksInhabitedKW0 W) + (modelLinksInhabitedKV0 W P)) * εs < (P.cLam - W.vbar) :=
-    aux_lt (mul_nonneg hK_endSign hBnn) (sub_pos.2 hvc)
-      (hle.trans (le_trans (min_le_right _ _)
-        (le_trans (min_le_right _ _)
-          (le_trans (min_le_right _ _)
-            (le_trans (min_le_right _ _) (le_trans (min_le_right _ _) (min_le_left _ _)))))))
-  have he_endSign_2 : (1 + (modelLinksInhabitedKRed W P) + (kChi1 W) +
-      (modelLinksInhabitedKW0 W) + (modelLinksInhabitedKV0 W P)) * εs ≤ δ_endSign :=
-    aux_le hBnn hδ_endSign
-      (hle.trans (le_trans (min_le_right _ _)
-        (le_trans (min_le_right _ _)
-          (le_trans (min_le_right _ _)
-            (le_trans (min_le_right _ _)
-              (le_trans (min_le_right _ _) (le_trans (min_le_right _ _) (min_le_left _ _))))))))
-  have he_C1_1 : (1 + (modelLinksInhabitedKRed W P) + (kChi1 W) +
-      (modelLinksInhabitedKW0 W) + (modelLinksInhabitedKV0 W P)) * εs ≤ δ_C1 :=
-    aux_le hBnn hδ_C1
-      (hle.trans (le_trans (min_le_right _ _)
-        (le_trans (min_le_right _ _)
-          (le_trans (min_le_right _ _)
-            (le_trans (min_le_right _ _)
-              (le_trans (min_le_right _ _)
-                (le_trans (min_le_right _ _) (le_trans (min_le_right _ _) (min_le_left _ _)))))))))
-  have he_C2_2 : (1 + (modelLinksInhabitedKRed W P) + (kChi1 W) +
-      (modelLinksInhabitedKW0 W) + (modelLinksInhabitedKV0 W P)) * εs ≤ δ_C2 :=
-    aux_le hBnn hδ_C2
-      (hle.trans (le_trans (min_le_right _ _)
-        (le_trans (min_le_right _ _)
-          (le_trans (min_le_right _ _)
-            (le_trans (min_le_right _ _)
-              (le_trans (min_le_right _ _)
-                (le_trans (min_le_right _ _)
-                  (le_trans (min_le_right _ _)
-                    (le_trans (min_le_right _ _) (min_le_left _ _))))))))))
-  have he_C3_1 : (1 + (modelLinksInhabitedKRed W P) + (kChi1 W) +
-      (modelLinksInhabitedKW0 W) + (modelLinksInhabitedKV0 W P)) * εs ≤ δ_C3 :=
-    aux_le hBnn hδ_C3
-      (hle.trans (le_trans (min_le_right _ _)
-        (le_trans (min_le_right _ _)
-          (le_trans (min_le_right _ _)
-            (le_trans (min_le_right _ _)
-              (le_trans (min_le_right _ _)
-                (le_trans (min_le_right _ _)
-                  (le_trans (min_le_right _ _)
-                    (le_trans (min_le_right _ _)
-                      (le_trans (min_le_right _ _) (min_le_left _ _)))))))))))
-  have he_C5_1 : (1 + (modelLinksInhabitedKRed W P) + (kChi1 W) +
-      (modelLinksInhabitedKW0 W) + (modelLinksInhabitedKV0 W P)) * εs ≤ δ_C5 :=
-    aux_le hBnn hδ_C5
-      (hle.trans (le_trans (min_le_right _ _)
-        (le_trans (min_le_right _ _)
-          (le_trans (min_le_right _ _)
-            (le_trans (min_le_right _ _)
-              (le_trans (min_le_right _ _)
-                (le_trans (min_le_right _ _)
-                  (le_trans (min_le_right _ _)
-                    (le_trans (min_le_right _ _)
-                      (le_trans (min_le_right _ _)
-                        (le_trans (min_le_right _ _) (min_le_left _ _))))))))))))
-  have he_C7_0 : (1 + (modelLinksInhabitedKRed W P) + (kChi1 W) +
-      (modelLinksInhabitedKW0 W) + (modelLinksInhabitedKV0 W P)) * εs ≤ δ_C7 :=
-    aux_le hBnn hδ_C7
-      (hle.trans (le_trans (min_le_right _ _)
-        (le_trans (min_le_right _ _)
-          (le_trans (min_le_right _ _)
-            (le_trans (min_le_right _ _)
-              (le_trans (min_le_right _ _)
-                (le_trans (min_le_right _ _)
-                  (le_trans (min_le_right _ _)
-                    (le_trans (min_le_right _ _)
-                      (le_trans (min_le_right _ _)
-                        (le_trans (min_le_right _ _)
-                          (le_trans (min_le_right _ _) (min_le_left _ _)))))))))))))
-  have he_C10_0 : (1 + (modelLinksInhabitedKRed W P) + (kChi1 W) +
-      (modelLinksInhabitedKW0 W) + (modelLinksInhabitedKV0 W P)) * εs ≤ δ_C10 :=
-    aux_le hBnn hδ_C10
-      (hle.trans (le_trans (min_le_right _ _)
-        (le_trans (min_le_right _ _)
-          (le_trans (min_le_right _ _)
-            (le_trans (min_le_right _ _)
-              (le_trans (min_le_right _ _)
-                (le_trans (min_le_right _ _)
-                  (le_trans (min_le_right _ _)
-                    (le_trans (min_le_right _ _)
-                      (le_trans (min_le_right _ _)
-                        (le_trans (min_le_right _ _)
-                          (le_trans (min_le_right _ _)
-                            (le_trans (min_le_right _ _) (min_le_left _ _))))))))))))))
-  have he_C11_2 : (1 + (modelLinksInhabitedKRed W P) + (kChi1 W) +
-      (modelLinksInhabitedKW0 W) + (modelLinksInhabitedKV0 W P)) * εs ≤ δ_C11 :=
-    aux_le hBnn hδ_C11
-      (hle.trans (le_trans (min_le_right _ _)
-        (le_trans (min_le_right _ _)
-          (le_trans (min_le_right _ _)
-            (le_trans (min_le_right _ _)
-              (le_trans (min_le_right _ _)
-                (le_trans (min_le_right _ _)
-                  (le_trans (min_le_right _ _)
-                    (le_trans (min_le_right _ _)
-                      (le_trans (min_le_right _ _)
-                        (le_trans (min_le_right _ _)
-                          (le_trans (min_le_right _ _)
-                            (le_trans (min_le_right _ _)
-                              (le_trans (min_le_right _ _) (min_le_left _ _)))))))))))))))
-  have he_C12_5 : (1 + (modelLinksInhabitedKRed W P) + (kChi1 W) +
-      (modelLinksInhabitedKW0 W) + (modelLinksInhabitedKV0 W P)) * εs ≤ δ_C12 :=
-    aux_le hBnn hδ_C12
-      (hle.trans (le_trans (min_le_right _ _)
-        (le_trans (min_le_right _ _)
-          (le_trans (min_le_right _ _)
-            (le_trans (min_le_right _ _)
-              (le_trans (min_le_right _ _)
-                (le_trans (min_le_right _ _)
-                  (le_trans (min_le_right _ _)
-                    (le_trans (min_le_right _ _)
-                      (le_trans (min_le_right _ _)
-                        (le_trans (min_le_right _ _)
-                          (le_trans (min_le_right _ _)
-                            (le_trans (min_le_right _ _)
-                              (le_trans (min_le_right _ _)
-                                (le_trans (min_le_right _ _) (min_le_left _ _))))))))))))))))
-  have he_C13_3 : (1 + (modelLinksInhabitedKRed W P) + (kChi1 W) +
-      (modelLinksInhabitedKW0 W) + (modelLinksInhabitedKV0 W P)) * εs ≤ δ_C13 :=
-    aux_le hBnn hδ_C13
-      (hle.trans (le_trans (min_le_right _ _)
-        (le_trans (min_le_right _ _)
-          (le_trans (min_le_right _ _)
-            (le_trans (min_le_right _ _)
-              (le_trans (min_le_right _ _)
-                (le_trans (min_le_right _ _)
-                  (le_trans (min_le_right _ _)
-                    (le_trans (min_le_right _ _)
-                      (le_trans (min_le_right _ _)
-                        (le_trans (min_le_right _ _)
-                          (le_trans (min_le_right _ _)
-                            (le_trans (min_le_right _ _)
-                              (le_trans (min_le_right _ _)
-                                (le_trans (min_le_right _ _)
-                                  (le_trans (min_le_right _ _) (min_le_left _ _)))))))))))))))))
-  have he_C14_1 : (1 + (modelLinksInhabitedKRed W P) + (kChi1 W) +
-      (modelLinksInhabitedKW0 W) + (modelLinksInhabitedKV0 W P)) * εs ≤ δ_C14 :=
-    aux_le hBnn hδ_C14
-      (hle.trans (le_trans (min_le_right _ _)
-        (le_trans (min_le_right _ _)
-          (le_trans (min_le_right _ _)
-            (le_trans (min_le_right _ _)
-              (le_trans (min_le_right _ _)
-                (le_trans (min_le_right _ _)
-                  (le_trans (min_le_right _ _)
-                    (le_trans (min_le_right _ _)
-                      (le_trans (min_le_right _ _)
-                        (le_trans (min_le_right _ _)
-                          (le_trans (min_le_right _ _)
-                            (le_trans (min_le_right _ _)
-                              (le_trans (min_le_right _ _)
-                                (le_trans (min_le_right _ _)
-                                  (le_trans (min_le_right _ _)
-                                    (le_trans (min_le_right _ _) (min_le_left _ _))))))))))))))))))
-  have he_steerMass_2 : κ.steerMass *
-      (1 + (modelLinksInhabitedKRed W P) + (kChi1 W) +
-        (modelLinksInhabitedKW0 W) + (modelLinksInhabitedKV0 W P)) * εs ≤ (1) :=
-    aux_le (mul_nonneg hK_steerMass hBnn) one_pos
-      (hle.trans (le_trans (min_le_right _ _)
-        (le_trans (min_le_right _ _)
-          (le_trans (min_le_right _ _)
-            (le_trans (min_le_right _ _)
-              (le_trans (min_le_right _ _)
-                (le_trans (min_le_right _ _)
-                  (le_trans (min_le_right _ _)
-                    (le_trans (min_le_right _ _)
-                      (le_trans (min_le_right _ _)
-                        (le_trans (min_le_right _ _)
-                          (le_trans (min_le_right _ _)
-                            (le_trans (min_le_right _ _)
-                              (le_trans (min_le_right _ _)
-                                (le_trans (min_le_right _ _)
-                                  (le_trans (min_le_right _ _)
-                                    (le_trans (min_le_right _ _)
-                                      (le_trans
-                                        (min_le_right _ _) (min_le_left _ _)))))))))))))))))))
-  have he_steerMass_3 :
-      ((modelLinksInhabitedKEpsA W) + 2 * (modelLinksInhabitedKGrowthDrift W) +
-        (modelLinksInhabitedKBlendDrift W)) * εs ≤ (1 / 2) :=
-    aux_le (show (0 : ℝ) ≤ ((modelLinksInhabitedKEpsA W) +
-        2 * (modelLinksInhabitedKGrowthDrift W) + (modelLinksInhabitedKBlendDrift W)) by
-        linarith [kEpsA_ge W, kGrowthDrift_ge W,
-          kBlendDrift_ge W])
-      (show (0 : ℝ) < 1 / 2 by norm_num)
-      (hle.trans (le_trans (min_le_right _ _) (le_trans (min_le_right _ _) (le_trans (min_le_right _
-        _) (le_trans (min_le_right _ _) (le_trans (min_le_right _ _) (le_trans (min_le_right _ _)
-        (le_trans (min_le_right _ _) (le_trans (min_le_right _ _) (le_trans (min_le_right _ _)
-        (le_trans (min_le_right _ _) (le_trans (min_le_right _ _) (le_trans (min_le_right _ _)
-        (le_trans (min_le_right _ _) (le_trans (min_le_right _ _) (le_trans (min_le_right _ _)
-        (le_trans (min_le_right _ _) (le_trans (min_le_right _ _) (le_trans (min_le_right _ _)
-        (min_le_left _ _))))))))))))))))))))
-  have he_steerMass_4 : (kChi1 W) * εs ≤ (1 / 2) :=
-    aux_le (show (0 : ℝ) ≤
-      (kChi1 W) by linarith [kChi1_ge W])
-      (show (0 : ℝ) < 1 / 2 by norm_num)
-      (hle.trans (le_trans (min_le_right _ _)
-        (le_trans (min_le_right _ _)
-          (le_trans (min_le_right _ _)
-            (le_trans (min_le_right _ _)
-              (le_trans (min_le_right _ _)
-                (le_trans (min_le_right _ _)
-                  (le_trans (min_le_right _ _)
-                    (le_trans (min_le_right _ _)
-                      (le_trans (min_le_right _ _)
-                        (le_trans (min_le_right _ _)
-                          (le_trans (min_le_right _ _)
-                            (le_trans (min_le_right _ _)
-                              (le_trans (min_le_right _ _)
-                                (le_trans (min_le_right _ _)
-                                  (le_trans (min_le_right _ _)
-                                    (le_trans (min_le_right _ _)
-                                      (le_trans (min_le_right _ _)
-                                        (le_trans (min_le_right _ _)
-                                          (le_trans
-                                            (min_le_right _ _) (min_le_left _ _)))))))))))))))))))))
-  have he_steerMass_5 : (1 + (modelLinksInhabitedKRed W P) + (kChi1 W) +
-      (modelLinksInhabitedKW0 W) + (modelLinksInhabitedKV0 W P)) * εs ≤ δ_steerMass :=
-    aux_le hBnn hδ_steerMass
-      (hle.trans (le_trans (min_le_right _ _)
-        (le_trans (min_le_right _ _)
-          (le_trans (min_le_right _ _)
-            (le_trans (min_le_right _ _)
-              (le_trans (min_le_right _ _)
-                (le_trans (min_le_right _ _)
-                  (le_trans (min_le_right _ _)
-                    (le_trans (min_le_right _ _)
-                      (le_trans (min_le_right _ _)
-                        (le_trans (min_le_right _ _)
-                          (le_trans (min_le_right _ _)
-                            (le_trans (min_le_right _ _)
-                              (le_trans (min_le_right _ _)
-                                (le_trans (min_le_right _ _)
-                                  (le_trans (min_le_right _ _)
-                                    (le_trans (min_le_right _ _)
-                                      (le_trans (min_le_right _ _)
-                                        (le_trans (min_le_right _ _)
-                                          (le_trans (min_le_right _ _)
-                                            (le_trans
-                                              (min_le_right _ _) (le_rfl))))))))))))))))))))))
+  set M : ℝ := 1 + modelLinksInhabitedKRed W P + kChi1 W + modelLinksInhabitedKW0 W +
+    modelLinksInhabitedKV0 W P
+  have hBnn : 0 ≤ M := by
+    linarith [kRed_ge W P, kChi1_ge W, kW0_ge W, kV0_ge W P]
+  have hKe : 0 ≤ κ.endSign * M := mul_nonneg hK_endSign hBnn
+  have hKs : 0 ≤ κ.steerMass * M := mul_nonneg hK_steerMass hBnn
+  have hEA : 0 ≤ modelLinksInhabitedKEpsA W + 2 * modelLinksInhabitedKGrowthDrift W +
+      modelLinksInhabitedKBlendDrift W := by
+    linarith [kEpsA_ge W, kGrowthDrift_ge W, kBlendDrift_ge W]
+  have hChi : 0 ≤ kChi1 W := by linarith [kChi1_ge W]
+  have hcv' : 0 < P.cLam - W.vbar := sub_pos.2 hvc
+  obtain ⟨εs₀, hεs₀, hcap⟩ := exists_pos_le_all
+    [δ_landingW / (M + 1), δ_rhoSteer / (M + 1), δ_landingGain / (M + 1), δ_mu / (M + 1),
+      1 / 2 / (2 * (κ.endSign * M + 1)), (P.cLam - W.vbar) / (2 * (κ.endSign * M + 1)),
+      δ_endSign / (M + 1), δ_C1 / (M + 1), δ_C2 / (M + 1), δ_C3 / (M + 1), δ_C5 / (M + 1),
+      δ_C7 / (M + 1), δ_C10 / (M + 1), δ_C11 / (M + 1), δ_C12 / (M + 1), δ_C13 / (M + 1),
+      δ_C14 / (M + 1), 1 / (κ.steerMass * M + 1),
+      1 / 2 / (modelLinksInhabitedKEpsA W + 2 * modelLinksInhabitedKGrowthDrift W +
+        modelLinksInhabitedKBlendDrift W + 1),
+      1 / 2 / (kChi1 W + 1), δ_steerMass / (M + 1)] (by
+    intro x hx
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+    rcases hx with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl |
+      rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> positivity)
+  refine ⟨modelLinksInhabitedWit W P κ, wit_valid W P κ, wit_dominates W P κ, εs₀, hεs₀,
+    fun εs _ hle ↦ ?_⟩
+  have he_landingW_3 : M * εs ≤ δ_landingW :=
+    aux_le hBnn hδ_landingW (hle.trans (hcap _ (by simp)))
+  have he_rhoSteer_1 : M * εs ≤ δ_rhoSteer :=
+    aux_le hBnn hδ_rhoSteer (hle.trans (hcap _ (by simp)))
+  have he_landingGain_3 : M * εs ≤ δ_landingGain :=
+    aux_le hBnn hδ_landingGain (hle.trans (hcap _ (by simp)))
+  have he_mu_1 : M * εs ≤ δ_mu := aux_le hBnn hδ_mu (hle.trans (hcap _ (by simp)))
+  have he_endSign_0 : κ.endSign * M * εs < 1 / 2 :=
+    aux_lt hKe (by norm_num) (hle.trans (hcap _ (by simp)))
+  have he_endSign_1 : κ.endSign * M * εs < P.cLam - W.vbar :=
+    aux_lt hKe hcv' (hle.trans (hcap _ (by simp)))
+  have he_endSign_2 : M * εs ≤ δ_endSign :=
+    aux_le hBnn hδ_endSign (hle.trans (hcap _ (by simp)))
+  have he_C1_1 : M * εs ≤ δ_C1 := aux_le hBnn hδ_C1 (hle.trans (hcap _ (by simp)))
+  have he_C2_2 : M * εs ≤ δ_C2 := aux_le hBnn hδ_C2 (hle.trans (hcap _ (by simp)))
+  have he_C3_1 : M * εs ≤ δ_C3 := aux_le hBnn hδ_C3 (hle.trans (hcap _ (by simp)))
+  have he_C5_1 : M * εs ≤ δ_C5 := aux_le hBnn hδ_C5 (hle.trans (hcap _ (by simp)))
+  have he_C7_0 : M * εs ≤ δ_C7 := aux_le hBnn hδ_C7 (hle.trans (hcap _ (by simp)))
+  have he_C10_0 : M * εs ≤ δ_C10 := aux_le hBnn hδ_C10 (hle.trans (hcap _ (by simp)))
+  have he_C11_2 : M * εs ≤ δ_C11 := aux_le hBnn hδ_C11 (hle.trans (hcap _ (by simp)))
+  have he_C12_5 : M * εs ≤ δ_C12 := aux_le hBnn hδ_C12 (hle.trans (hcap _ (by simp)))
+  have he_C13_3 : M * εs ≤ δ_C13 := aux_le hBnn hδ_C13 (hle.trans (hcap _ (by simp)))
+  have he_C14_1 : M * εs ≤ δ_C14 := aux_le hBnn hδ_C14 (hle.trans (hcap _ (by simp)))
+  have he_steerMass_2 : κ.steerMass * M * εs ≤ 1 :=
+    aux_le hKs one_pos (hle.trans (hcap _ (by simp)))
+  have he_steerMass_3 : (modelLinksInhabitedKEpsA W + 2 * modelLinksInhabitedKGrowthDrift W +
+      modelLinksInhabitedKBlendDrift W) * εs ≤ 1 / 2 :=
+    aux_le hEA (by norm_num) (hle.trans (hcap _ (by simp)))
+  have he_steerMass_4 : kChi1 W * εs ≤ 1 / 2 :=
+    aux_le hChi (by norm_num) (hle.trans (hcap _ (by simp)))
+  have he_steerMass_5 : M * εs ≤ δ_steerMass :=
+    aux_le hBnn hδ_steerMass (hle.trans (hcap _ (by simp)))
   exact {
     landingW := ⟨K_landingW, δ_landingW, hK_landingW, hδ_landingW, hb_landingW,
         link_landingW_0 W P κ, link_landingW_1 W P κ,

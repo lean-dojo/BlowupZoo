@@ -200,9 +200,9 @@ theorem scalarODE_exists_Icc {f : ℝ → ℝ → ℝ} {a b lo hi x₀ : ℝ}
   let project := projIcc lo hi hlohi
   let g (t x : ℝ) := f t (project x)
   have hglip (t : ℝ) (ht : t ∈ Icc a b) : LipschitzWith K (g t) := by
-    have hproject := (LipschitzWith.subtype_val (Icc lo hi)).comp (LipschitzWith.projIcc hlohi)
+    have hproject := (LipschitzWith.subtypeVal (Icc lo hi)).comp (LipschitzWith.projIcc hlohi)
     have h := (hK t ht).comp hproject.lipschitzOnWith
-      (fun x (_ : x ∈ (univ : Set ℝ)) => (project x).2)
+      (fun x (_ : x ∈ (univ : Set ℝ)) => (project x).property)
     simpa only [g, project, Function.comp_def, one_mul, mul_one, lipschitzOnWith_univ] using h
   have hcompact : IsCompact (Icc a b ×ˢ Icc lo hi) := isCompact_Icc.prod isCompact_Icc
   obtain ⟨M, hM⟩ := hcompact.bddAbove_image hcont.norm.continuousOn
@@ -215,7 +215,7 @@ theorem scalarODE_exists_Icc {f : ℝ → ℝ → ℝ} {a b lo hi x₀ : ℝ}
     lipschitzOnWith t ht := (hglip t ht).lipschitzOnWith
     continuousOn x _ := (hcont.comp (continuous_id.prodMk continuous_const)).continuousOn
     norm_le t ht x _ := by
-      have hx : (t, (project x : ℝ)) ∈ Icc a b ×ˢ Icc lo hi := ⟨ht, (project x).2⟩
+      have hx : (t, (project x : ℝ)) ∈ Icc a b ×ˢ Icc lo hi := ⟨ht, (project x).property⟩
       change ‖Function.uncurry f (t, (project x : ℝ))‖ ≤ max M 0
       exact (hM (mem_image_of_mem _ hx)).trans (le_max_left _ _)
     mul_max_le := by
@@ -257,12 +257,12 @@ theorem scalarODE_exists_Ici {f : ℝ → ℝ → ℝ} {a lo hi x₀ : ℝ}
       MapsTo y (Ici a) (Icc lo hi) := by
   classical
   -- a solution on each bounded interval `[a, b]`
-  have hex (b : Ici a) := scalarODE_exists_Icc hx₀ b.2 hcont (hlip b b.2)
+  have hex (b : Ici a) := scalarODE_exists_Icc hx₀ b.property hcont (hlip b b.property)
     (fun t ht => hlower t ht.1) (fun t ht => hupper t ht.1)
   choose w hw using hex
   -- two of them agree on the shorter interval, by uniqueness
   have hagree (b c : Ici a) (hbc : b ≤ c) : EqOn (w b) (w c) (Icc a b) := by
-    obtain ⟨K, hK⟩ := hlip b b.2
+    obtain ⟨K, hK⟩ := hlip b b.property
     have hsub : Icc a (b : ℝ) ⊆ Icc a (c : ℝ) := Icc_subset_Icc_right hbc
     have hzero : dist (w b a) (w c a) ≤ (0 : ℝ) := by
       simp [(hw b).1, (hw c).1]

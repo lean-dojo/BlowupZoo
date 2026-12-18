@@ -62,7 +62,7 @@ theorem packetInverse_time_continuous
     (Y : Icc (0 : ℝ) A.T → ℝ^3 → ℝ^3) (hY : Continuous (Function.uncurry Y)) :
     Continuous (fun q : Icc (0 : ℝ) A.T × ℝ^3 ↦ A.packetInverse Y (q.1,q.2)) :=
   (A.packetInverse_joint_continuous Y hY).comp
-    ((continuous_subtype_val.comp continuous_fst).prodMk continuous_snd)
+    ((continuous_subtypeVal.comp continuous_fst).prodMk continuous_snd)
 
 variable {U : Type*} [NormedAddCommGroup U] [InnerProductSpace ℝ U]
   (m : ℝ^3) (hm : ‖m‖ = 1) (J : U ≃ₗᵢ[ℝ] referencePlane m)

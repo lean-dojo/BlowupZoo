@@ -71,7 +71,7 @@ theorem LocalInitialization.hasDerivAt_second_time_velocity
   have hc : Continuous (fun z : ℝ × Icc a b ↦
       timeTransportProduction 1 p.fields p.rate p.rate z.1 z.2) :=
     p.continuous_time_production.comp (continuous_fst.prodMk
-      ((continuous_subtype_val.comp continuous_snd).subtype_mk
+      ((continuous_subtypeVal.comp continuous_snd).subtype_mk
         fun z ↦ ht z.2 z.2.property))
   obtain ⟨B, hB⟩ := (isCompact_Icc.prod isCompact_univ).exists_bound_of_continuousOn
     (s := Icc (-10 : ℝ) 10 ×ˢ univ) hc.continuousOn

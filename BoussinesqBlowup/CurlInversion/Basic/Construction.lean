@@ -485,18 +485,18 @@ theorem sobolevNorm_cutoffError_le (hP : PotentialTheoryR2) (R : ℝ) (hR : 0 < 
     have h1 := (iteratedFDeriv_iterPartial (fun y ↦ (newtonGrad F y) i) (hwi i) x).2 l
     have : Nonempty {w : List (Fin 2) // w.length = l} := ⟨⟨List.replicate l 0, by simp⟩⟩
     have h2 : (⨆ w : {w : List (Fin 2) // w.length = l},
-        |iteratedPartialDeriv w.1 (fun y ↦ (newtonGrad F y) i) x|)
+        |iteratedPartialDeriv w.val (fun y ↦ (newtonGrad F y) i) x|)
         ≤ (2 * (l : ℝ) / (R / 4)) ^ l * (4 * R * M) := by
       apply ciSup_le
       intro w
       have := hP.harmonicInterior (fun y ↦ (newtonGrad F y) i) (annulus R (3 * R)) S
           (R / 4) (4 * R * M)
-        (by positivity) hann_open (hharm i) hSball (hwbound i) w.1 x hx
-      rw [w.2] at this
+        (by positivity) hann_open (hharm i) hSball (hwbound i) w.val x hx
+      rw [w.property] at this
       exact this
     calc ‖iteratedFDeriv ℝ l (fun y ↦ (newtonGrad F y) i) x‖
         ≤ 2 ^ l * ⨆ w : {w : List (Fin 2) // w.length = l},
-          |iteratedPartialDeriv w.1 (fun y ↦ (newtonGrad F y) i) x| := h1
+          |iteratedPartialDeriv w.val (fun y ↦ (newtonGrad F y) i) x| := h1
       _ ≤ 2 ^ l * ((2 * (l : ℝ) / (R / 4)) ^ l * (4 * R * M)) := by gcongr
       _ = Hc l * M := by rw [hHc]; ring
   have hsupp : Function.support (cutoffError χ F) ⊆ Ω' := by

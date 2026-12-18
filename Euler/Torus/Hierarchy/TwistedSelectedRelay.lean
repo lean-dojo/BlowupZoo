@@ -124,7 +124,7 @@ theorem complete_zero_of_phaseIndependent (hT : 0 < T) (G : MP) (κ : VP)
   change curlOfDerivative ((hierarchyRelayLabelJet
     (relayPotentialProfile (fun a => κ.val.val.val (x.1, a, 0))
       (fun _ => (0 : Vec3))) x.2).comp (G.val.val.val (x.1, x.2.1, 0))) = 0
-  simp only [hzero, hierarchyRelayLabelJet, fderiv_fun_const, Pi.zero_apply, zero_comp]
+  simp only [hzero, hierarchyRelayLabelJet, fderiv_fun_const, zero_comp]
   exact map_zero curlOfDerivativeCLM
 
 set_option maxHeartbeats 2400000 in

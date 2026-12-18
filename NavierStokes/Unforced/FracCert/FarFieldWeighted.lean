@@ -644,7 +644,7 @@ theorem farFieldWeighted : FarFieldWeightedStatement := by
   have hW := far_meas (by linarith) a _ (tensorSq_continuous (profile_cont U hM))
   have hw : Continuous (fun y : Space => (1 + ‖y‖)⁻¹) :=
     (continuous_const.add continuous_norm).inv₀ fun y => (by have := norm_nonneg y; linarith : (0 : ℝ) < 1 + ‖y‖).ne'
-  refine memLp_iff.2 ?_
+  refine (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).2 ?_
   rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal (by norm_num) (by norm_num)
     (hw.aestronglyMeasurable.fun_smul hW)]
   refine ENNReal.rpow_lt_top_of_nonneg (by norm_num) (ne_of_lt ?_)

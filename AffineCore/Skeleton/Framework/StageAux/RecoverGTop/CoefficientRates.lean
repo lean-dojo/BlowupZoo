@@ -40,6 +40,158 @@ namespace RecoverGTop
 open BoxesGrowth Protocol Protocol.StageSetup Protocol.StageSetup.Boxes Leaves GrowthRates
   RecoverGParent RecoverGParentCore OldStrainState RecoverGOldRates
 
+/-- Below the newest layer every frozen scale `σ_k` is positive. -/
+private theorem acoef_rate_of_sigPos (d : LeafData) (hst : GenStanding d) :
+    ∀ kk : Fin (d.j + 1), kk.val < d.j → 0 < (Frozen.ofStage d.cG.cap d.pd d.j).sig kk := by
+  intro kk hkk; change 0 < Readout.sigma d.pd kk.val
+  have h := hst.hH.sigma_pos (kk.val + 1) (by omega)
+  dsimp only [LeafData.S] at h
+  rw [Bridge.readout_sigma_succ] at h
+  exact h
+
+/-- In the assumed growth boxes with the recovered bands, every older vorticity `Ω_k` lies in
+`[0, OmCapG d k]`. -/
+private theorem acoef_rate_of_omegaCap (d : LeafData) (hst : GenStanding d) (hv : GrowthValues d)
+    (hb : VthTopSigns d) {y : StageState (d.j + 1)}
+    (hass : ((recordOf d).gBoxes d.pd d.j).InAssumed y) (hFy : GrowthRecAt d y) :
+    ∀ k : Fin (d.j + 1), k < Fin.last d.j → 0 ≤ y.Omega k ∧ y.Omega k ≤ OmCapG d k := by
+  have hj := hst.one_le
+  have hσpos := acoef_rate_of_sigPos d hst
+  have hΩprev : y.Omega ⟨d.j - 1, by omega⟩ = 0 := omPrev_eq_zero_of_rec d hv hFy
+  intro k hk
+  have hkv := Fin.lt_def.1 hk; simp only [Fin.val_last] at hkv
+  unfold OmCapG
+  rcases Nat.lt_or_ge k.val (d.j - 1) with hlt | hge
+  · rw [ite_eq_left hlt]
+    have hw := assumed_of_mem d hj hass
+      (BootBReadback.specOmOld_mem d.cG d.pd d.j (i := k.val) hlt)
+    have hidx : layerIdx d.j k.val = k := Fin.ext (layerIdx_val (by omega))
+    have hw' : d.cG.box.OmOldLoA * (Frozen.ofStage d.cG.cap d.pd d.j).sig k ≤ y.Omega k ∧
+        y.Omega k ≤ d.cG.box.OmOldHiA * (Frozen.ofStage d.cG.cap d.pd d.j).sig k := by
+      have := hw; simp only [specOmOld, boxOmegaOld, hidx] at this; exact this
+    exact ⟨le_trans (mul_nonneg hb.OmOldLoA_nonneg (hσpos k (by omega)).le) hw'.1, hw'.2⟩
+  · rw [ite_eq_right (by omega)]
+    have hkeq : k = ⟨d.j - 1, by omega⟩ := Fin.ext (by change k.val = d.j - 1; omega)
+    rw [hkeq, hΩprev]; exact ⟨le_rfl, le_rfl⟩
+
+/-- In the assumed growth boxes with the recovered bands, the angle from each older layer to
+the newest is at most `ThTopG d k` in absolute value. -/
+private theorem acoef_rate_of_thetaTop (d : LeafData) (hst : GenStanding d) (hv : GrowthValues d)
+    (hcb : ChartBudget d) (hb : VthTopSigns d) {y : StageState (d.j + 1)}
+    (hass : ((recordOf d).gBoxes d.pd d.j).InAssumed y) (hFy : GrowthRecAt d y) :
+    ∀ k : Fin (d.j + 1), k < Fin.last d.j →
+      |thetaIdx (Readout.stageSetup d.pd d.j).P y k (Fin.last d.j)| ≤ ThTopG d k := by
+  have hj := hst.one_le
+  have hϑ := relTilt_top_mem_of_rec d hv.vthTopLoR hv.vthTopHiR hFy
+  have hθprev : thetaIdx (Readout.stageSetup d.pd d.j).P y ⟨d.j - 1, by omega⟩ (Fin.last d.j) =
+      relTilt (Readout.stageSetup d.pd d.j).P y (Fin.last d.j) := by
+    rw [relTilt_eq_thetaIdx _ _ (Fin.last d.j) (by simp; omega)]; congr 1
+  intro k hk
+  have hkv := Fin.lt_def.1 hk; simp only [Fin.val_last] at hkv
+  obtain ⟨hθ0, _⟩ := thetaIdx_top_window_of d hst hcb hb hass k hk
+  rw [abs_of_nonneg hθ0]
+  unfold ThTopG
+  have hadd := thetaIdx_add (Readout.stageSetup d.pd d.j).P y k ⟨d.j - 1, by omega⟩
+    (Fin.last d.j)
+  rcases Nat.lt_or_ge k.val (d.j - 1) with hlt | hge
+  · rw [ite_eq_left hlt, ← hadd, hθprev]
+    have hθ := thetaIdx_prev_window_of d hst hcb hass k (by change k.val ≤ d.j - 1; omega)
+    have := (abs_le.1 hθ.2).2
+    have hpe : thetaIdx (Readout.stageSetup d.pd d.j).P y k (prevIdx d.j) =
+        thetaIdx (Readout.stageSetup d.pd d.j).P y k ⟨d.j - 1, by omega⟩ := rfl
+    linarith only [this, hpe, hϑ.2, hadd]
+  · rw [ite_eq_right (by omega)]
+    have hkeq : k = ⟨d.j - 1, by omega⟩ := Fin.ext (by change k.val = d.j - 1; omega)
+    have hk' : thetaIdx (Readout.stageSetup d.pd d.j).P y k (Fin.last d.j) =
+        thetaIdx (Readout.stageSetup d.pd d.j).P y ⟨d.j - 1, by omega⟩ (Fin.last d.j) :=
+      congrArg (fun kk ↦ thetaIdx (Readout.stageSetup d.pd d.j).P y kk (Fin.last d.j)) hkeq
+    rw [hk', hθprev]; exact hϑ.2
+
+/-- With the recovered bands, every older gradient amplitude `A_k` lies in
+`[0, AcapG d k]`. -/
+private theorem acoef_rate_of_ampCap (d : LeafData) (hst : GenStanding d) (hv : GrowthValues d)
+    {y : StageState (d.j + 1)} (hFy : GrowthRecAt d y) :
+    ∀ k : Fin (d.j + 1), k < Fin.last d.j →
+      0 ≤ Readings.Aamp (Readout.stageSetup d.pd d.j).P y k ∧
+      Readings.Aamp (Readout.stageSetup d.pd d.j).P y k ≤ AcapG d k := by
+  have hεs := hst.hεs
+  have hσpos := acoef_rate_of_sigPos d hst
+  intro k hk
+  have hkv := Fin.lt_def.1 hk; simp only [Fin.val_last] at hkv
+  have hσk := hσpos k (by omega)
+  set aTol := (2 * (d.L.kAmpHold * d.epsS) + aPrevTolG d) with haTol
+  have hrat : 1 - aTol ≤ Readings.Aamp (Readout.stageSetup d.pd d.j).P y k /
+        (Frozen.ofStage d.cG.cap d.pd d.j).sig k ^ 2 ∧
+      Readings.Aamp (Readout.stageSetup d.pd d.j).P y k /
+        (Frozen.ofStage d.cG.cap d.pd d.j).sig k ^ 2 ≤ 1 + aTol := by
+    have hTolOld : 2 * (d.L.kAmpHold * d.epsS) ≤ aTol := by
+      rw [haTol]; have := aPrevTolG_nonneg d hst; linarith only [this]
+    have hTolPrev : aPrevTolG d ≤ aTol := by
+      rw [haTol]; have := mul_pos hst.hL.kAmpHold_pos hεs; linarith only [this]
+    rcases Nat.lt_or_ge k.val (d.j - 1) with hlt | hge
+    · have h := hFy.aOld k.val hlt
+      have hidx : layerIdx d.j k.val = k := Fin.ext (layerIdx_val (by omega))
+      have h' : 1 - d.cG.box.aOldA ≤
+          ampRatio (Readout.stageSetup d.pd d.j).P (Frozen.ofStage d.cG.cap d.pd d.j).sig y
+            (layerIdx d.j k.val) ∧
+          ampRatio (Readout.stageSetup d.pd d.j).P (Frozen.ofStage d.cG.cap d.pd d.j).sig y
+            (layerIdx d.j k.val) ≤ 1 + d.cG.box.aOldA := h
+      rw [hidx] at h'
+      unfold ampRatio at h'
+      rw [hv.aOldA] at h'
+      exact ⟨by linarith only [h'.1, hTolOld], by linarith only [h'.2, hTolOld]⟩
+    · have hkeq : k = prevIdx d.j := Fin.ext (by change k.val = d.j - 1; omega)
+      have h := hFy.aPrev
+      have h' : 1 - d.cG.box.aPrevR ≤
+          ampRatio (Readout.stageSetup d.pd d.j).P (Frozen.ofStage d.cG.cap d.pd d.j).sig y
+            (prevIdx d.j) ∧
+          ampRatio (Readout.stageSetup d.pd d.j).P (Frozen.ofStage d.cG.cap d.pd d.j).sig y
+            (prevIdx d.j) ≤ 1 + d.cG.box.aPrevR := h
+      unfold ampRatio at h'
+      rw [hv.aPrevR, ← hkeq] at h'
+      exact ⟨by linarith only [h'.1, hTolPrev], by linarith only [h'.2, hTolPrev]⟩
+  have hσ2 : 0 < (Frozen.ofStage d.cG.cap d.pd d.j).sig k ^ 2 := by positivity
+  rw [le_div_iff₀ hσ2, div_le_iff₀ hσ2] at hrat
+  have hε4 : d.eps ≤ 1 / 4 := le_trans hst.hεle ((min_le_left _ _).trans (min_le_left _ _))
+  have hTol1 : aTol ≤ 1 := by
+    rw [haTol]
+    have h1 := hst.hsmall.ampHold_eps
+    have h2 := aPrevTolG_le_half d hst
+    linarith only [h1, h2, hε4]
+  unfold AcapG
+  exact ⟨le_trans (mul_nonneg (by linarith only [hTol1]) hσ2.le) hrat.1, hrat.2⟩
+
+/-- With the recovered bands, the amplitude of the layer below the newest is at least
+`(1 - aPrevTolG d) σ_j^2`. -/
+private theorem acoef_rate_of_ampPrev (d : LeafData) (hst : GenStanding d) (hv : GrowthValues d)
+    {y : StageState (d.j + 1)} (hFy : GrowthRecAt d y) :
+    (1 - aPrevTolG d) * sigJ d ^ 2 ≤
+      Readings.Aamp (Readout.stageSetup d.pd d.j).P y ⟨d.j - 1, by omega⟩ := by
+  have hj := hst.one_le
+  have h := (hFy.aPrev).1
+  have h' : 1 - d.cG.box.aPrevR ≤
+      ampRatio (Readout.stageSetup d.pd d.j).P (Frozen.ofStage d.cG.cap d.pd d.j).sig y
+        (prevIdx d.j) := h
+  unfold ampRatio at h'
+  have hσj : 0 < sigJ d := by
+    have := hst.hH.sigma_pos d.j (by omega); dsimp only [LeafData.S] at this; exact this
+  rw [sigJ_eq d hj, hv.aPrevR, le_div_iff₀ (by positivity)] at h'
+  exact h'
+
+/-- Two tilt charts differ by at most `π`, since both are arcsines. -/
+private theorem acoef_rate_of_tiltChart_sub (d : LeafData) (y : StageState (d.j + 1))
+    (k l : Fin (d.j + 1)) :
+    |tiltChart (Readout.stageSetup d.pd d.j).P y k - tiltChart (Readout.stageSetup d.pd d.j).P y l|
+      ≤ Real.pi := by
+  unfold tiltChart
+  have h1 := Real.arcsin_le_pi_div_two (Readings.ehat (Readout.stageSetup d.pd d.j).P y k 0)
+  have h2 := Real.neg_pi_div_two_le_arcsin (Readings.ehat (Readout.stageSetup d.pd d.j).P
+    y k 0)
+  have h3 := Real.arcsin_le_pi_div_two (Readings.ehat (Readout.stageSetup d.pd d.j).P y l 0)
+  have h4 := Real.neg_pi_div_two_le_arcsin (Readings.ehat (Readout.stageSetup d.pd d.j).P
+    y l 0)
+  rw [abs_le]; constructor <;> linarith only [h1, h2, h3, h4]
+
 /-- Along a growth run with the recovered bands and the older rates, `|d acoef / dt| ≤ raG · acoef`
 for the newest layer. -/
 theorem acoef_rate_of (d : LeafData) (hst : GenStanding d) (hv : GrowthValues d)
@@ -73,13 +225,6 @@ theorem acoef_rate_of (d : LeafData) (hst : GenStanding d) (hv : GrowthValues d)
   obtain ⟨hT2, hP2, hall⟩ := run_charts_of d hst hcb hrun t htI
   have hζ : Readings.zeta (Readout.stageSetup d.pd d.j).P (x t) (Fin.last d.j) ≠ 0 := fun h ↦ by
     rw [h] at hT2; exact lt_irrefl _ hT2
-  have hσpos : ∀ kk : Fin (d.j + 1), kk.val < d.j → 0 < (Frozen.ofStage d.cG.cap d.pd d.j).sig kk
-    := by
-    intro kk hkk; change 0 < Readout.sigma d.pd kk.val
-    have h := hst.hH.sigma_pos (kk.val + 1) (by omega)
-    dsimp only [LeafData.S] at h
-    rw [Bridge.readout_sigma_succ] at h
-    exact h
   have hΩprev : (x t).Omega ⟨d.j - 1, by omega⟩ = 0 := omPrev_eq_zero_of_rec d hv (hF t htI)
   have hϑ := relTilt_top_mem_of_rec d hv.vthTopLoR hv.vthTopHiR (hF t htI)
   have hϑ0 : 0 ≤ relTilt (Readout.stageSetup d.pd d.j).P (x t) (Fin.last d.j) :=
@@ -87,45 +232,8 @@ theorem acoef_rate_of (d : LeafData) (hst : GenStanding d) (hv : GrowthValues d)
   have hθprev : thetaIdx (Readout.stageSetup d.pd d.j).P (x t) ⟨d.j - 1, by omega⟩ (Fin.last d.j) =
       relTilt (Readout.stageSetup d.pd d.j).P (x t) (Fin.last d.j) := by
     rw [relTilt_eq_thetaIdx _ _ (Fin.last d.j) (by simp; omega)]; congr 1
-  have hΩcap : ∀ k : Fin (d.j + 1), k < Fin.last d.j → 0 ≤ (x t).Omega k ∧
-    (x t).Omega k ≤ OmCapG d k := by
-    intro k hk
-    have hkv := Fin.lt_def.1 hk; simp only [Fin.val_last] at hkv
-    unfold OmCapG
-    rcases Nat.lt_or_ge k.val (d.j - 1) with hlt | hge
-    · rw [ite_eq_left hlt]
-      have hw := assumed_of_mem d hj (hass t htI)
-        (BootBReadback.specOmOld_mem d.cG d.pd d.j (i := k.val) hlt)
-      have hidx : layerIdx d.j k.val = k := Fin.ext (layerIdx_val (by omega))
-      have hw' : d.cG.box.OmOldLoA * (Frozen.ofStage d.cG.cap d.pd d.j).sig k ≤ (x t).Omega k ∧
-          (x t).Omega k ≤ d.cG.box.OmOldHiA * (Frozen.ofStage d.cG.cap d.pd d.j).sig k := by
-        have := hw; simp only [specOmOld, boxOmegaOld, hidx] at this; exact this
-      exact ⟨le_trans (mul_nonneg hb.OmOldLoA_nonneg (hσpos k (by omega)).le) hw'.1, hw'.2⟩
-    · rw [ite_eq_right (by omega)]
-      have hkeq : k = ⟨d.j - 1, by omega⟩ := Fin.ext (by change k.val = d.j - 1; omega)
-      rw [hkeq, hΩprev]; exact ⟨le_rfl, le_rfl⟩
-  have hΘtop : ∀ k : Fin (d.j + 1), k < Fin.last d.j →
-      |thetaIdx (Readout.stageSetup d.pd d.j).P (x t) k (Fin.last d.j)| ≤ ThTopG d k := by
-    intro k hk
-    have hkv := Fin.lt_def.1 hk; simp only [Fin.val_last] at hkv
-    obtain ⟨hθ0, _⟩ := thetaIdx_top_window_of d hst hcb hb (hass t htI) k hk
-    rw [abs_of_nonneg hθ0]
-    unfold ThTopG
-    have hadd := thetaIdx_add (Readout.stageSetup d.pd d.j).P (x t) k ⟨d.j - 1, by omega⟩
-      (Fin.last d.j)
-    rcases Nat.lt_or_ge k.val (d.j - 1) with hlt | hge
-    · rw [ite_eq_left hlt, ← hadd, hθprev]
-      have hθ := thetaIdx_prev_window_of d hst hcb (hass t htI) k (by change k.val ≤ d.j - 1; omega)
-      have := (abs_le.1 hθ.2).2
-      have hpe : thetaIdx (Readout.stageSetup d.pd d.j).P (x t) k (prevIdx d.j) =
-          thetaIdx (Readout.stageSetup d.pd d.j).P (x t) k ⟨d.j - 1, by omega⟩ := rfl
-      linarith only [this, hpe, hϑ.2, hadd]
-    · rw [ite_eq_right (by omega)]
-      have hkeq : k = ⟨d.j - 1, by omega⟩ := Fin.ext (by change k.val = d.j - 1; omega)
-      have hk' : thetaIdx (Readout.stageSetup d.pd d.j).P (x t) k (Fin.last d.j) =
-          thetaIdx (Readout.stageSetup d.pd d.j).P (x t) ⟨d.j - 1, by omega⟩ (Fin.last d.j) :=
-        congrArg (fun kk ↦ thetaIdx (Readout.stageSetup d.pd d.j).P (x t) kk (Fin.last d.j)) hkeq
-      rw [hk', hθprev]; exact hϑ.2
+  have hΩcap := acoef_rate_of_omegaCap d hst hv hb (hass t htI) (hF t htI)
+  have hΘtop := acoef_rate_of_thetaTop d hst hv hcb hb (hass t htI) (hF t htI)
   have hwcap : ∀ k : Fin (d.j + 1), k < Fin.last d.j →
       0 ≤ Readings.ramp d.pd.pr.eta (Readout.stageSetup d.pd d.j).P t k ∧
       Readings.ramp d.pd.pr.eta (Readout.stageSetup d.pd d.j).P t k ≤ 1 := fun k _ ↦ by
@@ -146,15 +254,7 @@ theorem acoef_rate_of (d : LeafData) (hst : GenStanding d) (hv : GrowthValues d)
       (fun l hl ↦ hall l (hl.trans hk)) (fun l hl ↦ hwabs l (hl.trans hk))
       (fun l hl ↦ by rw [abs_of_nonneg (hΩcap l (hl.trans hk)).1]; exact (hΩcap l (hl.trans hk)).2)
       (fun l _ ↦ ?_)
-    change |tiltChart (Readout.stageSetup d.pd d.j).P (x t) k - tiltChart _ (x t) l| ≤ Real.pi
-    unfold tiltChart
-    have h1 := Real.arcsin_le_pi_div_two (Readings.ehat (Readout.stageSetup d.pd d.j).P (x t) k 0)
-    have h2 := Real.neg_pi_div_two_le_arcsin (Readings.ehat (Readout.stageSetup d.pd d.j).P
-      (x t) k 0)
-    have h3 := Real.arcsin_le_pi_div_two (Readings.ehat (Readout.stageSetup d.pd d.j).P (x t) l 0)
-    have h4 := Real.neg_pi_div_two_le_arcsin (Readings.ehat (Readout.stageSetup d.pd d.j).P
-      (x t) l 0)
-    rw [abs_le]; constructor <;> linarith only [h1, h2, h3, h4]
+    exact acoef_rate_of_tiltChart_sub d (x t) k l
   have hEeq : Readings.SigmaIdx d.pd.pr.eta (Readout.stageSetup d.pd d.j).P t (x t) (Fin.last d.j) -
       Readings.SigmaIdx d.pd.pr.eta (Readout.stageSetup d.pd d.j).P t (x t) ⟨d.j - 1, by omega⟩ =
       GrowthExact.ErelTilt d.pd.pr.eta (Readout.stageSetup d.pd d.j).P t (x t) := by
@@ -198,53 +298,7 @@ theorem acoef_rate_of (d : LeafData) (hst : GenStanding d) (hv : GrowthValues d)
           (x t) kk) hkeq
       rw [hk', abs_sub_comm, hEeq, abs_of_nonneg hE.1]
       exact hE.2
-  have hAcap : ∀ k : Fin (d.j + 1), k < Fin.last d.j →
-      0 ≤ Readings.Aamp (Readout.stageSetup d.pd d.j).P (x t) k ∧
-      Readings.Aamp (Readout.stageSetup d.pd d.j).P (x t) k ≤ AcapG d k := by
-    intro k hk
-    have hkv := Fin.lt_def.1 hk; simp only [Fin.val_last] at hkv
-    have hσk := hσpos k (by omega)
-    set aTol := (2 * (d.L.kAmpHold * d.epsS) + aPrevTolG d) with haTol
-    have hrat : 1 - aTol ≤ Readings.Aamp (Readout.stageSetup d.pd d.j).P (x t) k /
-          (Frozen.ofStage d.cG.cap d.pd d.j).sig k ^ 2 ∧
-        Readings.Aamp (Readout.stageSetup d.pd d.j).P (x t) k /
-          (Frozen.ofStage d.cG.cap d.pd d.j).sig k ^ 2 ≤ 1 + aTol := by
-      have hTolOld : 2 * (d.L.kAmpHold * d.epsS) ≤ aTol := by
-        rw [haTol]; have := aPrevTolG_nonneg d hst; linarith only [this]
-      have hTolPrev : aPrevTolG d ≤ aTol := by
-        rw [haTol]; have := mul_pos hst.hL.kAmpHold_pos hεs; linarith only [this]
-      rcases Nat.lt_or_ge k.val (d.j - 1) with hlt | hge
-      · have h := (hF t htI).aOld k.val hlt
-        have hidx : layerIdx d.j k.val = k := Fin.ext (layerIdx_val (by omega))
-        have h' : 1 - d.cG.box.aOldA ≤
-            ampRatio (Readout.stageSetup d.pd d.j).P (Frozen.ofStage d.cG.cap d.pd d.j).sig (x t)
-              (layerIdx d.j k.val) ∧
-            ampRatio (Readout.stageSetup d.pd d.j).P (Frozen.ofStage d.cG.cap d.pd d.j).sig (x t)
-              (layerIdx d.j k.val) ≤ 1 + d.cG.box.aOldA := h
-        rw [hidx] at h'
-        unfold ampRatio at h'
-        rw [hv.aOldA] at h'
-        exact ⟨by linarith only [h'.1, hTolOld], by linarith only [h'.2, hTolOld]⟩
-      · have hkeq : k = prevIdx d.j := Fin.ext (by change k.val = d.j - 1; omega)
-        have h := (hF t htI).aPrev
-        have h' : 1 - d.cG.box.aPrevR ≤
-            ampRatio (Readout.stageSetup d.pd d.j).P (Frozen.ofStage d.cG.cap d.pd d.j).sig (x t)
-              (prevIdx d.j) ∧
-            ampRatio (Readout.stageSetup d.pd d.j).P (Frozen.ofStage d.cG.cap d.pd d.j).sig (x t)
-              (prevIdx d.j) ≤ 1 + d.cG.box.aPrevR := h
-        unfold ampRatio at h'
-        rw [hv.aPrevR, ← hkeq] at h'
-        exact ⟨by linarith only [h'.1, hTolPrev], by linarith only [h'.2, hTolPrev]⟩
-    have hσ2 : 0 < (Frozen.ofStage d.cG.cap d.pd d.j).sig k ^ 2 := by positivity
-    rw [le_div_iff₀ hσ2, div_le_iff₀ hσ2] at hrat
-    have hε4 : d.eps ≤ 1 / 4 := le_trans hst.hεle ((min_le_left _ _).trans (min_le_left _ _))
-    have hTol1 : aTol ≤ 1 := by
-      rw [haTol]
-      have h1 := hst.hsmall.ampHold_eps
-      have h2 := aPrevTolG_le_half d hst
-      linarith only [h1, h2, hε4]
-    unfold AcapG
-    exact ⟨le_trans (mul_nonneg (by linarith only [hTol1]) hσ2.le) hrat.1, hrat.2⟩
+  have hAcap := acoef_rate_of_ampCap d hst hv (hF t htI)
   have hAd : ∀ k : Fin (d.j + 1), k < Fin.last d.j →
       HasDerivAt (fun s ↦ Readings.Aamp (Readout.stageSetup d.pd d.j).P (x s) k)
         (deriv (fun s ↦ Readings.Aamp (Readout.stageSetup d.pd d.j).P (x s) k) t) t := by
@@ -271,17 +325,7 @@ theorem acoef_rate_of (d : LeafData) (hst : GenStanding d) (hv : GrowthValues d)
     hAcap hR.αcap_nonneg hR.amp_rate hwcap (fun k _ ↦ by simp)
   have hGb' : |_| ≤ GcapG d αcap := hGb.trans (le_of_eq (by unfold GcapG; rw [hA0eq]))
   have hwprev := growth_ramp_prev_one d hst htI.1
-  have hAprev : (1 - aPrevTolG d) * sigJ d ^ 2 ≤
-      Readings.Aamp (Readout.stageSetup d.pd d.j).P (x t) ⟨d.j - 1, by omega⟩ := by
-    have h := ((hF t htI).aPrev).1
-    have h' : 1 - d.cG.box.aPrevR ≤
-        ampRatio (Readout.stageSetup d.pd d.j).P (Frozen.ofStage d.cG.cap d.pd d.j).sig (x t)
-          (prevIdx d.j) := h
-    unfold ampRatio at h'
-    have hσj : 0 < sigJ d := by
-      have := hst.hH.sigma_pos d.j (by omega); dsimp only [LeafData.S] at this; exact this
-    rw [sigJ_eq d hj, hv.aPrevR, le_div_iff₀ (by positivity)] at h'
-    exact h'
+  have hAprev := acoef_rate_of_ampPrev d hst hv (hF t htI)
   have hsinlo : Real.sin ((1 - d.L.kGrowthDrift * d.epsS) * sAngG d) ≤
       Real.sin (relTilt (Readout.stageSetup d.pd d.j).P (x t) (Fin.last d.j)) := by
     apply Real.sin_le_sin_of_le_of_le_pi_div_two _ _ hϑ.1

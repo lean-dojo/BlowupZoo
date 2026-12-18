@@ -148,7 +148,8 @@ theorem memLp_two_kop {K : En n → ℂ} (hK : Integrable K volume) {f : En n �
       eLpNorm K 1 volume * eLpNorm f 2 volume := by
   have hbd := kop_L2_of_integrable_aux hK hf.aestronglyMeasurable 2 one_le_two
   refine ⟨?_, hbd⟩
-  refine lt_of_le_of_lt hbd (ENNReal.mul_lt_top ?_ hf.eLpNorm_lt_top)
+  refine (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).2
+    (lt_of_le_of_lt hbd (ENNReal.mul_lt_top ?_ hf.eLpNorm_lt_top))
   exact (memLp_one_iff_integrable.2 hK).eLpNorm_lt_top
 
 /-- The convolution is additive almost everywhere on `L^2`. -/

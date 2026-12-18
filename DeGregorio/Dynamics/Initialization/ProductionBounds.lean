@@ -46,11 +46,11 @@ private theorem LocalInitialization.exists_time_production_bound
   let inc : ℝ × Icc a b → ℝ × Ioo (0 : ℝ) p.duration :=
     fun z ↦ (z.1, ⟨z.2, htime z.2 z.2.property⟩)
   have hi : Continuous inc :=
-    continuous_fst.prodMk ((continuous_subtype_val.comp continuous_snd).subtype_mk _)
+    continuous_fst.prodMk ((continuous_subtypeVal.comp continuous_snd).subtype_mk _)
   let incClosed : ℝ × Icc a b → ℝ × Icc (0 : ℝ) p.duration :=
     fun z ↦ (z.1, ⟨z.2, Ioo_subset_Icc_self (htime z.2 z.2.property)⟩)
   have hic : Continuous incClosed :=
-    continuous_fst.prodMk ((continuous_subtype_val.comp continuous_snd).subtype_mk _)
+    continuous_fst.prodMk ((continuous_subtypeVal.comp continuous_snd).subtype_mk _)
   have hr : Continuous (fun z : ℝ × Icc a b ↦ p.rate z.2) :=
     (continuousOn_iff_continuous_domRestrict.mp p.trajectory.continuous_rate).comp hic.snd
   have hrd : Continuous (fun z : ℝ × Icc a b ↦ deriv p.rate z.2) :=

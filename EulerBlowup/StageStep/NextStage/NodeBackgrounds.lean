@@ -638,7 +638,7 @@ private theorem stage_fan_angle_ring_aux_telescope (z : ℕ → ℂ) (hz : ∀ i
     have : u i * (starRingEnd ℂ) (u l) =
         (((‖z i‖)⁻¹ * (‖z l‖)⁻¹ : ℝ) : ℂ) * (z i * (starRingEnd ℂ) (z l)) := by
       cas
-    rw [this, Complex.arg_real_mul _ hpos]
+    rw [this, Complex.arg_ofReal_mul hpos _]
   have hexp : ∀ w : ℂ, ‖w‖ = 1 → w = Complex.exp (Complex.arg w * Complex.I) := by
     intro w hw1
     have h := Complex.norm_mul_exp_arg_mul_I w
@@ -832,7 +832,7 @@ theorem stage_fan_angle_ring
         (((T'.pl.N k : ℝ) : ℂ) * (starRingEnd ℂ) (T'.pl.zc k u)) =
         (((T'.pl.N j * T'.pl.N k : ℝ)) : ℂ) * (T'.pl.zc j u * (starRingEnd ℂ) (T'.pl.zc k u)) := by
           push_cast; ring
-    rw [this, Complex.arg_real_mul _ (mul_pos (hNpos j) (hNpos k))]
+    rw [this, Complex.arg_ofReal_mul (mul_pos (hNpos j) (hNpos k)) _]
   classical
   set z : ℕ → ℂ := fun i ↦ if i ≤ k then T'.pl.zc i u else 1 with hzdef
   have hz' : ∀ i, z i ≠ 0 := by grind

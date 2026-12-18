@@ -236,7 +236,8 @@ theorem energy_le_sq {k : ℕ} {w : Space → ℝ} (hw : ∀ y, 0 ≤ w y) (u : 
 
 theorem bordered_snd {k : ℕ} (d : CertificateData k) (p : Fin k → ℝ) (f : HH) (κ : Fin k → ℝ) :
     (bordered d p (f, κ)).2 = pinMap d (freeInv (d.period p) f) := by
-  simp only [bordered, ContinuousLinearMap.prod_apply, ContinuousLinearMap.comp_apply,
+  unfold bordered
+  simp only [ContinuousLinearMap.prod_apply, ContinuousLinearMap.comp_apply,
     ContinuousLinearMap.coe_fst']
 
 theorem step_bounds (h2 : CoerciveBorderedHolds) (h3 : SupBoundHolds) {k : ℕ}
@@ -346,7 +347,8 @@ theorem heldMapsToHolds_of (h1 : BorderedInvertibleHolds) (h2 : CoerciveBordered
     (h3 : SupBoundHolds) (h4 : ProductBoundHolds) (h5 : ProductPairingHolds) (h6 : DataHolds)
     (h7 : InvarianceHolds) (h8 : FreeEquivariantHolds) : HeldMapsToHolds := by
   intro k d hd p hp x hx
-  simp only [heldSet, Set.mem_ofPred_eq] at hx
+  unfold heldSet at hx
+  simp only [Set.mem_ofPred_eq] at hx
   obtain ⟨hxi, hxs, hxg⟩ := hx
   have hP := hd.period_pos p hp
   have hadm : IsAdmissibleWeight d.weightFn d.weight :=
@@ -380,7 +382,8 @@ theorem heldMapsToHolds_of (h1 : BorderedInvertibleHolds) (h2 : CoerciveBordered
   obtain ⟨f, κ⟩ := z
   have hf : f ∈ invariantHH d.symmetries := hz
   clear hz hspec
-  simp only [heldSet, Set.mem_ofPred_eq]
+  unfold heldSet
+  simp only [Set.mem_ofPred_eq]
   have hdat1 := (h6 d hd p hp).1
   have hdat2 := (h6 d hd p hp).2.1
   have hDF := defect_periodicField hd hp

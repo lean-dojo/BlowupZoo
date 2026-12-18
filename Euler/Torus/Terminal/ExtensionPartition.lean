@@ -100,9 +100,9 @@ theorem exists_contDiffOn_extension_of_local {D A : Set E} {f : E → F}
   obtain ⟨g, hg⟩ := exists_contMDiffMap_forall_mem_convex_of_local
       (I := 𝓘(ℝ, E)) (n := ⊤) htarget (by
     intro x
-    rcases hlocal x x.2 with ⟨W, g, hW, hxW, hg, heq⟩
+    rcases hlocal x x.property with ⟨W, g, hW, hxW, hg, heq⟩
     refine ⟨Subtype.val ⁻¹' W, ?_, fun y => g y, ?_, ?_⟩
-    · exact (hW.preimage continuous_subtype_val).mem_nhds hxW
+    · exact (hW.preimage continuous_subtypeVal).mem_nhds hxW
     · intro y hy
       apply ContMDiffAt.contMDiffWithinAt
       apply contMDiffAt_subtype_iff.mpr

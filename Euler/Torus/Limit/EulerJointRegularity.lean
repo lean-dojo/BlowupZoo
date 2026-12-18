@@ -13,6 +13,7 @@ public import Mathlib.Analysis.Calculus.Deriv.Slope
 public import Mathlib.Analysis.Calculus.ParametricIntegral
 public import Mathlib.Analysis.Calculus.UniformLimitsDeriv
 public import Mathlib.Analysis.Normed.Operator.NormedSpace
+import Mathlib.Analysis.Calculus.TangentCone.Prod
 
 /-!
 # Joint smoothness in time and space from curves of spatial jets
@@ -202,7 +203,7 @@ theorem contDiffOn_joint_of_spatialJets_time {S : ℝ} (hS : 0 < S)
       -- from `J (m + 1)`; both are of class `C^n` by the induction hypothesis
       let G := ContinuousMultilinearMap ℝ (fun _ : Fin m => E) F
       let A : G →L[ℝ] (ℝ × E) →L[ℝ] G :=
-        (ContinuousLinearMap.smulRightL ℝ (ℝ × E) G) (fst ℝ ℝ E)
+        (ContinuousLinearMap.smulRightL ℝ ℝ ℝ (ℝ × E) G) (fst ℝ ℝ E)
       let C := continuousMultilinearCurryLeftEquiv ℝ (fun _ : Fin (m + 1) => E) F
       let B : (E →L[ℝ] G) →L[ℝ] (ℝ × E) →L[ℝ] G :=
         (compL ℝ (ℝ × E) E G).flip (snd ℝ ℝ E)

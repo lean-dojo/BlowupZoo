@@ -334,8 +334,11 @@ open MeasureTheory Filter in
 intersection over `γ ∈ Γ` of the kernels of the continuous linear maps
 `shiftLp γ.2 - rotHH γ.1`. -/
 theorem isClosed_invariant (Γ : Set Symmetry) : IsClosed (invariantHH Γ : Set HH) := by
-  simp only [invariantHH, Submodule.coe_iInf]
-  exact isClosed_iInter fun γ => isClosed_iInter fun _ => ContinuousLinearMap.isClosed_ker _
+  unfold invariantHH
+  rw [Submodule.coe_iInf]
+  refine isClosed_iInter fun γ => ?_
+  rw [Submodule.coe_iInf]
+  exact isClosed_iInter fun _ => ContinuousLinearMap.isClosed_ker _
 
 open MeasureTheory Filter in
 open scoped ContDiff ENNReal NNReal in

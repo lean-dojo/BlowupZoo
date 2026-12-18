@@ -8,6 +8,7 @@ This file has been modified from its original form in fluid_lean
 -/
 module
 
+import Mathlib.Analysis.Calculus.TangentCone.Prod
 import BoussinesqBlowup.Kit.SmoothODE
 
 public import EulerBlowup.Layer.Recipe.Smoothness.GoodForce
@@ -203,16 +204,16 @@ theorem pjw_s_pot_6_aux2_X {g : RingGeom} (B : NodeBackground g) {κ : ℝ} {M :
   have hXij : ∀ ij : Analysis.Idx M, ContDiffOn ℝ ∞ (fun t ↦ R.Xt t ij) (Icc B.tIn B.τ) := fun ij ↦
     (contDiffOn_pi.1 hXt) ij
   have hXf : ∀ t, R.X t = fun x ↦ ∑ ij : Analysis.Idx M,
-      (R.Xt t ij / ((Nat.factorial (ij.1.1 : ℕ) : ℝ) * (Nat.factorial (ij.1.2 : ℕ) : ℝ))) *
-        Analysis.monom ij.1.1 ij.1.2 x := by
+      (R.Xt t ij / ((Nat.factorial (ij.val.1 : ℕ) : ℝ) * (Nat.factorial (ij.val.2 : ℕ) : ℝ))) *
+        Analysis.monom ij.val.1 ij.val.2 x := by
     intro t; funext x
     simp only [NodeRecipeKin.X, Analysis.Poly.eval, Analysis.monom]
     exact Finset.sum_congr rfl fun ij _ ↦ by ring
   have h := Layer.piece_jointSmooth_auxJ_sum (A := Icc B.tIn B.τ)
       (Finset.univ : Finset (Analysis.Idx M))
     (F := fun ij t x ↦
-      (R.Xt t ij / ((Nat.factorial (ij.1.1 : ℕ) : ℝ) * (Nat.factorial (ij.1.2 : ℕ) : ℝ))) *
-      Analysis.monom ij.1.1 ij.1.2 x)
+      (R.Xt t ij / ((Nat.factorial (ij.val.1 : ℕ) : ℝ) * (Nat.factorial (ij.val.2 : ℕ) : ℝ))) *
+      Analysis.monom ij.val.1 ij.val.2 x)
     (fun ij _ ↦ Layer.piece_jointSmooth_auxJ_smul ((hXij ij).div_const _)
       (Layer.piece_jointSmooth_auxJ_xonly (Analysis.monom_contDiff _ _)))
   exact ⟨hXt, Layer.piece_jointSmooth_auxJ_congr (fun t _ ↦ hXf t) h⟩

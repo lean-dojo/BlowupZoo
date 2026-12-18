@@ -309,7 +309,7 @@ theorem ae_endpointTimeSlice_of_continuous_spatialSlice {T : ℝ} (hT : 0 ≤ T)
   have hF : Continuous F := by
     have hc : Continuous (fun t => f (τ t)) := hf.comp_continuous hτ hτmem
     have hfst : Continuous (fun q : ℝ × A => (f (τ q.1)).val.1) :=
-      continuous_fst.comp (continuous_subtype_val.comp (hc.comp continuous_fst))
+      continuous_fst.comp (continuous_subtypeVal.comp (hc.comp continuous_fst))
     exact continuous_eval.comp (hfst.prodMk continuous_snd)
   have hMeas : MeasurableSet {q : ℝ × A | F q = v q} :=
     measurableSet_eq_fun hF.measurable (Lp.stronglyMeasurable v).measurable

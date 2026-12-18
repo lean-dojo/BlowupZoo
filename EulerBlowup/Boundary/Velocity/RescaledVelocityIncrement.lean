@@ -81,156 +81,60 @@ namespace Euler.BoundaryBlowup
 
 set_option linter.missingDocs true
 
-/-- **The increments of the velocity remainder near the origin**, Part I, Section 6.4.9: there
-are `ν > 0` and `C` such that under the hypotheses of
-`exists_rescaledVelocity_sub_planarStreamVelocity_expansion` and the Hessian increments
-`|D²ψ(x) - D²ψ(z)| ≤ M₃ |x|^{1/2} |x - z|^{1/2}` of the planar stream for
-`32 |x - z| ≤ |x| < 1`, at points `x`, `z` of the open upper half-plane with `|x| < 1/4` and
-`32 |x - z| ≤ |x|` the entries `∂ₖ(u - ∇^⊥ψ)₀` and `∂ₖ(u - ∇^⊥ψ)₁ - δₖ₁ C_l m x₁` (the gradient of
-`u - ∇^⊥ψ - (0, (C_l m/2) x₁²)`) have increments at most `C E |x|^{3/2} |x - z|^{1/2}`,
-`E = M_D + C_l (M₂ + M₃ + M_D)`, `m = φ_xy(0)`: the strain mode has a constant gradient and drops
-out, while the quadratic term must be subtracted.
+/-- The gradients of the components `-∂ᵧψ` and `∂ₓψ` of the planar velocity `∇^⊥ψ`. -/
+private theorem partialDeriv_planarStreamVelocity (ψ : ℝ^2 → ℝ) :
+    (∀ (k : Fin 2) (y : ℝ^2), (∂[k] fun y ↦ planarStreamVelocity ψ y 0) y =
+      -(∂[k] (∂[(1 : Fin 2)] ψ)) y) ∧
+    ∀ (k : Fin 2) (y : ℝ^2), (∂[k] fun y ↦ planarStreamVelocity ψ y 1) y =
+      (∂[k] (∂[(0 : Fin 2)] ψ)) y := by
+  refine ⟨fun k y ↦ ?_, fun k y ↦ ?_⟩
+  · have e : (fun y ↦ planarStreamVelocity ψ y 0) = fun y ↦ -(∂[(1 : Fin 2)] ψ) y := by
+      funext y; simp
+    rw [e]
+    exact partialDeriv_neg (f := ∂[(1 : Fin 2)] ψ)
+  · have e : (fun y ↦ planarStreamVelocity ψ y 1) = ∂[(0 : Fin 2)] ψ := by
+      funext y; simp
+    rw [e]
 
-It matters because the weights `ψ₂, ψ₃` are of size `|x|^{-5/2}` at the origin, so a Hölder
-bound without the factor `|x|^{3/2}` would not be enough there. Proof: the Hessian increment of
-`P - ψ` is that of the potential of `Ω - f` plus that of `Ψ₂`; the other terms are increments of
-products with `r^{-1/2}`, bounded with the Taylor data of the near stream at `x` and at `z`. -/
-theorem exists_rescaledVelocity_sub_planarStreamVelocity_increment :
-    ∃ ν C : ℝ, 0 < ν ∧ 0 ≤ C ∧ ∀ ⦃c S M MD M₂ M₃ : ℝ⦄ ⦃f φ ψ : ℝ^2 → ℝ⦄,
-      IsSupportedRescaledStream c S f φ → c * (1 + S) < ν → 0 ≤ M →
-      sourceNorm (fun x ↦ ‖x‖ ^ 2 / (1 + ‖x‖ ^ 2) * f x) ≤ ENNReal.ofReal M →
-      (∀ y : ℝ^2, 0 < y 1 → |f y| ≤ M * ‖y‖) →
-      IsSource (fun z ↦ mainSource c f φ z - f z) MD →
-      IsHalfPlaneStream f ψ → 0 ≤ M₂ → 0 ≤ M₃ →
-      (∀ y : ℝ^2, 0 < y 1 → ‖y‖ < 1 → ∀ k l : Fin 2, |(∂[l] (∂[k] ψ)) y| ≤ M₂) →
-      (∀ y : ℝ^2, 0 < y 1 → ‖y‖ < 1 → ∀ k l : Fin 2,
-        |(∂[l] (∂[k] ψ)) y - (if k = l then 0 else mixedDerivAtOrigin ψ)| ≤ 2 * M₃ * ‖y‖) →
-      (∀ y : ℝ^2, 0 < y 1 → ‖y‖ < 1 → ∀ k : Fin 2,
-        |(∂[k] ψ) y - mixedDerivAtOrigin ψ * (if k = 0 then y 1 else y 0)| ≤
-          4 * M₃ * ‖y‖ ^ 2) →
-      (∀ x z : ℝ^2, 0 < x 1 → 0 < z 1 → ‖x‖ < 1 → 32 * ‖x - z‖ ≤ ‖x‖ → ∀ k l : Fin 2,
-        |(∂[l] (∂[k] ψ)) x - (∂[l] (∂[k] ψ)) z| ≤
-          M₃ * ‖x‖ ^ (1 / 2 : ℝ) * ‖x - z‖ ^ (1 / 2 : ℝ)) →
-      ∀ x z : ℝ^2, 0 < x 1 → 0 < z 1 → ‖x‖ < 1 / 4 → 32 * ‖x - z‖ ≤ ‖x‖ → ∀ k : Fin 2,
-        |((∂[k] fun y ↦ rescaledVelocity c φ y 0) x -
-              (∂[k] fun y ↦ planarStreamVelocity ψ y 0) x) -
-            ((∂[k] fun y ↦ rescaledVelocity c φ y 0) z -
-              (∂[k] fun y ↦ planarStreamVelocity ψ y 0) z)| ≤
-          C * (MD + c * (M₂ + M₃ + MD)) * ‖x‖ ^ (3 / 2 : ℝ) * ‖x - z‖ ^ (1 / 2 : ℝ) ∧
-        |((∂[k] fun y ↦ rescaledVelocity c φ y 1) x -
-              (∂[k] fun y ↦ planarStreamVelocity ψ y 1) x -
-              (if k = 0 then 0 else c * (∂[(0 : Fin 2)] (∂[(1 : Fin 2)] φ)) 0 * x 1)) -
-            ((∂[k] fun y ↦ rescaledVelocity c φ y 1) z -
-              (∂[k] fun y ↦ planarStreamVelocity ψ y 1) z -
-              (if k = 0 then 0 else c * (∂[(0 : Fin 2)] (∂[(1 : Fin 2)] φ)) 0 * z 1))| ≤
-          C * (MD + c * (M₂ + M₃ + MD)) * ‖x‖ ^ (3 / 2 : ℝ) * ‖x - z‖ ^ (1 / 2 : ℝ) := by
-  obtain ⟨νW, CW, hνW, -, hCW, hW⟩ := exists_sourceNorm_weight_mainSource_sub_le
-  obtain ⟨CΦ, hCΦ, hΦT⟩ := exists_abs_partialDeriv_quadrantPotential_sub_le
-  obtain ⟨CH, hCH, hH⟩ := exists_hessian_expansion
-  obtain ⟨CI, hCI, hI⟩ := exists_abs_hessian_quadrantPotential_sub_le
-  set KH : ℝ := CI + 201 with hKH
-  set KN : ℝ := 69 + CH with hKN
-  set KN' : ℝ := 71 + CΦ with hKN'
-  set C₀ : ℝ := 2 * KH + 1 + 24 * KN + 4128 * KN' + 70000 with hC₀
-  have hKH0 : 0 ≤ KH := by positivity
-  have hKN0 : 0 ≤ KN := by positivity
-  have hKN'0 : 0 ≤ KN' := by positivity
-  refine ⟨min νW (1 / 512), C₀, lt_min hνW (by norm_num), by positivity,
-    fun c S M MD M₂ M₃ f φ ψ hS hcS hM0 hw2 hlin hD hψ hM₂ hM₃ h2 hT2 hT1 hH3 x z hx1 hz1 hx hxz
-      k ↦ ?_⟩
-  obtain ⟨-, hmb, hT⟩ := nearStream_taylor hCW hCΦ hCH hW hΦT hH hS hcS hM0 hw2 hlin hD hψ hM₃
-    h2 hT2 hT1
-  have hc := hS.scale_pos
-  have hc512 : c < 1 / 512 := by
-    have h1 : c * 1 ≤ c * (1 + S) := mul_le_mul_of_nonneg_left (by linarith [hS.one_le]) hc.le
-    linarith [hcS.trans_le (min_le_right _ _)]
-  have hc8 : c ≤ 1 / 8 := by linarith
-  have hc1 : c ≤ 1 := by linarith
-  have hφ2 := hS.stream.contDiff
-  have hMD := hD.nonneg
-  set P := nearStream c φ with hPdef
-  set m := (∂[(0 : Fin 2)] (∂[(1 : Fin 2)] φ)) 0 with hm
-  set E := MD + c * (M₂ + M₃ + MD) with hE
-  set r := ‖x‖ with hr
-  set t := ‖x - z‖ with ht
-  set W := r ^ (3 / 2 : ℝ) * t ^ (1 / 2 : ℝ) with hWdef
-  -- the geometry of the pair
-  have hr0 : 0 < r := norm_pos_iff.2 (fun h0 ↦ by rw [h0] at hx1; simp at hx1)
-  have ht0 : 0 ≤ t := norm_nonneg _
-  have htr : t ≤ r := by linarith
-  have hzr : ‖z‖ ≤ r + t := by
-    have := norm_le_norm_add_norm_sub' z x
-    rw [norm_sub_rev] at this
-    linarith
-  have hz2 : ‖z‖ < 2 * r := by linarith
-  have hx' : ‖x‖ < 1 := by linarith
-  have hz' : ‖z‖ < 1 := by linarith
-  have hr1 : r ≤ 1 := by linarith
-  have hrt : r * t ≤ W := mul_le_rpow_mul_rpow_of_le hr0.le ht0 htr
-  have hr2t : r ^ 2 * t ≤ W := by
-    have : r ^ 2 ≤ r := by nlinarith
-    exact (mul_le_mul_of_nonneg_right this ht0).trans hrt
-  have hrh : r * (r ^ (1 / 2 : ℝ) * t ^ (1 / 2 : ℝ)) = W := by
-    rw [hWdef, ← mul_assoc, show (3 / 2 : ℝ) = 1 + 1 / 2 by norm_num, Real.rpow_add hr0,
-      Real.rpow_one]
-  have hW0 : 0 ≤ W := by positivity
-  have hE0 : 0 ≤ E := by positivity
-  have hsq0 : 0 ≤ r ^ (1 / 2 : ℝ) * t ^ (1 / 2 : ℝ) := by positivity
-  have hx0r : |x 0| ≤ r := by simpa using PiLp.norm_apply_le x 0
-  have hz0r : |z 0| ≤ 2 * r := (by simpa using PiLp.norm_apply_le z 0 : |z 0| ≤ ‖z‖).trans hz2.le
-  have hz1r : |z 1| ≤ 2 * r := (by simpa using PiLp.norm_apply_le z 1 : |z 1| ≤ ‖z‖).trans hz2.le
-  have hx1t : |x 1 - z 1| ≤ t := by simpa using PiLp.norm_apply_le (x - z) 1
-  -- the constants against `E`
-  have eE : E = MD + c * M₂ + c * M₃ + c * MD := by rw [hE]; ring
-  have hcM₂ : 0 ≤ c * M₂ := mul_nonneg hc.le hM₂
-  have hcMD : 0 ≤ c * MD := mul_nonneg hc.le hMD
-  have hcM₃' : 0 ≤ c * M₃ := mul_nonneg hc.le hM₃
-  have hcM₃ : c * M₃ ≤ E := by linarith
-  have hMDE : MD ≤ E := by linarith
-  have hcm : c * |m| ≤ 67 * E := by
-    have h1 : c * |m| ≤ c * (M₂ + 66 * MD) := mul_le_mul_of_nonneg_left hmb hc.le
-    have h2 : c * (66 * MD) ≤ 66 * MD := mul_le_of_le_one_left (by positivity) hc1
-    have e : c * (M₂ + 66 * MD) = c * M₂ + c * (66 * MD) := by ring
-    linarith
-  have hc2m : c ^ 2 * |m| ≤ 67 * E := by
-    have : c ^ 2 * |m| ≤ c * |m| := by
-      rw [sq, mul_assoc]; exact mul_le_of_le_one_left (by positivity) hc1
-    linarith
-  set N := 2 * M₃ + CH * MD + c ^ 2 * |m| with hN
-  set N' := 4 * M₃ + CΦ * MD + c ^ 2 * |m| with hN'
-  have hN0 : 0 ≤ N := by positivity
-  have hN'0 : 0 ≤ N' := by positivity
-  have hc3m : c * (c ^ 2 * |m|) ≤ 67 * E :=
-    (mul_le_of_le_one_left (by positivity) hc1).trans hc2m
-  have hcN : c * N ≤ KN * E := by
-    have h1 : c * (CH * MD) ≤ CH * E :=
-      (mul_le_of_le_one_left (by positivity) hc1).trans (mul_le_mul_of_nonneg_left hMDE hCH)
-    have e : c * N = 2 * (c * M₃) + c * (CH * MD) + c * (c ^ 2 * |m|) := by rw [hN]; ring
-    have e' : KN * E = 69 * E + CH * E := by rw [hKN]; ring
-    rw [e, e']; linarith
-  have hcN' : c * N' ≤ KN' * E := by
-    have h1 : c * (CΦ * MD) ≤ CΦ * E :=
-      (mul_le_of_le_one_left (by positivity) hc1).trans (mul_le_mul_of_nonneg_left hMDE hCΦ)
-    have e : c * N' = 4 * (c * M₃) + c * (CΦ * MD) + c * (c ^ 2 * |m|) := by rw [hN']; ring
-    have e' : KN' * E = 71 * E + CΦ * E := by rw [hKN']; ring
-    rw [e, e']; linarith
-  -- the Taylor data of the near stream at `x` and `z`
-  obtain ⟨hHx, -, hAx, hBx, hPx⟩ := hT x hx1 hx'
-  obtain ⟨hHz, -, hAz, hBz, hPz⟩ := hT z hz1 hz'
-  have hP2 : ContDiff ℝ 2 P := contDiff_nearStream hc hφ2
+/-- The Hessian increments of `P - ψ` and of `P = nearStream c φ` for a pair `32 |x - z| ≤ |x|`:
+those of the potential of `Ω - f` and of the correction `Ψ₂`, plus those of `ψ` for `P`. -/
+private theorem nearStream_hessian_increment {c E CI MD M₃ W : ℝ} {f φ ψ : ℝ^2 → ℝ}
+    {x z : ℝ^2} (hCI : 0 ≤ CI) (hE0 : 0 ≤ E) (hMDE : MD ≤ E)
+    (hc2m : c ^ 2 * |(∂[(0 : Fin 2)] (∂[(1 : Fin 2)] φ)) 0| ≤ 67 * E) (hx : ‖x‖ < 1)
+    (hz : ‖z‖ < 1) (hz2 : ‖z‖ ≤ 2 * ‖x‖) (hrt : ‖x‖ * ‖x - z‖ ≤ W)
+    (hWdef : W = ‖x‖ ^ (3 / 2 : ℝ) * ‖x - z‖ ^ (1 / 2 : ℝ))
+    (hHx : ∀ i j : Fin 2, (∂[j] (∂[i] (nearStream c φ))) x - (∂[j] (∂[i] ψ)) x =
+      (∂[j] (∂[i] (quadrantPotential (fun z ↦ mainSource c f φ z - f z)))) x +
+        (∂[j] (∂[i] (streamCorrection c φ))) x)
+    (hHz : ∀ i j : Fin 2, (∂[j] (∂[i] (nearStream c φ))) z - (∂[j] (∂[i] ψ)) z =
+      (∂[j] (∂[i] (quadrantPotential (fun z ↦ mainSource c f φ z - f z)))) z +
+        (∂[j] (∂[i] (streamCorrection c φ))) z)
+    (hI : ∀ i j : Fin 2, |(∂[j] (∂[i] (quadrantPotential fun z ↦ mainSource c f φ z - f z))) x -
+      (∂[j] (∂[i] (quadrantPotential fun z ↦ mainSource c f φ z - f z))) z| ≤
+        CI * MD * ‖x‖ ^ (3 / 2 : ℝ) * ‖x - z‖ ^ (1 / 2 : ℝ))
+    (hH3 : ∀ i j : Fin 2, |(∂[j] (∂[i] ψ)) x - (∂[j] (∂[i] ψ)) z| ≤
+      M₃ * ‖x‖ ^ (1 / 2 : ℝ) * ‖x - z‖ ^ (1 / 2 : ℝ)) :
+    (∀ i j : Fin 2, |((∂[j] (∂[i] (nearStream c φ))) x - (∂[j] (∂[i] ψ)) x) -
+      ((∂[j] (∂[i] (nearStream c φ))) z - (∂[j] (∂[i] ψ)) z)| ≤ (CI + 201) * E * W) ∧
+    ∀ i j : Fin 2, |(∂[j] (∂[i] (nearStream c φ))) x - (∂[j] (∂[i] (nearStream c φ))) z| ≤
+      M₃ * (‖x‖ ^ (1 / 2 : ℝ) * ‖x - z‖ ^ (1 / 2 : ℝ)) + (CI + 201) * E * W := by
+  set P := nearStream c φ
+  set m := (∂[(0 : Fin 2)] (∂[(1 : Fin 2)] φ)) 0
+  set r := ‖x‖
+  set t := ‖x - z‖
+  have hW0 : 0 ≤ W := by rw [hWdef]; positivity
   have hΨ₂h : ∀ (i j : Fin 2) (y : ℝ^2), (∂[j] (∂[i] (streamCorrection c φ))) y =
       -(3 / 4 * c ^ 2 * m) * (∂[j] (∂[i] correctionProfile)) y := fun i j y ↦ by
     have h1 : ∂[i] (streamCorrection c φ) =
         fun y ↦ -(3 / 4 * c ^ 2 * m) * (∂[i] correctionProfile) y := by
       funext y; exact partialDeriv_const_smul _ (f := correctionProfile)
     rw [h1]; exact partialDeriv_const_smul _ (f := ∂[i] correctionProfile)
-  -- the Hessian increments of `P - ψ`
   have hHinc : ∀ i j : Fin 2, |((∂[j] (∂[i] P)) x - (∂[j] (∂[i] ψ)) x) -
-      ((∂[j] (∂[i] P)) z - (∂[j] (∂[i] ψ)) z)| ≤ KH * E * W := by
+      ((∂[j] (∂[i] P)) z - (∂[j] (∂[i] ψ)) z)| ≤ (CI + 201) * E * W := by
     intro i j
     rw [hHx i j, hHz i j, hΨ₂h i j x, hΨ₂h i j z]
-    have h1 := hI hD x z hx1 hz1 hx'.le hxz i j
-    have h2 := abs_hessian_correctionProfile_sub_le hx' hz' hz2.le i j
+    have h1 := hI i j
+    have h2 := abs_hessian_correctionProfile_sub_le hx hz hz2 i j
     have ha : |-(3 / 4 * c ^ 2 * m)| ≤ 3 / 4 * (c ^ 2 * |m|) := by
       rw [abs_neg, abs_mul, abs_mul, abs_of_nonneg (by norm_num : (0 : ℝ) ≤ 3 / 4),
         abs_of_nonneg (sq_nonneg c)]
@@ -261,32 +165,40 @@ theorem exists_rescaledVelocity_sub_planarStreamVelocity_increment :
       linarith
     calc _ ≤ _ := abs_add_le _ _
       _ ≤ CI * E * W + 201 * E * W := add_le_add (h1.trans b1) b2
-      _ = KH * E * W := by rw [hKH]; ring
-  -- the Hessian increments of `P`
-  set sr := r ^ (1 / 2 : ℝ) * t ^ (1 / 2 : ℝ) with hsr
-  have hAinc : ∀ i j : Fin 2, |(∂[j] (∂[i] P)) x - (∂[j] (∂[i] P)) z| ≤ M₃ * sr + KH * E * W := by
-    intro i j
-    have h1 := hH3 x z hx1 hz1 hx' hxz i j
-    have h2 := hHinc i j
-    have e : (∂[j] (∂[i] P)) x - (∂[j] (∂[i] P)) z =
-        ((∂[j] (∂[i] ψ)) x - (∂[j] (∂[i] ψ)) z) +
-          (((∂[j] (∂[i] P)) x - (∂[j] (∂[i] ψ)) x) - ((∂[j] (∂[i] P)) z - (∂[j] (∂[i] ψ)) z)) := by
-      ring
-    rw [e]
-    refine (abs_add_le _ _).trans (add_le_add ?_ h2)
-    rw [hsr, ← mul_assoc]; exact h1
-  -- the increments of the first-order Taylor remainder of `P`
+      _ = (CI + 201) * E * W := by ring
+  refine ⟨hHinc, fun i j ↦ ?_⟩
+  have h1 := hH3 i j
+  have h2 := hHinc i j
+  have e : (∂[j] (∂[i] P)) x - (∂[j] (∂[i] P)) z =
+      ((∂[j] (∂[i] ψ)) x - (∂[j] (∂[i] ψ)) z) +
+        (((∂[j] (∂[i] P)) x - (∂[j] (∂[i] ψ)) x) - ((∂[j] (∂[i] P)) z - (∂[j] (∂[i] ψ)) z)) := by
+    ring
+  rw [e]
+  refine (abs_add_le _ _).trans (add_le_add ?_ h2)
+  rw [← mul_assoc]; exact h1
+
+/-- The increments of the Taylor remainders `∂ₓP - m x₁` and `P - m x₀x₁` of a `C²` function
+`P` with the Taylor data of the near stream, at points `x`, `z` of `B(0, 2r)`, `2r ≤ 1`. -/
+private theorem abs_taylorRemainder_sub_le {P : ℝ^2 → ℝ} {m N N' r : ℝ} (hP2 : ContDiff ℝ 2 P)
+    (hN0 : 0 ≤ N) (hN'0 : 0 ≤ N') (hr : 2 * r ≤ 1)
+    (hA : ∀ y : ℝ^2, 0 < y 1 → ‖y‖ < 1 → ∀ i j : Fin 2,
+      |(∂[j] (∂[i] P)) y - m * (if i = j then 0 else 1)| ≤ N * ‖y‖)
+    (hB : ∀ y : ℝ^2, 0 < y 1 → ‖y‖ < 1 → ∀ k : Fin 2,
+      |(∂[k] P) y - m * (if k = 0 then y 1 else y 0)| ≤ N' * ‖y‖ ^ 2)
+    {x z : ℝ^2} (hx1 : 0 < x 1) (hz1 : 0 < z 1) (hx : ‖x‖ < 2 * r) (hz2 : ‖z‖ < 2 * r) :
+    |((∂[(0 : Fin 2)] P) x - m * x 1) - ((∂[(0 : Fin 2)] P) z - m * z 1)| ≤
+        4 * N * r * ‖x - z‖ ∧
+      |(P x - m * (x 0 * x 1)) - (P z - m * (z 0 * z 1))| ≤ 8 * N' * r ^ 2 * ‖x - z‖ := by
   have hd1P : ∀ (i : Fin 2) (y : ℝ^2), DifferentiableAt ℝ (∂[i] P) y := fun i y ↦
     ((hP2.partialDeriv i (k := 1) (by norm_num)).differentiable (by norm_num)) y
-  have hγinc : |((∂[(0 : Fin 2)] P) x - m * x 1) - ((∂[(0 : Fin 2)] P) z - m * z 1)| ≤
-      4 * N * r * t := by
-    have hd : ∀ y : ℝ^2, 0 < y 1 → ‖y‖ < 2 * r →
+  constructor
+  · have hd : ∀ y : ℝ^2, 0 < y 1 → ‖y‖ < 2 * r →
         DifferentiableAt ℝ (fun y ↦ (∂[(0 : Fin 2)] P) y - m * y 1) y := fun y _ _ ↦
       (hd1P 0 y).sub ((PiLp.hasFDerivAt_apply (𝕜 := ℝ) 2 y 1).differentiableAt.const_mul m)
     refine PDE.Analysis.abs_sub_le_mul_norm_sub_of_partialDeriv_le hd (fun y hy1 hy ↦ ?_)
-      hx1 (by linarith) hz1 hz2
+      hx1 hx hz1 hz2
     have hy' : ‖y‖ < 1 := by linarith
-    obtain ⟨-, -, hA, -, -⟩ := hT y hy1 hy'
+    have hA := hA y hy1 hy'
     have hp : ∀ j : Fin 2, (∂[j] fun y ↦ (∂[(0 : Fin 2)] P) y - m * y 1) y =
         (∂[j] (∂[(0 : Fin 2)] P)) y - m * (if (0 : Fin 2) = j then 0 else 1) := fun j ↦ by
       rw [partialDeriv_sub (f := ∂[(0 : Fin 2)] P) (g := fun y ↦ m * y 1) (hd1P 0 y)
@@ -300,18 +212,17 @@ theorem exists_rescaledVelocity_sub_planarStreamVelocity_increment :
     have : N * ‖y‖ ≤ N * (2 * r) := mul_le_mul_of_nonneg_left hy.le hN0
     have e : 4 * N * r = 2 * (N * (2 * r)) := by ring
     linarith
-  have hπinc : |(P x - m * (x 0 * x 1)) - (P z - m * (z 0 * z 1))| ≤ 8 * N' * r ^ 2 * t := by
-    have hdq : ∀ y : ℝ^2, DifferentiableAt ℝ (fun w : ℝ^2 ↦ m * (w 0 * w 1)) y := fun y ↦
+  · have hdq : ∀ y : ℝ^2, DifferentiableAt ℝ (fun w : ℝ^2 ↦ m * (w 0 * w 1)) y := fun y ↦
       ((PiLp.hasFDerivAt_apply (𝕜 := ℝ) 2 y 0).differentiableAt.mul
         (PiLp.hasFDerivAt_apply (𝕜 := ℝ) 2 y 1).differentiableAt).const_mul m
     have hd : ∀ y : ℝ^2, 0 < y 1 → ‖y‖ < 2 * r →
         DifferentiableAt ℝ (fun y ↦ P y - m * (y 0 * y 1)) y := fun y _ _ ↦
       (hP2.differentiable (by norm_num) y).sub (hdq y)
     have h := PDE.Analysis.abs_sub_le_mul_norm_sub_of_partialDeriv_le hd (K := 8 * N' * r ^ 2)
-      (fun y hy1 hy ↦ ?_) hx1 (by linarith) hz1 hz2
+      (fun y hy1 hy ↦ ?_) hx1 hx hz1 hz2
     · exact h
     have hy' : ‖y‖ < 1 := by linarith
-    obtain ⟨-, -, -, hB, -⟩ := hT y hy1 hy'
+    have hB := hB y hy1 hy'
     have hp : ∀ j : Fin 2, (∂[j] fun y ↦ P y - m * (y 0 * y 1)) y =
         (∂[j] P) y - m * (if j = 0 then y 1 else y 0) := fun j ↦ by
       rw [partialDeriv_sub (f := P) (g := fun w : ℝ^2 ↦ m * (w 0 * w 1))
@@ -329,62 +240,91 @@ theorem exists_rescaledVelocity_sub_planarStreamVelocity_increment :
     have : N' * ‖y‖ ^ 2 ≤ N' * (2 * r) ^ 2 := mul_le_mul_of_nonneg_left hy2 hN'0
     have e : 8 * N' * r ^ 2 = 2 * (N' * (2 * r) ^ 2) := by ring
     linarith
-  -- the inverse integrating factor
+
+/-- The Taylor data of `P` at a point `z` with `|z| < 2r`, in the forms of the increment algebra. -/
+private theorem taylor_data_near_le {P : ℝ^2 → ℝ} {m N N' r : ℝ} {z : ℝ^2} (hN0 : 0 ≤ N)
+    (hN'0 : 0 ≤ N') (hz2 : ‖z‖ < 2 * r)
+    (hAz : ∀ i j : Fin 2, |(∂[j] (∂[i] P)) z - m * (if i = j then 0 else 1)| ≤ N * ‖z‖)
+    (hBz : ∀ k : Fin 2, |(∂[k] P) z - m * (if k = 0 then z 1 else z 0)| ≤ N' * ‖z‖ ^ 2)
+    (hPz : |P z - m * (z 0 * z 1)| ≤ 2 * N' * ‖z‖ ^ 3) :
+    |(∂[(0 : Fin 2)] (∂[(1 : Fin 2)] P)) z - m| ≤ N * (2 * r) ∧
+      |(∂[(1 : Fin 2)] (∂[(0 : Fin 2)] P)) z - m| ≤ N * (2 * r) ∧
+      |(∂[(0 : Fin 2)] (∂[(0 : Fin 2)] P)) z| ≤ N * (2 * r) ∧
+      |(∂[(1 : Fin 2)] (∂[(1 : Fin 2)] P)) z| ≤ N * (2 * r) ∧
+      |(∂[(0 : Fin 2)] P) z - m * z 1| ≤ N' * (2 * r) ^ 2 ∧
+      |P z - m * (z 0 * z 1)| ≤ 2 * N' * (2 * r) ^ 3 := by
+  have hz := mul_le_mul_of_nonneg_left hz2.le hN0
+  refine ⟨?_, ?_, ?_, ?_, ?_, hPz.trans (mul_le_mul_of_nonneg_left
+    (pow_le_pow_left₀ (norm_nonneg _) hz2.le 3) (by positivity))⟩
+  · have h := hAz 1 0
+    simp only [one_ne_zero, ite_false, mul_one] at h
+    exact h.trans hz
+  · have h := hAz 0 1
+    simp only [zero_ne_one, ite_false, mul_one] at h
+    exact h.trans hz
+  · have h := hAz 0 0
+    simp only [ite_true, mul_zero, sub_zero] at h
+    exact h.trans hz
+  · have h := hAz 1 1
+    simp only [ite_true, mul_zero, sub_zero] at h
+    exact h.trans hz
+  · have h := hBz 0
+    simp only [ite_true] at h
+    exact h.trans (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (norm_nonneg _) hz2.le 2) hN'0)
+
+/-- The two values of `k` in `exists_rescaledVelocity_sub_planarStreamVelocity_increment`, from
+the Hessian and Taylor increments of `P = nearStream c φ` and the Taylor data of `P` at `z`. -/
+private theorem rescaledVelocity_increment_cases {c m E KH KN KN' C₀ M₃ N N' W sr : ℝ}
+    {φ ψ P : ℝ^2 → ℝ} {x z : ℝ^2} (hP : P = nearStream c φ) (hc : 0 < c) (hc512 : c < 1 / 512)
+    (hφ2 : ContDiff ℝ 2 φ) (hx1 : 0 < x 1) (hz1 : 0 < z 1) (hx : ‖x‖ < 1 / 4) (hr0 : 0 < ‖x‖)
+    (hz2 : ‖z‖ < 2 * ‖x‖) (hWdef : W = ‖x‖ ^ (3 / 2 : ℝ) * ‖x - z‖ ^ (1 / 2 : ℝ))
+    (hrt : ‖x‖ * ‖x - z‖ ≤ W) (hr2t : ‖x‖ ^ 2 * ‖x - z‖ ≤ W) (hrh : ‖x‖ * sr = W)
+    (hsr0 : 0 ≤ sr) (hC₀ : C₀ = 2 * KH + 1 + 24 * KN + 4128 * KN' + 70000) (hKH0 : 0 ≤ KH)
+    (hKN0 : 0 ≤ KN) (hKN'0 : 0 ≤ KN') (hE0 : 0 ≤ E) (hM₃ : 0 ≤ M₃) (hcM₃ : c * M₃ ≤ E)
+    (hN0 : 0 ≤ N) (hN'0 : 0 ≤ N') (hcN : c * N ≤ KN * E) (hcN' : c * N' ≤ KN' * E)
+    (hc2m : c ^ 2 * |m| ≤ 67 * E)
+    (hHinc : ∀ i j : Fin 2, |((∂[j] (∂[i] P)) x - (∂[j] (∂[i] ψ)) x) -
+      ((∂[j] (∂[i] P)) z - (∂[j] (∂[i] ψ)) z)| ≤ KH * E * W)
+    (hAinc : ∀ i j : Fin 2, |(∂[j] (∂[i] P)) x - (∂[j] (∂[i] P)) z| ≤ M₃ * sr + KH * E * W)
+    (hγinc : |((∂[(0 : Fin 2)] P) x - m * x 1) - ((∂[(0 : Fin 2)] P) z - m * z 1)| ≤
+      4 * N * ‖x‖ * ‖x - z‖)
+    (hπinc : |(P x - m * (x 0 * x 1)) - (P z - m * (z 0 * z 1))| ≤ 8 * N' * ‖x‖ ^ 2 * ‖x - z‖)
+    (hAz : ∀ i j : Fin 2, |(∂[j] (∂[i] P)) z - m * (if i = j then 0 else 1)| ≤ N * ‖z‖)
+    (hBz : ∀ k : Fin 2, |(∂[k] P) z - m * (if k = 0 then z 1 else z 0)| ≤ N' * ‖z‖ ^ 2)
+    (hPz : |P z - m * (z 0 * z 1)| ≤ 2 * N' * ‖z‖ ^ 3) (k : Fin 2) :
+    |((∂[k] fun y ↦ rescaledVelocity c φ y 0) x - (∂[k] fun y ↦ planarStreamVelocity ψ y 0) x) -
+        ((∂[k] fun y ↦ rescaledVelocity c φ y 0) z -
+          (∂[k] fun y ↦ planarStreamVelocity ψ y 0) z)| ≤
+        C₀ * E * ‖x‖ ^ (3 / 2 : ℝ) * ‖x - z‖ ^ (1 / 2 : ℝ) ∧
+      |((∂[k] fun y ↦ rescaledVelocity c φ y 1) x - (∂[k] fun y ↦ planarStreamVelocity ψ y 1) x -
+          (if k = 0 then 0 else c * m * x 1)) -
+        ((∂[k] fun y ↦ rescaledVelocity c φ y 1) z -
+          (∂[k] fun y ↦ planarStreamVelocity ψ y 1) z - (if k = 0 then 0 else c * m * z 1))| ≤
+        C₀ * E * ‖x‖ ^ (3 / 2 : ℝ) * ‖x - z‖ ^ (1 / 2 : ℝ) := by
+  subst hP
+  set P := nearStream c φ
+  set r := ‖x‖
+  set t := ‖x - z‖
+  have hc8 : c ≤ 1 / 8 := by linarith
+  have hc1 : c ≤ 1 := by linarith
+  have ht0 : 0 ≤ t := norm_nonneg _
+  have hx' : ‖x‖ < 1 := by linarith
+  have hz' : ‖z‖ < 1 := by linarith
+  have hr1 : r ≤ 1 := by linarith
+  have hW0 : 0 ≤ W := by rw [hWdef]; positivity
+  have hz0r : |z 0| ≤ 2 * r := (by simpa using PiLp.norm_apply_le z 0 : |z 0| ≤ ‖z‖).trans hz2.le
+  have hz1r : |z 1| ≤ 2 * r := (by simpa using PiLp.norm_apply_le z 1 : |z 1| ≤ ‖z‖).trans hz2.le
+  have hx1t : |x 1 - z 1| ≤ t := by simpa using PiLp.norm_apply_le (x - z) 1
   obtain ⟨hrx, hwx0, hwx2, hwx1, -, hw3x⟩ := inverseFactor_near hc hc8 hx'
   obtain ⟨hrz, hwz0, hwz2, -, -, -⟩ := inverseFactor_near hc hc8 hz'
   obtain ⟨hwinc, heinc⟩ := inverseFactor_sub_near hc hc8 (by linarith : 2 * r ≤ 1) hx1
     (by linarith : ‖x‖ < 2 * r) hz1 hz2
   have heinc' : |(inverseFactor c x - 1 - c / 2 * x 1) - (inverseFactor c z - 1 - c / 2 * z 1)| ≤
       8 * c ^ 2 * r * t := heinc.trans (le_of_eq (by ring))
-  -- the velocity formulas
-  have hR4 : ∀ y : ℝ^2, ‖y‖ < 1 / 2 → ‖y‖ < cutoffRadius c 4 := by
-    intro y hy
-    have h := mul_cutoffRadius hc.ne' 4
-    have : 2 ≤ cutoffRadius c 4 := by
-      by_contra hlt
-      push Not at hlt
-      have : c * cutoffRadius c 4 < 1 / 512 * 2 :=
-        mul_lt_mul'' hc512 hlt hc.le (cutoffRadius_pos hc 4).le
-      rw [h] at this
-      norm_num at this
-    linarith
-  have hp0 : ∀ (k : Fin 2) (y : ℝ^2), (∂[k] fun y ↦ planarStreamVelocity ψ y 0) y =
-      -(∂[k] (∂[(1 : Fin 2)] ψ)) y := fun k y ↦ by
-    have e : (fun y ↦ planarStreamVelocity ψ y 0) = fun y ↦ -(∂[(1 : Fin 2)] ψ) y := by
-      funext y; simp
-    rw [e]
-    exact partialDeriv_neg (f := ∂[(1 : Fin 2)] ψ)
-  have hp1 : ∀ (k : Fin 2) (y : ℝ^2), (∂[k] fun y ↦ planarStreamVelocity ψ y 1) y =
-      (∂[k] (∂[(0 : Fin 2)] ψ)) y := fun k y ↦ by
-    have e : (fun y ↦ planarStreamVelocity ψ y 1) = ∂[(0 : Fin 2)] ψ := by
-      funext y; simp
-    rw [e]
-  have hxR : ‖x‖ < cutoffRadius c 4 := hR4 x (by linarith)
-  have hzR : ‖z‖ < cutoffRadius c 4 := hR4 z (by linarith)
-  -- the Taylor data at `z` in the forms of the algebra
-  have hAz10 : |(∂[(0 : Fin 2)] (∂[(1 : Fin 2)] P)) z - m| ≤ N * (2 * r) := by
-    have h := hAz 1 0
-    simp only [one_ne_zero, ite_false, mul_one] at h
-    exact h.trans (mul_le_mul_of_nonneg_left hz2.le hN0)
-  have hAz01 : |(∂[(1 : Fin 2)] (∂[(0 : Fin 2)] P)) z - m| ≤ N * (2 * r) := by
-    have h := hAz 0 1
-    simp only [zero_ne_one, ite_false, mul_one] at h
-    exact h.trans (mul_le_mul_of_nonneg_left hz2.le hN0)
-  have hAz00 : |(∂[(0 : Fin 2)] (∂[(0 : Fin 2)] P)) z| ≤ N * (2 * r) := by
-    have h := hAz 0 0
-    simp only [ite_true, mul_zero, sub_zero] at h
-    exact h.trans (mul_le_mul_of_nonneg_left hz2.le hN0)
-  have hAz11 : |(∂[(1 : Fin 2)] (∂[(1 : Fin 2)] P)) z| ≤ N * (2 * r) := by
-    have h := hAz 1 1
-    simp only [ite_true, mul_zero, sub_zero] at h
-    exact h.trans (mul_le_mul_of_nonneg_left hz2.le hN0)
-  have hGz : |(∂[(0 : Fin 2)] P) z - m * z 1| ≤ N' * (2 * r) ^ 2 := by
-    have h := hBz 0
-    simp only [ite_true] at h
-    exact h.trans (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (norm_nonneg _) hz2.le 2) hN'0)
-  have hπz : |P z - m * (z 0 * z 1)| ≤ 2 * N' * (2 * r) ^ 3 :=
-    hPz.trans (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (norm_nonneg _) hz2.le 3)
-      (by positivity))
+  have hxR := norm_lt_cutoffRadius_four hc hc512 (by linarith : ‖x‖ < 1 / 2)
+  have hzR := norm_lt_cutoffRadius_four hc hc512 (by linarith : ‖z‖ < 1 / 2)
+  obtain ⟨hp0, hp1⟩ := partialDeriv_planarStreamVelocity ψ
+  obtain ⟨hAz10, hAz01, hAz00, hAz11, hGz, hπz⟩ := taylor_data_near_le hN0 hN'0 hz2 hAz hBz hPz
   have hxz01 : |x 0 * x 1 - z 0 * z 1| ≤ 3 * r * t := by
     have h := abs_quarticHessian_sub_le 0 0 hz2.le
     simpa [quarticHessian] using h
@@ -512,5 +452,140 @@ theorem exists_rescaledVelocity_sub_planarStreamVelocity_increment :
   · exact case0
   · exact case1
 
+/-- **The increments of the velocity remainder near the origin**, Part I, Section 6.4.9: there
+are `ν > 0` and `C` such that under the hypotheses of
+`exists_rescaledVelocity_sub_planarStreamVelocity_expansion` and the Hessian increments
+`|D²ψ(x) - D²ψ(z)| ≤ M₃ |x|^{1/2} |x - z|^{1/2}` of the planar stream for
+`32 |x - z| ≤ |x| < 1`, at points `x`, `z` of the open upper half-plane with `|x| < 1/4` and
+`32 |x - z| ≤ |x|` the entries `∂ₖ(u - ∇^⊥ψ)₀` and `∂ₖ(u - ∇^⊥ψ)₁ - δₖ₁ C_l m x₁` (the gradient of
+`u - ∇^⊥ψ - (0, (C_l m/2) x₁²)`) have increments at most `C E |x|^{3/2} |x - z|^{1/2}`,
+`E = M_D + C_l (M₂ + M₃ + M_D)`, `m = φ_xy(0)`: the strain mode has a constant gradient and drops
+out, while the quadratic term must be subtracted.
+
+It matters because the weights `ψ₂, ψ₃` are of size `|x|^{-5/2}` at the origin, so a Hölder
+bound without the factor `|x|^{3/2}` would not be enough there. Proof: the Hessian increment of
+`P - ψ` is that of the potential of `Ω - f` plus that of `Ψ₂`; the other terms are increments of
+products with `r^{-1/2}`, bounded with the Taylor data of the near stream at `x` and at `z`. -/
+theorem exists_rescaledVelocity_sub_planarStreamVelocity_increment :
+    ∃ ν C : ℝ, 0 < ν ∧ 0 ≤ C ∧ ∀ ⦃c S M MD M₂ M₃ : ℝ⦄ ⦃f φ ψ : ℝ^2 → ℝ⦄,
+      IsSupportedRescaledStream c S f φ → c * (1 + S) < ν → 0 ≤ M →
+      sourceNorm (fun x ↦ ‖x‖ ^ 2 / (1 + ‖x‖ ^ 2) * f x) ≤ ENNReal.ofReal M →
+      (∀ y : ℝ^2, 0 < y 1 → |f y| ≤ M * ‖y‖) →
+      IsSource (fun z ↦ mainSource c f φ z - f z) MD →
+      IsHalfPlaneStream f ψ → 0 ≤ M₂ → 0 ≤ M₃ →
+      (∀ y : ℝ^2, 0 < y 1 → ‖y‖ < 1 → ∀ k l : Fin 2, |(∂[l] (∂[k] ψ)) y| ≤ M₂) →
+      (∀ y : ℝ^2, 0 < y 1 → ‖y‖ < 1 → ∀ k l : Fin 2,
+        |(∂[l] (∂[k] ψ)) y - (if k = l then 0 else mixedDerivAtOrigin ψ)| ≤ 2 * M₃ * ‖y‖) →
+      (∀ y : ℝ^2, 0 < y 1 → ‖y‖ < 1 → ∀ k : Fin 2,
+        |(∂[k] ψ) y - mixedDerivAtOrigin ψ * (if k = 0 then y 1 else y 0)| ≤
+          4 * M₃ * ‖y‖ ^ 2) →
+      (∀ x z : ℝ^2, 0 < x 1 → 0 < z 1 → ‖x‖ < 1 → 32 * ‖x - z‖ ≤ ‖x‖ → ∀ k l : Fin 2,
+        |(∂[l] (∂[k] ψ)) x - (∂[l] (∂[k] ψ)) z| ≤
+          M₃ * ‖x‖ ^ (1 / 2 : ℝ) * ‖x - z‖ ^ (1 / 2 : ℝ)) →
+      ∀ x z : ℝ^2, 0 < x 1 → 0 < z 1 → ‖x‖ < 1 / 4 → 32 * ‖x - z‖ ≤ ‖x‖ → ∀ k : Fin 2,
+        |((∂[k] fun y ↦ rescaledVelocity c φ y 0) x -
+              (∂[k] fun y ↦ planarStreamVelocity ψ y 0) x) -
+            ((∂[k] fun y ↦ rescaledVelocity c φ y 0) z -
+              (∂[k] fun y ↦ planarStreamVelocity ψ y 0) z)| ≤
+          C * (MD + c * (M₂ + M₃ + MD)) * ‖x‖ ^ (3 / 2 : ℝ) * ‖x - z‖ ^ (1 / 2 : ℝ) ∧
+        |((∂[k] fun y ↦ rescaledVelocity c φ y 1) x -
+              (∂[k] fun y ↦ planarStreamVelocity ψ y 1) x -
+              (if k = 0 then 0 else c * (∂[(0 : Fin 2)] (∂[(1 : Fin 2)] φ)) 0 * x 1)) -
+            ((∂[k] fun y ↦ rescaledVelocity c φ y 1) z -
+              (∂[k] fun y ↦ planarStreamVelocity ψ y 1) z -
+              (if k = 0 then 0 else c * (∂[(0 : Fin 2)] (∂[(1 : Fin 2)] φ)) 0 * z 1))| ≤
+          C * (MD + c * (M₂ + M₃ + MD)) * ‖x‖ ^ (3 / 2 : ℝ) * ‖x - z‖ ^ (1 / 2 : ℝ) := by
+  obtain ⟨νW, CW, hνW, -, hCW, hW⟩ := exists_sourceNorm_weight_mainSource_sub_le
+  obtain ⟨CΦ, hCΦ, hΦT⟩ := exists_abs_partialDeriv_quadrantPotential_sub_le
+  obtain ⟨CH, hCH, hH⟩ := exists_hessian_expansion
+  obtain ⟨CI, hCI, hI⟩ := exists_abs_hessian_quadrantPotential_sub_le
+  set KH : ℝ := CI + 201 with hKH
+  set KN : ℝ := 69 + CH with hKN
+  set KN' : ℝ := 71 + CΦ with hKN'
+  set C₀ : ℝ := 2 * KH + 1 + 24 * KN + 4128 * KN' + 70000 with hC₀
+  have hKH0 : 0 ≤ KH := by positivity
+  have hKN0 : 0 ≤ KN := by positivity
+  have hKN'0 : 0 ≤ KN' := by positivity
+  refine ⟨min νW (1 / 512), C₀, lt_min hνW (by norm_num), by positivity,
+    fun c S M MD M₂ M₃ f φ ψ hS hcS hM0 hw2 hlin hD hψ hM₂ hM₃ h2 hT2 hT1 hH3 x z hx1 hz1 hx hxz
+      k ↦ ?_⟩
+  obtain ⟨-, hmb, hT⟩ := nearStream_taylor hCW hCΦ hCH hW hΦT hH hS hcS hM0 hw2 hlin hD hψ hM₃
+    h2 hT2 hT1
+  have hc := hS.scale_pos
+  have hc512 : c < 1 / 512 := by
+    have h1 : c * 1 ≤ c * (1 + S) := mul_le_mul_of_nonneg_left (by linarith [hS.one_le]) hc.le
+    linarith [hcS.trans_le (min_le_right _ _)]
+  have hc1 : c ≤ 1 := by linarith
+  have hφ2 := hS.stream.contDiff
+  have hMD := hD.nonneg
+  set P := nearStream c φ with hPdef
+  set m := (∂[(0 : Fin 2)] (∂[(1 : Fin 2)] φ)) 0 with hm
+  set E := MD + c * (M₂ + M₃ + MD) with hE
+  set r := ‖x‖ with hr
+  set t := ‖x - z‖ with ht
+  set W := r ^ (3 / 2 : ℝ) * t ^ (1 / 2 : ℝ) with hWdef
+  have hr0 : 0 < r := norm_pos_iff.2 (fun h0 ↦ by rw [h0] at hx1; simp at hx1)
+  have ht0 : 0 ≤ t := norm_nonneg _
+  have htr : t ≤ r := by linarith
+  have hzr : ‖z‖ ≤ r + t := by
+    have := norm_le_norm_add_norm_sub' z x
+    rw [norm_sub_rev] at this
+    linarith
+  have hz2 : ‖z‖ < 2 * r := by linarith
+  have hx' : ‖x‖ < 1 := by linarith
+  have hz' : ‖z‖ < 1 := by linarith
+  have hrt : r * t ≤ W := mul_le_rpow_mul_rpow_of_le hr0.le ht0 htr
+  have hr2t : r ^ 2 * t ≤ W := by
+    have : r ^ 2 ≤ r := by nlinarith
+    exact (mul_le_mul_of_nonneg_right this ht0).trans hrt
+  have hrh : r * (r ^ (1 / 2 : ℝ) * t ^ (1 / 2 : ℝ)) = W := by
+    rw [hWdef, ← mul_assoc, show (3 / 2 : ℝ) = 1 + 1 / 2 by norm_num, Real.rpow_add hr0,
+      Real.rpow_one]
+  have hE0 : 0 ≤ E := by positivity
+  have hsq0 : 0 ≤ r ^ (1 / 2 : ℝ) * t ^ (1 / 2 : ℝ) := by positivity
+  have eE : E = MD + c * M₂ + c * M₃ + c * MD := by rw [hE]; ring
+  have hcM₂ : 0 ≤ c * M₂ := mul_nonneg hc.le hM₂
+  have hcMD : 0 ≤ c * MD := mul_nonneg hc.le hMD
+  have hcM₃' : 0 ≤ c * M₃ := mul_nonneg hc.le hM₃
+  have hcM₃ : c * M₃ ≤ E := by linarith
+  have hMDE : MD ≤ E := by linarith
+  have hcm : c * |m| ≤ 67 * E := by
+    have h1 : c * |m| ≤ c * (M₂ + 66 * MD) := mul_le_mul_of_nonneg_left hmb hc.le
+    have h2 : c * (66 * MD) ≤ 66 * MD := mul_le_of_le_one_left (by positivity) hc1
+    have e : c * (M₂ + 66 * MD) = c * M₂ + c * (66 * MD) := by ring
+    linarith
+  have hc2m : c ^ 2 * |m| ≤ 67 * E := by
+    have : c ^ 2 * |m| ≤ c * |m| := by
+      rw [sq, mul_assoc]; exact mul_le_of_le_one_left (by positivity) hc1
+    linarith
+  set N := 2 * M₃ + CH * MD + c ^ 2 * |m| with hN
+  set N' := 4 * M₃ + CΦ * MD + c ^ 2 * |m| with hN'
+  have hN0 : 0 ≤ N := by positivity
+  have hN'0 : 0 ≤ N' := by positivity
+  have hc3m : c * (c ^ 2 * |m|) ≤ 67 * E :=
+    (mul_le_of_le_one_left (by positivity) hc1).trans hc2m
+  have hcN : c * N ≤ KN * E := by
+    have h1 : c * (CH * MD) ≤ CH * E :=
+      (mul_le_of_le_one_left (by positivity) hc1).trans (mul_le_mul_of_nonneg_left hMDE hCH)
+    have e : c * N = 2 * (c * M₃) + c * (CH * MD) + c * (c ^ 2 * |m|) := by rw [hN]; ring
+    have e' : KN * E = 69 * E + CH * E := by rw [hKN]; ring
+    rw [e, e']; linarith
+  have hcN' : c * N' ≤ KN' * E := by
+    have h1 : c * (CΦ * MD) ≤ CΦ * E :=
+      (mul_le_of_le_one_left (by positivity) hc1).trans (mul_le_mul_of_nonneg_left hMDE hCΦ)
+    have e : c * N' = 4 * (c * M₃) + c * (CΦ * MD) + c * (c ^ 2 * |m|) := by rw [hN']; ring
+    have e' : KN' * E = 71 * E + CΦ * E := by rw [hKN']; ring
+    rw [e, e']; linarith
+  -- the Taylor data of the near stream at `x` and `z`
+  obtain ⟨hHx, -⟩ := hT x hx1 hx'
+  obtain ⟨hHz, -, hAz, hBz, hPz⟩ := hT z hz1 hz'
+  obtain ⟨hHinc, hAinc⟩ := nearStream_hessian_increment hCI hE0 hMDE hc2m hx' hz' hz2.le hrt
+    hWdef hHx hHz (fun i j ↦ hI hD x z hx1 hz1 hx'.le hxz i j) (hH3 x z hx1 hz1 hx' hxz)
+  obtain ⟨hγinc, hπinc⟩ := abs_taylorRemainder_sub_le (contDiff_nearStream hc hφ2) hN0 hN'0
+    (by linarith) (fun y h1 h2 ↦ (hT y h1 h2).2.2.1) (fun y h1 h2 ↦ (hT y h1 h2).2.2.2.1) hx1 hz1
+    (by linarith) hz2
+  exact rescaledVelocity_increment_cases hPdef hc hc512 hφ2 hx1 hz1 hx hr0 hz2 hWdef hrt hr2t
+    hrh hsq0 hC₀ hKH0 hKN0 hKN'0 hE0 hM₃ hcM₃ hN0 hN'0 hcN hcN' hc2m hHinc hAinc hγinc hπinc
+    hAz hBz hPz k
 
 end Euler.BoundaryBlowup

@@ -8,6 +8,7 @@ This file has been modified from its original form in fluid_lean
 -/
 module
 
+import Mathlib.Analysis.Calculus.TangentCone.Prod
 import BoussinesqBlowup.Analysis.DiffToolkit
 import BoussinesqBlowup.Kit.ParamConvolution
 import BoussinesqBlowup.Kit.ParamLinearOp
@@ -167,16 +168,16 @@ private theorem layer_jointSmooth_ring_auxX {p : Layer.LayerParams} {κ : ℝ} {
     fun ij ↦
     (contDiffOn_pi.1 hXt) ij
   have hXf : ∀ t, R.X t = fun x ↦ ∑ ij : Analysis.Idx p.M,
-      (R.Xt t ij / ((Nat.factorial (ij.1.1 : ℕ) : ℝ) * (Nat.factorial (ij.1.2 : ℕ) : ℝ))) *
-        Analysis.monom ij.1.1 ij.1.2 x := by
+      (R.Xt t ij / ((Nat.factorial (ij.val.1 : ℕ) : ℝ) * (Nat.factorial (ij.val.2 : ℕ) : ℝ))) *
+        Analysis.monom ij.val.1 ij.val.2 x := by
     intro t; funext x
     simp only [NodeRecipeKin.X, Analysis.Poly.eval, Analysis.monom]
     exact Finset.sum_congr rfl fun ij _ ↦ by ring
   have h := Layer.piece_jointSmooth_auxJ_sum (A := Icc B.tIn B.τ)
       (Finset.univ : Finset (Analysis.Idx p.M))
     (F := fun ij t x ↦
-      (R.Xt t ij / ((Nat.factorial (ij.1.1 : ℕ) : ℝ) * (Nat.factorial (ij.1.2 : ℕ) : ℝ))) *
-      Analysis.monom ij.1.1 ij.1.2 x)
+      (R.Xt t ij / ((Nat.factorial (ij.val.1 : ℕ) : ℝ) * (Nat.factorial (ij.val.2 : ℕ) : ℝ))) *
+      Analysis.monom ij.val.1 ij.val.2 x)
     (fun ij _ ↦ Layer.piece_jointSmooth_auxJ_smul ((hXij ij).div_const _)
       (Layer.piece_jointSmooth_auxJ_xonly (Analysis.monom_contDiff _ _)))
   exact Layer.piece_jointSmooth_auxJ_congr (fun t _ ↦ hXf t) h
@@ -658,7 +659,6 @@ private theorem layer_cut_jointSmooth_ring_s_unq_4_aux_extU {E' F' : Type} [Norm
   rw [iteratedFDerivWithin_congr heq1 hx1, iteratedFDerivWithin_congr heq2 hx2,
       iteratedFDerivWithin_fun_zero,
     hjet k x hxU]
-  rfl
 
 /-- Iterated spatial partial derivatives of a jointly smooth field on `[a, b] × U` are jointly
 smooth. -/
@@ -1222,7 +1222,7 @@ theorem timeRows_Xt_ring (g : RingGeom) (β Cg : ℝ) :
       ContDiffOn ℝ ∞ R.Xt (Icc B.tIn B.τ) ∧
       ∀ j' ≤ j + 1, ∀ t ∈ Icc B.tIn B.τ,
         (∀ ij : Analysis.Idx p.M, |iteratedDerivWithin j' R.Xt (Icc B.tIn B.τ) t ij| ≤
-            Layer.rowG c j' * L ^ j' * L ^ (2 * ((ij.1.1 : ℕ) + (ij.1.2 : ℕ) - 1)) * MX) ∧
+            Layer.rowG c j' * L ^ j' * L ^ (2 * ((ij.val.1 : ℕ) + (ij.val.2 : ℕ) - 1)) * MX) ∧
         ‖iteratedDerivWithin j' R.Xt (Icc B.tIn B.τ) t‖ ≤
           Layer.rowG c j' * L ^ ((p.M + 1) * j') * MX := by
   obtain ⟨M₀, hM₀⟩ : ∃ M₀ : ℕ, M₀ = Nat.ceil (1 / β ^ 2) := ⟨_, rfl⟩
@@ -1266,7 +1266,8 @@ theorem timeRows_Xt_split_ring (g : RingGeom) (β Cg : ℝ) :
       ∀ (MX : ℝ), (∀ s ∈ Icc B.tIn B.τ, ‖R.Xt s‖ ≤ MX) →
       ∀ j' ≤ j + 1, ∀ t ∈ Icc B.tIn B.τ, ∀ ij : Analysis.Idx p.M,
         |iteratedDerivWithin j' R.Xt (Icc B.tIn B.τ) t ij| ≤
-          Layer.rowG c j' * (L + K.P ^ 2) ^ j' * K.P ^ ((ij.1.1 : ℕ) + (ij.1.2 : ℕ) - 1) * MX := by
+          Layer.rowG c j' * (L + K.P ^ 2) ^ j' * K.P ^ ((ij.val.1 : ℕ) + (ij.val.2 : ℕ) -
+              1) * MX := by
   obtain ⟨M₀, hM₀⟩ : ∃ M₀ : ℕ, M₀ = Nat.ceil (1 / β ^ 2) := ⟨_, rfl⟩
   have hα₀0 : (0 : ℝ) ≤ 2 ^ (M₀ + 1) * ((M₀ : ℝ) + 1) ^ 4 := by positivity
   refine ⟨3 * (2 ^ (M₀ + 1) * ((M₀ : ℝ) + 1) ^ 4 + 1), by linarith, 0, ?_⟩
@@ -1362,15 +1363,16 @@ theorem Xt_le_gauge_ring (g : RingGeom) (Cg : ℝ) :
   have hℓ' : 0 < p.gammaStar * p.ell := hph.ℓ'_pos
   have hg1 : 1 ≤ p.gauge Cg := K.P_one.trans hG.P
   have hg0 : 0 ≤ p.gauge Cg := zero_le_one.trans hg1
-  have hentry : ∀ ij : Analysis.Idx p.M, R.Xt t ij = Analysis.mixedPartial ij.1.1 ij.1.2 X 0 := by
+  have hentry : ∀ ij : Analysis.Idx p.M,
+      R.Xt t ij = Analysis.mixedPartial ij.val.1 ij.val.2 X 0 := by
     intro ij
     have h := congrFun (Analysis.D3_1_jet_eval p.M (R.Xt t)) ij
     rw [← h]; rfl
   have hXs : ContDiff ℝ ∞ X := contDiff_of_phaseHypRing _ _ _ _ _ hX
   refine (pi_norm_le_iff_of_nonneg (by positivity)).2 fun ij ↦ ?_
   rw [hentry, Real.norm_eq_abs]
-  set a : ℕ := (ij.1.1 : ℕ)
-  set b : ℕ := (ij.1.2 : ℕ)
+  set a : ℕ := (ij.val.1 : ℕ)
+  set b : ℕ := (ij.val.2 : ℕ)
   rcases Nat.lt_or_ge (a + b) 2 with hlt | hge
   · rcases Nat.eq_zero_or_pos (a + b) with h0 | h1
     · have ha0 : a = 0 := by omega
@@ -1400,7 +1402,7 @@ theorem Xt_le_gauge_ring (g : RingGeom) (Cg : ℝ) :
         calc |Analysis.mixedPartial 0 1 X 0| = |pd 1 X 0| := rfl
           _ ≤ p.gammaStar := hpd 1
           _ ≤ p.gauge Cg ^ 2 := hG.gammaStar.trans (by nlinarith)
-  · have hj : a + b ≤ p.M + 2 := by have := ij.2; omega
+  · have hj : a + b ≤ p.M + 2 := by have := ij.property; omega
     have hnl := hX.nonlin (a + b) hj
     set Y : R2 → ℝ := fun x ↦ X x - Analysis.taylorTrunc 1 X x with hYdef
     have hT1s : ContDiff ℝ ∞ (Analysis.taylorTrunc 1 X) := Layer.brace_split_aux_taylor 1 X

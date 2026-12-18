@@ -669,13 +669,13 @@ theorem sobolevNorm_sum_le {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F
 
 /-- The map `c ↦ proj i ⊗ c` has operator norm at most one. -/
 private theorem sobolevSeminorm_succ_le_aux1 {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
-    (i : Fin 2) : ‖ContinuousLinearMap.smulRightL ℝ R2 F (EuclideanSpace.proj i)‖ ≤ 1 := by
+    (i : Fin 2) : ‖StrongDual.smulRightL ℝ R2 F (EuclideanSpace.proj i)‖ ≤ 1 := by
   have hp : ‖(EuclideanSpace.proj i : StrongDual ℝ R2)‖ ≤ 1 := by
     refine ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun v ↦ ?_
     rw [one_mul]
     exact le_of_eq_of_le (Real.norm_eq_abs _) (abs_apply_le_norm v i)
   refine ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun w ↦ ?_
-  calc ‖ContinuousLinearMap.smulRightL ℝ R2 F (EuclideanSpace.proj i) w‖
+  calc ‖StrongDual.smulRightL ℝ R2 F (EuclideanSpace.proj i) w‖
       = ‖(EuclideanSpace.proj i : StrongDual ℝ R2).smulRight w‖ := rfl
     _ = ‖(EuclideanSpace.proj i : StrongDual ℝ R2)‖ * ‖w‖ :=
         ContinuousLinearMap.norm_smulRight_apply _ _
@@ -685,7 +685,7 @@ private theorem sobolevSeminorm_succ_le_aux1 {F : Type*} [NormedAddCommGroup F] 
 private theorem sobolevSeminorm_succ_le_aux2 {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (f : R2 → F) (x : R2) :
     fderiv ℝ f x = ∑ i : Fin 2,
-      ContinuousLinearMap.smulRightL ℝ R2 F (EuclideanSpace.proj i) (fderiv ℝ f x (e i)) := by
+      StrongDual.smulRightL ℝ R2 F (EuclideanSpace.proj i) (fderiv ℝ f x (e i)) := by
   ext v
   rw [sum_apply]
   simp only [ContinuousLinearMap.smulRightL_apply_apply]
@@ -703,7 +703,7 @@ private theorem sobolevSeminorm_succ_le {F : Type*} [NormedAddCommGroup F] [Norm
     sobolevSeminorm (m + 1) f ≤ ∑ i : Fin 2, sobolevSeminorm m (fun x ↦ fderiv ℝ f x (e i)) := by
   unfold sobolevSeminorm
   set L : Fin 2 → F →L[ℝ] (R2 →L[ℝ] F) :=
-    fun i ↦ ContinuousLinearMap.smulRightL ℝ R2 F (EuclideanSpace.proj i)
+    fun i ↦ StrongDual.smulRightL ℝ R2 F (EuclideanSpace.proj i)
   set g : Fin 2 → R2 → F := fun i x ↦ fderiv ℝ f x (e i)
   have hfd : ContDiff ℝ ∞ (fderiv ℝ f) := (contDiff_infty_iff_fderiv.mp hf).2
   have hgi : ∀ i, ContDiff ℝ ∞ (g i) := fun i ↦ hfd.clm_apply contDiff_const

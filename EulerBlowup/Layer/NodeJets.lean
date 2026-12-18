@@ -51,7 +51,7 @@ private theorem displacedSiteJets_ring_bridge_aux (f : R2 → ℝ) (hf : ContDif
   refine hb.trans (mul_le_mul_of_nonneg_left ?_ (by positivity))
   have : Nonempty {w : List (Fin 2) // w.length = n} := ⟨⟨List.replicate n 0, by simp⟩⟩
   refine ciSup_le fun w ↦ ?_
-  exact h w.1 w.2
+  exact h w.val w.property
 
 /-- Mean value bound: the `n`-th derivative moves by at most `C |δ|` from 0 to `δ` when the
 `(n + 1)`-th derivative is bounded by `C` everywhere. -/

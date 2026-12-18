@@ -488,7 +488,7 @@ theorem pdeR_row13_growing
             (by linarith [hgauge.1, Real.add_one_le_exp (1 : ℝ)]) (by linarith)
       have h2 : T'.pl.N (k + 1) ^ (-1 : ℝ) = (Real.exp L)⁻¹ := by rw [Real.rpow_neg_one, hN]
       have h3 : 4 * L < Real.exp L := by
-        have h4 : Real.exp L = Real.exp (L / 2) ^ 2 := by rw [← Real.exp_nat_mul]; ring_nf
+        have h4 : Real.exp L = Real.exp (L / 2) ^ 2 := by rw [← exp_natCast_mul]; ring_nf
         have h5 : 1 + L / 2 ≤ Real.exp (L / 2) := by have := Real.add_one_le_exp (L / 2); linarith
         have h6 : (1 + L / 2) ^ 2 ≤ Real.exp (L / 2) ^ 2 := by gcongr
         nlinarith

@@ -229,7 +229,8 @@ private theorem memLp_sections {F : Type*} [NormedAddCommGroup F] (τ m : ℝ)
       (fun n ↦ ((hcont (u n) (hu n).1).aestronglyMeasurable)) (w t)
       (hcont t ht).aestronglyMeasurable hlim').trans ?_
     exact Filter.liminf_le_of_frequently_le (Frequently.of_forall hbound)
-  have hmem : MemLp (w t) 2 (volume : Measure R2) := lt_of_le_of_lt hle ENNReal.ofReal_lt_top
+  have hmem : MemLp (w t) 2 (volume : Measure R2) :=
+    (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).2 (lt_of_le_of_lt hle ENNReal.ofReal_lt_top)
   exact ⟨hmem, ENNReal.toReal_le_of_le_ofReal hm hle⟩
 
 /-- Each component of a velocity locally Lipschitz on the slab is locally Lipschitz in space at each

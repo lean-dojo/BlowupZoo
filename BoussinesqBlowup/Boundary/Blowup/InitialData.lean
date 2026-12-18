@@ -909,6 +909,235 @@ private theorem exists_axisCorrection_le :
         exact one_le_two
     _ = 256 * M * η := by ring
 
+/-- The jet terms of the partial derivatives of a smooth compactly supported function that
+vanishes beyond radius four, for the corrections of `exists_even_data`. -/
+private theorem exists_even_data_cutoff (ψ : ℝ^2 → ℝ) (hψ : ContDiff ℝ ∞ ψ)
+    (hψc : HasCompactSupport ψ) (hψs : ∀ x : ℝ^2, 4 < ‖x‖ → ψ x = 0) (j : Fin 2) :
+    ∃ B, 0 ≤ B ∧ ∀ x : ℝ^2, 1 ≤ ‖x‖ → jetWeight (1 / 2) x *
+      (|(∂[j] ψ) x| + ‖x‖ * ‖fderiv ℝ (fun y ↦ (∂[j] ψ) y) x‖) ≤ B := by
+  refine exists_jetTerm_le_of_cutoff (by norm_num) (contDiff_top_partialDeriv hψ)
+    (hψc.iteratedPartialDeriv [j]) fun x hx ↦ ?_
+  have hev : ψ =ᶠ[𝓝 x] fun _ ↦ 0 :=
+    Filter.mem_of_superset ((isOpen_lt continuous_const continuous_norm).mem_nhds hx)
+      fun y hy ↦ hψs y hy
+  change fderiv ℝ ψ x (EuclideanSpace.single j 1) = 0
+  rw [hev.fderiv_eq]
+  simp
+
+/-- The jet terms of the far-field tail `(1 - χ_R) F` in `exists_even_data`. -/
+private theorem exists_even_data_tail {F : ℝ^2 → ℝ} (hF : ContDiff ℝ 4 F) {α K R δ : ℝ}
+    (hα : α < 1 / 2) (hK0 : 0 ≤ K) (hR2 : 2 ≤ R)
+    (hK : ∀ R : ℝ, 1 ≤ R → ∀ j ≤ 2, ∀ x ∈ upperHalfPlane, R ≤ ‖x‖ →
+      ‖iteratedFDeriv ℝ j (fun y ↦ (1 - radialCutoff R y) * F y) x‖ ≤ K * ‖x‖ ^ (α - j))
+    (hRδ : 4 * (2 * K) * R ^ (1 / 2 + (α - 1)) ≤ δ / 2) (hδ : 0 < δ) (i : Fin 2) {x : ℝ^2}
+    (hx : x ∈ upperHalfPlane) :
+    jetWeight (1 / 2) x * (|(∂[i] (fun y ↦ (1 - radialCutoff R y) * F y)) x| +
+      ‖x‖ * ‖fderiv ℝ (fun y ↦ (∂[i] (fun y ↦ (1 - radialCutoff R y) * F y)) y) x‖) ≤
+        δ / 2 := by
+  have hR0 : 0 < R := by linarith
+  set T : ℝ^2 → ℝ := fun y ↦ (1 - radialCutoff R y) * F y with hT_def
+  have hT : ContDiff ℝ 4 T :=
+    (contDiff_const.sub ((radialCutoff_contDiff R).of_le (by simp))).mul hF
+  rcases le_or_gt R ‖x‖ with hxR | hxR
+  · have hv1 : ‖iteratedFDeriv ℝ 1 T x‖ ≤ K * ‖x‖ ^ (α - 1) := by
+      have := hK R (by linarith) 1 (by norm_num) x hx hxR
+      rwa [Nat.cast_one] at this
+    have hv2 : ‖iteratedFDeriv ℝ 2 T x‖ ≤ K * ‖x‖ ^ (α - 1 - 1) := by
+      have := hK R (by linarith) 2 le_rfl x hx hxR
+      rwa [show α - ((2 : ℕ) : ℝ) = α - 1 - 1 by push_cast; ring] at this
+    exact (jetTerm_partialDeriv_le_of_decay (by norm_num) (by linarith) hK0 (by linarith)
+      (hT.of_le (by norm_num)) hxR hv1 hv2 i).trans hRδ
+  · have hT0 : T =ᶠ[𝓝 x] fun _ ↦ 0 := by
+      filter_upwards [(isOpen_lt continuous_norm continuous_const).mem_nhds hxR] with z hz
+      simp only [hT_def, radialCutoff_eq_one hR0 hz.le, sub_self, zero_mul]
+    have hDT0 : (fun y ↦ (∂[i] T) y) =ᶠ[𝓝 x] fun _ ↦ 0 := by
+      filter_upwards [hT0.eventuallyEq_nhds] with z hz
+      change fderiv ℝ T z (EuclideanSpace.single i 1) = 0
+      rw [hz.fderiv_eq]
+      simp
+    rw [jetTerm_eq_zero_of_eventuallyEq hDT0]
+    positivity
+
+/-- The jet terms of the components of the gradient of the error of `exists_even_data` beyond the
+unit ball, from those of its pieces. -/
+private theorem exists_even_data_far {g a' ψ₁ ψ₂ T : ℝ^2 → ℝ} {d₁ d₂ η L B₁ B₂ e : ℝ}
+    (ha' : ContDiff ℝ 4 a') (hψ₁ : ContDiff ℝ ∞ ψ₁) (hψ₂ : ContDiff ℝ ∞ ψ₂)
+    (hT : ContDiff ℝ 4 T)
+    (hwg : ∀ w : List (Fin 2), w.length ≤ 4 → ∀ x, iteratedPartialDeriv w g x =
+      iteratedPartialDeriv w a' x + d₁ * iteratedPartialDeriv w ψ₁ x +
+        d₂ * iteratedPartialDeriv w ψ₂ x - iteratedPartialDeriv w T x)
+    (hη : 0 < η) (hL1 : 1 ≤ L)
+    (hwa' : ∀ w : List (Fin 2), w.length ≤ 4 → ∀ x, |iteratedPartialDeriv w a' x| ≤ η)
+    (hasupp : ∀ x : ℝ^2, L < ‖x‖ → a' x = 0) (hd₁η : |d₁| ≤ η) (hd₂η : |d₂| ≤ η) (i : Fin 2)
+    {x : ℝ^2} (hx1 : 1 ≤ ‖x‖)
+    (hP₁ : jetWeight (1 / 2) x * (|(∂[i] ψ₁) x| + ‖x‖ * ‖fderiv ℝ (fun y ↦ (∂[i] ψ₁) y) x‖) ≤ B₁)
+    (hP₂ : jetWeight (1 / 2) x * (|(∂[i] ψ₂) x| + ‖x‖ * ‖fderiv ℝ (fun y ↦ (∂[i] ψ₂) y) x‖) ≤ B₂)
+    (hT' : jetWeight (1 / 2) x * (|(∂[i] T) x| + ‖x‖ * ‖fderiv ℝ (fun y ↦ (∂[i] T) y) x‖) ≤ e) :
+    jetWeight (1 / 2) x * (|(∂[i] g) x| + ‖x‖ * ‖fderiv ℝ (fun y ↦ (∂[i] g) y) x‖) ≤
+      2 * L ^ (1 / 2 : ℝ) * (1 + 2 * L) * η + η * B₁ + η * B₂ + e := by
+  have hd1 : ∀ g : ℝ^2 → ℝ, ContDiff ℝ 1 g → ∀ x, DifferentiableAt ℝ g x :=
+    fun g hg x ↦ (hg.differentiable (by norm_num)) x
+  have hgi : (fun y ↦ (∂[i] g) y) = fun y ↦ (∂[i] a') y + d₁ * (∂[i] ψ₁) y +
+      d₂ * (∂[i] ψ₂) y - (∂[i] T) y := by
+    funext y
+    exact hwg [i] (by simp) y
+  have hgix : (∂[i] g) x = (∂[i] a') x + d₁ * (∂[i] ψ₁) x + d₂ * (∂[i] ψ₂) x - (∂[i] T) x :=
+    congrFun hgi x
+  rw [hgix, hgi]
+  have hda : ∀ k : Fin 2, ContDiff ℝ 1 (fun y ↦ (∂[k] a') y) := fun k ↦ ha'.partialDeriv k
+  have hdT : ∀ k : Fin 2, ContDiff ℝ 1 (fun y ↦ (∂[k] T) y) := fun k ↦ hT.partialDeriv k
+  have ha'' : jetWeight (1 / 2) x * (|(∂[i] a') x| + ‖x‖ * ‖fderiv ℝ (fun y ↦ (∂[i] a') y) x‖)
+      ≤ 2 * L ^ (1 / 2 : ℝ) * (1 + 2 * L) * η := by
+    have hs : ∀ y : ℝ^2, L < ‖y‖ → (∂[i] a') y = 0 := by
+      intro y hy
+      have hev : a' =ᶠ[𝓝 y] fun _ ↦ 0 :=
+        Filter.mem_of_superset ((isOpen_lt continuous_const continuous_norm).mem_nhds hy)
+          fun z hz ↦ hasupp z hz
+      change fderiv ℝ a' y (EuclideanSpace.single i 1) = 0
+      rw [hev.fderiv_eq]
+      simp
+    exact jetTerm_le_of_support (b := 1 / 2) (by norm_num) (a := fun y ↦ (∂[i] a') y) hη.le
+      hL1 (fun y ↦ hwa' [i] (by simp) y) (fun k y ↦ hwa' [k, i] (by simp) y) hs hx1
+  exact jetTerm_le_of_pieces (hd1 _ (hda i) x)
+    (hd1 _ ((contDiff_top_partialDeriv hψ₁).of_le (by simp)) x)
+    (hd1 _ ((contDiff_top_partialDeriv hψ₂).of_le (by simp)) x) (hd1 _ (hdT i) x)
+    ha'' hP₁ hP₂ hT' hd₁η hd₂η
+
+/-- The two components of the gradient of the error of `exists_even_data` are small jets, from
+the parity of the error, its jets at the origin, its fourth derivatives near the origin and the
+jet terms beyond the unit ball. -/
+private theorem exists_even_data_jets {g : ℝ^2 → ℝ} (hg : ContDiff ℝ 4 g)
+    (hgeven : IsEvenUnderCoordinateReflection 0 g) (hgaxis : VanishesOnCoordinateHyperplane 0 g)
+    {η e' : ℝ} (hη : 0 ≤ η) (he' : 0 ≤ e')
+    (h00 : iteratedPartialDeriv [0, 0] g 0 = 0) (h010 : iteratedPartialDeriv [0, 1, 0] g 0 = 0)
+    (h4 : ∀ (i k l j : Fin 2) (y : ℝ^2), ‖y‖ ≤ 1 → |iteratedPartialDeriv [i, k, l, j] g y| ≤ η)
+    (hfar : ∀ i : Fin 2, ∀ x ∈ upperHalfPlane, 1 ≤ ‖x‖ →
+      jetWeight (1 / 2) x * (|(∂[i] g) x| + ‖x‖ * ‖fderiv ℝ (fun y ↦ (∂[i] g) y) x‖) ≤ e') :
+    IsSmallJet (1 / 2) (32 * η + e') (fun x ↦ (∂[0] g) x) ∧
+      IsSmallJet (1 / 2) (32 * η + e') (fun x ↦ (∂[1] g) x) := by
+  have hd1 : ∀ g : ℝ^2 → ℝ, ContDiff ℝ 1 g → ∀ x, DifferentiableAt ℝ g x :=
+    fun g hg x ↦ (hg.differentiable (by norm_num)) x
+  -- parity of the derivatives
+  have hg1 : ContDiff ℝ 1 g := hg.of_le (by norm_num)
+  have hg2 : ContDiff ℝ 2 g := hg.of_le (by norm_num)
+  have hgD (i : Fin 2) : ContDiff ℝ 3 (fun x ↦ (∂[i] g) x) := hg.partialDeriv i
+  have hgDD (i k : Fin 2) : ContDiff ℝ 2 (fun x ↦ (∂[i] (fun y ↦ (∂[k] g) y)) x) :=
+    (hgD k).partialDeriv i
+  have hgDDD (i k l : Fin 2) :
+      ContDiff ℝ 1 (fun x ↦ (∂[i] (fun y ↦ (∂[k] (fun z ↦ (∂[l] g) z)) y)) x) :=
+    (hgDD k l).partialDeriv i
+  have o0 := hgeven.partialDeriv_same hg1
+  have e1 := hgeven.partialDeriv_of_ne (j := 1) (by decide) hg1
+  have e00 := o0.partialDeriv_same ((hgD 0).of_le (by norm_num))
+  have o000 := e00.partialDeriv_same ((hgDD 0 0).of_le (by norm_num))
+  have o10 := o0.partialDeriv_of_ne (j := 1) (by decide) ((hgD 0).of_le (by norm_num))
+  have o110 := o10.partialDeriv_of_ne (j := 1) (by decide) ((hgDD 1 0).of_le (by norm_num))
+  have o01 := e1.partialDeriv_same ((hgD 1).of_le (by norm_num))
+  have e11 := e1.partialDeriv_of_ne (j := 1) (by decide) ((hgD 1).of_le (by norm_num))
+  have o011 := e11.partialDeriv_same ((hgDD 1 1).of_le (by norm_num))
+  have o101 := o01.partialDeriv_of_ne (j := 1) (by decide) ((hgDD 0 1).of_le (by norm_num))
+  have v1 : VanishesOnCoordinateHyperplane 0 (fun x ↦ (∂[1] g) x) := fun x hx ↦
+    hgaxis.partialDeriv_eq_zero_of_ne (j := 1) (by decide) hx (hd1 g hg1 x)
+  have v11 : VanishesOnCoordinateHyperplane 0 (fun x ↦ (∂[1] (fun y ↦ (∂[1] g) y)) x) :=
+    fun x hx ↦ v1.partialDeriv_eq_zero_of_ne (j := 1) (by decide) hx
+      (hd1 _ ((hgD 1).of_le (by norm_num)) x)
+  have v111 : VanishesOnCoordinateHyperplane 0
+      (fun x ↦ (∂[1] (fun y ↦ (∂[1] (fun z ↦ (∂[1] g) z)) y)) x) :=
+    fun x hx ↦ v11.partialDeriv_eq_zero_of_ne (j := 1) (by decide) hx
+      (hd1 _ ((hgDD 1 1).of_le (by norm_num)) x)
+  have hz : (0 : ℝ^2) ∈ coordinateHyperplane 0 := by simp [coordinateHyperplane]
+  -- the comparison words
+  have hcomm100 : (∂[1] (fun y ↦ (∂[0] (fun z ↦ (∂[0] g) z)) y)) 0 = 0 := by
+    rw [partialDeriv_partialDeriv_comm 1 0 ((hgD 0).of_le (by norm_num)) 0]
+    exact h010
+  have hcomm001 : (∂[0] (fun y ↦ (∂[0] (fun z ↦ (∂[1] g) z)) y)) 0 = 0 := by
+    rw [partialDeriv_partialDeriv_comm_of_contDiff 0 1 hg2]
+    exact h010
+  have hjet0 := isSmallJet_of_jets (b := 1 / 2) (e := η) (e' := e')
+    (by norm_num) hη he' (hgD 0)
+    (fun x hx0 _ ↦ o0.vanishesOnCoordinateHyperplane hx0) (odd_apply_zero o0)
+    (fun i ↦ by
+      fin_cases i
+      · exact h00
+      · exact odd_apply_zero o10)
+    (fun i k ↦ by
+      fin_cases i <;> fin_cases k
+      · exact odd_apply_zero o000
+      · exact h010
+      · exact hcomm100
+      · exact odd_apply_zero o110)
+    (fun i k l y _ hy ↦ by
+      change |iteratedPartialDeriv [i, k, l, 0] g y| ≤ η
+      exact h4 i k l 0 y hy)
+    (hfar 0)
+  have hjet1 := isSmallJet_of_jets (b := 1 / 2) (e := η) (e' := e')
+    (by norm_num) hη he' (hgD 1)
+    (fun x hx0 _ ↦ v1 hx0) (v1 hz)
+    (fun i ↦ by
+      fin_cases i
+      · exact odd_apply_zero o01
+      · exact v11 hz)
+    (fun i k ↦ by
+      fin_cases i <;> fin_cases k
+      · exact hcomm001
+      · exact odd_apply_zero o011
+      · exact odd_apply_zero o101
+      · exact v111 hz)
+    (fun i k l y _ hy ↦ by
+      change |iteratedPartialDeriv [i, k, l, 1] g y| ≤ η
+      exact h4 i k l 1 y hy)
+    (hfar 1)
+  exact ⟨hjet0, hjet1⟩
+
+/-- A radius of the truncation in `exists_even_data`. -/
+private theorem exists_even_data_radius {K α δ : ℝ} (hα : α < 1 / 2) (hδ : 0 < δ) :
+    ∃ R : ℝ, 2 ≤ R ∧ 4 * (2 * K) * R ^ (1 / 2 + (α - 1)) ≤ δ / 2 := by
+  have ht : Tendsto (fun R : ℝ ↦ 4 * (2 * K) * R ^ (1 / 2 + (α - 1))) atTop (𝓝 0) := by
+    simpa using (tendsto_rpow_neg_atTop (y := -(1 / 2 + (α - 1))) (by linarith)).const_mul
+      (4 * (2 * K))
+  obtain ⟨R, hR⟩ := ((ht.eventually (eventually_le_nhds (by linarith : (0 : ℝ) < δ / 2))).and
+    (eventually_ge_atTop 2)).exists
+  exact ⟨R, hR.2, hR.1⟩
+
+/-- The cutoff in the horizontal coordinate of `exists_even_data` is even. -/
+private theorem exists_even_data_cutoff_reflection (x : ℝ^2) :
+    radialCutoff 1 (horizontalProj (coordinateReflection 0 x)) =
+      radialCutoff 1 (horizontalProj x) := by
+  have : horizontalProj (coordinateReflection 0 x) =
+      coordinateReflection 0 (horizontalProj x) := by
+    ext i
+    fin_cases i <;> simp [horizontalProj_apply, coordinateReflection_apply_same]
+  simp only [this, radialCutoff_even 1 0 _]
+
+/-- The error of `exists_even_data` after the axis correction vanishes beyond `2R + 4`. -/
+private theorem exists_even_data_supp {S G : ℝ^2 → ℝ} {R : ℝ}
+    (hSsupp : ∀ x : ℝ^2, 2 * R + 2 < ‖x‖ → S x = 0) (hGsupp : ∀ x : ℝ^2, 2 * R < ‖x‖ → G x = 0)
+    {x : ℝ^2} (hx : 2 * R + 2 + 2 < ‖x‖) :
+    S x - G x - (S (verticalProj x) - G (verticalProj x)) * radialCutoff 1 (horizontalProj x) =
+      0 := by
+  have hsplit : ‖x‖ ≤ |x 1| + |x 0| := by
+    have hx' : x = verticalProj x + horizontalProj x := by
+      ext i
+      fin_cases i <;> simp [verticalProj_apply, horizontalProj_apply]
+    calc ‖x‖ = ‖verticalProj x + horizontalProj x‖ := by rw [← hx']
+      _ ≤ ‖verticalProj x‖ + ‖horizontalProj x‖ := norm_add_le _ _
+      _ = |x 1| + |x 0| := by
+        rw [verticalProj_apply, horizontalProj_apply, PiLp.norm_single,
+          PiLp.norm_single, Real.norm_eq_abs, Real.norm_eq_abs]
+  have hax : S x - G x = 0 := by rw [hSsupp x (by linarith), hGsupp x (by linarith), sub_self]
+  have hAx : (S (verticalProj x) - G (verticalProj x)) * radialCutoff 1 (horizontalProj x) =
+      0 := by
+    rcases le_or_gt |x 0| 2 with h0 | h0
+    · have h1 : 2 * R + 2 < ‖verticalProj x‖ := by
+        rw [verticalProj_apply, PiLp.norm_single, Real.norm_eq_abs]
+        linarith
+      rw [hSsupp _ h1, hGsupp _ (by linarith), sub_self, zero_mul]
+    · have h1 : 2 * 1 < ‖horizontalProj x‖ := by
+        rw [horizontalProj_apply, PiLp.norm_single, Real.norm_eq_abs]
+        linarith
+      rw [radialCutoff_eq_zero_of_le_norm one_pos h1.le, mul_zero]
+  rw [hax, hAx, sub_self]
+
 /-- **Smooth even data with small temperature jets.** Let `F` be `C⁴`, even in `x₁` and zero on
 the vertical axis, with `‖DⁱF‖ ≤ C (1 + |x|)^{α - i}`, `i ≤ 2`, on the upper half-plane and
 `α < 1/2`. For every `δ > 0` there is a smooth compactly supported `θ₀`, even in `x₁` and zero
@@ -928,18 +1157,10 @@ theorem exists_even_data {F : ℝ^2 → ℝ} (hF : ContDiff ℝ 4 F)
       IsSmallJet (1 / 2) δ (fun x ↦ (∂[0] (fun z ↦ θ₀ z - F z)) x) ∧
       IsSmallJet (1 / 2) δ (fun x ↦ (∂[1] (fun z ↦ θ₀ z - F z)) x) ∧
       (∂[0] (fun y ↦ (∂[1] (fun w ↦ (∂[0] (fun z ↦ θ₀ z - F z)) w)) y)) 0 = 0 := by
-  have hd1 : ∀ g : ℝ^2 → ℝ, ContDiff ℝ 1 g → ∀ x, DifferentiableAt ℝ g x :=
-    fun g hg x ↦ (hg.differentiable (by norm_num)) x
   -- the radius of the truncation
   obtain ⟨K, hK0, hK⟩ := exists_norm_iteratedFDeriv_tail_le (k := 2) (hF.of_le (by norm_num))
     hC (by linarith) hdec
-  obtain ⟨R, hR2, hRδ⟩ : ∃ R : ℝ, 2 ≤ R ∧ 4 * (2 * K) * R ^ (1 / 2 + (α - 1)) ≤ δ / 2 := by
-    have ht : Tendsto (fun R : ℝ ↦ 4 * (2 * K) * R ^ (1 / 2 + (α - 1))) atTop (𝓝 0) := by
-      simpa using (tendsto_rpow_neg_atTop (y := -(1 / 2 + (α - 1))) (by linarith)).const_mul
-        (4 * (2 * K))
-    obtain ⟨R, hR⟩ := ((ht.eventually (eventually_le_nhds (by linarith : (0 : ℝ) < δ / 2))).and
-      (eventually_ge_atTop 2)).exists
-    exact ⟨R, hR.2, hR.1⟩
+  obtain ⟨R, hR2, hRδ⟩ := exists_even_data_radius (K := K) hα hδ
   have hR0 : 0 < R := by linarith
   -- the truncated profile
   set G : ℝ^2 → ℝ := fun x ↦ radialCutoff R x * F x with hG_def
@@ -974,21 +1195,8 @@ theorem exists_even_data {F : ℝ^2 → ℝ} (hF : ContDiff ℝ 4 F)
     simp only [hψ₂_def, radialCutoff_even 2 0 x, hQ₂even x]
   have hψ₁axis : ∀ x : ℝ^2, x 0 = 0 → ψ₁ x = 0 := fun x hx ↦ by simp [hψ₁_def, hQ₁, hx]
   have hψ₂axis : ∀ x : ℝ^2, x 0 = 0 → ψ₂ x = 0 := fun x hx ↦ by simp [hψ₂_def, hQ₂, hx]
-  -- the derivatives of the corrections vanish outside radius four
-  have hDψ (ψ : ℝ^2 → ℝ) (hψ : ContDiff ℝ ∞ ψ) (hψc : HasCompactSupport ψ)
-      (hψs : ∀ x : ℝ^2, 4 < ‖x‖ → ψ x = 0) (j : Fin 2) :
-      ∃ B, 0 ≤ B ∧ ∀ x : ℝ^2, 1 ≤ ‖x‖ → jetWeight (1 / 2) x *
-        (|(∂[j] ψ) x| + ‖x‖ * ‖fderiv ℝ (fun y ↦ (∂[j] ψ) y) x‖) ≤ B := by
-    refine exists_jetTerm_le_of_cutoff (by norm_num) (contDiff_top_partialDeriv hψ)
-      (hψc.iteratedPartialDeriv [j]) fun x hx ↦ ?_
-    have hev : ψ =ᶠ[𝓝 x] fun _ ↦ 0 :=
-      Filter.mem_of_superset ((isOpen_lt continuous_const continuous_norm).mem_nhds hx)
-        fun y hy ↦ hψs y hy
-    change fderiv ℝ ψ x (EuclideanSpace.single j 1) = 0
-    rw [hev.fderiv_eq]
-    simp
-  choose Bψ₁ hBψ₁0 hBψ₁ using hDψ ψ₁ hψ₁ hψ₁c hψ₁s
-  choose Bψ₂ hBψ₂0 hBψ₂ using hDψ ψ₂ hψ₂ hψ₂c hψ₂s
+  choose Bψ₁ hBψ₁0 hBψ₁ using exists_even_data_cutoff ψ₁ hψ₁ hψ₁c hψ₁s
+  choose Bψ₂ hBψ₂0 hBψ₂ using exists_even_data_cutoff ψ₂ hψ₂ hψ₂c hψ₂s
   set B : ℝ := ∑ j, Bψ₁ j + ∑ j, Bψ₂ j with hB
   have hB0 : 0 ≤ B :=
     add_nonneg (Finset.sum_nonneg fun j _ ↦ hBψ₁0 j) (Finset.sum_nonneg fun j _ ↦ hBψ₂0 j)
@@ -1046,34 +1254,9 @@ theorem exists_even_data {F : ℝ^2 → ℝ} (hF : ContDiff ℝ 4 F)
     rw [ha'_def, iteratedPartialDeriv_sub ha hA w hw x, ← hη₀η]
     have h1 := hwa w hw x
     have h2 := hwA w hw x
-    calc |iteratedPartialDeriv w a x - iteratedPartialDeriv w A x|
-        ≤ |iteratedPartialDeriv w a x| + |iteratedPartialDeriv w A x| := abs_sub _ _
-      _ ≤ η₀ + M * η₀ := add_le_add h1 h2
-      _ = (1 + M) * η₀ := by ring
-  have hasupp : ∀ x : ℝ^2, L < ‖x‖ → a' x = 0 := by
-    intro x hx
-    have hsplit : ‖x‖ ≤ |x 1| + |x 0| := by
-      have hx' : x = verticalProj x + horizontalProj x := by
-        ext i
-        fin_cases i <;> simp [verticalProj_apply, horizontalProj_apply]
-      calc ‖x‖ = ‖verticalProj x + horizontalProj x‖ := by rw [← hx']
-        _ ≤ ‖verticalProj x‖ + ‖horizontalProj x‖ := norm_add_le _ _
-        _ = |x 1| + |x 0| := by
-          rw [verticalProj_apply, horizontalProj_apply, PiLp.norm_single,
-            PiLp.norm_single, Real.norm_eq_abs, Real.norm_eq_abs]
-    have hax : a x = 0 := by
-      simp only [ha_def, hSsupp x (by linarith), hGsupp x (by linarith), sub_self]
-    have hAx : A x = 0 := by
-      rcases le_or_gt |x 0| 2 with h0 | h0
-      · have h1 : 2 * R + 2 < ‖verticalProj x‖ := by
-          rw [verticalProj_apply, PiLp.norm_single, Real.norm_eq_abs]
-          linarith
-        simp only [hA_def, ha_def, hSsupp _ h1, hGsupp _ (by linarith), sub_self, zero_mul]
-      · have h1 : 2 * 1 < ‖horizontalProj x‖ := by
-          rw [horizontalProj_apply, PiLp.norm_single, Real.norm_eq_abs]
-          linarith
-        simp only [hA_def, hβ_def, radialCutoff_eq_zero_of_le_norm one_pos h1.le, mul_zero]
-    simp only [ha'_def, hax, hAx, sub_self]
+    linarith [abs_sub (iteratedPartialDeriv w a x) (iteratedPartialDeriv w A x)]
+  have hasupp : ∀ x : ℝ^2, L < ‖x‖ → a' x = 0 := fun x hx ↦
+    exists_even_data_supp hSsupp hGsupp hx
   set d₁ : ℝ := -iteratedPartialDeriv [0, 0] a' 0 with hd₁
   set d₂ : ℝ := -iteratedPartialDeriv [0, 1, 0] a' 0 with hd₂
   have hd₁η : |d₁| ≤ η := by rw [hd₁, abs_neg]; exact hwa' [0, 0] (by simp) 0
@@ -1084,12 +1267,8 @@ theorem exists_even_data {F : ℝ^2 → ℝ} (hF : ContDiff ℝ 4 F)
   have hθ₀ : ContDiff ℝ ∞ θ₀ :=
     ((hS.sub ((hS.comp verticalProj.contDiff).mul hβ)).add (contDiff_const.mul hψ₁)).add
       (contDiff_const.mul hψ₂)
-  have hβeven : ∀ x : ℝ^2, β (coordinateReflection 0 x) = β x := fun x ↦ by
-    have : horizontalProj (coordinateReflection 0 x) =
-        coordinateReflection 0 (horizontalProj x) := by
-      ext i
-      fin_cases i <;> simp [horizontalProj_apply, coordinateReflection_apply_same]
-    simp only [hβ_def, this, radialCutoff_even 1 0 _]
+  have hβeven : ∀ x : ℝ^2, β (coordinateReflection 0 x) = β x :=
+    exists_even_data_cutoff_reflection
   have hθ₀even : IsEvenUnderCoordinateReflection 0 θ₀ := fun x ↦ by
     simp only [hθ₀_def, hSeven x, verticalProj_coordinateReflection x, hβeven x, hψ₁even x,
       hψ₂even x]
@@ -1152,138 +1331,26 @@ theorem exists_even_data {F : ℝ^2 → ℝ} (hF : ContDiff ℝ 4 F)
   have h010 : iteratedPartialDeriv [0, 1, 0] g 0 = 0 := by
     rw [hnear 0 (by simp) [0, 1, 0] (by simp), q₃, q₄, hd₂]
     ring
-  -- parity of the derivatives
-  have hg1 : ContDiff ℝ 1 g := hg.of_le (by norm_num)
-  have hg2 : ContDiff ℝ 2 g := hg.of_le (by norm_num)
-  have hgD (i : Fin 2) : ContDiff ℝ 3 (fun x ↦ (∂[i] g) x) := hg.partialDeriv i
-  have hgDD (i k : Fin 2) : ContDiff ℝ 2 (fun x ↦ (∂[i] (fun y ↦ (∂[k] g) y)) x) :=
-    (hgD k).partialDeriv i
-  have hgDDD (i k l : Fin 2) :
-      ContDiff ℝ 1 (fun x ↦ (∂[i] (fun y ↦ (∂[k] (fun z ↦ (∂[l] g) z)) y)) x) :=
-    (hgDD k l).partialDeriv i
-  have o0 := hgeven.partialDeriv_same hg1
-  have e1 := hgeven.partialDeriv_of_ne (j := 1) (by decide) hg1
-  have e00 := o0.partialDeriv_same ((hgD 0).of_le (by norm_num))
-  have o000 := e00.partialDeriv_same ((hgDD 0 0).of_le (by norm_num))
-  have o10 := o0.partialDeriv_of_ne (j := 1) (by decide) ((hgD 0).of_le (by norm_num))
-  have o110 := o10.partialDeriv_of_ne (j := 1) (by decide) ((hgDD 1 0).of_le (by norm_num))
-  have o01 := e1.partialDeriv_same ((hgD 1).of_le (by norm_num))
-  have e11 := e1.partialDeriv_of_ne (j := 1) (by decide) ((hgD 1).of_le (by norm_num))
-  have o011 := e11.partialDeriv_same ((hgDD 1 1).of_le (by norm_num))
-  have o101 := o01.partialDeriv_of_ne (j := 1) (by decide) ((hgDD 0 1).of_le (by norm_num))
-  have v1 : VanishesOnCoordinateHyperplane 0 (fun x ↦ (∂[1] g) x) := fun x hx ↦
-    hgaxis.partialDeriv_eq_zero_of_ne (j := 1) (by decide) hx (hd1 g hg1 x)
-  have v11 : VanishesOnCoordinateHyperplane 0 (fun x ↦ (∂[1] (fun y ↦ (∂[1] g) y)) x) :=
-    fun x hx ↦ v1.partialDeriv_eq_zero_of_ne (j := 1) (by decide) hx
-      (hd1 _ ((hgD 1).of_le (by norm_num)) x)
-  have v111 : VanishesOnCoordinateHyperplane 0
-      (fun x ↦ (∂[1] (fun y ↦ (∂[1] (fun z ↦ (∂[1] g) z)) y)) x) :=
-    fun x hx ↦ v11.partialDeriv_eq_zero_of_ne (j := 1) (by decide) hx
-      (hd1 _ ((hgDD 1 1).of_le (by norm_num)) x)
-  have hz : (0 : ℝ^2) ∈ coordinateHyperplane 0 := by simp [coordinateHyperplane]
-  -- the comparison words
-  have hcomm100 : (∂[1] (fun y ↦ (∂[0] (fun z ↦ (∂[0] g) z)) y)) 0 = 0 := by
-    rw [partialDeriv_partialDeriv_comm 1 0 ((hgD 0).of_le (by norm_num)) 0]
-    exact h010
-  have hcomm001 : (∂[0] (fun y ↦ (∂[0] (fun z ↦ (∂[1] g) z)) y)) 0 = 0 := by
-    rw [partialDeriv_partialDeriv_comm_of_contDiff 0 1 hg2]
-    exact h010
   -- the jet terms of the components
   have hfar (i : Fin 2) : ∀ x ∈ upperHalfPlane, 1 ≤ ‖x‖ →
       jetWeight (1 / 2) x * (|(∂[i] g) x| + ‖x‖ * ‖fderiv ℝ (fun y ↦ (∂[i] g) y) x‖) ≤
         K₁ * η + η * B + δ / 2 := by
     intro x hx hx1
-    have hgi : (fun y ↦ (∂[i] g) y) = fun y ↦ (∂[i] a') y + d₁ * (∂[i] ψ₁) y +
-        d₂ * (∂[i] ψ₂) y - (∂[i] T) y := by
-      funext y
-      exact hwg [i] (by simp) y
-    have hgix : (∂[i] g) x = (∂[i] a') x + d₁ * (∂[i] ψ₁) x + d₂ * (∂[i] ψ₂) x - (∂[i] T) x :=
-      congrFun hgi x
-    rw [hgix, hgi]
-    have hda : ∀ k : Fin 2, ContDiff ℝ 1 (fun y ↦ (∂[k] a') y) := fun k ↦ ha'.partialDeriv k
-    have hdT : ∀ k : Fin 2, ContDiff ℝ 1 (fun y ↦ (∂[k] T) y) := fun k ↦ hT.partialDeriv k
-    have ha'' : jetWeight (1 / 2) x * (|(∂[i] a') x| + ‖x‖ * ‖fderiv ℝ (fun y ↦ (∂[i] a') y) x‖)
-        ≤ K₁ * η := by
-      have hs : ∀ y : ℝ^2, L < ‖y‖ → (∂[i] a') y = 0 := by
-        intro y hy
-        have hev : a' =ᶠ[𝓝 y] fun _ ↦ 0 :=
-          Filter.mem_of_superset ((isOpen_lt continuous_const continuous_norm).mem_nhds hy)
-            fun z hz ↦ hasupp z hz
-        change fderiv ℝ a' y (EuclideanSpace.single i 1) = 0
-        rw [hev.fderiv_eq]
-        simp
-      have := jetTerm_le_of_support (b := 1 / 2) (by norm_num) (a := fun y ↦ (∂[i] a') y) hη.le
-        hL1 (fun y ↦ hwa' [i] (by simp) y) (fun k y ↦ hwa' [k, i] (by simp) y) hs hx1
-      rwa [hK₁]
-    have hT' : jetWeight (1 / 2) x * (|(∂[i] T) x| + ‖x‖ * ‖fderiv ℝ (fun y ↦ (∂[i] T) y) x‖) ≤
-        δ / 2 := by
-      rcases le_or_gt R ‖x‖ with hxR | hxR
-      · have hv1 : ‖iteratedFDeriv ℝ 1 T x‖ ≤ K * ‖x‖ ^ (α - 1) := by
-          have := hK R (by linarith) 1 (by norm_num) x hx hxR
-          rwa [Nat.cast_one] at this
-        have hv2 : ‖iteratedFDeriv ℝ 2 T x‖ ≤ K * ‖x‖ ^ (α - 1 - 1) := by
-          have := hK R (by linarith) 2 le_rfl x hx hxR
-          rwa [show α - ((2 : ℕ) : ℝ) = α - 1 - 1 by push_cast; ring] at this
-        exact (jetTerm_partialDeriv_le_of_decay (by norm_num) (by linarith) hK0 (by linarith)
-          (hT.of_le (by norm_num)) hxR hv1 hv2 i).trans hRδ
-      · have hT0 : T =ᶠ[𝓝 x] fun _ ↦ 0 := by
-          filter_upwards [(isOpen_lt continuous_norm continuous_const).mem_nhds hxR] with z hz
-          simp only [hT_def, radialCutoff_eq_one hR0 hz.le, sub_self, zero_mul]
-        have hDT0 : (fun y ↦ (∂[i] T) y) =ᶠ[𝓝 x] fun _ ↦ 0 := by
-          filter_upwards [hT0.eventuallyEq_nhds] with z hz
-          change fderiv ℝ T z (EuclideanSpace.single i 1) = 0
-          rw [hz.fderiv_eq]
-          simp
-        rw [jetTerm_eq_zero_of_eventuallyEq hDT0]
-        positivity
     have hP₁ := (hBψ₁ i x hx1).trans (Finset.single_le_sum (fun j _ ↦ hBψ₁0 j)
       (Finset.mem_univ i))
     have hP₂ := (hBψ₂ i x hx1).trans (Finset.single_le_sum (fun j _ ↦ hBψ₂0 j)
       (Finset.mem_univ i))
-    refine (jetTerm_le_of_pieces (hd1 _ (hda i) x)
-      (hd1 _ ((contDiff_top_partialDeriv hψ₁).of_le (by simp)) x)
-      (hd1 _ ((contDiff_top_partialDeriv hψ₂).of_le (by simp)) x) (hd1 _ (hdT i) x)
-      ha'' hP₁ hP₂ hT' hd₁η hd₂η).trans (le_of_eq ?_)
-    rw [hB]
+    refine (exists_even_data_far ha' hψ₁ hψ₂ hT hwg hη hL1 hwa' hasupp hd₁η hd₂η i hx1 hP₁ hP₂
+      (exists_even_data_tail hF hα hK0 hR2 hK hRδ hδ i hx)).trans (le_of_eq ?_)
+    rw [hB, hK₁]
     ring
   -- the components are small jets
   have hsum : 32 * η + (K₁ * η + η * B + δ / 2) = δ := by linarith
-  have hjet0 := isSmallJet_of_jets (b := 1 / 2) (e := η) (e' := K₁ * η + η * B + δ / 2)
-    (by norm_num) hη.le (by positivity) (hgD 0)
-    (fun x hx0 _ ↦ o0.vanishesOnCoordinateHyperplane hx0) (odd_apply_zero o0)
-    (fun i ↦ by
-      fin_cases i
-      · exact h00
-      · exact odd_apply_zero o10)
-    (fun i k ↦ by
-      fin_cases i <;> fin_cases k
-      · exact odd_apply_zero o000
-      · exact h010
-      · exact hcomm100
-      · exact odd_apply_zero o110)
-    (fun i k l y _ hy ↦ by
-      change |iteratedPartialDeriv [i, k, l, 0] g y| ≤ η
+  obtain ⟨hjet0, hjet1⟩ := exists_even_data_jets hg hgeven hgaxis hη.le (by positivity) h00 h010
+    (fun i k l j y hy ↦ by
       rw [hnear y (by linarith) _ (by simp), q₅, q₆, mul_zero, mul_zero, add_zero, add_zero]
       exact hwa' _ (by simp) y)
-    (hfar 0)
-  have hjet1 := isSmallJet_of_jets (b := 1 / 2) (e := η) (e' := K₁ * η + η * B + δ / 2)
-    (by norm_num) hη.le (by positivity) (hgD 1)
-    (fun x hx0 _ ↦ v1 hx0) (v1 hz)
-    (fun i ↦ by
-      fin_cases i
-      · exact odd_apply_zero o01
-      · exact v11 hz)
-    (fun i k ↦ by
-      fin_cases i <;> fin_cases k
-      · exact hcomm001
-      · exact odd_apply_zero o011
-      · exact odd_apply_zero o101
-      · exact v111 hz)
-    (fun i k l y _ hy ↦ by
-      change |iteratedPartialDeriv [i, k, l, 1] g y| ≤ η
-      rw [hnear y (by linarith) _ (by simp), q₅, q₆, mul_zero, mul_zero, add_zero, add_zero]
-      exact hwa' _ (by simp) y)
-    (hfar 1)
+    hfar
   rw [hsum] at hjet0 hjet1
   exact ⟨θ₀, hθ₀, hθ₀c, hθ₀even, hθ₀axis, hjet0, hjet1, h010⟩
 

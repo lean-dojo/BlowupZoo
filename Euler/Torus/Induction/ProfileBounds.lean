@@ -246,15 +246,9 @@ theorem exists_inductiveProfileBounds :
   have hDpos : 0 < D := zero_lt_one.trans_le hD
   have hL : 1 ≤ L := one_le_pow₀ hD
   -- the exponents of `D` that occur are at most `2 * a + b₀`
-  have hSquareExp : (15 + a) * 2 ≤ 2 * a + b₀ := by
-    change (15 + a) * 2 ≤ 2 * a + (pM + 32)
-    omega
-  have hMeanExp : pM + 2 + 2 * a ≤ 2 * a + b₀ := by
-    change pM + 2 + 2 * a ≤ 2 * a + (pM + 32)
-    omega
-  have hOscExp : 20 ≤ 2 * a + b₀ := by
-    change 20 ≤ 2 * a + (pM + 32)
-    omega
+  have hSquareExp : (15 + a) * 2 ≤ 2 * a + b₀ := by dsimp [b₀]; omega
+  have hMeanExp : pM + 2 + 2 * a ≤ 2 * a + b₀ := by dsimp [b₀]; omega
+  have hOscExp : 20 ≤ 2 * a + b₀ := by dsimp [b₀]; omega
   -- every constant of an order `r ≤ H` is at most `K H`
   have hH (r : ℕ) (hr : r ≤ H) :
       CT r ≤ K H ∧ CM r ≤ K H ∧ CR r ≤ K H ∧ stageSourceCoefficientCost CC r ≤ K H ∧
@@ -262,15 +256,10 @@ theorem exists_inductiveProfileBounds :
     have ht : orderCost r ≤ K H :=
       (Finset.single_le_sum (fun i _ => hOrderCost i) (Finset.mem_range.mpr (Nat.lt_succ_of_le hr))).trans
         (le_add_of_nonneg_left zero_le_one)
-    have h₁ := hCT r
-    have h₂ := hCM r
-    have h₃ := hCR r
-    have h₄ := stageSourceCoefficientCost_nonneg CC hCC r
-    have h₅ := hCompletionCost r
-    have h₆ := hRelayCost r
-    have h₇ := hSeedCost r
+    have := hCT r; have := hCM r; have := hCR r; have := stageSourceCoefficientCost_nonneg CC hCC r
+    have := hCompletionCost r; have := hRelayCost r; have := hSeedCost r
     dsimp only [orderCost] at ht
-    exact ⟨by linarith, by linarith, by linarith, by linarith, by linarith, by linarith, by linarith⟩
+    refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> linarith
   -- the coefficient bounds of the parent at the radius `ℓ`, for the carrier of the wave
   have ht₀T : t₀ ∈ Icc 0 T := ⟨ht₀, htT.le⟩
   have hCarrier : ‖labelWaveVector parent.flow 0 0 k t₀‖ = freq := by

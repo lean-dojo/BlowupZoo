@@ -34,6 +34,70 @@ namespace Layer
 
 open PDE
 
+/-- The case `k = 0` of `exists_abs_iteratedPartialDeriv_parA_re_im_le`. -/
+private theorem exists_abs_iteratedPartialDeriv_parA_re_im_le_zero (imax : ℕ) : ∃ C : ℝ,
+    0 ≤ C ∧ ∃ e : ℕ,
+    ∀ (X : R2 → ℝ) (M : ℕ) (γ CX ℓ' : ℝ), PhaseHyp X M γ CX ℓ' →
+    ∀ (N : ℝ), 1 ≤ N → ∀ (l : ℕ), 1 ≤ l → ∀ (g : R2 → ℝ) (G0 lam : ℝ),
+      EnvHyp g ℓ' G0 lam (N * l) imax →
+      ∀ w : List (Fin 2), w.length + 2 * 0 ≤ imax → ∀ y ∈ Metric.ball (0 : R2) (2 * ℓ'),
+        |iteratedPartialDeriv w (fun x ↦ (parA N (phiL l X) g 0 x).re) y| ≤
+            C * (γ + CX) ^ e * (G0 / (N * l) ^ 2 * (lam / (N * l)) ^ 0) * lam ^ w.length ∧
+        |iteratedPartialDeriv w (fun x ↦ (parA N (phiL l X) g 0 x).im) y| ≤
+            C * (γ + CX) ^ e * (G0 / (N * l) ^ 2 * (lam / (N * l)) ^ 0) * lam ^ w.length := by
+  obtain ⟨Qt, hQt0, et, hset⟩ := exists_smooth_inv_gradSq imax
+  refine ⟨2 ^ imax * Qt, by positivity, et,
+    fun X M γ CX ℓ' h N hN l hl g G0 lam hEnv w hw y _ ↦ ?_⟩
+  obtain ⟨qt, hqts, hqtV, hqtB⟩ := hset X M γ CX ℓ' h
+  have hℓ := h.ℓ'_pos
+  have hγ := h.one_le_γ
+  have hCX := h.CX_pos
+  have hN0 : 0 < N := by linarith
+  have hNne : N ≠ 0 := hN0.ne'
+  have hl1 : (1 : ℝ) ≤ l := by exact_mod_cast hl
+  have hl0 : 0 < (l : ℝ) := by linarith
+  have hlne : (l : ℝ) ≠ 0 := hl0.ne'
+  have hG0 := hEnv.G0_nonneg
+  have hlam1 := hEnv.one_le_lam
+  obtain ⟨hXs, -⟩ := abs_iteratedPartialDeriv_phase_le X M γ CX ℓ' h
+  have hXd : Differentiable ℝ X := hXs.differentiable (by simp)
+  set V : Set R2 := Metric.ball (0 : R2) (3 / 2 * ℓ')
+  have hTV : tsupport g ⊆ V := hEnv.supp.trans (Metric.ball_subset_ball (by linarith))
+  have hVS : V ⊆ Metric.ball (0 : R2) (2 * ℓ') := Metric.ball_subset_ball (by linarith)
+  have hpos := one_ninth_le_gradSq X M γ CX ℓ' h
+  obtain ⟨-, -, hreT, -⟩ :=
+    contDiff_parA_re_im X M γ CX ℓ' h N hN l hl g hEnv.smooth hEnv.supp 0
+  have hgsφ := gradSq_phiL hXd l
+  have hu0V : ∀ z ∈ V, (parA N (phiL l X) g 0 z).re = (-(1 / (N * l) ^ 2)) * (qt z * g z) := by
+    intro z hz
+    have hne : gradSq X z ≠ 0 := by have := hpos z (hVS hz); linarith
+    change (-((g z : ℂ) / ((N ^ 2 * gradSq (phiL l X) z : ℝ) : ℂ))).re = _
+    rw [← Complex.ofReal_div, ← Complex.ofReal_neg, Complex.ofReal_re, hgsφ, hqtV z hz]
+    field_simp
+  have hv0 : (fun x ↦ (parA N (phiL l X) g 0 x).im) = fun _ ↦ (0 : ℝ) := by
+    funext z
+    change (-((g z : ℂ) / ((N ^ 2 * gradSq (phiL l X) z : ℝ) : ℂ))).im = 0
+    rw [← Complex.ofReal_div, ← Complex.ofReal_neg, Complex.ofReal_im]
+  have hgb : ∀ v : List (Fin 2), v.length ≤ imax → ∀ z ∈ V,
+      |iteratedPartialDeriv v g z| ≤ G0 * lam ^ v.length := by
+    intro v hv z _
+    have hr : 0 ≤ G0 * lam ^ v.length := by positivity
+    exact Analysis.abs_iterPartial_le_of_cnorm_le hr (hEnv.bound v.length hv) v le_rfl z
+  have hprod := abs_iteratedPartialDeriv_mul_le_pow V imax qt g (Qt * (γ + CX) ^ et) G0 lam
+      hqts hEnv.smooth
+    (by positivity) hG0 hlam1 hqtB hgb
+  have hRHS : 0 ≤ 2 ^ imax * Qt * (γ + CX) ^ et * (G0 / (N * l) ^ 2 * (lam / (N * l)) ^ 0) *
+      lam ^ w.length := by positivity
+  refine ⟨abs_iterPartial_le_of_eqOn_mul Metric.isOpen_ball hu0V (hreT.trans hTV) w
+      (fun z hz ↦ ?_) hRHS y,
+    by rw [hv0, Analysis.iterPartial_zero, abs_zero]; exact hRHS⟩
+  rw [abs_neg, abs_of_nonneg (by positivity : (0 : ℝ) ≤ 1 / (N * l) ^ 2)]
+  calc 1 / (N * l) ^ 2 * |iteratedPartialDeriv w (fun z ↦ qt z * g z) z|
+      ≤ 1 / (N * l) ^ 2 * (2 ^ imax * (Qt * (γ + CX) ^ et) * G0 * lam ^ w.length) :=
+        mul_le_mul_of_nonneg_left (hprod w (by omega) z hz) (by positivity)
+    _ = 2 ^ imax * Qt * (γ + CX) ^ et * (G0 / (N * l) ^ 2 * (lam / (N * l)) ^ 0) *
+          lam ^ w.length := by ring
+
 /-- Induction on `k` for the amplitude bounds: the derivatives of order `w` of the real and
 imaginary parts of `parA k` on the ball of radius `2ℓ'` are at most
 `C (γ + CX) ^ e G0/(N l)² (λ/(N l)) ^ k λ ^ |w|` while `|w| + 2k ≤ imax`. -/
@@ -47,59 +111,7 @@ private theorem exists_abs_iteratedPartialDeriv_parA_re_im_le (imax : ℕ) : ∀
             C * (γ + CX) ^ e * (G0 / (N * l) ^ 2 * (lam / (N * l)) ^ k) * lam ^ w.length ∧
         |iteratedPartialDeriv w (fun x ↦ (parA N (phiL l X) g k x).im) y| ≤
             C * (γ + CX) ^ e * (G0 / (N * l) ^ 2 * (lam / (N * l)) ^ k) * lam ^ w.length
-  | 0 => by
-      obtain ⟨Qt, hQt0, et, hset⟩ := exists_smooth_inv_gradSq imax
-      refine ⟨2 ^ imax * Qt, by positivity, et,
-        fun X M γ CX ℓ' h N hN l hl g G0 lam hEnv w hw y _ ↦ ?_⟩
-      obtain ⟨qt, hqts, hqtV, hqtB⟩ := hset X M γ CX ℓ' h
-      have hℓ := h.ℓ'_pos
-      have hγ := h.one_le_γ
-      have hCX := h.CX_pos
-      have hN0 : 0 < N := by linarith
-      have hNne : N ≠ 0 := hN0.ne'
-      have hl1 : (1 : ℝ) ≤ l := by exact_mod_cast hl
-      have hl0 : 0 < (l : ℝ) := by linarith
-      have hlne : (l : ℝ) ≠ 0 := hl0.ne'
-      have hG0 := hEnv.G0_nonneg
-      have hlam1 := hEnv.one_le_lam
-      obtain ⟨hXs, -⟩ := abs_iteratedPartialDeriv_phase_le X M γ CX ℓ' h
-      have hXd : Differentiable ℝ X := hXs.differentiable (by simp)
-      set V : Set R2 := Metric.ball (0 : R2) (3 / 2 * ℓ')
-      have hTV : tsupport g ⊆ V := hEnv.supp.trans (Metric.ball_subset_ball (by linarith))
-      have hVS : V ⊆ Metric.ball (0 : R2) (2 * ℓ') := Metric.ball_subset_ball (by linarith)
-      have hpos := one_ninth_le_gradSq X M γ CX ℓ' h
-      obtain ⟨-, -, hreT, -⟩ :=
-        contDiff_parA_re_im X M γ CX ℓ' h N hN l hl g hEnv.smooth hEnv.supp 0
-      have hgsφ := gradSq_phiL hXd l
-      have hu0V : ∀ z ∈ V, (parA N (phiL l X) g 0 z).re = (-(1 / (N * l) ^ 2)) * (qt z * g z) := by
-        intro z hz
-        have hne : gradSq X z ≠ 0 := by have := hpos z (hVS hz); linarith
-        change (-((g z : ℂ) / ((N ^ 2 * gradSq (phiL l X) z : ℝ) : ℂ))).re = _
-        rw [← Complex.ofReal_div, ← Complex.ofReal_neg, Complex.ofReal_re, hgsφ, hqtV z hz]
-        field_simp
-      have hv0 : (fun x ↦ (parA N (phiL l X) g 0 x).im) = fun _ ↦ (0 : ℝ) := by
-        funext z
-        change (-((g z : ℂ) / ((N ^ 2 * gradSq (phiL l X) z : ℝ) : ℂ))).im = 0
-        rw [← Complex.ofReal_div, ← Complex.ofReal_neg, Complex.ofReal_im]
-      have hgb : ∀ v : List (Fin 2), v.length ≤ imax → ∀ z ∈ V,
-          |iteratedPartialDeriv v g z| ≤ G0 * lam ^ v.length := by
-        intro v hv z _
-        have hr : 0 ≤ G0 * lam ^ v.length := by positivity
-        exact Analysis.abs_iterPartial_le_of_cnorm_le hr (hEnv.bound v.length hv) v le_rfl z
-      have hprod := abs_iteratedPartialDeriv_mul_le_pow V imax qt g (Qt * (γ + CX) ^ et) G0 lam
-          hqts hEnv.smooth
-        (by positivity) hG0 hlam1 hqtB hgb
-      have hRHS : 0 ≤ 2 ^ imax * Qt * (γ + CX) ^ et * (G0 / (N * l) ^ 2 * (lam / (N * l)) ^ 0) *
-          lam ^ w.length := by positivity
-      refine ⟨abs_iterPartial_le_of_eqOn_mul Metric.isOpen_ball hu0V (hreT.trans hTV) w
-          (fun z hz ↦ ?_) hRHS y,
-        by rw [hv0, Analysis.iterPartial_zero, abs_zero]; exact hRHS⟩
-      rw [abs_neg, abs_of_nonneg (by positivity : (0 : ℝ) ≤ 1 / (N * l) ^ 2)]
-      calc 1 / (N * l) ^ 2 * |iteratedPartialDeriv w (fun z ↦ qt z * g z) z|
-          ≤ 1 / (N * l) ^ 2 * (2 ^ imax * (Qt * (γ + CX) ^ et) * G0 * lam ^ w.length) :=
-            mul_le_mul_of_nonneg_left (hprod w (by omega) z hz) (by positivity)
-        _ = 2 ^ imax * Qt * (γ + CX) ^ et * (G0 / (N * l) ^ 2 * (lam / (N * l)) ^ 0) *
-              lam ^ w.length := by ring
+  | 0 => exists_abs_iteratedPartialDeriv_parA_re_im_le_zero imax
   | k + 1 => by
       obtain ⟨Qt, hQt0, et, hset⟩ := exists_smooth_inv_gradSq imax
       obtain ⟨C, hC0, e, hC⟩ := exists_abs_iteratedPartialDeriv_parA_re_im_le imax k

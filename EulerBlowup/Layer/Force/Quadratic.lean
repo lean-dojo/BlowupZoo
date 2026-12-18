@@ -660,9 +660,9 @@ private theorem abs_iteratedPartialDeriv_taylorTrunc_radN_inv_le (M : ℕ) : ∃
   have hr0 : 0 < rg.r₀ := rg.r₀_pos
   have hG : ∀ ij : Analysis.Idx M, |G ij| ≤ Cmax * Pg ^ (M + 1) := by
     intro ij
-    set i : ℕ := (ij.1.1 : ℕ)
-    set j : ℕ := (ij.1.2 : ℕ)
-    have hij : i + j ≤ M := ij.2
+    set i : ℕ := (ij.val.1 : ℕ)
+    set j : ℕ := (ij.val.2 : ℕ)
+    have hij : i + j ≤ M := ij.property
     set v : List (Fin 2) := List.replicate i (0 : Fin 2) ++ List.replicate j (1 : Fin 2) with hv
     have hvlen : v.length = i + j := by simp [hv]
     change |iteratedPartialDeriv v f 0| ≤ _

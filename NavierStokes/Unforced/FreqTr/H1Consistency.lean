@@ -115,7 +115,7 @@ theorem derivSymbol_ae (h1 : FieldOpRealized) (k : Fin 3) (g : L2C) :
 
 theorem integrable_rapid_smul (g : 𝓢(Space, ℂ)) {w : Space → Coef} (hw : MemLp w 2 volume) :
     Integrable (fun x => g x • w x) volume := by
-  have h : MemLp ((g : Space → ℂ) • w) 1 volume := (g.memLp 2 volume).smul hw
+  have h : MemLp ((g : Space → ℂ) • w) 1 volume := (g.memLp 2 two_ne_zero volume).smul hw
   exact memLp_one_iff_integrable.1 h
 
 theorem memLp_complexify {f : Space → Space} (hf : MemLp f 2 volume) :

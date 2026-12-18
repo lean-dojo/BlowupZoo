@@ -225,7 +225,7 @@ theorem tendsto_of_isDerivX (j : Fin 3) (x y : X) (hy : IsDerivX ![j] x y) :
   simp only [Function.comp_apply]
   beta_reduce
   have hm : MemLp (slopeRemainder j x t) 2 volume := by
-    rw [memLp_iff, ← hcongr t]
+    rw [memLp_iff_eLpNorm_of_ne_zero two_ne_zero, ← hcongr t]
     exact ((Lp.memLp _).sub (Lp.memLp _)).eLpNorm_lt_top
   rw [hcongr t,
     eLpNorm_eq_lintegral_rpow_eNorm_toReal (by norm_num) (by norm_num) hm.aestronglyMeasurable,

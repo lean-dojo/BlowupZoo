@@ -203,7 +203,7 @@ theorem gPhi_bound (C6 : ℝ) (hC60 : 0 < C6) (hC6 : ∀ (t : Finset Lattice) (c
           rw [ENNReal.ofReal_rpow_of_nonneg (norm_nonneg _) (by norm_num),
             ENNReal.ofReal_rpow_of_nonneg (norm_nonneg _) (by norm_num),
             ← ENNReal.ofReal_mul (by positivity), Real.sqrt_eq_rpow, Real.sqrt_eq_rpow]
-  refine ⟨memLp_iff.2 (key.trans_lt ENNReal.ofReal_lt_top), ?_⟩
+  refine ⟨(memLp_iff_eLpNorm_of_ne_zero (by norm_num)).2 (key.trans_lt ENNReal.ofReal_lt_top), ?_⟩
   refine (ENNReal.toReal_le_of_le_ofReal (by positivity) key).trans ?_
   have hψ := norm_nonneg ψ
   have ha0 : 0 ≤ a := norm_nonneg _

@@ -185,7 +185,7 @@ theorem continuous_endpointPrimitiveEvaluation (T : ℝ) :
   rw [ContinuousAt, tendsto_iff_norm_sub_tendsto_zero]
   refine squeeze_zero (fun _ => norm_nonneg _) (fun t => norm_endpointPrimitiveEvaluation_sub_le s t) ?_
   have h : Continuous (fun t : Icc (0 : ℝ) T => Real.sqrt |(t : ℝ) - s|) :=
-    Real.continuous_sqrt.comp (continuous_subtype_val.sub continuous_const).abs
+    Real.continuous_sqrt.comp (continuous_subtypeVal.sub continuous_const).abs
   simpa only [sub_self, abs_zero, Real.sqrt_zero] using h.continuousAt (x := s).tendsto
 
 variable {X B : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]

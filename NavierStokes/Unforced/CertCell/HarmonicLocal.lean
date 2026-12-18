@@ -209,7 +209,7 @@ theorem memLp_avg {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] (F : �
     (hc1 : ∀ τ, |c τ| ≤ 1) {p : ℝ} (hp : 1 < p)
     (hfin : ∫⁻ τ in Icc (0 : ℝ) 1, (∫⁻ y, ‖F τ y‖ₑ ^ p) ^ (1 / p) < ⊤) :
     MemLp (fun y => ∫ τ in Icc (0 : ℝ) 1, c τ • F τ y) (ENNReal.ofReal p) volume := by
-  refine memLp_iff.2 ?_
+  refine (memLp_iff_eLpNorm_of_ne_zero (by simp; linarith)).2 ?_
   rw [eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top (by simp; linarith) ENNReal.ofReal_ne_top
       (aesm_avg F hF c hc),
     ENNReal.toReal_ofReal (by linarith)]

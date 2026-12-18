@@ -782,7 +782,7 @@ theorem fundamental_subseq_of_approx (F : ℕ → ℝ → Space → Space) (R C 
   have hRle : R ≤ R + 1 := by linarith
   have hmem : ∀ n, MemLp (fun z : ℝ × Space => F n z.1 z.2) 2 (boxMeasure R) := by
     intro n
-    refine memLp_iff.2 ?_
+    refine (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).2 ?_
     have h := (periodBallLIntegral_eq R (F n) (hmeas n)).symm.trans_le
       ((periodBallLIntegral_mono hRle _).trans (hbound n))
     have h' : eLpNorm (fun z : ℝ × Space => F n z.1 z.2) 2 (boxMeasure R) ^ 2 < ∞ :=

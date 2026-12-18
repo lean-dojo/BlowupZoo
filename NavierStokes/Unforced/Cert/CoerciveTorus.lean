@@ -82,16 +82,16 @@ namespace Coercive
 namespace TorusInternal
 
 def sliceCoeff (g : ℝ → ℝ → ℝ) (m : ℤ) (τ : ℝ) : ℂ :=
-  fourierCoeffOn Real.two_pi_pos (fun φ => (g τ φ : ℂ)) m
+  AddCircle.fourierCoeffOn Real.two_pi_pos (fun φ => (g τ φ : ℂ)) m
 
 theorem modeAverage_eq (g : ℝ → ℝ → ℝ) (n m : ℤ) :
     modeAverage (n, m) (fun τ φ (_ : Unit) => g τ φ) () =
-      fourierCoeffOn (zero_lt_one : (0 : ℝ) < 1) (sliceCoeff g m) n := by
+      AddCircle.fourierCoeffOn (zero_lt_one : (0 : ℝ) < 1) (sliceCoeff g m) n := by
   have hpi : (Real.pi : ℂ) ≠ 0 := Complex.ofReal_ne_zero.2 Real.pi_ne_zero
   have hexp : ∀ τ φ : ℝ,
       Complex.exp (-(((2 * Real.pi * (n : ℝ) * τ + (m : ℝ) * φ : ℝ) : ℂ) * Complex.I)) =
-        fourier (-n) (τ : AddCircle ((1 : ℝ) - 0)) *
-          fourier (-m) (φ : AddCircle (2 * Real.pi - 0)) := by
+        AddCircle.fourier (-n) (τ : AddCircle ((1 : ℝ) - 0)) *
+          AddCircle.fourier (-m) (φ : AddCircle (2 * Real.pi - 0)) := by
     intro τ φ
     rw [fourier_coe_apply, fourier_coe_apply, ← Complex.exp_add]
     congr 1
@@ -139,18 +139,18 @@ theorem torusSquareSumHolds_proof : TorusSquareSumHolds := by
   have ha_meas : ∀ m : ℤ, AEStronglyMeasurable (sliceCoeff g m) (volume.restrict (Icc (0 : ℝ) 1)) := by
     intro m
     have heq : sliceCoeff g m = fun τ => (1 / (2 * Real.pi - 0)) •
-        ∫ φ, fourier (-m) (φ : AddCircle (2 * Real.pi - 0)) • (g τ φ : ℂ)
+        ∫ φ, AddCircle.fourier (-m) (φ : AddCircle (2 * Real.pi - 0)) • (g τ φ : ℂ)
           ∂(volume.restrict (Icc (0 : ℝ) (2 * Real.pi))) := by
       funext τ
       rw [sliceCoeff, fourierCoeffOn_eq_integral, intervalIntegral.integral_of_le Real.two_pi_pos.le,
         hres2]
     rw [heq]
     refine AEStronglyMeasurable.const_smul ?_ (1 / (2 * Real.pi - 0) : ℝ)
-    have hc : Continuous (fun z : ℝ × ℝ => fourier (-m) (z.2 : AddCircle (2 * Real.pi - 0))) := by
+    have hc : Continuous (fun z : ℝ × ℝ => AddCircle.fourier (-m) (z.2 : AddCircle (2 * Real.pi - 0))) := by
       simp only [fourier_coe_apply]
       fun_prop
     have hF : AEStronglyMeasurable
-        (fun z : ℝ × ℝ => fourier (-m) (z.2 : AddCircle (2 * Real.pi - 0)) • (g z.1 z.2 : ℂ))
+        (fun z : ℝ × ℝ => AddCircle.fourier (-m) (z.2 : AddCircle (2 * Real.pi - 0)) • (g z.1 z.2 : ℂ))
         ((volume.restrict (Icc (0 : ℝ) 1)).prod (volume.restrict (Icc (0 : ℝ) (2 * Real.pi)))) :=
       hc.aestronglyMeasurable.smul (Complex.continuous_ofReal.comp_aestronglyMeasurable hg)
     exact hF.integral_prod_right'
@@ -171,12 +171,12 @@ theorem torusSquareSumHolds_proof : TorusSquareSumHolds := by
     rw [Real.norm_of_nonneg (by positivity)]
     exact le_hasSum hs m (fun j _ => by positivity)
   have hmode : ∀ ι : ℤ × ℤ, modeAverage ι (fun τ φ (_ : Unit) => g τ φ) () =
-      fourierCoeffOn (zero_lt_one : (0 : ℝ) < 1) (sliceCoeff g ι.2) ι.1 :=
+      AddCircle.fourierCoeffOn (zero_lt_one : (0 : ℝ) < 1) (sliceCoeff g ι.2) ι.1 :=
     fun ι => modeAverage_eq g ι.1 ι.2
   simp_rw [hmode]
   rw [tsum_prod', tsum_comm]
   calc ∑' m : ℤ, ∑' n : ℤ,
-        ENNReal.ofReal (‖fourierCoeffOn (zero_lt_one : (0 : ℝ) < 1) (sliceCoeff g m) n‖ ^ 2)
+        ENNReal.ofReal (‖AddCircle.fourierCoeffOn (zero_lt_one : (0 : ℝ) < 1) (sliceCoeff g m) n‖ ^ 2)
       = ∑' m : ℤ, ∫⁻ τ in Icc (0 : ℝ) 1, ENNReal.ofReal (‖sliceCoeff g m τ‖ ^ 2) := by
         refine tsum_congr fun m => ?_
         rw [tsum_ofReal_sq_norm_fourierCoeffOn _ (ha_L2 m)]

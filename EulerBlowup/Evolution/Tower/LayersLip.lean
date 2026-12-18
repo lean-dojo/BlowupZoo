@@ -815,7 +815,7 @@ theorem tower_layers_lip (hK : Ring3D.KaxiFacts g.r₀ Kop) (T R γ c : ℝ) (r�
       _ = (i.val + 1) * (8 * ((Λ + 2 * Cr) * (C + C'))) := by simp [Finset.sum_const, nsmul_eq_mul]
       _ ≤ Λf * (C + C') := by
           have hi1 : (i.val : ℝ) + 1 ≤ F.k + 2 := by
-            have : (i.val : ℝ) + 1 ≤ F.k + 1 := by exact_mod_cast Nat.succ_le_of_lt i.2
+            have : (i.val : ℝ) + 1 ≤ F.k + 1 := by exact_mod_cast Nat.succ_le_of_lt i.isLt
             linarith
           have hp : 0 ≤ 8 * ((Λ + 2 * Cr) * (C + C')) := by positivity
           calc ((i.val : ℝ) + 1) * (8 * ((Λ + 2 * Cr) * (C + C'))) ≤
@@ -904,9 +904,9 @@ theorem tower_J_vlip (hK : Ring3D.KaxiFacts g.r₀ Kop) (T R γ c : ℝ) (r₀ :
     have hRZ := (facts (j.val + 1) (by omega)).2 j rfl
     have hRW := (facts' (j.val + 1) (by omega)).2 j rfl
     have hAf := tower_layers_reg_aux_Aflat F Kop Pr κc ops hF.tIn_mono (htIn0 0 (by omega)) t₀ h Z
-        υh υ hadm.hist hυh j.val j.2 (hH.tIn_le _ (by omega))
+        υh υ hadm.hist hυh j.val j.isLt (hH.tIn_le _ (by omega))
     have hAf' := tower_layers_reg_aux_Aflat F Kop Pr κc ops hF.tIn_mono (htIn0 0 (by omega)) t₀ h Z
-        υh υ' hadm.hist hυ'h j.val j.2 (hH.tIn_le _ (by omega))
+        υh υ' hadm.hist hυ'h j.val j.isLt (hH.tIn_le _ (by omega))
     have hTj : t - (bg F Kop Pr κc ops Z υ (j.val + 1)).toBackground.tIn ≤ T := by
       change t - F.tIn (j.val + 1) ≤ T; linarith [htIn0 (j.val + 1) (by omega)]
     have htInj : (bg F Kop Pr κc ops Z υ (j.val + 1)).toBackground.tIn ≤ s :=
@@ -917,8 +917,8 @@ theorem tower_J_vlip (hK : Ring3D.KaxiFacts g.r₀ Kop) (T R γ c : ℝ) (r₀ :
         (kinOf F Z j) t s hTj rfl htInj
       (hAf.trans hAf'.symm) hRZ hRW (hagree j htInj) (Λ * C) (by positivity) (hclose j)
         t ⟨ht.1, le_rfl⟩
-    rw [tower_layers_reg_aux_fieldOf_succ F Kop Pr κc ops Z υ j.val j.2,
-        tower_layers_reg_aux_fieldOf_succ F Kop Pr κc ops Z υ' j.val j.2]
+    rw [tower_layers_reg_aux_fieldOf_succ F Kop Pr κc ops Z υ j.val j.isLt,
+        tower_layers_reg_aux_fieldOf_succ F Kop Pr κc ops Z υ' j.val j.isLt]
     refine hD.2.trans (ENNReal.ofReal_le_ofReal ?_)
     have : 0 ≤ (t - s) * (Λ * C) := by positivity
     nlinarith [hLvle j]
@@ -1031,7 +1031,7 @@ theorem tower_J_vlip (hK : Ring3D.KaxiFacts g.r₀ Kop) (T R γ c : ℝ) (r₀ :
         simp [Finset.sum_const, nsmul_eq_mul]
       _ ≤ Cv * (t - s) * C := by
           have hi1 : (i.val : ℝ) + 1 ≤ F.k + 2 := by
-            have : (i.val : ℝ) + 1 ≤ F.k + 1 := by exact_mod_cast Nat.succ_le_of_lt i.2
+            have : (i.val : ℝ) + 1 ≤ F.k + 1 := by exact_mod_cast Nat.succ_le_of_lt i.isLt
             linarith
           have hp : 0 ≤ 4 * (CK * Lvbig * Λ * (t - s) * C) := by positivity
           calc ((i.val : ℝ) + 1) * (4 * (CK * Lvbig * Λ * (t - s) * C)) ≤
@@ -1395,7 +1395,7 @@ theorem tower_J_tlip (hK : Ring3D.KaxiFacts g.r₀ Kop) (T R γ c : ℝ) (r₀ :
       _ = (i.val + 1) * (4 * ((A + 2 * Cr) * dZ)) := by simp [Finset.sum_const, nsmul_eq_mul]
       _ ≤ ΛJ * dZ := by
           have hi1 : (i.val : ℝ) + 1 ≤ F.k + 2 := by
-            have : (i.val : ℝ) + 1 ≤ F.k + 1 := by exact_mod_cast Nat.succ_le_of_lt i.2
+            have : (i.val : ℝ) + 1 ≤ F.k + 1 := by exact_mod_cast Nat.succ_le_of_lt i.isLt
             linarith
           have hp : 0 ≤ 4 * ((A + 2 * Cr) * dZ) := by positivity
           calc ((i.val : ℝ) + 1) * (4 * ((A + 2 * Cr) * dZ)) ≤

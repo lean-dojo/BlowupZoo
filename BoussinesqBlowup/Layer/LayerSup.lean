@@ -8,6 +8,7 @@ This file has been modified from its original form in fluid_lean
 -/
 module
 
+import Mathlib.Analysis.Calculus.TangentCone.Prod
 import BoussinesqBlowup.Kit.Bootstrap
 import BoussinesqBlowup.Kit.ParamConvolution
 import BoussinesqBlowup.Layer.Iteration.ExactEquation
@@ -105,7 +106,6 @@ theorem layer_cut_smooth_aux_ext (a b : ℝ) (hab : a < b) (F : ℝ × R2 → �
   rw [iteratedFDerivWithin_congr heq1 hx1, iteratedFDerivWithin_congr heq2 hx2,
       iteratedFDerivWithin_fun_zero,
     hjet k x]
-  rfl
 
 /-- A function vanishing for `t < c` and jointly smooth on `[a, b] × ℝ²` with `a < c` is smooth on
 `(-∞, b] × ℝ²`. -/

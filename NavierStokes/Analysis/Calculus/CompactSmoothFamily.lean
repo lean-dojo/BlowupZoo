@@ -68,8 +68,8 @@ omit [NormedSpace ℝ P] [NormedSpace ℝ Z] [NormedSpace ℝ E] in
 theorem slice_continuous {K : Set Z} {U : Set P} {F : P × Z → E}
     (hF : ContinuousOn F (U ×ˢ K)) {p : P} (hp : p ∈ U) :
     Continuous (fun z : K ↦ F (p, z)) :=
-  hF.comp_continuous (continuous_const.prodMk continuous_subtype_val)
-    (fun z ↦ ⟨hp, z.2⟩)
+  hF.comp_continuous (continuous_const.prodMk continuous_subtypeVal)
+    (fun z ↦ ⟨hp, z.property⟩)
 
 omit [NormedSpace ℝ P] [NormedSpace ℝ Z] [NormedSpace ℝ E] in
 /-- Joint continuity on `U ×ˢ K` gives continuity of `family K F` on `U` in the compact-open
@@ -80,12 +80,12 @@ private theorem continuousOn_family {K : Set Z} {U : Set P} {F : P × Z → E}
   apply ContinuousMap.continuous_of_continuous_uncurry
   have hc : Continuous (fun z : U × K ↦ F (z.1, z.2)) :=
     hF.comp_continuous
-      ((continuous_subtype_val.comp continuous_fst).prodMk
-        (continuous_subtype_val.comp continuous_snd))
-      (fun z ↦ ⟨z.1.2, z.2.2⟩)
+      ((continuous_subtypeVal.comp continuous_fst).prodMk
+        (continuous_subtypeVal.comp continuous_snd))
+      (fun z ↦ ⟨z.1.property, z.2.property⟩)
   convert! hc using 1
   funext z
-  exact family_apply K F z.1 (slice_continuous hF z.1.2) z.2
+  exact family_apply K F z.1 (slice_continuous hF z.1.property) z.2
 
 /-- Evaluation on a constant parameter direction exchanges the two function arguments. -/
 noncomputable def flipCLM (K : Set Z) [CompactSpace K] :
@@ -122,14 +122,14 @@ theorem hasFDerivAt_family (K : Set Z) [CompactSpace K] {U : Set P} (hU : IsOpen
   have hq := (hδmem hv').1
   apply (ContinuousMap.norm_le _ (mul_nonneg hε.le (norm_nonneg v))).mpr
   intro z
-  simp only [ContinuousMap.sub_apply, flipCLM_apply,
+  simp only [sub_apply, flipCLM_apply,
     family_apply K F (p + v) (slice_continuous hF hq),
     family_apply K F p (slice_continuous hF hp),
     family_apply K G p (slice_continuous hG hp)]
   have hb : ∀ q ∈ ball p δ, ‖G (q, z) - G (p, z)‖ ≤ ε := fun q hq' ↦ by
     calc
       _ = ‖(family K G q - family K G p : C(K, P →L[ℝ] E)) z‖ := by
-        simp only [ContinuousMap.sub_apply, family_apply K G q (slice_continuous hG (hδmem hq').1),
+        simp only [sub_apply, family_apply K G q (slice_continuous hG (hδmem hq').1),
           family_apply K G p (slice_continuous hG hp)]
       _ ≤ ‖family K G q - family K G p‖ := ContinuousMap.norm_coe_le_norm _ z
       _ ≤ ε := (hδmem hq').2.le
@@ -169,8 +169,8 @@ private theorem contDiffOn_family_nat (K : Set Z) [CompactSpace K] (U : Set P) (
       hasFDerivAt_family K hU F (parameterDerivative F)
         (hF.continuousOn.mono (prod_mono Subset.rfl hK))
         (hD.continuousOn.mono (prod_mono Subset.rfl hK)) (fun q hq z ↦
-          ((hdata.1 (q, (z : Z)) ⟨hq, hK z.2⟩).differentiableAt
-            ((hU.prod hV).mem_nhds ⟨hq, hK z.2⟩)).hasFDerivAt.comp q
+          ((hdata.1 (q, (z : Z)) ⟨hq, hK z.property⟩).differentiableAt
+            ((hU.prod hV).mem_nhds ⟨hq, hK z.property⟩)).hasFDerivAt.comp q
               (hasFDerivAt_prodMk_left q (z : Z))) hp
     have hL : ContDiff ℝ n (flipCLM (P := P) (E := W) K) :=
       ContinuousLinearMap.contDiff (𝕜 := ℝ) (n := n)

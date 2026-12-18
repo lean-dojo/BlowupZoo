@@ -83,7 +83,7 @@ private theorem base_state_aux_exp10 {x : ℝ} (hx : 0 ≤ x) : (x / 10) ^ 10 �
   have h1 : x / 10 + 1 ≤ Real.exp (x / 10) := Real.add_one_le_exp _
   have h2 : (x / 10) ^ 10 ≤ (x / 10 + 1) ^ 10 := pow_le_pow_left₀ (by positivity) (by linarith) 10
   have h3 : (x / 10 + 1) ^ 10 ≤ Real.exp (x / 10) ^ 10 := pow_le_pow_left₀ (by positivity) h1 10
-  rw [← Real.exp_nat_mul] at h3
+  rw [← exp_natCast_mul] at h3
   have h4 : ((10 : ℕ) : ℝ) * (x / 10) = x := by push_cast; ring
   rw [h4] at h3
   exact h2.trans h3

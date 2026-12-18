@@ -180,7 +180,7 @@ theorem memLp_two_advectionSymbol (f g : Space → Coef) (hf : Integrable f)
     (hfg : ∀ᵐ ζ ∂(volume : Measure Space), 2 * π * ‖ζ‖ * ‖f ζ‖ ≤ ‖g ζ‖)
     (hA : AEStronglyMeasurable (advectionSymbol f) volume) :
     MemLp (advectionSymbol f) 2 volume := by
-  refine memLp_iff.2 ?_
+  refine (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).2 ?_
   rw [eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top two_ne_zero ENNReal.ofNat_ne_top hA]
   simp only [ENNReal.toReal_ofNat, ENNReal.rpow_two]
   set a : Space → ℝ≥0∞ := fun η => ‖hf.aestronglyMeasurable.mk f η‖ₑ with ha_def

@@ -1254,7 +1254,7 @@ theorem pdeR_rowBase0
       have h4 : 0 ≤ Real.exp (L / 2) := (Real.exp_pos _).le
       nlinarith
     have hsq : Real.exp (L / 2) ^ 2 = T'.pl.N 1 := by
-      rw [← Real.exp_nat_mul]; push_cast
+      rw [← exp_natCast_mul]; push_cast
       rw [show (2 : ℝ) * (L / 2) = L by ring, hL, Real.exp_log hN1pos']
     have hL0 : 0 ≤ L := by linarith
     calc T'.pl.base.N0 ^ 2 ≤ L ^ 2 := pow_le_pow_left₀ hN0 hb 2

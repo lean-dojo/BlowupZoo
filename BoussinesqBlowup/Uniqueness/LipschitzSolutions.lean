@@ -350,7 +350,7 @@ theorem uniqueness_lipschitz_auxEnergy (κ : ℝ) (M : NNReal) (u₁ u₂ : R2 �
         ∫ x, (θ₂ x - θ₁ x) ^ 2) := by
   have hc1 := fun i ↦ uniqueness_lipschitz_auxEnergy_comp u₁ M hu₁ hu₁2 i
   have hc2 := fun i ↦ uniqueness_lipschitz_auxEnergy_comp u₂ M hu₂ hu₂2 i
-  have hM0 : (0 : ℝ) ≤ M := M.2
+  have hM0 : (0 : ℝ) ≤ M := M.val_nonneg
   have hpm : ∀ (g : R2 → ℝ) (j : Fin 2), Measurable (pd j g) := fun g j ↦
     measurable_fderiv_apply_const ℝ g (e j)
   have hal : LipschitzWith (M + M) (fun y ↦ (u₂ y) 0 - (u₁ y) 0) := (hc2 0).1.sub (hc1 0).1
@@ -1235,6 +1235,22 @@ theorem uniqueness_lipschitz_auxΘIncr (κ T' : ℝ) (hT' : 0 < T')
   rw [hFθ, hc]
   ring
 
+/-- Two continuous square-integrable fields on the plane whose difference has zero `L²` energy are
+equal. -/
+private theorem uniqueness_lipschitz_auxEqOfEnergy {E : Type*} [NormedAddCommGroup E]
+    {f g : R2 → E} (hf : MemLp f 2 volume) (hg : MemLp g 2 volume) (hfc : Continuous f)
+    (hgc : Continuous g) (hz : (∫ x, ‖f x - g x‖ ^ 2) = 0) : f = g := by
+  have hm : MemLp (fun x ↦ f x - g x) 2 volume := hf.sub hg
+  have hint : Integrable (fun x ↦ ‖f x - g x‖ ^ 2) volume :=
+    (memLp_two_iff_integrable_sq_norm hm.aestronglyMeasurable).1 hm
+  have hae := (integral_eq_zero_iff_of_nonneg (fun x ↦ sq_nonneg ‖f x - g x‖) hint).1 hz
+  have hae' : (fun x ↦ f x - g x) =ᵐ[volume] fun _ ↦ (0 : E) := by
+    filter_upwards [hae] with x hx
+    simpa using hx
+  funext x
+  exact sub_eq_zero.1 (congr_fun ((Continuous.ae_eq_iff_eq (μ := volume)
+    (hfc.sub hgc) continuous_const).1 hae') x)
+
 /-- Uniqueness in the Lipschitz class: two pairs with the same initial data and the same forces,
 both Lipschitz in space and time and with continuous velocity force, agree on `[0, T']`. -/
 theorem uniqueness_lipschitz (κ T' : ℝ) (hT' : 0 < T')
@@ -1423,43 +1439,20 @@ theorem uniqueness_lipschitz (κ T' : ℝ) (hT' : 0 < T')
     hyu hyθ hIu hIθ hEu hEθ hVu0 hVθ0 hineq
   intro t ht
   obtain ⟨hzu, hzθ⟩ := hconc t ht
-  have key_u : (fun x ↦ u' t x - u t x) = fun _ ↦ (0 : R2) := by
-    have hm : MemLp (fun x ↦ u' t x - u t x) 2 volume := (hMe' t ht).1.sub (hMe t ht).1
-    have hint : Integrable (fun x ↦ ‖u' t x - u t x‖ ^ 2) volume :=
-      (memLp_two_iff_integrable_sq_norm hm.aestronglyMeasurable).1 hm
-    have hz : (∫ x, ‖u' t x - u t x‖ ^ 2) = 0 := by
-      rw [← hzu]
-      refine integral_congr_ae (Eventually.of_forall fun x ↦ ?_)
-      beta_reduce
-      rw [hVu, hcid t ht]
-    have hae := (integral_eq_zero_iff_of_nonneg (fun x ↦ sq_nonneg ‖u' t x - u t x‖) hint).1 hz
-    have hae' : (fun x ↦ u' t x - u t x) =ᵐ[volume] fun _ ↦ (0 : R2) := by
-      filter_upwards [hae] with x hx
-      simpa using hx
-    exact (Continuous.ae_eq_iff_eq (μ := volume)
-      ((hM' t ht).2.1.continuous.sub (hM t ht).2.1.continuous) continuous_const).1 hae'
-  have key_θ : (fun x ↦ θ' t x - θ t x) = fun _ ↦ (0 : ℝ) := by
-    have hm : MemLp (fun x ↦ θ' t x - θ t x) 2 volume := (hMe' t ht).2.1.sub (hMe t ht).2.1
-    have hint : Integrable (fun x ↦ ‖θ' t x - θ t x‖ ^ 2) volume :=
-      (memLp_two_iff_integrable_sq_norm hm.aestronglyMeasurable).1 hm
-    have hz : (∫ x, ‖θ' t x - θ t x‖ ^ 2) = 0 := by
-      rw [← hzθ]
-      refine integral_congr_ae (Eventually.of_forall fun x ↦ ?_)
-      beta_reduce
-      rw [hVθ, hcid t ht]
-    have hae := (integral_eq_zero_iff_of_nonneg (fun x ↦ sq_nonneg ‖θ' t x - θ t x‖) hint).1 hz
-    have hae' : (fun x ↦ θ' t x - θ t x) =ᵐ[volume] fun _ ↦ (0 : ℝ) := by
-      filter_upwards [hae] with x hx
-      simpa using hx
-    exact (Continuous.ae_eq_iff_eq (μ := volume)
-      ((hM' t ht).2.2.continuous.sub (hM t ht).2.2.continuous) continuous_const).1 hae'
-  constructor
-  · funext x
-    have := congr_fun key_θ x
-    exact sub_eq_zero.1 this
-  · funext x
-    have := congr_fun key_u x
-    exact sub_eq_zero.1 this
+  have hzu' : (∫ x, ‖u' t x - u t x‖ ^ 2) = 0 := by
+    rw [← hzu]
+    refine integral_congr_ae (Eventually.of_forall fun x ↦ ?_)
+    beta_reduce
+    rw [hVu, hcid t ht]
+  have hzθ' : (∫ x, ‖θ' t x - θ t x‖ ^ 2) = 0 := by
+    rw [← hzθ]
+    refine integral_congr_ae (Eventually.of_forall fun x ↦ ?_)
+    beta_reduce
+    rw [hVθ, hcid t ht]
+  exact ⟨uniqueness_lipschitz_auxEqOfEnergy (hMe' t ht).2.1 (hMe t ht).2.1
+      (hM' t ht).2.2.continuous (hM t ht).2.2.continuous hzθ',
+    uniqueness_lipschitz_auxEqOfEnergy (hMe' t ht).1 (hMe t ht).1
+      (hM' t ht).2.1.continuous (hM t ht).2.1.continuous hzu'⟩
 
 end SolutionConstruction
 end BoussinesqBlowup

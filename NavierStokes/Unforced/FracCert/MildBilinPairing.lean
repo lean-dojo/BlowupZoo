@@ -137,7 +137,7 @@ private theorem phi_nice {α τ : ℝ} (hα : 1 < α) (hτ : 0 < τ) {m : Space 
       (embedX (niceField (fun ξ => (sspFactor ξ)⁻¹ • m ξ)) : L2C) = S.toLp 2 := by
     apply Lp.ext
     filter_upwards [Breakdown.FracInternal.fracPhiMul_ae hα hτ _,
-      niceEmbedSymbol _ (nice_inv hm), S.coeFn_toLp 2 volume] with ξ h1 h2 h3
+      niceEmbedSymbol _ (nice_inv hm), S.coeFn_toLp (p := 2) two_ne_zero volume] with ξ h1 h2 h3
     rw [h1, h2, h3, Breakdown.FracInternal.NiceField.symbolS_coe]
     exact scalar_eq α τ hm ξ
   have e : fracPhiX α τ (embedX (niceField (fun ξ => (sspFactor ξ)⁻¹ • m ξ))) = toPhys (S.toLp 2) := by
@@ -148,7 +148,7 @@ private theorem phi_nice {α τ : ℝ} (hα : 1 < α) (hτ : 0 < τ) {m : Space 
     rfl
   rw [e]
   filter_upwards [Freq.toPhys_ae (S.toLp 2),
-    (𝓕⁻ S).coeFn_toLp 2 volume] with x h1 h2
+    (𝓕⁻ S).coeFn_toLp (p := 2) two_ne_zero volume] with x h1 h2
   rw [h1, e2, h2, SchwartzMap.fourierInv_coe, Breakdown.FracInternal.NiceField.symbolS_coe]
   rfl
 
@@ -162,7 +162,7 @@ private theorem nice_pairing {m : Space → Coef} (hm : IsNiceSymbol m) (x : X) 
   obtain ⟨S, hS⟩ := Internal.NicePairing.rapid_of_nice hP.2.2.1
   have hG : MemLp (negSsp (niceField m)) (6 / 5) volume := by
     rw [← hS]
-    exact S.memLp _ volume
+    exact S.memLp _ (by norm_num) volume
   have hE : PairingEmbed := pairingEmbed embedNormLinear_holds.1 embedNormLinear_holds.2
   let P := (innerSL ℝ : Space →L[ℝ] Space →L[ℝ] ℝ).lpPairing (volume : Measure Space) 6 (6 / 5)
   have heq : (fun y : X => inner ℝ y (embedX (niceField m))) =

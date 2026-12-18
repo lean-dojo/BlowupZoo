@@ -119,7 +119,7 @@ theorem gradField_unit {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 theorem memLp_gradField {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {p : Fin 3 → Space → F} (hp : ∀ j, MemLp (p j) 2 volume) : MemLp (gradField p) 2 volume := by
   have h : ∀ j, MemLp (fun y => (EuclideanSpace.proj j : Space →L[ℝ] ℝ).smulRight (p j y)) 2 volume :=
-    fun j => (ContinuousLinearMap.smulRightL ℝ Space F (EuclideanSpace.proj j)).comp_memLp' (hp j)
+    fun j => (ContinuousLinearMap.smulRightL ℝ ℝ ℝ Space F (EuclideanSpace.proj j)).comp_memLp' (hp j)
   exact memLp_finsetSum Finset.univ (fun j _ => h j)
 
 def secondDerivField (q : Fin 3 → Fin 3 → Space → Space) (y : Space) : Space →L[ℝ] Space →L[ℝ] Space :=

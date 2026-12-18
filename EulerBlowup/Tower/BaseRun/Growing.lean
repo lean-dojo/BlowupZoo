@@ -480,12 +480,12 @@ theorem base_growingFacts_along_ring (g : RingGeom) (Pr : Profiles) (Kop : KOp)
         funext x
         change R.X u x = Analysis.linForm (e 0) x
         rw [hXx x]; simp [Analysis.linForm, e]
-      have hG : ∀ ij : Analysis.Idx (T'.pl.P 1).M, ¬ ((ij.1.1 : ℕ) + ij.1.2 ≤ 1) →
+      have hG : ∀ ij : Analysis.Idx (T'.pl.P 1).M, ¬ ((ij.val.1 : ℕ) + ij.val.2 ≤ 1) →
           R.Xt u ij = 0 := by
         intro ij hij
         have hc : R.Xt u ij = (Analysis.jet (T'.pl.P 1).M (Analysis.linForm (e 0))).coeff
-            ij.1.1 ij.1.2 := by
-          rw [hXt]; unfold Analysis.Poly.coeff; rw [dite_eq_left ij.2]
+            ij.val.1 ij.val.2 := by
+          rw [hXt]; unfold Analysis.Poly.coeff; rw [dite_eq_left ij.property]
         rw [hc, Analysis.jet_linForm, ite_eq_right (by omega), ite_eq_right (by omega)]
       have hgs : gradSize (R.X u) 0 = 1 := by
         rw [Layer.gradSize_X_zero R u, ← hKin.xiN_eq u (hera u hu),
@@ -505,7 +505,7 @@ theorem base_growingFacts_along_ring (g : RingGeom) (Pr : Profiles) (Kop : KOp)
           rw [e1, Layer.poly_eval_sub_taylorTrunc_one]
           apply Finset.sum_eq_zero
           intro ij _
-          by_cases hij : (ij.1.1 : ℕ) + ij.1.2 ≤ 1
+          by_cases hij : (ij.val.1 : ℕ) + ij.val.2 ≤ 1
           · rw [ite_eq_left hij, zero_mul]
           · rw [ite_eq_right hij, hG ij hij, zero_div, zero_mul]
         rw [hrem]
@@ -524,7 +524,7 @@ theorem base_growingFacts_along_ring (g : RingGeom) (Pr : Profiles) (Kop : KOp)
       have hgs : gradSize (R.X u) 0 = ‖T'.pl.xiN 1 u‖ := by
         rw [Layer.gradSize_X_zero R u, ← hKin.xiN_eq u (hera u hu)]
       have hℓ1 : (T'.pl.P 1).gammaStar * (T'.pl.P 1).ell ≤ 1 := hℓ0.trans (min_le_left _ _)
-      have hcoef : ∀ ij : Analysis.Idx (T'.pl.P 1).M, 1 ≤ (ij.1.1 : ℕ) + ij.1.2 →
+      have hcoef : ∀ ij : Analysis.Idx (T'.pl.P 1).M, 1 ≤ (ij.val.1 : ℕ) + ij.val.2 →
           |R.Xt u ij| ≤ max KX 1 := by
         intro ij _
         have h1 : |R.Xt u ij| ≤ ‖R.Xt u‖ := by

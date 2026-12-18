@@ -154,7 +154,7 @@ theorem memLp_thetaFun {θ : Space → Space} (h1 : ContDiff ℝ ∞ θ) (h2 : H
       gcongr
       exact hC ξ
   have hL2 : Integrable (fun ξ => ‖f ξ‖ ^ 2) volume :=
-    (memLp_two_iff_integrable_sq_norm f.continuous.aestronglyMeasurable).1 (f.memLp 2 volume)
+    (memLp_two_iff_integrable_sq_norm f.continuous.aestronglyMeasurable).1 (f.memLp 2 two_ne_zero volume)
   have hcompl : IntegrableOn (fun ξ => ‖thetaFun h1 h2 ξ‖ ^ 2) (Metric.ball 0 1)ᶜ volume := by
     refine Integrable.mono' ((hL2.const_mul ((2 * π)⁻¹ ^ 2)).integrableOn) (hmeas.norm.pow 2).restrict ?_
     refine (ae_restrict_iff' measurableSet_ball.compl).2 (Filter.Eventually.of_forall (fun ξ hξ => ?_))
@@ -187,14 +187,14 @@ theorem inner_freqTr_cplx (b : L2C) {θ : Space → Space} (h1 : ContDiff ℝ �
   change inner ℝ _ (freqTrL2 ((cplxRapid h1 h2).toLp 2 volume)) = _
   rw [l2Iso_inner_map, MeasureTheory.L2.inner_def]
   apply integral_congr_ae
-  filter_upwards [(cplxRapid h1 h2).coeFn_toLp 2, toPhys_ae b] with x hx hy
+  filter_upwards [(cplxRapid h1 h2).coeFn_toLp (p := 2) two_ne_zero, toPhys_ae b] with x hx hy
   rw [hx, hy]
   exact l2Iso_realVec_inner _ _
 
 theorem toPhys_freqTr_cplx {φ : Space → Space} (h1 : ContDiff ℝ ∞ φ) (h2 : HasCompactSupport φ) :
     (toPhys (freqTrL2 ((cplxRapid h1 h2).toLp 2)) : Space → Space) =ᵐ[volume] φ := by
   filter_upwards [toPhys_ae (freqTrL2 ((cplxRapid h1 h2).toLp 2)),
-    (cplxRapid h1 h2).coeFn_toLp 2] with x hx hy
+    (cplxRapid h1 h2).coeFn_toLp (p := 2) two_ne_zero] with x hx hy
   rw [hx, LinearIsometryEquiv.symm_apply_apply, hy]
   ext i
   simp [cplxRapid, cplxField, realVec, complexifyVec]
@@ -211,7 +211,7 @@ theorem inner_thetaFun (a b : L2C)
     exact measure_eq_zero_iff_ae_notMem.1 (measure_singleton (μ := (volume : Measure Space)) 0)
   apply integral_congr_ae
   filter_upwards [hab, hne, (memLp_thetaFun h1 h2).coeFn_toLp,
-    (𝓕 (cplxRapid h1 h2)).coeFn_toLp 2 volume] with ξ h1' h2' h3' h4'
+    (𝓕 (cplxRapid h1 h2)).coeFn_toLp (p := 2) two_ne_zero volume] with ξ h1' h2' h3' h4'
   rw [h1', h3', h4']
   simp only [thetaFun]
   have hpos : (2 * π * ‖ξ‖) ≠ 0 := by
@@ -235,7 +235,7 @@ theorem ofgrad_cplx_deriv {φ : Space → Space} (hφ : IsTestField φ) (k : Fin
       (LineDeriv.lineDerivOp (unitVector k) (cplxRapid hφ.1 hφ.2.1)).toLp 2 := by
   have hm : MemLp (partialField φ k) 2 volume := by
     rw [ofgrad_partial_eq hφ k]
-    exact (LineDeriv.lineDerivOp (unitVector k) (hφ.2.1.toSchwartzMap hφ.1)).memLp 2 volume
+    exact (LineDeriv.lineDerivOp (unitVector k) (hφ.2.1.toSchwartzMap hφ.1)).memLp 2 two_ne_zero volume
   apply Lp.ext
   have e1 := ContinuousLinearMap.coeFn_compLpL (p := 2) (μ := volume) complexifyVec
     (toLpOrZero 2 (partialField φ k))
@@ -244,7 +244,7 @@ theorem ofgrad_cplx_deriv {φ : Space → Space} (hφ : IsTestField φ) (k : Fin
     rw [dite_eq_left hm]
     exact hm.coeFn_toLp
   have e3 := SchwartzMap.coeFn_toLp
-    (LineDeriv.lineDerivOp (unitVector k) (cplxRapid hφ.1 hφ.2.1)) 2 volume
+    (LineDeriv.lineDerivOp (unitVector k) (cplxRapid hφ.1 hφ.2.1)) (p := 2) two_ne_zero volume
   filter_upwards [e1, e2, e3] with x h1 h2 h3
   change (ContinuousLinearMap.compLpL 2 volume complexifyVec _ : Space → Coef) x = _
   rw [h1, h2, h3, SchwartzMap.lineDerivOp_apply_eq_fderiv]
@@ -290,7 +290,7 @@ theorem ofgrad_term_ae (h6 : FieldOpRealized) {φ : Space → Space} (hφ : IsTe
     exact ofgrad_freqTr_toLp _
   rw [e]
   filter_upwards [ofgrad_fieldOp_ae h6 k _, SchwartzMap.coeFn_toLp
-    (𝓕 (LineDeriv.lineDerivOp (unitVector k) (cplxRapid hφ.1 hφ.2.1))) 2 volume] with ξ h1 h2
+    (𝓕 (LineDeriv.lineDerivOp (unitVector k) (cplxRapid hφ.1 hφ.2.1))) (p := 2) two_ne_zero volume] with ξ h1 h2
   rw [h1, h2, SchwartzMap.fourier_lineDerivOp_eq, smul_apply,
     SchwartzMap.smulLeftCLM_apply_apply (by fun_prop), ofgrad_term]
 
@@ -310,7 +310,7 @@ theorem embedX_halfSsp (h6 : FieldOpRealized) (h4 : EmbedMem) {φ : Space → Sp
   have hR : (freqTrL2 ((cplxRapid hφ.1 hφ.2.1).toLp 2) : Space → Coef) =ᵐ[volume]
       fun ξ => (𝓕 (cplxRapid hφ.1 hφ.2.1)) ξ := by
     rw [ofgrad_freqTr_toLp]
-    exact SchwartzMap.coeFn_toLp _ 2 volume
+    exact SchwartzMap.coeFn_toLp _ (p := 2) two_ne_zero volume
   unfold ofGrad
   rw [Fin.sum_univ_three]
   filter_upwards [ofgrad_add3 _ _ _ _ _ _ (ofgrad_term_ae h6 hφ 0) (ofgrad_term_ae h6 hφ 1)
@@ -325,7 +325,7 @@ theorem pairing_integrable {θ : Space → Space} (h1 : ContDiff ℝ ∞ θ) (h2
     (r := 1) (fun a b : Space => inner ℝ a b) 1 continuous_inner
     hf.aestronglyMeasurable hθ.aestronglyMeasurable
     (Filter.Eventually.of_forall fun y => by simpa using nnNorm_inner_le_nnNorm (𝕜 := ℝ) (f y) (θ y))
-  refine memLp_one_iff_integrable.1 (memLp_iff.2 (lt_of_le_of_lt hb ?_))
+  refine memLp_one_iff_integrable.1 ((memLp_iff_eLpNorm_of_ne_zero one_ne_zero).2 (lt_of_le_of_lt hb ?_))
   simpa using ENNReal.mul_lt_top hf.eLpNorm_lt_top hθ.eLpNorm_lt_top
 
 theorem pairing_bound {θ : Space → Space} (h1 : ContDiff ℝ ∞ θ) (h2 : HasCompactSupport θ)

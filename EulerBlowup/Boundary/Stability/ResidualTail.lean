@@ -276,7 +276,7 @@ theorem rpow_bounds_of_pointBounds {g : ℝ^2 → ℝ} {K s ν : ℝ} (hK : 0 �
   · have hy0 : 0 < y 0 := hy.1
     have hr0 : 0 < ‖y‖ := norm_pos_iff.2 fun h ↦ by rw [h] at hy0; simp at hy0
     by_cases hin : ‖y‖ < ν
-    · rw [(hzero y hin).fderiv_eq]; simp only [fderiv_fun_const, Pi.zero_apply, norm_zero]
+    · rw [(hzero y hin).fderiv_eq]; simp only [fderiv_fun_const, norm_zero]
       positivity
     push Not at hin
     have h1 : 1 ≤ ‖y‖ := hν.trans hin

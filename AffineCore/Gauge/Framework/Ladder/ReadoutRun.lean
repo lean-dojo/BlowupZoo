@@ -36,6 +36,411 @@ namespace AffineCore
 open BoussinesqBlowup Ladders TimeRegularity
 namespace MasterRun
 
+/-- The tolerance of the standing hypotheses is at most `1/4`. -/
+private theorem readout_eps_le_quarter {W : StageWindows} {P : DesignParams} {B : ProfileBounds}
+    {ε N1 : ℝ} {k : ℕ → ℕ} {S : SkeletonReadout} (h : StdHypS W P B ε N1 k S) : ε ≤ 1 / 4 := by
+  have h1 := h.eps_le
+  have h2 : min (min (1 / 4 : ℝ) P.sStar) W.Ctl ≤ 1 / 4 :=
+    (min_le_left _ _).trans (min_le_left _ _)
+  linarith
+
+/-- The landing time of a stage `q ≥ 1` lies in its window. -/
+private theorem readout_tB_mem_Iwin {W : StageWindows} {P : DesignParams} {ε N1 : ℝ}
+    {k : ℕ → ℕ} {S : SkeletonReadout} (hS : StageAnalysis.ReadoutFacts W P ε N1 k S) {q : ℕ}
+    (hq : 1 ≤ q) : S.tB q ∈ S.Iwin q := by
+  have hts := readout_stage_times hS hq
+  rw [SkeletonReadout.Iwin]
+  exact ⟨by linarith [hts.1, hts.2.1, hts.2.2.1], hts.2.2.2.2.1⟩
+
+/-- The log gains of the stages `j ≥ 1` are nonnegative. -/
+private theorem readout_logGain_nonneg {P : DesignParams} {N1 : ℝ} {k : ℕ → ℕ} (hN1 : 1 ≤ N1)
+    {j : ℕ} (hj : 1 ≤ j) : 0 ≤ logGain P N1 k j := by
+  rw [logGain, beta]
+  exact mul_nonneg (by positivity)
+    (Real.log_nonneg (Construction.Cascade.OrderChoice.one_le_N P hN1 j hj))
+
+/-- The planting tilts of the readout run are nonnegative. -/
+private theorem readout_stageTilt_nonneg {W : StageWindows} {P : DesignParams} {ε N1 : ℝ}
+    {k : ℕ → ℕ} {S : SkeletonReadout} (hS : StageAnalysis.ReadoutFacts W P ε N1 k S)
+    (hP : P.Admissible) (hN1 : 1 ≤ N1) (j : ℕ) :
+    0 ≤ stageTilt P j (logGain P N1 k j) (S.sigma (j - 2)) (S.sigma (j - 1)) := by
+  rw [stageTilt]
+  split_ifs with hj
+  · exact hP.sStar_pos.le
+  · exact div_nonneg (mul_nonneg (readout_logGain_nonneg hN1 (by omega)) (hS.sigma_pos _).le)
+      (hS.sigma_pos _).le
+
+/-- The tilt amplitudes of the readout run are nonnegative. -/
+private theorem readout_tiltAmplitude_nonneg {W : StageWindows} {P : DesignParams} {ε N1 : ℝ}
+    {k : ℕ → ℕ} {S : SkeletonReadout} (hS : StageAnalysis.ReadoutFacts W P ε N1 k S)
+    (hP : P.Admissible) (hN1 : 1 ≤ N1) (j : ℕ) :
+    0 ≤ tiltAmplitude P j (logGain P N1 k j) (S.sigma (j - 2)) (S.sigma (j - 1)) := by
+  rw [tiltAmplitude]
+  split_ifs with hj
+  · exact mul_nonneg (mul_nonneg hP.cLam_pos.le hP.Lambda1_pos.le) hP.sStar_pos.le
+  · exact mul_nonneg (readout_logGain_nonneg hN1 (by omega)) (readout_stageTilt_nonneg hS hP hN1 j)
+
+/-- The clocks of the readout run are positive. -/
+private theorem facts_of_std_X_pos {W : StageWindows} {P : DesignParams} {ε N1 : ℝ}
+    {k : ℕ → ℕ} {S : SkeletonReadout} (hS : StageAnalysis.ReadoutFacts W P ε N1 k S)
+    (hP : P.Admissible) (j : ℕ) : 0 < rateX (S.Gam P N1 k) (SkeletonReadout.Lam P N1 k) j := by
+  rw [rateX]
+  rcases Nat.eq_zero_or_pos j with rfl | hj
+  · have hsin : 0 < Real.sin P.sStar :=
+      Real.sin_pos_of_pos_of_lt_pi hP.sStar_pos
+        (by linarith [hP.sStar_lt_one, Real.pi_gt_three])
+    simp only [SkeletonReadout.Lam, SkeletonReadout.Gam, steerRate, stageRate, stageTilt,
+      Nat.zero_le, ite_true, Nat.zero_sub]
+    exact mul_pos hP.Lambda1_pos (mul_pos (hS.sigma_pos 0) hsin)
+  · obtain ⟨-, -, -, -, -, hG, hL⟩ := readout_stage_times hS hj
+    exact mul_pos hL hG
+
+/-- The rates of the readout run are nonnegative. -/
+private theorem readout_Gam_nonneg {W : StageWindows} {P : DesignParams} {ε N1 : ℝ}
+    {k : ℕ → ℕ} {S : SkeletonReadout} (hS : StageAnalysis.ReadoutFacts W P ε N1 k S) (j : ℕ) :
+    0 ≤ S.Gam P N1 k j := by
+  rcases Nat.eq_zero_or_pos j with rfl | hj
+  · have h0 : S.Gam P N1 k 0 = S.Gam P N1 k 1 := by rfl
+    rw [h0]
+    exact (readout_stage_times hS le_rfl).2.2.2.2.2.1.le
+  · exact (readout_stage_times hS hj).2.2.2.2.2.1.le
+
+/-- `z_+ ≥ 0` for an admissible design. -/
+private theorem readout_zPlus_nonneg {P : DesignParams} (hP : P.Admissible) :
+    0 ≤ P.cLam * P.Lambda1 * P.H2 * Real.sin P.sStar := by
+  have h1 : 0 ≤ Real.sin P.sStar :=
+    Real.sin_nonneg_of_nonneg_of_le_pi hP.sStar_pos.le
+      (by linarith [hP.sStar_lt_one, Real.pi_gt_three])
+  have h2 : (0 : ℝ) ≤ P.H2 := le_trans zero_le_one hP.one_le_H2
+  exact mul_nonneg (mul_nonneg (mul_nonneg hP.cLam_pos.le hP.Lambda1_pos.le) h2) h1
+
+/-- `N_q P_q(t_b) ≤ σ_q² / ζ_lo` for the readout run. -/
+private theorem facts_of_std_NP_le {W : StageWindows} {P : DesignParams} {ε N1 : ℝ}
+    {k : ℕ → ℕ} {S : SkeletonReadout} (hS : StageAnalysis.ReadoutFacts W P ε N1 k S)
+    (hW : W.Valid) (hN1 : 1 ≤ N1) (q : ℕ) (hq : 1 ≤ q) :
+    N P N1 q * S.Pamp q (S.tB q) ≤ S.sigma q ^ 2 / W.zetaLo := by
+  have hI := readout_tB_mem_Iwin hS hq
+  have hz : W.zetaLo ≤ ‖S.zeta q (S.tB q)‖ := (hS.zeta_window hq hI).1
+  have hΘ : S.Theta q (S.tB q) < 0 := hS.theta_neg hq hI
+  have hPq : 0 ≤ S.Pamp q (S.tB q) := by rw [SkeletonReadout.Pamp]; linarith
+  have hA := (readout_acc_A_tB hS hq).2
+  rw [SkeletonReadout.Aamp, ite_eq_right (Nat.one_le_iff_ne_zero.mp hq)] at hA
+  have hN := readout_N_nonneg P (le_trans zero_le_one hN1) q
+  rw [le_div_iff₀ hW.zetaLo_pos]
+  calc N P N1 q * S.Pamp q (S.tB q) * W.zetaLo
+      ≤ N P N1 q * S.Pamp q (S.tB q) * ‖S.zeta q (S.tB q)‖ :=
+        mul_le_mul_of_nonneg_left hz (mul_nonneg hN hPq)
+    _ = N P N1 q * ‖S.zeta q (S.tB q)‖ * S.Pamp q (S.tB q) := by ring
+    _ ≤ S.sigma q ^ 2 := hA
+
+/-- The first tilt of the readout run is `s_*` during growth and blend of stage one. -/
+private theorem facts_of_std_phi_one_GB {W : StageWindows} {P : DesignParams} {ε N1 : ℝ}
+    {k : ℕ → ℕ} {S : SkeletonReadout} (hS : StageAnalysis.ReadoutFacts W P ε N1 k S) (t : ℝ)
+    (ht : t ∈ Icc (S.tIn 1) (S.tOne 1)) : S.tilt 1 t = P.sStar := by
+  obtain ⟨ht1, ht2⟩ := ht
+  have hts := readout_stage_times hS (le_refl 1)
+  have hI : t ∈ S.Iwin 1 := by
+    rw [SkeletonReadout.Iwin]
+    exact ⟨ht1, by linarith [hts.2.2.1, hts.2.2.2.2.1]⟩
+  have e01 : S.thetaPair 0 1 t = P.sStar := hS.theta01 hI
+  have hψ : S.psi t = 0 :=
+    hS.psi_zero_early ⟨le_trans (le_trans zero_le_one (readout_one_le_tIn hS le_rfl)) ht1, ht2⟩
+  have e2 : S.thetaPair 0 1 t = S.tilt 1 t + S.psi t := by
+    simp only [SkeletonReadout.thetaPair, SkeletonReadout.tilt, ite_true,
+        ite_eq_right one_ne_zero]
+    ring
+  linarith
+
+/-- The equation of the angle gaps of the readout run. -/
+private theorem facts_of_std_angle_ode {P : DesignParams} {N1 : ℝ} {k : ℕ → ℕ}
+    {S : SkeletonReadout} (h417 : AngleForm P N1 k S) (l q : ℕ) (hq : 2 ≤ q) (hql : q ≤ l)
+    (t : ℝ) (ht : t ∈ Icc (S.tIn l) (S.tB l)) :
+    HasDerivWithinAt (S.vartheta q)
+      (-(S.Omega (q - 1) t * Real.sin (S.vartheta q t) * Real.sin (S.vartheta q t)) -
+        ∑ p ∈ Finset.Icc 1 (q - 2), S.Omega p t * Real.sin (S.vartheta q t) *
+          Real.sin (S.thetaPair p q t + S.thetaPair p (q - 1) t))
+      (Icc (S.tIn l) (S.tB l)) t := by
+  have h1 := (h417 l (by omega)).2.1 q hq hql t ht
+  refine h1.congr_deriv ?_
+  have hI : Finset.Ico 1 (q - 1) = Finset.Icc 1 (q - 2) := by rfl
+  rw [hI, Finset.mul_sum, pow_two]
+  congr 1
+  · ring
+  · refine Finset.sum_congr rfl fun p _ ↦ ?_
+    ring
+
+/-- The equation of the log covector lengths of the readout run. -/
+private theorem facts_of_std_rho_ode {P : DesignParams} {N1 : ℝ} {k : ℕ → ℕ}
+    {S : SkeletonReadout} (h417 : AngleForm P N1 k S) (l q : ℕ) (hq : 2 ≤ q) (hql : q ≤ l)
+    (t : ℝ) (ht : t ∈ Icc (S.tIn l) (S.tB l)) :
+    HasDerivWithinAt (S.rho q)
+      (1 / 2 * (S.Omega (q - 1) t * Real.sin (2 * S.vartheta q t)) +
+        1 / 2 * ∑ p ∈ Finset.Icc 1 (q - 2), S.Omega p t * Real.sin (2 * S.thetaPair p q t))
+      (Icc (S.tIn l) (S.tB l)) t := by
+  have h1 := (h417 l (by omega)).2.2.1.1 q (by omega) hql t ht
+  refine h1.congr_deriv ?_
+  have hI : Finset.Ico 1 (q - 1) = Finset.Icc 1 (q - 2) := by rfl
+  have hθ : S.thetaPair (q - 1) q t = S.vartheta q t := rfl
+  rw [show Finset.Ico 1 q = Finset.Ico 1 (q - 1 + 1) by rw [show q - 1 + 1 = q by omega],
+    Finset.sum_Ico_succ_top (by omega : 1 ≤ q - 1), hI, hθ]
+  ring
+
+/-- Older tilts of the readout run in terms of the newest tilt and the pair angles. -/
+private theorem facts_of_std_phi_split (S : SkeletonReadout) (l p : ℕ) (_ : 1 ≤ p) :
+    (p + 1 < l → ∀ t ∈ Icc (S.tIn l) (S.tOne l),
+        S.tilt p t = S.tilt (l - 1) t - S.thetaPair p (l - 1) t) ∧
+      (p < l → ∀ t ∈ Icc (S.tOne l) (S.tB l), S.tilt p t = S.tilt l t - S.thetaPair p l t) := by
+  constructor <;>
+  · intro _ t _
+    rw [SkeletonReadout.thetaPair]
+    ring
+
+/-- The bound on the inverse frequency factors of the readout run. -/
+private theorem facts_of_std_Ninv_le {W : StageWindows} {P : DesignParams} {B : ProfileBounds}
+    {ε N1 : ℝ} {k : ℕ → ℕ} {S : SkeletonReadout} (h : StdHypS W P B ε N1 k S) (hN1 : 1 ≤ N1)
+    (q : ℕ) (hq : 1 ≤ q) :
+    (N P N1 q)⁻¹ ≤ W.zetaHi * (1 + ε) * S.Pamp q (S.tB q) / ((1 - ε) * S.sigma q ^ 2) := by
+  have hS : StageAnalysis.ReadoutFacts W P ε N1 k S := h.facts
+  have hI := readout_tB_mem_Iwin hS hq
+  have hz : ‖S.zeta q (S.tB q)‖ ≤ W.zetaHi := (hS.zeta_window hq hI).2
+  have hΘ : S.Theta q (S.tB q) < 0 := hS.theta_neg hq hI
+  have hPq : 0 ≤ S.Pamp q (S.tB q) := by rw [SkeletonReadout.Pamp]; linarith
+  have hA := (readout_acc_A_tB hS hq).1
+  rw [SkeletonReadout.Aamp, ite_eq_right (Nat.one_le_iff_ne_zero.mp hq)] at hA
+  have hN := readout_N_nonneg P (le_trans zero_le_one hN1) q
+  have hε1 : ε ≤ 1 / 4 := readout_eps_le_quarter h
+  have hε0 := h.eps_pos.le
+  have hσ := hS.sigma_pos q
+  have hY : 0 < (1 - ε) * S.sigma q ^ 2 := mul_pos (by linarith) (pow_pos hσ 2)
+  have hkey : (1 - ε) * S.sigma q ^ 2 ≤ N P N1 q * (W.zetaHi * (1 + ε) * S.Pamp q (S.tB q)) :=
+    calc (1 - ε) * S.sigma q ^ 2 ≤ N P N1 q * ‖S.zeta q (S.tB q)‖ * S.Pamp q (S.tB q) := hA
+      _ ≤ N P N1 q * W.zetaHi * S.Pamp q (S.tB q) := by
+        have := mul_le_mul_of_nonneg_left hz (mul_nonneg hN hPq)
+        nlinarith
+      _ ≤ N P N1 q * (W.zetaHi * (1 + ε) * S.Pamp q (S.tB q)) := by
+        have h0 : 0 ≤ N P N1 q * W.zetaHi * S.Pamp q (S.tB q) :=
+          mul_nonneg (mul_nonneg hN (le_trans (norm_nonneg _) hz)) hPq
+        nlinarith
+  have hNpos : 0 < N P N1 q := by
+    rcases hN.lt_or_eq with hlt | heq
+    · exact hlt
+    · rw [← heq, zero_mul] at hkey; exact absurd hkey (not_le.mpr hY)
+  rw [inv_le_iff_one_le_mul₀' hNpos, ← mul_div_assoc, one_le_div hY]
+  exact hkey
+
+/-- `𝒢_1` of the readout run is the unit `σ_0 Γ_1`. -/
+private theorem facts_of_std_G_one {W : StageWindows} {P : DesignParams} {ε N1 : ℝ}
+    {k : ℕ → ℕ} {S : SkeletonReadout} (hS : StageAnalysis.ReadoutFacts W P ε N1 k S)
+    (hP : P.Admissible) (l : ℕ) (hl : 1 ≤ l) (t : ℝ) (ht : t ∈ Icc (S.tIn l) (S.tB l)) :
+    S.calG P N1 k 1 t = unitU S.sigma (S.Gam P N1 k) 1 := by
+  have e01 : S.thetaPair 0 1 t = P.sStar :=
+    hS.theta01 (readout_window_subset_Iwin hS le_rfl hl ht)
+  have hσ : S.sigma 0 ^ 2 = P.A0 := by
+    rw [hS.sigma_zero, DesignParams.sigma0, Real.sq_sqrt (le_trans zero_le_one hP.one_le_A0)]
+  simp only [SkeletonReadout.calG, Finset.sum_range_one, SkeletonReadout.ramp,
+    SkeletonReadout.Aamp, unitU, SkeletonReadout.Gam, stageRate, stageTilt,
+    le_refl, ite_true, Nat.sub_self, e01]
+  rw [← hσ]
+  ring
+
+/-- The previous tilt of the readout run is zero during growth. -/
+private theorem facts_of_std_phi_zero_G {W : StageWindows} {P : DesignParams} {ε N1 : ℝ}
+    {k : ℕ → ℕ} {S : SkeletonReadout} (hS : StageAnalysis.ReadoutFacts W P ε N1 k S)
+    (hW : W.Valid) (l : ℕ) (hl : 1 ≤ l) (t : ℝ) (ht : t ∈ Icc (S.tIn l) (S.tA l)) :
+    S.tilt (l - 1) t = 0 := by
+  obtain ⟨ht1, ht2⟩ := ht
+  have hts := readout_stage_times hS hl
+  rcases Nat.eq_or_lt_of_le hl with h1 | h1
+  · subst h1
+    have hψ : S.psi t = 0 :=
+      hS.psi_zero_early ⟨le_trans (le_trans zero_le_one (readout_one_le_tIn hS le_rfl)) ht1,
+        by linarith [hts.2.1]⟩
+    simp [SkeletonReadout.tilt, hψ]
+  · have hj : 1 ≤ l - 1 := by omega
+    have hts' := readout_stage_times hS hj
+    have hl' : l - 1 + 1 = l := by omega
+    have hhold := hS.hold_zero hj (t := t) ⟨by rw [hts'.2.2.2.1, hl']; exact ht1,
+        by rw [hl']; exact ht2⟩
+    have hI : t ∈ S.Iwin (l - 1) := by
+      rw [SkeletonReadout.Iwin]
+      refine ⟨?_, by linarith [hts.2.1, hts.2.2.1, hts.2.2.2.2.1]⟩
+      have := hts'.2.2.2.1
+      rw [hl'] at this
+      linarith [hts'.1, hts'.2.1, hts'.2.2.1]
+    have hpol := (hS.zeta_polar hj hI).1
+    have hφ := (hS.zeta_polar hj hI).2
+    have hz : 0 < ‖S.zeta (l - 1) t‖ :=
+      lt_of_lt_of_le hW.zetaLo_pos (hS.zeta_window hj hI).1
+    have h0 : (S.zeta (l - 1) t) 0 = ‖S.zeta (l - 1) t‖ * Real.sin (S.phi (l - 1) t) := by
+      conv_lhs => rw [hpol]
+      simp [(Mat2.unitAt_coord _).1]
+    rw [hhold.2] at h0
+    have hsin : Real.sin (S.phi (l - 1) t) = 0 := by grind
+    rw [SkeletonReadout.tilt, ite_eq_right (by omega)]
+    rw [abs_lt] at hφ
+    exact (Real.sin_eq_zero_iff_of_lt_of_lt (by linarith [Real.pi_pos])
+        (by linarith [Real.pi_pos])).mp hsin
+
+/-- The previous tilt of the readout run is zero during the blend of the first two stages. -/
+private theorem facts_of_std_phi_zero_Bl12 {P : DesignParams} {N1 : ℝ} {k : ℕ → ℕ}
+    {S : SkeletonReadout} (h417 : AngleForm P N1 k S) (l : ℕ) (hl : 1 ≤ l) (hl2 : l ≤ 2)
+    (t : ℝ) (ht : t ∈ Icc (S.tA l) (S.tOne l)) : S.tilt (l - 1) t = 0 := by
+  have ht' : t ∈ S.Gwin l ∪ S.Blwin l := Or.inr ht
+  rcases Nat.eq_or_lt_of_le hl with h1 | h1
+  · subst h1
+    have hψ := ((h417 1 le_rfl).2.2.2.2.2.1.2.1 rfl).1 t ht'
+    simp [SkeletonReadout.tilt, hψ]
+  · have h2 : l = 2 := by omega
+    subst h2
+    have hφ := (((h417 2 (by norm_num)).2.2.2.2.2.1.2.2 rfl) t ht').2.1
+    simpa [SkeletonReadout.tilt] using hφ
+
+/-- The first tilt of the readout run during the first steer, from the steer prescription. -/
+private theorem facts_of_std_phi_S1 {W : StageWindows} {P : DesignParams} {ε N1 : ℝ}
+    {k : ℕ → ℕ} {S : SkeletonReadout} (hS : StageAnalysis.ReadoutFacts W P ε N1 k S)
+    (h417 : AngleForm P N1 k S) (t : ℝ) (ht : t ∈ Icc (S.tOne 1) (S.tB 1)) :
+    S.tilt 1 t = Real.arcsin (Real.sin P.sStar *
+        (1 - P.eta (S.Gam P N1 k 1 * (t - S.tOne 1))) -
+      S.lam 1 * P.eta2 (rateX (S.Gam P N1 k) (SkeletonReadout.Lam P N1 k) 1 * (t - S.tOne 1) -
+        SkeletonReadout.Lam P N1 k 1)) := by
+  have h1 := ((h417 1 le_rfl).2.2.2.2.2.1.2.1 rfl).2 t ht
+  rw [SkeletonReadout.tilt, ite_eq_right one_ne_zero, h1, SkeletonReadout.Zsteer,
+    SkeletonReadout.ZsteerAt]
+  have hts := readout_stage_times hS (le_refl 1)
+  have hΓ : S.Gam P N1 k 1 ≠ 0 := hts.2.2.2.2.2.1.ne'
+  have hI : S.tOne 1 ∈ S.Iwin 1 := by
+    rw [SkeletonReadout.Iwin]
+    exact ⟨by linarith [hts.1, hts.2.1], by linarith [hts.2.2.1, hts.2.2.2.2.1]⟩
+  have hpol1 := (hS.zeta_polar le_rfl hI).1
+  have hnorm : ‖S.zeta 1 (S.tOne 1)‖ = 1 := hS.zeta_one_unit hI
+  have e01 : S.thetaPair 0 1 (S.tOne 1) = P.sStar := hS.theta01 hI
+  have hψ : S.psi (S.tOne 1) = 0 :=
+    hS.psi_zero_early ⟨by linarith [readout_one_le_tIn hS (le_refl 1), hts.1, hts.2.1], le_rfl⟩
+  have hφ : S.phi 1 (S.tOne 1) = P.sStar := by
+    simp only [SkeletonReadout.thetaPair, SkeletonReadout.tilt, ite_true,
+        ite_eq_right one_ne_zero,
+      hψ] at e01
+    linarith
+  have h0 : (S.zeta 1 (S.tOne 1)) 0 = Real.sin P.sStar := by
+    conv_lhs => rw [hpol1]
+    simp [(Mat2.unitAt_coord _).1, hnorm, hφ]
+  have harg : SkeletonReadout.Lam P N1 k 1 * S.Gam P N1 k 1 *
+      (t - S.tOne 1 - (S.Gam P N1 k 1)⁻¹)
+      = SkeletonReadout.Lam P N1 k 1 * S.Gam P N1 k 1 * (t - S.tOne 1) -
+        SkeletonReadout.Lam P N1 k 1 := by grind
+  rw [h0, hnorm, harg, rateX]
+  congr 1
+  ring
+
+/-- The newest tilt of the readout run during the steer, from the steer prescription. -/
+private theorem facts_of_std_phi_S {W : StageWindows} {P : DesignParams} {ε N1 : ℝ}
+    {k : ℕ → ℕ} {S : SkeletonReadout} (hS : StageAnalysis.ReadoutFacts W P ε N1 k S)
+    (h417 : AngleForm P N1 k S) (l : ℕ) (hl : 2 ≤ l) (t : ℝ)
+    (ht : t ∈ Icc (S.tOne l) (S.tB l)) :
+    S.tilt l t = Real.arcsin (((S.zeta l (S.tOne l)) 0 *
+        (1 - P.eta (S.Gam P N1 k l * (t - S.tOne l))) -
+      S.lam l * ‖S.zeta l (S.tOne l)‖ *
+        P.eta2 (rateX (S.Gam P N1 k) (SkeletonReadout.Lam P N1 k) l * (t - S.tOne l) -
+          SkeletonReadout.Lam P N1 k l)) * Real.exp (-(S.rho l t))) := by
+  have h1 := ((h417 l (by omega)).2.2.2.2.2.1.1 hl).2.2.2 t ht
+  rw [SkeletonReadout.tilt, ite_eq_right (by omega), h1, SkeletonReadout.Zsteer,
+    SkeletonReadout.ZsteerAt, rateX]
+  have hΓ : S.Gam P N1 k l ≠ 0 := (readout_stage_times hS (by omega : 1 ≤ l)).2.2.2.2.2.1.ne'
+  have harg : SkeletonReadout.Lam P N1 k l * S.Gam P N1 k l *
+      (t - S.tOne l - (S.Gam P N1 k l)⁻¹)
+      = SkeletonReadout.Lam P N1 k l * S.Gam P N1 k l * (t - S.tOne l) -
+        SkeletonReadout.Lam P N1 k l := by grind
+  rw [harg]
+
+/-- The ramps of the stages `i` with `i + 1 ≤ l` are one on the window of stage `l`. -/
+private theorem readout_ramp_eq_one_of_lt {W : StageWindows} {P : DesignParams} {ε N1 : ℝ}
+    {k : ℕ → ℕ} {S : SkeletonReadout} (hS : StageAnalysis.ReadoutFacts W P ε N1 k S) {i l : ℕ}
+    (hi : 1 ≤ i) (hil : i + 1 ≤ l) {t : ℝ} (ht : t ∈ Icc (S.tIn l) (S.tB l)) :
+    S.ramp P N1 k i t = 1 := by
+  refine hS.ramp_eq_one hi (readout_window_subset_Iwin hS hi (by omega) ht) ?_
+  have h1 := hS.ramp_inside_growth hi
+  have h2 := (readout_stage_times hS hi).2.2.2.1
+  have h3 : S.tIn (i + 1) ≤ S.tIn l :=
+    TimeRegularity.SizesZ2Closed.tIn_mono hS (by omega) (by omega)
+  have h4 := (readout_stage_times hS hi).2.1
+  have h5 := (readout_stage_times hS hi).2.2.1
+  linarith [ht.1]
+
+/-- `θ_{0,k} = s_* + Σ_{2 ≤ q ≤ k} ϑ_q` for the readout run. -/
+private theorem facts_of_std_theta0_sum {W : StageWindows} {P : DesignParams} {ε N1 : ℝ}
+    {k : ℕ → ℕ} {S : SkeletonReadout} (hS : StageAnalysis.ReadoutFacts W P ε N1 k S)
+    (l k' : ℕ) (hk : 1 ≤ k') (hkl : k' ≤ l) (t : ℝ) (ht : t ∈ Icc (S.tIn l) (S.tB l)) :
+    S.thetaPair 0 k' t = P.sStar + ∑ q ∈ Finset.Icc 2 k', S.vartheta q t := by
+  have e01 : S.thetaPair 0 1 t = P.sStar :=
+    hS.theta01 (readout_window_subset_Iwin hS le_rfl (hk.trans hkl) ht)
+  rcases Nat.eq_or_lt_of_le hk with h1 | h1
+  · subst h1
+    rw [e01, show Finset.Icc 2 1 = ∅ from Finset.Icc_eq_empty_of_lt one_lt_two,
+      Finset.sum_empty, add_zero]
+  · have e2 : ∑ q ∈ Finset.Icc 2 k', S.vartheta q t = S.tilt k' t - S.tilt 1 t := by
+      simp only [SkeletonReadout.vartheta]
+      exact readout_sum_telescope (fun q ↦ S.tilt q t) h1
+    rw [e2, ← e01, SkeletonReadout.thetaPair, SkeletonReadout.thetaPair]
+    ring
+
+/-- `𝒢_q = A_0 sin θ_{0,q} + Σ_{i < q} A_i sin θ_{i,q}` for the readout run. -/
+private theorem facts_of_std_G_eq {W : StageWindows} {P : DesignParams} {ε N1 : ℝ}
+    {k : ℕ → ℕ} {S : SkeletonReadout} (hS : StageAnalysis.ReadoutFacts W P ε N1 k S)
+    (l q : ℕ) (hq : 1 ≤ q) (hql : q ≤ l) (t : ℝ) (ht : t ∈ Icc (S.tIn l) (S.tB l)) :
+    S.calG P N1 k q t = P.A0 * Real.sin (S.thetaPair 0 q t) +
+      ∑ i ∈ Finset.Icc 1 (q - 1), S.Aamp P N1 i t * Real.sin (S.thetaPair i q t) := by
+  obtain ⟨q', rfl⟩ : ∃ q', q = q' + 1 := ⟨q - 1, by omega⟩
+  rw [SkeletonReadout.calG, Finset.sum_range_succ', Nat.add_sub_cancel,
+    show Finset.Icc 1 q' = Finset.Ico 1 (q' + 1) from rfl, Finset.sum_Ico_eq_sum_range,
+    Nat.add_sub_cancel]
+  have e0 : S.ramp P N1 k 0 t * S.Aamp P N1 0 t * Real.sin (S.thetaPair 0 (q' + 1) t)
+      = P.A0 * Real.sin (S.thetaPair 0 (q' + 1) t) := by
+    simp [SkeletonReadout.ramp, SkeletonReadout.Aamp]
+  rw [e0, add_comm]
+  congr 1
+  refine Finset.sum_congr rfl fun i hi ↦ ?_
+  rw [Finset.mem_range] at hi
+  rw [add_comm 1 i, readout_ramp_eq_one_of_lt hS (i := i + 1) (by omega) (by omega) ht, one_mul]
+
+/-- The range of the kick strengths of the readout run for `l ≥ 2`. -/
+private theorem facts_of_std_lam_le {W : StageWindows} {P : DesignParams} {ε N1 : ℝ}
+    {k : ℕ → ℕ} {S : SkeletonReadout} (hS : StageAnalysis.ReadoutFacts W P ε N1 k S)
+    (hP : P.Admissible) (hN1 : 1 ≤ N1) (l : ℕ) (hl : 2 ≤ l) :
+    0 ≤ S.lam l ∧ S.lam l * ‖S.zeta l (S.tOne l)‖ ≤
+      P.cLam * W.zetaHi * steerWeight P.cLam P.sStar (S.varpi P N1 k) l := by
+  have hlam : S.lam l ∈ Icc 0 (S.lamMax P N1 k l) := hS.lam_range (by omega)
+  refine ⟨hlam.1, ?_⟩
+  have hts := readout_stage_times hS (by omega : 1 ≤ l)
+  have hI : S.tOne l ∈ S.Iwin l := by
+    rw [SkeletonReadout.Iwin]
+    exact ⟨by linarith [hts.1, hts.2.1], by linarith [hts.2.2.1, hts.2.2.2.2.1]⟩
+  have hz : ‖S.zeta l (S.tOne l)‖ ≤ W.zetaHi := (hS.zeta_window (by omega) hI).2
+  have hL : 0 ≤ logGain P N1 k l := readout_logGain_nonneg hN1 (by omega)
+  have hs0 : 0 ≤ S.sTilt P N1 k l := readout_stageTilt_nonneg hS hP hN1 l
+  have hmax : S.lamMax P N1 k l ≤ P.cLam * S.varpi P N1 k l := by
+    change steerRange P l (logGain P N1 k l) (S.sigma (l - 2)) (S.sigma (l - 1)) ≤
+      P.cLam * tiltAmplitude P l (logGain P N1 k l) (S.sigma (l - 2)) (S.sigma (l - 1))
+    rw [steerRange, tiltAmplitude, ite_eq_right (by omega), ite_eq_right (by omega), mul_assoc]
+    refine mul_le_mul_of_nonneg_left
+        (mul_le_mul_of_nonneg_left (Real.sin_le ?_) hL) hP.cLam_pos.le
+    exact hs0
+  have hsw : steerWeight P.cLam P.sStar (S.varpi P N1 k) l = S.varpi P N1 k l := rfl
+  rw [hsw]
+  calc S.lam l * ‖S.zeta l (S.tOne l)‖ ≤ S.lamMax P N1 k l * W.zetaHi :=
+        mul_le_mul hlam.2 hz (norm_nonneg _) (hlam.1.trans hlam.2)
+    _ ≤ P.cLam * S.varpi P N1 k l * W.zetaHi :=
+        mul_le_mul_of_nonneg_right hmax (le_trans (norm_nonneg _) hz)
+    _ = P.cLam * W.zetaHi * S.varpi P N1 k l := by ring
+
+/-- The range of the first kick strength of the readout run. -/
+private theorem facts_of_std_lam_one_le {W : StageWindows} {P : DesignParams} {ε N1 : ℝ}
+    {k : ℕ → ℕ} {S : SkeletonReadout} (hS : StageAnalysis.ReadoutFacts W P ε N1 k S)
+    (hP : P.Admissible) : 0 ≤ S.lam 1 ∧ S.lam 1 ≤ P.Lambda1 * P.sStar := by
+  have hlam : S.lam 1 ∈ Icc 0 (S.lamMax P N1 k 1) := hS.lam_range le_rfl
+  have h1 := (readout_acc_lam_one hS).2
+  exact ⟨hlam.1,
+    h1.trans (mul_le_mul_of_nonneg_left (Real.sin_le hP.sStar_pos.le) hP.Lambda1_pos.le)⟩
+
 /-- The facts of the readout run, from the standing hypotheses, Lemma 4.17, the schedule facts at
 `ε` and `ε/4`, `Λ_1 ≥ 1` and `ε g^8 ≤ 1`. -/
 theorem facts_of_std {W : StageWindows} {A : Letters} {P : DesignParams} {B : ProfileBounds}
@@ -63,41 +468,11 @@ theorem facts_of_std {W : StageWindows} {A : Letters} {P : DesignParams} {B : Pr
     hW := h.valid
     hA := hA
     hP := hP
-    X_pos := by
-      intro j
-      change 0 < rateX (S.Gam P N1 k) (SkeletonReadout.Lam P N1 k) j
-      rw [rateX]
-      rcases Nat.eq_zero_or_pos j with rfl | hj
-      · have hsin : 0 < Real.sin P.sStar :=
-          Real.sin_pos_of_pos_of_lt_pi hP.sStar_pos
-            (by linarith [hP.sStar_lt_one, Real.pi_gt_three])
-        simp only [SkeletonReadout.Lam, SkeletonReadout.Gam, steerRate, stageRate, stageTilt,
-          Nat.zero_le, ite_true, Nat.zero_sub]
-        exact mul_pos hP.Lambda1_pos (mul_pos (hS.sigma_pos 0) hsin)
-      · obtain ⟨-, -, -, -, -, hG, hL⟩ := readout_stage_times hS hj
-        exact mul_pos hL hG
+    X_pos := facts_of_std_X_pos hS hP
     X_mono := sched_X_mono h hsched
     sig_pos := hS.sigma_pos
-    s_nonneg := by
-      intro j
-      change 0 ≤ stageTilt P j (logGain P N1 k j) (S.sigma (j - 2)) (S.sigma (j - 1))
-      rw [stageTilt]
-      split_ifs with hj
-      · exact hP.sStar_pos.le
-      · have hj2 : 1 ≤ j := by omega
-        have hL : 0 ≤ logGain P N1 k j := by
-          rw [logGain, beta]
-          exact mul_nonneg (by positivity)
-              (Real.log_nonneg (Construction.Cascade.OrderChoice.one_le_N P hN1 j hj2))
-        exact div_nonneg (mul_nonneg hL (hS.sigma_pos _).le) (hS.sigma_pos _).le
-    Gam_nonneg := by
-      intro j
-      rcases Nat.eq_zero_or_pos j with rfl | hj
-      · have h0 : S.Gam P N1 k 0 = S.Gam P N1 k 1 := by rfl
-        change 0 ≤ S.Gam P N1 k 0
-        rw [h0]
-        exact (readout_stage_times hS le_rfl).2.2.2.2.2.1.le
-      · exact (readout_stage_times hS hj).2.2.2.2.2.1.le
+    s_nonneg := readout_stageTilt_nonneg hS hP hN1
+    Gam_nonneg := readout_Gam_nonneg hS
     Gam_pos := fun j hj ↦ (readout_stage_times hS hj).2.2.2.2.2.1
     psi_smooth := fun l hl ↦ (readout_acc_psi_smooth hS).mono (readout_window_subset_Ico hS hl)
     phi_smooth := fun l j hl hjl ↦ by
@@ -111,37 +486,14 @@ theorem facts_of_std {W : StageWindows} {A : Letters} {P : DesignParams} {B : Pr
         rw [e]
         exact (StageAnalysis.ReadoutFacts.phi_smooth hS hj).mono
             (readout_window_subset_Iwin hS hj hjl)
-    varpi_nonneg := by
-      intro j
-      change 0 ≤ tiltAmplitude P j (logGain P N1 k j) (S.sigma (j - 2)) (S.sigma (j - 1))
-      rw [tiltAmplitude]
-      split_ifs with hj
-      · exact mul_nonneg (mul_nonneg hP.cLam_pos.le hP.Lambda1_pos.le) hP.sStar_pos.le
-      · have hj2 : 1 ≤ j := by omega
-        have hL : 0 ≤ logGain P N1 k j := by
-          rw [logGain, beta]
-          exact mul_nonneg (by positivity)
-              (Real.log_nonneg (Construction.Cascade.OrderChoice.one_le_N P hN1 j hj2))
-        refine mul_nonneg hL ?_
-        rw [stageTilt, ite_eq_right hj]
-        exact div_nonneg (mul_nonneg hL (hS.sigma_pos _).le) (hS.sigma_pos _).le
+    varpi_nonneg := readout_tiltAmplitude_nonneg hS hP hN1
     cLam_nonneg := hP.cLam_pos.le
     sStar_nonneg := hP.sStar_pos.le
-    zPlus_nonneg := by
-      change 0 ≤ P.cLam * P.Lambda1 * P.H2 * Real.sin P.sStar
-      have h1 : 0 ≤ Real.sin P.sStar :=
-        Real.sin_nonneg_of_nonneg_of_le_pi hP.sStar_pos.le
-          (by linarith [hP.sStar_lt_one, Real.pi_gt_three])
-      have h2 : (0 : ℝ) ≤ P.H2 := le_trans zero_le_one hP.one_le_H2
-      exact mul_nonneg (mul_nonneg (mul_nonneg hP.cLam_pos.le hP.Lambda1_pos.le) h2) h1
+    zPlus_nonneg := readout_zPlus_nonneg hP
     eps_nonneg := h.eps_pos.le
     P_end_nonneg := fun q hq ↦ by
       change 0 ≤ S.Pamp q (S.tB q)
-      have hts := readout_stage_times hS hq
-      have hI : S.tB q ∈ S.Iwin q := by
-        rw [SkeletonReadout.Iwin]
-        exact ⟨by linarith [hts.1, hts.2.1, hts.2.2.1], hts.2.2.2.2.1⟩
-      have hΘ := hS.theta_neg hq hI
+      have hΘ := hS.theta_neg hq (readout_tB_mem_Iwin hS hq)
       rw [SkeletonReadout.Pamp]
       linarith
     tIn_lt_tA := fun l hl ↦ (readout_stage_times hS hl).1
@@ -161,68 +513,17 @@ theorem facts_of_std {W : StageWindows} {A : Letters} {P : DesignParams} {B : Pr
       change S.sigma 0 ^ 2 = P.A0
       rw [hS.sigma_zero, DesignParams.sigma0, Real.sq_sqrt (le_trans zero_le_one hP.one_le_A0)]
     Nsch_nonneg := fun q ↦ readout_N_nonneg P (le_trans zero_le_one hN1) q
-    NP_le := fun q hq ↦ by
-      change N P N1 q * S.Pamp q (S.tB q) ≤ S.sigma q ^ 2 / W.zetaLo
-      have hts := readout_stage_times hS hq
-      have hI : S.tB q ∈ S.Iwin q := by
-        rw [SkeletonReadout.Iwin]
-        exact ⟨by linarith [hts.1, hts.2.1, hts.2.2.1], hts.2.2.2.2.1⟩
-      have hz : W.zetaLo ≤ ‖S.zeta q (S.tB q)‖ := (hS.zeta_window hq hI).1
-      have hΘ : S.Theta q (S.tB q) < 0 := hS.theta_neg hq hI
-      have hPq : 0 ≤ S.Pamp q (S.tB q) := by rw [SkeletonReadout.Pamp]; linarith
-      have hA := (readout_acc_A_tB hS hq).2
-      rw [SkeletonReadout.Aamp, ite_eq_right (Nat.one_le_iff_ne_zero.mp hq)] at hA
-      have hN := readout_N_nonneg P (le_trans zero_le_one hN1) q
-      rw [le_div_iff₀ h.valid.zetaLo_pos]
-      calc N P N1 q * S.Pamp q (S.tB q) * W.zetaLo
-          ≤ N P N1 q * S.Pamp q (S.tB q) * ‖S.zeta q (S.tB q)‖ :=
-            mul_le_mul_of_nonneg_left hz (mul_nonneg hN hPq)
-        _ = N P N1 q * ‖S.zeta q (S.tB q)‖ * S.Pamp q (S.tB q) := by ring
-        _ ≤ S.sigma q ^ 2 := hA
+    NP_le := facts_of_std_NP_le hS h.valid hN1
     A0_small := sched_A0_small h hsched
     Omega_blend_small := fun l hl t ht ↦
       (readout_acc_blend_small hS (by omega : 2 ≤ l) ht).2
-    phi_one_GB := fun t ht ↦ by
-      obtain ⟨ht1, ht2⟩ : S.tIn 1 ≤ t ∧ t ≤ S.tOne 1 := ht
-      change S.tilt 1 t = P.sStar
-      have hts := readout_stage_times hS (le_refl 1)
-      have hI : t ∈ S.Iwin 1 := by
-        rw [SkeletonReadout.Iwin]
-        exact ⟨ht1, by linarith [hts.2.2.1, hts.2.2.2.2.1]⟩
-      have e01 : S.thetaPair 0 1 t = P.sStar := hS.theta01 hI
-      have hψ : S.psi t = 0 :=
-        hS.psi_zero_early ⟨le_trans (le_trans zero_le_one (readout_one_le_tIn hS le_rfl)) ht1, ht2⟩
-      have e2 : S.thetaPair 0 1 t = S.tilt 1 t + S.psi t := by
-        simp only [SkeletonReadout.thetaPair, SkeletonReadout.tilt, ite_true,
-            ite_eq_right one_ne_zero]
-        ring
-      linarith
+    phi_one_GB := facts_of_std_phi_one_GB hS
     Gam_one_eq := by rfl
     X_one_eq := by rfl
     Lambda1_ge := h.compatible.Lambda1_ge
     varpi_one_eq := by rfl
-    angle_ode := fun l q hq hql t ht ↦ by
-      have h1 := (h417 l (by omega)).2.1 q hq hql t ht
-      refine h1.congr_deriv ?_
-      change _ = -(S.Omega (q - 1) t * Real.sin (S.vartheta q t) * Real.sin (S.vartheta q t)) -
-          ∑ p ∈ Finset.Icc 1 (q - 2), S.Omega p t * Real.sin (S.vartheta q t) *
-            Real.sin (S.thetaPair p q t + S.thetaPair p (q - 1) t)
-      have hI : Finset.Ico 1 (q - 1) = Finset.Icc 1 (q - 2) := by rfl
-      rw [hI, Finset.mul_sum, pow_two]
-      congr 1
-      · ring
-      · refine Finset.sum_congr rfl fun p _ ↦ ?_
-        ring
-    rho_ode := fun l q hq hql t ht ↦ by
-      have h1 := (h417 l (by omega)).2.2.1.1 q (by omega) hql t ht
-      refine h1.congr_deriv ?_
-      change _ = 1 / 2 * (S.Omega (q - 1) t * Real.sin (2 * S.vartheta q t)) +
-          1 / 2 * ∑ p ∈ Finset.Icc 1 (q - 2), S.Omega p t * Real.sin (2 * S.thetaPair p q t)
-      have hI : Finset.Ico 1 (q - 1) = Finset.Icc 1 (q - 2) := by rfl
-      have hθ : S.thetaPair (q - 1) q t = S.vartheta q t := rfl
-      rw [show Finset.Ico 1 q = Finset.Ico 1 (q - 1 + 1) by rw [show q - 1 + 1 = q by omega],
-        Finset.sum_Ico_succ_top (by omega : 1 ≤ q - 1), hI, hθ]
-      ring
+    angle_ode := facts_of_std_angle_ode h417
+    rho_ode := facts_of_std_rho_ode h417
     zetaAbs_eq_exp := fun l q hq hql t ht ↦ by
       change ‖S.zeta q t‖ = Real.exp (S.rho q t)
       have h1 := (hS.zeta_window (le_trans one_le_two hq)
@@ -233,165 +534,22 @@ theorem facts_of_std {W : StageWindows} {A : Letters} {P : DesignParams} {B : Pr
       refine h1.congr_deriv ?_
       change _ = -(S.Aamp P N1 p t * Real.sin (S.tilt p t))
       ring
-    phi_split := fun l p _ ↦ by
-      constructor
-      · intro _ t _
-        change S.tilt p t = S.tilt (l - 1) t - S.thetaPair p (l - 1) t
-        rw [SkeletonReadout.thetaPair]
-        ring
-      · intro _ t _
-        change S.tilt p t = S.tilt l t - S.thetaPair p l t
-        rw [SkeletonReadout.thetaPair]
-        ring
+    phi_split := facts_of_std_phi_split S
     Ninv_nonneg := fun q ↦ inv_nonneg.mpr (readout_N_nonneg P (le_trans zero_le_one hN1) q)
-    Ninv_le := fun q hq ↦ by
-      change (N P N1 q)⁻¹ ≤
-        W.zetaHi * (1 + ε) * S.Pamp q (S.tB q) / ((1 - ε) * S.sigma q ^ 2)
-      have hts := readout_stage_times hS hq
-      have hI : S.tB q ∈ S.Iwin q := by
-        rw [SkeletonReadout.Iwin]
-        exact ⟨by linarith [hts.1, hts.2.1, hts.2.2.1], hts.2.2.2.2.1⟩
-      have hz : ‖S.zeta q (S.tB q)‖ ≤ W.zetaHi := (hS.zeta_window hq hI).2
-      have hΘ : S.Theta q (S.tB q) < 0 := hS.theta_neg hq hI
-      have hPq : 0 ≤ S.Pamp q (S.tB q) := by rw [SkeletonReadout.Pamp]; linarith
-      have hA := (readout_acc_A_tB hS hq).1
-      rw [SkeletonReadout.Aamp, ite_eq_right (Nat.one_le_iff_ne_zero.mp hq)] at hA
-      have hN := readout_N_nonneg P (le_trans zero_le_one hN1) q
-      have hε1 : ε ≤ 1 / 4 := by
-        have h1 := h.eps_le
-        have h2 : min (min (1 / 4 : ℝ) P.sStar) W.Ctl ≤ 1 / 4 :=
-          (min_le_left _ _).trans (min_le_left _ _)
-        linarith
-      have hε0 := h.eps_pos.le
-      have hσ := hS.sigma_pos q
-      have hY : 0 < (1 - ε) * S.sigma q ^ 2 := mul_pos (by linarith) (pow_pos hσ 2)
-      have hkey : (1 - ε) * S.sigma q ^ 2 ≤ N P N1 q * (W.zetaHi * (1 + ε) * S.Pamp q (S.tB q)) :=
-        calc (1 - ε) * S.sigma q ^ 2 ≤ N P N1 q * ‖S.zeta q (S.tB q)‖ * S.Pamp q (S.tB q) := hA
-          _ ≤ N P N1 q * W.zetaHi * S.Pamp q (S.tB q) := by
-            have := mul_le_mul_of_nonneg_left hz (mul_nonneg hN hPq)
-            nlinarith
-          _ ≤ N P N1 q * (W.zetaHi * (1 + ε) * S.Pamp q (S.tB q)) := by
-            have h0 : 0 ≤ N P N1 q * W.zetaHi * S.Pamp q (S.tB q) :=
-              mul_nonneg (mul_nonneg hN (le_trans (norm_nonneg _) hz)) hPq
-            nlinarith
-      have hNpos : 0 < N P N1 q := by
-        rcases hN.lt_or_eq with hlt | heq
-        · exact hlt
-        · rw [← heq, zero_mul] at hkey; exact absurd hkey (not_le.mpr hY)
-      rw [inv_le_iff_one_le_mul₀' hNpos, ← mul_div_assoc, one_le_div hY]
-      exact hkey
+    Ninv_le := facts_of_std_Ninv_le h hN1
     P_ode := fun l q hq hql t ht ↦ by
       obtain ⟨h1, h2⟩ := (h417 l (by omega)).2.2.2.1 q hq (by omega) t ht
       refine h1.congr_deriv ?_
       change _ = -((N P N1 q)⁻¹ * S.calG P N1 k q t * ‖S.zeta q t‖⁻¹ * S.Omega q t)
       rw [h2]
       ring
-    G_one := fun l hl t ht ↦ by
-      change S.calG P N1 k 1 t = unitU S.sigma (S.Gam P N1 k) 1
-      have e01 : S.thetaPair 0 1 t = P.sStar :=
-        hS.theta01 (readout_window_subset_Iwin hS le_rfl hl ht)
-      have hσ : S.sigma 0 ^ 2 = P.A0 := by
-        rw [hS.sigma_zero, DesignParams.sigma0, Real.sq_sqrt (le_trans zero_le_one hP.one_le_A0)]
-      simp only [SkeletonReadout.calG, Finset.sum_range_one, SkeletonReadout.ramp,
-        SkeletonReadout.Aamp, unitU, SkeletonReadout.Gam, stageRate, stageTilt,
-        le_refl, ite_true, Nat.sub_self, e01]
-      rw [← hσ]
-      ring
+    G_one := facts_of_std_G_one hS hP
     zetaAbs_one := fun l hl t ht ↦
       hS.zeta_one_unit (readout_window_subset_Iwin hS le_rfl hl ht)
-    phi_zero_G := fun l hl t ht ↦ by
-      obtain ⟨ht1, ht2⟩ : S.tIn l ≤ t ∧ t ≤ S.tA l := ht
-      change S.tilt (l - 1) t = 0
-      have hts := readout_stage_times hS hl
-      rcases Nat.eq_or_lt_of_le hl with h1 | h1
-      · subst h1
-        have hψ : S.psi t = 0 :=
-          hS.psi_zero_early ⟨le_trans (le_trans zero_le_one (readout_one_le_tIn hS le_rfl)) ht1,
-            by linarith [hts.2.1]⟩
-        simp [SkeletonReadout.tilt, hψ]
-      · have hj : 1 ≤ l - 1 := by omega
-        have hts' := readout_stage_times hS hj
-        have hl' : l - 1 + 1 = l := by omega
-        have hhold := hS.hold_zero hj (t := t) ⟨by rw [hts'.2.2.2.1, hl']; exact ht1,
-            by rw [hl']; exact ht2⟩
-        have hI : t ∈ S.Iwin (l - 1) := by
-          rw [SkeletonReadout.Iwin]
-          refine ⟨?_, by linarith [hts.2.1, hts.2.2.1, hts.2.2.2.2.1]⟩
-          have := hts'.2.2.2.1
-          rw [hl'] at this
-          linarith [hts'.1, hts'.2.1, hts'.2.2.1]
-        have hpol := (hS.zeta_polar hj hI).1
-        have hφ := (hS.zeta_polar hj hI).2
-        have hz : 0 < ‖S.zeta (l - 1) t‖ :=
-          lt_of_lt_of_le h.valid.zetaLo_pos (hS.zeta_window hj hI).1
-        have h0 : (S.zeta (l - 1) t) 0 = ‖S.zeta (l - 1) t‖ * Real.sin (S.phi (l - 1) t) := by
-          conv_lhs => rw [hpol]
-          simp [(Mat2.unitAt_coord _).1]
-        rw [hhold.2] at h0
-        have hsin : Real.sin (S.phi (l - 1) t) = 0 := by grind
-        rw [SkeletonReadout.tilt, ite_eq_right (by omega)]
-        rw [abs_lt] at hφ
-        exact (Real.sin_eq_zero_iff_of_lt_of_lt (by linarith [Real.pi_pos])
-            (by linarith [Real.pi_pos])).mp hsin
-    phi_zero_Bl12 := fun l hl hl2 t ht ↦ by
-      change S.tilt (l - 1) t = 0
-      have ht' : t ∈ S.Gwin l ∪ S.Blwin l := Or.inr ht
-      rcases Nat.eq_or_lt_of_le hl with h1 | h1
-      · subst h1
-        have hψ := ((h417 1 le_rfl).2.2.2.2.2.1.2.1 rfl).1 t ht'
-        simp [SkeletonReadout.tilt, hψ]
-      · have h2 : l = 2 := by omega
-        subst h2
-        have hφ := (((h417 2 (by norm_num)).2.2.2.2.2.1.2.2 rfl) t ht').2.1
-        simpa [SkeletonReadout.tilt] using hφ
-    phi_S1 := fun t ht ↦ by
-      change S.tilt 1 t = Real.arcsin (Real.sin P.sStar *
-          (1 - P.eta (S.Gam P N1 k 1 * (t - S.tOne 1))) -
-        S.lam 1 * P.eta2 (rateX (S.Gam P N1 k) (SkeletonReadout.Lam P N1 k) 1 * (t - S.tOne 1) -
-          SkeletonReadout.Lam P N1 k 1))
-      have h1 := ((h417 1 le_rfl).2.2.2.2.2.1.2.1 rfl).2 t ht
-      rw [SkeletonReadout.tilt, ite_eq_right one_ne_zero, h1, SkeletonReadout.Zsteer,
-        SkeletonReadout.ZsteerAt]
-      have hts := readout_stage_times hS (le_refl 1)
-      have hΓ : S.Gam P N1 k 1 ≠ 0 := hts.2.2.2.2.2.1.ne'
-      have hI : S.tOne 1 ∈ S.Iwin 1 := by
-        rw [SkeletonReadout.Iwin]
-        exact ⟨by linarith [hts.1, hts.2.1], by linarith [hts.2.2.1, hts.2.2.2.2.1]⟩
-      have hpol1 := (hS.zeta_polar le_rfl hI).1
-      have hnorm : ‖S.zeta 1 (S.tOne 1)‖ = 1 := hS.zeta_one_unit hI
-      have e01 : S.thetaPair 0 1 (S.tOne 1) = P.sStar := hS.theta01 hI
-      have hψ : S.psi (S.tOne 1) = 0 :=
-        hS.psi_zero_early ⟨by linarith [readout_one_le_tIn hS (le_refl 1), hts.1, hts.2.1], le_rfl⟩
-      have hφ : S.phi 1 (S.tOne 1) = P.sStar := by
-        simp only [SkeletonReadout.thetaPair, SkeletonReadout.tilt, ite_true,
-            ite_eq_right one_ne_zero,
-          hψ] at e01
-        linarith
-      have h0 : (S.zeta 1 (S.tOne 1)) 0 = Real.sin P.sStar := by
-        conv_lhs => rw [hpol1]
-        simp [(Mat2.unitAt_coord _).1, hnorm, hφ]
-      have harg : SkeletonReadout.Lam P N1 k 1 * S.Gam P N1 k 1 *
-          (t - S.tOne 1 - (S.Gam P N1 k 1)⁻¹)
-          = SkeletonReadout.Lam P N1 k 1 * S.Gam P N1 k 1 * (t - S.tOne 1) -
-            SkeletonReadout.Lam P N1 k 1 := by grind
-      rw [h0, hnorm, harg, rateX]
-      congr 1
-      ring
-    phi_S := fun l hl t ht ↦ by
-      change S.tilt l t = Real.arcsin (((S.zeta l (S.tOne l)) 0 *
-          (1 - P.eta (S.Gam P N1 k l * (t - S.tOne l))) -
-        S.lam l * ‖S.zeta l (S.tOne l)‖ *
-          P.eta2 (rateX (S.Gam P N1 k) (SkeletonReadout.Lam P N1 k) l * (t - S.tOne l) -
-            SkeletonReadout.Lam P N1 k l)) * Real.exp (-(S.rho l t)))
-      have h1 := ((h417 l (by omega)).2.2.2.2.2.1.1 hl).2.2.2 t ht
-      rw [SkeletonReadout.tilt, ite_eq_right (by omega), h1, SkeletonReadout.Zsteer,
-        SkeletonReadout.ZsteerAt, rateX]
-      have hΓ : S.Gam P N1 k l ≠ 0 := (readout_stage_times hS (by omega : 1 ≤ l)).2.2.2.2.2.1.ne'
-      have harg : SkeletonReadout.Lam P N1 k l * S.Gam P N1 k l *
-          (t - S.tOne l - (S.Gam P N1 k l)⁻¹)
-          = SkeletonReadout.Lam P N1 k l * S.Gam P N1 k l * (t - S.tOne l) -
-            SkeletonReadout.Lam P N1 k l := by grind
-      rw [harg]
+    phi_zero_G := facts_of_std_phi_zero_G hS h.valid
+    phi_zero_Bl12 := facts_of_std_phi_zero_Bl12 h417
+    phi_S1 := facts_of_std_phi_S1 hS h417
+    phi_S := facts_of_std_phi_S hS h417
     blend_ode := fun l hl t ht ↦ by
       have h1 := ((h417 l (by omega)).2.2.2.2.2.1.1 (by omega)).2.2.1 t ht
       have e : S.tilt (l - 1) = S.phi (l - 1) :=
@@ -401,18 +559,9 @@ theorem facts_of_std {W : StageWindows} {A : Letters} {P : DesignParams} {B : Pr
       refine h1.congr_deriv ?_
       obtain ⟨ht1, ht2⟩ : S.tA l ≤ t ∧ t ≤ S.tOne l := ht
       have hts := readout_stage_times hS (by omega : 1 ≤ l)
-      refine readout_blend_value_eq S P N1 k l t hl fun i hi hil ↦ ?_
-      have hI : t ∈ S.Iwin i :=
-        readout_window_subset_Iwin hS hi (by omega : i ≤ l) ⟨by linarith [hts.1],
-          by linarith [hts.2.2.1]⟩
-      refine hS.ramp_eq_one hi hI ?_
-      have h2 := hS.ramp_inside_growth hi
-      have h3 : S.tIn (i + 1) ≤ S.tIn l :=
-        TimeRegularity.SizesZ2Closed.tIn_mono hS (by omega) (by omega)
-      have h4 := (readout_stage_times hS hi).2.2.2.1
-      have h5 := (readout_stage_times hS hi).2.1
-      have h6 := (readout_stage_times hS hi).2.2.1
-      linarith [hts.1]
+      exact readout_blend_value_eq S P N1 k l t hl fun i hi hil ↦
+        readout_ramp_eq_one_of_lt hS (l := l) hi (by omega)
+          ⟨by linarith [hts.1], by linarith [hts.2.2.1]⟩
     phi_top_GB := fun l _ t _ ↦ by
       change S.tilt l t = S.tilt (l - 1) t + S.vartheta l t
       rw [SkeletonReadout.vartheta]
@@ -424,19 +573,7 @@ theorem facts_of_std {W : StageWindows} {A : Letters} {P : DesignParams} {B : Pr
           (BoussinesqBlowup.Layer.ampGen (S.calG P N1 k l t / (S.sigma (l - 1) * ‖S.zeta l t‖))
         (S.sigma (l - 1) * ‖S.zeta l t‖ * Real.sin (S.tilt l t))) (S.Ytop P N1 l t)
       rw [Mat2.ofEntries_antidiag, h2, h3, SkeletonReadout.tilt, ite_eq_right (by omega)]
-    theta0_sum := fun l k' hk hkl t ht ↦ by
-      change S.thetaPair 0 k' t = P.sStar + ∑ q ∈ Finset.Icc 2 k', S.vartheta q t
-      have e01 : S.thetaPair 0 1 t = P.sStar :=
-        hS.theta01 (readout_window_subset_Iwin hS le_rfl (hk.trans hkl) ht)
-      rcases Nat.eq_or_lt_of_le hk with h1 | h1
-      · subst h1
-        rw [e01, show Finset.Icc 2 1 = ∅ from Finset.Icc_eq_empty_of_lt one_lt_two,
-          Finset.sum_empty, add_zero]
-      · have e2 : ∑ q ∈ Finset.Icc 2 k', S.vartheta q t = S.tilt k' t - S.tilt 1 t := by
-          simp only [SkeletonReadout.vartheta]
-          exact readout_sum_telescope (fun q ↦ S.tilt q t) h1
-        rw [e2, ← e01, SkeletonReadout.thetaPair, SkeletonReadout.thetaPair]
-        ring
+    theta0_sum := facts_of_std_theta0_sum hS
     theta_sum := fun l p k' _ hpk _ t _ ↦ by
       change S.thetaPair p k' t = ∑ q ∈ Finset.Icc (p + 1) k', S.vartheta q t
       simp only [SkeletonReadout.thetaPair, SkeletonReadout.vartheta]
@@ -444,33 +581,7 @@ theorem facts_of_std {W : StageWindows} {A : Letters} {P : DesignParams} {B : Pr
     A_eq := fun l q hq _ t _ ↦ by
       change S.Aamp P N1 q t = N P N1 q * ‖S.zeta q t‖ * S.Pamp q t
       rw [SkeletonReadout.Aamp, ite_eq_right (Nat.one_le_iff_ne_zero.mp hq)]
-    G_eq := fun l q hq hql t ht ↦ by
-      change S.calG P N1 k q t = P.A0 * Real.sin (S.thetaPair 0 q t) +
-        ∑ i ∈ Finset.Icc 1 (q - 1), S.Aamp P N1 i t * Real.sin (S.thetaPair i q t)
-      obtain ⟨ht1, ht2⟩ : S.tIn l ≤ t ∧ t ≤ S.tB l := ht
-      have hramp : ∀ i : ℕ, 1 ≤ i → i + 1 ≤ q → S.ramp P N1 k i t = 1 := by
-        intro i hi hiq
-        have hI : t ∈ S.Iwin i := readout_window_subset_Iwin hS hi (by omega) ⟨ht1, ht2⟩
-        refine hS.ramp_eq_one hi hI ?_
-        have h1 := hS.ramp_inside_growth hi
-        have h2 := (readout_stage_times hS hi).2.2.2.1
-        have h3 : S.tIn (i + 1) ≤ S.tIn l :=
-          TimeRegularity.SizesZ2Closed.tIn_mono hS (by omega) (by omega)
-        have h4 := (readout_stage_times hS hi).2.1
-        have h5 := (readout_stage_times hS hi).2.2.1
-        linarith
-      obtain ⟨q', rfl⟩ : ∃ q', q = q' + 1 := ⟨q - 1, by omega⟩
-      rw [SkeletonReadout.calG, Finset.sum_range_succ', Nat.add_sub_cancel,
-        show Finset.Icc 1 q' = Finset.Ico 1 (q' + 1) from rfl, Finset.sum_Ico_eq_sum_range,
-        Nat.add_sub_cancel]
-      have e0 : S.ramp P N1 k 0 t * S.Aamp P N1 0 t * Real.sin (S.thetaPair 0 (q' + 1) t)
-          = P.A0 * Real.sin (S.thetaPair 0 (q' + 1) t) := by
-        simp [SkeletonReadout.ramp, SkeletonReadout.Aamp]
-      rw [e0, add_comm]
-      congr 1
-      refine Finset.sum_congr rfl fun i hi ↦ ?_
-      rw [Finset.mem_range] at hi
-      rw [add_comm 1 i, hramp (i + 1) (by omega) (by omega), one_mul]
+    G_eq := facts_of_std_G_eq hS
     psi_zero_1 := fun t ht ↦
       hS.psi_zero_early ⟨le_trans (le_trans zero_le_one (readout_one_le_tIn hS le_rfl)) ht.1,
         ht.2⟩
@@ -483,44 +594,8 @@ theorem facts_of_std {W : StageWindows} {A : Letters} {P : DesignParams} {B : Pr
       simp only [SkeletonReadout.thetaPair, SkeletonReadout.tilt]
       split_ifs <;> ring
     zeta1T1_le := fun l hl ↦ readout_zeta1T1_le' hS hl
-    lam_le := fun l hl ↦ by
-      have hlam : S.lam l ∈ Icc 0 (S.lamMax P N1 k l) := hS.lam_range (by omega)
-      refine ⟨hlam.1, ?_⟩
-      change S.lam l * ‖S.zeta l (S.tOne l)‖ ≤
-        P.cLam * W.zetaHi * steerWeight P.cLam P.sStar (S.varpi P N1 k) l
-      have hts := readout_stage_times hS (by omega : 1 ≤ l)
-      have hI : S.tOne l ∈ S.Iwin l := by
-        rw [SkeletonReadout.Iwin]
-        exact ⟨by linarith [hts.1, hts.2.1], by linarith [hts.2.2.1, hts.2.2.2.2.1]⟩
-      have hz : ‖S.zeta l (S.tOne l)‖ ≤ W.zetaHi := (hS.zeta_window (by omega) hI).2
-      have hL : 0 ≤ logGain P N1 k l := by
-        rw [logGain, beta]
-        exact mul_nonneg (by positivity)
-            (Real.log_nonneg (Construction.Cascade.OrderChoice.one_le_N P hN1 l (by omega)))
-      have hs0 : 0 ≤ S.sTilt P N1 k l := by
-        change 0 ≤ stageTilt P l (logGain P N1 k l) (S.sigma (l - 2)) (S.sigma (l - 1))
-        rw [stageTilt, ite_eq_right (by omega)]
-        exact div_nonneg (mul_nonneg hL (hS.sigma_pos _).le) (hS.sigma_pos _).le
-      have hmax : S.lamMax P N1 k l ≤ P.cLam * S.varpi P N1 k l := by
-        change steerRange P l (logGain P N1 k l) (S.sigma (l - 2)) (S.sigma (l - 1)) ≤
-          P.cLam * tiltAmplitude P l (logGain P N1 k l) (S.sigma (l - 2)) (S.sigma (l - 1))
-        rw [steerRange, tiltAmplitude, ite_eq_right (by omega), ite_eq_right (by omega), mul_assoc]
-        refine mul_le_mul_of_nonneg_left
-            (mul_le_mul_of_nonneg_left (Real.sin_le ?_) hL) hP.cLam_pos.le
-        exact hs0
-      have hsw : steerWeight P.cLam P.sStar (S.varpi P N1 k) l = S.varpi P N1 k l := rfl
-      rw [hsw]
-      calc S.lam l * ‖S.zeta l (S.tOne l)‖ ≤ S.lamMax P N1 k l * W.zetaHi :=
-            mul_le_mul hlam.2 hz (norm_nonneg _) (hlam.1.trans hlam.2)
-        _ ≤ P.cLam * S.varpi P N1 k l * W.zetaHi :=
-            mul_le_mul_of_nonneg_right hmax (le_trans (norm_nonneg _) hz)
-        _ = P.cLam * W.zetaHi * S.varpi P N1 k l := by ring
-    lam_one_le := by
-      have hlam : S.lam 1 ∈ Icc 0 (S.lamMax P N1 k 1) := hS.lam_range le_rfl
-      have h1 := (readout_acc_lam_one hS).2
-      refine ⟨hlam.1, ?_⟩
-      change S.lam 1 ≤ P.Lambda1 * P.sStar
-      exact h1.trans (mul_le_mul_of_nonneg_left (Real.sin_le hP.sStar_pos.le) hP.Lambda1_pos.le)
+    lam_le := facts_of_std_lam_le hS hP hN1
+    lam_one_le := facts_of_std_lam_one_le hS hP
     zPlus_le_half := h.compatible.zPlus_le.trans (by norm_num)
     Z1_size := readout_Z1_size hS h.valid hP h.compatible
     Gam_le_X := sched_Gam_le_X h hsched hΛ
@@ -532,12 +607,7 @@ theorem facts_of_std {W : StageWindows} {A : Letters} {P : DesignParams} {B : Pr
     sig_s_sum_le := sched_sig_s_sum_le h hN1 hsched
     s_sig_sq_sum_le := sched_s_sig_sq_sum_le h hN1 hsched
     Gam_le_eps_X := sched_Gam_le_eps_X h hsched
-    eps_le_one := by
-      change ε ≤ 1
-      have h1 := h.eps_le
-      have h2 : min (min (1 / 4 : ℝ) P.sStar) W.Ctl ≤ 1 / 4 :=
-        (min_le_left _ _).trans (min_le_left _ _)
-      linarith
+    eps_le_one := (readout_eps_le_quarter h).trans (by norm_num)
     eps_gauge := hgauge
     kap_sum_le := sched_kap_sum_le h hsched
     s_tail_le := sched_s_tail_le h hN1 hsched

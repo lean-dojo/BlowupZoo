@@ -492,7 +492,7 @@ private theorem eventually_pow_mul_pow_lt_exp_sq {A a δ : ℝ} (hA : 0 ≤ A) (
     A ^ l * (a * l) ^ (j * l) = (A * (a * l) ^ j) ^ l := by rw [pow_mul, ← mul_pow]
     _ < Real.exp (δ * l) ^ l := pow_lt_pow_left₀ hbase (by positivity) hl0
     _ = Real.exp (δ * (l : ℝ) ^ 2) := by
-      rw [← Real.exp_nat_mul]
+      rw [← Real.exp_natCast_mul]
       congr 1
       ring
 
@@ -608,7 +608,6 @@ theorem FlatAt.eventuallyEq_zero_of_analyticAt [CompleteSpace F] {f : E → F} {
     (hflat : FlatAt f x₀) (ha : AnalyticAt ℝ f x₀) : f =ᶠ[𝓝 x₀] fun _ ↦ 0 :=
   ha.eventuallyEq_of_iteratedFDeriv_eq analyticAt_const fun k ↦ by
     rw [hflat k, iteratedFDeriv_fun_zero]
-    rfl
 
 /-- **A flat function that is not zero near the point is not analytic.** If `f`, with values in a
 complete space, is flat at `x₀` and `f (x l) ≠ 0` for infinitely many `l` along a sequence

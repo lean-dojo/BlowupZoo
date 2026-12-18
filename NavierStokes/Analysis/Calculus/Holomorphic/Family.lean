@@ -56,7 +56,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 /-- Sampling the outer circle as a continuous map into the closed disk. -/
 noncomputable def circleInput (c : ℂ) {σ : ℝ} (hσ : 0 < σ) : C(Angles, Disk c σ) where
   toFun θ := ⟨circleMap c σ θ, sphere_subset_closedBall (circleMap_mem_sphere c hσ.le θ)⟩
-  continuous_toFun := ((continuous_circleMap c σ).comp continuous_subtype_val).subtype_mk _
+  continuous_toFun := ((continuous_circleMap c σ).comp continuous_subtypeVal).subtype_mk _
 
 /-- Circle sampling is continuous-map precomposition, with operator norm at most one. -/
 noncomputable def sampleCircle (c : ℂ) {σ : ℝ} (hσ : 0 < σ) :
@@ -208,7 +208,7 @@ theorem differentiableOn_family_of_joint {B : Type} [NormedAddCommGroup B] [Norm
   apply differentiableAt_of_evaluations (CompactSmoothFamily.family (P := ℂ) (Z := ℝ) (E := B) K G)
     (((hreal z hz).contDiffAt (hU.mem_nhds hz)).differentiableAt (by simp))
   intro x
-  have hc := (hhol x x.2).differentiableAt (hU.mem_nhds hz)
+  have hc := (hhol x x.property).differentiableAt (hU.mem_nhds hz)
   apply hc.congr_of_eventuallyEq
   filter_upwards [hU.mem_nhds hz] with w hw
   exact CompactSmoothFamily.family_apply_of_joint K hKV G hG.continuousOn hw x

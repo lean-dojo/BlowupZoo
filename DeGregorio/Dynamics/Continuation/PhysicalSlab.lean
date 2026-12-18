@@ -109,7 +109,7 @@ theorem IsNormalizedLocalTrajectory.exists_physicalSlabRealization
     have hc := (rescaledTime_ofRates_hasStrictDerivAt r hr
       (data.rescaledTime t)).hasDerivAt.continuousAt
     rw [(hinv t t.property).2] at hc
-    exact hc.comp continuous_subtype_val.continuousAt
+    exact hc.comp continuous_subtypeVal.continuousAt
   let phys := physicallyReconstructedFields data fields
   have hsol : IsClassicalRescaledSolutionOn 1 fields r r (Ioo 0 T) := by
     refine ⟨h.solution.regularity, ?_, h.solution.biotSavart⟩
@@ -118,7 +118,7 @@ theorem IsNormalizedLocalTrajectory.exists_physicalSlabRealization
   have hphys : IsClassicalSolutionOn 1 phys (Ioo 0 P) := by
     simpa only [← himgo] using hsol.physicallyReconstructedFields hr hr
   have htc : Continuous (fun t : Icc (0 : ℝ) P ↦ data.rescaledTime t) :=
-    continuous_subtype_val.comp hτ
+    continuous_subtypeVal.comp hτ
   have hAc := hA.comp htc
   have hLc := hL.comp htc
   have hLpos (t : ℝ) : 0 < data.spatialScale t := spatialScale_ofRates_pos r r t
@@ -202,7 +202,7 @@ theorem IsNormalizedLocalTrajectory.exists_physicalSlabRealization
   exact ⟨⟨P, hP, R, K, G, W₀, phys, c, hout, data,
     dynamicallyRescaledFields_physicallyReconstructedFields r hr fields,
     fun t ht ↦ himg ▸ mem_image_of_mem _ ht,
-    hp.comp continuous_subtype_val, hL.comp continuous_subtype_val,
-    hA.comp continuous_subtype_val⟩⟩
+    hp.comp continuous_subtypeVal, hL.comp continuous_subtypeVal,
+    hA.comp continuous_subtypeVal⟩⟩
 
 end DeGregorio

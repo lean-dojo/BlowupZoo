@@ -194,6 +194,162 @@ theorem aestronglyMeasurable_rateDifference_add_stretch
       FrozenProfile.velocityDeriv]
     fun_prop
 
+/-- The rate and stretching pieces vanish at a point where all the components of the state
+vanish. -/
+private theorem rateDifference_add_stretch_eq_zero {c : ℝ} {Ψ φ : ℝ^2 → ℝ}
+    {U : VelocityComponent → ℝ^2 → ℝ} {s : ℝ} {W : PerturbationState} {y : ℝ^2}
+    (hW : ∀ i, W.component i y = 0) (j : Fin 2) :
+    (rateDifference P c Ψ W).component j.castSucc y +
+      (rescaledStretch c φ W - stretchTerm U s W).component j.castSucc y = 0 := by
+  have h0 := hW 0
+  have h1 := hW 1
+  have h2 := hW 2
+  simp only [PerturbationState.component_zero, PerturbationState.component_one,
+    PerturbationState.component_two] at h0 h1 h2
+  fin_cases j <;> simp [rateDifference, rescaledStretch, stretchTerm, h0, h1, h2]
+
+/-- The velocity-term difference below the envelope and continuous on the quadrant: a function
+`T` with the weighted bounds `a` of the component `J ≠ 2` inside `|x| ≤ s`, vanishing beyond
+`R ≤ s` and Hölder in the disc of radius `ρ > s`, has `|T| ≤ 250 a e` and is continuous. -/
+private theorem abs_le_and_continuousOn_of_eq_zero {ν a R s ρ : ℝ} (hν2 : 2 ≤ ν) {J : Fin 3}
+    (hJ2 : J ≠ 2) {T : ℝ^2 → ℝ}
+    (hT : ∀ x ∈ quadrant, ‖x‖ ≤ s → |T x| * decayWeight J x ≤ a ∧ |T x| * growWeight J x ≤ a)
+    (hTzero : ∀ y : ℝ^2, 0 < y 1 → R < ‖y‖ → T y = 0) (hRs : R ≤ s) (hsρ : s < ρ) (ha : 0 ≤ a)
+    (hTh : ∃ aW, ∀ x ∈ quadrant, ∀ z ∈ quadrant, x ≠ z → ‖x‖ ≤ ρ → ‖z‖ ≤ ρ →
+      |T x * holderWeight J x - T z * holderWeight J z| * holderGap J (x - z) ≤ aW) :
+    (∀ y ∈ quadrant, |T y| ≤ 250 * a * strainEnvelope y) ∧ ContinuousOn T quadrant := by
+  refine ⟨fun y hy ↦ ?_, ?_⟩
+  · by_cases hyS : ‖y‖ ≤ s
+    · obtain ⟨hd, hg⟩ := hT y hy hyS
+      obtain ⟨ed, eg⟩ := componentWeight_eq (ν := ν) (x := y) (fun h ↦ absurd h hJ2)
+      exact abs_le_strainEnvelope_of_mul_le hν2 hy (by rw [ed]; exact hd) (by rw [eg]; exact hg)
+    · push Not at hyS
+      rw [hTzero y hy.2 (hRs.trans_lt hyS), abs_zero]
+      exact mul_nonneg (by positivity) (strainEnvelope_nonneg y)
+  obtain ⟨aW, hW⟩ := hTh
+  set U := quadrant ∩ Metric.ball (0 : ℝ^2) ρ with hUdef
+  have hUc : ContinuousOn T U := continuousOn_of_holder inter_subset_left
+    (fun x hx z hz hxz ↦ hW x hx.1 z hz.1 hxz
+      (le_of_lt (mem_ball_zero_iff.1 hx.2)) (le_of_lt (mem_ball_zero_iff.1 hz.2)))
+  intro y hy
+  by_cases hyA : ‖y‖ < ρ
+  · exact (hUc y ⟨hy, mem_ball_zero_iff.2 hyA⟩).mono_of_mem_nhdsWithin
+      (inter_mem_nhdsWithin quadrant (Metric.isOpen_ball.mem_nhds (mem_ball_zero_iff.2 hyA)))
+  · push Not at hyA
+    have hRA : R < ‖y‖ := by linarith
+    have hO : IsOpen ({z : ℝ^2 | 0 < z 1} ∩ {z | R < ‖z‖}) :=
+      (isOpen_lt continuous_const (show Continuous fun z : ℝ^2 ↦ z 1 by fun_prop)).inter
+        (isOpen_lt continuous_const continuous_norm)
+    have hev : T =ᶠ[𝓝 y] fun _ ↦ 0 := by
+      filter_upwards [hO.mem_nhds ⟨hy.2, hRA⟩] with z hz
+      exact hTzero z hz.1 hz.2
+    exact (continuousAt_const.congr hev.symm).continuousWithinAt
+
+/-- A gradient bound inside a radius extends to the whole quadrant for a function that vanishes
+on the quadrant beyond that radius. -/
+private theorem norm_fderiv_le_of_eq_zero {g : ℝ^2 → ℝ} {r N : ℝ} (hN0 : 0 ≤ N)
+    (hN : ∀ y ∈ quadrant, ‖y‖ ≤ r → ‖fderiv ℝ g y‖ ≤ N)
+    (hg0 : ∀ y ∈ quadrant, r < ‖y‖ → g y = 0) : ∀ y ∈ quadrant, ‖fderiv ℝ g y‖ ≤ N := by
+  intro y hy
+  by_cases hyS : ‖y‖ ≤ r
+  · exact hN y hy hyS
+  · push Not at hyS
+    have hO : IsOpen (quadrant ∩ {z : ℝ^2 | r < ‖z‖}) :=
+      isOpen_quadrant.inter (isOpen_lt continuous_const continuous_norm)
+    have hev : g =ᶠ[𝓝 y] fun _ ↦ 0 := by
+      filter_upwards [hO.mem_nhds ⟨hy, hyS⟩] with z hz
+      exact hg0 z hz.1 hz.2
+    rw [hev.fderiv_eq, fderiv_const_apply, norm_zero]
+    exact hN0
+
+/-- A combination `Σᵢ bᵢ Mᵢ` of the modes with coefficients `|bᵢ| ≤ a` is bounded in `X_J` by
+`n a M` when every mode is bounded by `M`, `n` the rank. -/
+private theorem isComponentBounded_modeSum {ν a M : ℝ} {J : Fin 3} (ha : 0 ≤ a) (hM0 : 0 ≤ M)
+    (hMR : ∀ i, IsComponentBounded ν J ((P.modeRange D.approx i).component J) M)
+    {b : Fin D.approx.rank → ℝ} (hb : ∀ i, |b i| ≤ a) :
+    IsComponentBounded ν J (fun x ↦ (∑ i, b i • P.modeRange D.approx i).component J x)
+      ((D.approx.rank : ℝ) * (a * M)) := by
+  have e : (fun x ↦ (∑ i, b i • P.modeRange D.approx i).component J x) =
+      fun x ↦ ∑ i, b i * (P.modeRange D.approx i).component J x := by
+    funext x
+    simp only [PerturbationState.sum_component, Finset.sum_apply,
+      PerturbationState.smul_component, Pi.smul_apply, smul_eq_mul]
+  rw [e]
+  have h := IsComponentBounded.sum Finset.univ
+    (F := fun i x ↦ b i * (P.modeRange D.approx i).component J x) (B := fun _ ↦ a * M)
+    (fun i _ ↦ ((hMR i).const_mul (b i)).mono (mul_le_mul_of_nonneg_right (hb i) hM0))
+    (fun _ _ ↦ mul_nonneg ha hM0)
+  simpa [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul] using h
+
+/-- The strain pairings of `f = F - G` (almost everywhere on the quadrant) with `χ_ode` and `1`:
+for `F` measurable below `M_F` times the envelope and `G` with integrable pairings at most `B_G`,
+`f_*` times `f` is integrable and both pairings are at most `I M_F + B_G`, `I` the integral of
+the envelope. -/
+private theorem strainPairing_le_of_ae_eq {f F G : ℝ^2 → ℝ} {MF BG : ℝ}
+    (hae : ∀ᵐ x ∂(volume.restrict quadrant), f x = F x - G x)
+    (hFm : AEStronglyMeasurable F (volume.restrict quadrant))
+    (hFB : ∀ y ∈ quadrant, |F y| ≤ MF * strainEnvelope y)
+    (hGq : IntegrableOn (fun y ↦ odeCutoff y * strainKernel y * G y) quadrant ∧
+      |strainPairing odeCutoff G| ≤ BG)
+    (hG1 : IntegrableOn (fun y ↦ (1 : ℝ^2 → ℝ) y * strainKernel y * G y) quadrant ∧
+      |strainPairing 1 G| ≤ BG) :
+    IntegrableOn (fun x ↦ strainKernel x * f x) quadrant ∧
+      ∀ q : ℝ^2 → ℝ, (q = odeCutoff ∨ q = 1) →
+        |strainPairing q f| ≤ strainEnvelopeIntegral * MF + BG := by
+  have hone1 : ∀ y, |(1 : ℝ^2 → ℝ) y| ≤ 1 := fun y ↦ by simp
+  have hF1 := integrableOn_strainPairing_of_abs_le hone1 aestronglyMeasurable_const hFm hFB
+  refine ⟨?_, fun q hq ↦ ?_⟩
+  · refine (hF1.sub hG1.1).congr ?_
+    filter_upwards [hae] with x hx
+    simp only [Pi.one_apply, one_mul, Pi.sub_apply]
+    rw [hx]
+    ring
+  have hq1 : ∀ y, |q y| ≤ 1 := by
+    rcases hq with rfl | rfl
+    · exact abs_odeCutoff_le_one
+    · exact hone1
+  have hqm : AEStronglyMeasurable q (volume.restrict quadrant) := by
+    rcases hq with rfl | rfl
+    · exact continuous_odeCutoff.aestronglyMeasurable
+    · exact aestronglyMeasurable_const
+  have hqF := integrableOn_strainPairing_of_abs_le hq1 hqm hFm hFB
+  obtain ⟨hqG, hqGb⟩ : IntegrableOn (fun y ↦ q y * strainKernel y * G y) quadrant ∧
+      |strainPairing q G| ≤ BG := by
+    rcases hq with rfl | rfl
+    · exact hGq
+    · exact hG1
+  have hsplit : strainPairing q f = strainPairing q F - strainPairing q G := by
+    unfold strainPairing
+    rw [← integral_sub hqF hqG]
+    refine integral_congr_ae ?_
+    filter_upwards [hae] with x hx
+    rw [hx]
+    ring
+  have hFp := abs_strainPairing_le_of_abs_le hq1 hFB
+  rw [hsplit]
+  calc |strainPairing q F - strainPairing q G|
+      ≤ |strainPairing q F| + |strainPairing q G| := abs_sub _ _
+    _ ≤ strainEnvelopeIntegral * MF + BG := add_le_add hFp hqGb
+
+/-- The final constant of the strain pairings:
+`I M_F + (C_q + C_1) ε (16750 E) ≤ (250 I (4 + n M) + 7·16750 I + 16750 (C_q + C_1)) (a + ε E)`
+with `M_F = 250 (3a + n a M) + 7 ε (16750 E) + 250 a`. -/
+private theorem final_constant_le {I n M a ε E Cq C1 : ℝ} (hI : 0 ≤ I) (hn : 0 ≤ n)
+    (hM0 : 0 ≤ M) (ha : 0 ≤ a) (hε : 0 ≤ ε) (hE0 : 0 ≤ E) (hCq : 0 ≤ Cq) (hC1 : 0 ≤ C1) :
+    I * (250 * (a + a + a + n * (a * M)) + 7 * ε * (16750 * E) + 250 * a) +
+        (Cq + C1) * ε * (16750 * E) ≤
+      (250 * I * (4 + n * M) + 7 * 16750 * I + 16750 * (Cq + C1)) * (a + ε * E) := by
+  have hεE : 0 ≤ ε * E := mul_nonneg hε hE0
+  calc I * (250 * (a + a + a + n * (a * M)) + 7 * ε * (16750 * E) + 250 * a) +
+        (Cq + C1) * ε * (16750 * E)
+      = 250 * I * (4 + n * M) * a + (7 * 16750 * I + 16750 * (Cq + C1)) * (ε * E) := by ring
+    _ ≤ (250 * I * (4 + n * M) + 7 * 16750 * I + 16750 * (Cq + C1)) * (a + ε * E) := by
+        nlinarith [mul_nonneg (mul_nonneg (by norm_num : (0:ℝ) ≤ 250) hI)
+          (add_nonneg (by norm_num : (0:ℝ) ≤ 4) (mul_nonneg hn hM0)),
+          mul_nonneg (by positivity : (0:ℝ) ≤ 7 * 16750 * I + 16750 * (Cq + C1)) ha,
+          mul_nonneg (mul_nonneg (by norm_num : (0:ℝ) ≤ 250) hI)
+            (add_nonneg (by norm_num : (0:ℝ) ≤ 4) (mul_nonneg hn hM0))]
+
 /-- **The strain pairings of `∂ₜ⁺W₁ - T^B` at one time from the comparisons**, Part I,
 Section 6.4.9. There is `C₁`, depending only on the profile and the bundle, such that at a
 time `t ∈ (0, T₀)` of a supported history with `4 L < ν`, `ν ≥ 2`, the modes and the nonlinear
@@ -338,18 +494,8 @@ theorem exists_abs_strainPairing_remainderDeriv_sub_le (hP : P.Spec) (C : Certif
     simp only [hFdef, hresdef, hlindef, hcpldef, hmodesdef, hrsdef, hTdef, hGdef, hbdef]
     ring
   -- the pieces bounded in `Xⱼ`
-  have hmodesB : IsComponentBounded ν J modes (n * (a * M)) := by
-    have e : modes = fun x ↦ ∑ i, b i * (P.modeRange D.approx i).component J x := by
-      funext x
-      simp only [hmodesdef, PerturbationState.sum_component, Finset.sum_apply,
-        PerturbationState.smul_component, Pi.smul_apply, smul_eq_mul]
-    rw [e]
-    have h := IsComponentBounded.sum Finset.univ
-      (F := fun i x ↦ b i * (P.modeRange D.approx i).component J x) (B := fun _ ↦ a * M)
-      (fun i _ ↦ ((hMR ν i J hJ2).const_mul (b i)).mono
-        (mul_le_mul_of_nonneg_right (hmodes i) hM0))
-      (fun _ _ ↦ mul_nonneg ha hM0)
-    simpa [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, hndef] using h
+  have hmodesB : IsComponentBounded ν J modes (n * (a * M)) :=
+    isComponentBounded_modeSum ha hM0 (fun i ↦ hMR ν i J hJ2) hmodes
   have hIC : IsComponentBounded ν J (fun x ↦ res x + lin x + cpl x - modes x)
       (a + a + a + n * (a * M)) := ((hres.add hlin).add hcpl).sub hmodesB
   -- the rate and stretching pieces
@@ -369,16 +515,8 @@ theorem exists_abs_strainPairing_remainderDeriv_sub_le (hP : P.Spec) (C : Certif
           exact h2
         _ = 7 * ε * (16750 * E) * strainEnvelope y := by ring
     · push Not at hyS
-      have h0 := hW0 0 y hy hyS
-      have h1 := hW0 1 y hy hyS
-      have h2 := hW0 2 y hy hyS
-      simp only [PerturbationState.component_zero, PerturbationState.component_one,
-        PerturbationState.component_two] at h0 h1 h2
-      have : rs y = 0 := by
-        simp only [hrsdef, hJdef]
-        fin_cases j <;>
-          simp [rateDifference, rescaledStretch, stretchTerm, h0, h1, h2]
-      rw [this, abs_zero]
+      rw [show rs y = 0 from rateDifference_add_stretch_eq_zero (fun i ↦ hW0 i y hy hyS) j,
+        abs_zero]
       exact mul_nonneg (by positivity) (strainEnvelope_nonneg y)
   have hrsM : AEStronglyMeasurable rs (volume.restrict quadrant) :=
     aestronglyMeasurable_rateDifference_add_stretch hWc j
@@ -386,38 +524,9 @@ theorem exists_abs_strainPairing_remainderDeriv_sub_le (hP : P.Spec) (C : Certif
   have hTzero : ∀ y : ℝ^2, 0 < y 1 → finiteRankRadius B < ‖y‖ → T y = 0 := fun y hy hyR ↦
     velocityTermDifference_duhamelSum_component_eq_zero C ht.1.le (S.scale t) (S.stream t) ψ J
       hy hyR
-  have hTB : ∀ y ∈ quadrant, |T y| ≤ 250 * a * strainEnvelope y := by
-    intro y hy
-    by_cases hyS : ‖y‖ ≤ 2 * S.support t
-    · obtain ⟨hd, hg⟩ := hT y hy hyS
-      obtain ⟨ed, eg⟩ := componentWeight_eq (ν := ν) (x := y) (fun h ↦ absurd h hJ2)
-      exact abs_le_strainEnvelope_of_mul_le hν2 hy (by rw [ed]; exact hd) (by rw [eg]; exact hg)
-    · push Not at hyS
-      rw [hTzero y hy.2 (hR.trans_lt hyS), abs_zero]
-      exact mul_nonneg (by positivity) (strainEnvelope_nonneg y)
-  have hTc : ContinuousOn T quadrant := by
-    obtain ⟨aW, hW⟩ := hTh
-    set U := quadrant ∩ Metric.ball (0 : ℝ^2) (S.activeRadius B t) with hUdef
-    have hUc : ContinuousOn T U := continuousOn_of_holder inter_subset_left
-      (fun x hx z hz hxz ↦ hW x hx.1 z hz.1 hxz
-        (le_of_lt (mem_ball_zero_iff.1 hx.2)) (le_of_lt (mem_ball_zero_iff.1 hz.2)))
-    intro y hy
-    by_cases hyA : ‖y‖ < S.activeRadius B t
-    · exact (hUc y ⟨hy, mem_ball_zero_iff.2 hyA⟩).mono_of_mem_nhdsWithin
-        (inter_mem_nhdsWithin quadrant (Metric.isOpen_ball.mem_nhds (mem_ball_zero_iff.2 hyA)))
-    · push Not at hyA
-      have hRA : finiteRankRadius B < ‖y‖ := by
-        have := le_max_right B.spaceTime.support 0
-        have h3 : 2 * S.support t < S.activeRadius B t := by
-          simp only [SplitHistory.activeRadius]; linarith
-        linarith
-      have hO : IsOpen ({z : ℝ^2 | 0 < z 1} ∩ {z | finiteRankRadius B < ‖z‖}) :=
-        (isOpen_lt continuous_const (show Continuous fun z : ℝ^2 ↦ z 1 by fun_prop)).inter
-          (isOpen_lt continuous_const continuous_norm)
-      have hev : T =ᶠ[𝓝 y] fun _ ↦ 0 := by
-        filter_upwards [hO.mem_nhds ⟨hy.2, hRA⟩] with z hz
-        exact hTzero z hz.1 hz.2
-      exact (continuousAt_const.congr hev.symm).continuousWithinAt
+  obtain ⟨hTB, hTc⟩ := abs_le_and_continuousOn_of_eq_zero hν2 hJ2 hT hTzero hR
+    (by have := le_max_right B.spaceTime.support 0; simp only [SplitHistory.activeRadius]; linarith)
+    ha hTh
   -- the transport term, by parts
   have h2SR : 2 * S.support t < cutoffRadius (S.scale t) 4 := by
     have h := hS.norm_lt_cutoffRadius htI
@@ -425,25 +534,7 @@ theorem exists_abs_strainPairing_remainderDeriv_sub_le (hP : P.Spec) (C : Certif
         rw [PiLp.norm_single, Real.norm_eq_abs, abs_of_nonneg (by positivity)])
     rwa [PiLp.norm_single, Real.norm_eq_abs, abs_of_nonneg (by positivity)] at h
   obtain ⟨N, hN0, hN⟩ := (hWreg J).2
-  have hNQ : ∀ y ∈ quadrant, ‖fderiv ℝ ((S.remainder t).component J) y‖ ≤ N := by
-    intro y hy
-    by_cases hyS : ‖y‖ ≤ 2 * S.support t
-    · exact hN y hy hyS
-    · push Not at hyS
-      have hO : IsOpen (quadrant ∩ {z : ℝ^2 | 2 * S.support t < ‖z‖}) :=
-        isOpen_quadrant.inter (isOpen_lt continuous_const continuous_norm)
-      have hev : (S.remainder t).component J =ᶠ[𝓝 y] fun _ ↦ 0 := by
-        filter_upwards [hO.mem_nhds ⟨hy, hyS⟩] with z hz
-        exact hW0 J z hz.1 hz.2
-      rw [hev.fderiv_eq, fderiv_const_apply, norm_zero]
-      exact hN0
-  have hVk : ∀ y ∈ quadrant, ‖y‖ < cutoffRadius (S.scale t) 4 → ∀ k : Fin 2,
-      |S.velocityDifference P ψ t y k| ≤ ε * y k := by
-    intro y hy hyR k
-    obtain ⟨-, -, -, ⟨h0, h1⟩, -⟩ := hvel y hy hyR
-    fin_cases k
-    · exact h0
-    · exact h1
+  have hNQ := norm_fderiv_le_of_eq_zero hN0 hN (hW0 J)
   have htr : ∀ {q : ℝ^2 → ℝ} {Cr : ℝ}, (∀ (g : ℝ^2 → ℝ) (V : ℝ^2 → ℝ^2) (r R ε M N : ℝ),
       0 ≤ r → r < R → 0 ≤ ε → ContDiffOn ℝ 1 g quadrant →
       (∀ y ∈ quadrant, r < ‖y‖ → g y = 0) →
@@ -457,7 +548,10 @@ theorem exists_abs_strainPairing_remainderDeriv_sub_le (hP : P.Spec) (C : Certif
       IntegrableOn (fun y ↦ q y * strainKernel y * G y) quadrant ∧
         |strainPairing q G| ≤ Cr * ε * (16750 * E) := fun hq ↦
     hq _ _ (2 * S.support t) (cutoffRadius (S.scale t) 4) ε (16750 * E) N (by positivity) h2SR
-      hε (hWreg J).1 (hW0 J) (hWe J) hNQ (fun y hy hyR ↦ (hvel y hy hyR).2.2.1) hVk
+      hε (hWreg J).1 (hW0 J) (hWe J) hNQ (fun y hy hyR ↦ (hvel y hy hyR).2.2.1)
+      (fun y hy hyR k ↦ by
+        obtain ⟨-, -, -, ⟨h0, h1⟩, -⟩ := hvel y hy hyR
+        fin_cases k <;> assumption)
       (fun y hy hyR i k ↦ (hvel y hy hyR).2.2.2.2 i k)
   -- the comparison forcing below the envelope
   have hFm : AEStronglyMeasurable F (volume.restrict quadrant) :=
@@ -472,56 +566,14 @@ theorem exists_abs_strainPairing_remainderDeriv_sub_le (hP : P.Spec) (C : Certif
           (abs_add_le _ _).trans (add_le_add (abs_add_le _ _) le_rfl)
       _ ≤ _ := add_le_add (add_le_add h1 h2) h3
       _ = MF * strainEnvelope y := by rw [hMFdef]; ring
-  -- the integrability of the unit-weight integrand
-  have hone1 : ∀ y, |(1 : ℝ^2 → ℝ) y| ≤ 1 := fun y ↦ by simp
-  have hF1 := integrableOn_strainPairing_of_abs_le hone1 aestronglyMeasurable_const hFm hFB
+  -- the assembly
   obtain ⟨hG1, hG1b⟩ := htr hC1
-  refine ⟨?_, fun q hq ↦ ?_⟩
-  · refine (hF1.sub hG1).congr ?_
-    filter_upwards [hae] with x hx
-    simp only [Pi.one_apply, one_mul, Pi.sub_apply]
-    rw [hx]
-    ring
-  · have hq1 : ∀ y, |q y| ≤ 1 := by
-      rcases hq with rfl | rfl
-      · exact abs_odeCutoff_le_one
-      · exact hone1
-    have hqm : AEStronglyMeasurable q (volume.restrict quadrant) := by
-      rcases hq with rfl | rfl
-      · exact continuous_odeCutoff.aestronglyMeasurable
-      · exact aestronglyMeasurable_const
-    have hqF := integrableOn_strainPairing_of_abs_le hq1 hqm hFm hFB
-    obtain ⟨hqG, hqGb⟩ : IntegrableOn (fun y ↦ q y * strainKernel y * G y) quadrant ∧
-        |strainPairing q G| ≤ (Cq + C1) * ε * (16750 * E) := by
-      rcases hq with rfl | rfl
-      · obtain ⟨h1, h2⟩ := htr hCq
-        exact ⟨h1, h2.trans (by gcongr; linarith)⟩
-      · exact ⟨hG1, hG1b.trans (by gcongr; linarith)⟩
-    have hsplit : strainPairing q (fun x ↦
-        (S.remainderDeriv P D χ ν t).component J x -
-          P.modifiedTendency D.approx (S.remainder t) (S.perturbation P χ ν t)
-            (S.finiteRankPart P D χ ν t) (residualOperator P D (S.coefficient P D χ ν) t) ψ₁ ψ
-            J x) = strainPairing q F - strainPairing q G := by
-      unfold strainPairing
-      rw [← integral_sub hqF hqG]
-      refine integral_congr_ae ?_
-      filter_upwards [hae] with x hx
-      rw [hx]
-      ring
-    have hFp := abs_strainPairing_le_of_abs_le hq1 hFB
-    rw [hsplit]
-    have hεE : 0 ≤ ε * E := mul_nonneg hε hE0
-    calc |strainPairing q F - strainPairing q G|
-        ≤ |strainPairing q F| + |strainPairing q G| := abs_sub _ _
-      _ ≤ I * MF + (Cq + C1) * ε * (16750 * E) := add_le_add hFp hqGb
-      _ = 250 * I * (4 + n * M) * a + (7 * 16750 * I + 16750 * (Cq + C1)) * (ε * E) := by
-          rw [hMFdef]; ring
-      _ ≤ (250 * I * (4 + n * M) + 7 * 16750 * I + 16750 * (Cq + C1)) * (a + ε * E) := by
-          nlinarith [mul_nonneg (mul_nonneg (by norm_num : (0:ℝ) ≤ 250) hI)
-            (add_nonneg (by norm_num : (0:ℝ) ≤ 4) (mul_nonneg hn hM0)),
-            mul_nonneg (by positivity : (0:ℝ) ≤ 7 * 16750 * I + 16750 * (Cq + C1)) ha,
-            mul_nonneg (mul_nonneg (by norm_num : (0:ℝ) ≤ 250) hI)
-              (add_nonneg (by norm_num : (0:ℝ) ≤ 4) (mul_nonneg hn hM0))]
+  obtain ⟨hGq, hGqb⟩ := htr hCq
+  obtain ⟨hint, hpair⟩ := strainPairing_le_of_ae_eq (BG := (Cq + C1) * ε * (16750 * E)) hae
+    hFm hFB ⟨hGq, hGqb.trans (by gcongr; linarith)⟩ ⟨hG1, hG1b.trans (by gcongr; linarith)⟩
+  refine ⟨hint, fun q hq ↦ (hpair q hq).trans ?_⟩
+  rw [hMFdef]
+  exact final_constant_le hI hn hM0 ha hε hE0 hCq0 hC10
 
 end SplitHistory
 

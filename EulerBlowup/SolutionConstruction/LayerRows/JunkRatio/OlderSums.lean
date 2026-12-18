@@ -65,12 +65,12 @@ private theorem timeReg_bgTimeData_ring_s_tr_1_aux_termRY
   have hg0 : 0 ≤ g := by linarith
   have hNr : ∀ r : ℝ, Nl ^ r = Real.exp (lam * r) := fun r ↦ by rw [hNl, Real.exp_mul]
   have hNp' : Np ≤ Real.exp (lam / 2) := by
-    have h2 : Real.exp lam = Real.exp (lam / 2) ^ 2 := by rw [← Real.exp_nat_mul]; congr 1; ring
+    have h2 : Real.exp lam = Real.exp (lam / 2) ^ 2 := by rw [← exp_natCast_mul]; congr 1; ring
     rw [hNl, h2] at hNp
     exact (pow_le_pow_iff_left₀ hNp0 (Real.exp_pos _).le (by norm_num)).1 hNp
   have hNp3 : Np ^ 3 ≤ Real.exp (lam * (3 / 2)) := by
     calc Np ^ 3 ≤ Real.exp (lam / 2) ^ 3 := pow_le_pow_left₀ hNp0 hNp' 3
-      _ = Real.exp (lam * (3 / 2)) := by rw [← Real.exp_nat_mul]; congr 1; ring
+      _ = Real.exp (lam * (3 / 2)) := by rw [← exp_natCast_mul]; congr 1; ring
   have hD : 0 < (2 : ℝ) ^ Elp := Real.rpow_pos_of_pos (by norm_num) _
   have hD1 : (2 : ℝ) ≤ (2 : ℝ) ^ Elp := by
     calc (2 : ℝ) = (2 : ℝ) ^ (1 : ℝ) := (Real.rpow_one _).symm
@@ -157,7 +157,7 @@ private theorem timeReg_bgTimeData_ring_s_tr_1_aux_termRY
   have hexp_eq : Real.exp (lam * (β + 3 / 2)) ^ p * Real.exp (lam * (β + β / 4)) *
       Real.exp (lam * (p : ℝ)) =
       Real.exp (lam * ((β + 3 / 2) * p + (β + β / 4) + p)) := by
-    rw [← Real.exp_nat_mul, ← Real.exp_add, ← Real.exp_add]; congr 1; ring
+    rw [← exp_natCast_mul, ← Real.exp_add, ← Real.exp_add]; congr 1; ring
   have hT : (β + 3 / 2) * (p : ℝ) + (β + β / 4) + p + 1 / 5 + 1 / 2 ≤ 1 + 3 * (p : ℝ) := by
     have hp0 : (0 : ℝ) ≤ p := by positivity
     have hβp : β * (p : ℝ) ≤ 1 / 80 * (p : ℝ) := mul_le_mul_of_nonneg_right hβ hp0

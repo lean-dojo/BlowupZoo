@@ -452,6 +452,41 @@ private theorem abs_sub_sub_sub_le (a b c d : ℝ) : |a - b - c - d| ≤ |a| + |
   have e3 := abs_sub a b
   linarith
 
+/-- **Four weighted Hölder terms**: with `|c₁|, |c₂| ≤ ε`, the Hölder form of `a w` at most `E` and
+the three coefficient products bounded by `ε E + ε G Q` (the last by `ε E₃ + ε G Q`, `E₃ ≤ 2 E`),
+the combination `(2 c₁ + 2 c₂) a - D₁ a - D₂ a - D₃ b` in weighted form has
+`μ g |δ ·| ≤ ε (10 E + 3 G Q)`. -/
+private theorem mul_abs_four_term_sub_le {μ g c₁ c₂ ε E E₃ G Q : ℝ} {a b w D₁ D₂ D₃ : ℝ^2 → ℝ}
+    {x z : ℝ^2} (hμ : 0 ≤ μ) (hg : 0 ≤ g) (hE : 0 ≤ E) (hE₃ : E₃ ≤ 2 * E) (hc₁ : |c₁| ≤ ε)
+    (hc₂ : |c₂| ≤ ε) (hJ : μ * (|a x * w x - a z * w z| * g) ≤ E)
+    (t₂ : μ * g * |D₁ x * (a x * w x) - D₁ z * (a z * w z)| ≤ ε * E + ε * (G * Q))
+    (t₃ : μ * g * |D₂ x * (a x * w x) - D₂ z * (a z * w z)| ≤ ε * E + ε * (G * Q))
+    (t₄ : μ * g * |D₃ x * (b x * w x) - D₃ z * (b z * w z)| ≤ ε * E₃ + ε * (G * Q)) :
+    μ * g * |((2 * c₁ + 2 * c₂) * a x - D₁ x * a x - D₂ x * a x - D₃ x * b x) * w x -
+        ((2 * c₁ + 2 * c₂) * a z - D₁ z * a z - D₂ z * a z - D₃ z * b z) * w z| ≤
+      ε * (10 * E + 3 * G * Q) := by
+  have hε : 0 ≤ ε := (abs_nonneg _).trans hc₁
+  have hc : |2 * c₁ + 2 * c₂| ≤ 4 * ε := by
+    have := abs_add_le (2 * c₁) (2 * c₂)
+    rw [abs_mul, abs_mul, abs_two] at this
+    linarith
+  have t₁ : μ * g * |(2 * c₁ + 2 * c₂) * (a x * w x - a z * w z)| ≤ 4 * ε * E := by
+    rw [abs_mul]
+    calc μ * g * (|2 * c₁ + 2 * c₂| * |a x * w x - a z * w z|)
+        = |2 * c₁ + 2 * c₂| * (μ * (|a x * w x - a z * w z| * g)) := by ring
+      _ ≤ 4 * ε * E :=
+          mul_le_mul hc hJ (mul_nonneg hμ (mul_nonneg (abs_nonneg _) hg)) (by positivity)
+  have h₃ : ε * E₃ ≤ ε * (2 * E) := mul_le_mul_of_nonneg_left hE₃ hε
+  have h₀ : 0 ≤ ε * E := mul_nonneg hε hE
+  rw [show ((2 * c₁ + 2 * c₂) * a x - D₁ x * a x - D₂ x * a x - D₃ x * b x) * w x -
+      ((2 * c₁ + 2 * c₂) * a z - D₁ z * a z - D₂ z * a z - D₃ z * b z) * w z =
+      (2 * c₁ + 2 * c₂) * (a x * w x - a z * w z) - (D₁ x * (a x * w x) - D₁ z * (a z * w z)) -
+        (D₂ x * (a x * w x) - D₂ z * (a z * w z)) - (D₃ x * (b x * w x) - D₃ z * (b z * w z))
+      by ring]
+  refine (mul_le_mul_of_nonneg_left (abs_sub_sub_sub_le _ _ _ _) (mul_nonneg hμ hg)).trans ?_
+  rw [mul_add, mul_add, mul_add]
+  nlinarith
+
 /-- **The rate and stretching differences on `W₁` in Hölder form**: on a pair of the quadrant at
 which the 3D velocities of the truncated profile and of the perturbation are `ε`-close to `ū` and
 `∇^⊥ψ` (at both points and in the Hölder forms) and the rates within `ε`, with the controls of
@@ -494,11 +529,8 @@ private theorem holderScale_mul_holderGap_mul_abs_rateStretch_sub_le {S : SplitH
         (3 * remainderHolderBound + 401 * remainderRatioBound)) := by
   have hε : 0 ≤ ε := (abs_nonneg _).trans hc₁
   have hE0 : (0 : ℝ) ≤ energyThreshold := by norm_num [energyThreshold]
-  have hGb : 0 ≤ holderGapBound j := holderGap_nonneg j _
   have hQ : 0 ≤ 3 * remainderHolderBound + 401 * remainderRatioBound := by
     have := remainderHolderBound_nonneg; have := remainderRatioBound_nonneg; positivity
-  have hg0 := holderGap_nonneg j (x - z)
-  have hμ0 : (0 : ℝ) ≤ holderScale j := by fin_cases j <;> norm_num [holderScale]
   set u := rescaledVelocity (S.scale t) (S.profileStream t) with hudef
   set v := rescaledVelocity (S.scale t) (S.stream t) with hvdef
   set c₁ := profileVorticityRate P (S.scale t) (S.profileStream t) - P.vorticityRate with hc₁def
@@ -571,25 +603,6 @@ private theorem holderScale_mul_holderGap_mul_abs_rateStretch_sub_le {S : SplitH
     rw [er x hx, er z hz]
     set J₁ : ℝ^2 → ℝ := fun y ↦ (S.remainder t).eta y * holderWeight 1 y with hJ₁
     set J₂ : ℝ^2 → ℝ := fun y ↦ (S.remainder t).xi y * holderWeight 1 y with hJ₂
-    have hsplit : ((2 * c₁ + 2 * c₂) * (S.remainder t).eta x -
-            derivDifference u P.velocity 0 0 x * (S.remainder t).eta x -
-            derivDifference v (planarStreamVelocity ψ) 0 0 x * (S.remainder t).eta x -
-            derivDifference v (planarStreamVelocity ψ) 0 1 x * (S.remainder t).xi x) *
-          holderWeight 1 x -
-        ((2 * c₁ + 2 * c₂) * (S.remainder t).eta z -
-            derivDifference u P.velocity 0 0 z * (S.remainder t).eta z -
-            derivDifference v (planarStreamVelocity ψ) 0 0 z * (S.remainder t).eta z -
-            derivDifference v (planarStreamVelocity ψ) 0 1 z * (S.remainder t).xi z) *
-          holderWeight 1 z =
-        (2 * c₁ + 2 * c₂) * (J₁ x - J₁ z) -
-          (derivDifference u P.velocity 0 0 x * J₁ x -
-            derivDifference u P.velocity 0 0 z * J₁ z) -
-          (derivDifference v (planarStreamVelocity ψ) 0 0 x * J₁ x -
-            derivDifference v (planarStreamVelocity ψ) 0 0 z * J₁ z) -
-          (derivDifference v (planarStreamVelocity ψ) 0 1 x * J₂ x -
-            derivDifference v (planarStreamVelocity ψ) 0 1 z * J₂ z) := by
-      simp only [hJ₁, hJ₂]; ring
-    rw [hsplit]
     have hJ1 : (holderScale 1 : ℝ) * (|J₁ x - J₁ z| * holderGap 1 (x - z)) ≤ energyThreshold :=
       hJs 1
     have hJ2 : (holderScale 1 : ℝ) * (|J₂ x - J₂ z| * holderGap 1 (x - z)) ≤ energyThreshold := by
@@ -617,38 +630,8 @@ private theorem holderScale_mul_holderGap_mul_abs_rateStretch_sub_le {S : SplitH
       hUVx hUVz hUH 0 0 hJ1 hM1 hM'1
     have t4 := holderScale_mul_holderGap_mul_abs_derivDifference_mul_sub_le (j := 1) hx hxz
       hUVx hUVz hUH 0 1 hJ2 hM2 hM'2
-    have hc : |2 * c₁ + 2 * c₂| ≤ 4 * ε := by
-      have := abs_add_le (2 * c₁) (2 * c₂)
-      rw [abs_mul, abs_mul, abs_two] at this
-      linarith
-    have t1 : (holderScale 1 : ℝ) * holderGap 1 (x - z) * |(2 * c₁ + 2 * c₂) * (J₁ x - J₁ z)| ≤
-        4 * ε * energyThreshold := by
-      rw [abs_mul]
-      calc (holderScale 1 : ℝ) * holderGap 1 (x - z) * (|2 * c₁ + 2 * c₂| * |J₁ x - J₁ z|)
-          = |2 * c₁ + 2 * c₂| * ((holderScale 1 : ℝ) * (|J₁ x - J₁ z| * holderGap 1 (x - z))) := by
-            ring
-        _ ≤ 4 * ε * energyThreshold := mul_le_mul hc hJ1 (mul_nonneg (by norm_num [holderScale])
-            (mul_nonneg (abs_nonneg _) (holderGap_nonneg 1 _))) (by positivity)
-    have hμg : (0 : ℝ) ≤ (holderScale 1 : ℝ) * holderGap 1 (x - z) :=
-      mul_nonneg (by norm_num [holderScale]) (holderGap_nonneg 1 _)
-    calc _ ≤ (holderScale 1 : ℝ) * holderGap 1 (x - z) *
-          (|(2 * c₁ + 2 * c₂) * (J₁ x - J₁ z)| +
-            |derivDifference u P.velocity 0 0 x * J₁ x -
-              derivDifference u P.velocity 0 0 z * J₁ z| +
-            |derivDifference v (planarStreamVelocity ψ) 0 0 x * J₁ x -
-              derivDifference v (planarStreamVelocity ψ) 0 0 z * J₁ z| +
-            |derivDifference v (planarStreamVelocity ψ) 0 1 x * J₂ x -
-              derivDifference v (planarStreamVelocity ψ) 0 1 z * J₂ z|) :=
-          mul_le_mul_of_nonneg_left (abs_sub_sub_sub_le _ _ _ _) hμg
-      _ ≤ 4 * ε * energyThreshold +
-          (ε * energyThreshold + ε * (holderGapBound 1 * Q)) +
-          (ε * energyThreshold + ε * (holderGapBound 1 * Q)) +
-          (ε * energyThreshold + ε * (holderGapBound 1 * Q)) := by
-          rw [mul_add, mul_add, mul_add]; linarith
-      _ ≤ _ := by
-          have : 0 ≤ ε * energyThreshold := by positivity
-          change _ ≤ ε * (10 * energyThreshold + 3 * holderGapBound 1 * Q)
-          nlinarith
+    exact mul_abs_four_term_sub_le (by norm_num [holderScale]) (holderGap_nonneg 1 _) hE0
+      (by linarith) hc₁ hc₂ hJ1 t2 t3 t4
   · -- `ξ`: the coefficients `∂ᵧ(ū_E - ū)₁`, `∂ᵧ(u_E - ∇^⊥ψ)₁` of `ξ₁` and `∂ᵧ(u_E - ∇^⊥ψ)₀` of `η₁`
     have er : ∀ y ∈ quadrant,
         (rateDifference P (S.scale t) (S.profileStream t) (S.remainder t)).xi y +
@@ -676,25 +659,6 @@ private theorem holderScale_mul_holderGap_mul_abs_rateStretch_sub_le {S : SplitH
     rw [er x hx, er z hz]
     set J₁ : ℝ^2 → ℝ := fun y ↦ (S.remainder t).eta y * holderWeight 2 y with hJ₁
     set J₂ : ℝ^2 → ℝ := fun y ↦ (S.remainder t).xi y * holderWeight 2 y with hJ₂
-    have hsplit : ((2 * c₁ + 2 * c₂) * (S.remainder t).xi x -
-            derivDifference u P.velocity 1 1 x * (S.remainder t).xi x -
-            derivDifference v (planarStreamVelocity ψ) 1 1 x * (S.remainder t).xi x -
-            derivDifference v (planarStreamVelocity ψ) 1 0 x * (S.remainder t).eta x) *
-          holderWeight 2 x -
-        ((2 * c₁ + 2 * c₂) * (S.remainder t).xi z -
-            derivDifference u P.velocity 1 1 z * (S.remainder t).xi z -
-            derivDifference v (planarStreamVelocity ψ) 1 1 z * (S.remainder t).xi z -
-            derivDifference v (planarStreamVelocity ψ) 1 0 z * (S.remainder t).eta z) *
-          holderWeight 2 z =
-        (2 * c₁ + 2 * c₂) * (J₂ x - J₂ z) -
-          (derivDifference u P.velocity 1 1 x * J₂ x -
-            derivDifference u P.velocity 1 1 z * J₂ z) -
-          (derivDifference v (planarStreamVelocity ψ) 1 1 x * J₂ x -
-            derivDifference v (planarStreamVelocity ψ) 1 1 z * J₂ z) -
-          (derivDifference v (planarStreamVelocity ψ) 1 0 x * J₁ x -
-            derivDifference v (planarStreamVelocity ψ) 1 0 z * J₁ z) := by
-      simp only [hJ₁, hJ₂]; ring
-    rw [hsplit]
     have hJ2 : (holderScale 2 : ℝ) * (|J₂ x - J₂ z| * holderGap 2 (x - z)) ≤ energyThreshold :=
       hJs 2
     have hJ1 : (holderScale 2 : ℝ) * (|J₁ x - J₁ z| * holderGap 2 (x - z)) ≤
@@ -724,38 +688,8 @@ private theorem holderScale_mul_holderGap_mul_abs_rateStretch_sub_le {S : SplitH
       hUVx hUVz hUH 1 1 hJ2 hM2 hM'2
     have t4 := holderScale_mul_holderGap_mul_abs_derivDifference_mul_sub_le (j := 2) hx hxz
       hUVx hUVz hUH 1 0 hJ1 hM1 hM'1
-    have hc : |2 * c₁ + 2 * c₂| ≤ 4 * ε := by
-      have := abs_add_le (2 * c₁) (2 * c₂)
-      rw [abs_mul, abs_mul, abs_two] at this
-      linarith
-    have t1 : (holderScale 2 : ℝ) * holderGap 2 (x - z) * |(2 * c₁ + 2 * c₂) * (J₂ x - J₂ z)| ≤
-        4 * ε * energyThreshold := by
-      rw [abs_mul]
-      calc (holderScale 2 : ℝ) * holderGap 2 (x - z) * (|2 * c₁ + 2 * c₂| * |J₂ x - J₂ z|)
-          = |2 * c₁ + 2 * c₂| * ((holderScale 2 : ℝ) * (|J₂ x - J₂ z| * holderGap 2 (x - z))) := by
-            ring
-        _ ≤ 4 * ε * energyThreshold := mul_le_mul hc hJ2 (mul_nonneg (by norm_num [holderScale])
-            (mul_nonneg (abs_nonneg _) (holderGap_nonneg 2 _))) (by positivity)
-    have hμg : (0 : ℝ) ≤ (holderScale 2 : ℝ) * holderGap 2 (x - z) :=
-      mul_nonneg (by norm_num [holderScale]) (holderGap_nonneg 2 _)
-    calc _ ≤ (holderScale 2 : ℝ) * holderGap 2 (x - z) *
-          (|(2 * c₁ + 2 * c₂) * (J₂ x - J₂ z)| +
-            |derivDifference u P.velocity 1 1 x * J₂ x -
-              derivDifference u P.velocity 1 1 z * J₂ z| +
-            |derivDifference v (planarStreamVelocity ψ) 1 1 x * J₂ x -
-              derivDifference v (planarStreamVelocity ψ) 1 1 z * J₂ z| +
-            |derivDifference v (planarStreamVelocity ψ) 1 0 x * J₁ x -
-              derivDifference v (planarStreamVelocity ψ) 1 0 z * J₁ z|) :=
-          mul_le_mul_of_nonneg_left (abs_sub_sub_sub_le _ _ _ _) hμg
-      _ ≤ 4 * ε * energyThreshold +
-          (ε * energyThreshold + ε * (holderGapBound 2 * Q)) +
-          (ε * energyThreshold + ε * (holderGapBound 2 * Q)) +
-          (ε * (2 * energyThreshold) + ε * (holderGapBound 2 * Q)) := by
-          rw [mul_add, mul_add, mul_add]; linarith
-      _ ≤ _ := by
-          have : 0 ≤ ε * energyThreshold := by positivity
-          change _ ≤ ε * (10 * energyThreshold + 3 * holderGapBound 2 * Q)
-          nlinarith
+    exact mul_abs_four_term_sub_le (by norm_num [holderScale]) (holderGap_nonneg 2 _) hE0
+      le_rfl hc₁ hc₂ hJ2 t2 t3 t4
 
 
 /-- **The field `tendency` of `TwoPointComparisons`** from the comparisons, Part I, Section 6.4.9:

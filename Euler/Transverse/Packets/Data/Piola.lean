@@ -48,8 +48,8 @@ variable {U : Type*} [NormedAddCommGroup U] [InnerProductSpace ℝ U]
 
 /-- The deformation at `(t, x)` as a continuous linear equivalence. -/
 @[expose] def deformationEquiv (t : Icc (0 : ℝ) D.T) (x : ℝ^3) : ℝ^3 ≃L[ℝ] ℝ^3 :=
-  ContinuousLinearEquiv.equivOfInverse (D.F.field t x) (D.FInv.field t x)
-    (D.inverse_left t x) (D.inverse_right t x)
+  .ofContinuousLinearMap (D.F.field t x) (D.FInv.field t x)
+    (ContinuousLinearMap.ext (D.inverse_right t x)) (ContinuousLinearMap.ext (D.inverse_left t x))
 
 /-- The underlying map of `deformationEquiv` is the deformation. -/
 @[simp] theorem deformationEquiv_coe (t : Icc (0 : ℝ) D.T) (x : ℝ^3) :

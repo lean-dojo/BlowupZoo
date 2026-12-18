@@ -173,7 +173,7 @@ private theorem continuousOn_phaseAnchoredIntegral {a b : ℝ} (hab : a ≤ b)
     {f : ℝ → ℝ → E} (hf : ContinuousOn (Function.uncurry f) (Icc a b ×ˢ univ)) :
     ContinuousOn (fun z : ℝ × ℝ => ∫ s in (0 : ℝ)..z.2, f z.1 s) (Icc a b ×ˢ univ) := by
   let clamp := fun u => (projIcc a b hab u : ℝ)
-  have hclamp : Continuous clamp := continuous_subtype_val.comp continuous_projIcc
+  have hclamp : Continuous clamp := continuous_subtypeVal.comp continuous_projIcc
   have hExt : Continuous (Function.uncurry (fun u s => f (clamp u) s)) :=
     hf.comp_continuous (hclamp.prodMap continuous_id) (fun _ => ⟨(projIcc a b hab _).property,
       mem_univ _⟩)
@@ -210,7 +210,7 @@ theorem hasDerivWithinAt_phaseInterval {a b t : ℝ} (ht : t ∈ Icc a b)
   let dExt := fun u s => d (clamp u) s
   have clamp_eq {u : ℝ} (hu : u ∈ Icc a b) : clamp u = u :=
     congrArg Subtype.val (projIcc_of_mem hab hu)
-  have hclamp : Continuous clamp := continuous_subtype_val.comp continuous_projIcc
+  have hclamp : Continuous clamp := continuous_subtypeVal.comp continuous_projIcc
   have hExt : Continuous (Function.uncurry dExt) :=
     hd.comp_continuous (hclamp.prodMap continuous_id)
       (fun z => ⟨(projIcc a b hab z.1).property, mem_univ _⟩)

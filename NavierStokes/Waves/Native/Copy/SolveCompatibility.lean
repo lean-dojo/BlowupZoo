@@ -172,7 +172,7 @@ private theorem pathFamily_smul (F : P × ℝ → E) (p : P) (c : ℝ) :
   by_cases hF : Continuous (fun s : Icc a b ↦ F (p, s))
   · have hCF : Continuous (fun s : Icc a b ↦ c • F (p, s)) := continuous_const.smul hF
     ext s
-    rw [CompactSmoothFamily.family_apply (Icc a b) _ _ hCF, ContinuousMap.smul_apply,
+    rw [CompactSmoothFamily.family_apply (Icc a b) _ _ hCF, smul_apply,
       CompactSmoothFamily.family_apply (Icc a b) _ _ hF]
   · have hCF : ¬ Continuous (fun s : Icc a b ↦ c • F (p, s)) := by
       intro hh
@@ -196,7 +196,7 @@ private theorem solutionExtension_zero_smul (hab : a ≤ b) (A : ParametricODE.C
       c • (ParametricODE.applyCoefficient A (ParametricODE.solution hab A 0 f) + f) := by
     simp only [ParametricODE.applyCoefficient, map_smul, smul_add]
   simp only [ParametricODE.solutionExtension, solution_zero_smul, he, zero_add,
-    ParametricODE.extend, ContinuousMap.smul_apply, intervalIntegral.integral_smul]
+    ParametricODE.extend, smul_apply, intervalIntegral.integral_smul]
 
 /-- Scaling the source scales the anchored solve. -/
 private theorem anchoredSolve_scaleSource (d : LinearData P V E) (g : Geometry) (hab : a ≤ b)

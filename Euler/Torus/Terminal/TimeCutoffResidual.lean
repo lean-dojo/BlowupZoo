@@ -139,7 +139,7 @@ private theorem slabTimeJet_momentumCutoff
     change _ = A (iteratedDerivWithin j (fun u => momentumTensor (V u y) (V u y)) (Icc 0 T) r)
     rw [iteratedDerivWithin_bilinear momentumTensor (uniqueDiffOn_Icc hT) hr
       (contDiffOn_timeSlice hV y) (contDiffOn_timeSlice hV y)]
-    simp only [h, map_sum, map_nsmul, ContinuousMap.coe_sum, Finset.sum_apply, ContinuousMap.coe_nsmul,
+    simp only [h, map_sum, map_nsmul, FunLike.coe_sum, Finset.sum_apply, FunLike.coe_smul,
       Pi.smul_apply, momentumTensorColumn, cutoffMomentumTensor, ContinuousMap.coe_mk, A,
       ContinuousLinearMap.proj_apply]
     apply Finset.sum_congr rfl

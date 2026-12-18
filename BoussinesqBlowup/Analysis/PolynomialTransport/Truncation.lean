@@ -70,16 +70,16 @@ namespace Poly
   if h : i + j ≤ l then G ⟨(⟨i, by omega⟩, ⟨j, by omega⟩), h⟩ else 0
 
 /-- The polynomial of degree at most `l` whose coefficient at `(i, j)` is `c i j`. -/
-@[expose] def ofFn (l : ℕ) (c : ℕ → ℕ → ℝ) : Poly l := fun ij ↦ c ij.1.1.val ij.1.2.val
+@[expose] def ofFn (l : ℕ) (c : ℕ → ℕ → ℝ) : Poly l := fun ij ↦ c ij.val.1.val ij.val.2.val
 
 /-- The polynomial function of `G`: the sum of `G (i, j) x₀^i x₁^j / (i! j!)` over its indices. -/
 @[expose] def eval {l : ℕ} (G : Poly l) (x : ℝ^2) : ℝ :=
-  ∑ ij : Idx l, G ij * (x 0) ^ (ij.1.1 : ℕ) * (x 1) ^ (ij.1.2 : ℕ) /
-    ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))
+  ∑ ij : Idx l, G ij * (x 0) ^ (ij.val.1 : ℕ) * (x 1) ^ (ij.val.2 : ℕ) /
+    ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ))
 
 /-- The homogeneous part of degree `n` of `G`, with every other coefficient set to zero. -/
 @[expose] def homog {l : ℕ} (G : Poly l) (n : ℕ) : Poly l :=
-  fun ij ↦ if (ij.1.1 : ℕ) + (ij.1.2 : ℕ) = n then G ij else 0
+  fun ij ↦ if (ij.val.1 : ℕ) + (ij.val.2 : ℕ) = n then G ij else 0
 
 /-- The linear part of `G` as a vector, `(coeff 1 0, coeff 0 1)`, the gradient of `eval G` at the
 origin. -/
@@ -89,7 +89,7 @@ end Poly
 
 /-- The jet of order `l` of `g` at the origin: the polynomial whose coefficients are the mixed
 partials `∂₀^i ∂₁^j g 0` with `i + j ≤ l`. -/
-@[expose] def jet (l : ℕ) (g : ℝ^2 → ℝ) : Poly l := fun ij ↦ mixedPartial ij.1.1 ij.1.2 g 0
+@[expose] def jet (l : ℕ) (g : ℝ^2 → ℝ) : Poly l := fun ij ↦ mixedPartial ij.val.1 ij.val.2 g 0
 
 /-- The linear form `x ↦ θ₀ x₀ + θ₁ x₁`. -/
 @[expose] def linForm (θ : ℝ^2) (x : ℝ^2) : ℝ := θ 0 * x 0 + θ 1 * x 1
@@ -100,7 +100,7 @@ partials `∂₀^i ∂₁^j g 0` with `i + j ≤ l`. -/
 /-- The largest absolute value of a derivative of order at most `k` at the origin over both
 components of `v`. -/
 @[expose] def jetNorm (k : ℕ) (v : ℝ^2 → ℝ^2) : ℝ :=
-  ⨆ mij : Fin 2 × Idx k, |vjet v mij.1 mij.2.1.1 mij.2.1.2|
+  ⨆ mij : Fin 2 × Idx k, |vjet v mij.1 mij.2.val.1 mij.2.val.2|
 
 /-- The derivatives of order at most `k` of `u t` at the origin are continuous in `t` on `J`. -/
 @[expose] def JetsContinuousOn (k : ℕ) (u : ℝ → ℝ^2 → ℝ^2) (J : Set ℝ) : Prop :=
@@ -144,18 +144,18 @@ components. -/
 /-- A sum over the indices of degree at most `l` is the double sum over total degree `n ≤ l` and
 `i ≤ n` of the term at `(i, n - i)`. -/
 theorem sum_Idx_eq_sum_range (l : ℕ) (F : ℕ → ℕ → ℝ) :
-    ∑ ij : Idx l, F ij.1.1 ij.1.2
+    ∑ ij : Idx l, F ij.val.1 ij.val.2
       = ∑ n ∈ Finset.range (l + 1), ∑ i ∈ Finset.range (n + 1), F i (n - i) := by
   have hmem : ∀ ni : (Σ _ : ℕ, ℕ), ni ∈
       (Finset.range (l + 1)).sigma (fun n ↦ Finset.range (n + 1)) →
       ni.1 ≤ l ∧ ni.2 ≤ ni.1 := by norm_num
   rw [Finset.sum_sigma']
-  refine Finset.sum_bij' (fun ij _ ↦ (⟨(ij.1.1 : ℕ) + ij.1.2, ij.1.1⟩ : Σ _ : ℕ, ℕ))
+  refine Finset.sum_bij' (fun ij _ ↦ (⟨(ij.val.1 : ℕ) + ij.val.2, ij.val.1⟩ : Σ _ : ℕ, ℕ))
     (fun ni hni ↦
       ⟨(⟨ni.2, by have := hmem ni hni; omega⟩, ⟨ni.1 - ni.2, by have := hmem ni hni; omega⟩),
       by have := hmem ni hni; simp only; omega⟩) ?_ ?_ ?_ ?_ ?_
   · intro ij _
-    have := ij.2
+    have := ij.property
     simp only [Finset.mem_sigma, Finset.mem_range]; omega
   · intro ni hni; exact Finset.mem_univ _
   · intro ij _
@@ -203,7 +203,8 @@ theorem D3_1_linear (k : ℕ) (f g : ℝ^2 → ℝ) (hf : ContDiff ℝ k f) (hg 
     jet k (fun x ↦ a * f x + b * g x) = a • jet k f + b • jet k g := by
   funext ij
   simp only [jet, Pi.add_apply, Pi.smul_apply, smul_eq_mul, mixedPartial]
-  rw [iterPartial_add (contDiff_const.mul hf) (contDiff_const.mul hg) _ (by simpa using ij.2),
+  rw [iterPartial_add (contDiff_const.mul hf) (contDiff_const.mul hg) _
+      (by simpa using ij.property),
     iterPartial_const_mul, iterPartial_const_mul]
 
 /-- The polynomial function of the jet of order `l` of `g` is the Taylor polynomial of degree `l`
@@ -220,16 +221,16 @@ theorem D3_1_eval_jet (l : ℕ) (g : ℝ^2 → ℝ) : Poly.eval (jet l g) = tayl
 theorem D3_1_jet_eval (l : ℕ) (G : Poly l) : jet l (Poly.eval G) = G := by
   funext ij
   have he : Poly.eval G = fun x ↦ ∑ ij' : Idx l,
-      (G ij' / ((Nat.factorial ij'.1.1 : ℝ) * (Nat.factorial ij'.1.2 : ℝ)))
-        * monom ij'.1.1 ij'.1.2 x := by
+      (G ij' / ((Nat.factorial ij'.val.1 : ℝ) * (Nat.factorial ij'.val.2 : ℝ)))
+        * monom ij'.val.1 ij'.val.2 x := by
     funext x; unfold Poly.eval monom
     exact Finset.sum_congr rfl fun _ _ ↦ by ring
   unfold jet
   rw [he, mixedPartial_finset_sum _ _ (fun _ _ ↦ const_mul_monom_contDiff _ _ _)]
   simp only [mixedPartial_const_mul_monom_zero]
   rw [Finset.sum_eq_single ij]
-  · have h1 : (Nat.factorial ij.1.1 : ℝ) ≠ 0 := by positivity
-    have h2 : (Nat.factorial ij.1.2 : ℝ) ≠ 0 := by positivity
+  · have h1 : (Nat.factorial ij.val.1 : ℝ) ≠ 0 := by positivity
+    have h2 : (Nat.factorial ij.val.2 : ℝ) ≠ 0 := by positivity
     rw [ite_eq_left ⟨rfl, rfl⟩]; field_simp
   · intro ij' _ hne
     rw [ite_eq_right]
@@ -286,7 +287,7 @@ theorem D3_1_odd_even_jets (l : ℕ) (g : ℝ^2 → ℝ) (hg : ContDiff ℝ l g)
   funext ij
   simp only [Poly.homog, jet, Pi.zero_apply]
   split_ifs with h
-  · exact mixedPartial_zero_of_isOdd hg ho _ _ (by have := ij.2; omega) (h ▸ hn)
+  · exact mixedPartial_zero_of_isOdd hg ho _ _ (by have := ij.property; omega) (h ▸ hn)
   · rfl
 
 /-- The Leibniz rule at the origin: `∂₀^i ∂₁^j (F G) 0` is the sum over `a ≤ i`, `b ≤ j` of
@@ -304,7 +305,8 @@ theorem E23_leibniz (i j : ℕ) (F G : ℝ^2 → ℝ) (hF : ContDiff ℝ (i + j)
 /-- The polynomial function of `G` as a sum of its coefficients times the monomials `monom i j`,
 a step of `D3_2_equiv`. -/
 lemma D3_2_equiv_aux1 {l : ℕ} (G : Poly l) : Poly.eval G = fun x ↦ ∑ ij : Idx l,
-    (G ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))) * monom ij.1.1 ij.1.2 x := by
+    (G ij / ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ))) *
+      monom ij.val.1 ij.val.2 x := by
   funext x; unfold Poly.eval monom
   exact Finset.sum_congr rfl fun _ _ ↦ by ring
 
@@ -326,7 +328,7 @@ lemma D3_2_equiv_aux3 {l : ℕ} (G : Poly l) (p q : ℕ) :
   · rw [D3_2_equiv_aux1, mixedPartial_finset_sum _ _ (fun _ _ ↦ const_mul_monom_contDiff _ _ _),
       Poly.coeff, dite_eq_right hpq]
     simp only [mixedPartial_const_mul_monom_zero]
-    exact Finset.sum_eq_zero fun ij' _ ↦ by rw [ite_eq_right]; have := ij'.2; omega
+    exact Finset.sum_eq_zero fun ij' _ ↦ by rw [ite_eq_right]; have := ij'.property; omega
 
 /-- Mixed partials at the origin are additive on smooth functions, a step of `D3_2_equiv`. -/
 private lemma D3_2_equiv_aux4 {f g : ℝ^2 → ℝ} (hf : ContDiff ℝ (⊤ : ℕ∞) f)
@@ -399,8 +401,8 @@ theorem D3_2_eval_solves (k l : ℕ) (u : ℝ → ℝ^2 → ℝ^2) (J : Set ℝ)
   intro t ht x
   have hcomp := fun ij ↦ hasDerivWithinAt_pi.mp (hG t ht) ij
   have hsum : HasDerivWithinAt (fun s ↦ (G s).eval x)
-      (∑ ij : Idx l, (truncField k l u t (G t)) ij * x 0 ^ (ij.1.1 : ℕ) * x 1 ^ (ij.1.2 : ℕ) /
-        ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))) J t := by
+      (∑ ij : Idx l, (truncField k l u t (G t)) ij * x 0 ^ (ij.val.1 : ℕ) * x 1 ^ (ij.val.2 : ℕ) /
+        ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ))) J t := by
     unfold Poly.eval
     exact HasDerivWithinAt.fun_sum fun ij _ ↦ (((hcomp ij).mul_const _).mul_const _).div_const _
   convert hsum using 1
@@ -527,11 +529,11 @@ private theorem D3_2_unique (k l : ℕ) (u : ℝ → ℝ^2 → ℝ^2) (a b t₀ 
 /-- The even part of a polynomial: its coefficients of even total degree, with the odd ones set to
 zero. -/
 private def LA5_c_auxE {l : ℕ} (P : Poly l) : Poly l :=
-  fun ij ↦ if ((ij.1.1 : ℕ) + ij.1.2) % 2 = 0 then P ij else 0
+  fun ij ↦ if ((ij.val.1 : ℕ) + ij.val.2) % 2 = 0 then P ij else 0
 
 /-- The defining equation of `LA5_c_auxE`. -/
 private lemma LA5_c_auxE_apply {l : ℕ} (P : Poly l) (ij : Idx l) :
-    LA5_c_auxE P ij = if ((ij.1.1 : ℕ) + ij.1.2) % 2 = 0 then P ij else 0 := rfl
+    LA5_c_auxE P ij = if ((ij.val.1 : ℕ) + ij.val.2) % 2 = 0 then P ij else 0 := rfl
 
 /-- The coefficients of the even part: `coeff p q` when `p + q` is even, and zero otherwise. -/
 private lemma LA5_c_auxE_coeff {l : ℕ} (P : Poly l) (p q : ℕ) :
@@ -588,7 +590,7 @@ theorem LA5_c (k l : ℕ) (u : ℝ → ℝ^2 → ℝ^2) (a b t₀ : ℝ) (ht₀ 
     intro t ht
     rw [← LA5_c_aux_comm k l u t (hodd t ht) (hs t ht), hasDerivWithinAt_pi]
     intro ij
-    by_cases he : ((ij.1.1 : ℕ) + ij.1.2) % 2 = 0
+    by_cases he : ((ij.val.1 : ℕ) + ij.val.2) % 2 = 0
     · simpa [LA5_c_auxE_apply, he] using hasDerivWithinAt_pi.mp (hG t ht) ij
     · simpa [LA5_c_auxE_apply, he] using hasDerivWithinAt_const t (Icc a b) (0 : ℝ)
   have hzero : ∀ t, truncField k l u t (0 : Poly l) = 0 := by
@@ -615,7 +617,7 @@ theorem LA5_c (k l : ℕ) (u : ℝ → ℝ^2 → ℝ^2) (a b t₀ : ℝ) (ht₀ 
 /-- A polynomial with no homogeneous part of even degree has an odd polynomial function. -/
 theorem LA5_c_eval_odd (l : ℕ) (G : Poly l) (h : ∀ n : ℕ, Even n → G.homog n = 0) :
     IsOdd (Poly.eval G) := by
-  have hz : ∀ ij : Idx l, Even ((ij.1.1 : ℕ) + ij.1.2) → G ij = 0 := by
+  have hz : ∀ ij : Idx l, Even ((ij.val.1 : ℕ) + ij.val.2) → G ij = 0 := by
     intro ij he
     have := congrFun (h _ he) ij
     simpa [Poly.homog] using this
@@ -624,12 +626,12 @@ theorem LA5_c_eval_odd (l : ℕ) (G : Poly l) (h : ∀ n : ℕ, Even n → G.hom
   rw [← Finset.sum_neg_distrib]
   refine Finset.sum_congr rfl fun ij _ ↦ ?_
   rw [PiLp.neg_apply, PiLp.neg_apply, neg_pow, neg_pow (x 1)]
-  rcases Nat.even_or_odd ((ij.1.1 : ℕ) + ij.1.2) with he | ho
+  rcases Nat.even_or_odd ((ij.val.1 : ℕ) + ij.val.2) with he | ho
   · simp [hz ij he]
-  · have hsgn : (-1 : ℝ) ^ (ij.1.1 : ℕ) * (-1) ^ (ij.1.2 : ℕ) = -1 := by
+  · have hsgn : (-1 : ℝ) ^ (ij.val.1 : ℕ) * (-1) ^ (ij.val.2 : ℕ) = -1 := by
       rw [← pow_add, ho.neg_one_pow]
-    linear_combination (G ij * x 0 ^ (ij.1.1 : ℕ) * x 1 ^ (ij.1.2 : ℕ) /
-      ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))) * hsgn
+    linear_combination (G ij * x 0 ^ (ij.val.1 : ℕ) * x 1 ^ (ij.val.2 : ℕ) /
+      ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ))) * hsgn
 
 /-- For a velocity that vanishes at the origin, the constant coefficient of a solution of the
 truncated equation is the same at all times of `[a, b]`. -/

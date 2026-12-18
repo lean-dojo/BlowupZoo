@@ -457,7 +457,7 @@ theorem rapidWeakPower : RapidWeakPowerStatement := by
   have hL : Tendsto (fun n : ℕ => ∫ y, inner ℝ (P y) (cutField φ ((n : ℝ) + 1) y)) atTop
       (𝓝 (∫ y, inner ℝ (P y) (φ y))) := by
     refine tendsto_integral_of_dominated_convergence (fun y => ‖P y‖ * ‖φ y‖) (fun n => ?_)
-      (hP2.norm.integrable_mul (φ.memLp 2).norm) (fun n => ?_) ?_
+      (hP2.norm.integrable_mul (φ.memLp 2 two_ne_zero).norm) (fun n => ?_) ?_
     · exact hP2.aestronglyMeasurable.inner (contDiff_cutField hφ _).continuous.aestronglyMeasurable
     · refine Eventually.of_forall fun y => ?_
       refine (norm_inner_le_norm _ _).trans (mul_le_mul_of_nonneg_left ?_ (norm_nonneg _))

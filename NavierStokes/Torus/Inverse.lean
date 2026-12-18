@@ -104,9 +104,11 @@ theorem Rapid.mul_linear {a b : Frequency → ℂ} (ha : Rapid a) (C : ℝ)
 @[expose] def dy : Plane →L[ℝ] ℝ := ContinuousLinearMap.snd ℝ ℝ ℝ
 
 /-- The functional `x ↦ x₁ c`. -/
-@[expose] def liftX : ℂ →L[ℝ] (Plane →L[ℝ] ℂ) := ContinuousLinearMap.smulRightL ℝ Plane ℂ dx
+@[expose] def liftX : ℂ →L[ℝ] (Plane →L[ℝ] ℂ) :=
+  ContinuousLinearMap.smulRightL ℝ ℝ ℝ Plane ℂ dx
 /-- The functional `x ↦ x₂ c`. -/
-@[expose] def liftY : ℂ →L[ℝ] (Plane →L[ℝ] ℂ) := ContinuousLinearMap.smulRightL ℝ Plane ℂ dy
+@[expose] def liftY : ℂ →L[ℝ] (Plane →L[ℝ] ℂ) :=
+  ContinuousLinearMap.smulRightL ℝ ℝ ℝ Plane ℂ dy
 
 /-- Evaluation of `liftX`. -/
 @[simp] theorem liftX_apply (c : ℂ) (x : Plane) : liftX c x = x.1 • c := by rfl
@@ -376,13 +378,13 @@ instance : IsProbabilityMeasure torusMeasure := by
 
 /-- The Fourier mode on the torus. -/
 @[expose] def torusMode (k : Frequency) : C(Torus, ℂ) where
-  toFun z := fourier k.1 z.1 * fourier k.2 z.2
-  continuous_toFun := ((fourier k.1).continuous.comp continuous_fst).mul
-    ((fourier k.2).continuous.comp continuous_snd)
+  toFun z := AddCircle.fourier k.1 z.1 * AddCircle.fourier k.2 z.2
+  continuous_toFun := ((AddCircle.fourier k.1).continuous.comp continuous_fst).mul
+    ((AddCircle.fourier k.2).continuous.comp continuous_snd)
 
 /-- Torus modes have modulus one. -/
 theorem norm_torusMode (k : Frequency) (z : Torus) : ‖torusMode k z‖ = 1 := by
-  simp [torusMode, fourier_apply, Circle.norm_coe]
+  simp [torusMode, AddCircle.fourier_apply, Circle.norm_coe]
 
 /-- The Fourier series on the torus. -/
 @[expose] def torusSeries (a : Frequency → ℂ) (z : Torus) : ℂ := ∑' k, a k * torusMode k z
@@ -391,8 +393,8 @@ theorem norm_torusMode (k : Frequency) (z : Torus) : ‖torusMode k z‖ = 1 := 
 theorem mode_eq_torusMode (k : Frequency) (x : Plane) :
     mode k x = torusMode k ((x.1 : UnitAddCircle), (x.2 : UnitAddCircle)) := by
   change Complex.exp (phase k x) =
-    fourier k.1 (x.1 : UnitAddCircle) * fourier k.2 (x.2 : UnitAddCircle)
-  rw [phase_formula, fourier_coe_apply, fourier_coe_apply, ← Complex.exp_add]
+    AddCircle.fourier k.1 (x.1 : UnitAddCircle) * AddCircle.fourier k.2 (x.2 : UnitAddCircle)
+  rw [phase_formula, AddCircle.fourier_coe_apply, AddCircle.fourier_coe_apply, ← Complex.exp_add]
   congr 1
   simp only [Complex.ofReal_one, div_one, omega]
   ring
@@ -418,13 +420,13 @@ theorem integral_torusSeries {a : Frequency → ℂ} (ha : Rapid a) :
     (∫ z, torusSeries a z ∂torusMeasure) = a 0 := by
   have hm (k : Frequency) :
       (∫ z, torusMode k z ∂torusMeasure) = if k = 0 then 1 else 0 := by
-    change (∫ z : Torus, fourier k.1 z.1 * fourier k.2 z.2
+    change (∫ z : Torus, AddCircle.fourier k.1 z.1 * AddCircle.fourier k.2 z.2
       ∂(AddCircle.haarAddCircle : Measure UnitAddCircle).prod AddCircle.haarAddCircle) = _
-    have hf (n : ℤ) : (∫ z : UnitAddCircle, fourier n z ∂AddCircle.haarAddCircle) =
+    have hf (n : ℤ) : (∫ z : UnitAddCircle, AddCircle.fourier n z ∂AddCircle.haarAddCircle) =
         if n = 0 then 1 else 0 := by
-      have h := (orthonormal_iff_ite.mp (orthonormal_fourier (T := (1 : ℝ)))) 0 n
+      have h := (orthonormal_iff_ite.mp (AddCircle.orthonormal_fourier (T := (1 : ℝ)))) 0 n
       rw [ContinuousMap.inner_toLp] at h
-      simpa [fourier_zero, eq_comm] using h
+      simpa [AddCircle.fourier_zero, eq_comm] using h
     rw [integral_prod_mul, hf, hf]
     by_cases h₁ : k.1 = 0 <;> by_cases h₂ : k.2 = 0 <;>
       simp [h₁, h₂, Prod.ext_iff]

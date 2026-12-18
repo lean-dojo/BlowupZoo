@@ -39,12 +39,12 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 /-- The inclusion `[0, τ] → [0, S]`. -/
 @[expose] def initialInclusion (S τ : ℝ) (hτS : τ ≤ S) : C(Icc (0 : ℝ) τ, Icc (0 : ℝ) S) :=
   ⟨fun t ↦ ⟨t, t.property.1, t.property.2.trans hτS⟩,
-    continuous_subtype_val.subtype_mk _⟩
+    continuous_subtypeVal.subtype_mk _⟩
 
 /-- The shifted inclusion `[0, S - τ] → [0, S]`, `t ↦ t + τ`. -/
 @[expose] def tailInclusion (S τ : ℝ) (hτ : 0 ≤ τ) : C(Icc (0 : ℝ) (S - τ), Icc (0 : ℝ) S) :=
   ⟨fun t ↦ ⟨τ + t, add_nonneg hτ t.property.1, by linarith [t.property.2]⟩,
-    (continuous_const.add continuous_subtype_val).subtype_mk _⟩
+    (continuous_const.add continuous_subtypeVal).subtype_mk _⟩
 
 /-- Restriction of a path to `[0, τ]`. -/
 @[expose] def initialPath (S τ : ℝ) (hτS : τ ≤ S) : C(Icc (0 : ℝ) S, V) →L[ℝ] C(Icc (0 : ℝ) τ, V) :=

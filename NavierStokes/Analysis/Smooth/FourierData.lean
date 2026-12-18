@@ -62,35 +62,35 @@ open scoped BigOperators ContDiff Interval Topology
 
 /-- The unit-period Fourier coefficient of a function on the line. -/
 @[expose] def unitCoeff (f : ℝ → ℂ) (n : ℤ) : ℂ :=
-  fourierCoeffOn (show (0 : ℝ) < 1 by norm_num) f n
+  AddCircle.fourierCoeffOn (show (0 : ℝ) < 1 by norm_num) f n
 
 /-- The unit-period coefficient as the integral of `e(-n x) f x` over `[0, 1]`. -/
 theorem unitCoeff_eq_integral (f : ℝ → ℂ) (n : ℤ) :
-    unitCoeff f n = ∫ x in (0 : ℝ)..1, fourier (-n) (x : UnitAddCircle) * f x := by
-  have h := fourierCoeffOn_eq_integral f n (show (0 : ℝ) < 1 by norm_num)
-  simpa [unitCoeff, fourier_coe_apply, smul_eq_mul] using h
+    unitCoeff f n = ∫ x in (0 : ℝ)..1, AddCircle.fourier (-n) (x : UnitAddCircle) * f x := by
+  have h := AddCircle.fourierCoeffOn_eq_integral f n (show (0 : ℝ) < 1 by norm_num)
+  simpa [unitCoeff, AddCircle.fourier_coe_apply, smul_eq_mul] using h
 
 /-- Unit-period coefficients are linear in scalar multiples. -/
 theorem unitCoeff_const_mul (f : ℝ → ℂ) (c : ℂ) (n : ℤ) :
     unitCoeff (fun x ↦ c * f x) n = c * unitCoeff f n :=
-  fourierCoeffOn.const_mul f c n (show (0 : ℝ) < 1 by norm_num)
+  AddCircle.fourierCoeffOn_const_mul f c n (show (0 : ℝ) < 1 by norm_num)
 
 /-- A pointwise bound on `[0, 1]` bounds every unit-period coefficient. -/
 private theorem unitCoeff_norm_le {f : ℝ → ℂ} {C : ℝ} (n : ℤ)
     (hb : ∀ x ∈ Icc (0 : ℝ) 1, ‖f x‖ ≤ C) : ‖unitCoeff f n‖ ≤ C := by
   rw [unitCoeff_eq_integral]
   have h := intervalIntegral.norm_integral_le_of_norm_le_const
-    (a := (0 : ℝ)) (b := 1) (C := C) (f := fun x ↦ fourier (-n) (x : UnitAddCircle) * f x)
+    (a := (0 : ℝ)) (b := 1) (C := C) (f := fun x ↦ AddCircle.fourier (-n) (x : UnitAddCircle) * f x)
     (fun x hx ↦ by
       have hx' : x ∈ Icc (0 : ℝ) 1 := by grind
-      simpa only [norm_mul, fourier_apply, Circle.norm_coe, one_mul] using hb x hx')
+      simpa only [norm_mul, AddCircle.fourier_apply, Circle.norm_coe, one_mul] using hb x hx')
   simpa only [sub_zero, abs_one, mul_one] using h
 
 /-- The boundary term cancels because the endpoint values agree. -/
 private theorem unitCoeff_of_hasDerivAt {f f' : ℝ → ℂ} {n : ℤ} (hn : n ≠ 0)
     (hd : ∀ x, HasDerivAt f (f' x) x) (hc : Continuous f') (hp : f 1 = f 0) :
     unitCoeff f n = (omega * (n : ℂ))⁻¹ * unitCoeff f' n := by
-  have h := fourierCoeffOn_of_hasDerivAt (show (0 : ℝ) < 1 by norm_num) hn
+  have h := AddCircle.fourierCoeffOn_of_hasDerivAt (show (0 : ℝ) < 1 by norm_num) hn
     (fun x _ ↦ hd x) (hc.intervalIntegrable 0 1)
   have hden : -2 * (Real.pi : ℂ) * Complex.I * (n : ℂ) = -(omega * (n : ℂ)) := by
     unfold omega
@@ -185,12 +185,13 @@ private theorem coefficient_xJet {f : Plane → ℂ} (hf : ContDiff ℝ ∞ f)
 
 /-- The negative Fourier character on the unit square. -/
 @[expose] def kernel (k : Frequency) (z : Plane) : ℂ :=
-  fourier (-k.1) (z.1 : UnitAddCircle) * fourier (-k.2) (z.2 : UnitAddCircle)
+  AddCircle.fourier (-k.1) (z.1 : UnitAddCircle) * AddCircle.fourier (-k.2) (z.2 : UnitAddCircle)
 
 /-- The character kernel is continuous. -/
 private theorem kernel_continuous (k : Frequency) : Continuous (kernel k) :=
-  (((fourier (-k.1)).continuous.comp (AddCircle.continuous_mk' 1)).comp continuous_fst).mul
-    (((fourier (-k.2)).continuous.comp (AddCircle.continuous_mk' 1)).comp continuous_snd)
+  (((AddCircle.fourier (-k.1)).continuous.comp (AddCircle.continuous_mk' 1)).comp
+    continuous_fst).mul
+    (((AddCircle.fourier (-k.2)).continuous.comp (AddCircle.continuous_mk' 1)).comp continuous_snd)
 
 /-- The coefficient as the double integral of the kernel against the function. -/
 theorem coefficient_eq_doubleIntegral (f : Plane → ℂ) (k : Frequency) :
@@ -432,8 +433,8 @@ def torusCoefficient (f : Torus → ℂ) (k : Frequency) : ℂ :=
 
 /-- The unit-period coefficient of a lifted circle function is its circle coefficient. -/
 private theorem unitCoeff_torusLift (f : UnitAddCircle → ℂ) (n : ℤ) :
-    unitCoeff (fun x : ℝ ↦ f (x : UnitAddCircle)) n = fourierCoeff f n := by
-  rw [unitCoeff_eq_integral, fourierCoeff_eq_intervalIntegral f n 0]
+    unitCoeff (fun x : ℝ ↦ f (x : UnitAddCircle)) n = AddCircle.fourierCoeff f n := by
+  rw [unitCoeff_eq_integral, AddCircle.fourierCoeff_eq_intervalIntegral f n 0]
   simp only [one_div_one, zero_add, one_smul, smul_eq_mul]
 
 /-- The integrand of a torus coefficient of a continuous function is integrable. -/
@@ -451,12 +452,13 @@ private theorem coefficient_lift_eq_torus (f : C(Torus, ℂ)) (k : Frequency) :
     (fun x ↦ f ((x : UnitAddCircle), (y : UnitAddCircle))) k.1) k.2 = _
   have hinner : (fun y : ℝ ↦ unitCoeff
       (fun x ↦ f ((x : UnitAddCircle), (y : UnitAddCircle))) k.1) =
-      (fun y : ℝ ↦ fourierCoeff (fun x : UnitAddCircle ↦ f (x, (y : UnitAddCircle))) k.1) := by
+      (fun y : ℝ ↦
+        AddCircle.fourierCoeff (fun x : UnitAddCircle ↦ f (x, (y : UnitAddCircle))) k.1) := by
     funext y
     exact unitCoeff_torusLift (fun x : UnitAddCircle ↦ f (x, (y : UnitAddCircle))) k.1
   rw [hinner, unitCoeff_torusLift
-    (fun y : UnitAddCircle ↦ fourierCoeff (fun x : UnitAddCircle ↦ f (x, y)) k.1) k.2]
-  unfold fourierCoeff torusCoefficient
+    (fun y : UnitAddCircle ↦ AddCircle.fourierCoeff (fun x : UnitAddCircle ↦ f (x, y)) k.1) k.2]
+  unfold AddCircle.fourierCoeff torusCoefficient
   rw [show torusMeasure = (AddCircle.haarAddCircle : Measure UnitAddCircle).prod
     AddCircle.haarAddCircle from rfl,
     integral_prod_symm _ (torusCoefficient_integrable f k)]
@@ -541,7 +543,7 @@ private theorem unitPeriodic_second {f : Plane → ℂ} (hp : UnitPeriodic f) (x
 private theorem firstLift_periodic (f : Plane → ℂ) (hp : UnitPeriodic f) (z : UnitAddCircle) :
     Periodic (firstLift f hp z) 1 := by
   intro y
-  refine Quotient.inductionOn' z (fun x ↦ ?_)
+  refine Quotient.inductionOn z (fun x ↦ ?_)
   change f (x, y + 1) = f (x, y)
   exact unitPeriodic_second hp x y
 

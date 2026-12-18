@@ -159,7 +159,7 @@ private theorem cutoff_column_memLp_six {v : Space → Space} {G : Space → (Sp
   have hb := Breakdown.SteadyCert.ModeHeightAxisInternal.six_bound_of_compact
     (fun y => χ y • G y (unitVector b)) c (fun y => ∑ j : Fin 3, ‖c j y‖ ^ 2)
     hg2 hgc hE (fun z => le_rfl) (fun ψ hψ j => cutoff_column_weak hs hχ b ψ hψ j)
-  exact memLp_iff.2 (lt_of_le_of_lt hb (ENNReal.mul_lt_top ENNReal.coe_lt_top ENNReal.ofReal_lt_top))
+  exact (memLp_iff_eLpNorm_of_ne_zero (by norm_num)).2 (lt_of_le_of_lt hb (ENNReal.mul_lt_top ENNReal.coe_lt_top ENNReal.ofReal_lt_top))
 
 /-- For a local field of second order `(v, G, H)` and a test function `χ` with `|χ| ≤ 1` everywhere,
 the function `y ↦ χ(y) • G(y)` is in `L⁶`. -/

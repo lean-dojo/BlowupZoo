@@ -74,8 +74,8 @@ theorem fracWeakInX_of (α : ℝ) (_hα : 1 < α) (_hα2 : α < 3 / 2) (h1 : Nic
   obtain ⟨-, hφd, hψn, hAn, hcomm⟩ := h1 φ hφ
   obtain ⟨⟨S, hS⟩, -, -, -, -⟩ := h1 _ hψn
   obtain ⟨-, hAd, -, -, -⟩ := h1 _ hAn
-  have hm2 : MemLp (negSsp φ) 2 volume := by rw [← hS]; exact S.memLp 2 volume
-  have hm6 : MemLp (negSsp φ) 6 volume := by rw [← hS]; exact S.memLp 6 volume
+  have hm2 : MemLp (negSsp φ) 2 volume := by rw [← hS]; exact S.memLp 2 two_ne_zero volume
+  have hm6 : MemLp (negSsp φ) 6 volume := by rw [← hS]; exact S.memLp 6 (by norm_num) volume
   have hGc : ContinuousOn (fun s => inner ℝ (embedX (v s)) (embedX (fractionalPowerAt α φ)) +
       trilinear (embedX (v s)) (embedX (v s)) (negSsp φ)) (Icc a b) := by
     have hq := Internal.WeakInX.continuous_trilinear_diag trilinear_holds (negSsp φ) hm2 hm6

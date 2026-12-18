@@ -27,6 +27,7 @@ import AffineCore.Skeleton.Framework.StageAux.ChartBudgetsOfStanding
 import AffineCore.Skeleton.Framework.StageAux.SteerSystemBridge
 import AffineCore.Skeleton.Framework.StageAux.BlendParentSharp
 public import AffineCore.Skeleton.Framework.StageAux.BlendParentSharpSizes
+import AffineCore.Skeleton.Framework.StageAux.RecoverGParent
 import AffineCore.Skeleton.Framework.StageAux.RecoverGParentCore
 import Mathlib.Algebra.Order.Floor.Extended
 import Mathlib.Algebra.Order.Floor.Semifield
@@ -84,6 +85,25 @@ namespace AffineCore.Skeleton.StageAux.BlendParentSharp
 
 open AffineCore.Protocol AffineCore.Protocol.StageSetup AffineCore.Skeleton.StageAux.BoxesGeneric
   AffineCore.Skeleton.StageAux.RecoverBLeaves
+
+/-- In standing, at a blend start in the recovered growth boxes the tilt and the vorticity of the
+layer below the newest vanish. -/
+private theorem prev_tilt_omega_zero_of_growthRecovered (d : Leaves.LeafData)
+    (hst : Leaves.GenStanding d)
+    (hGs : (BoxesGrowth.growthBoxes d.cG.box (setupAt d.pd d.j).P
+        (BoxesGrowth.Frozen.ofStage d.cG.cap d.pd d.j)).InRecovered (blendStart d.pd d.j)) :
+    tiltIdx (setupAt d.pd d.j).P (blendStart d.pd d.j) (prevIdx d.j) = 0 ∧
+      (blendStart d.pd d.j).Omega (prevIdx d.j) = 0 := by
+  obtain ⟨-, hφ0, -, -, hΩ0b, -⟩ := (BoxesGrowth.inRecovered_iff d.cG.box (setupAt d.pd d.j).P
+    (BoxesGrowth.Frozen.ofStage d.cG.cap d.pd d.j) _).1 hGs
+  have hR : d.cG.box.phiPrevR = 0 := hst.hcG.phiPrevR_zero
+  change -(d.cG.box.phiPrevR * (BoxesGrowth.Frozen.ofStage d.cG.cap d.pd d.j).varpi) ≤
+      tiltIdx (setupAt d.pd d.j).P (blendStart d.pd d.j) (prevIdx d.j) ∧
+    tiltIdx (setupAt d.pd d.j).P (blendStart d.pd d.j) (prevIdx d.j) ≤
+      d.cG.box.phiPrevR * (BoxesGrowth.Frozen.ofStage d.cG.cap d.pd d.j).varpi at hφ0
+  rw [hR, zero_mul, neg_zero] at hφ0
+  rw [hst.hcG.OmPrevLoR_zero, hst.hcG.OmPrevHiR_zero, zero_mul, neg_zero] at hΩ0b
+  exact ⟨le_antisymm hφ0.2 hφ0.1, le_antisymm hΩ0b.2 hΩ0b.1⟩
 
 /-- For leaf data `d` in standing, the budget lines `RateSharpLines d` (needed only when `d.j ≥ 2`)
 give the sharp blend rates `BlendTrackReadback.RateSharp d` of `acoef` and `bcoef`. -/
@@ -152,28 +172,11 @@ theorem rateSharp_of_lines (d : Leaves.LeafData) (hst : Leaves.GenStanding d)
   have hcb : SteerCharts.BlendChartBudgetA d.cB pd d.j :=
     ChartBudgetsOfStanding.blendChartBudgetA_of_standing _ hst
   have hΦP : ∀ s ∈ Icc ta t1, |tiltIdx (setupAt pd d.j).P (x s) (prevIdx d.j)| ≤
-      d.cB.phiPrevR * tiltScaleAt pd d.j := by
-    intro s hs
-    have hR' := (Boxes.ofList_inRecovered _ _ _).1 (hpre s hs)
-    have h0 := hR'.2 _ (spec_phiPrevB_mem d.cB pd d.j)
-    simp only [specPhiPrevB] at h0
-    exact abs_le.2 ⟨by linarith [h0.1], h0.2⟩
+      d.cB.phiPrevR * tiltScaleAt pd d.j := fun s hs ↦
+    abs_le.2 (SteerCharts.bound_of_inRecovered_blend (hpre s hs) (spec_phiPrevB_mem d.cB pd d.j))
   have hta_mem : (setupAt pd d.j).tin ≤ ta := (ODE.hitTime_mem hst.initBS.b_tin_le_thor).1
-  have hw : ∀ s ∈ Icc ta t1, Readings.ramp pd.pr.eta (setupAt pd d.j).P s (prevIdx d.j) = 1 := by
-    intro s hs
-    have hprev : (prevIdx d.j : Fin (d.j + 1)) = ⟨d.j - 1, by omega⟩ := Fin.ext (by simp [prevIdx])
-    rw [hprev]
-    unfold setupAt
-    rw [← (Bridge.stage_times_eq pd d.j).2.2.2.2.2.2]
-    change Readings.ramp d.P.eta (Readout.stageOut (protocolData d.W.CS d.P d.N1 d.k) d.j).P s
-        ⟨d.j - 1, by omega⟩ = 1
-    rw [← ReadoutDict.readout_ramp_succ d.W d.P d.N1 d.k d.j ⟨d.j - 1, by omega⟩ s]
-    refine SteerSystemBridge.ramp_eq_one_of_hypH hst.hH hP.eta_one ?_ (d.j - 1 + 1)
-      (Finset.mem_Ico.2 ⟨by omega, by omega⟩)
-    change (Protocol.readout d.W d.P d.N1 d.k).tIn (d.j + 1) ≤ s
-    rw [Bridge.readout_tIn_succ]
-    change (setupAt pd d.j).tin ≤ s
-    exact hta_mem.trans hs.1
+  have hw : ∀ s ∈ Icc ta t1, Readings.ramp pd.pr.eta (setupAt pd d.j).P s (prevIdx d.j) = 1 :=
+    fun s hs ↦ RecoverGParent.ramp_prev_eq_one_of d hst (hta_mem.trans hs.1)
   have hxF : ODE.SolvesOn ((setupAt pd d.j).preField pd.pr pd.th)
       ((setupAt pd d.j).U pd.th) ta t1 x := hx
   rw [RecoverBLeaves.preField_eq_fieldWith] at hxF
@@ -219,20 +222,8 @@ theorem rateSharp_of_lines (d : Leaves.LeafData) (hst : Leaves.GenStanding d)
     have hlen : t1 - ta = 1 / (setupAt pd d.j).inp.Gam := by rw [ht1_eq]; ring
     rw [hlen]
     exact h
-  have hrec := (BoxesGrowth.inRecovered_iff d.cG.box (setupAt pd d.j).P
-    (BoxesGrowth.Frozen.ofStage d.cG.cap pd d.j) _).1 hGs
-  obtain ⟨-, hφ0, -, -, hΩ0b, -⟩ := hrec
-  have h0 : tiltIdx (setupAt pd d.j).P (x ta) (prevIdx d.j) = 0 := by
-    have hR : d.cG.box.phiPrevR = 0 := hst.hcG.phiPrevR_zero
-    change -(d.cG.box.phiPrevR * (BoxesGrowth.Frozen.ofStage d.cG.cap pd d.j).varpi) ≤
-        tiltIdx (setupAt pd d.j).P (blendStart pd d.j) (prevIdx d.j) ∧
-      tiltIdx (setupAt pd d.j).P (blendStart pd d.j) (prevIdx d.j) ≤
-        d.cG.box.phiPrevR * (BoxesGrowth.Frozen.ofStage d.cG.cap pd d.j).varpi at hφ0
-    rw [hbs, hR, zero_mul, neg_zero] at hφ0
-    exact le_antisymm hφ0.2 hφ0.1
-  have hΩ0 : (x ta).Omega (prevIdx d.j) = 0 := by
-    rw [hst.hcG.OmPrevLoR_zero, hst.hcG.OmPrevHiR_zero, zero_mul, neg_zero, hbs] at hΩ0b
-    exact le_antisymm hΩ0b.2 hΩ0b.1
+  obtain ⟨h0, hΩ0⟩ := prev_tilt_omega_zero_of_growthRecovered d hst hGs
+  rw [hbs] at h0 hΩ0
   have hσp : 0 < sigAt pd (d.j - 1) := hst.boxFacts.scales.sig (d.j - 1) (by omega)
   have hNprev : 0 ≤ (setupAt pd d.j).P.Nlay (prevIdx d.j) := (hNall _).le
   have hΦ := phiPrev_sharp_of_rate pd d.j hj hthz hx h0 hα0 hf0 hrate hαℓ

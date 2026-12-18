@@ -10,6 +10,7 @@ module
 
 import BoussinesqBlowup.Kit.ParamLinearOp
 import Mathlib.Analysis.Calculus.ContDiff.Bounds
+import Mathlib.Analysis.Calculus.TangentCone.Prod
 
 public import EulerBlowup.Ring3D.Cyl.Identities
 
@@ -42,18 +43,18 @@ private theorem s_cyl_6_aux_cn1 (G : R2 → ℝ) (hG : ContDiff ℝ ∞ G) (k n 
     ‖iteratedFDeriv ℝ n G y‖ ≤ 2 ^ k * (cnorm k G).toReal := by
   have h1 := (BoussinesqBlowup.iteratedFDeriv_iterPartial G hG y).2 n
   have : Nonempty {w : List (Fin 2) // w.length = n} := ⟨⟨List.replicate n 0, by simp⟩⟩
-  have h2 : (⨆ w : {w : List (Fin 2) // w.length = n}, |iteratedPartialDeriv w.1 G y|) ≤
+  have h2 : (⨆ w : {w : List (Fin 2) // w.length = n}, |iteratedPartialDeriv w.val G y|) ≤
       (cnorm k G).toReal := by
     apply ciSup_le
     intro w
-    have h3 : (‖iteratedPartialDeriv w.1 G y‖₊ : ℝ≥0∞) ≤ cnorm k G := by
+    have h3 : (‖iteratedPartialDeriv w.val G y‖₊ : ℝ≥0∞) ≤ cnorm k G := by
       unfold cnorm Analysis.cnormOn
-      exact le_iSup_of_le w.1 (le_iSup_of_le (w.2.trans_le hn)
+      exact le_iSup_of_le w.val (le_iSup_of_le (w.property.trans_le hn)
           (le_iSup_of_le y (le_iSup_of_le (mem_univ _) le_rfl)))
     have h4 := ENNReal.toReal_mono hfin h3
     simpa using h4
   calc ‖iteratedFDeriv ℝ n G y‖ ≤ 2 ^ n * ⨆ w : {w : List (Fin 2) // w.length = n},
-        |iteratedPartialDeriv w.1 G y| := h1
+        |iteratedPartialDeriv w.val G y| := h1
     _ ≤ 2 ^ k * (cnorm k G).toReal :=
       mul_le_mul (pow_le_pow_right₀ (by norm_num) hn) h2 (Real.iSup_nonneg fun w ↦ abs_nonneg _)
         (by positivity)

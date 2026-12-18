@@ -202,8 +202,8 @@ theorem poly_eval_high_deriv_eq_zero {M : ℕ} (G : Analysis.Poly M) :
     ∀ w : List (Fin 2), M < w.length → iteratedPartialDeriv w (Analysis.Poly.eval G) =
       fun _ ↦ 0 := by
   have hrepr : Analysis.Poly.eval G = fun x ↦ ∑ ij : Analysis.Idx M,
-      (G ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))) *
-        Analysis.monom ij.1.1 ij.1.2 x := by
+      (G ij / ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ))) *
+        Analysis.monom ij.val.1 ij.val.2 x := by
     funext x; unfold Analysis.Poly.eval Analysis.monom
     exact Finset.sum_congr rfl fun _ _ ↦ by ring
   rw [hrepr]
@@ -211,7 +211,7 @@ theorem poly_eval_high_deriv_eq_zero {M : ℕ} (G : Analysis.Poly M) :
   rw [Analysis.iterPartial_finset_sum _ _ (fun ij _ ↦ Analysis.const_mul_monom_contDiff _ _ _)]
   funext x
   refine Finset.sum_eq_zero fun ij _ ↦ ?_
-  rw [const_mul_monom_high_deriv_eq_zero w _ _ _ (lt_of_le_of_lt ij.2 hw)]
+  rw [const_mul_monom_high_deriv_eq_zero w _ _ _ (lt_of_le_of_lt ij.property hw)]
 
 /-- The linear Taylor polynomial of a function is smooth and its partial derivatives of order at
 least two vanish. -/

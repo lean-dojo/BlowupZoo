@@ -66,17 +66,17 @@ theorem nodeRows_taylorTrunc_aux {a b : ℝ} (hab : a < b) {h : ℝ → R2 → �
       ContDiffOn ℝ ∞ (fun t ↦ Analysis.jet M (h t) ij) (Icc a b) := by
     intro ij
     change ContDiffOn ℝ ∞ (fun t ↦
-        iteratedPartialDeriv (List.replicate ij.1.1 (0 : Fin 2) ++
-          List.replicate ij.1.2 (1 : Fin 2)) (h t) 0) (Icc a b)
+        iteratedPartialDeriv (List.replicate ij.val.1 (0 : Fin 2) ++
+          List.replicate ij.val.2 (1 : Fin 2)) (h t) 0) (Icc a b)
     exact Layer.nodeRows_smooth_aux_node hab hρ hsm _
   have hXt : ContDiffOn ℝ ∞ (fun t ↦ Analysis.jet M (h t)) (Icc a b) := contDiffOn_pi.2 hcoord
   refine Layer.nodeRows_poly hab (fun t ↦ Analysis.jet M (h t)) hXt (A := fun j m t ↦
       if m ≤ M then A j m t else 0)
     (fun j m t ↦ by split_ifs; exacts [hA0 j m t, le_rfl]) ?_ mt'
   intro j' hj' t ht ij
-  set w₀ : List (Fin 2) := List.replicate ij.1.1 (0 : Fin 2) ++
-      List.replicate ij.1.2 (1 : Fin 2) with hw₀
-  have hlen : w₀.length = (ij.1.1 : ℕ) + (ij.1.2 : ℕ) := by simp [hw₀]
+  set w₀ : List (Fin 2) := List.replicate ij.val.1 (0 : Fin 2) ++
+      List.replicate ij.val.2 (1 : Fin 2) with hw₀
+  have hlen : w₀.length = (ij.val.1 : ℕ) + (ij.val.2 : ℕ) := by simp [hw₀]
   have hproj : iteratedDerivWithin j' (fun t ↦ Analysis.jet M (h t)) (Icc a b) t ij =
       iteratedDerivWithin j' (fun s ↦ iteratedPartialDeriv w₀ (h s) 0) (Icc a b) t := by
     have hXt' : ContDiffWithinAt ℝ (j' : ℕ) (fun t ↦ Analysis.jet M (h t)) (Icc a b) t :=
@@ -86,7 +86,7 @@ theorem nodeRows_taylorTrunc_aux {a b : ℝ} (hab : a < b) {h : ℝ → R2 → �
     rw [ContinuousLinearMap.proj_apply] at h
     rw [← h]
     rfl
-  have hdeg : (ij.1.1 : ℕ) + (ij.1.2 : ℕ) ≤ M := ij.2
+  have hdeg : (ij.val.1 : ℕ) + (ij.val.2 : ℕ) ≤ M := ij.property
   rw [hproj, ite_eq_left hdeg, ← hlen]
   exact hh.2 w₀ (by omega) j' hj' t ht
 

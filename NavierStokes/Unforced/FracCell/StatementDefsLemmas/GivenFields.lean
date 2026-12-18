@@ -244,12 +244,12 @@ theorem first_split (p : MvPolynomial (Fin 2) ℂ) :
     obtain ⟨R, h⟩ := hp
     fin_cases i
     · refine ⟨p, ?_⟩
-      have hm : GivenFields.atFirst 0 (p * MvPolynomial.X 0) = 0 := by simp [GivenFields.atFirst]
+      have hm : GivenFields.atFirst 0 (p * MvPolynomial.X 0) = 0 := by simp [GivenFields.atFirst, MvPolynomial.bind₁]
       show p * MvPolynomial.X 0 = GivenFields.atFirst 0 (p * MvPolynomial.X 0) + MvPolynomial.X 0 * p
       rw [hm]
       ring
     · refine ⟨R * MvPolynomial.X 1, ?_⟩
-      have hm : GivenFields.atFirst 0 (p * MvPolynomial.X 1) = GivenFields.atFirst 0 p * MvPolynomial.X 1 := by simp [GivenFields.atFirst]
+      have hm : GivenFields.atFirst 0 (p * MvPolynomial.X 1) = GivenFields.atFirst 0 p * MvPolynomial.X 1 := by simp [GivenFields.atFirst, MvPolynomial.bind₁]
       show p * MvPolynomial.X 1 = GivenFields.atFirst 0 (p * MvPolynomial.X 1) + MvPolynomial.X 0 * (R * MvPolynomial.X 1)
       rw [hm]
       linear_combination MvPolynomial.X 1 * h
@@ -579,13 +579,13 @@ theorem xDeriv_X0_mul (o : ℕ) (q : MvPolynomial (Fin 2) ℂ) :
 theorem atFirst_mul_X (c : ℂ) (p : MvPolynomial (Fin 2) ℂ) (i : Fin 2) :
     atFirst c (p * MvPolynomial.X i) =
       atFirst c p * (if i = 0 then MvPolynomial.C c else MvPolynomial.X 1) := by
-  simp [atFirst]
+  simp [atFirst, MvPolynomial.bind₁]
 
 /-- The substitution `atSecond c` of the constant `c` for the second variable keeps a factor `X 0`:
 `atSecond c (X 0 * q) = X 0 * atSecond c q` for every complex polynomial `q` in two variables. -/
 theorem atSecond_X0_mul (c : ℂ) (q : MvPolynomial (Fin 2) ℂ) :
     atSecond c (MvPolynomial.X 0 * q) = MvPolynomial.X 0 * atSecond c q := by
-  simp [atSecond]
+  simp [atSecond, MvPolynomial.bind₁]
 
 /-- The height ratio `heightRatio y = y 2 / ‖y‖` does not change when `y` is multiplied by a
 positive number: `heightRatio (s • y) = heightRatio y` for `s > 0` and `y` in `ℝ³`. -/

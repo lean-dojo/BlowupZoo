@@ -29,14 +29,16 @@ require PDEAtlas from git "https://github.com/lean-dojo/PDEAtlas.git" @ "main"
 require floatlib from git "https://github.com/lean-dojo/FloatLib.git" @ "main"
 
 require "leanprover-community" / mathlib from git
-  "https://github.com/leanprover-community/mathlib4.git" @ "v4.36.0"
+  "https://github.com/leanprover-community/mathlib4.git" @ "v4.37.0"
 
 /-- The options of the Alpöge–Buckmaster and OpenAI libraries: Mathlib's standard linter set, a
-default limit of 1,500 lines per file, and warnings as errors. -/
+default limit of 1,500 lines per file, and warnings as errors. Mathlib's `include_str` linter is off:
+the certificate modules read their data with `include_str`, and the `needs` lists below make Lake
+track those files (SymLean's `embeddedInputs` facet). -/
 def standardOptions : Array LeanOption := #[
   ⟨`pp.unicode.fun, true⟩, ⟨`relaxedAutoImplicit, false⟩, ⟨`autoImplicit, false⟩,
   ⟨`weak.linter.mathlibStandardSet, true⟩, ⟨`weak.linter.style.longFile, .ofNat 1500⟩,
-  ⟨`warningAsError, true⟩]
+  ⟨`weak.linter.style.includeStr, false⟩, ⟨`warningAsError, true⟩]
 
 /-- The options of the `Original` libraries: `standardOptions` without the limit on the length of a
 line, because their modules are the modules of the original proofs with `Original` added to the
@@ -53,6 +55,7 @@ def certificateLibArgs : Array String := #[
   "-DautoImplicit=false",
   "-DrelaxedAutoImplicit=false",
   "-Dweak.linter.mathlibStandardSet=true",
+  "-Dweak.linter.style.includeStr=false",
   "-DwarningAsError=true",
   "-Dweak.cega.nativeCertificates=false"]
 
@@ -204,7 +207,9 @@ after Chen and Hou. -/
       `TowerData, `TowerEstimates, `Uniqueness].map (.submodules <| `BoussinesqBlowup ++ ·) ++
     numModules.map (.one <| `BoussinesqBlowup.Num ++ ·)
   allowNonModules := true
-  leanOptions := standardOptions
+  -- Mathlib v4.37.0's `linter.longDeclaration` (200 lines per command) is off here: about fifty proofs
+  -- of the layer construction are longer than that.
+  leanOptions := standardOptions.push ⟨`weak.linter.longDeclaration, false⟩
 
 /-- The generated interval certificates of the dressed landing windows, which the forced Euler
 proof reads. Their tables run past the line limit. -/
@@ -240,7 +245,9 @@ and Hou. -/
     #[`Evolution, `Geometry, `Layer, `Num, `Ring3D, `SolutionConstruction, `StageStep, `Steering,
       `Tower, `TowerData, `TowerEstimates].map (.submodules <| `EulerBlowup ++ ·)
   allowNonModules := true
-  leanOptions := standardOptions
+  -- Mathlib v4.37.0's `linter.longDeclaration` (200 lines per command) is off here: several
+  -- hundred proofs of the layer construction are longer than that.
+  leanOptions := standardOptions.push ⟨`weak.linter.longDeclaration, false⟩
 
 /-- OpenAI's unforced Euler blowup, `Euler.exists_compact_smooth_euler_singularity`, in `Euler/`.
 The forced Euler blowup is the library `EulerBlowup`. -/

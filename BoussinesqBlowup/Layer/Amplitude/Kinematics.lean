@@ -15,6 +15,7 @@ public import BoussinesqBlowup.Layer.Phase
 import BoussinesqBlowup.Layer.Propagator
 import BoussinesqBlowup.Layer.Strain
 import CAS.CEGA
+import Mathlib.Analysis.Calculus.TangentCone.Prod
 import Mathlib.Algebra.Order.Floor.Extended
 import Mathlib.Algebra.Order.Floor.Semifield
 import Mathlib.Algebra.Order.Interval.Basic
@@ -805,26 +806,26 @@ private theorem hasFDerivAt_env (K : LayerKin) (N : ℝ)
   · rw [hfun1];
         exact ((EuclideanSpace.proj (𝕜 := ℝ) (1 : Fin 2)).hasFDerivAt.comp y henv).const_mul νl
 
-/-- The Duhamel integrals of the two envelopes solve the transport system of the layer. -/
-theorem hasDerivWithinAt_integral_env (K : LayerKin) (N : ℝ) (h : K.Hyp N) (l : ℕ) (hl : 1 ≤ l)
+/-- The advection terms of the Duhamel integrals of the two envelopes: if `Dθ` and `Dω` are
+continuous space derivatives of the sources, the advection along `D` of each integral is the
+integral of the matching component of the propagated source gradient. -/
+private theorem advect_integral_env (K : LayerKin) (N : ℝ) (h : K.Hyp N) (l : ℕ)
     (hθ hω : ℝ → R2 → ℝ)
     (hhθ : ContDiffOn ℝ ∞ (fun z : ℝ × R2 ↦ hθ z.1 z.2) (Icc K.B.tIn K.B.τ ×ˢ univ))
-    (hhω : ContDiffOn ℝ ∞ (fun z : ℝ × R2 ↦ hω z.1 z.2) (Icc K.B.tIn K.B.τ ×ˢ univ)) :
-    ∀ t ∈ Icc K.B.tIn K.B.τ, ∀ x : R2,
-      HasDerivWithinAt (fun τ ↦ ∫ s in K.B.tIn..τ, K.envTh N l (hθ s) (hω s) s τ x)
-        (hθ t x + (K.B.sigma K.κ * K.a t / (K.B.nu K.κ N * l)) * (∫ s in K.B.tIn..t,
-          K.envOm N l (hθ s) (hω s) s t x)
-          - advect (fun y ↦ K.B.D t y) (fun y ↦
-            ∫ s in K.B.tIn..t, K.envTh N l (hθ s) (hω s) s t y) x)
-        (Icc K.B.tIn K.B.τ) t ∧
-      HasDerivWithinAt (fun τ ↦ ∫ s in K.B.tIn..τ, K.envOm N l (hθ s) (hω s) s τ x)
-        (hω t x + (K.B.nu K.κ N * l * (K.B.sigma K.κ * K.b t)) * (∫ s in K.B.tIn..t,
-          K.envTh N l (hθ s) (hω s) s t x)
-          + K.mu t * (∫ s in K.B.tIn..t, K.envOm N l (hθ s) (hω s) s t x)
-          - advect (fun y ↦ K.B.D t y) (fun y ↦
-            ∫ s in K.B.tIn..t, K.envOm N l (hθ s) (hω s) s t y) x)
-        (Icc K.B.tIn K.B.τ) t := by
-  intro t ht x
+    (hhω : ContDiffOn ℝ ∞ (fun z : ℝ × R2 ↦ hω z.1 z.2) (Icc K.B.tIn K.B.τ ×ˢ univ))
+    (Dθ Dω : ℝ → R2 → (R2 →L[ℝ] ℝ))
+    (hDθ : ∀ s ∈ Icc K.B.tIn K.B.τ, ∀ y : R2, HasFDerivAt (hθ s) (Dθ s y) y)
+    (hDθc : ContinuousOn (fun p : ℝ × R2 ↦ Dθ p.1 p.2) (Icc K.B.tIn K.B.τ ×ˢ univ))
+    (hDω : ∀ s ∈ Icc K.B.tIn K.B.τ, ∀ y : R2, HasFDerivAt (hω s) (Dω s y) y)
+    (hDωc : ContinuousOn (fun p : ℝ × R2 ↦ Dω p.1 p.2) (Icc K.B.tIn K.B.τ ×ˢ univ))
+    (νl : ℝ) (hνl : νl = K.B.nu K.κ N * l) (t : ℝ) (ht : t ∈ Icc K.B.tIn K.B.τ) (x : R2) :
+    advect (fun y ↦ K.B.D t y) (fun y ↦ ∫ s in K.B.tIn..t, K.envTh N l (hθ s) (hω s) s t y) x
+        = ∫ s in K.B.tIn..t, (K.Rhat t s ((Dθ s (K.Phi s t x) (K.Phi s t (K.B.D t x))) • e 0
+          + (Dω s (K.Phi s t x) (K.Phi s t (K.B.D t x)) / νl) • e 1)) 0 ∧
+    advect (fun y ↦ K.B.D t y) (fun y ↦ ∫ s in K.B.tIn..t, K.envOm N l (hθ s) (hω s) s t y) x
+        = νl * ∫ s in K.B.tIn..t, (K.Rhat t s ((Dθ s (K.Phi s t x) (K.Phi s t (K.B.D t x))) • e 0
+          + (Dω s (K.Phi s t x) (K.Phi s t (K.B.D t x)) / νl) • e 1)) 1 := by
+  subst hνl
   have htIn : K.B.tIn ∈ Icc K.B.tIn K.B.τ := left_mem_Icc.2 h.tIn_lt.le
   have huIoc : Set.uIoc K.B.tIn t ⊆ Icc K.B.tIn K.B.τ :=
     uIoc_subset_uIcc.trans (uIcc_subset_Icc htIn ht)
@@ -832,14 +833,6 @@ theorem hasDerivWithinAt_integral_env (K : LayerKin) (N : ℝ) (h : K.Hyp N) (l 
   set νl : ℝ := K.B.nu K.κ N * l
   have hRj := linPropagator_jointly_continuous _ K.B.tIn K.B.τ (K.A_continuousOn N h) K.Rhat K.prop
   have hPj := linPropagator_jointly_continuous (fun t ↦ K.B.D t) K.B.tIn K.B.τ hDc K.Phi K.flow
-  obtain ⟨Dθ, hDθ, hDθc⟩ : ∃ D : ℝ → R2 → (R2 →L[ℝ] ℝ),
-      (∀ s ∈ Icc K.B.tIn K.B.τ, ∀ y : R2, HasFDerivAt (hθ s) (D s y) y) ∧
-      ContinuousOn (fun p : ℝ × R2 ↦ D p.1 p.2) (Icc K.B.tIn K.B.τ ×ˢ univ) :=
-    ⟨_, hasFDerivAt_slice_of_contDiffOn h.tIn_lt hθ hhθ⟩
-  obtain ⟨Dω, hDω, hDωc⟩ : ∃ D : ℝ → R2 → (R2 →L[ℝ] ℝ),
-      (∀ s ∈ Icc K.B.tIn K.B.τ, ∀ y : R2, HasFDerivAt (hω s) (D s y) y) ∧
-      ContinuousOn (fun p : ℝ × R2 ↦ D p.1 p.2) (Icc K.B.tIn K.B.τ ×ˢ univ) :=
-    ⟨_, hasFDerivAt_slice_of_contDiffOn h.tIn_lt hω hhω⟩
   have hθd : ∀ s ∈ Icc K.B.tIn K.B.τ, Differentiable ℝ (hθ s) :=
     fun s hs y ↦ (hDθ s hs y).differentiableAt
   have hωd : ∀ s ∈ Icc K.B.tIn K.B.τ, Differentiable ℝ (hω s) :=
@@ -859,30 +852,6 @@ theorem hasDerivWithinAt_integral_env (K : LayerKin) (N : ℝ) (h : K.Hyp N) (l 
     (((hhω.continuousOn.comp (continuousOn_fst.prodMk (cφ y))
       (fun p hp ↦ ⟨hp.1, mem_univ _⟩)).div_const
       νl).smul continuousOn_const)
-  have cDv : ContinuousOn (fun p : ℝ × ℝ ↦ K.Phi p.1 p.2 (K.B.D p.2 x))
-      (Icc K.B.tIn K.B.τ ×ˢ Icc K.B.tIn K.B.τ) :=
-    hPj.clm_apply ((hDc.comp continuousOn_snd (fun _ ↦ And.right)).clm_apply continuousOn_const)
-  have cW : ContinuousOn (fun p : ℝ × ℝ ↦
-      (Dθ p.1 (K.Phi p.1 p.2 x) (K.Phi p.1 p.2 (K.B.D p.2 x))) • e 0
-      + (Dω p.1 (K.Phi p.1 p.2 x) (K.Phi p.1 p.2 (K.B.D p.2 x)) / νl) • e 1)
-      (Icc K.B.tIn K.B.τ ×ˢ Icc K.B.tIn K.B.τ) :=
-    (((hDθc.comp (continuousOn_fst.prodMk (cφ x))
-      (fun p hp ↦ ⟨hp.1, mem_univ _⟩)).clm_apply cDv).smul
-      continuousOn_const).add
-    ((((hDωc.comp (continuousOn_fst.prodMk (cφ x)) (fun p hp ↦ ⟨hp.1, mem_univ _⟩)).clm_apply
-      cDv).div_const νl).smul continuousOn_const)
-  have ca : ContinuousOn (fun p : ℝ × ℝ ↦ K.a p.2) (Icc K.B.tIn K.B.τ ×ˢ Icc K.B.tIn K.B.τ) :=
-    h.cont.1.comp continuousOn_snd (fun p hp ↦ hp.2)
-  have cb : ContinuousOn (fun p : ℝ × ℝ ↦ K.b p.2) (Icc K.B.tIn K.B.τ ×ˢ Icc K.B.tIn K.B.τ) :=
-    h.cont.2.1.comp continuousOn_snd (fun p hp ↦ hp.2)
-  have cmu : ContinuousOn (fun p : ℝ × ℝ ↦ K.mu p.2) (Icc K.B.tIn K.B.τ ×ˢ Icc K.B.tIn K.B.τ) :=
-    h.cont.2.2.comp continuousOn_snd (fun p hp ↦ hp.2)
-  have hνl0 : νl ≠ 0 := by
-    have h1 : 0 < K.B.nu K.κ N := by
-      unfold Background.nu
-      exact mul_pos h.N_pos (Real.sqrt_pos.2 (div_pos h.kappa_pos h.Aflat_pos))
-    have h2 : (0 : ℝ) < l := by exact_mod_cast hl
-    exact (mul_pos h1 h2).ne'
   set K0 : ℝ →L[ℝ] R2 := (ContinuousLinearMap.id ℝ ℝ).smulRight (e 0) with hK0
   set K1 : ℝ →L[ℝ] R2 := (ContinuousLinearMap.id ℝ ℝ).smulRight (e 1) with hK1
   set Mx : R2 → ℝ → (R2 →L[ℝ] R2) := fun y s ↦
@@ -990,6 +959,90 @@ theorem hasDerivWithinAt_integral_env (K : LayerKin) (N : ℝ) (h : K.Hyp N) (l 
       ContinuousLinearMap.smulRight_apply, ContinuousLinearMap.id_apply,
         FunLike.coe_smul, Pi.smul_apply,
       smul_eq_mul, div_eq_inv_mul]
+  refine ⟨?_, ?_⟩
+  · rw [← hadvθ]
+    simp only [advect, h.PMU_one t ht x]
+  · rw [← hadvω]
+    simp only [advect, h.PMU_one t ht x]
+
+/-- The Duhamel integrals of the two envelopes solve the transport system of the layer. -/
+theorem hasDerivWithinAt_integral_env (K : LayerKin) (N : ℝ) (h : K.Hyp N) (l : ℕ) (hl : 1 ≤ l)
+    (hθ hω : ℝ → R2 → ℝ)
+    (hhθ : ContDiffOn ℝ ∞ (fun z : ℝ × R2 ↦ hθ z.1 z.2) (Icc K.B.tIn K.B.τ ×ˢ univ))
+    (hhω : ContDiffOn ℝ ∞ (fun z : ℝ × R2 ↦ hω z.1 z.2) (Icc K.B.tIn K.B.τ ×ˢ univ)) :
+    ∀ t ∈ Icc K.B.tIn K.B.τ, ∀ x : R2,
+      HasDerivWithinAt (fun τ ↦ ∫ s in K.B.tIn..τ, K.envTh N l (hθ s) (hω s) s τ x)
+        (hθ t x + (K.B.sigma K.κ * K.a t / (K.B.nu K.κ N * l)) * (∫ s in K.B.tIn..t,
+          K.envOm N l (hθ s) (hω s) s t x)
+          - advect (fun y ↦ K.B.D t y) (fun y ↦
+            ∫ s in K.B.tIn..t, K.envTh N l (hθ s) (hω s) s t y) x)
+        (Icc K.B.tIn K.B.τ) t ∧
+      HasDerivWithinAt (fun τ ↦ ∫ s in K.B.tIn..τ, K.envOm N l (hθ s) (hω s) s τ x)
+        (hω t x + (K.B.nu K.κ N * l * (K.B.sigma K.κ * K.b t)) * (∫ s in K.B.tIn..t,
+          K.envTh N l (hθ s) (hω s) s t x)
+          + K.mu t * (∫ s in K.B.tIn..t, K.envOm N l (hθ s) (hω s) s t x)
+          - advect (fun y ↦ K.B.D t y) (fun y ↦
+            ∫ s in K.B.tIn..t, K.envOm N l (hθ s) (hω s) s t y) x)
+        (Icc K.B.tIn K.B.τ) t := by
+  intro t ht x
+  have htIn : K.B.tIn ∈ Icc K.B.tIn K.B.τ := left_mem_Icc.2 h.tIn_lt.le
+  have hDc := h.D_cont
+  set νl : ℝ := K.B.nu K.κ N * l
+  have hRj := linPropagator_jointly_continuous _ K.B.tIn K.B.τ (K.A_continuousOn N h) K.Rhat K.prop
+  have hPj := linPropagator_jointly_continuous (fun t ↦ K.B.D t) K.B.tIn K.B.τ hDc K.Phi K.flow
+  obtain ⟨Dθ, hDθ, hDθc⟩ : ∃ D : ℝ → R2 → (R2 →L[ℝ] ℝ),
+      (∀ s ∈ Icc K.B.tIn K.B.τ, ∀ y : R2, HasFDerivAt (hθ s) (D s y) y) ∧
+      ContinuousOn (fun p : ℝ × R2 ↦ D p.1 p.2) (Icc K.B.tIn K.B.τ ×ˢ univ) :=
+    ⟨_, hasFDerivAt_slice_of_contDiffOn h.tIn_lt hθ hhθ⟩
+  obtain ⟨Dω, hDω, hDωc⟩ : ∃ D : ℝ → R2 → (R2 →L[ℝ] ℝ),
+      (∀ s ∈ Icc K.B.tIn K.B.τ, ∀ y : R2, HasFDerivAt (hω s) (D s y) y) ∧
+      ContinuousOn (fun p : ℝ × R2 ↦ D p.1 p.2) (Icc K.B.tIn K.B.τ ×ˢ univ) :=
+    ⟨_, hasFDerivAt_slice_of_contDiffOn h.tIn_lt hω hhω⟩
+  have hθd : ∀ s ∈ Icc K.B.tIn K.B.τ, Differentiable ℝ (hθ s) :=
+    fun s hs y ↦ (hDθ s hs y).differentiableAt
+  have hωd : ∀ s ∈ Icc K.B.tIn K.B.τ, Differentiable ℝ (hω s) :=
+    fun s hs y ↦ (hDω s hs y).differentiableAt
+  have c0 : Continuous fun v : R2 ↦ v 0 := (EuclideanSpace.proj (𝕜 := ℝ) (0 : Fin 2)).continuous
+  have c1 : Continuous fun v : R2 ↦ v 1 := (EuclideanSpace.proj (𝕜 := ℝ) (1 : Fin 2)).continuous
+  have cR : ContinuousOn (fun p : ℝ × ℝ ↦ K.Rhat p.2 p.1)
+      (Icc K.B.tIn K.B.τ ×ˢ Icc K.B.tIn K.B.τ) :=
+    hRj.comp continuous_swap.continuousOn (fun p hp ↦ ⟨hp.2, hp.1⟩)
+  have cφ : ∀ y : R2, ContinuousOn (fun p : ℝ × ℝ ↦ K.Phi p.1 p.2 y)
+      (Icc K.B.tIn K.B.τ ×ˢ Icc K.B.tIn K.B.τ) :=
+    fun y ↦ hPj.clm_apply continuousOn_const
+  have cV : ∀ y : R2, ContinuousOn (fun p : ℝ × ℝ ↦ hθ p.1 (K.Phi p.1 p.2 y) • e 0
+      + (hω p.1 (K.Phi p.1 p.2 y) / νl) • e 1) (Icc K.B.tIn K.B.τ ×ˢ Icc K.B.tIn K.B.τ) := fun y ↦
+    ((hhθ.continuousOn.comp (continuousOn_fst.prodMk (cφ y)) (fun p hp ↦ ⟨hp.1, mem_univ _⟩)).smul
+      continuousOn_const).add
+    (((hhω.continuousOn.comp (continuousOn_fst.prodMk (cφ y))
+      (fun p hp ↦ ⟨hp.1, mem_univ _⟩)).div_const
+      νl).smul continuousOn_const)
+  have cDv : ContinuousOn (fun p : ℝ × ℝ ↦ K.Phi p.1 p.2 (K.B.D p.2 x))
+      (Icc K.B.tIn K.B.τ ×ˢ Icc K.B.tIn K.B.τ) :=
+    hPj.clm_apply ((hDc.comp continuousOn_snd (fun _ ↦ And.right)).clm_apply continuousOn_const)
+  have cW : ContinuousOn (fun p : ℝ × ℝ ↦
+      (Dθ p.1 (K.Phi p.1 p.2 x) (K.Phi p.1 p.2 (K.B.D p.2 x))) • e 0
+      + (Dω p.1 (K.Phi p.1 p.2 x) (K.Phi p.1 p.2 (K.B.D p.2 x)) / νl) • e 1)
+      (Icc K.B.tIn K.B.τ ×ˢ Icc K.B.tIn K.B.τ) :=
+    (((hDθc.comp (continuousOn_fst.prodMk (cφ x))
+      (fun p hp ↦ ⟨hp.1, mem_univ _⟩)).clm_apply cDv).smul
+      continuousOn_const).add
+    ((((hDωc.comp (continuousOn_fst.prodMk (cφ x)) (fun p hp ↦ ⟨hp.1, mem_univ _⟩)).clm_apply
+      cDv).div_const νl).smul continuousOn_const)
+  have ca : ContinuousOn (fun p : ℝ × ℝ ↦ K.a p.2) (Icc K.B.tIn K.B.τ ×ˢ Icc K.B.tIn K.B.τ) :=
+    h.cont.1.comp continuousOn_snd (fun p hp ↦ hp.2)
+  have cb : ContinuousOn (fun p : ℝ × ℝ ↦ K.b p.2) (Icc K.B.tIn K.B.τ ×ˢ Icc K.B.tIn K.B.τ) :=
+    h.cont.2.1.comp continuousOn_snd (fun p hp ↦ hp.2)
+  have cmu : ContinuousOn (fun p : ℝ × ℝ ↦ K.mu p.2) (Icc K.B.tIn K.B.τ ×ˢ Icc K.B.tIn K.B.τ) :=
+    h.cont.2.2.comp continuousOn_snd (fun p hp ↦ hp.2)
+  have hνl0 : νl ≠ 0 := by
+    have h1 : 0 < K.B.nu K.κ N := by
+      unfold Background.nu
+      exact mul_pos h.N_pos (Real.sqrt_pos.2 (div_pos h.kappa_pos h.Aflat_pos))
+    have h2 : (0 : ℝ) < l := by exact_mod_cast hl
+    exact (mul_pos h1 h2).ne'
+  obtain ⟨hadvθ', hadvω'⟩ := K.advect_integral_env N h l hθ hω hhθ hhω Dθ Dω hDθ hDθc hDω hDωc
+    νl rfl t ht x
   have csV0 : ContinuousOn (fun s ↦ (K.Rhat t s (hθ s (K.Phi s t x) • e 0
       + (hω s (K.Phi s t x) / νl) • e 1)) 0) (Icc K.B.tIn K.B.τ) :=
     (c0.comp_continuousOn (cR.clm_apply (cV x))).comp (continuousOn_id.prodMk continuousOn_const)
@@ -1043,12 +1096,6 @@ theorem hasDerivWithinAt_integral_env (K : LayerKin) (N : ℝ) (h : K.Hyp N) (l 
       simp only [hf'_def]
       rw [intervalIntegral.integral_sub ((csV1.mono hsub).intervalIntegrable.const_mul _)
         (csW0.mono hsub).intervalIntegrable, intervalIntegral.integral_const_mul]
-    have hadvθ' : advect (fun y ↦ K.B.D t y) (fun y ↦
-        ∫ s in K.B.tIn..t, K.envTh N l (hθ s) (hω s) s t y) x
-        = ∫ s in K.B.tIn..t, (K.Rhat t s ((Dθ s (K.Phi s t x) (K.Phi s t (K.B.D t x))) • e 0
-          + (Dω s (K.Phi s t x) (K.Phi s t (K.B.D t x)) / νl) • e 1)) 0 := by
-      rw [← hadvθ]
-      simp only [advect, h.PMU_one t ht x]
     refine hL.congr_deriv ?_
     rw [hinit, e_int, hadvθ', hHω]
     field_simp
@@ -1093,12 +1140,6 @@ theorem hasDerivWithinAt_integral_env (K : LayerKin) (N : ℝ) (h : K.Hyp N) (l 
         intervalIntegral.integral_const_mul, intervalIntegral.integral_const_mul,
         intervalIntegral.integral_add (i0.const_mul _) (i1.const_mul _),
         intervalIntegral.integral_const_mul, intervalIntegral.integral_const_mul]
-    have hadvω' : advect (fun y ↦ K.B.D t y) (fun y ↦
-        ∫ s in K.B.tIn..t, K.envOm N l (hθ s) (hω s) s t y) x
-        = νl * ∫ s in K.B.tIn..t, (K.Rhat t s ((Dθ s (K.Phi s t x) (K.Phi s t (K.B.D t x))) • e 0
-          + (Dω s (K.Phi s t x) (K.Phi s t (K.B.D t x)) / νl) • e 1)) 1 := by
-      rw [← hadvω]
-      simp only [advect, h.PMU_one t ht x]
     refine hL.congr_deriv ?_
     rw [hinit, e_int, hadvω', hHθ, hHω]
     ring

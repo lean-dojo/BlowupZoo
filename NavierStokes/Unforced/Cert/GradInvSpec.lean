@@ -327,12 +327,14 @@ theorem norm_integral_propagator_le (P : ℝ) (f : HH) :
 theorem propagatorIntegrand_add (P : ℝ) (f g : HH) :
     propagatorIntegrand P (f + g) = fun τ => propagatorIntegrand P f τ + propagatorIntegrand P g τ := by
   funext τ
-  simp only [propagatorIntegrand, map_add]
+  unfold propagatorIntegrand
+  simp only [map_add]
 
 theorem propagatorIntegrand_smul (P c : ℝ) (f : HH) :
     propagatorIntegrand P (c • f) = fun τ => c • propagatorIntegrand P f τ := by
   funext τ
-  simp only [propagatorIntegrand, map_smul]
+  unfold propagatorIntegrand
+  simp only [map_smul]
 
 theorem integral_propagatorIntegrand_add (P : ℝ) (f g : HH) :
     ∫ τ in Ioi (0 : ℝ), propagatorIntegrand P (f + g) τ =
@@ -359,7 +361,8 @@ theorem exists_gradInvSpec (P : ℝ) : ∃ T, GradInvSpec P T :=
 
 theorem gradInv_spec (P : ℝ) : GradInvSpec P (gradInv P) := by
   have h := exists_gradInvSpec P
-  rw [gradInv, dite_eq_left h]
+  unfold gradInv
+  rw [dite_eq_left h]
   exact h.choose_spec
 
 end Breakdown.Cert

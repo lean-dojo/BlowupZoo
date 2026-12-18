@@ -95,7 +95,7 @@ theorem trig_expand (m : ℕ) (hm : 0 < m) (g : ℝ → ℂ) (hg : Continuous g)
   have : Fact (0 < 2 * Real.pi / m) := ⟨hT⟩
   let F : C(AddCircle (2 * Real.pi / m), ℂ) := ⟨hper.lift, continuous_coinduced_dom.mpr hg⟩
   have hF : ∀ x : ℝ, F (x : AddCircle (2 * Real.pi / m)) = g x := fun x => hper.lift_coe x
-  have hfo : ∀ (n : ℤ) (x : ℝ), fourier n (x : AddCircle (2 * Real.pi / m)) =
+  have hfo : ∀ (n : ℤ) (x : ℝ), AddCircle.fourier n (x : AddCircle (2 * Real.pi / m)) =
       Complex.exp ((azimuth m n * x : ℝ) * Complex.I) := by
     intro n x
     rw [fourier_coe_apply]
@@ -103,7 +103,7 @@ theorem trig_expand (m : ℕ) (hm : 0 < m) (g : ℝ → ℂ) (hg : Continuous g)
     unfold azimuth
     push_cast
     field_simp
-  have hcoef : ∀ n : ℤ, fourierCoeff F n = (1 / (2 * Real.pi) : ℂ) *
+  have hcoef : ∀ n : ℤ, AddCircle.fourierCoeff F n = (1 / (2 * Real.pi) : ℂ) *
       ∫ t in (0 : ℝ)..(2 * Real.pi), Complex.exp (-(azimuth m n * t : ℝ) * Complex.I) * g t := by
     intro n
     rw [fourierCoeff_eq_intervalIntegral F n 0]
@@ -123,7 +123,7 @@ theorem trig_expand (m : ℕ) (hm : 0 < m) (g : ℝ → ℂ) (hg : Continuous g)
     rw [zero_add, zero_add, show ((m : ℤ) • (2 * Real.pi / m)) = 2 * Real.pi by
       rw [zsmul_eq_mul]; push_cast; field_simp] at hsum
     rw [hsum]
-    have e : ∀ x : ℝ, fourier (-n) (x : AddCircle (2 * Real.pi / m)) • F x =
+    have e : ∀ x : ℝ, AddCircle.fourier (-n) (x : AddCircle (2 * Real.pi / m)) • F x =
         Complex.exp (-(azimuth m n * x : ℝ) * Complex.I) * g x := by
       intro x
       rw [hF, hfo, smul_eq_mul]
@@ -136,13 +136,13 @@ theorem trig_expand (m : ℕ) (hm : 0 < m) (g : ℝ → ℂ) (hg : Continuous g)
     congr 1
     push_cast
     field_simp
-  have hsupp : ∀ n ∉ s, fourierCoeff F n • fourier n (θ : AddCircle (2 * Real.pi / m)) = 0 := by
+  have hsupp : ∀ n ∉ s, AddCircle.fourierCoeff F n • AddCircle.fourier n (θ : AddCircle (2 * Real.pi / m)) = 0 := by
     intro n hn
     rw [hcoef, hz n hn, zero_smul]
   have h1 := has_pointwise_sum_fourier_series_of_summable
     (summable_of_ne_finset_zero (s := s) (fun n hn => by rw [hcoef, hz n hn])) (θ : AddCircle (2 * Real.pi / m))
-  have h2 : HasSum (fun n => fourierCoeff F n • fourier n (θ : AddCircle (2 * Real.pi / m)))
-      (∑ n ∈ s, fourierCoeff F n • fourier n (θ : AddCircle (2 * Real.pi / m))) :=
+  have h2 : HasSum (fun n => AddCircle.fourierCoeff F n • AddCircle.fourier n (θ : AddCircle (2 * Real.pi / m)))
+      (∑ n ∈ s, AddCircle.fourierCoeff F n • AddCircle.fourier n (θ : AddCircle (2 * Real.pi / m))) :=
     hasSum_sum_of_ne_finset_zero hsupp
   rw [hF] at h1
   rw [h1.unique h2]

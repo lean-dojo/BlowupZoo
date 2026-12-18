@@ -125,7 +125,7 @@ private theorem flat_cutoff_jet_at_activation {χ : ℝ → ℝ} {a : ℝ}
       filter_upwards [(isOpen_Iio.prod isOpen_univ).mem_nhds hz] with p hp
       exact hflat p.1 (le_of_lt hp.1)
     change iteratedFDeriv ℝ k w z = 0
-    rw [(hzero.iteratedFDeriv ℝ k).eq_of_nhds, iteratedFDeriv_fun_zero, Pi.zero_apply]
+    rw [(hzero.iteratedFDeriv ℝ k).eq_of_nhds, iteratedFDeriv_fun_zero]
   apply closure_minimal hsub hclosed
   rw [closure_prod_eq, closure_Iio, closure_univ]
   exact ⟨mem_Iic.2 le_rfl, mem_univ x⟩
@@ -170,7 +170,7 @@ theorem contDiffOn_flatActivation_smul {a b : ℝ} {χ : ℝ → ℝ} {g : ℝ �
   have hr : r = a := le_antisymm hz.1.1 hz.2.1.1
   subst r
   change iteratedFDerivWithin ℝ k f s (a, x) = iteratedFDerivWithin ℝ k f t (a, x)
-  rw [iteratedFDerivWithin_congr hzero hz.1, iteratedFDerivWithin_fun_zero, Pi.zero_apply]
+  rw [iteratedFDerivWithin_congr hzero hz.1, iteratedFDerivWithin_fun_zero]
   symm
   apply norm_le_zero_iff.mp
   -- by Leibniz' rule every term of a derivative of the product at `t = a` has a derivative of the

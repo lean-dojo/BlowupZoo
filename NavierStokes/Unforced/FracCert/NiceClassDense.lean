@@ -219,7 +219,7 @@ private theorem dense_of_mem_sig (F : Space → Space) (hF : MemLp F 2 volume)
   have hT : toLpOrZero 2 F = hF.toLp F := by rw [toLpOrZero, dite_eq_left hF]
   set N : L2R := (fieldS hm).toLp 2 volume with hN
   have hae : ((hF.toLp F - N : L2R) : Space → Space) =ᵐ[volume] fun y => F y - niceField m y := by
-    filter_upwards [Lp.coeFn_sub (hF.toLp F) N, hF.coeFn_toLp, (fieldS hm).coeFn_toLp 2 volume]
+    filter_upwards [Lp.coeFn_sub (hF.toLp F) N, hF.coeFn_toLp, (fieldS hm).coeFn_toLp (p := 2) two_ne_zero volume]
       with y h1 h2 h3
     rw [h1, Pi.sub_apply, h2, hN, h3, fieldS_coe]
   rw [integral_sq_eq _ _ hae]
@@ -229,7 +229,7 @@ private theorem dense_of_mem_sig (F : Space → Space) (hF : MemLp F 2 volume)
   have hlt : ‖f0 - (symbolS hm).toLp 2 volume‖ < Real.sqrt ε := by
     rw [Lp.norm_def]
     have hae2 : ((f0 - (symbolS hm).toLp 2 volume : L2C) : Space → Coef) =ᵐ[volume] -(m - (f0 : Space → Coef)) := by
-      filter_upwards [Lp.coeFn_sub f0 ((symbolS hm).toLp 2 volume), (symbolS hm).coeFn_toLp 2 volume] with y h1 h2
+      filter_upwards [Lp.coeFn_sub f0 ((symbolS hm).toLp 2 volume), (symbolS hm).coeFn_toLp (p := 2) two_ne_zero volume] with y h1 h2
       rw [h1, Pi.sub_apply, h2, symbolS_coe]
       simp
     rw [eLpNorm_congr_ae hae2, eLpNorm_neg]
@@ -559,7 +559,7 @@ private theorem avg_le (n : ℕ) {s : Space → Coef} (hs : IsNiceSymbol s) (F :
     field_simp
   have hnf : ∀ {t : Space → Coef}, IsNiceSymbol t → MemLp (niceField t) 2 volume := by
     intro t ht
-    have h := (fieldS ht).memLp 2 (μ := volume)
+    have h := (fieldS ht).memLp 2 two_ne_zero (μ := volume)
     rwa [fieldS_coe] at h
   set D : Space → Space := fun y => F y - niceField s y with hD
   have hDm : MemLp D 2 volume := hF.sub (hnf hs)

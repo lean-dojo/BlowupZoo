@@ -172,8 +172,8 @@ theorem reduced_amplitude_exact_aux_linVec {M : ℕ} (G : Analysis.Poly M) :
     · obtain rfl : M = 0 := by omega
       have hconst : Analysis.Poly.eval G = fun _ ↦ ∑ ij : Analysis.Idx 0, G ij := by
         funext x; unfold Analysis.Poly.eval; refine Finset.sum_congr rfl fun ij _ ↦ ?_
-        have h1 : (ij.1.1 : ℕ) = 0 := by have := ij.1.1.isLt; omega
-        have h2 : (ij.1.2 : ℕ) = 0 := by have := ij.1.2.isLt; omega
+        have h1 : (ij.val.1 : ℕ) = 0 := by have := ij.val.1.isLt; omega
+        have h2 : (ij.val.2 : ℕ) = 0 := by have := ij.val.2.isLt; omega
         rw [h1, h2]; simp
       rw [hconst, reduced_amplitude_exact_aux_pd_const]
       simp [Analysis.Poly.coeff]
@@ -187,8 +187,8 @@ theorem reduced_amplitude_exact_aux_linVec {M : ℕ} (G : Analysis.Poly M) :
     · obtain rfl : M = 0 := by omega
       have hconst : Analysis.Poly.eval G = fun _ ↦ ∑ ij : Analysis.Idx 0, G ij := by
         funext x; unfold Analysis.Poly.eval; refine Finset.sum_congr rfl fun ij _ ↦ ?_
-        have h1 : (ij.1.1 : ℕ) = 0 := by have := ij.1.1.isLt; omega
-        have h2 : (ij.1.2 : ℕ) = 0 := by have := ij.1.2.isLt; omega
+        have h1 : (ij.val.1 : ℕ) = 0 := by have := ij.val.1.isLt; omega
+        have h2 : (ij.val.2 : ℕ) = 0 := by have := ij.val.2.isLt; omega
         rw [h1, h2]; simp
       rw [hconst, reduced_amplitude_exact_aux_pd_const]
       simp [Analysis.Poly.coeff]

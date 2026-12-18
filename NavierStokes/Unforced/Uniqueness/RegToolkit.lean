@@ -109,7 +109,7 @@ private lemma weight_integrable (k : ℕ) :
 
 lemma memLp_two_of_lintegral_sq {g : Space → ℂ} (hg : AEStronglyMeasurable g volume)
     (h : ∫⁻ η, ‖g η‖ₑ ^ 2 < ⊤) : MemLp g 2 volume := by
-  refine memLp_iff.2 ?_
+  refine (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).2 ?_
   rw [eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top two_ne_zero ENNReal.ofNat_ne_top hg]
   simpa using h
 

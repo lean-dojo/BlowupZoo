@@ -399,7 +399,7 @@ theorem circle_coef_sq (h : ℝ → ℂ) (hh : AEStronglyMeasurable h (volume.re
   by_cases hL : MemLp h 2 (volume.restrict (Ioc (-Real.pi) Real.pi))
   · have hs := hasSum_sq_fourierCoeffOn hab hL
     simp_rw [integral_exp_neg_mul_eq_fourierCoeffOn_pi h _ hab]
-    have hs2 : HasSum (fun k : ℤ => 2 * Real.pi * ‖fourierCoeffOn hab h k‖ ^ 2)
+    have hs2 : HasSum (fun k : ℤ => 2 * Real.pi * ‖AddCircle.fourierCoeffOn hab h k‖ ^ 2)
         (2 * Real.pi * ((Real.pi - -Real.pi)⁻¹ • ∫ x in (-Real.pi)..Real.pi, ‖h x‖ ^ 2)) := hs.mul_left _
     rw [← ENNReal.ofReal_tsum_of_nonneg (fun k => by positivity) hs2.summable, hs2.tsum_eq]
     have hint : Integrable (fun x => ‖h x‖ ^ 2) (volume.restrict (Ioc (-Real.pi) Real.pi)) :=
@@ -630,7 +630,7 @@ open Breakdown.CellCert.Spectral.Internal.CylIntegral ModeMeasurableInternal Wei
 def coef (h : ℝ → ℂ) (k : ℤ) : ℂ :=
   (1 / (2 * Real.pi) : ℂ) * ∫ θ in (-Real.pi)..Real.pi, Complex.exp (-((k : ℂ) * (θ : ℂ) * Complex.I)) * h θ
 
-theorem coef_eq (h : ℝ → ℂ) (k : ℤ) (hab : -Real.pi < Real.pi) : coef h k = fourierCoeffOn hab h k := by
+theorem coef_eq (h : ℝ → ℂ) (k : ℤ) (hab : -Real.pi < Real.pi) : coef h k = AddCircle.fourierCoeffOn hab h k := by
   unfold coef
   rw [fourierCoeffOn_eq_integral]
   have e2 : Real.pi - -Real.pi = 2 * Real.pi := by ring

@@ -240,7 +240,7 @@ private theorem spatialHolderWords_to_holder {f : HalfHolder A E} {n : ℕ}
       refine ⟨fun l => w (l ++ [i]), rfl, fun j l hl => ?_⟩
       exact hw j (l ++ [i]) (by simp only [List.length_append, List.length_singleton]; omega)
     let L (i : Fin 3) : E →L[ℝ] (Vec3 →L[ℝ] E) :=
-      ContinuousLinearMap.smulRightL ℝ Vec3 E (EuclideanSpace.proj i)
+      ContinuousLinearMap.smulRightL ℝ ℝ ℝ Vec3 E (EuclideanSpace.proj i)
     have hDiff (x : Vec3) :
         HasFDerivAt (holderLift f) (∑ i : Fin 3, L i (holderLift (d i) x)) x :=
       HalfHolder.hasFDerivAt_lift_of_coordinateDerivatives hd x
@@ -292,7 +292,7 @@ theorem exists_spatialHolderHalfNorm_le_of_word_bounds (n : ℕ) :
   | succ n ih =>
     obtain ⟨C, hC, hInd⟩ := ih
     let L (i : Fin 3) : E →L[ℝ] (Vec3 →L[ℝ] E) :=
-      ContinuousLinearMap.smulRightL ℝ Vec3 E (EuclideanSpace.proj i)
+      ContinuousLinearMap.smulRightL ℝ ℝ ℝ Vec3 E (EuclideanSpace.proj i)
     let q : ℝ := 2 * (n + 1)
     let H : ℝ := q ^ 2 * (‖L 0‖ + ‖L 1‖ + ‖L 2‖) * C
     have hq : 1 ≤ q := by dsimp [q]; linarith [Nat.cast_nonneg (α := ℝ) n]

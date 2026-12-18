@@ -823,7 +823,7 @@ private theorem SourceInputs.pathRegular {x : CorrectionStep.CycleState (Label B
   let G : Geometry := (SelectedParticularStageControls.parameters x l).geometry n
   let L : ℝ := (SelectedParticularStageControls.parameters x l).length n
   have ht : Continuous (fun s : Icc (0 : ℝ) L ↦ (Y,(s : ℝ))) :=
-    continuous_const.prodMk continuous_subtype_val
+    continuous_const.prodMk continuous_subtypeVal
   have hpath := (G.path_contDiff copy).continuous.comp ht
   have hf := (I.continuous j n p hp).comp hpath
   dsimp only [Function.comp_def] at hf

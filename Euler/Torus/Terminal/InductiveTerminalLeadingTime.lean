@@ -101,6 +101,21 @@ for the `q` time derivatives of the amplitude, `e` for the pressure, `q + 1` for
 `13` for the seed. -/
 def leadingTimeParentPower (q e : ℕ) : ℕ := e * (q + 1) + q + 14
 
+/-- The weights `T ^ i / i!` of the time norm are at most `1` when `0 ≤ T ≤ 1`. -/
+private theorem terminalTimeJetWeight_le_one {T : ℝ} (hT : 0 ≤ T) (hT₁ : T ≤ 1) (i : ℕ) :
+    terminalTimeJetWeight T i ≤ 1 := by
+  unfold terminalTimeJetWeight
+  have hFact : (1 : ℝ) ≤ i.factorial := by exact_mod_cast Nat.succ_le_of_lt (Nat.factorial_pos i)
+  exact (div_le_one (by positivity)).2 ((pow_le_one₀ hT hT₁).trans hFact)
+
+/-- The `q + 1` weights of the time norm of order `q` sum to at most `q + 1` when `0 ≤ T ≤ 1`. -/
+private theorem sum_terminalTimeJetWeight_le {T : ℝ} (hT : 0 ≤ T) (hT₁ : T ≤ 1) (q : ℕ) :
+    ∑ i ∈ Finset.range (q + 1), terminalTimeJetWeight T i ≤ ((q + 1 : ℕ) : ℝ) :=
+  calc
+    _ ≤ ∑ _i ∈ Finset.range (q + 1), (1 : ℝ) :=
+      Finset.sum_le_sum fun i _ => terminalTimeJetWeight_le_one hT hT₁ i
+    _ = _ := by simp
+
 set_option maxHeartbeats 1500000 in
 /-- One fixed-order cost bounds the actual three leading rows of the
 scheduled expansion. The coefficient cap and scalar switch bounds use the
@@ -230,13 +245,9 @@ theorem exists_leadingTimeJetBudget (p : ℕ) :
   let bP := (2 : ℝ) ^ (q+n) * Bgen * bV
   have hscOn : ContDiffOn ℝ ∞ sc J := hsc.contDiffOn
   have hgR : ContDiffOn ℝ ∞ (Function.uncurry (fun t x => gen t (d.radius • x))) J := by
-    have hComp : ContDiffOn ℝ ∞ ((Function.uncurry gen) ∘ sc) J := hg.comp hscOn hmaps
-    change ContDiffOn ℝ ∞ ((Function.uncurry gen) ∘ sc) J
-    exact hComp
+    change ContDiffOn ℝ ∞ ((Function.uncurry gen) ∘ sc) J; exact hg.comp hscOn hmaps
   have hpR : ContDiffOn ℝ ∞ (Function.uncurry (fun t x => pre t (d.radius • x))) J := by
-    have hComp : ContDiffOn ℝ ∞ ((Function.uncurry pre) ∘ sc) J := hp.comp hscOn hmaps
-    change ContDiffOn ℝ ∞ ((Function.uncurry pre) ∘ sc) J
-    exact hComp
+    change ContDiffOn ℝ ∞ ((Function.uncurry pre) ∘ sc) J; exact hp.comp hscOn hmaps
   -- the time derivatives of the two coefficients in the scaled label
   have hGenJ (t : ℝ) (ht : t ∈ Icc t₀ T) (i : ℕ) (hi : i ≤ q) :
       PhaseJetBound n Bgen (activeTimeJet t₀ T i (fun u x => gen u (d.radius • x)) t) :=
@@ -264,10 +275,7 @@ theorem exists_leadingTimeJetBudget (p : ℕ) :
       (Bamp := Bamp) (Bgen := Bgen) (Bpre := Bgen) (Bχ := Bχ)
       hf d.regularity q ht hχ hBamp hBgen hBgen hBχ hgR hpR (hGenJ t ht) (hPreJ t ht)
       hχq (hA t ht) i hi
-  have hBV : 0 ≤ bV := by
-    have hφ := zero_le_one.trans (hEφ n)
-    dsimp only [bV]
-    positivity
+  have hBV : 0 ≤ bV := by have := zero_le_one.trans (hEφ n); dsimp only [bV]; positivity
   have hBP : 0 ≤ bP := by dsimp only [bP]; positivity
   -- the three profiles in the weighted time norms: `χ` is the switch, then its derivative
   have HJ := LocalizedAmplitude.SeedOn.twistedLeading_timeJetSeminorm_bounds d.regularity d.carrier q n hf₀
@@ -292,10 +300,7 @@ theorem exists_leadingTimeJetBudget (p : ℕ) :
           ((1 + (2 : ℝ) ^ q * (2 : ℝ) ^ n * G n) * D ^ e)^q :=
         mul_le_mul_of_nonneg_left
           (pow_le_pow_left₀ (by positivity) hGrowth q)
-          (by
-            have hφ := zero_le_one.trans (hEφ n)
-            have hSeedN := zero_le_one.trans (hCseed n)
-            positivity)
+          (by have := zero_le_one.trans (hEφ n); have := zero_le_one.trans (hCseed n); positivity)
       _ = _ := by
         dsimp only [V]
         rw [mul_pow, ← pow_mul]
@@ -314,26 +319,15 @@ theorem exists_leadingTimeJetBudget (p : ℕ) :
       _ = _ := by
         dsimp only [L]
         have hpow : D ^ leadingTimeParentPower q e = D ^ e * D ^ (e*q+q+14) := by
-          rw [← pow_add]
-          congr 1
-          unfold leadingTimeParentPower
-          rw [Nat.mul_succ]
-          omega
+          rw [← pow_add]; congr 1; unfold leadingTimeParentPower; rw [Nat.mul_succ]; omega
         rw [hpow]
         ring
   -- the weights `T ^ i / i!` of the time norm are at most `1`, and there are `q + 1` of them
-  have hWeight (i : ℕ) : terminalTimeJetWeight T i ≤ 1 := by
-    unfold terminalTimeJetWeight
-    have hFact : (1 : ℝ) ≤ i.factorial := by exact_mod_cast Nat.succ_le_of_lt (Nat.factorial_pos i)
-    exact (div_le_one (by positivity)).2 ((pow_le_one₀ hT.le d.time_le_one).trans hFact)
   have hCount :
       (∑ i ∈ Finset.range (q+1), terminalTimeJetWeight T i) *
-          ((hierarchyAdmissibleWords (Fin 4) n).card : ℝ) ≤ fixed n := by
-    dsimp only [fixed]
-    refine mul_le_mul_of_nonneg_right ?_ (Nat.cast_nonneg _)
-    calc
-      _ ≤ ∑ _i ∈ Finset.range (q+1), (1 : ℝ) := Finset.sum_le_sum fun i _ => hWeight i
-      _ = _ := by simp
+          ((hierarchyAdmissibleWords (Fin 4) n).card : ℝ) ≤ fixed n :=
+    mul_le_mul_of_nonneg_right (sum_terminalTimeJetWeight_le hT.le d.time_le_one q)
+      (Nat.cast_nonneg _)
   have hfPow := Real.rpow_nonneg hf₀ (-5/4 : ℝ)
   have h1 := HJ.1.trans
     (mul_le_mul hCount (mul_le_mul_of_nonneg_right hVcap hfPow)

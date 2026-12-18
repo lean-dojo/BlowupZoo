@@ -619,7 +619,7 @@ theorem exists_abs_modifiedTendency_le (hS : S.IsSplit) (hP : P.Spec) (C : Certi
   rw [← hV] at hV0 hVn
   have hV1 : |(cl τ • y + planarStreamVelocity ψ y) 1| ≤ K * Rf := by
     rw [← Real.norm_eq_abs]
-    exact (PiLp.norm_apply_le _ 1).trans (hVn.trans (mul_le_mul_of_nonneg_left hyR K.2))
+    exact (PiLp.norm_apply_le _ 1).trans (hVn.trans (mul_le_mul_of_nonneg_left hyR K.val_nonneg))
   -- the stream function and the rates
   have hτ0' : τ ∈ Icc 0 S.horizon := ⟨hτ0.le, hτT.le⟩
   have p1 := h.abs_partialDeriv_partialDeriv_stream_le hT₀ hω hτ0' hy.2 0 1
@@ -630,8 +630,8 @@ theorem exists_abs_modifiedTendency_le (hS : S.IsSplit) (hP : P.Spec) (C : Certi
   have c2 : |cθ τ - cl τ| ≤ M0 := by
     have := hMd τ hτ; rw [Real.norm_eq_abs] at this
     exact this.trans ((le_max_right _ _).trans (le_max_left _ _))
-  obtain ⟨A0, A1⟩ := abs_tendency_le hM0 hM00 K.2 hRf0 hKk0 hy0.le e1 e2 e3 e4 e5 e6 e7 hV0 hV1
-    c1 c2 p1 p2
+  obtain ⟨A0, A1⟩ := abs_tendency_le hM0 hM00 K.val_nonneg hRf0 hKk0 hy0.le e1 e2 e3 e4 e5 e6 e7
+    hV0 hV1 c1 c2 p1 p2
   -- the finite-rank part
   have hRF : ∀ j' : Fin 2, |∑ m, ∑ n, Rs.coeffDeriv S.coefficient J m n τ *
       (Rs.field m n).component j'.castSucc y| ≤ K₂ * y 0 := by

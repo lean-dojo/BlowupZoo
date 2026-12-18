@@ -127,7 +127,7 @@ theorem exists_bilinear_jet (B : V →L[ℝ] W →L[ℝ] Z)
       (B.precompL E) A.derivative C
     refine ⟨uncurryRightPath n (J₁ + J₂), ?_⟩
     intro t x
-    rw [uncurryRightPath_apply, ContinuousMap.add_apply, add_apply]
+    rw [uncurryRightPath_apply, add_apply, add_apply]
     rw [hJ₁, hJ₂, iteratedFDeriv_succ_eq_comp_right]
     apply congrArg (continuousMultilinearCurryRightEquiv' ℝ n E Z).symm
     have hd : fderiv ℝ (fun y ↦ B (A.field t y) (C.field t y)) =

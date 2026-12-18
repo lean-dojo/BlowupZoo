@@ -920,6 +920,27 @@ theorem differentiable_realOm (X : ℝ → R2 → ℝ) (N : ℝ) (P : Pres2) (t 
   exact Differentiable.fun_sum fun l _ ↦ Differentiable.fun_sum fun q _ ↦
     (hg l q).mul (thetaUpTo_one_solves_auxCos X N l q t hX)
 
+/-- The coefficients of `-P` on the harmonic `l` are smooth on `S` when those of `P` are. -/
+private theorem contDiffOn_coef_neg (P : Analysis.Pres) {l : ℕ} {q : Fin 2} {S : Set (ℝ × R2)}
+    (h : ContDiffOn ℝ ∞ (fun z : ℝ × R2 ↦ P.g l q z.1 z.2) S) :
+    ContDiffOn ℝ ∞ (fun z : ℝ × R2 ↦ (Analysis.Pres.neg P).coef l q z.1 z.2) S := by
+  by_cases hl : l ≤ P.L
+  · have e : (fun z : ℝ × R2 ↦ (Analysis.Pres.neg P).coef l q z.1 z.2) =
+        fun z ↦ -(P.g l q z.1 z.2) := by
+      funext z; simp [Analysis.Pres.neg, Analysis.Pres.coef, hl]
+    rw [e]; exact h.neg
+  · have e : (fun z : ℝ × R2 ↦ (Analysis.Pres.neg P).coef l q z.1 z.2) = fun _ ↦ 0 := by
+      funext z; simp [Analysis.Pres.neg, Analysis.Pres.coef, hl]
+    rw [e]; exact contDiffOn_const
+
+/-- The coefficients of `-P` on the harmonic `l` at time `s` vanish when those of `P` do. -/
+private theorem coef_neg_eq_zero (P : Analysis.Pres) {l : ℕ} {q : Fin 2} {s : ℝ}
+    (h : P.g l q s = fun _ ↦ 0) : (Analysis.Pres.neg P).coef l q s = 0 := by
+  funext y
+  rcases Analysis.coef_eq_g_or_eq_zero (Analysis.Pres.neg P) l q s with hc | hc
+  · rw [hc]; simp [Analysis.Pres.neg, h]
+  · rw [hc]; rfl
+
 /-- Induction step of Lemma 4.7(i). Above a threshold, the time derivative of piece `J₀ + 1` is its
 good force plus the error it passes on, minus the error passed on by the pieces before it, minus the
 advection terms that couple it to the background and to the earlier pieces. Summed over the pieces
@@ -1066,40 +1087,12 @@ private theorem thetaUpTo_solves_step (Pr : Profiles) (β Cg : ℝ) :
     intro l q
     obtain ⟨-, -, hjθ, hjω⟩ := hJs p hβ hN2' R K Nprev hG hS J₀ hJ₀ l q
     rw [hHdef]
-    constructor
-    · by_cases hl : l ≤ (Ftilde Pr p R Nprev J₀).th.L
-      · have e : (fun z : ℝ × R2 ↦ (Pres2.neg (Ftilde Pr p R Nprev J₀)).th.coef l q z.1 z.2) =
-            fun z ↦ -((Ftilde Pr p R Nprev J₀).th.g l q z.1 z.2) := by
-          funext z; simp [Pres2.neg, Analysis.Pres.neg, Analysis.Pres.coef, hl]
-        rw [e]; exact hjθ.neg
-      · have e : (fun z : ℝ × R2 ↦ (Pres2.neg (Ftilde Pr p R Nprev J₀)).th.coef l q z.1 z.2) =
-            fun _ ↦ 0 := by
-          funext z; simp [Pres2.neg, Analysis.Pres.neg, Analysis.Pres.coef, hl]
-        rw [e]; exact contDiffOn_const
-    · by_cases hl : l ≤ (Ftilde Pr p R Nprev J₀).om.L
-      · have e : (fun z : ℝ × R2 ↦ (Pres2.neg (Ftilde Pr p R Nprev J₀)).om.coef l q z.1 z.2) =
-            fun z ↦ -((Ftilde Pr p R Nprev J₀).om.g l q z.1 z.2) := by
-          funext z; simp [Pres2.neg, Analysis.Pres.neg, Analysis.Pres.coef, hl]
-        rw [e]; exact hjω.neg
-      · have e : (fun z : ℝ × R2 ↦ (Pres2.neg (Ftilde Pr p R Nprev J₀)).om.coef l q z.1 z.2) =
-            fun _ ↦ 0 := by
-          funext z; simp [Pres2.neg, Analysis.Pres.neg, Analysis.Pres.coef, hl]
-        rw [e]; exact contDiffOn_const
+    exact ⟨contDiffOn_coef_neg _ hjθ, contDiffOn_coef_neg _ hjω⟩
   have h0 : ∀ q, ∀ s ∈ Icc B.tIn B.τ, H.th.coef 0 q s = 0 ∧ H.om.coef 0 q s = 0 := by
     intro q s _
     obtain ⟨-, -, -, -, -, -, hb1, hb2⟩ := piece_bands Pr p R Nprev J₀ hJ₀
     rw [hHdef]
-    constructor
-    · funext y
-      rcases Analysis.coef_eq_g_or_eq_zero (Pres2.neg (Ftilde Pr p R Nprev J₀)).th 0
-          q s with hc | hc
-      · rw [hc]; simp [Pres2.neg, Analysis.Pres.neg, hb1 q s]
-      · rw [hc]; rfl
-    · funext y
-      rcases Analysis.coef_eq_g_or_eq_zero (Pres2.neg (Ftilde Pr p R Nprev J₀)).om 0
-          q s with hc | hc
-      · rw [hc]; simp [Pres2.neg, Analysis.Pres.neg, hb2 q s]
-      · rw [hc]; rfl
+    exact ⟨coef_neg_eq_zero _ (hb1 q s), coef_neg_eq_zero _ (hb2 q s)⟩
   obtain ⟨hDθ, hDω⟩ := duhamel_hasDerivWithinAt R p.N hL43 H hsm h0 t ht x
   have hLH : max H.th.L H.om.L + 1 = (Z j).th.L + 1 := by rw [hZj, hpiece]; rfl
   rw [hLH] at hDθ hDω

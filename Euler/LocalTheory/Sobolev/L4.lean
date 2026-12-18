@@ -67,7 +67,8 @@ theorem eLpNorm_six_le (f : ℝ^3 → V) (hf : ContDiff ℝ ∞ f)
         (liminf_le_liminf (Eventually.of_forall hb))
   by_cases hD : MemLp (fderiv ℝ f) 2 volume
   swap
-  · have htop : eLpNorm (fderiv ℝ f) 2 volume = ⊤ := top_unique (not_lt.mp hD)
+  · have htop : eLpNorm (fderiv ℝ f) 2 volume = ⊤ :=
+      top_unique (not_lt.mp (mt (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).2 hD))
     by_cases hC : (sobolevConstant : ℝ≥0∞) = 0
     · simp only [hC, zero_mul, liminf_const] at hbound
       exact hbound.trans bot_le
@@ -89,7 +90,8 @@ theorem eLpNorm_six_le (f : ℝ^3 → V) (hf : ContDiff ℝ ∞ f)
 /-- Smooth `H¹` fields lie in `L⁶`. -/
 private theorem memLp_six (f : ℝ^3 → V) (hf : ContDiff ℝ ∞ f)
     (hL : MemLp f 2 volume) (hD : MemLp (fderiv ℝ f) 2 volume) : MemLp f 6 volume :=
-  (eLpNorm_six_le f hf hL).trans_lt (by finiteness [hD.eLpNorm_ne_top])
+  (memLp_iff_eLpNorm_of_ne_zero (by norm_num)).2
+    ((eLpNorm_six_le f hf hL).trans_lt (by finiteness [hD.eLpNorm_ne_top]))
 
 /-- Real-valued form of `eLpNorm_six_le`. -/
 private theorem norm_six_le (f : ℝ^3 → V) (hf : ContDiff ℝ ∞ f)
@@ -106,7 +108,7 @@ variable {E : Type*} [NormedAddCommGroup E]
 /-- `|f|³ ∈ L²` for `f ∈ L⁶`. -/
 private theorem cube_memLp {f : ℝ^3 → E} (h6 : MemLp f 6 volume) :
     MemLp (fun x ↦ ‖f x‖ ^ 3) 2 volume := by
-  have h := h6.norm_rpow_div (3 : ℝ≥0∞)
+  have h := h6.norm_rpow_div (q := 3) (Or.inl (by norm_num)) (by norm_num)
   have he : (6 : ℝ≥0∞) / 3 = 2 := by
     apply (ENNReal.toReal_eq_toReal_iff' (by finiteness) (by finiteness)).mp
     norm_num [ENNReal.toReal_div]

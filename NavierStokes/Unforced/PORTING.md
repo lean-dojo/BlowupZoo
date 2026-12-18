@@ -2,8 +2,8 @@
 
 The Lean package of Alpöge and Buckmaster (folder `lean/` of
 [github.com/tristanbuckmaster/navier-stokes](https://github.com/tristanbuckmaster/navier-stokes), commit ad53419) was
-written for Lean v4.33.1. This file lists what was changed to bring it to Lean v4.36.0 and into this repository. The
-[README](README.md) says what the library proves.
+written for Lean v4.33.1. This file lists what was changed to bring it to Lean v4.36.0, then to v4.37.0, and into
+this repository. The [README](README.md) says what the library proves.
 
 ## 1. The port to Lean v4.36.0
 
@@ -49,7 +49,7 @@ namespace `Internal`. None is a theorem of a statement file or of `Solution.lean
 
 The table has the files and the names as the port left them. Some of these lemmas are not declared in the file named
 any more (`lintegral_ofReal_sq_eq`, `sq_eLpNorm_two`, both lemmas `eLpNorm_two_eq_hs` and both lemmas
-`eLpNorm_two_eq`): the cleanup of section 2 merged them with a copy in another module or moved them to PDEAtlas.
+`eLpNorm_two_eq`): the cleanup of section 3 merged them with a copy in another module or moved them to PDEAtlas.
 
 Text that changed without a change of meaning:
 
@@ -65,7 +65,30 @@ Text that changed without a change of meaning:
 - The binder `given` is written `«given»` (CertCell/ShapeDefs, CertCell/StatementDefs and the statement file
   `CellLayerChallenge.lean`).
 
-## 2. The cleanup
+## 2. The port to Lean v4.37.0
+
+| Change | Why |
+| --- | --- |
+| `coeFn_toLp (p := 2) two_ne_zero`, `memLp 2 two_ne_zero` | The lemmas of Mathlib v4.37.0 on Schwartz functions in $L^p$ ask for `p ≠ 0`. |
+| `memLp_iff_eLpNorm_of_ne_zero` (or `_of_pos`) in place of `memLp_iff` | `MemLp f p μ` is `inhmgELpNorm f p μ < ∞` now. It is `eLpNorm f p μ < ∞` only when `p ≠ 0`, and the proofs bound `eLpNorm`. |
+| `memLp_const_iff` with one hypothesis | The lemma lost the hypothesis `p ≠ 0`. |
+| `ContinuousLinearMap.smulRightL ℝ ℝ ℝ E F` in place of `smulRightL ℝ E F` | The definition takes three rings of scalars before the spaces now: the field of the linear form, the field of the second argument, and the ring of the values of the linear form. |
+| `AddCircle.fourier`, `AddCircle.fourierCoeff`, `AddCircle.fourierCoeffOn`, `AddCircle.fourierBasis` in terms | Mathlib moved these definitions into the namespace `AddCircle`. The old names are aliases, and an alias of a definition is another constant, so the lemmas, which are stated for the new constants, do not rewrite it. The definitions and lemmas that name these functions now name the new constants, with the same values. |
+| `simp [atFirst, MvPolynomial.bind₁]` in place of `simp [atFirst]`, and the same for `atSecond` | `MvPolynomial.bind₁ f (X i) = f i` is no longer a simp lemma; `bind₁` is `aeval`, whose lemma is. |
+| `simp_rw [@eq_comm ℕ i]` after `Finsupp.single_apply` | The lemma states the equation of its condition the other way round. |
+| A closing `rfl` removed after a rewrite, or added | Four rewrites by `iteratedFDeriv_fun_zero` close their goals now. The rewrites in the proofs of `lift_coeff` and `toV_coe` no longer do, because an element of `lp` is a structure. |
+| `simp [hp, MvPolynomial.bind₁_X_right]` where the simp set uses a hypothesis `hp` | The hypothesis is stated with `bind₁`. Unfolding `bind₁` in the goal would leave it no term to rewrite, so the lemma on `bind₁` stays; it is deprecated, which is a warning. |
+| `unfold f` and then `simp`, `simp only` or `rw` without `f`, in place of `simp [f, …]`, `simp only [f, …]` or `rw [f, …]` | Rewriting by the definitions `propagatorIntegrand`, `gradInv`, `freeInv`, `bordered`, `borderedInv`, `pinCLM` and `heldSet` with `simp` or `rw` ran out of heartbeats in `findMatchToSplit`; with `unfold` first it does not. |
+| The hypothesis `hp : p ≠ 0` in `memLp_heat` and `memLp_fracHeat` | For `p = 0`, `MemLp f 0 μ` says now that the support of `f` has finite measure, which a Schwartz function need not satisfy, so the lemmas are false without it. The two uses of each take `p = 2` and `p = 1`. |
+| `q ≠ 0 →` in the hypothesis on `w` of `IsRapidPairable` and of `integrable_smul` | The proofs take a Schwartz function for `w`, which is in $L^q$ for every `q ≠ 0` but not for `q = 0`: `MemLp w 0 volume` says now that the support of `w` has finite measure. It said before only that `w` is measurable, which `MemLp w 1 volume` gives, so `IsRapidPairable` means what it meant. |
+| `simp only [div_pow, ← pow_mul]` before `field_simp` | `field_simp` no longer splits `(a / b) ^ (k + 1)`, so it did not cancel it against `(b ^ (2 * (k + 1)))⁻¹`, and `ring` could not close the goal that it left. The rewrite writes both sides with powers of `a` and `b`; this is in `angular_tame_even` and `angular_tame_odd`. |
+| `inner_smul_right` in the simp set of `coord_zero_of_longitudinal` | `simp` leaves the inner product of a vector with `z k • EuclideanSpace.single 0 1` now; the lemma takes out the scalar, so that `EuclideanSpace.inner_single_right` applies. |
+| A `simp only []` removed in `torusEntryFormula` | The goal is beta-reduced already, and a `simp` that makes no progress is an error. |
+| Two proofs repaired by hand | `isClosed_invariant`: `simp only` with `Submodule.coe_iInf` ran out of time, and the proof rewrites the two intersections one after the other. `line_sum`: `simp only` with the derivatives ran out of time in the search for an instance, and the proof rewrites each summand. |
+
+No statement of the statement files changed.
+
+## 3. The cleanup
 
 The roots are the theorems of `Solution.lean`, every constant of the statement files, `Outline.lean`, `Clay.lean`,
 and the names that the authors' README and NOTICE cite.
@@ -145,7 +168,7 @@ What stays, on purpose:
   `FractionalCellSystemChallenge.lean`, each module in the order of those files, and `CellLayerTheorems.lean` imports
   the first by its name.
 
-## 3. What was added
+## 4. What was added
 
 - `Outline.lean`, `Clay.lean`, `Relations.lean`: the chain of the hypotheses in one place, the Clay form of the
   conclusions with zero force, and four statements proved again from the chain.

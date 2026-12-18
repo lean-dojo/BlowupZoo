@@ -427,7 +427,7 @@ theorem sheared_peak_eq (μ lam : ℝ) {u ell : ℝ} (hu : u ≠ 0) (hell : ell 
 /-- The square of the amplitude ratio is `exp (2 μ lam ell shearGain u ρ)`. -/
 private theorem sq_amplitudeRatio (μ lam ell u ρ : ℝ) :
     amplitudeRatio μ lam ell u ρ ^ 2 = Real.exp (2 * (μ * lam * ell * shearGain u ρ)) := by
-  rw [amplitudeRatio, ← Real.exp_nat_mul]
+  rw [amplitudeRatio, ← Real.exp_natCast_mul]
   norm_num
 
 /-- **The squared midpoint ratio, from above.** For `m > -1`,

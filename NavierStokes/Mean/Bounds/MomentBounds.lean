@@ -9,6 +9,7 @@ module
 
 public import NavierStokes.Mean.Updates.IntegratedMeanBalances
 import PDE.Analysis.Integration.ParametricIntervalSmooth.Local
+import Mathlib.MeasureTheory.Group.Integral
 
 /-!
 # Slow moments of flat weighted mean fields

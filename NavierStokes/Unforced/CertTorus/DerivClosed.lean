@@ -157,7 +157,7 @@ theorem derivClosed_holds : DerivClosed := by
     rw [← Lp.eNorm_def, ← ofReal_norm]
     exact ENNReal.ofReal_le_ofReal (hB _)
   have hm : MemLp (fun ξ => monoSymbol α ξ • symX x ξ) 2 volume :=
-    memLp_iff.2 (lt_of_le_of_lt hle ENNReal.ofReal_lt_top)
+    (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).2 (lt_of_le_of_lt hle ENNReal.ofReal_lt_top)
   have hsig : hm.toLp _ ∈ Sig :=
     mem_sig_of_ae_tendsto (fun i => (ys (ns i)).2) hlim hm.coeFn_toLp
   refine ⟨⟨hm.toLp _, hsig⟩, ?_, ?_⟩

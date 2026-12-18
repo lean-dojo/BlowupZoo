@@ -10,6 +10,7 @@ module
 public import Euler.Torus.Limit.EulerJointRegularity
 public import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 public import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
+import Mathlib.Analysis.Calculus.TangentCone.Prod
 
 /-!
 # Bounds for the mixed derivatives in time and space bound the joint derivatives

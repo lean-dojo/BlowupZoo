@@ -461,7 +461,8 @@ theorem heldContractsHolds_of (h1 : BorderedInvertibleHolds) (h2 : CoerciveBorde
   obtain ⟨hyI, hyS, hyG⟩ := hy
   have hE : ∃ T, BorderedInvSpec d p T := (h1 d hd p hp).1
   have hspec : BorderedInvSpec d p (borderedInv d p) := by
-    simp only [borderedInv, dite_eq_left hE]
+    unfold borderedInv
+    simp only [dite_eq_left hE]
     exact hE.choose_spec
   obtain ⟨-, -, hdef⟩ := h8 d hd p hp
   have hconv := (h8 d hd p hp).1

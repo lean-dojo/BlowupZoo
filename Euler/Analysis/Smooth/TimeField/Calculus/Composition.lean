@@ -138,7 +138,7 @@ private theorem partitionJet_apply (A : SmoothTimeField K E V) (D : SmoothTimeFi
       contDiff_id.add (D.smooth t)
     rw [iteratedFDeriv_comp (i := n) (f := fun y : E ↦ y + D.field t y)
       (g := (A.field t : E → V)) (A.smooth t).contDiffAt hinner.contDiffAt (by simp)]
-    simp only [ContinuousMap.sum_apply, sum_apply,
+    simp only [sum_apply, sum_apply,
       FormalMultilinearSeries.taylorComp, FormalMultilinearSeries.compAlongOrderedFinpartition]
     apply Finset.sum_congr rfl
     intro c _

@@ -189,6 +189,19 @@ theorem mul_cutoffRadius (hc : c ≠ 0) (i : ℕ) : c * cutoffRadius c i = (4 ^ 
   unfold cutoffRadius
   field_simp
 
+/-- Points with `|y| < 1/2` lie in `B(0, R₄)` when `c < 1/512`. -/
+theorem norm_lt_cutoffRadius_four (hc : 0 < c) (hc512 : c < 1 / 512) {y : ℝ^2}
+    (hy : ‖y‖ < 1 / 2) : ‖y‖ < cutoffRadius c 4 := by
+  have h := mul_cutoffRadius hc.ne' 4
+  have : 2 ≤ cutoffRadius c 4 := by
+    by_contra hlt
+    push Not at hlt
+    have : c * cutoffRadius c 4 < 1 / 512 * 2 :=
+      mul_lt_mul'' hc512 hlt hc.le (cutoffRadius_pos hc 4).le
+    rw [h] at this
+    norm_num at this
+  linarith
+
 /-- For `i ≥ 1`, `2 C_l Rᵢ ≤ 1/2`. -/
 theorem two_mul_cutoffRadius_le (hc : 0 < c) (hi : 1 ≤ i) :
     2 * cutoffRadius c i ≤ 1 / (2 * c) := by

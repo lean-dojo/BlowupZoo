@@ -9,6 +9,7 @@ module
 
 public import Euler.Torus.Flow.PeriodicLift
 public import Mathlib.Analysis.ODE.ExistUnique
+import Mathlib.Analysis.Calculus.TangentCone.Prod
 
 /-!
 # The flow of a periodic velocity in particle labels

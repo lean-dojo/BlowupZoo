@@ -209,7 +209,7 @@ theorem continuousOn_advectionSymbol_apply {T : ℝ} {F : ℝ → Space → Coef
     set c : ℝ → Space → ℂ := fun s η => 2 * (π : ℂ) * Complex.I * ((η j : ℝ) : ℂ) * F s η i with hc
     have hcm : ∀ s ∈ Icc 0 T, MemLp (c s) 2 volume := by
       intro s hs
-      refine memLp_iff.2 ((eLpNorm_weighted_le (F s) (hF.1 s hs).1 i j).trans_lt ?_)
+      refine (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).2 ((eLpNorm_weighted_le (F s) (hF.1 s hs).1 i j).trans_lt ?_)
       exact ENNReal.rpow_lt_top_of_nonneg (by norm_num)
         (ENNReal.mul_ne_top ENNReal.ofReal_ne_top (hF.1 s hs).2.ne)
     have hcs : ∀ s t, c s - c t = fun η => 2 * (π : ℂ) * Complex.I * ((η j : ℝ) : ℂ) * (F s - F t) η i := by
@@ -220,7 +220,7 @@ theorem continuousOn_advectionSymbol_apply {T : ℝ} {F : ℝ → Space → Coef
     unfold convC
     refine continuousOn_integral_mul (a := fun s η => F s η j) (b := fun s η => c s (ξ - η)) ?_ ?_ ?_ ?_
     · intro s hs
-      refine memLp_iff.2 ((eLpNorm_component_le (F s) (hF.1 s hs).1 j).trans_lt ?_)
+      refine (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).2 ((eLpNorm_component_le (F s) (hF.1 s hs).1 j).trans_lt ?_)
       exact ENNReal.rpow_lt_top_of_nonneg (by norm_num)
         (ENNReal.mul_ne_top ENNReal.ofReal_ne_top (hF.1 s hs).2.ne)
     · intro s hs

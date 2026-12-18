@@ -152,8 +152,9 @@ private theorem line_sum (u : Space → Space) (hu : ContDiff ℝ 1 u) (hs : Has
         rw [← Finset.mul_sum, ← integral_finsetSum _ fun i _ => ?_]
         · congr 1
           refine integral_congr_ae (Eventually.of_forall fun r => ?_)
-          simp only [(hder _ r).deriv]
+          dsimp only
           rw [EuclideanSpace.real_norm_sq_eq, Finset.mul_sum]
+          exact Finset.sum_congr rfl fun i _ => by rw [(hder i r).deriv]
         · simp only [(hder i _).deriv]
           exact hi2 i
 

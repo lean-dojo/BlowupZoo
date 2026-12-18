@@ -92,7 +92,7 @@ theorem seedDir_of_vertical (T' : TowerData g κc Pr) (m : ℕ) (hm : 2 ≤ m) (
       have e1 : (⟨0, pd 1 (T'.pl.X (m - 1) (T'.pl.tIn m)) 0⟩ : ℂ) =
           (pd 1 (T'.pl.X (m - 1) (T'.pl.tIn m)) 0 : ℝ) * Complex.I := by
         apply Complex.ext <;> simp
-      rw [e1, Complex.arg_real_mul _ hv.2, Complex.arg_I]
+      rw [e1, Complex.arg_ofReal_mul hv.2 _, Complex.arg_I]
     rw [this]; ring
   have hX : (T'.nbg m τ).Xin = 1 := by
     change Tower.TowerData.entryXOf m = 1

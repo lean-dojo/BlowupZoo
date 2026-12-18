@@ -473,7 +473,7 @@ private theorem varpiS_le_N_ring_aux_num :
           (Real.sqrt_nonneg _)
           (by norm_num)
       _ ≤ 143 := by norm_num
-  · have h8 : Real.exp 8 = Real.exp 1 ^ 8 := by rw [← Real.exp_nat_mul]; norm_num
+  · have h8 : Real.exp 8 = Real.exp 1 ^ 8 := by rw [← exp_natCast_mul]; norm_num
     have h27 : (2.7 : ℝ) ≤ Real.exp 1 := by linarith
     have : (1652 : ℝ) ≤ Real.exp 1 ^ 8 :=
       le_trans (by norm_num) (pow_le_pow_left₀ (by norm_num : (0 : ℝ) ≤ 2.7) h27 8)

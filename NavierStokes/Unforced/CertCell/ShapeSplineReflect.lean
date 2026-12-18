@@ -149,13 +149,13 @@ theorem atFirst_reflect (c s : ℂ) (P : MvPolynomial (Fin 2) ℂ) :
     atFirst c (MvPolynomial.C s * reflectPoly P) = MvPolynomial.C s * reflectPoly (atFirst c P) := by
   simp only [atFirst, reflectPoly, map_mul, MvPolynomial.bind₁_C_right, MvPolynomial.bind₁_bind₁]
   refine congrArg (fun g => MvPolynomial.C s * MvPolynomial.bind₁ g P) (funext fun k => ?_)
-  fin_cases k <;> simp
+  fin_cases k <;> simp [MvPolynomial.bind₁]
 
 theorem atSecond_reflect (c s : ℂ) (P : MvPolynomial (Fin 2) ℂ) :
     atSecond (-c) (MvPolynomial.C s * reflectPoly P) = MvPolynomial.C s * reflectPoly (atSecond c P) := by
   simp only [atSecond, reflectPoly, map_mul, MvPolynomial.bind₁_C_right, MvPolynomial.bind₁_bind₁]
   refine congrArg (fun g => MvPolynomial.C s * MvPolynomial.bind₁ g P) (funext fun k => ?_)
-  fin_cases k <;> simp
+  fin_cases k <;> simp [MvPolynomial.bind₁]
 
 /-- The value at `(t, x)` of `s` times the reflected polynomial is `s` times the value of the
 polynomial at `(t, -x)`. -/

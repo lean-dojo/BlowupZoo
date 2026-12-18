@@ -29,7 +29,7 @@ namespace DeGregorio.Dynamics
 private theorem continuous_slab_inclusion (T : ℝ) :
     Continuous (fun z : ℝ × Ioo (0 : ℝ) T ↦
       (z.1, (⟨z.2, Ioo_subset_Icc_self z.2.property⟩ : Icc (0 : ℝ) T))) :=
-  continuous_fst.prodMk ((continuous_subtype_val.comp continuous_snd).subtype_mk _)
+  continuous_fst.prodMk ((continuous_subtypeVal.comp continuous_snd).subtype_mk _)
 
 /-- The time vorticity is jointly continuous on the open local slab. -/
 private theorem LocalInitialization.continuous_time_vorticity

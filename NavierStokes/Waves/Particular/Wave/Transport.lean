@@ -67,13 +67,12 @@ theorem pair_apply {D : Type} (j m : ℤ) (a : D → ℂ) (x : D) :
   change Finsupp.single j (fun x ↦ a x / 2) m x +
     conj (Finsupp.single j (fun x ↦ a x / 2) (-m) x) = _
   by_cases hm : j = m <;> by_cases hn : j = -m
-  · simp only [Finsupp.single_apply, ite_eq_left hm, ite_eq_left hn, ite_eq_left hm.symm,
-      ite_eq_left hn.symm]
-  · simp only [Finsupp.single_apply, ite_eq_left hm, ite_eq_right hn, ite_eq_left hm.symm,
+  · simp only [Finsupp.single_apply, ite_eq_left hm.symm, ite_eq_left hn.symm]
+  · simp only [Finsupp.single_apply, ite_eq_left hm.symm,
       ite_eq_right (Ne.symm hn), Pi.zero_apply]
-  · simp only [Finsupp.single_apply, ite_eq_right hm, ite_eq_left hn, ite_eq_right (Ne.symm hm),
+  · simp only [Finsupp.single_apply, ite_eq_right (Ne.symm hm),
       ite_eq_left hn.symm, Pi.zero_apply]
-  · simp only [Finsupp.single_apply, ite_eq_right hm, ite_eq_right hn, ite_eq_right (Ne.symm hm),
+  · simp only [Finsupp.single_apply, ite_eq_right (Ne.symm hm),
       ite_eq_right (Ne.symm hn), Pi.zero_apply]
 
 /-- Pairing each signed Fourier source introduces no extra factor of two.
@@ -86,7 +85,7 @@ private theorem signed_pairs_reconstruct {D : Type} (c : Coefficients D) (N : �
   have he : (∑ j ∈ modes N, conjugatePair j (c j)) m x =
       (if m ∈ modes N then c m x / 2 else 0) +
         conj (if -m ∈ modes N then c (-m) x / 2 else 0) := by
-    rw [AddMonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply, Finset.sum_apply]
+    rw [AddMonoidAlgebra.coeff_sum, _root_.sum_apply, Finset.sum_apply]
     simp only [pair_apply, Finset.sum_add_distrib]
     congr 1
     · simp []
@@ -234,12 +233,12 @@ theorem assembledBlock_zero {D : Type} (N : ℕ) (k : ℕ → ℝ) (Φ : ℕ →
     (∀ n, (assembledBlock N k Φ kp v p).pressure n 0 = 0) := by
   refine ⟨fun n i ↦ ?_, fun n ↦ ?_⟩
   · change (∑ j ∈ modes N, (modeBlock j k Φ kp (v j) (p j)).velocity n i) 0 = 0
-    rw [AddMonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply]
+    rw [AddMonoidAlgebra.coeff_sum, _root_.sum_apply]
     refine Finset.sum_eq_zero fun j hj ↦ funext fun x ↦ ?_
     simp only [modeBlock, pair_apply, neg_zero, ite_eq_right (Ne.symm ((mem_modes N j).mp hj).1),
       map_zero, add_zero, Pi.zero_apply]
   · change (∑ j ∈ modes N, (modeBlock j k Φ kp (v j) (p j)).pressure n) 0 = 0
-    rw [AddMonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply]
+    rw [AddMonoidAlgebra.coeff_sum, _root_.sum_apply]
     refine Finset.sum_eq_zero fun j hj ↦ funext fun x ↦ ?_
     simp only [modeBlock, pair_apply, neg_zero, ite_eq_right (Ne.symm ((mem_modes N j).mp hj).1),
       map_zero, add_zero, Pi.zero_apply]

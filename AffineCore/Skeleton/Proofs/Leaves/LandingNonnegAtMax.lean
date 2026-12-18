@@ -129,6 +129,55 @@ private theorem modelHyp_mono {M : StageAnalysis.SteerSystem} {pr : SteerProfile
   ⟨h.1, Skeleton.StageAux.ModelHypParts.coeffBoxes_mono h.2.1 hδ,
     Skeleton.StageAux.ModelHypParts.steerData_mono h.2.2.1 hδ, h.2.2.2.1, h.2.2.2.2⟩
 
+/-- The vorticity item of the steer reduction at `λ_max`, from the steer facts and the steer
+  reduction hypothesis along the readout family. -/
+private theorem steerReductionVorticity_at_max (d : LeafData) (hst : GenStanding d)
+    (hF : SteerClosedFacts.SteerFacts d.W d.P d.epsS d.N1 d.k d.j
+      (Readout.stageSetup d.pd d.j).inp.lamMax ((Readout.stageSetup d.pd d.j).tb d.pd.pr d.pd.th))
+    (hhyp : StageAnalysis.SteerReductionHyp d.W d.L d.P d.eps d.epsS d.N1 d.k
+      (familyReadout d.W d.P d.N1 d.k (d.j + 1) (Readout.stageSetup d.pd d.j).inp.lamMax)
+      (d.j + 1) (Readout.stageSetup d.pd d.j).inp.lamMax
+      ((Readout.stageSetup d.pd d.j).tb d.pd.pr d.pd.th)) :
+    StageAnalysis.SteerReductionVorticity d.W d.L d.P d.eps d.epsS d.N1 d.k
+      (familyReadout d.W d.P d.N1 d.k (d.j + 1) (Readout.stageSetup d.pd d.j).inp.lamMax)
+      (d.j + 1) (Readout.stageSetup d.pd d.j).inp.lamMax
+      ((Readout.stageSetup d.pd d.j).tb d.pd.pr d.pd.th) := by
+  have hj := hst.one_le
+  obtain ⟨hCφ, hCϑ, hcLam, hH2, hη, hη₂, hη1, hη₂0, hkK0, hkA0, hkE0⟩ :=
+    SteerReductionVorticity.letters d.W d.L d.P hst.hW hst.hL hst.hP hst.hPW
+  obtain ⟨-, h2m, hH, -⟩ := id hhyp
+  have hHH := hH.1
+  have hσS : (familyReadout d.W d.P d.N1 d.k (d.j + 1) (Readout.stageSetup d.pd
+      d.j).inp.lamMax).sigma = d.S.sigma := rfl
+  have hclk : SchedClockLaw d.W d.P d.N1 d.S.sigma d.j := by
+    refine ⟨?_, fun j' hj1 hjn ↦ ⟨?_, ?_, ?_⟩⟩
+    · rw [← hσS]; exact hHH.sigma_zero
+    · rw [← hσS]; exact hHH.sigma_pos j' (by omega)
+    · have := (hHH.clock_all j' hj1 (by omega)).1; rw [← hσS]; exact this
+    · have := (hHH.clock_all j' hj1 (by omega)).2; rw [← hσS]; exact this
+  obtain ⟨-, -, hS3, -⟩ := hst.hschedF (d.j + 1) hclk
+  obtain ⟨hs0, hsle, hϖeq, hϖ, -⟩ := hS3.1 (d.j + 1) h2m le_rfl
+  have hϖ0 : 0 ≤ (familyReadout d.W d.P d.N1 d.k (d.j + 1) (Readout.stageSetup d.pd
+      d.j).inp.lamMax).varpi d.P d.N1 d.k (d.j + 1) := by
+    have h : (familyReadout d.W d.P d.N1 d.k (d.j + 1) (Readout.stageSetup d.pd
+        d.j).inp.lamMax).varpi d.P d.N1 d.k (d.j + 1) =
+        logGain d.P d.N1 d.k (d.j + 1) * (familyReadout d.W d.P d.N1 d.k (d.j + 1)
+        (Readout.stageSetup d.pd d.j).inp.lamMax).sTilt d.P d.N1 d.k (d.j + 1) := hϖeq
+    rw [h]
+    exact mul_nonneg hst.sched.logGain_pos.le (le_of_lt hs0)
+  have htin : (familyReadout d.W d.P d.N1 d.k (d.j + 1) (Readout.stageSetup d.pd
+      d.j).inp.lamMax).tIn (d.j + 1) ≤ (familyReadout d.W d.P d.N1 d.k (d.j + 1)
+      (Readout.stageSetup d.pd d.j).inp.lamMax).tOne (d.j + 1) := by
+    rw [hF.tIn_eq, hF.tOne_eq]; exact hF.tIn_le_tOne
+  have hlo : Readout.tIn (protocolData d.W.CS d.P d.N1 d.k) d.j ≤ (familyReadout d.W d.P d.N1
+      d.k (d.j + 1) (Readout.stageSetup d.pd d.j).inp.lamMax).tOne (d.j + 1) := by
+    rw [hF.tOne_eq]; exact hF.tIn_le_tOne
+  exact SteerReductionVorticity.of_instance d.W d.L d.P d.eps d.epsS d.N1 d.k (by omega)
+    (Readout.stageSetup d.pd d.j).inp.lamMax ((Readout.stageSetup d.pd d.j).tb d.pd.pr d.pd.th)
+    hCφ hCϑ hcLam hH2 hη hη₂ hη1 hη₂0 hkK0 hkA0 hkE0 hst.hsmall.epss_le_half hst.hsmall.halfKappa
+    hst.hsmall.epsA_one hst.hDom.kRed_dom_c2 hst.hDom.kRed_dom_c3 hst.hDom.kRed_dom_d3
+    hst.hDom.kRed_dom_d2 hs0 hsle hϖ0 hϖ hF.sol htin hF.Gam_pos hF.Lam_pos
+
 /-- The sign at `λ_max` from recovered growth, blend and steer runs for every kick. -/
 theorem ofItems (d : LeafData) (hst : GenStanding d)
     (hG : ∀ t ∈ Icc (Readout.stageSetup d.pd d.j).tin ((Readout.stageSetup d.pd d.j).ta d.pd.pr
@@ -269,18 +318,9 @@ theorem ofItems (d : LeafData) (hst : GenStanding d)
   have hs := SignsClosedTerm.signs_body hst.hW hst.hL hst.hDom hst.hP hst.hsmall hst.hεs
       hst.hschedF hF
     hhyp hb13
-    (by
-      have h1 := hst.hDom.kRed_dom_c2
-      have h2 := hst.hsmall.kRed_eighth
-      have h3 := hst.hL.kEpsA_pos
-      have h4 := hst.hL.kKappa_pos
-      have h5 := hst.hεs
-      nlinarith)
-    (by
-      have h1 := hst.hDom.kRed_dom_d4
-      have h2 := hst.hsmall.kRed_eighth
-      have h5 := hst.hεs
-      nlinarith)
+    (by nlinarith [hst.hDom.kRed_dom_c2, hst.hsmall.kRed_eighth, hst.hL.kEpsA_pos,
+      hst.hL.kKappa_pos, hst.hεs])
+    (by nlinarith [hst.hDom.kRed_dom_d4, hst.hsmall.kRed_eighth, hst.hεs])
   have hneg : ∀ t ∈ Icc (Readout.tOne (protocolData d.W.CS d.P d.N1 d.k) d.j)
       ((Readout.stageSetup d.pd d.j).tb d.pd.pr d.pd.th), (familyReadout d.W d.P d.N1 d.k (d.j +
         1) (Readout.stageSetup d.pd d.j).inp.lamMax).Theta (d.j + 1) t < 0 := by
@@ -314,45 +354,7 @@ theorem ofItems (d : LeafData) (hst : GenStanding d)
       exact hF.hasDerivAt_Theta_top ht
     · rw [hF.tOne_eq]
       exact hF.continuousOn_Theta_top
-  have h2 : StageAnalysis.SteerReductionVorticity d.W d.L d.P d.eps d.epsS d.N1 d.k
-      (familyReadout d.W d.P d.N1 d.k
-      (d.j + 1) (Readout.stageSetup d.pd d.j).inp.lamMax) (d.j + 1) (Readout.stageSetup d.pd
-        d.j).inp.lamMax
-      ((Readout.stageSetup d.pd d.j).tb d.pd.pr d.pd.th) := by
-    obtain ⟨hCφ, hCϑ, hcLam, hH2, hη, hη₂, hη1, hη₂0, hkK0, hkA0, hkE0⟩ :=
-      SteerReductionVorticity.letters d.W d.L d.P hst.hW hst.hL hst.hP hst.hPW
-    obtain ⟨-, h2m, hH, -⟩ := id hhyp
-    have hHH := hH.1
-    have hσS : (familyReadout d.W d.P d.N1 d.k (d.j + 1) (Readout.stageSetup d.pd
-        d.j).inp.lamMax).sigma = d.S.sigma := rfl
-    have hclk : SchedClockLaw d.W d.P d.N1 d.S.sigma d.j := by
-      refine ⟨?_, fun j' hj1 hjn ↦ ⟨?_, ?_, ?_⟩⟩
-      · rw [← hσS]; exact hHH.sigma_zero
-      · rw [← hσS]; exact hHH.sigma_pos j' (by omega)
-      · have := (hHH.clock_all j' hj1 (by omega)).1; rw [← hσS]; exact this
-      · have := (hHH.clock_all j' hj1 (by omega)).2; rw [← hσS]; exact this
-    obtain ⟨-, -, hS3, -⟩ := hst.hschedF (d.j + 1) hclk
-    obtain ⟨hs0, hsle, hϖeq, hϖ, -⟩ := hS3.1 (d.j + 1) h2m le_rfl
-    have hϖ0 : 0 ≤ (familyReadout d.W d.P d.N1 d.k (d.j + 1) (Readout.stageSetup d.pd
-        d.j).inp.lamMax).varpi d.P d.N1 d.k (d.j + 1) := by
-      have h : (familyReadout d.W d.P d.N1 d.k (d.j + 1) (Readout.stageSetup d.pd
-          d.j).inp.lamMax).varpi d.P d.N1 d.k (d.j + 1) =
-          logGain d.P d.N1 d.k (d.j + 1) * (familyReadout d.W d.P d.N1 d.k (d.j + 1)
-          (Readout.stageSetup d.pd d.j).inp.lamMax).sTilt d.P d.N1 d.k (d.j + 1) := hϖeq
-      rw [h]
-      exact mul_nonneg hst.sched.logGain_pos.le (le_of_lt hs0)
-    have htin : (familyReadout d.W d.P d.N1 d.k (d.j + 1) (Readout.stageSetup d.pd
-        d.j).inp.lamMax).tIn (d.j + 1) ≤ (familyReadout d.W d.P d.N1 d.k (d.j + 1)
-        (Readout.stageSetup d.pd d.j).inp.lamMax).tOne (d.j + 1) := by
-      rw [hF.tIn_eq, hF.tOne_eq]; exact hF.tIn_le_tOne
-    have hlo : Readout.tIn (protocolData d.W.CS d.P d.N1 d.k) d.j ≤ (familyReadout d.W d.P d.N1
-        d.k (d.j + 1) (Readout.stageSetup d.pd d.j).inp.lamMax).tOne (d.j + 1) := by
-      rw [hF.tOne_eq]; exact hF.tIn_le_tOne
-    exact SteerReductionVorticity.of_instance d.W d.L d.P d.eps d.epsS d.N1 d.k (by omega)
-      (Readout.stageSetup d.pd d.j).inp.lamMax ((Readout.stageSetup d.pd d.j).tb d.pd.pr d.pd.th)
-      hCφ hCϑ hcLam hH2 hη hη₂ hη1 hη₂0 hkK0 hkA0 hkE0 hst.hsmall.epss_le_half hst.hsmall.halfKappa
-      hst.hsmall.epsA_one hst.hDom.kRed_dom_c2 hst.hDom.kRed_dom_c3 hst.hDom.kRed_dom_d3
-      hst.hDom.kRed_dom_d2 hs0 hsle hϖ0 hϖ hF.sol htin hF.Gam_pos hF.Lam_pos
+  have h2 := steerReductionVorticity_at_max d hst hF hhyp
   have hold : ∀ t ∈ Icc ((familyReadout d.W d.P d.N1 d.k (d.j + 1) (Readout.stageSetup d.pd
       d.j).inp.lamMax).tIn (d.j + 1)) ((Readout.stageSetup d.pd d.j).tb d.pd.pr d.pd.th),
       |∑ i ∈ Finset.range (d.j + 1 - 1), (familyReadout d.W d.P d.N1 d.k (d.j + 1)

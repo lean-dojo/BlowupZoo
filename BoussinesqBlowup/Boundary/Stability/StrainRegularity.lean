@@ -362,6 +362,64 @@ theorem continuous_rescaledEtaTendency {η ξ ψ : ℝ^2 → ℝ} (hη : ContDif
   exact (((continuous_const.add h01).mul hη.continuous).sub (h00.mul hξ)).sub
     ((hη.continuous_fderiv one_ne_zero).clm_apply ((continuous_const_smul cl).add hu))
 
+/-- The bound of `G₁ = N - H - c ω₁ - η₁` near the origin, from linear bounds on each term. -/
+private theorem abs_strainForcing0_near_le {N H w η c CN C₂ K₁ Rp r : ℝ}
+    (hN : |N| ≤ CN * r) (hH : |H| ≤ C₂ * r) (hw : |w| ≤ K₁ * r) (hη : |η| ≤ K₁ * r)
+    (hK₁ : 0 ≤ K₁) (hNC : 0 ≤ CN + C₂) (hRp : 1 ≤ Rp) (hr : 0 ≤ r) :
+    |N - H - c * w - η| ≤ ((CN + C₂) * Rp + (2 * |c| + 1) * K₁) * r := by
+  have hcK : (|c| + 1) * K₁ ≤ (2 * |c| + 1) * K₁ := by
+    gcongr; linarith [abs_nonneg c]
+  have hNK : (CN + C₂) ≤ (CN + C₂) * Rp := le_mul_of_one_le_right hNC hRp
+  calc |N - H - c * w - η| ≤ |N| + |H| + |c| * |w| + |η| := by
+        refine (abs_sub _ _).trans (add_le_add ((abs_sub _ _).trans
+          (add_le_add (abs_sub _ _) (le_of_eq (abs_mul _ _)))) le_rfl)
+    _ ≤ CN * r + C₂ * r + |c| * (K₁ * r) + K₁ * r := by gcongr
+    _ = (CN + C₂) * r + (|c| + 1) * K₁ * r := by ring
+    _ ≤ (CN + C₂) * Rp * r + (2 * |c| + 1) * K₁ * r := by gcongr
+    _ = _ := by ring
+
+/-- The bound of `G₁ = (N - H) - c ω₁ - η₁` away from the origin, from power bounds. -/
+private theorem abs_strainForcing0_far_le {N H w η c A K₁ s : ℝ}
+    (hNH : |N - H| ≤ A * s) (hw : |w| ≤ K₁ * s) (hη : |η| ≤ K₁ * s)
+    (hK₁ : 0 ≤ K₁) (hs : 0 ≤ s) :
+    |N - H - c * w - η| ≤ (A + (2 * |c| + 1) * K₁) * s := by
+  have hcK : (|c| + 1) * K₁ ≤ (2 * |c| + 1) * K₁ := by
+    gcongr; linarith [abs_nonneg c]
+  calc |N - H - c * w - η| ≤ |N - H| + |c| * |w| + |η| := by
+        refine (abs_sub _ _).trans (add_le_add ((abs_sub _ _).trans
+          (add_le_add le_rfl (le_of_eq (abs_mul _ _)))) le_rfl)
+    _ ≤ A * s + |c| * (K₁ * s) + K₁ * s := by gcongr
+    _ = A * s + (|c| + 1) * K₁ * s := by ring
+    _ ≤ A * s + (2 * |c| + 1) * K₁ * s := by gcongr
+    _ = _ := by ring
+
+/-- The bound of `G₂ = N - H - 2 c η₁` near the origin, from linear bounds on each term. -/
+private theorem abs_strainForcing1_near_le {N H η c CN C₂ K₁ Rp r : ℝ}
+    (hN : |N| ≤ CN * r) (hH : |H| ≤ C₂ * r) (hη : |η| ≤ K₁ * r)
+    (hK₁ : 0 ≤ K₁) (hNC : 0 ≤ CN + C₂) (hRp : 1 ≤ Rp) (hr : 0 ≤ r) :
+    |N - H - 2 * c * η| ≤ ((CN + C₂) * Rp + (2 * |c| + 1) * K₁) * r := by
+  have hcK : 2 * |c| * K₁ ≤ (2 * |c| + 1) * K₁ := by gcongr; linarith
+  calc |N - H - 2 * c * η| ≤ |N| + |H| + 2 * |c| * |η| := by
+        refine (abs_sub _ _).trans (add_le_add (abs_sub _ _) (le_of_eq ?_))
+        rw [abs_mul, abs_mul, abs_two]
+    _ ≤ CN * r + C₂ * r + 2 * |c| * (K₁ * r) := by gcongr
+    _ = (CN + C₂) * r + 2 * |c| * K₁ * r := by ring
+    _ ≤ (CN + C₂) * Rp * r + (2 * |c| + 1) * K₁ * r := by
+        gcongr
+        · exact le_mul_of_one_le_right hNC hRp
+    _ = _ := by ring
+
+/-- The bound of `G₂ = (N - H) - 2 c η₁` away from the origin, from power bounds. -/
+private theorem abs_strainForcing1_far_le {N H η c A K₁ s : ℝ}
+    (hNH : |N - H| ≤ A * s) (hη : |η| ≤ K₁ * s) (hK₁ : 0 ≤ K₁) (hs : 0 ≤ s) :
+    |N - H - 2 * c * η| ≤ (A + (2 * |c| + 1) * K₁) * s := by
+  calc |N - H - 2 * c * η| ≤ |N - H| + 2 * |c| * |η| := by
+        refine (abs_sub _ _).trans (add_le_add le_rfl (le_of_eq ?_))
+        rw [abs_mul, abs_mul, abs_two]
+    _ ≤ A * s + 2 * |c| * (K₁ * s) := by gcongr
+    _ ≤ A * s + (2 * |c| + 1) * K₁ * s := by nlinarith [abs_nonneg c]
+    _ = _ := by ring
+
 section History
 
 variable {P : FrozenProfile} {D : FiniteRankData} {B : Budgets D} {k : ℕ} {α : ℝ≥0}
@@ -707,46 +765,17 @@ theorem exists_strainForcing_le {t : ℝ} (ht : t ∈ Icc 0 S.horizon) :
       exact (((hNc0.continuousOn.sub (hH₂c 0).continuous.continuousOn).sub
         (continuousOn_const.mul (hW₁c 0))).sub (hW₁c 1))
     · rw [hG y hy]
-      have hω₁ : |(S.remainder t).omega y| ≤ K₁ * ‖y‖ := ((hK₁ 0).1 y hy hy1).1
-      have hη₁ : |(S.remainder t).eta y| ≤ K₁ * ‖y‖ := ((hK₁ 1).1 y hy hy1).1
-      have hNb := (hN y hy).1
-      have hHb := hC₂ 0 y (hy1.le.trans hR₁)
-      have hcK : (|c| + 1) * K₁ ≤ (2 * |c| + 1) * K₁ := by
-        gcongr; linarith [abs_nonneg c]
-      have hNK : (CN + C₂m) ≤ (CN + C₂m) * R₁ ^ (1 + β) :=
-        le_mul_of_one_le_right (by positivity) hRpow
-      calc |rescaledVorticityTendency P.spatialRate (P.vorticityRate + cs) ω (∂[0] θ) ψs y -
-            H₂ 0 y - c * (S.remainder t).omega y - (S.remainder t).eta y| ≤
-            |rescaledVorticityTendency P.spatialRate (P.vorticityRate + cs) ω (∂[0] θ) ψs y| +
-              |H₂ 0 y| + |c| * |(S.remainder t).omega y| + |(S.remainder t).eta y| := by
-            refine (abs_sub _ _).trans (add_le_add ((abs_sub _ _).trans
-              (add_le_add (abs_sub _ _) (le_of_eq (abs_mul _ _)))) le_rfl)
-        _ ≤ CN * ‖y‖ + C₂m * ‖y‖ + |c| * (K₁ * ‖y‖) + K₁ * ‖y‖ := by
-            gcongr
-            exact hHb.trans (mul_le_mul_of_nonneg_right (hC₂m 0 (Or.inl rfl)) (norm_nonneg _))
-        _ = (CN + C₂m) * ‖y‖ + (|c| + 1) * K₁ * ‖y‖ := by ring
-        _ ≤ (CN + C₂m) * R₁ ^ (1 + β) * ‖y‖ + (2 * |c| + 1) * K₁ * ‖y‖ := by gcongr
-        _ = K * ‖y‖ := by ring
+      have hHb := (hC₂ 0 y (hy1.le.trans hR₁)).trans
+        (mul_le_mul_of_nonneg_right (hC₂m 0 (Or.inl rfl)) (norm_nonneg _))
+      exact abs_strainForcing0_near_le (hN y hy).1 hHb ((hK₁ 0).1 y hy hy1).1
+        ((hK₁ 1).1 y hy hy1).1 hK₁0 (by positivity) hRpow (norm_nonneg _)
     · rw [hG y hy]
       have hω₁ : |(S.remainder t).omega y| ≤ K₁ * ‖y‖ ^ (-β) := by
         rw [e]; exact ((hK₁ 0).2 y hy hy1).1
       have hη₁ : |(S.remainder t).eta y| ≤ K₁ * ‖y‖ ^ (-β) := by
         rw [e]; exact ((hK₁ 1).2 y hy hy1).1
       have hNH := hfarN y hy hy1 _ 0 (Or.inl rfl) (hN y hy).1 fun h ↦ (hN y hy).2.2 h |>.1
-      have hcK : (|c| + 1) * K₁ ≤ (2 * |c| + 1) * K₁ := by
-        gcongr; linarith [abs_nonneg c]
-      calc |rescaledVorticityTendency P.spatialRate (P.vorticityRate + cs) ω (∂[0] θ) ψs y -
-            H₂ 0 y - c * (S.remainder t).omega y - (S.remainder t).eta y| ≤
-            |rescaledVorticityTendency P.spatialRate (P.vorticityRate + cs) ω (∂[0] θ) ψs y -
-              H₂ 0 y| + |c| * |(S.remainder t).omega y| + |(S.remainder t).eta y| := by
-            refine (abs_sub _ _).trans (add_le_add ((abs_sub _ _).trans
-              (add_le_add le_rfl (le_of_eq (abs_mul _ _)))) le_rfl)
-        _ ≤ (CN + C₂m) * R₁ ^ (1 + β) * ‖y‖ ^ (-β) + |c| * (K₁ * ‖y‖ ^ (-β)) +
-              K₁ * ‖y‖ ^ (-β) := by gcongr
-        _ = (CN + C₂m) * R₁ ^ (1 + β) * ‖y‖ ^ (-β) + (|c| + 1) * K₁ * ‖y‖ ^ (-β) := by ring
-        _ ≤ (CN + C₂m) * R₁ ^ (1 + β) * ‖y‖ ^ (-β) + (2 * |c| + 1) * K₁ * ‖y‖ ^ (-β) := by
-            gcongr
-        _ = K * ‖y‖ ^ (-β) := by ring
+      exact abs_strainForcing0_far_le hNH hω₁ hη₁ hK₁0 (Real.rpow_nonneg (norm_nonneg _) _)
   have hj1 : ContinuousOn (P.strainForcing D.approx (S.remainder t) (S.perturbation t)
         (S.finiteRankPart t) (S.residual t) (S.remainderStream t) (S.stream t) 1) quadrant ∧
       (∀ y ∈ quadrant, ‖y‖ < 1 → |P.strainForcing D.approx (S.remainder t) (S.perturbation t)
@@ -766,39 +795,15 @@ theorem exists_strainForcing_le {t : ℝ} (ht : t ∈ Icc 0 S.horizon) :
       exact ((hNc1.continuousOn.sub (hH₂c 1).continuous.continuousOn).sub
         (continuousOn_const.mul (hW₁c 1)))
     · rw [hG y hy]
-      have hη₁ : |(S.remainder t).eta y| ≤ K₁ * ‖y‖ := ((hK₁ 1).1 y hy hy1).1
-      have hNb := (hN y hy).2.1
-      have hHb := hC₂ 1 y (hy1.le.trans hR₁)
-      have hcK : 2 * |c| * K₁ ≤ (2 * |c| + 1) * K₁ := by gcongr; linarith
-      calc |rescaledEtaTendency P.spatialRate (P.temperatureRate + 2 * cs) (∂[0] θ) (∂[1] θ)
-              ψs y - H₂ 1 y - 2 * c * (S.remainder t).eta y| ≤
-            |rescaledEtaTendency P.spatialRate (P.temperatureRate + 2 * cs) (∂[0] θ) (∂[1] θ)
-              ψs y| + |H₂ 1 y| + 2 * |c| * |(S.remainder t).eta y| := by
-            refine (abs_sub _ _).trans (add_le_add (abs_sub _ _) (le_of_eq ?_))
-            rw [abs_mul, abs_mul, abs_two]
-        _ ≤ CN * ‖y‖ + C₂m * ‖y‖ + 2 * |c| * (K₁ * ‖y‖) := by
-            gcongr
-            exact hHb.trans (mul_le_mul_of_nonneg_right (hC₂m 1 (Or.inr rfl)) (norm_nonneg _))
-        _ = (CN + C₂m) * ‖y‖ + 2 * |c| * K₁ * ‖y‖ := by ring
-        _ ≤ (CN + C₂m) * R₁ ^ (1 + β) * ‖y‖ + (2 * |c| + 1) * K₁ * ‖y‖ := by
-            gcongr
-            · exact le_mul_of_one_le_right (by positivity) hRpow
-        _ = K * ‖y‖ := by ring
+      have hHb := (hC₂ 1 y (hy1.le.trans hR₁)).trans
+        (mul_le_mul_of_nonneg_right (hC₂m 1 (Or.inr rfl)) (norm_nonneg _))
+      exact abs_strainForcing1_near_le (hN y hy).2.1 hHb ((hK₁ 1).1 y hy hy1).1 hK₁0
+        (by positivity) hRpow (norm_nonneg _)
     · rw [hG y hy]
       have hη₁ : |(S.remainder t).eta y| ≤ K₁ * ‖y‖ ^ (-β) := by
         rw [e]; exact ((hK₁ 1).2 y hy hy1).1
       have hNH := hfarN y hy hy1 _ 1 (Or.inr rfl) (hN y hy).2.1 fun h ↦ (hN y hy).2.2 h |>.2
-      calc |rescaledEtaTendency P.spatialRate (P.temperatureRate + 2 * cs) (∂[0] θ) (∂[1] θ)
-              ψs y - H₂ 1 y - 2 * c * (S.remainder t).eta y| ≤
-            |rescaledEtaTendency P.spatialRate (P.temperatureRate + 2 * cs) (∂[0] θ) (∂[1] θ)
-              ψs y - H₂ 1 y| + 2 * |c| * |(S.remainder t).eta y| := by
-            refine (abs_sub _ _).trans (add_le_add le_rfl (le_of_eq ?_))
-            rw [abs_mul, abs_mul, abs_two]
-        _ ≤ (CN + C₂m) * R₁ ^ (1 + β) * ‖y‖ ^ (-β) + 2 * |c| * (K₁ * ‖y‖ ^ (-β)) := by gcongr
-        _ ≤ (CN + C₂m) * R₁ ^ (1 + β) * ‖y‖ ^ (-β) + (2 * |c| + 1) * K₁ * ‖y‖ ^ (-β) := by
-            have : 0 ≤ ‖y‖ ^ (-β) := Real.rpow_nonneg (norm_nonneg _) _
-            nlinarith [abs_nonneg c]
-        _ = K * ‖y‖ ^ (-β) := by ring
+      exact abs_strainForcing1_far_le hNH hη₁ hK₁0 (Real.rpow_nonneg (norm_nonneg _) _)
   simp only [e] at hj0 hj1
   refine ⟨K, hK0, fun j ↦ ?_⟩
   fin_cases j

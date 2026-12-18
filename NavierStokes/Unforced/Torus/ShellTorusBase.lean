@@ -504,7 +504,7 @@ theorem pairing_transplant (μ b : ℝ) (hμ : IsShellScale μ b) (A : Freq.L2R)
     rw [← eLpNorm_congr_ae hae, ← smul_eq_mul, ← hAL]
     exact eLpNorm_mono_measure _ Measure.restrict_le_self
   have hmem : MemLp (fun x => (A : Space → Space) (simCoord μ x)) (3 / 2) (volume.restrict cell) :=
-    memLp_iff.2 (hle.trans_lt (ENNReal.mul_lt_top ENNReal.ofReal_lt_top hAfin.lt_top))
+    (memLp_iff_eLpNorm_of_ne_zero (by norm_num)).2 (hle.trans_lt (ENNReal.mul_lt_top ENNReal.ofReal_lt_top hAfin.lt_top))
   refine ⟨memLp_one_iff_integrable.mp (hmem.mono_exponent one_le_three_halves_ennreal), ?_⟩
   have hb := eLpNorm_le_eLpNorm_mul_eLpNorm (p := 3 / 2) (q := 3) (r := 1)
     (fun u v : Space => inner ℝ u v) 1 continuous_inner hmem.aestronglyMeasurable hG.aestronglyMeasurable

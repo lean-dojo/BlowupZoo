@@ -106,7 +106,7 @@ theorem differentiate (hc : NonzeroSupported K c) (hK : IsClosed K)
     filter_upwards [hK.isOpen_compl.mem_nhds hx] with y hy
     exact hc j hj y hy
   simp only [differentiate_apply, derivativeCoefficient, along, he.fderiv_eq,
-    fderiv_fun_const, Pi.zero_apply, _root_.zero_apply, hc j hj x hx, mul_zero, add_zero]
+    fderiv_fun_const, _root_.zero_apply, hc j hj x hx, mul_zero, add_zero]
 
 omit [NormedAddCommGroup D] [NormedSpace ℝ D] in
 /-- Angular differentiation keeps the support. -/
@@ -298,7 +298,7 @@ theorem residualSource_zero_germ_on
         realCoefficients (G n i) j x - realCoefficients (A n i) j x := by
       change nonconstant (realCoefficients (_ - _ - _)) j x = _
       simp only [HarmonicResidual.nonconstant, AddMonoidAlgebra.coeff_erase, Finsupp.erase_ne hj,
-        HarmonicResidual.realCoefficients_sub, AddMonoidAlgebra.coeff_sub, Finsupp.sub_apply,
+        HarmonicResidual.realCoefficients_sub, AddMonoidAlgebra.coeff_sub, _root_.sub_apply,
         Pi.sub_apply]
       rfl
     rw [Pi.zero_apply, hsrc, (hs.gaussian n i).enlarge j hj x hnot,

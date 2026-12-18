@@ -22,6 +22,7 @@ import Mathlib.Algebra.Order.Floor.Semifield
 import Mathlib.Algebra.Order.Interval.Basic
 import Mathlib.Algebra.Order.Ring.Star
 import Mathlib.Algebra.Order.Star.Real
+import Mathlib.Analysis.Calculus.TangentCone.Prod
 import Mathlib.Analysis.Complex.UpperHalfPlane.Basic
 import Mathlib.Analysis.SpecialFunctions.Bernstein
 import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
@@ -545,10 +546,10 @@ private theorem jetNorm_sub_taylorTruncVec_one_le (U : R2 → R2) (n : ℕ) (P :
   unfold Analysis.jetNorm
   have : Nonempty (Fin 2 × Analysis.Idx n) := ⟨(0, ⟨(0, 0), by simp⟩)⟩
   refine ciSup_le fun mij ↦ ?_
-  rw [vjet_sub_taylorTruncVec_one U n hU _ _ _ mij.2.2]
+  rw [vjet_sub_taylorTruncVec_one U n hU _ _ _ mij.2.property]
   split_ifs with h1
   · simpa using hP
-  · exact hg _ _ _ (by omega) mij.2.2
+  · exact hg _ _ _ (by omega) mij.2.property
 
 /-- The degree `i` homogeneous Taylor part of a component of `U - jet₁ U` is zero for `i ≤ 1` and
 equals that of `U` for `i ≥ 2`. -/
@@ -827,24 +828,24 @@ private theorem exists_coeff_and_conjJet_coeff_le : ∃ C : ℕ → ℝ, ∀ (k 
   · have hid := Analysis.eq_jet_conjJet_comp_inv l G Φ s (hdet s hs).ne'
     have he := hCe l l (Analysis.conjJet l G Φ s) (Φ s)⁻¹ M (fun i j ↦ (hMM s hs i j).2) hM0 i j hl
     rw [← hid] at he
-    have hS0 : 0 ≤ ⨆ ij' : Analysis.Idx (i + j), (if (ij'.1.1 : ℕ) + (ij'.1.2 : ℕ) = i + j
-        then |(Analysis.conjJet l G Φ s).coeff ij'.1.1 ij'.1.2| else 0) :=
+    have hS0 : 0 ≤ ⨆ ij' : Analysis.Idx (i + j), (if (ij'.val.1 : ℕ) + (ij'.val.2 : ℕ) = i + j
+        then |(Analysis.conjJet l G Φ s).coeff ij'.val.1 ij'.val.2| else 0) :=
       Real.iSup_nonneg fun ij' ↦ by positivity
-    have hS : (⨆ ij' : Analysis.Idx (i + j), (if (ij'.1.1 : ℕ) + (ij'.1.2 : ℕ) = i + j
-        then |(Analysis.conjJet l G Φ s).coeff ij'.1.1 ij'.1.2| else 0)) ≤
+    have hS : (⨆ ij' : Analysis.Idx (i + j), (if (ij'.val.1 : ℕ) + (ij'.val.2 : ℕ) = i + j
+        then |(Analysis.conjJet l G Φ s).coeff ij'.val.1 ij'.val.2| else 0)) ≤
           Cd (i + j) * M ^ (2 * (i +
           j - 1)) * (1 + |T - s|) ^ (i + j - 1) * max 1 U ^ (i + j - 1) := by
       have : Nonempty (Analysis.Idx (i + j)) := ⟨⟨(0, 0), by simp⟩⟩
       refine ciSup_le fun ij' ↦ ?_
       split_ifs with h
-      · have := hf ij'.1.1 ij'.1.2 (by omega) (by omega)
+      · have := hf ij'.val.1 ij'.val.2 (by omega) (by omega)
         rw [h] at this
         exact this
       · exact hCdY
     calc |(G s).coeff i j| ≤ _ := he
       _ ≤ |Ce (i + j)| * M ^ (i + j) * ⨆ ij' : Analysis.Idx (i + j),
-          (if (ij'.1.1 : ℕ) + (ij'.1.2 : ℕ) = i + j
-          then |(Analysis.conjJet l G Φ s).coeff ij'.1.1 ij'.1.2| else 0) :=
+          (if (ij'.val.1 : ℕ) + (ij'.val.2 : ℕ) = i + j
+          then |(Analysis.conjJet l G Φ s).coeff ij'.val.1 ij'.val.2| else 0) :=
           mul_le_mul_of_nonneg_right
             (mul_le_mul_of_nonneg_right (le_abs_self _) (pow_nonneg hM0 _)) hS0
       _ ≤ |Ce (i + j)| * M ^ (i + j) *
@@ -921,29 +922,30 @@ theorem hnorm_le_of_abs_coeff_le {M : ℕ} (H : Analysis.Poly M) (Bd : ℝ) (hBd
   have hx1 : |x 1| ≤ 1 := (Real.norm_eq_abs _ ▸ PiLp.norm_apply_le x 1).trans hxn
   unfold Analysis.Poly.eval
   refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
-  have hterm : ∀ ij : Analysis.Idx M, |H ij * (x 0) ^ (ij.1.1 : ℕ) * (x 1) ^ (ij.1.2 : ℕ) /
-      ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))| ≤ Bd := by
+  have hterm : ∀ ij : Analysis.Idx M, |H ij * (x 0) ^ (ij.val.1 : ℕ) * (x 1) ^ (ij.val.2 : ℕ) /
+      ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ))| ≤ Bd := by
     intro ij
-    have hf : (1 : ℝ) ≤ (Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ) := by
-      have h1 : (1 : ℝ) ≤ Nat.factorial ij.1.1 := by exact_mod_cast Nat.factorial_pos _
-      have h2 : (1 : ℝ) ≤ Nat.factorial ij.1.2 := by exact_mod_cast Nat.factorial_pos _
+    have hf : (1 : ℝ) ≤ (Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ) := by
+      have h1 : (1 : ℝ) ≤ Nat.factorial ij.val.1 := by exact_mod_cast Nat.factorial_pos _
+      have h2 : (1 : ℝ) ≤ Nat.factorial ij.val.2 := by exact_mod_cast Nat.factorial_pos _
       nlinarith
-    have hfpos : (0 : ℝ) < (Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ) := by linarith
+    have hfpos : (0 : ℝ) < (Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ) := by
+      linarith
     rw [abs_div, abs_of_pos hfpos, div_le_iff₀ hfpos, abs_mul, abs_mul, abs_pow, abs_pow]
-    have ha : |x 0| ^ (ij.1.1 : ℕ) ≤ 1 := pow_le_one₀ (abs_nonneg _) hx0
-    have hb : |x 1| ^ (ij.1.2 : ℕ) ≤ 1 := pow_le_one₀ (abs_nonneg _) hx1
-    calc |H ij| * |x 0| ^ (ij.1.1 : ℕ) * |x 1| ^ (ij.1.2 : ℕ) ≤ Bd * 1 * 1 := by
+    have ha : |x 0| ^ (ij.val.1 : ℕ) ≤ 1 := pow_le_one₀ (abs_nonneg _) hx0
+    have hb : |x 1| ^ (ij.val.2 : ℕ) ≤ 1 := pow_le_one₀ (abs_nonneg _) hx1
+    calc |H ij| * |x 0| ^ (ij.val.1 : ℕ) * |x 1| ^ (ij.val.2 : ℕ) ≤ Bd * 1 * 1 := by
           gcongr
           exact hH ij
-      _ ≤ Bd * ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ)) := by nlinarith
+      _ ≤ Bd * ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ)) := by nlinarith
   have hcard : (Fintype.card (Analysis.Idx M) : ℝ) ≤ ((M : ℝ) + 1) ^ 2 := by
     have h1 : Fintype.card (Analysis.Idx M) ≤ (M + 1) ^ 2 := by
       calc Fintype.card (Analysis.Idx M) ≤ Fintype.card (Fin (M + 1) × Fin (M + 1)) :=
             Fintype.card_subtype_le _
         _ = (M + 1) ^ 2 := by simp [pow_two]
     exact_mod_cast h1
-  calc ∑ ij : Analysis.Idx M, |H ij * (x 0) ^ (ij.1.1 : ℕ) * (x 1) ^ (ij.1.2 : ℕ) /
-        ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))|
+  calc ∑ ij : Analysis.Idx M, |H ij * (x 0) ^ (ij.val.1 : ℕ) * (x 1) ^ (ij.val.2 : ℕ) /
+        ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ))|
       ≤ ∑ _ : Analysis.Idx M, Bd := Finset.sum_le_sum fun ij _ ↦ hterm ij
     _ = Fintype.card (Analysis.Idx M) * Bd := by simp
     _ ≤ ((M : ℝ) + 1) ^ 2 * Bd := by gcongr
@@ -962,16 +964,16 @@ transported phase `R.Xt t` is at most
 only on `M` and the degree. -/
 theorem exists_abs_Xt_coeff_le (M : ℕ) : ∃ Cg : ℕ → ℝ,
     ∀ (κ : ℝ) (B : Background) (R : RecipeKin κ M B) (γ P T : ℝ), KinBoundsHyp R γ P T →
-    ∀ t ∈ Icc B.tIn B.τ, ∀ ij : Analysis.Idx M, 1 ≤ (ij.1.1 : ℕ) + ij.1.2 →
-      |(R.Xt t) ij| ≤ Cg (ij.1.1 + ij.1.2) * γ ^ (3 * ((ij.1.1 : ℕ) + ij.1.2) - 2) *
-        (1 + |B.tIn - t|) ^ ((ij.1.1 : ℕ) + ij.1.2 - 1) * max 1 P ^
-          ((ij.1.1 : ℕ) + ij.1.2 - 1) := by
+    ∀ t ∈ Icc B.tIn B.τ, ∀ ij : Analysis.Idx M, 1 ≤ (ij.val.1 : ℕ) + ij.val.2 →
+      |(R.Xt t) ij| ≤ Cg (ij.val.1 + ij.val.2) * γ ^ (3 * ((ij.val.1 : ℕ) + ij.val.2) - 2) *
+        (1 + |B.tIn - t|) ^ ((ij.val.1 : ℕ) + ij.val.2 - 1) * max 1 P ^
+          ((ij.val.1 : ℕ) + ij.val.2 - 1) := by
   obtain ⟨Cg, hCg⟩ := exists_coeff_and_conjJet_coeff_le
   refine ⟨Cg, ?_⟩
   intro κ B R γ P T hL t ht ij h1
   have hB := hL.wf
   have hP1 := hL.one_le_P
-  have hM1 : 1 ≤ M := le_trans h1 ij.2
+  have hM1 : 1 ≤ M := le_trans h1 ij.property
   have hI : uIcc B.τ B.tIn = Icc B.tIn B.τ := Set.uIcc_of_ge hB.tIn_lt.le
   have ht' : t ∈ uIcc B.τ B.tIn := by rw [hI]; exact ht
   have hodd : Analysis.OddVelocity B.U (uIcc B.τ B.tIn) := by
@@ -1003,8 +1005,8 @@ theorem exists_abs_Xt_coeff_le (M : ℕ) : ∃ Cg : ℕ → ℝ,
   have hMM := abs_phi_matrix_le R γ P T hL
   have hmain := hCg M M hM1 B.U (fun s x ↦ B.U s x - Analysis.taylorTruncVec 1 (B.U s) x) B.τ B.tIn
     hodd hCk hcont hoddt hCkt hw P hU R.Xt hG B.seedDir hθ hdat _
-    (isFundamental_phi_matrix R hB) γ hMM t ht' ij.1.1 ij.1.2 h1 ij.2
-  have hc : (R.Xt t) ij = (R.Xt t).coeff ij.1.1 ij.1.2 := by
+    (isFundamental_phi_matrix R hB) γ hMM t ht' ij.val.1 ij.val.2 h1 ij.property
+  have hc : (R.Xt t) ij = (R.Xt t).coeff ij.val.1 ij.val.2 := by
     obtain ⟨⟨⟨i, hi⟩, ⟨j, hj⟩⟩, hij'⟩ := ij
     simp [Analysis.Poly.coeff, hij']
   rw [hc]
@@ -1066,12 +1068,12 @@ theorem abs_monom_le_norm_pow (a b : ℕ) (x : R2) : |Analysis.monom a b x| ≤ 
 2, with the coefficients divided by the factorials. -/
 theorem poly_eval_sub_taylorTrunc_one {M : ℕ} (G : Analysis.Poly M) (x : R2) :
     Analysis.Poly.eval G x - Analysis.taylorTrunc 1 (Analysis.Poly.eval G) x =
-      ∑ ij : Analysis.Idx M, (if (ij.1.1 : ℕ) + ij.1.2 ≤ 1 then 0 else
-        G ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))) *
-            Analysis.monom ij.1.1 ij.1.2 x := by
+      ∑ ij : Analysis.Idx M, (if (ij.val.1 : ℕ) + ij.val.2 ≤ 1 then 0 else
+        G ij / ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ))) *
+            Analysis.monom ij.val.1 ij.val.2 x := by
   have he : Analysis.Poly.eval G = fun y ↦ ∑ ij : Analysis.Idx M,
-      (G ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))) *
-        Analysis.monom ij.1.1 ij.1.2 y := by
+      (G ij / ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ))) *
+        Analysis.monom ij.val.1 ij.val.2 y := by
     funext y; unfold Analysis.Poly.eval Analysis.monom
     exact Finset.sum_congr rfl fun _ _ ↦ by ring
   rw [he, Analysis.LA8_aux1 1 _ _ (fun _ _ ↦ Analysis.const_mul_monom_contDiff _ _ _)]
@@ -1098,11 +1100,11 @@ theorem mixedPartial_sum_monom {ι : Type*} [Fintype ι] (c : ι → ℝ) (Pf Qf
 /-- Mixed partial derivatives of a finite sum of monomials, term by term. -/
 theorem mixedPartial_sum_monom_idx {M : ℕ} (c : Analysis.Idx M → ℝ) (p q : ℕ) (x : R2) :
     Analysis.mixedPartial p q (fun y ↦ ∑ ij : Analysis.Idx M,
-      c ij * Analysis.monom ij.1.1 ij.1.2 y) x =
+      c ij * Analysis.monom ij.val.1 ij.val.2 y) x =
       ∑ ij : Analysis.Idx M, c ij *
-        (((ij.1.1 : ℕ).descFactorial p : ℝ) * ((ij.1.2 : ℕ).descFactorial q : ℝ)) *
-        Analysis.monom (ij.1.1 - p) (ij.1.2 - q) x :=
-  mixedPartial_sum_monom c (fun ij ↦ ij.1.1) (fun ij ↦ ij.1.2) p q x
+        (((ij.val.1 : ℕ).descFactorial p : ℝ) * ((ij.val.2 : ℕ).descFactorial q : ℝ)) *
+        Analysis.monom (ij.val.1 - p) (ij.val.2 - q) x :=
+  mixedPartial_sum_monom c (fun ij ↦ ij.val.1) (fun ij ↦ ij.val.2) p q x
 
 /-- A falling factorial `i (i - 1) ⋯ (i - p + 1)` with `i ≤ M` and `p ≤ M + 2` is at most
 `(M + 1) ^ (M + 2)`. -/
@@ -1118,47 +1120,47 @@ theorem descFactorial_le_succ_pow (M : ℕ) (i p : ℕ) (hi : i ≤ M) (hp : p �
 radius `2 * ℓ'`. -/
 theorem abs_mixedPartial_high_part_le {M : ℕ} (G : Analysis.Poly M) (A ℓ' : ℝ) (hA : 0 ≤ A)
     (hℓ : 0 < ℓ') (hℓ1 : ℓ' ≤ 1)
-    (dmin : ℕ) (hG : ∀ ij : Analysis.Idx M, dmin ≤ (ij.1.1 : ℕ) + ij.1.2 → |G ij| ≤ A)
+    (dmin : ℕ) (hG : ∀ ij : Analysis.Idx M, dmin ≤ (ij.val.1 : ℕ) + ij.val.2 → |G ij| ≤ A)
     (p q : ℕ) (x : R2) (hx : ‖x‖ ≤ 2 * ℓ') :
     |Analysis.mixedPartial p q (fun y ↦ ∑ ij : Analysis.Idx M,
-        (if (ij.1.1 : ℕ) + ij.1.2 < dmin then 0 else
-        G ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))) *
-            Analysis.monom ij.1.1 ij.1.2 y) x| ≤
+        (if (ij.val.1 : ℕ) + ij.val.2 < dmin then 0 else
+        G ij / ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ))) *
+            Analysis.monom ij.val.1 ij.val.2 y) x| ≤
       ((M : ℝ) + 1) ^ 2 * (A * ((M : ℝ) + 1) ^ (M + 2) * ((M : ℝ) + 1) ^ (M + 2) * 2 ^ M) *
         ℓ' ^ (max (dmin - (p + q)) 0) := by
   rw [mixedPartial_sum_monom_idx]
   refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
   set K : ℝ := A * ((M : ℝ) + 1) ^ (M + 2) * ((M : ℝ) + 1) ^ (M + 2) * 2 ^ M with hK
-  have hterm : ∀ ij : Analysis.Idx M, |(if (ij.1.1 : ℕ) + ij.1.2 < dmin then 0 else
-      G ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))) *
-      (((ij.1.1 : ℕ).descFactorial p : ℝ) * ((ij.1.2 : ℕ).descFactorial q : ℝ)) *
-      Analysis.monom (ij.1.1 - p) (ij.1.2 - q) x| ≤ K * ℓ' ^ (max (dmin - (p + q)) 0) := by
+  have hterm : ∀ ij : Analysis.Idx M, |(if (ij.val.1 : ℕ) + ij.val.2 < dmin then 0 else
+      G ij / ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ))) *
+      (((ij.val.1 : ℕ).descFactorial p : ℝ) * ((ij.val.2 : ℕ).descFactorial q : ℝ)) *
+      Analysis.monom (ij.val.1 - p) (ij.val.2 - q) x| ≤ K * ℓ' ^ (max (dmin - (p + q)) 0) := by
     intro ij
     have hnn : 0 ≤ K * ℓ' ^ (max (dmin - (p + q)) 0) := by positivity
     split_ifs with h1
     · simpa using hnn
     push Not at h1
-    have hiM : (ij.1.1 : ℕ) ≤ M := by have := ij.2; omega
-    have hjM : (ij.1.2 : ℕ) ≤ M := by have := ij.2; omega
-    by_cases hp : p ≤ (ij.1.1 : ℕ)
+    have hiM : (ij.val.1 : ℕ) ≤ M := by have := ij.property; omega
+    have hjM : (ij.val.2 : ℕ) ≤ M := by have := ij.property; omega
+    by_cases hp : p ≤ (ij.val.1 : ℕ)
     swap
-    · rw [Nat.descFactorial_eq_zero_iff_lt.mpr (show (ij.1.1 : ℕ) < p by omega)]; simpa using hnn
-    by_cases hq : q ≤ (ij.1.2 : ℕ)
+    · rw [Nat.descFactorial_eq_zero_iff_lt.mpr (show (ij.val.1 : ℕ) < p by omega)]; simpa using hnn
+    by_cases hq : q ≤ (ij.val.2 : ℕ)
     swap
-    · rw [Nat.descFactorial_eq_zero_iff_lt.mpr (show (ij.1.2 : ℕ) < q by omega)]; simpa using hnn
-    have hfac : (1 : ℝ) ≤ (Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ) := by
-      have h1 : (1 : ℝ) ≤ Nat.factorial ij.1.1 := by exact_mod_cast Nat.factorial_pos _
-      have h2 : (1 : ℝ) ≤ Nat.factorial ij.1.2 := by exact_mod_cast Nat.factorial_pos _
+    · rw [Nat.descFactorial_eq_zero_iff_lt.mpr (show (ij.val.2 : ℕ) < q by omega)]; simpa using hnn
+    have hfac : (1 : ℝ) ≤ (Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ) := by
+      have h1 : (1 : ℝ) ≤ Nat.factorial ij.val.1 := by exact_mod_cast Nat.factorial_pos _
+      have h2 : (1 : ℝ) ≤ Nat.factorial ij.val.2 := by exact_mod_cast Nat.factorial_pos _
       nlinarith
-    have hc : |G ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))| ≤ A := by
+    have hc : |G ij / ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ))| ≤ A := by
       rw [abs_div, abs_of_pos (lt_of_lt_of_le zero_lt_one hfac)]
       exact (div_le_self (abs_nonneg _) hfac).trans (hG ij h1)
-    have hd1 := descFactorial_le_succ_pow M ij.1.1 p hiM (by omega)
-    have hd2 := descFactorial_le_succ_pow M ij.1.2 q hjM (by omega)
-    set d : ℕ := (ij.1.1 - p) + (ij.1.2 - q) with hd
+    have hd1 := descFactorial_le_succ_pow M ij.val.1 p hiM (by omega)
+    have hd2 := descFactorial_le_succ_pow M ij.val.2 q hjM (by omega)
+    set d : ℕ := (ij.val.1 - p) + (ij.val.2 - q) with hd
     have hdM : d ≤ M := by omega
     have hd3 : max (dmin - (p + q)) 0 ≤ d := by omega
-    have hmon : |Analysis.monom (ij.1.1 - p) (ij.1.2 - q) x| ≤
+    have hmon : |Analysis.monom (ij.val.1 - p) (ij.val.2 - q) x| ≤
         2 ^ M * ℓ' ^ (max (dmin - (p + q)) 0) := by
       refine (abs_monom_le_norm_pow _ _ x).trans ?_
       rw [← hd]
@@ -1168,9 +1170,10 @@ theorem abs_mixedPartial_high_part_le {M : ℕ} (G : Analysis.Poly M) (A ℓ' : 
             mul_le_mul (pow_le_pow_right₀ (by norm_num) hdM) (pow_le_pow_of_le_one hℓ.le hℓ1 hd3)
               (by positivity) (by positivity)
     rw [abs_mul, abs_mul, abs_mul, Nat.abs_cast, Nat.abs_cast]
-    calc |G ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))| *
-          ((((ij.1.1 : ℕ).descFactorial p : ℕ) : ℝ) * (((ij.1.2 : ℕ).descFactorial q : ℕ) : ℝ)) *
-          |Analysis.monom (ij.1.1 - p) (ij.1.2 - q) x|
+    calc |G ij / ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ))| *
+          ((((ij.val.1 : ℕ).descFactorial p : ℕ) : ℝ) *
+            (((ij.val.2 : ℕ).descFactorial q : ℕ) : ℝ)) *
+          |Analysis.monom (ij.val.1 - p) (ij.val.2 - q) x|
         ≤ A * (((M : ℝ) + 1) ^ (M + 2) * ((M : ℝ) + 1) ^ (M + 2)) *
           (2 ^ M * ℓ' ^ (max (dmin - (p + q)) 0)) := by gcongr
       _ = K * ℓ' ^ (max (dmin - (p + q)) 0) := by rw [hK]; ring
@@ -1180,10 +1183,10 @@ theorem abs_mixedPartial_high_part_le {M : ℕ} (G : Analysis.Poly M) (A ℓ' : 
             Fintype.card_subtype_le _
         _ = (M + 1) ^ 2 := by simp [pow_two]
     exact_mod_cast h1
-  calc ∑ ij : Analysis.Idx M, |(if (ij.1.1 : ℕ) + ij.1.2 < dmin then 0 else
-      G ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))) *
-      (((ij.1.1 : ℕ).descFactorial p : ℝ) * ((ij.1.2 : ℕ).descFactorial q : ℝ)) *
-      Analysis.monom (ij.1.1 - p) (ij.1.2 - q) x|
+  calc ∑ ij : Analysis.Idx M, |(if (ij.val.1 : ℕ) + ij.val.2 < dmin then 0 else
+      G ij / ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ))) *
+      (((ij.val.1 : ℕ).descFactorial p : ℝ) * ((ij.val.2 : ℕ).descFactorial q : ℝ)) *
+      Analysis.monom (ij.val.1 - p) (ij.val.2 - q) x|
       ≤ ∑ _ : Analysis.Idx M, K * ℓ' ^ (max (dmin - (p + q)) 0) :=
         Finset.sum_le_sum fun ij _ ↦ hterm ij
     _ = Fintype.card (Analysis.Idx M) * (K * ℓ' ^ (max (dmin - (p + q)) 0)) := by simp
@@ -1196,21 +1199,21 @@ part of degree at least 2 is bounded on the ball of radius `2ℓ'` by an explici
 smallness. -/
 theorem abs_mixedPartial_nonlin_part_le {M : ℕ} (G : Analysis.Poly M) (A ℓ' : ℝ) (hA : 0 ≤ A)
     (hℓ : 0 < ℓ') (hℓ1 : ℓ' ≤ 1)
-    (hG : ∀ ij : Analysis.Idx M, 1 ≤ (ij.1.1 : ℕ) + ij.1.2 → |G ij| ≤ A)
-    (hGe : ∀ ij : Analysis.Idx M, Even ((ij.1.1 : ℕ) + ij.1.2) → G ij = 0)
+    (hG : ∀ ij : Analysis.Idx M, 1 ≤ (ij.val.1 : ℕ) + ij.val.2 → |G ij| ≤ A)
+    (hGe : ∀ ij : Analysis.Idx M, Even ((ij.val.1 : ℕ) + ij.val.2) → G ij = 0)
     (p q : ℕ) (x : R2) (hx : ‖x‖ ≤ 2 * ℓ') :
     |Analysis.mixedPartial p q (fun y ↦ ∑ ij : Analysis.Idx M,
-        (if (ij.1.1 : ℕ) + ij.1.2 ≤ 1 then 0 else
-        G ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))) *
-            Analysis.monom ij.1.1 ij.1.2 y) x| ≤
+        (if (ij.val.1 : ℕ) + ij.val.2 ≤ 1 then 0 else
+        G ij / ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ))) *
+            Analysis.monom ij.val.1 ij.val.2 y) x| ≤
       ((M : ℝ) + 1) ^ 2 * (A * ((M : ℝ) + 1) ^ (M + 2) * ((M : ℝ) + 1) ^ (M + 2) * 2 ^ M) *
         ℓ' ^ (max (3 - (p + q)) 0) := by
-  have hfun : (fun y ↦ ∑ ij : Analysis.Idx M, (if (ij.1.1 : ℕ) + ij.1.2 ≤ 1 then 0 else
-      G ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))) *
-          Analysis.monom ij.1.1 ij.1.2 y) =
-      fun y ↦ ∑ ij : Analysis.Idx M, (if (ij.1.1 : ℕ) + ij.1.2 < 3 then 0 else
-        G ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))) *
-            Analysis.monom ij.1.1 ij.1.2 y := by
+  have hfun : (fun y ↦ ∑ ij : Analysis.Idx M, (if (ij.val.1 : ℕ) + ij.val.2 ≤ 1 then 0 else
+      G ij / ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ))) *
+          Analysis.monom ij.val.1 ij.val.2 y) =
+      fun y ↦ ∑ ij : Analysis.Idx M, (if (ij.val.1 : ℕ) + ij.val.2 < 3 then 0 else
+        G ij / ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ))) *
+            Analysis.monom ij.val.1 ij.val.2 y := by
     grind
   rw [hfun]
   exact abs_mixedPartial_high_part_le G A ℓ' hA hℓ hℓ1 3 (fun ij h ↦ hG ij (by omega)) p q x hx

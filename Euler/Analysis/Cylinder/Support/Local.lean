@@ -128,7 +128,7 @@ theorem slowCurlPath_supported (G : C(K, ℝ^3 →ᵇ ℝ^3 →L[ℝ] ℝ^3)) (h
     (hs : ∀ t, p t ∈ Supported P ℝ^3 S hS) (t : K) :
     Euler.CylinderSlowCurl.path P G p t ∈ Supported P ℝ^3 S hS := by
   change (∑ i : Fin 3, Euler.CylinderSlowCurl.term P G p i) t ∈ Supported P ℝ^3 S hS
-  rw [ContinuousMap.sum_apply]
+  rw [sum_apply]
   apply (Supported P ℝ^3 S hS).sum_mem
   intro i _
   exact Euler.LpOperatorField.full_mem (liftMeasure P) (spatialSet P S)

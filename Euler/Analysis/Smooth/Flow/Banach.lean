@@ -61,7 +61,7 @@ theorem velocity_lipschitz (t : Icc (0 : ℝ) T) :
 @[expose] def pathFamily : C(E, C(Icc (0 : ℝ) T, E)) :=
   (⟨fun p : E × Icc (0 : ℝ) T ↦ (flowData T hT A).forward p.2 p.1,
     (flowData T hT A).forward_joint_continuous.comp
-      ((continuous_subtype_val.comp continuous_snd).prodMk continuous_fst)⟩ :
+      ((continuous_subtypeVal.comp continuous_snd).prodMk continuous_fst)⟩ :
         C(E × Icc (0 : ℝ) T, E)).curry
 
 /-- The trajectory of `x` at time `t` is the forward flow. -/

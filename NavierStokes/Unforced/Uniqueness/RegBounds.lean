@@ -112,7 +112,7 @@ private theorem lintegral_sq_eq (g : Space → Coef) (hg : AEStronglyMeasurable 
 
 private theorem memLp_two_of_hsNormSq {f : Space → Coef} (hm : AEStronglyMeasurable f volume)
     (h : hsNormSq 0 f < ⊤) : MemLp f 2 volume := by
-  refine memLp_iff.2 ?_
+  refine (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).2 ?_
   rw [hsNormSq_zero_eq, lintegral_sq_eq _ hm] at h
   exact (ENNReal.pow_lt_top_iff.1 h).resolve_right two_ne_zero
 

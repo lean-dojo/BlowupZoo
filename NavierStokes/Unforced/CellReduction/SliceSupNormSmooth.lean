@@ -497,9 +497,9 @@ theorem smoothSupNormBound (u : Space → Space) (hu : ContDiff ℝ ∞ u) (h6 :
       ENNReal.mul_lt_top (ENNReal.mul_lt_top ENNReal.ofReal_lt_top hVt.lt_top) (hTt R).lt_top
     have hPw2 : MemLp (fun y => Real.sqrt (matSq (fderiv ℝ (fun z => cutoff R z • u z) y)))
         2 volume :=
-      memLp_iff.2 (lt_of_le_of_lt hA (ENNReal.add_lt_top.2 ⟨hPt.lt_top, hD⟩))
+      (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).2 (lt_of_le_of_lt hA (ENNReal.add_lt_top.2 ⟨hPt.lt_top, hD⟩))
     have hLw2 : MemLp (fun y => ‖sumSecondPartialsAt (fun z => cutoff R z • u z) y‖) 2 volume :=
-      memLp_iff.2 (lt_of_le_of_lt hB (ENNReal.add_lt_top.2
+      (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).2 (lt_of_le_of_lt hB (ENNReal.add_lt_top.2
         ⟨ENNReal.add_lt_top.2 ⟨hLt.lt_top, ENNReal.mul_lt_top ENNReal.ofReal_lt_top hPt.lt_top⟩,
           hD'⟩))
     have ePw : eLpNorm (fun y => Real.sqrt (matSq (fderiv ℝ (fun z => cutoff R z • u z) y)))

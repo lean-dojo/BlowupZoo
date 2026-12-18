@@ -146,7 +146,7 @@ theorem l1_bound (A : Freq.L2R) (b' : ℝ)
     exact e2
   have hlt : eLpNorm (⇑A) 1 volume < ⊤ :=
     key.trans_lt (ENNReal.mul_lt_top hN.lt_top hfin3.lt_top)
-  refine ⟨memLp_one_iff_integrable.mp (memLp_iff.2 hlt), ?_⟩
+  refine ⟨memLp_one_iff_integrable.mp ((memLp_iff_eLpNorm_of_ne_zero one_ne_zero).2 hlt), ?_⟩
   rw [integral_norm_eq_lintegral_eNorm hmeas, ← eLpNorm_one_eq_lintegral_eNorm hmeas]
   calc (eLpNorm (⇑A) 1 volume).toReal ≤
         (eLpNorm (⇑A) (3 / 2) volume * volume s ^ (1 / 3 : ℝ)).toReal :=

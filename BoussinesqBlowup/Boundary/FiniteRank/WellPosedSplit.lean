@@ -12,6 +12,7 @@ public import BoussinesqBlowup.Boundary.FiniteRank.Representation
 public import BoussinesqBlowup.Boundary.Interfaces.WellPosedness
 public import Mathlib.Analysis.SpecialFunctions.JapaneseBracket
 import BoussinesqBlowup.Boundary.Analysis.InitialData
+import Mathlib.Analysis.Calculus.TangentCone.Prod
 import PDE.Analysis.InnerProductSpace.Euclidean.Coordinates
 import PDE.Fluid.Incompressible.HalfPlane.VelocityBoundary
 

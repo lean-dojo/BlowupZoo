@@ -630,7 +630,7 @@ theorem local_profile_change (P : PositiveInterval) (b A G : ℝ) (c : Coeff) (U
 
 /-- `normalizedDebt` as a continuous linear map. -/
 private noncomputable def normalizationCLM (A G : ℝ) : Debt →L[ℝ] Coeff :=
-  ∑ i : Fin 5, ContinuousLinearMap.smulRightL ℝ Debt Coeff
+  ∑ i : Fin 5, ContinuousLinearMap.smulRightL ℝ ℝ ℝ Debt Coeff
     (ContinuousLinearMap.proj i) (normalizedDebt A G (Pi.single i 1))
 
 /-- The fixed smooth weights in the normalization preserve smallness of every
@@ -643,7 +643,8 @@ theorem compact_normalizedDebt_jets (S : Set ℝ) (hS : IsCompact S) {A G : ℝ 
       JetBounds.FiniteJetBound N (fun p ↦ normalizedDebt (A p) (G p) (d p)) S (K * D) := by
   have hF : ContDiff ℝ ∞ (fun p ↦ normalizationCLM (A p) (G p)) :=
     ContDiff.sum fun i _ ↦
-      (ContinuousLinearMap.smulRightL ℝ Debt Coeff (ContinuousLinearMap.proj i)).contDiff.comp
+      (ContinuousLinearMap.smulRightL ℝ ℝ ℝ Debt Coeff
+        (ContinuousLinearMap.proj i)).contDiff.comp
         (normalizedDebt_contDiff hA hG contDiff_const hAn)
   obtain ⟨B, hB, hFb⟩ := JetBounds.exists_finiteJetBound (m := N) hS
     (fun _ _ ↦ hF.contDiffAt.of_le (by simp))

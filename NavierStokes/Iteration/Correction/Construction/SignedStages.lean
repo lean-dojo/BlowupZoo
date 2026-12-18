@@ -131,7 +131,7 @@ theorem linearGoodBlock_cancel {U : Set D} (hU : IsOpen U)
     exact_mod_cast hh
   simpa only [HarmonicWaveInteraction.linearGoodBlock,
     HarmonicMeanInteraction.nonconstant_apply_of_ne _ hj, AddMonoidAlgebra.coeff_add,
-    Finsupp.add_apply, Pi.add_apply] using he
+    add_apply, Pi.add_apply] using he
 
 end LinearCoefficientBridge
 

@@ -159,6 +159,332 @@ private theorem final_arith {Fm Fp Z z2 w A B C : ℝ} (hw0 : 0 ≤ w) (hw1 : w 
     linarith only [this]
   linarith only [hsplit, hZz, hFm1, hFp1, hFm, hFp]
 
+/-- One older layer contributes at most `15 CW Cϑ² σ s²` to the feedback sum when its vorticity
+lies in `[0, 2 CW σ]`, its polar angle satisfies `|φ| ≤ 3 Cϑ s` and the tilt `θ` lies in
+`[0, 2 Cϑ (1 + ε) s]` with `ε ≤ 1/4`. -/
+private theorem old_term_arith {Ω φ θ CW Cvth σ s ε : ℝ} (hΩ0 : 0 ≤ Ω) (hΩu : Ω ≤ 2 * CW * σ)
+    (hφ : |φ| ≤ 3 * Cvth * s) (hθ0 : 0 ≤ θ) (hθ : θ ≤ 2 * Cvth * (1 + ε) * s) (hε : ε ≤ 1 / 4)
+    (hCv : 0 ≤ Cvth) (hs : 0 ≤ s) :
+    |Ω| * (|Real.sin φ| * |Real.sin θ|) ≤ 15 * CW * Cvth ^ 2 * (σ * s ^ 2) := by
+  have hθabs : |θ| ≤ 5 / 2 * Cvth * s := by
+    rw [abs_of_nonneg hθ0]
+    have hCs : 0 ≤ 2 * Cvth * s := mul_nonneg (by linarith) hs
+    have h5 := mul_le_mul_of_nonneg_left (show 1 + ε ≤ 5 / 4 by linarith) hCs
+    linarith only [hθ, h5]
+  have h1 : |Real.sin φ| ≤ 3 * Cvth * s := Real.abs_sin_le_abs.trans hφ
+  have h2 : |Real.sin θ| ≤ 5 / 2 * Cvth * s := Real.abs_sin_le_abs.trans hθabs
+  have h3 : |Ω| ≤ 2 * CW * σ := by rw [abs_of_nonneg hΩ0]; exact hΩu
+  calc |Ω| * (|Real.sin φ| * |Real.sin θ|)
+      ≤ (2 * CW * σ) * ((3 * Cvth * s) * (5 / 2 * Cvth * s)) :=
+        mul_le_mul h3 (mul_le_mul h1 h2 (abs_nonneg _) ((abs_nonneg _).trans hφ))
+          (by positivity) (hΩ0.trans hΩu)
+    _ = 15 * CW * Cvth ^ 2 * (σ * s ^ 2) := by ring
+
+/-- The layer below the newest contributes at most `8 CWall Cϑ (Cφ + Cϑ) ϖ σ s` to the feedback
+sum when its vorticity lies in `[-2ε σ, 2 CWall σ]` with `ε ≤ CWall`, its polar angle satisfies
+`|φ| ≤ 2 (Cφ + Cϑ) ϖ` and the relative tilt `θ` lies in `[0, 2 Cϑ s]`. -/
+private theorem par_term_arith {Ω φ θ CWall Cphi Cvth σ ϖ s ε : ℝ} (hlo : -(2 * ε * σ) ≤ Ω)
+    (hhi : Ω ≤ 2 * CWall * σ) (hεW : ε ≤ CWall) (hσ : 0 ≤ σ) (hφ : |φ| ≤ 2 * (Cphi + Cvth) * ϖ)
+    (hθ0 : 0 ≤ θ) (hθ : θ ≤ 2 * Cvth * s) :
+    |Ω| * (|Real.sin φ| * |Real.sin θ|) ≤ 8 * CWall * Cvth * (Cphi + Cvth) * (ϖ * σ * s) := by
+  have hΩabs : |Ω| ≤ 2 * CWall * σ := by
+    have := mul_le_mul_of_nonneg_right hεW hσ
+    rw [abs_le]; constructor <;> linarith
+  have h1 : |Real.sin φ| ≤ 2 * (Cphi + Cvth) * ϖ := Real.abs_sin_le_abs.trans hφ
+  have h2 : |Real.sin θ| ≤ 2 * Cvth * s := by
+    refine Real.abs_sin_le_abs.trans ?_
+    rw [abs_of_nonneg hθ0]; exact hθ
+  calc |Ω| * (|Real.sin φ| * |Real.sin θ|)
+      ≤ (2 * CWall * σ) * ((2 * (Cphi + Cvth) * ϖ) * (2 * Cvth * s)) :=
+        mul_le_mul hΩabs (mul_le_mul h1 h2 (abs_nonneg _) ((abs_nonneg _).trans hφ))
+          (by positivity) ((abs_nonneg _).trans hΩabs)
+    _ = 8 * CWall * Cvth * (Cphi + Cvth) * (ϖ * σ * s) := by ring
+
+/-- A covector in polar form `‖v‖ e(a)` has second component `‖v‖ cos a`. -/
+private theorem coord_one_of_polar {v : EuclideanSpace ℝ (Fin 2)} {a : ℝ}
+    (h : v = ‖v‖ • Mat2.unitAt a) : v 1 = ‖v‖ * Real.cos a := by
+  have : v 1 = (‖v‖ • Mat2.unitAt a) 1 := by rw [← h]
+  rw [this, PiLp.smul_apply, smul_eq_mul, (Mat2.unitAt_coord a).2]
+
+/-- If each older layer contributes at most `b_i` to the feedback sum, the `b_i` sum to at most
+`K` and `cos φ_j ≥ 1/2`, then `|feedback_j| ≤ 2 K`. -/
+private theorem abs_feedback_le_two_mul (S : SkeletonReadout) {P : DesignParams}
+    (hP : P.Admissible) (N1 : ℝ) (k : ℕ → ℕ) {j : ℕ} {t : ℝ}
+    (hz2 : 0 < (S.zeta j t) 1)
+    (hpol : S.zeta j t = ‖S.zeta j t‖ • Mat2.unitAt (S.phi j t)) {b : ℕ → ℝ}
+    (hb : ∀ i ∈ Finset.Ico 1 j,
+      |S.Omega i t| * (|Real.sin (S.phi i t)| * |Real.sin (S.phi j t - S.phi i t)|) ≤ b i)
+    {K : ℝ} (hK : ∑ i ∈ Finset.Ico 1 j, b i ≤ K) (hcos : 1 / 2 ≤ Real.cos (S.phi j t)) :
+    |S.feedback P N1 k j t| ≤ 2 * K := by
+  refine (abs_feedback_le S hP N1 k hz2 hpol hb).trans ?_
+  rw [div_le_iff₀ hz2, coord_one_of_polar hpol]
+  have hS0 : 0 ≤ ∑ i ∈ Finset.Ico 1 j, b i :=
+    Finset.sum_nonneg (fun i hi ↦ le_trans (by positivity) (hb i hi))
+  have hn := norm_nonneg (S.zeta j t)
+  have h1 := mul_le_mul_of_nonneg_right hK hn
+  have hK0 : 0 ≤ K * ‖S.zeta j t‖ := mul_nonneg (hS0.trans hK) hn
+  have h2 := mul_le_mul_of_nonneg_left hcos hK0
+  linarith only [h1, h2]
+
+/-- At a time `t` of stage `n + 2` where the bootstrap boxes and Lemma 4.13 (a) hold for `R`, the
+feedback of the newest layer is at most `2 (15 CW Cϑ² + 8 CWall Cϑ (Cφ + Cϑ)) εs`, that of the
+layer below at most `2 · 15 CW Cϑ² εs`, and the newest covector has second component at least
+`1/4`. -/
+private theorem feedback_bounds (W : StageWindows) (L : StageLetters) (P : DesignParams)
+    (ε εs N1 : ℝ) (k : ℕ → ℕ) (n : ℕ) (R : SkeletonReadout) (t t' : ℝ) (hW : W.Valid)
+    (hP : P.Admissible) (hPW : P.Compatible W) (hε14 : ε ≤ 1 / 4)
+    (hsmall : SmallEnough W L P ε εs) (hCphi : 0 ≤ W.Cphi) (hboot : BootB W P ε N1 k R (n + 2) t')
+    (hA : OldStrainAngles W L P ε εs N1 k R (n + 2) t') (hJ : BootBJ W R (n + 2) t')
+    (hHR : hypH W L P ε εs N1 k R (n + 2)) (ht : t ∈ Icc (R.tIn (n + 2)) t')
+    (hz2m : 0 < (R.zeta (n + 2) t) 1) (hz2p : 0 < (R.zeta (n + 1) t) 1)
+    (hpolm : R.zeta (n + 2) t = ‖R.zeta (n + 2) t‖ • Mat2.unitAt (R.phi (n + 2) t))
+    (hpolp : R.zeta (n + 1) t = ‖R.zeta (n + 1) t‖ • Mat2.unitAt (R.phi (n + 1) t))
+    (hσpos : ∀ j : ℕ, j < n + 2 → 0 < R.sigma j)
+    (hsT : ∀ i : ℕ, 1 ≤ i → i ≤ n → 0 ≤ R.sTilt P N1 k (i + 1))
+    (hs : 0 < R.sTilt P N1 k (n + 2)) (hsε : R.sTilt P N1 k (n + 2) ≤ εs)
+    (hϖε : R.varpi P N1 k (n + 2) ≤ εs)
+    (hsum : ∑ i ∈ Finset.Ico 1 (n + 1), R.sigma i * R.sTilt P N1 k (i + 1) ^ 2 ≤ εs)
+    (hparSmall : R.varpi P N1 k (n + 2) * R.sigma (n + 1) * R.sTilt P N1 k (n + 2) ≤ εs) :
+    |R.feedback P N1 k (n + 2) t| ≤
+        2 * ((15 * W.CW * W.Cvth ^ 2 + 8 * W.CWall * W.Cvth * (W.Cphi + W.Cvth)) * εs) ∧
+      |R.feedback P N1 k (n + 1) t| ≤ 2 * (15 * W.CW * W.Cvth ^ 2 * εs) ∧
+      1 / 4 ≤ (R.zeta (n + 2) t) 1 := by
+  obtain ⟨hφprev, hφtop, hϑ0, hϑhi, hΩlo, hΩhi, -, hζlo, -⟩ := hboot.1 t ht
+  have hB2 := hboot.2 t ht
+  have h13t := hA (by omega) hJ hHR hboot t ht
+  have e21 : n + 2 - 1 = n + 1 := by omega
+  rw [e21] at hφprev hΩlo hΩhi
+  set s := R.sTilt P N1 k (n + 2)
+  set ϖ := R.varpi P N1 k (n + 2)
+  have hCv : 0 ≤ W.Cvth := by linarith [hW.Cvth_gt]
+  have hCφv : 0 ≤ W.Cphi + W.Cvth := by linarith [hCphi, hW.Cvth_gt]
+  have hCW0 : 0 ≤ W.CW := by linarith [hW.CW_gt, hW.vbar_gt]
+  have hCWall : 0 ≤ W.CWall := by linarith [hPW.CWall_gt, hP.cLam_pos]
+  have hold : ∀ i : ℕ, 1 ≤ i → i ≤ n → ∀ j : ℕ, (j = n + 1 ∨ j = n + 2) →
+      |R.Omega i t| * (|Real.sin (R.phi i t)| * |Real.sin (R.phi j t - R.phi i t)|) ≤
+        15 * W.CW * W.Cvth ^ 2 * (R.sigma i * R.sTilt P N1 k (i + 1) ^ 2) := by
+    intro i hi1 hin j hj
+    obtain ⟨hΩl, hΩu, -⟩ := hB2.1 i hi1 (by omega)
+    have hΩ0 : 0 ≤ R.Omega i t := le_trans (by
+      have := hW.cW_pos; exact mul_nonneg (by positivity) (hσpos i (by omega)).le) hΩl
+    obtain ⟨-, hneg, -, hφhi⟩ := h13t.2.2.2.1 i hi1 (by omega)
+    obtain ⟨hθlo, hθhi⟩ := h13t.2.1 i j hi1 (by omega) (by omega) (by omega)
+    have hθeq : R.thetaPair i j t = R.phi j t - R.phi i t := by
+      change R.tilt j t - R.tilt i t = _
+      unfold SkeletonReadout.tilt; rw [ite_eq_right (by omega), ite_eq_right (by omega)]
+    have hs1 := hsT i hi1 hin
+    have hθ0 : 0 ≤ R.thetaPair i j t :=
+      le_trans (mul_nonneg (mul_nonneg (by norm_num) hW.cvth_pos.le) hs1) hθlo
+    rw [← hθeq]
+    exact old_term_arith hΩ0 hΩu (by rw [abs_of_neg hneg]; exact hφhi) hθ0 hθhi hε14 hCv hs1
+  have hpar : |R.Omega (n + 1) t| * (|Real.sin (R.phi (n + 1) t)| *
+      |Real.sin (R.phi (n + 2) t - R.phi (n + 1) t)|) ≤
+        8 * W.CWall * W.Cvth * (W.Cphi + W.Cvth) * (ϖ * R.sigma (n + 1) * s) :=
+    par_term_arith (θ := R.phi (n + 2) t - R.phi (n + 1) t) hΩlo hΩhi
+      (by linarith [hPW.CWall_gt, hP.cLam_pos, hε14]) (hσpos (n + 1) (by omega)).le hφprev
+      hϑ0 hϑhi
+  have hKold : 0 ≤ 15 * W.CW * W.Cvth ^ 2 := by positivity
+  have hKpar : 0 ≤ 8 * W.CWall * W.Cvth * (W.Cphi + W.Cvth) := by positivity
+  have hbm : ∀ i ∈ Finset.Ico 1 (n + 2),
+      |R.Omega i t| * (|Real.sin (R.phi i t)| * |Real.sin (R.phi (n + 2) t - R.phi i t)|) ≤
+        (fun i ↦ if i = n + 1 then 8 * W.CWall * W.Cvth * (W.Cphi + W.Cvth) *
+          (ϖ * R.sigma (n + 1) * s) else
+          15 * W.CW * W.Cvth ^ 2 * (R.sigma i * R.sTilt P N1 k (i + 1) ^ 2)) i := by
+    intro i hi
+    obtain ⟨hi1, hi2⟩ := Finset.mem_Ico.1 hi
+    by_cases hin : i = n + 1
+    · subst hin
+      change _ ≤ (if n + 1 = n + 1 then _ else _)
+      rw [ite_eq_left rfl]; exact hpar
+    · change _ ≤ (if i = n + 1 then _ else _)
+      rw [ite_eq_right hin]; exact hold i hi1 (by omega) (n + 2) (Or.inr rfl)
+  have hSumBm : (∑ i ∈ Finset.Ico 1 (n + 2), (fun i ↦ if i = n + 1 then
+      8 * W.CWall * W.Cvth * (W.Cphi + W.Cvth) * (ϖ * R.sigma (n + 1) * s) else
+      15 * W.CW * W.Cvth ^ 2 * (R.sigma i * R.sTilt P N1 k (i + 1) ^ 2)) i) ≤
+      (15 * W.CW * W.Cvth ^ 2 + 8 * W.CWall * W.Cvth * (W.Cphi + W.Cvth)) * εs := by
+    rw [Finset.sum_Ico_succ_top (by omega : 1 ≤ n + 1), ite_eq_left rfl]
+    have hcongr : ∑ i ∈ Finset.Ico 1 (n + 1), (fun i ↦ if i = n + 1 then
+        8 * W.CWall * W.Cvth * (W.Cphi + W.Cvth) * (ϖ * R.sigma (n + 1) * s) else
+        15 * W.CW * W.Cvth ^ 2 * (R.sigma i * R.sTilt P N1 k (i + 1) ^ 2)) i =
+        ∑ i ∈ Finset.Ico 1 (n + 1), 15 * W.CW * W.Cvth ^ 2 *
+          (R.sigma i * R.sTilt P N1 k (i + 1) ^ 2) :=
+      Finset.sum_congr rfl (fun i hi ↦ by
+        have : i ≠ n + 1 := by have := (Finset.mem_Ico.1 hi).2; omega
+        simp only [ite_eq_right this])
+    rw [hcongr, ← Finset.mul_sum]
+    have h1 := mul_le_mul_of_nonneg_left hsum hKold
+    have h2 := mul_le_mul_of_nonneg_left hparSmall hKpar
+    linarith only [h1, h2]
+  have hbp : ∀ i ∈ Finset.Ico 1 (n + 1),
+      |R.Omega i t| * (|Real.sin (R.phi i t)| * |Real.sin (R.phi (n + 1) t - R.phi i t)|) ≤
+        (fun i ↦ 15 * W.CW * W.Cvth ^ 2 * (R.sigma i * R.sTilt P N1 k (i + 1) ^ 2)) i := by
+    intro i hi
+    obtain ⟨hi1, hi2⟩ := Finset.mem_Ico.1 hi
+    exact hold i hi1 (by omega) (n + 1) (Or.inl rfl)
+  have hSumBp : (∑ i ∈ Finset.Ico 1 (n + 1), (fun i ↦ 15 * W.CW * W.Cvth ^ 2 *
+      (R.sigma i * R.sTilt P N1 k (i + 1) ^ 2)) i) ≤ 15 * W.CW * W.Cvth ^ 2 * εs := by
+    rw [← Finset.mul_sum]; exact mul_le_mul_of_nonneg_left hsum hKold
+  have hsmallTilt : 2 * (W.Cphi + W.Cvth) * ϖ + 2 * W.Cvth * s ≤ 1 / 3 := by
+    have h1 := hsmall.oldTilt_neg; have h2 := hW.cvth_lt
+    have h3 : 2 * (W.Cphi + W.Cvth) * ϖ ≤ 2 * (W.Cphi + W.Cvth) * εs :=
+      mul_le_mul_of_nonneg_left hϖε (by linarith)
+    have h4 : 2 * W.Cvth * s ≤ 2 * W.Cvth * εs := mul_le_mul_of_nonneg_left hsε (by linarith)
+    have h5 : 0 ≤ W.Cphi * εs := mul_nonneg hCphi (hs.le.trans hsε)
+    linarith only [h1, h2, h3, h4, h5]
+  have hcosm : 1 / 2 ≤ Real.cos (R.phi (n + 2) t) := by
+    have hb : |R.phi (n + 2) t| ≤ 1 / 3 := hφtop.trans hsmallTilt
+    have h := Real.one_sub_sq_div_two_le_cos (x := R.phi (n + 2) t)
+    have h2 : R.phi (n + 2) t ^ 2 ≤ (1 / 3) ^ 2 := by cega
+    linarith only [h, h2]
+  have hcosp : 1 / 2 ≤ Real.cos (R.phi (n + 1) t) := by
+    have hb : |R.phi (n + 1) t| ≤ 1 / 3 := by
+      have h1 : 0 ≤ 2 * W.Cvth * s := mul_nonneg (by linarith) hs.le
+      linarith only [hφprev, h1, hsmallTilt]
+    have h := Real.one_sub_sq_div_two_le_cos (x := R.phi (n + 1) t)
+    have h2 : R.phi (n + 1) t ^ 2 ≤ (1 / 3) ^ 2 := by cega
+    linarith only [h, h2]
+  refine ⟨abs_feedback_le_two_mul R hP N1 k hz2m hpolm hbm hSumBm hcosm,
+    abs_feedback_le_two_mul R hP N1 k hz2p hpolp hbp hSumBp hcosp, ?_⟩
+  rw [coord_one_of_polar hpolm]
+  have := mul_le_mul hζlo hcosm (by norm_num) (norm_nonneg _)
+  linarith only [this]
+
+/-- The steer correction `Ż` of stage `n + 2` for a kick `lam ∈ [0, λmax]` whose family member
+satisfies the bootstrap box up to `t_b` with positive second component of the newest covector is
+at most `(4 H₁' (C_φ + 2 C_ϑ) + 2 c_Λ H₂') εs` at every time. -/
+private theorem abs_Zdot_le (W : StageWindows) (L : StageLetters) (P : DesignParams)
+    (ε εs N1 : ℝ) (k : ℕ → ℕ) (n : ℕ) (lam t : ℝ) (hW : W.Valid) (hP : P.Admissible)
+    (hεs : 0 < εs) (hsmall : SmallEnough W L P ε εs)
+    (hsched : ScheduleFacts W P εs N1 k (Protocol.readout W P N1 k).sigma)
+    (hH : hypH W L P ε εs N1 k (Protocol.readout W P N1 k) (n + 2))
+    (hnd : (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).NoDefault
+      (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th)
+    (hlam : lam ∈ Icc 0 ((Protocol.readout W P N1 k).lamMax P N1 k (n + 2)))
+    (hboot : BootB W P ε N1 k (Protocol.familyReadout W P N1 k (n + 2) lam) (n + 2)
+      ((Protocol.readout W P N1 k).tB (n + 2)))
+    (hz2 : ∀ τ ∈ Icc ((Protocol.readout W P N1 k).tIn (n + 2))
+      ((Protocol.readout W P N1 k).tB (n + 2)),
+      0 < ((Protocol.familyReadout W P N1 k (n + 2) lam).zeta (n + 2) τ) 1)
+    (hCφv : 0 ≤ W.Cphi + W.Cvth) (hCv : 0 ≤ W.Cvth) :
+    |StageField.Zdot (Protocol.protocolData W.CS P N1 k).pr
+        (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).clock
+        ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).frozenAt
+          (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th lam) t| ≤
+      (4 * P.H1p * (W.Cphi + 2 * W.Cvth) + 2 * P.cLam * P.H2p) * εs := by
+  set S : SkeletonReadout := Protocol.readout W P N1 k
+  set R : SkeletonReadout := Protocol.familyReadout W P N1 k (n + 2) lam
+  set pd := Protocol.protocolData W.CS P N1 k
+  set Sset := Protocol.Readout.stageSetup pd (n + 1)
+  obtain ⟨hσ1, hΓS, ⟨hspos, -⟩, -, hΛS, hordK⟩ :=
+    ClosureGlue.stage_kit W L P ε εs N1 k n hsmall hsched hH
+  obtain ⟨H, -, h1b', -, -⟩ :=
+    ClosureGlue.stage_setup_kit W L P ε εs N1 k n hW hP hsmall hsched hH
+  have hclk : SchedClockLaw W P N1 S.sigma (n + 2 - 1) :=
+    ⟨hH.1.sigma_zero, fun j hj hjm ↦
+      ⟨hH.1.sigma_pos j (by omega), (hH.1.clock_all j hj (by omega)).1,
+        (hH.1.clock_all j hj (by omega)).2⟩⟩
+  have hleg := ScheduleFacts.steer_leg_small hsched hclk hεs hsmall.epss_le_half
+    (j := n + 2) (by omega) le_rfl
+  obtain ⟨-, -, hS3, -, hS5, -⟩ := hsched (n + 2) hclk
+  have hS3m := hS3.1 (n + 2) (by omega) le_rfl
+  have hLpos : 0 < logGain P N1 k (n + 2) := (hS5.1 (n + 2) (by omega) le_rfl).1
+  have hϖ0 : 0 ≤ S.varpi P N1 k (n + 2) := by
+    have e : S.varpi P N1 k (n + 2) = logGain P N1 k (n + 2) * S.sTilt P N1 k (n + 2) :=
+      hS3m.2.2.1
+    rw [e]; exact mul_nonneg hLpos.le hspos.le
+  set s := S.sTilt P N1 k (n + 2)
+  set ϖ := S.varpi P N1 k (n + 2)
+  have e21 : n + 2 - 1 = n + 1 := by omega
+  have hpr : Regularity.ProfileFacts pd.pr := ReadoutAlong.profileFacts_protocolData hP N1 k
+  have hlam' : lam ∈ Icc 0 Sset.inp.lamMax := by
+    have e := Skeleton.ReadoutDict.readout_lamMax_succ W P N1 k (n + 1)
+    exact e ▸ hlam
+  have hΓeq : Sset.clock.Gam = S.Gam P N1 k (n + 2) :=
+    (Skeleton.ReadoutDict.readout_Gam_succ W P N1 k (n + 1)).symm
+  have hΛeq : Sset.clock.Lam = SkeletonReadout.Lam P N1 k (n + 2) :=
+    (Skeleton.ReadoutDict.readout_Lam_succ W P N1 k (n + 1)).symm
+  have ht1eq : (Sset.frozenAt pd.pr pd.th lam).t1 = S.tOne (n + 2) :=
+    (Skeleton.ReadoutDict.readout_tOne_succ_eq W P N1 k (n + 1)).symm
+  have hH1p : 0 ≤ P.H1p := (abs_nonneg _).trans (hP.eta_deriv_bound 0)
+  have hH2p : 0 ≤ P.H2p := (abs_nonneg _).trans (hP.eta2_deriv_bound 0)
+  have hKZ : 0 ≤ (4 * P.H1p * (W.Cphi + 2 * W.Cvth) + 2 * P.cLam * P.H2p) * εs :=
+    mul_nonneg (add_nonneg (mul_nonneg (mul_nonneg (by norm_num : (0 : ℝ) ≤ 4) hH1p)
+      (by linarith)) (mul_nonneg (mul_nonneg (by norm_num : (0 : ℝ) ≤ 2) hP.cLam_pos.le) hH2p))
+      hεs.le
+  rcases le_or_gt t (S.tOne (n + 2)) with ht1 | _
+  · rw [Regularity.Zdot_eq_zero hpr (by rw [hΓeq]; exact hΓS.le) (by rw [hΛeq]; exact hΛS.le)
+      (by rw [ht1eq]; exact ht1), abs_zero]
+    exact hKZ
+  have htOneW : S.tOne (n + 2) ∈ Icc (S.tIn (n + 2)) (S.tB (n + 2)) :=
+    ⟨hordK.1.trans hordK.2.1, by linarith [hordK.2.2.1, hordK.2.2.2]⟩
+  have hw1 : Protocol.Readout.tIn pd (n + 1) ≤ S.tOne (n + 2) ∧
+      S.tOne (n + 2) ≤ Protocol.Readout.tB pd (n + 1) := by
+    rw [← Bridge.readout_tIn_succ W P N1 k (n + 1), ← Bridge.readout_tB_succ W P N1 k (n + 1)]
+    exact ⟨htOneW.1, htOneW.2⟩
+  have hpre : Sset.family pd.pr pd.th lam (Sset.t1 pd.pr pd.th) =
+      Sset.preSteer pd.pr pd.th (Sset.t1 pd.pr pd.th) := by
+    have ht1' : Sset.tin ≤ Sset.t1 pd.pr pd.th := by
+      have := hw1.1; rw [Skeleton.ReadoutDict.readout_tOne_succ_eq W P N1 k (n + 1)] at this
+      exact (Bridge.stage_times_eq pd (n + 1)).1 ▸ this
+    exact RunGlue.family_eqOn_preSteer H hnd h1b' hlam' ⟨ht1', le_rfl⟩
+  have hζ1 : R.zeta (n + 2) (S.tOne (n + 2)) =
+      Readings.zeta Sset.P (Sset.preSteer pd.pr pd.th (Sset.t1 pd.pr pd.th))
+        (Fin.last (n + 1)) := by
+    have h := Bridge.familyReadout_zeta_eq W P N1 k lam hw1 (Fin.last (n + 1))
+    rw [Fin.val_last] at h
+    rw [h, ← hpre, ← Skeleton.ReadoutDict.readout_tOne_succ_eq W P N1 k (n + 1)]
+    rfl
+  obtain ⟨-, hφtop1, -, -, -, -, -, _, hζhi1⟩ := hboot.1 (S.tOne (n + 2)) htOneW
+  have hpol1 := polar W P N1 k lam hw1 (Fin.last (n + 1))
+    (by rw [Fin.val_last]; exact hz2 _ htOneW)
+  rw [Fin.val_last] at hpol1
+  have hz1abs : |(Sset.frozenAt pd.pr pd.th lam).z1| ≤
+      2 * (2 * (W.Cphi + W.Cvth) * ϖ + 2 * W.Cvth * s) := by
+    change |(Readings.zeta Sset.P (Sset.preSteer pd.pr pd.th (Sset.t1 pd.pr pd.th))
+      (Fin.last (n + 1))) 0| ≤ _
+    rw [← hζ1]
+    have : (R.zeta (n + 2) (S.tOne (n + 2))) 0 =
+        ‖R.zeta (n + 2) (S.tOne (n + 2))‖ * Real.sin (R.phi (n + 2) (S.tOne (n + 2))) := by
+      have h0 : (R.zeta (n + 2) (S.tOne (n + 2))) 0 =
+          (‖R.zeta (n + 2) (S.tOne (n + 2))‖ •
+            Mat2.unitAt (R.phi (n + 2) (S.tOne (n + 2)))) 0 := by rw [← hpol1]
+      rw [h0, PiLp.smul_apply, smul_eq_mul, (Mat2.unitAt_coord _).1]
+    rw [this, abs_mul, abs_of_nonneg (norm_nonneg _)]
+    exact mul_le_mul hζhi1 ((Real.abs_sin_le_abs).trans hφtop1) (abs_nonneg _) zero_le_two
+  have hχ1le : (Sset.frozenAt pd.pr pd.th lam).chi1 ≤ 2 := by
+    change ‖Readings.zeta Sset.P (Sset.preSteer pd.pr pd.th (Sset.t1 pd.pr pd.th))
+      (Fin.last (n + 1))‖ ≤ 2
+    rw [← hζ1]; exact hζhi1
+  have hχ10 : 0 ≤ (Sset.frozenAt pd.pr pd.th lam).chi1 := norm_nonneg _
+  have hlam0 : 0 ≤ (Sset.frozenAt pd.pr pd.th lam).lam := hlam.1
+  have hZle := SteerControlBound.abs_Zdot_le hpr hP.eta_deriv_bound hP.eta2_deriv_bound
+    Sset.clock (Sset.frozenAt pd.pr pd.th lam) (by rw [hΓeq]; exact hΓS.le)
+    (by rw [hΛeq]; exact hΛS.le) hlam0 hχ10 t
+  rw [hΓeq, hΛeq] at hZle
+  have hΓle : S.Gam P N1 k (n + 2) ≤ S.sigma (n + 1) * s := by
+    change S.sigma (n + 2 - 1) * Real.sin (S.sTilt P N1 k (n + 2)) ≤ _
+    rw [e21]
+    exact mul_le_mul_of_nonneg_left (Real.sin_le hspos.le) hσ1.le
+  have hlamle : (Sset.frozenAt pd.pr pd.th lam).lam ≤
+      P.cLam * SkeletonReadout.Lam P N1 k (n + 2) * s := by
+    change lam ≤ _
+    refine hlam.2.trans ?_
+    change (if n + 2 ≤ 1 then P.cLam * P.Lambda1 * Real.sin P.sStar else
+      P.cLam * logGain P N1 k (n + 2) * Real.sin (S.sTilt P N1 k (n + 2))) ≤ _
+    rw [ite_eq_right (by omega)]
+    change P.cLam * logGain P N1 k (n + 2) * Real.sin s ≤
+      P.cLam * (if n + 2 ≤ 1 then P.Lambda1 else logGain P N1 k (n + 2)) * s
+    rw [ite_eq_right (by omega)]
+    exact mul_le_mul_of_nonneg_left (Real.sin_le hspos.le)
+      (mul_nonneg hP.cLam_pos.le hLpos.le)
+  have hΛL : SkeletonReadout.Lam P N1 k (n + 2) = logGain P N1 k (n + 2) := by rfl
+  have hleg1 : S.sigma (n + 1) * s ^ 2 ≤ εs := by have h := hleg.1; rw [e21] at h; exact h
+  have hleg2 : logGain P N1 k (n + 2) ^ 2 * S.Gam P N1 k (n + 2) * s ≤ εs := hleg.2.1
+  have hleg3 : ϖ * S.sigma (n + 1) * s ≤ εs := by have h := hleg.2.2; rw [e21] at h; exact h
+  rw [hΛL] at hlamle hZle
+  exact zdot_arith hZle hz1abs hχ1le hχ10 hΓle hΓS.le hlamle hLpos.le
+    hspos.le hP.cLam_pos.le hH1p hH2p hCφv hCv hϖ0 hleg1 hleg2 hleg3
+
 end PsidotCeilingClosed
 open StageAnalysis.PsidotCeilingClosed Skeleton.StageAux.FamilyAtLam in
 /-- Under the standing hypotheses the ceiling `|ψ'| ≤ C_ψ` holds at every stage without default. -/
@@ -168,29 +494,16 @@ theorem PsidotCeilingClosed.proof : PsidotCeilingClosed := by
   obtain ⟨n, rfl⟩ : ∃ n, m = n + 2 := ⟨m - 2, by omega⟩
   set S : SkeletonReadout := Protocol.readout W P N1 k
   have hlam : S.lam (n + 2) ∈ Icc 0 (S.lamMax P N1 k (n + 2)) := hroot.2.2.2.2.1.1
-  have hland0 : (Protocol.familyReadout W P N1 k (n + 2) (S.lam (n + 2))).Omega (n + 2)
-      (S.tB (n + 2)) = 0 := hroot.2.2.2.2.1.2.1
   have hAt : FamilyAtLam W P N1 k (n + 2) := hroot.2.2.2.2.2.2
   set R : SkeletonReadout := Protocol.familyReadout W P N1 k (n + 2) (S.lam (n + 2))
-  obtain ⟨hσkit, hΓS, ⟨hspos, hshalf⟩, _, hΛS, hordK⟩ :=
+  obtain ⟨-, -, ⟨hspos, -⟩, -, -, hordK⟩ :=
     ClosureGlue.stage_kit W L P ε εs N1 k n hsmall hsched hH
-  obtain ⟨H, hΓ, h1b', hth, -⟩ :=
-    ClosureGlue.stage_setup_kit W L P ε εs N1 k n hW hP hsmall hsched hH
-  have hΛ : 0 < (Protocol.Readout.inputs (Protocol.protocolData W.CS P N1 k) (n + 1)).Lam := by
-    exact hΛS
-  have h1b : S.tOne (n + 2) ≤ S.tB (n + 2) := by linarith
-  have hordA : S.tIn (n + 2) ≤ S.tA (n + 2) ∧ S.tA (n + 2) ≤ S.tOne (n + 2) := ⟨hordK.1, hordK.2.1⟩
-  have h1 : S.tIn (n + 2) ≤ S.tB (n + 2) := hordA.1.trans (hordA.2.trans h1b)
-  have hs0 : 0 ≤ S.sTilt P N1 k (n + 2) := hspos.le
   have hnd' : (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).NoDefault
       (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th := by
     simpa using hnd
-  have hlam' : S.lam (n + 2) ∈ Icc 0
-      (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).inp.lamMax := by
-    have e := Skeleton.ReadoutDict.readout_lamMax_succ W P N1 k (n + 1)
-    exact e ▸ hlam
-  obtain ⟨hbootR, hblendR, hsteerR⟩ := hcl (S.lam (n + 2)) hlam
-  have htIn_lt : S.tIn (n + 2) < S.tB (n + 2) := by linarith
+  obtain ⟨hbootR, -, -⟩ := hcl (S.lam (n + 2)) hlam
+  have htIn_lt : S.tIn (n + 2) < S.tB (n + 2) := by
+    linarith [hordK.1, hordK.2.1, hordK.2.2.1, hordK.2.2.2]
   have hHR : hypH W L P ε εs N1 k R (n + 2) :=
     HypHTransport.hypH_familyReadout_of_readout W L P ε εs N1 k (by omega) (S.lam (n + 2))
       (by have := hidx (S.tIn (n + 2)) ⟨le_rfl, htIn_lt⟩; simpa using this)
@@ -199,10 +512,8 @@ theorem PsidotCeilingClosed.proof : PsidotCeilingClosed := by
     ClosureGlue.bootB_J_tB_family W L P ε εs N1 k n hW hP hsmall hsched hnd' hH hHR hcl hroot
       (hGh (S.lam (n + 2)) hlam)
   obtain ⟨-, -, -, ⟨-, -, hdV⟩, -⟩ := hlandV
-  have h13a := (h413 (S.lam (n + 2)) hlam (S.tB (n + 2))).1 hm hJ hHR hbootR
   set pd := Protocol.protocolData W.CS P N1 k
   set Sset := Protocol.Readout.stageSetup pd (n + 1)
-  have hpr : Regularity.ProfileFacts pd.pr := ReadoutAlong.profileFacts_protocolData hP N1 k
   have hclk : SchedClockLaw W P N1 S.sigma (n + 2 - 1) :=
     ⟨hH.1.sigma_zero, fun j hj hjm ↦
       ⟨hH.1.sigma_pos j (by omega), (hH.1.clock_all j hj (by omega)).1,
@@ -223,322 +534,49 @@ theorem PsidotCeilingClosed.proof : PsidotCeilingClosed := by
     x).psi| ≤ P.Cpsi
   delta StageField.field
   rw [StageField.fieldWith_psi]
-  have htW : t ∈ Icc (S.tIn (n + 2)) (S.tB (n + 2)) := ht
-  have hB1 := hbootR.1 t htW
-  have hB2 := hbootR.2 t htW
-  obtain ⟨hφprev, hφtop, hϑ0, hϑhi, hΩlo, hΩhi, -, hζlo, _⟩ := hB1
-  have h13t := h13a t htW
-  have hz2m : 0 < (R.zeta (n + 2) t) 1 := by
-    have h := (hdV t ht).2.2
-    rw [← atLam_zeta_eq hAt htW (show 1 ≤ n + 2 by omega) le_rfl] at h
+  have hz2top : ∀ τ ∈ Icc (S.tIn (n + 2)) (S.tB (n + 2)), 0 < (R.zeta (n + 2) τ) 1 := by
+    intro τ hτ
+    have h := (hdV τ hτ).2.2
+    rw [← atLam_zeta_eq hAt hτ (show 1 ≤ n + 2 by omega) le_rfl] at h
     have h1 := hsmall.chart_window; have h2 := hW.zeta2Lo_pos
     exact lt_of_lt_of_le (by linarith only [h1, h2]) h
   have hz2old : ∀ j : ℕ, 1 ≤ j → j ≤ n + 1 → 0 < (R.zeta j t) 1 := by
     intro j hj hjm
-    have h := ((h413 (S.lam (n + 2)) hlam (S.tB (n + 2))).2.2.2 hm hJ hHR hbootR t htW).2.2.2.2.1 j
+    have h := ((h413 (S.lam (n + 2)) hlam (S.tB (n + 2))).2.2.2 hm hJ hHR hbootR t ht).2.2.2.2.1 j
       hj (by omega)
     have h1 := hsmall.chart_window; have h2 := hW.zeta2Lo_pos
     exact lt_of_lt_of_le (by linarith only [h1, h2]) h
-  have hlastv : (Fin.last (n + 1)).val + 1 = n + 2 := by simp
   have hpolm := polar W P N1 k (S.lam (n + 2)) hw (Fin.last (n + 1))
-    (by rw [Fin.val_last]; exact hz2m)
+    (by rw [Fin.val_last]; exact hz2top t ht)
   rw [Fin.val_last] at hpolm
   have hpolp := polar W P N1 k (S.lam (n + 2)) hw (⟨n, by omega⟩ : Fin (n + 2))
     (hz2old (n + 1) (by omega) le_rfl)
-  have hsign : ∀ i : Fin (n + 2), i < Fin.last (n + 1) →
-      0 < ((Protocol.familyReadout W P N1 k (n + 2) (S.lam (n + 2))).zeta (i.val + 1) t) 1 :=
-    fun i hi ↦ hz2old (i.val + 1) (by omega) (by omega)
   have hFm : Readings.feedback P.eta Sset.P t x (n + 2) = R.feedback P N1 k (n + 2) t := by
     have h := SelectedSteer.familyReadout_feedback_eq W P N1 k (S.lam (n + 2)) hw (Fin.last (n + 1))
-      hsign
+      (fun i hi ↦ hz2old (i.val + 1) (by omega) (by omega))
     rw [Fin.val_last] at h
     exact h.symm
   have hFp : Readings.feedback P.eta Sset.P t x (n + 1) = R.feedback P N1 k (n + 1) t := by
     have h := SelectedSteer.familyReadout_feedback_eq W P N1 k (S.lam (n + 2)) hw
       (⟨n, by omega⟩ : Fin (n + 2)) (fun i hi ↦ hz2old (i.val + 1) (by omega) (by omega))
     exact h.symm
-  obtain ⟨-, -, hS3, -, hS5, -⟩ := hsched (n + 2) hclk
+  obtain ⟨-, -, hS3, -, -, -⟩ := hsched (n + 2) hclk
   have hS3m := hS3.1 (n + 2) (by omega) le_rfl
-  have hsε : S.sTilt P N1 k (n + 2) ≤ εs := hS3m.2.1
-  have hϖε : S.varpi P N1 k (n + 2) ≤ εs := hS3m.2.2.2.1
-  have hLpos : 0 < logGain P N1 k (n + 2) := (hS5.1 (n + 2) (by omega) le_rfl).1
-  have hϖ0 : 0 ≤ S.varpi P N1 k (n + 2) := by
-    have e : S.varpi P N1 k (n + 2) = logGain P N1 k (n + 2) * S.sTilt P N1 k (n + 2) := hS3m.2.2.1
-    rw [e]; exact mul_nonneg hLpos.le hspos.le
-  set s := S.sTilt P N1 k (n + 2)
-  set ϖ := S.varpi P N1 k (n + 2)
   have hε14 : ε ≤ 1 / 4 := (le_min_iff.1 (le_min_iff.1 hεr).1).1
-  have hCv : 0 ≤ W.Cvth := by linarith [hW.Cvth_gt]
-  have hσpos : ∀ j : ℕ, j < n + 2 → 0 < S.sigma j := hH.1.sigma_pos
   have hCphi : 0 ≤ W.Cphi := by
     have hH2 : 0 ≤ P.H2 := (abs_nonneg _).trans (hP.eta2_bound 0)
     have hK : 0 ≤ L.kPhiSteer * εs := (mul_pos hL.kPhiSteer_pos hεs).le
     exact le_trans (mul_nonneg (mul_nonneg hP.cLam_pos.le hH2) (by linarith)) hsmall.phi_window
-  have hCφv : 0 ≤ W.Cphi + W.Cvth := by linarith [hCphi, hW.Cvth_gt]
-  have hCW0 : 0 ≤ W.CW := by linarith [hW.CW_gt, hW.vbar_gt]
-  have hCWall : 0 ≤ W.CWall := by linarith [hPW.CWall_gt, hP.cLam_pos]
-  have hold : ∀ i : ℕ, 1 ≤ i → i ≤ n → ∀ j : ℕ, (j = n + 1 ∨ j = n + 2) →
-      |R.Omega i t| * (|Real.sin (R.phi i t)| * |Real.sin (R.phi j t - R.phi i t)|) ≤
-        15 * W.CW * W.Cvth ^ 2 * (S.sigma i * S.sTilt P N1 k (i + 1) ^ 2) := by
-    intro i hi1 hin j hj
-    obtain ⟨hΩl, hΩu, -⟩ := hB2.1 i hi1 (by omega)
-    have hσi : 0 < S.sigma i := hσpos i (by omega)
-    have hΩ0 : 0 ≤ R.Omega i t := le_trans (by
-      have := hW.cW_pos; exact mul_nonneg (by positivity) hσi.le) hΩl
-    obtain ⟨-, hneg, -, hφhi⟩ := h13t.2.2.2.1 i hi1 (by omega)
-    have hφabs : |R.phi i t| ≤ 3 * W.Cvth * S.sTilt P N1 k (i + 1) := by
-      rw [abs_of_neg hneg]; exact hφhi
-    have hjle : j ≤ n + 2 := by omega
-    have hij : i < j := by omega
-    obtain ⟨hθlo, hθhi⟩ := h13t.2.1 i j hi1 hij hjle (by omega)
-    have hθeq : R.thetaPair i j t = R.phi j t - R.phi i t := by
-      change R.tilt j t - R.tilt i t = _
-      unfold SkeletonReadout.tilt; rw [ite_eq_right (by omega), ite_eq_right (by omega)]
-    have hs1 : 0 ≤ S.sTilt P N1 k (i + 1) := (hS3.1 (i + 1) (by omega) (by omega)).1.le
-    have hθabs : |R.phi j t - R.phi i t| ≤ 5 / 2 * W.Cvth * S.sTilt P N1 k (i + 1) := by
-      have hθ0 : 0 ≤ R.thetaPair i j t :=
-        le_trans (mul_nonneg (mul_nonneg (by norm_num) hW.cvth_pos.le) hs1) hθlo
-      rw [← hθeq, abs_of_nonneg hθ0]
-      have hCs : 0 ≤ 2 * W.Cvth * S.sTilt P N1 k (i + 1) := mul_nonneg (by linarith) hs1
-      have h5 : 2 * W.Cvth * (1 + ε) * S.sTilt P N1 k (i + 1) ≤
-          2 * W.Cvth * (5 / 4) * S.sTilt P N1 k (i + 1) := by
-        have := mul_le_mul_of_nonneg_left (show 1 + ε ≤ 5 / 4 by linarith) hCs
-        linarith only [this]
-      have hθhi' : R.thetaPair i j t ≤ 2 * W.Cvth * (1 + ε) * S.sTilt P N1 k (i + 1) := hθhi
-      linarith only [hθhi', h5]
-    have h1 : |Real.sin (R.phi i t)| ≤ 3 * W.Cvth * S.sTilt P N1 k (i + 1) :=
-      (Real.abs_sin_le_abs).trans hφabs
-    have h2 : |Real.sin (R.phi j t - R.phi i t)| ≤ 5 / 2 * W.Cvth * S.sTilt P N1 k (i + 1) :=
-      (Real.abs_sin_le_abs).trans hθabs
-    have h3 : |R.Omega i t| ≤ 2 * W.CW * S.sigma i := by rw [abs_of_nonneg hΩ0]; exact hΩu
-    calc |R.Omega i t| * (|Real.sin (R.phi i t)| * |Real.sin (R.phi j t - R.phi i t)|)
-        ≤ (2 * W.CW * S.sigma i) * ((3 * W.Cvth * S.sTilt P N1 k (i + 1)) *
-            (5 / 2 * W.Cvth * S.sTilt P N1 k (i + 1))) :=
-          mul_le_mul h3 (mul_le_mul h1 h2 (abs_nonneg _) (by positivity)) (by positivity)
-            (by positivity)
-      _ = 15 * W.CW * W.Cvth ^ 2 * (S.sigma i * S.sTilt P N1 k (i + 1) ^ 2) := by ring
-  have e21 : n + 2 - 1 = n + 1 := by omega
-  have hσ1 : 0 < S.sigma (n + 1) := hσpos (n + 1) (by omega)
-  have hpar : |R.Omega (n + 1) t| * (|Real.sin (R.phi (n + 1) t)| *
-      |Real.sin (R.phi (n + 2) t - R.phi (n + 1) t)|) ≤
-        8 * W.CWall * W.Cvth * (W.Cphi + W.Cvth) * (ϖ * S.sigma (n + 1) * s) := by
-    have hΩabs : |R.Omega (n + 1) t| ≤ 2 * W.CWall * S.sigma (n + 1) := by
-      have hlo : -(2 * ε * S.sigma (n + 2 - 1)) ≤ R.Omega (n + 2 - 1) t := hΩlo
-      have hhi : R.Omega (n + 2 - 1) t ≤ 2 * W.CWall * S.sigma (n + 2 - 1) := hΩhi
-      rw [e21] at hlo hhi
-      have hεW : 2 * ε * S.sigma (n + 1) ≤ 2 * W.CWall * S.sigma (n + 1) := by
-        have : ε ≤ W.CWall := by linarith [hPW.CWall_gt, hP.cLam_pos, hε14]
-        have := mul_le_mul_of_nonneg_right this hσ1.le
-        linarith only [this]
-      rw [abs_le]; constructor <;> linarith
-    have hφp : |R.phi (n + 1) t| ≤ 2 * (W.Cphi + W.Cvth) * ϖ := by
-      have := hφprev; rwa [e21] at this
-    have hvt : R.phi (n + 2) t - R.phi (n + 1) t = R.vartheta (n + 2) t := by rfl
-    have h1 : |Real.sin (R.phi (n + 1) t)| ≤ 2 * (W.Cphi + W.Cvth) * ϖ :=
-      (Real.abs_sin_le_abs).trans hφp
-    have h2 : |Real.sin (R.phi (n + 2) t - R.phi (n + 1) t)| ≤ 2 * W.Cvth * s := by
-      rw [hvt]; refine (Real.abs_sin_le_abs).trans ?_
-      rw [abs_of_nonneg hϑ0]; exact hϑhi
-    calc |R.Omega (n + 1) t| * (|Real.sin (R.phi (n + 1) t)| *
-        |Real.sin (R.phi (n + 2) t - R.phi (n + 1) t)|)
-        ≤ (2 * W.CWall * S.sigma (n + 1)) * ((2 * (W.Cphi + W.Cvth) * ϖ) * (2 * W.Cvth * s)) :=
-          mul_le_mul hΩabs (mul_le_mul h1 h2 (abs_nonneg _) (by positivity)) (by positivity)
-            (by positivity)
-      _ = 8 * W.CWall * W.Cvth * (W.Cphi + W.Cvth) * (ϖ * S.sigma (n + 1) * s) := by ring
-  have hsumOld : ∑ i ∈ Finset.Ico 1 (n + 1), S.sigma i * S.sTilt P N1 k (i + 1) ^ 2 ≤ εs :=
-    hsum (n + 1) (by omega) (by omega)
-  have hparSmall : ϖ * S.sigma (n + 1) * s ≤ εs := by
-    have h := hleg.2.2; rw [e21] at h; exact h
-  have hKold : 0 ≤ 15 * W.CW * W.Cvth ^ 2 := by positivity
-  have hKpar : 0 ≤ 8 * W.CWall * W.Cvth * (W.Cphi + W.Cvth) := by positivity
-  have hbm : ∀ i ∈ Finset.Ico 1 (n + 2),
-      |R.Omega i t| * (|Real.sin (R.phi i t)| * |Real.sin (R.phi (n + 2) t - R.phi i t)|) ≤
-        (fun i ↦ if i = n + 1 then 8 * W.CWall * W.Cvth * (W.Cphi + W.Cvth) *
-          (ϖ * S.sigma (n + 1) * s) else
-          15 * W.CW * W.Cvth ^ 2 * (S.sigma i * S.sTilt P N1 k (i + 1) ^ 2)) i := by
-    intro i hi
-    obtain ⟨hi1, hi2⟩ := Finset.mem_Ico.1 hi
-    by_cases hin : i = n + 1
-    · subst hin
-      change _ ≤ (if n + 1 = n + 1 then _ else _)
-      rw [ite_eq_left rfl]; exact hpar
-    · change _ ≤ (if i = n + 1 then _ else _)
-      rw [ite_eq_right hin]; exact hold i hi1 (by omega) (n + 2) (Or.inr rfl)
-  have hFmB := abs_feedback_le R hP N1 k hz2m hpolm hbm
-  have hSumBm : (∑ i ∈ Finset.Ico 1 (n + 2), (fun i ↦ if i = n + 1 then
-      8 * W.CWall * W.Cvth * (W.Cphi + W.Cvth) * (ϖ * S.sigma (n + 1) * s) else
-      15 * W.CW * W.Cvth ^ 2 * (S.sigma i * S.sTilt P N1 k (i + 1) ^ 2)) i) ≤
-      (15 * W.CW * W.Cvth ^ 2 + 8 * W.CWall * W.Cvth * (W.Cphi + W.Cvth)) * εs := by
-    rw [Finset.sum_Ico_succ_top (by omega : 1 ≤ n + 1), ite_eq_left rfl]
-    have hcongr : ∑ i ∈ Finset.Ico 1 (n + 1), (fun i ↦ if i = n + 1 then
-        8 * W.CWall * W.Cvth * (W.Cphi + W.Cvth) * (ϖ * S.sigma (n + 1) * s) else
-        15 * W.CW * W.Cvth ^ 2 * (S.sigma i * S.sTilt P N1 k (i + 1) ^ 2)) i =
-        ∑ i ∈ Finset.Ico 1 (n + 1), 15 * W.CW * W.Cvth ^ 2 *
-          (S.sigma i * S.sTilt P N1 k (i + 1) ^ 2) :=
-      Finset.sum_congr rfl (fun i hi ↦ by
-        have : i ≠ n + 1 := by have := (Finset.mem_Ico.1 hi).2; omega
-        simp only [ite_eq_right this])
-    rw [hcongr, ← Finset.mul_sum]
-    have h1 := mul_le_mul_of_nonneg_left hsumOld hKold
-    have h2 := mul_le_mul_of_nonneg_left hparSmall hKpar
-    linarith only [h1, h2]
-  have hbp : ∀ i ∈ Finset.Ico 1 (n + 1),
-      |R.Omega i t| * (|Real.sin (R.phi i t)| * |Real.sin (R.phi (n + 1) t - R.phi i t)|) ≤
-        (fun i ↦ 15 * W.CW * W.Cvth ^ 2 * (S.sigma i * S.sTilt P N1 k (i + 1) ^ 2)) i := by
-    intro i hi
-    obtain ⟨hi1, hi2⟩ := Finset.mem_Ico.1 hi
-    exact hold i hi1 (by omega) (n + 1) (Or.inl rfl)
-  have hFpB := abs_feedback_le R hP N1 k (hz2old (n + 1) (by omega) le_rfl)
-    hpolp hbp
-  have hSumBp : (∑ i ∈ Finset.Ico 1 (n + 1), (fun i ↦ 15 * W.CW * W.Cvth ^ 2 *
-      (S.sigma i * S.sTilt P N1 k (i + 1) ^ 2)) i) ≤ 15 * W.CW * W.Cvth ^ 2 * εs := by
-    rw [← Finset.mul_sum]; exact mul_le_mul_of_nonneg_left hsumOld hKold
-  have hcoord : ∀ (v : EuclideanSpace ℝ (Fin 2)) (a : ℝ),
-      v = ‖v‖ • Mat2.unitAt a → v 1 = ‖v‖ * Real.cos a := by
-    intro v a h
-    have : v 1 = (‖v‖ • Mat2.unitAt a) 1 := by rw [← h]
-    rw [this, PiLp.smul_apply, smul_eq_mul, (Mat2.unitAt_coord a).2]
-  have hsmallTilt : 2 * (W.Cphi + W.Cvth) * ϖ + 2 * W.Cvth * s ≤ 1 / 3 := by
-    have h1 := hsmall.oldTilt_neg; have h2 := hW.cvth_lt
-    have h3 : 2 * (W.Cphi + W.Cvth) * ϖ ≤ 2 * (W.Cphi + W.Cvth) * εs :=
-      mul_le_mul_of_nonneg_left hϖε (by linarith)
-    have h4 : 2 * W.Cvth * s ≤ 2 * W.Cvth * εs := mul_le_mul_of_nonneg_left hsε (by linarith)
-    have h5 : 0 ≤ W.Cphi * εs := mul_nonneg hCphi hεs.le
-    linarith only [h1, h2, h3, h4, h5]
-  have hcosm : 1 / 2 ≤ Real.cos (R.phi (n + 2) t) := by
-    have hb : |R.phi (n + 2) t| ≤ 1 / 3 := hφtop.trans hsmallTilt
-    have h := Real.one_sub_sq_div_two_le_cos (x := R.phi (n + 2) t)
-    have h2 : R.phi (n + 2) t ^ 2 ≤ (1 / 3) ^ 2 := by cega
-    linarith only [h, h2]
-  have hcosp : 1 / 2 ≤ Real.cos (R.phi (n + 1) t) := by
-    have hb : |R.phi (n + 1) t| ≤ 1 / 3 := by
-      have h0 : |R.phi (n + 1) t| ≤ 2 * (W.Cphi + W.Cvth) * ϖ := by
-        have := hφprev; rw [e21] at this; exact this
-      have h1 : 0 ≤ 2 * W.Cvth * s := mul_nonneg (by linarith) hspos.le
-      linarith only [h0, h1, hsmallTilt]
-    have h := Real.one_sub_sq_div_two_le_cos (x := R.phi (n + 1) t)
-    have h2 : R.phi (n + 1) t ^ 2 ≤ (1 / 3) ^ 2 := by cega
-    linarith only [h, h2]
-  have hz2mEq := hcoord _ _ hpolm
-  have hz2pEq := hcoord _ _ hpolp
-  have hFmAbs : |R.feedback P N1 k (n + 2) t| ≤
-      2 * ((15 * W.CW * W.Cvth ^ 2 + 8 * W.CWall * W.Cvth * (W.Cphi + W.Cvth)) * εs) := by
-    refine hFmB.trans ?_
-    rw [div_le_iff₀ hz2m, hz2mEq]
-    have hS0 : 0 ≤ ∑ i ∈ Finset.Ico 1 (n + 2), (fun i ↦ if i = n + 1 then
-        8 * W.CWall * W.Cvth * (W.Cphi + W.Cvth) * (ϖ * S.sigma (n + 1) * s) else
-        15 * W.CW * W.Cvth ^ 2 * (S.sigma i * S.sTilt P N1 k (i + 1) ^ 2)) i :=
-      Finset.sum_nonneg (fun i hi ↦ le_trans (by positivity) (hbm i hi))
-    have hn := norm_nonneg (R.zeta (n + 2) t)
-    set K := (15 * W.CW * W.Cvth ^ 2 + 8 * W.CWall * W.Cvth * (W.Cphi + W.Cvth)) * εs
-    have h1 := mul_le_mul_of_nonneg_right hSumBm hn
-    have hK0 : 0 ≤ K * ‖R.zeta (n + 2) t‖ := mul_nonneg (le_trans hS0 hSumBm) hn
-    have h2 := mul_le_mul_of_nonneg_left hcosm hK0
-    linarith only [h1, h2]
-  have hFpAbs : |R.feedback P N1 k (n + 1) t| ≤ 2 * (15 * W.CW * W.Cvth ^ 2 * εs) := by
-    refine hFpB.trans ?_
-    rw [div_le_iff₀ (hz2old (n + 1) (by omega) le_rfl), hz2pEq]
-    have hS0 : 0 ≤ ∑ i ∈ Finset.Ico 1 (n + 1), (fun i ↦ 15 * W.CW * W.Cvth ^ 2 *
-        (S.sigma i * S.sTilt P N1 k (i + 1) ^ 2)) i :=
-      Finset.sum_nonneg (fun i hi ↦ le_trans (by positivity) (hbp i hi))
-    have hn := norm_nonneg (R.zeta (n + 1) t)
-    set K := 15 * W.CW * W.Cvth ^ 2 * εs
-    have h1 := mul_le_mul_of_nonneg_right hSumBp hn
-    have hK0 : 0 ≤ K * ‖R.zeta (n + 1) t‖ := mul_nonneg (le_trans hS0 hSumBp) hn
-    have h2 := mul_le_mul_of_nonneg_left hcosp hK0
-    linarith only [h1, h2]
-  have hΓeq : Sset.clock.Gam = S.Gam P N1 k (n + 2) :=
-    (Skeleton.ReadoutDict.readout_Gam_succ W P N1 k (n + 1)).symm
-  have hΛeq : Sset.clock.Lam = SkeletonReadout.Lam P N1 k (n + 2) :=
-    (Skeleton.ReadoutDict.readout_Lam_succ W P N1 k (n + 1)).symm
-  have ht1eq : (Sset.frozenAt pd.pr pd.th (S.lam (n + 2))).t1 = S.tOne (n + 2) :=
-    (Skeleton.ReadoutDict.readout_tOne_succ_eq W P N1 k (n + 1)).symm
-  have hZ : |StageField.Zdot pd.pr Sset.clock (Sset.frozenAt pd.pr pd.th (S.lam (n + 2))) t| ≤
-      (4 * P.H1p * (W.Cphi + 2 * W.Cvth) + 2 * P.cLam * P.H2p) * εs := by
-    have hH1p : 0 ≤ P.H1p := (abs_nonneg _).trans (hP.eta_deriv_bound 0)
-    have hH2p : 0 ≤ P.H2p := (abs_nonneg _).trans (hP.eta2_deriv_bound 0)
-    have hKZ : 0 ≤ (4 * P.H1p * (W.Cphi + 2 * W.Cvth) + 2 * P.cLam * P.H2p) * εs :=
-      mul_nonneg (add_nonneg (mul_nonneg (mul_nonneg (by norm_num : (0 : ℝ) ≤ 4) hH1p)
-        (by linarith)) (mul_nonneg (mul_nonneg (by norm_num : (0 : ℝ) ≤ 2) hP.cLam_pos.le) hH2p))
-        hεs.le
-    rcases le_or_gt t (S.tOne (n + 2)) with ht1 | _
-    · rw [Regularity.Zdot_eq_zero hpr (by rw [hΓeq]; exact hΓS.le) (by rw [hΛeq]; exact hΛS.le)
-        (by rw [ht1eq]; exact ht1), abs_zero]
-      exact hKZ
-    have htOneW : S.tOne (n + 2) ∈ Icc (S.tIn (n + 2)) (S.tB (n + 2)) :=
-      ⟨hordA.1.trans hordA.2, h1b⟩
-    have hw1 : Protocol.Readout.tIn pd (n + 1) ≤ S.tOne (n + 2) ∧
-        S.tOne (n + 2) ≤ Protocol.Readout.tB pd (n + 1) := by
-      rw [← Bridge.readout_tIn_succ W P N1 k (n + 1), ← Bridge.readout_tB_succ W P N1 k (n + 1)]
-      exact ⟨htOneW.1, htOneW.2⟩
-    have hpre : Sset.family pd.pr pd.th (S.lam (n + 2)) (Sset.t1 pd.pr pd.th) =
-        Sset.preSteer pd.pr pd.th (Sset.t1 pd.pr pd.th) := by
-      have ht1' : Sset.tin ≤ Sset.t1 pd.pr pd.th := by
-        have := hw1.1; rw [Skeleton.ReadoutDict.readout_tOne_succ_eq W P N1 k (n + 1)] at this
-        exact (Bridge.stage_times_eq pd (n + 1)).1 ▸ this
-      exact RunGlue.family_eqOn_preSteer H hnd' h1b' hlam' ⟨ht1', le_rfl⟩
-    have hζ1 : R.zeta (n + 2) (S.tOne (n + 2)) =
-        Readings.zeta Sset.P (Sset.preSteer pd.pr pd.th (Sset.t1 pd.pr pd.th))
-          (Fin.last (n + 1)) := by
-      have h := Bridge.familyReadout_zeta_eq W P N1 k (S.lam (n + 2)) hw1 (Fin.last (n + 1))
-      rw [Fin.val_last] at h
-      rw [h, ← hpre, ← Skeleton.ReadoutDict.readout_tOne_succ_eq W P N1 k (n + 1)]
-      rfl
-    have hB1' := hbootR.1 (S.tOne (n + 2)) htOneW
-    obtain ⟨-, hφtop1, -, -, -, -, -, _, hζhi1⟩ := hB1'
-    have hz21 : 0 < (R.zeta (n + 2) (S.tOne (n + 2))) 1 := by
-      have h := (hdV (S.tOne (n + 2)) htOneW).2.2
-      rw [← atLam_zeta_eq hAt htOneW (show 1 ≤ n + 2 by omega) le_rfl] at h
-      have h1 := hsmall.chart_window; have h2 := hW.zeta2Lo_pos
-      exact lt_of_lt_of_le (by linarith only [h1, h2]) h
-    have hpol1 := polar W P N1 k (S.lam (n + 2)) hw1 (Fin.last (n + 1))
-      (by rw [Fin.val_last]; exact hz21)
-    rw [Fin.val_last] at hpol1
-    have hz1abs : |(Sset.frozenAt pd.pr pd.th (S.lam (n + 2))).z1| ≤
-        2 * (2 * (W.Cphi + W.Cvth) * ϖ + 2 * W.Cvth * s) := by
-      change |(Readings.zeta Sset.P (Sset.preSteer pd.pr pd.th (Sset.t1 pd.pr pd.th))
-        (Fin.last (n + 1))) 0| ≤ _
-      rw [← hζ1]
-      have : (R.zeta (n + 2) (S.tOne (n + 2))) 0 =
-          ‖R.zeta (n + 2) (S.tOne (n + 2))‖ * Real.sin (R.phi (n + 2) (S.tOne (n + 2))) := by
-        have h0 : (R.zeta (n + 2) (S.tOne (n + 2))) 0 =
-            (‖R.zeta (n + 2) (S.tOne (n + 2))‖ •
-              Mat2.unitAt (R.phi (n + 2) (S.tOne (n + 2)))) 0 := by rw [← hpol1]
-        rw [h0, PiLp.smul_apply, smul_eq_mul, (Mat2.unitAt_coord _).1]
-      rw [this, abs_mul, abs_of_nonneg (norm_nonneg _)]
-      exact mul_le_mul hζhi1 ((Real.abs_sin_le_abs).trans hφtop1) (abs_nonneg _) zero_le_two
-    have hχ1le : (Sset.frozenAt pd.pr pd.th (S.lam (n + 2))).chi1 ≤ 2 := by
-      change ‖Readings.zeta Sset.P (Sset.preSteer pd.pr pd.th (Sset.t1 pd.pr pd.th))
-        (Fin.last (n + 1))‖ ≤ 2
-      rw [← hζ1]; exact hζhi1
-    have hχ10 : 0 ≤ (Sset.frozenAt pd.pr pd.th (S.lam (n + 2))).chi1 := norm_nonneg _
-    have hlam0 : 0 ≤ (Sset.frozenAt pd.pr pd.th (S.lam (n + 2))).lam := hlam.1
-    have hZle := SteerControlBound.abs_Zdot_le hpr hP.eta_deriv_bound hP.eta2_deriv_bound
-      Sset.clock (Sset.frozenAt pd.pr pd.th (S.lam (n + 2))) (by rw [hΓeq]; exact hΓS.le)
-      (by rw [hΛeq]; exact hΛS.le) hlam0 hχ10 t
-    rw [hΓeq, hΛeq] at hZle
-    have hΓle : S.Gam P N1 k (n + 2) ≤ S.sigma (n + 1) * s := by
-      change S.sigma (n + 2 - 1) * Real.sin (S.sTilt P N1 k (n + 2)) ≤ _
-      rw [e21]
-      exact mul_le_mul_of_nonneg_left (Real.sin_le hspos.le) hσ1.le
-    have hlamle : (Sset.frozenAt pd.pr pd.th (S.lam (n + 2))).lam ≤
-        P.cLam * SkeletonReadout.Lam P N1 k (n + 2) * s := by
-      change S.lam (n + 2) ≤ _
-      refine hlam.2.trans ?_
-      change (if n + 2 ≤ 1 then P.cLam * P.Lambda1 * Real.sin P.sStar else
-        P.cLam * logGain P N1 k (n + 2) * Real.sin (S.sTilt P N1 k (n + 2))) ≤ _
-      rw [ite_eq_right (by omega)]
-      change P.cLam * logGain P N1 k (n + 2) * Real.sin s ≤
-        P.cLam * (if n + 2 ≤ 1 then P.Lambda1 else logGain P N1 k (n + 2)) * s
-      rw [ite_eq_right (by omega)]
-      exact mul_le_mul_of_nonneg_left (Real.sin_le hspos.le)
-        (mul_nonneg hP.cLam_pos.le hLpos.le)
-    have hΛL : SkeletonReadout.Lam P N1 k (n + 2) = logGain P N1 k (n + 2) := by rfl
-    have hleg1 : S.sigma (n + 1) * s ^ 2 ≤ εs := by have h := hleg.1; rw [e21] at h; exact h
-    have hleg2 : logGain P N1 k (n + 2) ^ 2 * S.Gam P N1 k (n + 2) * s ≤ εs := hleg.2.1
-    rw [hΛL] at hlamle hZle
-    exact zdot_arith hZle hz1abs hχ1le hχ10 hΓle hΓS.le hlamle hLpos.le
-      hspos.le hP.cLam_pos.le hH1p hH2p hCφv hCv hϖ0 hleg1 hleg2 hparSmall
+  have hCv : 0 ≤ W.Cvth := by linarith [hW.Cvth_gt]
+  have hparSmall : S.varpi P N1 k (n + 2) * S.sigma (n + 1) * S.sTilt P N1 k (n + 2) ≤ εs := by
+    have h := hleg.2.2; rw [show n + 2 - 1 = n + 1 by omega] at h; exact h
+  obtain ⟨hFmAbs, hFpAbs, hz2ge⟩ := feedback_bounds W L P ε εs N1 k n R t (S.tB (n + 2)) hW hP
+    hPW hε14 hsmall hCphi hbootR (h413 (S.lam (n + 2)) hlam (S.tB (n + 2))).1 hJ hHR ht
+    (hz2top t ht) (hz2old (n + 1) (by omega) le_rfl) hpolm hpolp hH.1.sigma_pos
+    (fun i hi1 hin ↦ (hS3.1 (i + 1) (by omega) (by omega)).1.le) hspos hS3m.2.1 hS3m.2.2.2.1
+    (hsum (n + 1) (by omega) (by omega)) hparSmall
+  have hZ := abs_Zdot_le W L P ε εs N1 k n (S.lam (n + 2)) t hW hP hεs hsmall hsched hH hnd' hlam
+    hbootR hz2top (by linarith [hCphi, hW.Cvth_gt]) hCv
   have hSig : 60 * W.CW * W.Cvth ^ 2 + 16 * W.CWall * W.Cvth * (W.Cphi + W.Cvth) +
       16 * P.H1p * (W.Cphi + 2 * W.Cvth) + 8 * P.cLam * P.H2p ≤ L.kSigmaSum := hDom.kSigmaSum_dom2
   have hH1p : 0 ≤ P.H1p := (abs_nonneg _).trans (hP.eta_deriv_bound 0)
@@ -552,10 +590,6 @@ theorem PsidotCeilingClosed.proof : PsidotCeilingClosed := by
     rw [Fin.val_last] at h
     rw [h]
     rfl
-  have hz2ge : 1 / 4 ≤ (R.zeta (n + 2) t) 1 := by
-    rw [hz2mEq]
-    have := mul_le_mul hζlo hcosm (by norm_num) (norm_nonneg _)
-    linarith only [this]
   have hFm' : Readings.feedback pd.pr.eta Sset.P t x (n + 2) = R.feedback P N1 k (n + 2) t := hFm
   have hFp' : Readings.feedback pd.pr.eta Sset.P t x (n + 2 - 1) = R.feedback P N1 k (n + 1) t :=
     hFp

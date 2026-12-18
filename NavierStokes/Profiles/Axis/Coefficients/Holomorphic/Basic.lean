@@ -80,7 +80,7 @@ private theorem term_factorial_bound (I : Window) {ε R s : ℝ} (hε : 0 < ε)
       (‖A‖ / (1 - s) * (m.factorial : ℝ) * ((ε * (1 - s))⁻¹) ^ m) *
         (((n : ℝ) + 1) ^ k * (R / 20 / s) ^ n) := by
   have hs0 : 0 < s := lt_trans (by positivity : 0 < R / 20) hs
-  have hj : |jet I (weight ε) A.1 n m p.2| ≤ weight ε n m * ‖A‖ := by
+  have hj : |jet I (weight ε) A.val n m p.2| ≤ weight ε n m * ‖A‖ := by
     simpa only [abs_of_pos (weight_pos hε n m)] using
       abs_jet_le I (weight ε) A n m p.2
   have hp0 : 0 ≤ (R / 20 / s) ^ n := by positivity
@@ -181,8 +181,8 @@ private theorem complexLinearForm_norm (u v : ℂ) :
 private theorem complexLinearForm_tsum {u v : ℕ → ℂ} (hu : Summable u) (hv : Summable v) :
     (∑' n, complexLinearForm (u n) (v n)) =
       complexLinearForm (∑' n, u n) (∑' n, v n) := by
-  let R := ContinuousLinearMap.smulRightL ℝ ℂ ℂ Complex.reCLM
-  let S := ContinuousLinearMap.smulRightL ℝ ℂ ℂ Complex.imCLM
+  let R := ContinuousLinearMap.smulRightL ℝ ℝ ℝ ℂ ℂ Complex.reCLM
+  let S := ContinuousLinearMap.smulRightL ℝ ℝ ℝ ℂ ℂ Complex.imCLM
   change tsum (fun n : ℕ ↦ R (u n) + S (v n)) = R (tsum u) + S (tsum v)
   rw [Summable.tsum_add (R.summable hu) (S.summable hv), R.map_tsum hu, S.map_tsum hv]
 

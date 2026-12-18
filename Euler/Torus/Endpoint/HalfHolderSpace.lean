@@ -202,11 +202,11 @@ noncomputable def HalfHolder.ofBound (f : C(X, E)) {M : ℝ}
     (Real.sqrt (dist q.val.1 q.val.2))⁻¹ • (f q.val.1 - f q.val.2)
   have hgcont : Continuous g := by
     have hd : Continuous (fun q : DistinctPairs X => Real.sqrt (dist q.val.1 q.val.2)) :=
-      Real.continuous_sqrt.comp (continuous_subtype_val.fst.dist continuous_subtype_val.snd)
+      Real.continuous_sqrt.comp (continuous_subtypeVal.fst.dist continuous_subtypeVal.snd)
     have hne (q : DistinctPairs X) : Real.sqrt (dist q.val.1 q.val.2) ≠ 0 :=
       (Real.sqrt_pos.2 (dist_pos.mpr q.property)).ne'
-    exact (hd.inv₀ hne).smul ((f.continuous.comp continuous_subtype_val.fst).sub
-      (f.continuous.comp continuous_subtype_val.snd))
+    exact (hd.inv₀ hne).smul ((f.continuous.comp continuous_subtypeVal.fst).sub
+      (f.continuous.comp continuous_subtypeVal.snd))
   have hgbound (q : DistinctPairs X) : ‖g q‖ ≤ M := by
     have hd : 0 < Real.sqrt (dist q.val.1 q.val.2) := Real.sqrt_pos.2 (dist_pos.mpr q.property)
     dsimp only [g]

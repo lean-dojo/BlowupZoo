@@ -126,7 +126,7 @@ theorem endpointDisplacement_terminal (Y : CylinderL2 P U) :
   change initialPrimitive T D.time_pos.le
     (constantFieldOperator T D.time_pos.le (T⁻¹ • Y)-
       (D.endpointCorrection P Y : TimeLp T (CylinderL2 P U))) _ = Y
-  rw [map_sub,ContinuousMap.sub_apply,initialPrimitive_constantFieldOperator,
+  rw [map_sub,sub_apply,initialPrimitive_constantFieldOperator,
     initialPrimitive_eq_terminal_sub,terminalPrimitive_terminal]
   change T • (T⁻¹ • Y)-(0-initialTrace T D.time_pos.le
     (D.endpointCorrection P Y : TimeLp T (CylinderL2 P U))) = Y

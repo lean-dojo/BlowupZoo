@@ -260,7 +260,7 @@ private theorem cutoff_commutator_bound {R : ℝ} (hR : 0 < R) {w : ℝ^3 → �
     (ComparisonCutoffs.cutoff_smooth R).continuous.measurable
     (ComparisonCutoffs.cutoff_mem_Icc R) (cutoff_lipschitz hR) hg
     (rTest R hR w hw) (fluxTest R hR w hw)
-    (fluxTest_eq_multiplier_rTest R hR w hw) ((rTest R hR w hw).memLp 4)
+    (fluxTest_eq_multiplier_rTest R hR w hw) ((rTest R hR w hw).memLp 4 (by norm_num))
   have h4 := (PressureFluxTest.cutoffTest_four_bound hR hw hw2).2
   rw [← lpNorm_ofReal] at h4
   have := Comparison.rieszCommutatorConstant_pos

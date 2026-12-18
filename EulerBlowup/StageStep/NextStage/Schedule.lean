@@ -144,7 +144,7 @@ theorem manR_sched_aux_units
           ((T'.pl.N i / ‖T'.pl.xi i t‖ : ℝ) : ℂ) * (⟨T'.pl.xiN i t 0, T'.pl.xiN i t 1⟩ : ℂ) := by
         apply Complex.ext <;> simp
       rw [hce, mul_assoc]
-      exact Complex.arg_real_mul _ hc
+      exact Complex.arg_ofReal_mul hc _
     rw [harg] at htr; exact htr
   have hdist : ∀ i ≤ k, ‖Tower.unitVec (T'.pl.xi i t) - e 1‖ ^ 2 ≤ T'.pl.tauTilt i t ^ 2 := by
     intro i hi
@@ -910,7 +910,7 @@ private theorem psi0_sq_facts_aux_gauge2 (L β C : ℝ) (hL : (632 : ℝ) ≤ L)
   have hlogL : 6 ≤ Real.log L := by
     rw [Real.le_log_iff_exp_le hL0]
     have h := Real.exp_one_lt_d9
-    have h6 : Real.exp 6 = Real.exp 1 ^ 6 := by rw [← Real.exp_nat_mul]; norm_num
+    have h6 : Real.exp 6 = Real.exp 1 ^ 6 := by rw [← exp_natCast_mul]; norm_num
     have hp : Real.exp 1 ^ 6 ≤ (2.7182818286 : ℝ) ^ 6 := pow_le_pow_left₀ (Real.exp_pos 1).le h.le 6
     rw [h6]
     have : (2.7182818286 : ℝ) ^ 6 ≤ 632 := by norm_num

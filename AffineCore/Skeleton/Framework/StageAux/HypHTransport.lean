@@ -74,6 +74,89 @@ theorem psiWith_agree_le_tIn (pd : Protocol.ProtocolData) {m : ℕ} (l : ℝ)
     rw [Protocol.StageSetup.StageLeaves.family_self, Protocol.traj_tin]
   · rw [Protocol.psiWith_off pd hfa, Protocol.psiWith_plain, Protocol.psiWith_plain]
 
+/-- Interval integrability transfers along functions that agree on `uIcc a b`. -/
+private theorem intervalIntegrable_of_eqOn_uIcc {f g : ℝ → ℝ} {a b : ℝ}
+    (hfg : ∀ t ∈ uIcc a b, f t = g t) (hf : IntervalIntegrable f volume a b) :
+    IntervalIntegrable g volume a b := by
+  constructor
+  · exact hf.1.congr_fun (fun t ht ↦ hfg t (Ioc_subset_Icc_self.trans Icc_subset_uIcc ht))
+      measurableSet_Ioc
+  · exact hf.2.congr_fun (fun t ht ↦ hfg t (Ioc_subset_Icc_self.trans Icc_subset_uIcc' ht))
+      measurableSet_Ioc
+
+open Protocol in
+/-- Two readouts whose `ψ` and layers agree at time `t` agree at `t` in every field `hypH` reads. -/
+private theorem hypH_of_agree_at (P : DesignParams) (N1 : ℝ) (k : ℕ → ℕ) (pd : ProtocolData)
+    (m₁ m₂ : ℕ) (l₁ l₂ : ℝ) {t : ℝ} (hψ : psiWith pd m₁ l₁ t = psiWith pd m₂ l₂ t)
+    (hL : ∀ j : ℕ, layerWith pd m₁ l₁ j t = layerWith pd m₂ l₂ j t) (j : ℕ) :
+    (readoutWith P pd m₁ l₁).psi t = (readoutWith P pd m₂ l₂).psi t ∧
+    (readoutWith P pd m₁ l₁).M j t = (readoutWith P pd m₂ l₂).M j t ∧
+    (readoutWith P pd m₁ l₁).Minv j t = (readoutWith P pd m₂ l₂).Minv j t ∧
+    (readoutWith P pd m₁ l₁).zeta j t = (readoutWith P pd m₂ l₂).zeta j t ∧
+    (readoutWith P pd m₁ l₁).phi j t = (readoutWith P pd m₂ l₂).phi j t ∧
+    (readoutWith P pd m₁ l₁).Omega j t = (readoutWith P pd m₂ l₂).Omega j t ∧
+    (readoutWith P pd m₁ l₁).Pamp j t = (readoutWith P pd m₂ l₂).Pamp j t ∧
+    (readoutWith P pd m₁ l₁).rho j t = (readoutWith P pd m₂ l₂).rho j t ∧
+    (readoutWith P pd m₁ l₁).Aamp P N1 j t = (readoutWith P pd m₂ l₂).Aamp P N1 j t ∧
+    (readoutWith P pd m₁ l₁).vartheta j t = (readoutWith P pd m₂ l₂).vartheta j t ∧
+    (readoutWith P pd m₁ l₁).ahat P N1 k j t = (readoutWith P pd m₂ l₂).ahat P N1 k j t ∧
+    (readoutWith P pd m₁ l₁).bhat j t = (readoutWith P pd m₂ l₂).bhat j t := by
+  have eψ : (readoutWith P pd m₁ l₁).psi t = (readoutWith P pd m₂ l₂).psi t := hψ
+  have eM : ∀ j, (readoutWith P pd m₁ l₁).M j t = (readoutWith P pd m₂ l₂).M j t := by
+    intro j; change (layerWith pd m₁ l₁ j t).M = (layerWith pd m₂ l₂ j t).M
+    rw [hL j]
+  have eMinv : ∀ j, (readoutWith P pd m₁ l₁).Minv j t = (readoutWith P pd m₂ l₂).Minv j t := by
+    intro j
+    change Mat2.transpose (Mat2.cotrans (layerWith pd m₁ l₁ j t).M) =
+      Mat2.transpose (Mat2.cotrans (layerWith pd m₂ l₂ j t).M)
+    rw [hL j]
+  have eζ : ∀ j, (readoutWith P pd m₁ l₁).zeta j t = (readoutWith P pd m₂ l₂).zeta j t := by
+    intro j
+    change Mat2.cotrans (layerWith pd m₁ l₁ j t).M _ = Mat2.cotrans (layerWith pd m₂ l₂ j t).M _
+    rw [hL j]
+  have eφ : ∀ j, (readoutWith P pd m₁ l₁).phi j t = (readoutWith P pd m₂ l₂).phi j t := by
+    intro j
+    change Real.arcsin ((Mat2.unitVec (Mat2.cotrans (layerWith pd m₁ l₁ j t).M _)) 0) =
+      Real.arcsin ((Mat2.unitVec (Mat2.cotrans (layerWith pd m₂ l₂ j t).M _)) 0)
+    rw [hL j]
+  have eΘ : ∀ j, (readoutWith P pd m₁ l₁).Theta j t = (readoutWith P pd m₂ l₂).Theta j t := by
+    intro j
+    change (layerWith pd m₁ l₁ j t).Theta = (layerWith pd m₂ l₂ j t).Theta
+    rw [hL j]
+  have eΩ : ∀ j, (readoutWith P pd m₁ l₁).Omega j t = (readoutWith P pd m₂ l₂).Omega j t := by
+    intro j
+    change (layerWith pd m₁ l₁ j t).Omega = (layerWith pd m₂ l₂ j t).Omega
+    rw [hL j]
+  have eP : ∀ j, (readoutWith P pd m₁ l₁).Pamp j t = (readoutWith P pd m₂ l₂).Pamp j t := by
+    intro j; unfold SkeletonReadout.Pamp; rw [eΘ j]
+  have eρ : ∀ j, (readoutWith P pd m₁ l₁).rho j t = (readoutWith P pd m₂ l₂).rho j t := by
+    intro j; unfold SkeletonReadout.rho; rw [eζ j]
+  have eA : ∀ j, (readoutWith P pd m₁ l₁).Aamp P N1 j t =
+      (readoutWith P pd m₂ l₂).Aamp P N1 j t := by
+    intro j; unfold SkeletonReadout.Aamp; rw [eζ j, eP j]
+  have etilt : ∀ j, (readoutWith P pd m₁ l₁).tilt j t = (readoutWith P pd m₂ l₂).tilt j t := by
+    intro j; unfold SkeletonReadout.tilt; rw [eψ, eφ j]
+  have eϑ : ∀ j, (readoutWith P pd m₁ l₁).vartheta j t =
+      (readoutWith P pd m₂ l₂).vartheta j t := by
+    intro j; unfold SkeletonReadout.vartheta; rw [etilt, etilt]
+  have eθ : ∀ i j, (readoutWith P pd m₁ l₁).thetaPair i j t =
+      (readoutWith P pd m₂ l₂).thetaPair i j t := by
+    intro i j; unfold SkeletonReadout.thetaPair; rw [etilt, etilt]
+  have eramp : ∀ i, (readoutWith P pd m₁ l₁).ramp P N1 k i t =
+      (readoutWith P pd m₂ l₂).ramp P N1 k i t := fun _ ↦ rfl
+  have eG : ∀ j, (readoutWith P pd m₁ l₁).calG P N1 k j t =
+      (readoutWith P pd m₂ l₂).calG P N1 k j t := by
+    intro j
+    unfold SkeletonReadout.calG
+    refine Finset.sum_congr rfl fun i _ ↦ ?_
+    rw [eramp, eA, eθ]
+  have ea : (readoutWith P pd m₁ l₁).ahat P N1 k j t =
+      (readoutWith P pd m₂ l₂).ahat P N1 k j t := by
+    unfold SkeletonReadout.ahat; rw [eG, eζ]; rfl
+  have eb : (readoutWith P pd m₁ l₁).bhat j t = (readoutWith P pd m₂ l₂).bhat j t := by
+    unfold SkeletonReadout.bhat; rw [eζ]; rfl
+  exact ⟨eψ, eM j, eMinv j, eζ j, eφ j, eΩ j, eP j, eρ j, eA j, eϑ j, ea, eb⟩
+
 /-- If two readouts agree in `ψ` and every layer up to `tIn m`, `hypH` at stage `m` transfers from
 one to the other. -/
 private theorem hypH_of_agree (W : StageWindows) (L : StageLetters) (P : DesignParams)
@@ -84,87 +167,20 @@ private theorem hypH_of_agree (W : StageWindows) (L : StageLetters) (P : DesignP
     (h : hypH W L P ε εs N1 k (Protocol.readoutWith P pd m₁ l₁) m) :
       hypH W L P ε εs N1 k (Protocol.readoutWith P pd m₂ l₂) m := by
   obtain ⟨H, E⟩ := h
-  have eψ : ∀ t, t ≤ (Protocol.readoutWith P pd m₁ l₁).tIn m →
-      (Protocol.readoutWith P pd m₁ l₁).psi t = (Protocol.readoutWith P pd m₂ l₂).psi t :=
-    fun t ht ↦ (hag t ht).1
-  have eM : ∀ t, t ≤ (Protocol.readoutWith P pd m₁ l₁).tIn m →
-      ∀ j, (Protocol.readoutWith P pd m₁ l₁).M j t = (Protocol.readoutWith P pd m₂ l₂).M j t := by
-    intro t ht j; change (Protocol.layerWith pd m₁ l₁ j t).M = (Protocol.layerWith pd m₂ l₂ j t).M
-    rw [(hag t ht).2 j]
-  have eMinv : ∀ t, t ≤ (Protocol.readoutWith P pd m₁ l₁).tIn m →
-      ∀ j, (Protocol.readoutWith P pd m₁ l₁).Minv j t =
-      (Protocol.readoutWith P pd m₂ l₂).Minv j t := by
-    intro t ht j
-    change Mat2.transpose (Mat2.cotrans (Protocol.layerWith pd m₁ l₁ j t).M) =
-      Mat2.transpose (Mat2.cotrans (Protocol.layerWith pd m₂ l₂ j t).M)
-    rw [(hag t ht).2 j]
-  have eζ : ∀ t, t ≤ (Protocol.readoutWith P pd m₁ l₁).tIn m →
-      ∀ j, (Protocol.readoutWith P pd m₁ l₁).zeta j t =
-      (Protocol.readoutWith P pd m₂ l₂).zeta j t := by
-    intro t ht j
-    change Mat2.cotrans (Protocol.layerWith pd m₁ l₁ j t).M _ =
-      Mat2.cotrans (Protocol.layerWith pd m₂ l₂ j t).M _
-    rw [(hag t ht).2 j]
-  have eφ : ∀ t, t ≤ (Protocol.readoutWith P pd m₁ l₁).tIn m →
-      ∀ j, (Protocol.readoutWith P pd m₁ l₁).phi j t =
-      (Protocol.readoutWith P pd m₂ l₂).phi j t := by
-    intro t ht j
-    change Real.arcsin ((Mat2.unitVec (Mat2.cotrans (Protocol.layerWith pd m₁ l₁ j t).M _)) 0) =
-      Real.arcsin ((Mat2.unitVec (Mat2.cotrans (Protocol.layerWith pd m₂ l₂ j t).M _)) 0)
-    rw [(hag t ht).2 j]
-  have eΘ : ∀ t, t ≤ (Protocol.readoutWith P pd m₁ l₁).tIn m →
-      ∀ j, (Protocol.readoutWith P pd m₁ l₁).Theta j t =
-      (Protocol.readoutWith P pd m₂ l₂).Theta j t := by
-    intro t ht j
-    change (Protocol.layerWith pd m₁ l₁ j t).Theta = (Protocol.layerWith pd m₂ l₂ j t).Theta
-    rw [(hag t ht).2 j]
-  have eΩ : ∀ t, t ≤ (Protocol.readoutWith P pd m₁ l₁).tIn m →
-      ∀ j, (Protocol.readoutWith P pd m₁ l₁).Omega j t =
-      (Protocol.readoutWith P pd m₂ l₂).Omega j t := by
-    intro t ht j
-    change (Protocol.layerWith pd m₁ l₁ j t).Omega = (Protocol.layerWith pd m₂ l₂ j t).Omega
-    rw [(hag t ht).2 j]
-  have eP : ∀ t, t ≤ (Protocol.readoutWith P pd m₁ l₁).tIn m →
-      ∀ j, (Protocol.readoutWith P pd m₁ l₁).Pamp j t =
-      (Protocol.readoutWith P pd m₂ l₂).Pamp j t := by
-    intro t ht j; unfold SkeletonReadout.Pamp; rw [eΘ t ht j]
-  have eρ : ∀ t, t ≤ (Protocol.readoutWith P pd m₁ l₁).tIn m →
-      ∀ j, (Protocol.readoutWith P pd m₁ l₁).rho j t =
-      (Protocol.readoutWith P pd m₂ l₂).rho j t := by
-    intro t ht j; unfold SkeletonReadout.rho; rw [eζ t ht j]
-  have eA : ∀ t, t ≤ (Protocol.readoutWith P pd m₁ l₁).tIn m →
-      ∀ j, (Protocol.readoutWith P pd m₁ l₁).Aamp P N1 j t =
-      (Protocol.readoutWith P pd m₂ l₂).Aamp P N1 j t := by
-    intro t ht j; unfold SkeletonReadout.Aamp; rw [eζ t ht j, eP t ht j]
-  have etilt : ∀ t, t ≤ (Protocol.readoutWith P pd m₁ l₁).tIn m →
-      ∀ j, (Protocol.readoutWith P pd m₁ l₁).tilt j t =
-      (Protocol.readoutWith P pd m₂ l₂).tilt j t := by
-    intro t ht j; unfold SkeletonReadout.tilt; rw [eψ t ht, eφ t ht j]
-  have eϑ : ∀ t, t ≤ (Protocol.readoutWith P pd m₁ l₁).tIn m →
-      ∀ j, (Protocol.readoutWith P pd m₁ l₁).vartheta j t =
-      (Protocol.readoutWith P pd m₂ l₂).vartheta j t := by
-    intro t ht j; unfold SkeletonReadout.vartheta; rw [etilt t ht, etilt t ht]
-  have eθ : ∀ t, t ≤ (Protocol.readoutWith P pd m₁ l₁).tIn m →
-      ∀ i j, (Protocol.readoutWith P pd m₁ l₁).thetaPair i j t =
-      (Protocol.readoutWith P pd m₂ l₂).thetaPair i j t := by
-    intro t ht i j; unfold SkeletonReadout.thetaPair; rw [etilt t ht, etilt t ht]
-  have eramp : ∀ t i, (Protocol.readoutWith P pd m₁ l₁).ramp P N1 k i t =
-      (Protocol.readoutWith P pd m₂ l₂).ramp P N1 k i t := fun _ _ ↦ rfl
-  have eG : ∀ t, t ≤ (Protocol.readoutWith P pd m₁ l₁).tIn m →
-      ∀ j, (Protocol.readoutWith P pd m₁ l₁).calG P N1 k j t =
-      (Protocol.readoutWith P pd m₂ l₂).calG P N1 k j t := by
-    intro t ht j
-    unfold SkeletonReadout.calG
-    refine Finset.sum_congr rfl fun i _ ↦ ?_
-    rw [eramp, eA t ht, eθ t ht]
-  have ea : ∀ t, t ≤ (Protocol.readoutWith P pd m₁ l₁).tIn m →
-      ∀ j, (Protocol.readoutWith P pd m₁ l₁).ahat P N1 k j t =
-      (Protocol.readoutWith P pd m₂ l₂).ahat P N1 k j t := by
-    intro t ht j; unfold SkeletonReadout.ahat; rw [eG t ht, eζ t ht]; rfl
-  have eb : ∀ t, t ≤ (Protocol.readoutWith P pd m₁ l₁).tIn m →
-      ∀ j, (Protocol.readoutWith P pd m₁ l₁).bhat j t =
-      (Protocol.readoutWith P pd m₂ l₂).bhat j t := by
-    intro t ht j; unfold SkeletonReadout.bhat; rw [eζ t ht]; rfl
+  have F := fun t (ht : t ≤ (Protocol.readoutWith P pd m₁ l₁).tIn m) (j : ℕ) ↦
+    hypH_of_agree_at P N1 k pd m₁ m₂ l₁ l₂ (hag t ht).1 (hag t ht).2 j
+  have eψ := fun t ht ↦ (F t ht 0).1
+  have eM := fun t ht j ↦ (F t ht j).2.1
+  have eMinv := fun t ht j ↦ (F t ht j).2.2.1
+  have eζ := fun t ht j ↦ (F t ht j).2.2.2.1
+  have eφ := fun t ht j ↦ (F t ht j).2.2.2.2.1
+  have eΩ := fun t ht j ↦ (F t ht j).2.2.2.2.2.1
+  have eP := fun t ht j ↦ (F t ht j).2.2.2.2.2.2.1
+  have eρ := fun t ht j ↦ (F t ht j).2.2.2.2.2.2.2.1
+  have eA := fun t ht j ↦ (F t ht j).2.2.2.2.2.2.2.2.1
+  have eϑ := fun t ht j ↦ (F t ht j).2.2.2.2.2.2.2.2.2.1
+  have ea := fun t ht j ↦ (F t ht j).2.2.2.2.2.2.2.2.2.2.1
+  have eb := fun t ht j ↦ (F t ht j).2.2.2.2.2.2.2.2.2.2.2
   have hm2 := H.two_le
   have tBeq : ∀ j, 1 ≤ j → j < m → (Protocol.readoutWith P pd m₁ l₁).tB j =
       (Protocol.readoutWith P pd m₁ l₁).tIn (j + 1) := fun j hj hjm ↦
@@ -189,14 +205,6 @@ private theorem hypH_of_agree (W : StageWindows) (L : StageLetters) (P : DesignP
   have tA_le : ∀ j, 1 ≤ j → j < m → (Protocol.readoutWith P pd m₁ l₁).tA j ≤
       (Protocol.readoutWith P pd m₁ l₁).tIn m := fun j hj hjm ↦
     (H.times j hj hjm).2.1.le.trans (((H.times j hj hjm).2.2.1.le).trans (tB_le j hj hjm))
-  have hII : ∀ {f g : ℝ → ℝ} {a b : ℝ}, (∀ t ∈ uIcc a b, f t = g t) →
-      IntervalIntegrable f volume a b → IntervalIntegrable g volume a b := by
-    intro f g a b hfg hf
-    constructor
-    · exact hf.1.congr_fun (fun t ht ↦ hfg t (Ioc_subset_Icc_self.trans Icc_subset_uIcc ht))
-        measurableSet_Ioc
-    · exact hf.2.congr_fun (fun t ht ↦ hfg t (Ioc_subset_Icc_self.trans Icc_subset_uIcc' ht))
-        measurableSet_Ioc
   refine ⟨?_, ?_⟩
   · exact {
       two_le := H.two_le
@@ -312,7 +320,7 @@ private theorem hypH_of_agree (W : StageWindows) (L : StageLetters) (P : DesignP
           rw [uIcc_of_le ((H.times j (by omega) (by omega)).1.le.trans
             (H.times j (by omega) (by omega)).2.1.le)] at ht
           rw [eΩ _ ((ht.2.trans (H.times j (by omega) (by omega)).2.2.1.le).trans hb)]
-        refine ⟨hII hI h1, ?_, ?_⟩
+        refine ⟨intervalIntegrable_of_eqOn_uIcc hI h1, ?_, ?_⟩
         · exact (intervalIntegral.integral_congr hI1) ▸ h2
         · exact (intervalIntegral.integral_congr hI2) ▸ h3 }
   · exact {
@@ -342,7 +350,7 @@ private theorem hypH_of_agree (W : StageWindows) (L : StageLetters) (P : DesignP
           intro t ht
           rw [uIcc_of_le ha] at ht
           rw [ea _ ht.2, eb _ ht.2]
-        exact ⟨hII hI h1, (intervalIntegral.integral_congr hI) ▸ h2⟩ }
+        exact ⟨intervalIntegrable_of_eqOn_uIcc hI h1, (intervalIntegral.integral_congr hI) ▸ h2⟩ }
 
 /-- Before `tIn m` the family readout of stage `m` at any kick agrees with the readout. -/
 theorem agree_le_tIn (W : StageWindows) (P : DesignParams) (N1 : ℝ) (k : ℕ → ℕ) {m : ℕ}

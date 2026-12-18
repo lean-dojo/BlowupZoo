@@ -35,7 +35,8 @@ theorem fourier_conj_apply (f : ℝ^3 → ℂ) (ξ : ℝ^3) :
 /-- A Schwartz function has a finite squared `L²` norm. -/
 theorem integrable_norm_sq (f : ComplexTest) :
     Integrable (fun x : ℝ^3 ↦ ‖f x‖ ^ 2) :=
-  (memLp_two_iff_integrable_sq_norm f.continuous.aestronglyMeasurable).mp (f.memLp 2)
+  (memLp_two_iff_integrable_sq_norm f.continuous.aestronglyMeasurable).mp
+    (f.memLp 2 two_ne_zero)
 
 /-- The Fourier transform of a Schwartz function has a finite squared `L²` norm. -/
 theorem integrable_norm_sq_fourier (f : ComplexTest) :

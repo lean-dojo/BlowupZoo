@@ -261,8 +261,7 @@ structure GrowthFactsB (W : StageWindows) (P : DesignParams) (N1 : ℝ) (k : ℕ
   /-- Every tilt scale through the current stage is positive. -/
   tiltS_pos : ∀ i, i ≤ j → 0 < Protocol.Readout.tiltS (Protocol.protocolData W.CS P N1 k) i
   /-- The planted older covectors clear the vertical-component floor. -/
-  z2_plant : ∀ i : Fin (j + 1), i.val + 1 ≤ j →
-    cG.box.z2C ≤ C.lenLo * Real.cos
+  z2_plant : ∀ i : Fin (j + 1), i.val + 1 ≤ j → cG.box.z2C ≤ C.lenLo * Real.cos
       (C.phiPast * Protocol.Readout.tiltS (Protocol.protocolData W.CS P N1 k) (i.val + 1))
   /-- The older planting-angle bound is at most pi. -/
   phiPast_tilt_le_pi : ∀ i : Fin (j + 1), i.val + 1 ≤ j →
@@ -277,8 +276,7 @@ structure GrowthFactsB (W : StageWindows) (P : DesignParams) (N1 : ℝ) (k : ℕ
     (Fin.last j)| ≤
     (Frozen.ofStage cG.cap (Protocol.protocolData W.CS P N1 k) j).OmegaCap (Fin.last j)
   /-- The older landing vorticity plus accumulated drift fits the frozen cap. -/
-  OmegaCap_hi : ∀ q, 1 ≤ q → q ≤ j - 1 →
-    C.OmegaLandHi * (Protocol.readout W P N1 k).sigma q +
+  OmegaCap_hi : ∀ q, 1 ≤ q → q ≤ j - 1 → C.OmegaLandHi * (Protocol.readout W P N1 k).sigma q +
       C.omegaRate (Protocol.readout W P N1 k).sigma ((Protocol.readout W P N1 k).sTilt P N1 k) q *
         ((Protocol.readout W P N1 k).tIn (j + 1) - (Protocol.readout W P N1 k).tB (q + 1)) ≤
       cG.cap.OmOldCoef * (Protocol.readout W P N1 k).sigma q
@@ -293,8 +291,7 @@ structure GrowthFactsB (W : StageWindows) (P : DesignParams) (N1 : ℝ) (k : ℕ
       cG.box.phiTopR2 * Protocol.Readout.tiltS (Protocol.protocolData W.CS P N1 k) j) ≤
     Protocol.Readout.tiltS (Protocol.protocolData W.CS P N1 k) j
   /-- The planted newest tilt lies below its recovered absolute-angle upper edge. -/
-  phiTop_hi : Protocol.Readout.tiltS (Protocol.protocolData W.CS P N1 k) j ≤
-    cG.box.phiTopR1 *
+  phiTop_hi : Protocol.Readout.tiltS (Protocol.protocolData W.CS P N1 k) j ≤ cG.box.phiTopR1 *
       ((Protocol.Readout.inputs (Protocol.protocolData W.CS P N1 k) j).Lam *
         (Protocol.Readout.inputs (Protocol.protocolData W.CS P N1 k) j).sAngle) +
       cG.box.phiTopR2 * Protocol.Readout.tiltS (Protocol.protocolData W.CS P N1 k) j
@@ -320,14 +317,12 @@ structure GrowthFactsB (W : StageWindows) (P : DesignParams) (N1 : ℝ) (k : ℕ
   rhoDrift_hi : 0 ≤ cG.box.rhoDriftHiR * Protocol.Readout.tiltS
     (Protocol.protocolData W.CS P N1 k) (j - 1)
   /-- The older landing vorticity plus drift fits the recovered vorticity edge. -/
-  OmOld_hi : ∀ q, 1 ≤ q → q ≤ j - 1 →
-    C.OmegaLandHi * (Protocol.readout W P N1 k).sigma q +
+  OmOld_hi : ∀ q, 1 ≤ q → q ≤ j - 1 → C.OmegaLandHi * (Protocol.readout W P N1 k).sigma q +
       C.omegaRate (Protocol.readout W P N1 k).sigma ((Protocol.readout W P N1 k).sTilt P N1 k) q *
         ((Protocol.readout W P N1 k).tIn (j + 1) - (Protocol.readout W P N1 k).tB (q + 1)) ≤
       cG.box.OmOldHiR * (Protocol.readout W P N1 k).sigma q
   /-- The older landing gradient error plus drift fits the recovered tolerance. -/
-  aOld : ∀ q, 1 ≤ q → q ≤ j - 1 →
-    C.aTolLand + C.aRate (Protocol.readout W P N1 k).sigma
+  aOld : ∀ q, 1 ≤ q → q ≤ j - 1 → C.aTolLand + C.aRate (Protocol.readout W P N1 k).sigma
       ((Protocol.readout W P N1 k).sTilt P N1 k) q *
         ((Protocol.readout W P N1 k).tIn (j + 1) - (Protocol.readout W P N1 k).tB q) ≤ cG.box.aOldR
   /-- The first layer tilt lies above its recovered relative-tilt lower edge. -/
@@ -341,10 +336,8 @@ structure GrowthFactsB (W : StageWindows) (P : DesignParams) (N1 : ℝ) (k : ℕ
     (1 + C.varthetaUpTol) * (Protocol.readout W P N1 k).sTilt P N1 k q ≤
       cG.box.vthOldHiR * (Protocol.readout W P N1 k).sTilt P N1 k q
   /-- The landed older tilts retain the recovered lower edge after exponential loss. -/
-  vthOld_lo : ∀ q, 2 ≤ q → q ≤ j →
-    cG.box.vthOldLoR * (Protocol.readout W P N1 k).sTilt P N1 k q ≤
-      C.varthetaLandLo * (Protocol.readout W P N1 k).sTilt P N1 k q *
-        Real.exp
+  vthOld_lo : ∀ q, 2 ≤ q → q ≤ j → cG.box.vthOldLoR * (Protocol.readout W P N1 k).sTilt P N1 k q ≤
+      C.varthetaLandLo * (Protocol.readout W P N1 k).sTilt P N1 k q * Real.exp
           (-((C.c1 * (Protocol.readout W P N1 k).sigma (q - 1) *
             (Protocol.readout W P N1 k).sTilt P N1 k q +
           (if 3 ≤ q then C.c2 * (Protocol.readout W P N1 k).sTilt P N1 k (q - 1) *
@@ -361,14 +354,10 @@ structure GrowthFactsB (W : StageWindows) (P : DesignParams) (N1 : ℝ) (k : ℕ
     (1 + cG.box.psiTolR) * BoxesGrowth.sOne
       (Frozen.ofStage cG.cap (Protocol.protocolData W.CS P N1 k) j)
   /-- From stage two, the previous gradient-ratio growth fits its upper edge. -/
-  b1_aratioPrev_hi : 2 ≤ j →
-    Real.exp (cG.box.rhoDriftHiA * Protocol.Readout.tiltS
-      (Protocol.protocolData W.CS P N1 k) (j - 1)) ≤
-      1 + cG.box.aPrevR
+  b1_aratioPrev_hi : 2 ≤ j → Real.exp (cG.box.rhoDriftHiA * Protocol.Readout.tiltS
+      (Protocol.protocolData W.CS P N1 k) (j - 1)) ≤ 1 + cG.box.aPrevR
   /-- From stage two, the previous gradient-ratio loss fits its lower edge. -/
-  b1_aratioPrev_lo : 2 ≤ j →
-    1 - cG.box.aPrevR ≤
-      (1 - C.aTolLand) *
+  b1_aratioPrev_lo : 2 ≤ j → 1 - cG.box.aPrevR ≤ (1 - C.aTolLand) *
         Real.exp (cG.box.rhoDriftLoA * Protocol.Readout.tiltS
           (Protocol.protocolData W.CS P N1 k) (j - 1))
   /-- The older-angle upper bounds are strictly below pi over two. -/
@@ -376,43 +365,35 @@ structure GrowthFactsB (W : StageWindows) (P : DesignParams) (N1 : ℝ) (k : ℕ
     cG.box.phiPrevA * (Frozen.ofStage cG.cap (Protocol.protocolData W.CS P N1 k) j).varpi +
       GrowthRates.oldTiltSum cG (Protocol.protocolData W.CS P N1 k) j kk < Real.pi / 2
   /-- The previous logarithmic-length rate times the horizon fits its upper drift allowance. -/
-  b1_rhoDrift_rate_hi :
-    GrowthRates.rhoPrevRate cG (Protocol.protocolData W.CS P N1 k) j *
+  b1_rhoDrift_rate_hi : GrowthRates.rhoPrevRate cG (Protocol.protocolData W.CS P N1 k) j *
       (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) j).inp.horizon ≤
       cG.box.rhoDriftHiR * Protocol.Readout.tiltS (Protocol.protocolData W.CS P N1 k) (j - 1)
   /-- The accumulated newest relative-tilt loss fits its recovered margin. -/
-  b1_vthTop_drift :
-    ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) j).thor -
+  b1_vthTop_drift : ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) j).thor -
       (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) j).tin) *
       (∑ kk : Fin (j + 1), if kk.val < j - 1 then
         cG.box.OmOldHiA * (Frozen.ofStage cG.cap (Protocol.protocolData W.CS P N1 k) j).sig kk *
           (2 * GrowthRates.oldTiltSum cG (Protocol.protocolData W.CS P N1 k) j kk +
             cG.box.vthTopHiA * (Frozen.ofStage cG.cap (Protocol.protocolData W.CS P N1 k) j).s
-              (Fin.last j)) *
-          (cG.box.vthTopHiA * (Frozen.ofStage cG.cap
-            (Protocol.protocolData W.CS P N1 k) j).s (Fin.last j))
-        else 0) ≤
+              (Fin.last j)) * (cG.box.vthTopHiA * (Frozen.ofStage cG.cap
+            (Protocol.protocolData W.CS P N1 k) j).s (Fin.last j)) else 0) ≤
       (1 - cG.box.vthTopLoR) * (Frozen.ofStage cG.cap (Protocol.protocolData W.CS P N1 k) j).s
             (Fin.last j)
   /-- Each older-to-newest angle bound is at most pi over two. -/
   b1_chart_top : ∀ kk : Fin (j + 1), kk.val < j - 1 →
     GrowthRates.oldTiltSum cG (Protocol.protocolData W.CS P N1 k) j kk +
             cG.box.vthTopHiA * (Frozen.ofStage cG.cap (Protocol.protocolData W.CS P N1 k) j).s
-            (Fin.last j) ≤
-      Real.pi / 2
+            (Fin.last j) ≤ Real.pi / 2
   /-- Exponential newest-length growth fits its recovered upper edge. -/
-  b1_chi_hi :
-    Real.exp (GrowthRates.chiRate cG (Protocol.protocolData W.CS P N1 k) j *
+  b1_chi_hi : Real.exp (GrowthRates.chiRate cG (Protocol.protocolData W.CS P N1 k) j *
             (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) j).inp.horizon) ≤
             cG.box.chiHiR
   /-- Exponential newest-length loss fits its recovered lower edge. -/
-  b1_chi_lo :
-    cG.box.chiLoR ≤
+  b1_chi_lo : cG.box.chiLoR ≤
             Real.exp (-(GrowthRates.chiRate cG (Protocol.protocolData W.CS P N1 k) j *
               (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) j).inp.horizon))
   /-- Older covector lengths retain the compact-set floor after exponential loss. -/
-  b1_zeta_lo : ∀ i : Fin (j + 1), i ≤ BoxesGrowth.prevIdx j →
-    cG.box.lenLoC ≤ C.lenLo *
+  b1_zeta_lo : ∀ i : Fin (j + 1), i ≤ BoxesGrowth.prevIdx j → cG.box.lenLoC ≤ C.lenLo *
             Real.exp (-(GrowthRates.rhoRateAt cG (Protocol.protocolData W.CS P N1 k) j i *
               (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) j).inp.horizon))
   /-- Older covector lengths stay below the compact-set ceiling after growth. -/
@@ -421,8 +402,7 @@ structure GrowthFactsB (W : StageWindows) (P : DesignParams) (N1 : ℝ) (k : ℕ
             (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) j).inp.horizon) ≤
             cG.box.lenHiC
   /-- The older length and angle bounds retain the vertical-component floor. -/
-  b1_zeta_z2 : ∀ i : Fin (j + 1), i ≤ BoxesGrowth.prevIdx j →
-    cG.box.z2C ≤ C.lenLo * Real.exp
+  b1_zeta_z2 : ∀ i : Fin (j + 1), i ≤ BoxesGrowth.prevIdx j → cG.box.z2C ≤ C.lenLo * Real.exp
             (-(GrowthRates.rhoRateAt cG (Protocol.protocolData W.CS P N1 k) j i *
               (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) j).inp.horizon)) *
       Real.cos (cG.box.phiPrevA *
@@ -434,8 +414,7 @@ structure GrowthFactsB (W : StageWindows) (P : DesignParams) (N1 : ℝ) (k : ℕ
             cG.box.phiTopA2 * (Frozen.ofStage cG.cap (Protocol.protocolData W.CS P N1 k) j).s
             (Fin.last j) < Real.pi / 2
   /-- The newest length and angle bounds retain the vertical-component floor. -/
-  b1_top_z2 : cG.box.z2C ≤ cG.box.chiLoA *
-            Real.cos (cG.box.phiTopA1 *
+  b1_top_z2 : cG.box.z2C ≤ cG.box.chiLoA * Real.cos (cG.box.phiTopA1 *
               (Frozen.ofStage cG.cap (Protocol.protocolData W.CS P N1 k) j).varpi +
               cG.box.phiTopA2 * (Frozen.ofStage cG.cap
                 (Protocol.protocolData W.CS P N1 k) j).s (Fin.last j))
@@ -467,9 +446,7 @@ structure GrowthFactsB (W : StageWindows) (P : DesignParams) (N1 : ℝ) (k : ℕ
             BoxesGrowth.sOne (Frozen.ofStage cG.cap (Protocol.protocolData W.CS P N1 k) j) ≤
             cG.box.psiCap
   /-- Older flow-map norms remain below their caps after exponential growth. -/
-  b1c_norm_below : ∀ i : Fin (j + 1), i ≤ prevIdx j →
-    (if i.val + 1 ≤
-            1 then
+  b1c_norm_below : ∀ i : Fin (j + 1), i ≤ prevIdx j → (if i.val + 1 ≤ 1 then
             (1 : ℝ) else C.CK / Protocol.Readout.tiltS (Protocol.protocolData W.CS P N1 k) i.val) *
         Real.exp (GrowthRates.normRateAt cG (Protocol.protocolData W.CS P N1 k) j i *
             (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) j).inp.horizon) ≤
@@ -653,9 +630,8 @@ structure InitBSFactsB (W : StageWindows) (P : DesignParams) (N1 : ℝ) (k : ℕ
   b_rhoDriftPrev_lo : -cB.carried.rhoDriftPrevR ≤
           cG.box.rhoDriftLoR * BoxesGeneric.tiltScaleAt (Protocol.protocolData W.CS P N1 k) (j - 1)
   /-- From stage two, the previous growth drift fits the blend ceiling. -/
-  b_rhoDriftPrev_hi : 2 ≤ j →
-          cG.box.rhoDriftHiR * BoxesGeneric.tiltScaleAt (Protocol.protocolData W.CS P N1 k)
-          (j - 1) ≤ cB.carried.rhoDriftPrevR
+  b_rhoDriftPrev_hi : 2 ≤ j → cG.box.rhoDriftHiR *
+    BoxesGeneric.tiltScaleAt (Protocol.protocolData W.CS P N1 k) (j - 1) ≤ cB.carried.rhoDriftPrevR
   /-- The recovered older growth-vorticity lower edge clears the blend floor. -/
   b_omOld_lo : ∀ i : Fin (j - 1),
           cB.carried.omOldLoR * BoxesGeneric.sigAt (Protocol.protocolData W.CS P N1 k) i ≤
@@ -727,8 +703,7 @@ structure InitBSFactsB (W : StageWindows) (P : DesignParams) (N1 : ℝ) (k : ℕ
     cB.carried.vthOldHiR * BoxesGeneric.tiltScaleAt (Protocol.protocolData W.CS P N1 k) i ≤
           cS.carried.vthOldHiR * BoxesGeneric.tiltScaleAt (Protocol.protocolData W.CS P N1 k) i
   /-- The arcsine estimate fits the recovered newest absolute steering-angle bound. -/
-  a3_phiTop :
-          Real.arcsin ((max (-cB.phiTopLoR) cB.phiTopHiR * BoxesGeneric.tiltScaleAt
+  a3_phiTop : Real.arcsin ((max (-cB.phiTopLoR) cB.phiTopHiR * BoxesGeneric.tiltScaleAt
             (Protocol.protocolData W.CS P N1 k) j +
       P.cLam * P.H2 * BoxesGeneric.varpiAt (Protocol.protocolData W.CS P N1 k) j) /
           cS.chiSharpLoA) ≤
@@ -778,23 +753,18 @@ structure InitBSFactsB (W : StageWindows) (P : DesignParams) (N1 : ℝ) (k : ℕ
           (1 / (BoxesGeneric.setupAt (Protocol.protocolData W.CS P N1 k) j).inp.Gam) ≤
       cB.carried.rhoDriftPrevR
   /-- The blend logarithmic-length drift stays above its recovered lower edge. -/
-  b1_rhoDriftPrev_drift_lo :
-    -cB.carried.rhoDriftPrevR ≤
+  b1_rhoDriftPrev_drift_lo : -cB.carried.rhoDriftPrevR ≤
       cG.box.rhoDriftLoR * BoxesGeneric.tiltScaleAt (Protocol.protocolData W.CS P N1 k) (j - 1) -
         BlendRates.rhoPrevRateB cB (Protocol.protocolData W.CS P N1 k) j *
           (1 / (BoxesGeneric.setupAt (Protocol.protocolData W.CS P N1 k) j).inp.Gam)
   /-- The blend exponential growth of the upper ratio fits its tolerance. -/
-  b1_aPrev_drift_hi :
-    (1 + cG.box.aPrevR) *
+  b1_aPrev_drift_hi : (1 + cG.box.aPrevR) *
         Real.exp ((BlendRates.rhoPrevRateB cB (Protocol.protocolData W.CS P N1 k) j +
           BlendRates.logPPrevRateB cB (Protocol.protocolData W.CS P N1 k) j) *
           (1 / (BoxesGeneric.setupAt (Protocol.protocolData W.CS P N1 k) j).inp.Gam)) ≤
       1 + cB.carried.aPrevTolR
   /-- The blend exponential loss in the lower ratio fits its tolerance. -/
-  b1_aPrev_drift_lo :
-    1 - cB.carried.aPrevTolR ≤
-      (1 - cG.box.aPrevR) *
-        Real.exp
+  b1_aPrev_drift_lo : 1 - cB.carried.aPrevTolR ≤ (1 - cG.box.aPrevR) * Real.exp
           (-((BlendRates.rhoPrevRateB cB (Protocol.protocolData W.CS P N1 k) j +
             BlendRates.logPPrevRateB cB (Protocol.protocolData W.CS P N1 k) j) *
           (1 / (BoxesGeneric.setupAt (Protocol.protocolData W.CS P N1 k) j).inp.Gam)))
@@ -812,14 +782,12 @@ structure InitBSFactsB (W : StageWindows) (P : DesignParams) (N1 : ℝ) (k : ℕ
     |(BoxesGeneric.setupAt (Protocol.protocolData W.CS P N1 k) j).P.A0| -
         RecoverBPampBoxes.oldMassB cB (Protocol.protocolData W.CS P N1 k) j
   /-- The accumulated newest blend logarithmic-length drift fits its allowance. -/
-  b1_rhoTop_drift :
-    (BlendRates.rhoPrevRateB cB (Protocol.protocolData W.CS P N1 k) j +
+  b1_rhoTop_drift : (BlendRates.rhoPrevRateB cB (Protocol.protocolData W.CS P N1 k) j +
         cB.omPrevA * BoxesGeneric.sigAt (Protocol.protocolData W.CS P N1 k) (j - 1) *
           BlendCaps.vthTopCap cG cB (Protocol.protocolData W.CS P N1 k) j) *
       (1 / (BoxesGeneric.setupAt (Protocol.protocolData W.CS P N1 k) j).inp.Gam) ≤ cB.rhoTopDriftR
   /-- The newest relative-tilt rate times `1/Gam` fits its recovered blend drift allowance. -/
-  b1_vthTop_drift_blend :
-    BlendCaps.vthTopRate cG cB (Protocol.protocolData W.CS P N1 k) j /
+  b1_vthTop_drift_blend : BlendCaps.vthTopRate cG cB (Protocol.protocolData W.CS P N1 k) j /
         (BoxesGeneric.setupAt (Protocol.protocolData W.CS P N1 k) j).inp.Gam ≤
       cB.vthTopDriftR * BoxesGeneric.tiltScaleAt (Protocol.protocolData W.CS P N1 k) j
   /-- The upper blend coefficient bound is nonnegative. -/
@@ -831,19 +799,14 @@ structure InitBSFactsB (W : StageWindows) (P : DesignParams) (N1 : ℝ) (k : ℕ
         (BoxesGeneric.setupAt (Protocol.protocolData W.CS P N1 k) j).inp.Gam)) ≤ cB.pTopHiR
   /-- The newest steering clock dominates the background and older gradients. -/
   s_clock_dom : |(Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) j).P.A0| +
-      ∑ i ∈ Finset.univ.erase (Fin.last j),
-        (if i.val + 1 =
-          j then
-          (1 + cS.carried.aPrevTolR) *
-           BoxesGeneric.sigAt (Protocol.protocolData W.CS P N1 k) (j - 1) ^ 2
-          else (1 + cS.carried.aOldTolR) *
-                BoxesGeneric.sigAt (Protocol.protocolData W.CS P N1 k) i ^ 2) ≤
+      ∑ i ∈ Finset.univ.erase (Fin.last j), (if i.val + 1 = j then (1 + cS.carried.aPrevTolR) *
+        BoxesGeneric.sigAt (Protocol.protocolData W.CS P N1 k) (j - 1) ^ 2 else
+        (1 + cS.carried.aOldTolR) * BoxesGeneric.sigAt (Protocol.protocolData W.CS P N1 k) i ^ 2) ≤
     (cS.lenLoR * cS.pTopLoR / 2) *
       ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) j).P.Nlay (Fin.last j) *
         (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) j).inp.target)
   /-- The previous-angle linear coefficient times `1/Gam` is at most one. -/
-  b1_phiPrev_alpha :
-    (cB.omPrevA * BoxesGeneric.sigAt (Protocol.protocolData W.CS P N1 k) (j - 1) *
+  b1_phiPrev_alpha : (cB.omPrevA * BoxesGeneric.sigAt (Protocol.protocolData W.CS P N1 k) (j - 1) *
         BlendCaps.vthTopCap cG cB (Protocol.protocolData W.CS P N1 k) j /
           Real.cos (cB.phiPrevA * BoxesGeneric.tiltScaleAt (Protocol.protocolData W.CS P N1 k) j +
             BlendCaps.vthTopCap cG cB (Protocol.protocolData W.CS P N1 k) j) +
@@ -851,8 +814,7 @@ structure InitBSFactsB (W : StageWindows) (P : DesignParams) (N1 : ℝ) (k : ℕ
           Real.cos (cB.phiPrevA * BoxesGeneric.tiltScaleAt (Protocol.protocolData W.CS P N1 k) j)) *
       (1 / (BoxesGeneric.setupAt (Protocol.protocolData W.CS P N1 k) j).inp.Gam) ≤ 1
   /-- The older-layer forcing fits the previous-angle recovered allowance. -/
-  b1_phiPrev_f0 :
-    (BlendCaps.vthTopCap cG cB (Protocol.protocolData W.CS P N1 k) j *
+  b1_phiPrev_f0 : (BlendCaps.vthTopCap cG cB (Protocol.protocolData W.CS P N1 k) j *
           (∑ q : Fin (j + 1), (if q < BoxesGeneric.prevIdx j then
             BlendRates.omOldAbsB cB * BoxesGeneric.sigAt (Protocol.protocolData W.CS P N1 k) q.val *
               ((BlendRates.oldTiltSumB cB (Protocol.protocolData W.CS P N1 k) j q +

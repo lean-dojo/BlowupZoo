@@ -863,10 +863,10 @@ private theorem time_rates_force_good_leakSelf_ring_s_lit3_1_aux_pair (g : RingG
   obtain ⟨CKs, hCKs⟩ : ∃ x : ℝ, x = ∑ i ∈ Finset.range (mβ + 1), (CK i : ℝ) + 1 := ⟨_, rfl⟩
   have hCKs1 : 1 ≤ CKs := by
     rw [hCKs]; have : 0 ≤ ∑ i ∈ Finset.range (mβ + 1), (CK i : ℝ) := Finset.sum_nonneg fun i _ ↦
-        (CK i).2; linarith
+        (CK i).val_nonneg; linarith
   have hCKle : ∀ m ≤ mβ, (CK m : ℝ) ≤ CKs := fun m hm ↦ by
     rw [hCKs]
-    have := Finset.single_le_sum (f := fun i ↦ (CK i : ℝ)) (fun i _ ↦ (CK i).2)
+    have := Finset.single_le_sum (f := fun i ↦ (CK i : ℝ)) (fun i _ ↦ (CK i).val_nonneg)
         (Finset.mem_range.2 (Nat.lt_succ_of_le hm))
     linarith
   obtain ⟨Cωs, hCωs⟩ : ∃ x : ℝ, x = ∑ i ∈ Finset.range (mβ + 3), Cω i := ⟨_, rfl⟩

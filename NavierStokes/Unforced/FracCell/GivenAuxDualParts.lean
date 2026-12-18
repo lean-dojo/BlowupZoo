@@ -231,7 +231,7 @@ theorem fluxRegular_of_parts {X : Space → Space} {D : Space → Space} (h2 : M
     rw [e]
     exact (measurable_norm.inv.smul measurable_id).aestronglyMeasurable
   let B : Space →L[ℝ] Space →L[ℝ] (Space →L[ℝ] Space) :=
-    (ContinuousLinearMap.smulRightL ℝ Space Space).comp (innerSL ℝ)
+    (ContinuousLinearMap.smulRightL ℝ ℝ ℝ Space Space).comp (innerSL ℝ)
   have hB : ∀ a b : Space, B a b = (innerSL ℝ a).smulRight b := fun a b => rfl
   have hmeas : AEStronglyMeasurable (fun y => (innerSL ℝ (ofComponents (radialVec y))).smulRight (X y)) volume := by
     have h := B.continuous₂.comp_aestronglyMeasurable (hv.prodMk h2.aestronglyMeasurable)

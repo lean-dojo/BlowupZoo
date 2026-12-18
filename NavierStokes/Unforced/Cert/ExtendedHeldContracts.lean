@@ -310,7 +310,8 @@ theorem extendedHeldContractsHolds_of (h1 : ExtendedBorderedInvertibleHolds)
   obtain ⟨hyI, hyS, hyG⟩ := hy
   have hE : ∃ T, BorderedInvSpec d.toCertificateData q T := (h1 d hN q hq).1
   have hspec : BorderedInvSpec d.toCertificateData q (borderedInv d.toCertificateData q) := by
-    simp only [borderedInv, dite_eq_left hE]
+    unfold borderedInv
+    simp only [dite_eq_left hE]
     exact hE.choose_spec
   obtain ⟨hconv, -, hdef⟩ := h8 d hd q hq
   have hrx : (d.heldRight q x.1).1 ∈ invariantHH d.symmetries :=

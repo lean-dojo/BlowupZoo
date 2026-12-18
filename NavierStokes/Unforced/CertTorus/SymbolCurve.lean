@@ -171,7 +171,7 @@ theorem lintegral_weight_mul_le (k j : ℕ) (g : Space → ℝ≥0∞) :
 theorem memLp_velSymbol (hW : HomWiener) (k : ℕ) {x : X} (h0 : homSob 0 x < ⊤)
     (hk : homSob (k + 1) x < ⊤) : MemLp (velSymbol x) 1 (weightL1Measure k) := by
   obtain ⟨C, hC⟩ := hW k
-  refine memLp_iff.2 ?_
+  refine (memLp_iff_eLpNorm_of_ne_zero one_ne_zero).2 ?_
   rw [eLpNorm_one_eq_lintegral_eNorm (measurable_velSymbol x).aestronglyMeasurable, lintegral_weightL1]
   exact lt_of_le_of_lt (hC x) (ENNReal.mul_lt_top ENNReal.ofReal_lt_top
     (ENNReal.rpow_lt_top_of_nonneg (by norm_num) (ENNReal.add_lt_top.2 ⟨h0, hk⟩).ne))

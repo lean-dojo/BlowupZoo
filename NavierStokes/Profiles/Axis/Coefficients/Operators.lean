@@ -106,7 +106,7 @@ private theorem hasDerivWithinAt_leibnizSum (I : Window) (f g : ℕ → ℝ → 
 
 /-- Compatible input jets, with the indices in coefficient-first order. -/
 abbrev inputJet (I : Window) (ε : ℝ) (A : AxisSpace I ε) (n m : ℕ) : ℝ → ℝ :=
-  jet I (weight ε) A.1 n m
+  jet I (weight ε) A.val n m
 
 /-- Each input jet is bounded by the norm times its weight. -/
 theorem inputJet_bound (I : Window) {ε : ℝ} (hε : 0 < ε) (A : AxisSpace I ε)
@@ -127,8 +127,8 @@ theorem productFamily_continuous (I : Window) (ε : ℝ) (A B : AxisSpace I ε) 
   apply continuousOn_finsetSum
   intro ij _
   exact continuousOn_leibnizSum I _ _
-    (fun k ↦ (continuous_jet I (weight ε) A.1 ij.1 k).continuousOn)
-    (fun l ↦ (continuous_jet I (weight ε) B.1 ij.2 l).continuousOn) m
+    (fun k ↦ (continuous_jet I (weight ε) A.val ij.1 k).continuousOn)
+    (fun l ↦ (continuous_jet I (weight ε) B.val ij.2 l).continuousOn) m
 
 /-- Data for a linear operation on compatible coefficient jets. -/
 structure BoundedLinearJetFamily (I : Window) (ε : ℝ) where
@@ -357,7 +357,7 @@ weight bounds. -/
   bound_nonneg := hK
   cont := by
     intro A n m
-    exact continuousOn_const.mul (continuous_jet I (weight ε) A.1 (source n)
+    exact continuousOn_const.mul (continuous_jet I (weight ε) A.val (source n)
       (offset + m)).continuousOn
   deriv := by
     intro A n m x hx
@@ -625,8 +625,8 @@ first factor and the radial factor `d` on the second. -/
         intro ij hij
         apply continuousOn_const.mul
         exact continuousOn_leibnizSum I _ _
-          (fun k ↦ (continuous_jet I (weight ε) A.1 ij.1 (p + k)).continuousOn)
-          (fun l ↦ (continuous_jet I (weight ε) B.1 ij.2 l).continuousOn) m
+          (fun k ↦ (continuous_jet I (weight ε) A.val ij.1 (p + k)).continuousOn)
+          (fun l ↦ (continuous_jet I (weight ε) B.val ij.2 l).continuousOn) m
   deriv A B n m x hx := by
     cases n with
     | zero => exact hasDerivWithinAt_const x I.interval 0

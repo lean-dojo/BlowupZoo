@@ -111,7 +111,7 @@ private theorem initialized_growth_initial : P.scales.growth ⟨0, le_rfl, M.T_p
   have hp : P.joined.fullProfile ⟨0, le_rfl, D.T_pos.le⟩=1 :=
     Euler.ElapsedTimePathGluing.profile_left D.T τ hτ.le hτT.le P.joined.g P.joined.initial_one
       ⟨0, le_rfl, hτ.le⟩
-  simpa only [ContinuousMap.smul_apply, smul_eq_mul, hp, mul_one] using he
+  simpa only [smul_apply, smul_eq_mul, hp, mul_one] using he
 
 /-- Sobolev bound of order `s` on the high part. -/
 theorem initializedInitialHigh_Hm (N : ℕ) (hN : 1 ≤ N) (k : ℝ) (hk : 4 ≤ k)

@@ -48,7 +48,7 @@ because `Z` is differentiable. -/
   toFun t := Z ((G.a/G.ε)*t)
   continuous_toFun := (continuous_iff_continuousAt.mpr
     (fun t ↦ (H.Z_derivative t).continuousAt)).comp
-      (continuous_const.mul continuous_subtype_val)
+      (continuous_const.mul continuous_subtypeVal)
 
 /-- The growth profile agrees with the physical profile of `Z` at time `t₀ + t`. -/
 private theorem growthProfile_eq_physical (t : Icc (0 : ℝ) D.T) :
@@ -78,9 +78,9 @@ theorem physicalGrowth_of_geometry
     (hinterval : G.S = Icc G.t₀ (G.t₀ + D.T))
     (hhorizon : G.time G.H = G.t₀ + D.T)
     (hstrain : ∀ (x : {x : ℝ^3 // x ∈ Ω}) (t : Icc (0 : ℝ) D.T),
-      G.M x (G.t₀ + t) = D.M.field t x.1)
+      G.M x (G.t₀ + t) = D.M.field t x.val)
     (hnormal : ∀ (x : {x : ℝ^3 // x ∈ Ω}) (t : Icc (0 : ℝ) D.T),
-      G.r x (G.t₀ + t) = D.normal.field t x.1) :
+      G.r x (G.t₀ + t) = D.normal.field t x.val) :
     PhysicalGrowth D Ω (growthProfile D G H) (growthConstant G) := by
   intro x hx w hw hw0 t s hst
   let ξ : {x : ℝ^3 // x ∈ Ω} := ⟨x, hx⟩

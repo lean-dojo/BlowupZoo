@@ -92,8 +92,8 @@ private theorem hasDerivWithinAt_integral {c : ℝ → ℝ} {b s : ℝ} (hc : Co
   have hb : 0 ≤ b := hs.1.trans hs.2.le
   set c' : ℝ → ℝ := fun u ↦ c (projIcc 0 b hb u)
   have hc' : Continuous c' :=
-    hc.comp_continuous (continuous_subtype_val.comp continuous_projIcc)
-      (fun u ↦ (projIcc 0 b hb u).2)
+    hc.comp_continuous (continuous_subtypeVal.comp continuous_projIcc)
+      (fun u ↦ (projIcc 0 b hb u).property)
   have heq : ∀ u ∈ Icc 0 b, c' u = c u := fun u hu ↦ by simp only [c', projIcc_of_mem hb hu]
   have h := (hc'.integral_hasStrictDerivAt 0 s).hasDerivAt.hasDerivWithinAt (s := Ici s)
   rw [heq s (Ico_subset_Icc_self hs)] at h

@@ -291,6 +291,68 @@ theorem vSt_coord_support_smooth (g : RingGeom) (η : ℝ → ℝ) (hη : SteerC
       hinv.neg.smul hpg.contDiffAt
     exact h
 
+/-- **The lift of the steering velocity is smooth**: off the axis through the smooth cylindrical
+frame, and near the axis because it vanishes there. -/
+private theorem contDiff_liftAxi_PsiSt (g : RingGeom) (η : ℝ → ℝ) (xc : ℝ → R2) (ψ : ℝ → ℝ)
+    (t : ℝ) (hvs : ContDiff ℝ ∞ (vSt g η xc ψ t))
+    (hUev : ∀ Z : R3, cylR Z < g.r₀ / 4 →
+      liftAxi g (fun _ ↦ 0) (PsiSt g η xc ψ t) =ᶠ[𝓝 Z] fun _ ↦ (0 : R3)) :
+    ContDiff ℝ ∞ (liftAxi g (fun _ ↦ 0) (PsiSt g η xc ψ t)) := by
+  have hm0 : ∀ Z : R3, (merid g Z) 0 = Z 2 - g.z₀ := fun Z ↦ by simp [merid]
+  have hm1 : ∀ Z : R3, (merid g Z) 1 = cylR Z - g.r₀ := fun Z ↦ by simp [merid]
+  have hcylc : Continuous cylR := by unfold cylR; fun_prop
+  have hOopen : IsOpen {Z : R3 | 0 < cylR Z} := isOpen_lt continuous_const hcylc
+  have hP : ∀ k : Fin 3, ContDiff ℝ ∞ (fun Z : R3 ↦ Z k) := fun k ↦
+    (EuclideanSpace.proj (𝕜 := ℝ) (ι := Fin 3) k).contDiff
+  have hq : ContDiff ℝ ∞ (fun Z : R3 ↦ (Z 0) ^ 2 + (Z 1) ^ 2) := ((hP 0).pow 2).add ((hP 1).pow 2)
+  have hcylOn : ContDiffOn ℝ ∞ cylR {Z : R3 | 0 < cylR Z} := by
+    intro Z hZ
+    have hne : (Z 0) ^ 2 + (Z 1) ^ 2 ≠ 0 := by
+      intro h
+      have : cylR Z = 0 := by unfold cylR; rw [h, Real.sqrt_zero]
+      simp [this] at hZ
+    exact ((hq.contDiffAt (x := Z)).sqrt hne).contDiffWithinAt
+  have hne : ∀ Z ∈ {Z : R3 | 0 < cylR Z}, cylR Z ≠ 0 := fun Z hZ ↦ ne_of_gt hZ
+  have hmerOn : ContDiffOn ℝ ∞ (merid g) {Z : R3 | 0 < cylR Z} := by
+    rw [contDiffOn_euclidean]
+    intro i
+    fin_cases i
+    · change ContDiffOn ℝ ∞ (fun Z ↦ (merid g Z) 0) _
+      simp_rw [hm0]
+      exact ((hP 2).sub contDiff_const).contDiffOn
+    · change ContDiffOn ℝ ∞ (fun Z ↦ (merid g Z) 1) _
+      simp_rw [hm1]
+      exact hcylOn.sub contDiffOn_const
+  have heR : ContDiffOn ℝ ∞ eR {Z : R3 | 0 < cylR Z} := by
+    change ContDiffOn ℝ ∞ (fun Z : R3 ↦ (Z 0 / cylR Z) • e3 0 + (Z 1 / cylR Z) • e3 1) _
+    exact (((hP 0).contDiffOn.div hcylOn hne).smul contDiffOn_const).add
+      (((hP 1).contDiffOn.div hcylOn hne).smul contDiffOn_const)
+  have hePhi : ContDiffOn ℝ ∞ ePhi {Z : R3 | 0 < cylR Z} := by
+    change ContDiffOn ℝ ∞ (fun Z : R3 ↦ (-(Z 1) / cylR Z) • e3 0 + (Z 0 / cylR Z) • e3 1) _
+    exact (((hP 1).neg.contDiffOn.div hcylOn hne).smul contDiffOn_const).add
+      (((hP 0).contDiffOn.div hcylOn hne).smul contDiffOn_const)
+  have ha : ∀ i : Fin 2, ContDiff ℝ ∞ (fun x ↦ (vSt g η xc ψ t x) i) :=
+    fun i ↦ contDiff_euclidean.mp hvs i
+  have hUon : ContDiffOn ℝ ∞ (liftAxi g (fun _ ↦ 0) (PsiSt g η xc ψ t)) {Z : R3 | 0 < cylR Z} := by
+    have h1 : ContDiffOn ℝ ∞ (fun Z ↦ (vSt g η xc ψ t (merid g Z)) 1) {Z : R3 | 0 < cylR Z} :=
+      (ha 1).comp_contDiffOn hmerOn
+    have h0 : ContDiffOn ℝ ∞ (fun Z ↦ (vSt g η xc ψ t (merid g Z)) 0) {Z : R3 | 0 < cylR Z} :=
+      (ha 0).comp_contDiffOn hmerOn
+    have hz : ContDiffOn ℝ ∞ (fun Z : R3 ↦ (0 : ℝ) / g.rad (merid g Z)) {Z : R3 | 0 < cylR Z} := by
+      simp only [zero_div]; exact contDiffOn_const
+    change ContDiffOn ℝ ∞ (fun Z ↦ ((vSt g η xc ψ t (merid g Z)) 1) • eR Z
+      + ((0 : ℝ) / g.rad (merid g Z)) • ePhi Z + ((vSt g η xc ψ t (merid g Z)) 0) • eZ) _
+    exact ((h1.smul heR).add (hz.smul hePhi)).add (h0.smul contDiffOn_const)
+  rw [contDiff_iff_contDiffAt]
+  intro Z
+  by_cases hZ : 0 < cylR Z
+  · exact hUon.contDiffAt (hOopen.mem_nhds hZ)
+  · have hZ' : cylR Z < g.r₀ / 4 := by
+      have := Real.sqrt_nonneg ((Z 0) ^ 2 + (Z 1) ^ 2)
+      have h0 : cylR Z = 0 := le_antisymm (not_lt.mp hZ) this
+      rw [h0]; linarith [g.r₀_pos]
+    exact contDiffAt_const.congr_of_eventuallyEq (hUev Z hZ')
+
 /-- Lemma 2.6 (i) on the ring. For a node within `r₀ / 2` of the core centre, the steering velocity
 is smooth, vanishes outside the disc of radius `R₀` about the node, sees only points with
 `r ≥ r₀ / 4` inside it, and satisfies `∂_z (r v_z) + ∂_r (r v_r) = 0`. Its lift to `R3` with zero
@@ -340,7 +402,6 @@ theorem vSt_localized_divFree (g : RingGeom) (η : ℝ → ℝ) (hη : SteerCuto
   have hUdef : ∀ Z : R3, liftAxi g (fun _ ↦ 0) (PsiSt g η xc ψ t) Z =
       ((vSt g η xc ψ t (merid g Z)) 1) • eR Z + ((0 : ℝ) / g.rad (merid g Z)) • ePhi Z
         + ((vSt g η xc ψ t (merid g Z)) 0) • eZ := fun Z ↦ rfl
-  have hm0 : ∀ Z : R3, (merid g Z) 0 = Z 2 - g.z₀ := fun Z ↦ by simp [merid]
   have hm1 : ∀ Z : R3, (merid g Z) 1 = cylR Z - g.r₀ := fun Z ↦ by simp [merid]
   have hradm : ∀ Z : R3, g.rad (merid g Z) = cylR Z := fun Z ↦ by
     change g.r₀ + (merid g Z) 1 = cylR Z
@@ -371,58 +432,10 @@ theorem vSt_localized_divFree (g : RingGeom) (η : ℝ → ℝ) (hη : SteerCuto
   have hUev : ∀ Z : R3, cylR Z < g.r₀ / 4 →
       liftAxi g (fun _ ↦ 0) (PsiSt g η xc ψ t) =ᶠ[𝓝 Z] fun _ ↦ (0 : R3) := fun Z hZ ↦
     Filter.eventuallyEq_iff_exists_mem.mpr ⟨_, hVopen.mem_nhds hZ, fun W hW ↦ hUzero W (hnear W hW)⟩
-  have hOopen : IsOpen {Z : R3 | 0 < cylR Z} := isOpen_lt continuous_const hcylc
-  have hP : ∀ k : Fin 3, ContDiff ℝ ∞ (fun Z : R3 ↦ Z k) := fun k ↦
-    (EuclideanSpace.proj (𝕜 := ℝ) (ι := Fin 3) k).contDiff
-  have hq : ContDiff ℝ ∞ (fun Z : R3 ↦ (Z 0) ^ 2 + (Z 1) ^ 2) := ((hP 0).pow 2).add ((hP 1).pow 2)
-  have hcylOn : ContDiffOn ℝ ∞ cylR {Z : R3 | 0 < cylR Z} := by
-    intro Z hZ
-    have hne : (Z 0) ^ 2 + (Z 1) ^ 2 ≠ 0 := by
-      intro h
-      have : cylR Z = 0 := by unfold cylR; rw [h, Real.sqrt_zero]
-      simp [this] at hZ
-    exact ((hq.contDiffAt (x := Z)).sqrt hne).contDiffWithinAt
-  have hne : ∀ Z ∈ {Z : R3 | 0 < cylR Z}, cylR Z ≠ 0 := fun Z hZ ↦ ne_of_gt hZ
-  have hmerOn : ContDiffOn ℝ ∞ (merid g) {Z : R3 | 0 < cylR Z} := by
-    rw [contDiffOn_euclidean]
-    intro i
-    fin_cases i
-    · change ContDiffOn ℝ ∞ (fun Z ↦ (merid g Z) 0) _
-      simp_rw [hm0]
-      exact ((hP 2).sub contDiff_const).contDiffOn
-    · change ContDiffOn ℝ ∞ (fun Z ↦ (merid g Z) 1) _
-      simp_rw [hm1]
-      exact hcylOn.sub contDiffOn_const
-  have heR : ContDiffOn ℝ ∞ eR {Z : R3 | 0 < cylR Z} := by
-    change ContDiffOn ℝ ∞ (fun Z : R3 ↦ (Z 0 / cylR Z) • e3 0 + (Z 1 / cylR Z) • e3 1) _
-    exact (((hP 0).contDiffOn.div hcylOn hne).smul contDiffOn_const).add
-      (((hP 1).contDiffOn.div hcylOn hne).smul contDiffOn_const)
-  have hePhi : ContDiffOn ℝ ∞ ePhi {Z : R3 | 0 < cylR Z} := by
-    change ContDiffOn ℝ ∞ (fun Z : R3 ↦ (-(Z 1) / cylR Z) • e3 0 + (Z 0 / cylR Z) • e3 1) _
-    exact (((hP 1).neg.contDiffOn.div hcylOn hne).smul contDiffOn_const).add
-      (((hP 0).contDiffOn.div hcylOn hne).smul contDiffOn_const)
   have ha : ∀ i : Fin 2, ContDiff ℝ ∞ (fun x ↦ (vSt g η xc ψ t x) i) :=
     fun i ↦ contDiff_euclidean.mp hvs i
-  have hUon : ContDiffOn ℝ ∞ (liftAxi g (fun _ ↦ 0) (PsiSt g η xc ψ t)) {Z : R3 | 0 < cylR Z} := by
-    have h1 : ContDiffOn ℝ ∞ (fun Z ↦ (vSt g η xc ψ t (merid g Z)) 1) {Z : R3 | 0 < cylR Z} :=
-      (ha 1).comp_contDiffOn hmerOn
-    have h0 : ContDiffOn ℝ ∞ (fun Z ↦ (vSt g η xc ψ t (merid g Z)) 0) {Z : R3 | 0 < cylR Z} :=
-      (ha 0).comp_contDiffOn hmerOn
-    have hz : ContDiffOn ℝ ∞ (fun Z : R3 ↦ (0 : ℝ) / g.rad (merid g Z)) {Z : R3 | 0 < cylR Z} := by
-      simp only [zero_div]; exact contDiffOn_const
-    change ContDiffOn ℝ ∞ (fun Z ↦ ((vSt g η xc ψ t (merid g Z)) 1) • eR Z
-      + ((0 : ℝ) / g.rad (merid g Z)) • ePhi Z + ((vSt g η xc ψ t (merid g Z)) 0) • eZ) _
-    exact ((h1.smul heR).add (hz.smul hePhi)).add (h0.smul contDiffOn_const)
-  have hUsmooth : ContDiff ℝ ∞ (liftAxi g (fun _ ↦ 0) (PsiSt g η xc ψ t)) := by
-    rw [contDiff_iff_contDiffAt]
-    intro Z
-    by_cases hZ : 0 < cylR Z
-    · exact hUon.contDiffAt (hOopen.mem_nhds hZ)
-    · have hZ' : cylR Z < g.r₀ / 4 := by
-        have := Real.sqrt_nonneg ((Z 0) ^ 2 + (Z 1) ^ 2)
-        have h0 : cylR Z = 0 := le_antisymm (not_lt.mp hZ) this
-        rw [h0]; linarith [g.r₀_pos]
-      exact contDiffAt_const.congr_of_eventuallyEq (hUev Z hZ')
+  have hUsmooth : ContDiff ℝ ∞ (liftAxi g (fun _ ↦ 0) (PsiSt g η xc ψ t)) :=
+    contDiff_liftAxi_PsiSt g η xc ψ t hvs hUev
   have hdiv : ∀ Z : R3, div3 (liftAxi g (fun _ ↦ 0) (PsiSt g η xc ψ t)) Z = 0 := by
     intro Z
     by_cases hZ : cylR Z < g.r₀ / 4

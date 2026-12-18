@@ -37,7 +37,7 @@ proves, on the ladder and beside it:
   checked, with the commits, commands, axioms and Comparator results, is in
   [`VERIFICATION.md`](NavierStokes/Nonuniqueness/VERIFICATION.md).
 - **Navier–Stokes without a force.** The blowup that Alpöge and Buckmaster claim, on $\mathbb{R}^3$ and on the torus.
-  The Lean proof is their own Lean package, included with their permission and ported to Lean v4.36.0. Their profile
+  The Lean proof is their own Lean package, included with their permission and ported to Lean v4.37.0. Their profile
   and its certificate have not been released yet, so the fifteen conditions can't be checked in Lean yet
   ([`NavierStokes/Unforced/`](NavierStokes/Unforced/README.md)).
 - **Elliptic systems and Hilbert's 19th problem.** De Giorgi's 1968 example, in every dimension $n \ge 3$: a weak
@@ -79,7 +79,7 @@ The easiest way in is probably the [website](https://lean-dojo.github.io/BlowupZ
 ## Build and run
 
 Install [elan](https://github.com/leanprover/elan) and Git. Elan reads [`lean-toolchain`](lean-toolchain) and selects Lean
-`v4.36.0`. The [Lake manifest](lake-manifest.json) pins Mathlib and the other dependencies.
+`v4.37.0`. The [Lake manifest](lake-manifest.json) pins Mathlib and the other dependencies.
 
 ```sh
 git clone https://github.com/lean-dojo/BlowupZoo.git
@@ -125,7 +125,7 @@ printf '%s\n' \
 
 ### Use BlowupZoo from another Lean project
 
-In a project using Lean and Mathlib `v4.36.0`, add this to `lakefile.lean`.
+In a project using Lean and Mathlib `v4.37.0`, add this to `lakefile.lean`.
 
 ```lean
 require BlowupZoo from git "https://github.com/lean-dojo/BlowupZoo.git" @ "main"
@@ -204,7 +204,7 @@ Cite the original result and any Lean development you use. For the proof of leve
   title        = {{BlowupZoo}: Singularity Formation in Differential Equations},
   year         = {2026},
   howpublished = {\url{https://github.com/lean-dojo/BlowupZoo}},
-  note         = {Lean v4.36.0}
+  note         = {Lean v4.37.0}
 }
 ```
 
@@ -238,7 +238,7 @@ Cite the original result and any Lean development you use. For the proof of leve
   [*Finite-time blow-up for the Navier–Stokes equations*](https://github.com/tristanbuckmaster/navier-stokes/blob/ad53419de079eb8f95f60313473374624a348546/paper/finite-time-blow-up-navier-stokes.pdf)
   (2026).
 - The torus proof and the level 9 package are included with the permission of their authors (20 November 2026) and
-  ported to Lean v4.36.0.
+  ported to Lean v4.37.0.
 - The De Gregorio and nonuniqueness proofs come from PDEAtlas and start from data published by Chen, Hou and Huang and
   by Hou, Wang and Yang, and I'm glad they did; [NOTICE](NOTICE) and [provenance.json](DeGregorio/Profiles/provenance.json)
   record the data. The papers are

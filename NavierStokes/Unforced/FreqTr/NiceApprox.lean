@@ -722,13 +722,13 @@ theorem embed_rapid (h1 : FieldOpRealized) (h2 : EmbedMem) (G : 𝓢(Space, Spac
       (LineDeriv.lineDerivOp (unitVector k) g).toLp 2 := by
     intro k
     have hm : MemLp (partialField G k) 2 volume :=
-      (LineDeriv.lineDerivOp (unitVector k) G).memLp 2 volume
+      (LineDeriv.lineDerivOp (unitVector k) G).memLp 2 two_ne_zero volume
     have t1 : toLpOrZero 2 (partialField G k) = hm.toLp _ := dite_eq_left hm
     rw [t1]
     apply Lp.ext
     filter_upwards [ContinuousLinearMap.coeFn_compLpL (p := 2) (μ := (volume : Measure Space))
       complexifyVec (hm.toLp _), hm.coeFn_toLp,
-      (LineDeriv.lineDerivOp (unitVector k) g).coeFn_toLp 2 volume] with ξ a b c
+      (LineDeriv.lineDerivOp (unitVector k) g).coeFn_toLp (p := 2) two_ne_zero volume] with ξ a b c
     rw [c, hA]
     show (ContinuousLinearMap.compLpL 2 volume complexifyVec (hm.toLp _)) ξ = _
     rw [a, b]
@@ -751,7 +751,7 @@ theorem embed_rapid (h1 : FieldOpRealized) (h2 : EmbedMem) (G : 𝓢(Space, Spac
     intro k
     rw [hB, hC]
     filter_upwards [gradOp_ae h1 k ((𝓕 (LineDeriv.lineDerivOp (unitVector k) g)).toLp 2),
-      (𝓕 (LineDeriv.lineDerivOp (unitVector k) g)).coeFn_toLp 2 volume] with ξ a b
+      (𝓕 (LineDeriv.lineDerivOp (unitVector k) g)).coeFn_toLp (p := 2) two_ne_zero volume] with ξ a b
     rw [a, b, hD]
   rw [hemb]
   unfold ofGrad

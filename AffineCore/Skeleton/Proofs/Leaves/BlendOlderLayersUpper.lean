@@ -271,6 +271,98 @@ private theorem c3_boxItems_of_blendAssumed (W : StageWindows) (L : StageLetters
     rw [hcast] at bV
     exact ⟨by linarith [bV.1], bV.2⟩
 
+/-- Time spans of the blend phase: from the stage start to any `c ≤ t₁` the elapsed time is at
+  most `2 C_S / σ_j`, and from the end `t_B` of each older steer to any `t ≤ c` it is at most
+  `C_T / σ_q`. -/
+private theorem blend_time_spans (W : StageWindows) (L : StageAnalysis.StageLetters)
+    (P : DesignParams) (eps epsS dev N1 : ℝ) (k : ℕ → ℕ) (C : StageAnalysis.HypConsts)
+    (cG : BoxesGrowth.GrowthBoxConsts) (cB : BlendBoxConsts) (cS : SteerBoxConsts) (K : CoreConsts)
+    (k1 : BoxesStage1.FirstStageLetters) (j : ℕ)
+    (hst : GenStanding ⟨W, L, P, eps, epsS, dev, N1, k, C, cG, cB, cS, K, k1, j + 1⟩) :
+    let pd := Protocol.protocolData W.CS P N1 k
+    let Sset := Readout.stageSetup pd (j + 1)
+    let S := Protocol.readout W P N1 k
+    ∀ cc ∈ Icc (Sset.ta pd.pr pd.th) (Sset.t1 pd.pr pd.th), ∀ t ∈ Icc (Sset.ta pd.pr pd.th) cc,
+      cc - S.tIn (j + 1 + 1) ≤ 2 * (W.CS / S.sigma (j + 1 + 1 - 2)) ∧
+      ∀ q : ℕ, 1 ≤ q → q + 1 ≤ j + 1 → t - S.tB (q + 1) ≤ W.CT / S.sigma q := by
+  intro pd Sset S cc hcc t ht
+  have htil : Sset.tin ≤ Sset.thor := hst.initBS.b_tin_le_thor
+  have hGam' : 0 < Sset.inp.Gam := by
+    have := hst.sched.Gam_pos; dsimp only [LeafData.S] at this
+    rwa [Skeleton.ReadoutDict.readout_Gam_succ] at this
+  have hLam' : 0 < Sset.inp.Lam := by
+    have := hst.sched.Lam_pos; dsimp only [LeafData.S] at this
+    rwa [Skeleton.ReadoutDict.readout_Lam_succ] at this
+  set ta : ℝ := Sset.ta pd.pr pd.th
+  have hta_mem : ta ∈ Icc Sset.tin Sset.thor := ODE.hitTime_mem htil
+  have htIn : S.tIn (j + 1 + 1) = Sset.tin := Bridge.readout_tIn_succ W P N1 k (j + 1)
+  have hhor : 2 * Sset.inp.horizon ≤ 2 * (W.CS / S.sigma j) := by
+    have h := Leaves.SteerOlderLayersUpperStatement.v9t_sched_elapsed_two ⟨W, L, P, eps, epsS, dev,
+        N1, k, C, cG, cB, cS, K, k1, j + 1⟩ hst (j + 1 + 1) (by omega) le_rfl
+    dsimp only [LeafData.S, LeafData.pd] at h
+    rw [sub_self, zero_add, show j + 1 + 1 - 2 = j by omega] at h
+    have hCT : W.CT = 2 * W.CS := rfl
+    rw [hCT, mul_div_assoc] at h
+    exact h
+  have hlenC : cc - ta ≤ 1 / Sset.inp.Gam := by
+    have h2 : Sset.t1 pd.pr pd.th = ta + Sset.inp.blendLen / Sset.inp.Gam := rfl
+    have h3 : Sset.inp.blendLen = 1 := Skeleton.ReadoutDict.inputs_blendLen W P N1 k (j + 1)
+    rw [h3] at h2
+    linarith [hcc.2]
+  have hinvGam' : 1 / Sset.inp.Gam ≤ Sset.inp.horizon := by
+    have hwf := Leaves.SteerOlderLayersUpperStatement.v9t_sched_windows_fit
+        ⟨W, L, P, eps, epsS, dev,
+        N1, k, C, cG, cB, cS, K, k1, j + 1⟩ hst
+    dsimp only [LeafData.pd] at hwf
+    have h3 : Sset.inp.blendLen = 1 := Skeleton.ReadoutDict.inputs_blendLen W P N1 k (j + 1)
+    have h4 : Sset.inp.steerLen = 1 + 1 / Sset.inp.Lam :=
+      Skeleton.ReadoutDict.inputs_steerLen W P N1 k (j + 1)
+    have hst0 : 0 ≤ Sset.inp.steerLen / Sset.inp.Gam := by
+      rw [h4]; exact div_nonneg (by positivity) hGam'.le
+    rw [h3] at hwf
+    linarith [hwf.1, hwf.2]
+  have hle2 : cc - S.tIn (j + 1 + 1) ≤ 2 * (W.CS / S.sigma (j + 1 + 1 - 2)) := by
+    rw [htIn, show j + 1 + 1 - 2 = j by omega]
+    have : Sset.thor = Sset.tin + Sset.inp.horizon := rfl
+    linarith [hta_mem.2, hlenC, hinvGam', hhor]
+  have hlenB : t - ta ≤ 1 / Sset.inp.Gam := by linarith [hlenC, ht.2]
+  have hspanT : t - Sset.tin ≤ 2 * Sset.inp.horizon := by
+    have : Sset.thor = Sset.tin + Sset.inp.horizon := rfl
+    linarith [hta_mem.2, hlenB, hinvGam']
+  have hspan : ∀ q : ℕ, 1 ≤ q → q + 1 ≤ j + 1 →
+      t - S.tB (q + 1) ≤ W.CT / S.sigma q := by
+    intro q hq1 hqj
+    have htB : S.tB (q + 1) = S.tIn (q + 2) := Bridge.readout_tB_eq_tIn_succ W P N1 k q
+    have hel : (S.tIn (j + 1 + 1) - S.tIn (q + 2)) + 2 * Sset.inp.horizon ≤
+        W.CT / S.sigma (q + 2 - 2) :=
+      Leaves.SteerOlderLayersUpperStatement.v9t_sched_elapsed_two
+          ⟨W, L, P, eps, epsS, dev, N1, k, C,
+        cG, cB, cS, K, k1, j + 1⟩ hst (q + 2) (by omega)
+        (by change q + 2 ≤ j + 1 + 1; omega)
+    rw [Nat.add_sub_cancel] at hel
+    rw [htB]
+    linarith [hspanT, htIn]
+  exact ⟨hle2, hspan⟩
+
+/-- The drift `R σ² s Δ` of an older vorticity over an elapsed time `Δ ≤ C_T / σ` is at most
+  `K ε σ` when `0 < s ≤ ε` and `R C_T ≤ K`. -/
+private theorem omega_drift_le {R s σ e Δ CT K : ℝ} (hσ : 0 < σ) (hs0 : 0 < s) (hs : s ≤ e)
+    (he : 0 ≤ e) (hR0 : 0 ≤ R) (hCT : 0 ≤ CT) (hsp : Δ ≤ CT / σ) (hK : R * CT ≤ K) :
+    R * σ ^ 2 * s * Δ ≤ K * e * σ := by
+  have h1 : σ * Δ ≤ CT := by
+    have := (le_div_iff₀ hσ).1 hsp
+    linarith [mul_comm σ Δ]
+  calc R * σ ^ 2 * s * Δ = R * s * σ * (σ * Δ) := by ring
+    _ ≤ R * e * σ * CT := by
+      have ha : R * s * σ ≤ R * e * σ :=
+        mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hs hR0) hσ.le
+      by_cases hpos : 0 ≤ σ * Δ
+      · exact mul_le_mul ha h1 hpos (mul_nonneg (mul_nonneg hR0 he) hσ.le)
+      · push Not at hpos
+        nlinarith [mul_nonneg (mul_nonneg hR0 hs0.le) hσ.le, mul_nonneg (mul_nonneg hR0 he) hσ.le]
+    _ = (R * CT) * e * σ := by ring
+    _ ≤ K * e * σ := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hK he) hσ.le
+
 /-- On a pre-field curve inside the assumed blend boxes, every carried old-layer reading stays
 between
   its two blend bounds. -/
@@ -362,35 +454,8 @@ theorem carriedB_bounds_of_blendAssumed (W : StageWindows) (L : StageAnalysis.St
       rw [← hEq hs', hcBe'] at hIn
       exact c3_boxItems_of_blendAssumed W L P eps epsS N1 k (j + 1) (by omega) hcap y s hIn
   have hle1 : S.tIn (j + 1 + 1) ≤ cc := by rw [htIn]; exact hta_mem.1.trans hcc.1
-  have hhor : 2 * Sset.inp.horizon ≤ 2 * (W.CS / S.sigma j) := by
-    have h := Leaves.SteerOlderLayersUpperStatement.v9t_sched_elapsed_two ⟨W, L, P, eps, epsS, dev,
-        N1, k, C, cG, cB, cS, K, k1, j + 1⟩ hst (j + 1 + 1) (by omega) le_rfl
-    dsimp only [LeafData.S, LeafData.pd] at h
-    rw [sub_self, zero_add, show j + 1 + 1 - 2 = j by omega] at h
-    have hCT : W.CT = 2 * W.CS := rfl
-    rw [hCT, mul_div_assoc] at h
-    exact h
-  have hlenC : cc - ta ≤ 1 / Sset.inp.Gam := by
-    have h2 : Sset.t1 pd.pr pd.th = ta + Sset.inp.blendLen / Sset.inp.Gam := rfl
-    have h3 : Sset.inp.blendLen = 1 := Skeleton.ReadoutDict.inputs_blendLen W P N1 k (j + 1)
-    rw [h3] at h2
-    linarith [hcc.2]
-  have hinvGam' : 1 / Sset.inp.Gam ≤ Sset.inp.horizon := by
-    have hwf := Leaves.SteerOlderLayersUpperStatement.v9t_sched_windows_fit
-        ⟨W, L, P, eps, epsS, dev,
-        N1, k, C, cG, cB, cS, K, k1, j + 1⟩ hst
-    dsimp only [LeafData.pd] at hwf
-    have h3 : Sset.inp.blendLen = 1 := Skeleton.ReadoutDict.inputs_blendLen W P N1 k (j + 1)
-    have h4 : Sset.inp.steerLen = 1 + 1 / Sset.inp.Lam :=
-      Skeleton.ReadoutDict.inputs_steerLen W P N1 k (j + 1)
-    have hst0 : 0 ≤ Sset.inp.steerLen / Sset.inp.Gam := by
-      rw [h4]; exact div_nonneg (by positivity) hGam'.le
-    rw [h3] at hwf
-    linarith [hwf.1, hwf.2]
-  have hle2 : cc - S.tIn (j + 1 + 1) ≤ 2 * (W.CS / S.sigma (j + 1 + 1 - 2)) := by
-    rw [htIn, show j + 1 + 1 - 2 = j by omega]
-    have : Sset.thor = Sset.tin + Sset.inp.horizon := rfl
-    linarith [hta_mem.2, hlenC, hinvGam', hhor]
+  have hspans := blend_time_spans W L P eps epsS dev N1 k C cG cB cS K k1 j hst cc hcc
+  have hle2 : cc - S.tIn (j + 1 + 1) ≤ 2 * (W.CS / S.sigma (j + 1 + 1 - 2)) := (hspans t ht).1
   have hR := hrec W L P eps epsS N1 k hst.hW hst.hL hst.hDom hst.hP hst.hPW hst.hε hst.hεle
     hst.hεs hst.hsmall hst.hk hst.hschedF (j + 1) 0 hlam y cc (by omega) hfr.1 hfr.2.1 hfr.2.2.1
       hfr.2.2.2.1 hfr.2.2.2.2
@@ -433,23 +498,8 @@ theorem carriedB_bounds_of_blendAssumed (W : StageWindows) (L : StageAnalysis.St
         rw [hread, Skeleton.ReadoutDict.readout_sTilt_succ] at hq
         exact le_trans (mul_le_mul_of_nonneg_right hlet.2.1
             (hscale0 i (by have := i.isLt; omega)).le) hq
-  have hlenB : t - ta ≤ 1 / Sset.inp.Gam := by linarith [hlenC, ht.2]
-  have hspanT : t - Sset.tin ≤ 2 * Sset.inp.horizon := by
-    have : Sset.thor = Sset.tin + Sset.inp.horizon := rfl
-    linarith [hta_mem.2, hlenB, hinvGam']
-  have hspan : ∀ q : ℕ, 1 ≤ q → q + 1 ≤ j + 1 →
-      t - S.tB (q + 1) ≤ W.CT / S.sigma q := by
-    intro q hq1 hqj
-    have htB : S.tB (q + 1) = S.tIn (q + 2) := Bridge.readout_tB_eq_tIn_succ W P N1 k q
-    have hel : (S.tIn (j + 1 + 1) - S.tIn (q + 2)) + 2 * Sset.inp.horizon ≤
-        W.CT / S.sigma (q + 2 - 2) :=
-      Leaves.SteerOlderLayersUpperStatement.v9t_sched_elapsed_two
-          ⟨W, L, P, eps, epsS, dev, N1, k, C,
-        cG, cB, cS, K, k1, j + 1⟩ hst (q + 2) (by omega)
-        (by change q + 2 ≤ j + 1 + 1; omega)
-    rw [Nat.add_sub_cancel] at hel
-    rw [htB]
-    linarith [hspanT, htIn]
+  have hspan : ∀ q : ℕ, 1 ≤ q → q + 1 ≤ j + 1 → t - S.tB (q + 1) ≤ W.CT / S.sigma q :=
+    (hspans t ht).2
   refine ⟨hlower, ?_⟩
   rcases Leaves.SteerOlderLayersUpperStatement.stC_mem_carried_cases cB.carried pd (j + 1)
       hmem with ⟨i, hb⟩ | ⟨i, hb⟩ | ⟨i, hb⟩ <;> rw [hb]
@@ -469,29 +519,9 @@ theorem carriedB_bounds_of_blendAssumed (W : StageWindows) (L : StageAnalysis.St
     have hR0 : 0 ≤ L.kOmRate := by
       have h1 := hst.hDom.kOmRate_dom; have h2 := hst.hW.Cvth_gt; linarith
     have hdrift : L.kOmRate * sigAt pd i ^ 2 * S.sTilt P N1 k (i.val + 1 + 1) *
-        (t - S.tB (i.val + 1 + 1)) ≤
-        L.kOmegaIncr * epsS * sigAt pd i := by
-      have h1 : sigAt pd i * (t - S.tB (i.val + 1 + 1)) ≤ W.CT := by
-        have := (le_div_iff₀ hσ).1 hsp
-        linarith [mul_comm (sigAt pd i) (t - S.tB (i.val + 1 + 1))]
-      calc L.kOmRate * sigAt pd i ^ 2 * S.sTilt P N1 k (i.val + 1 + 1) * (t - S.tB (i.val + 1 + 1))
-          = L.kOmRate * S.sTilt P N1 k (i.val + 1 + 1) * sigAt pd i *
-            (sigAt pd i * (t - S.tB (i.val + 1 + 1))) := by ring
-        _ ≤ L.kOmRate * epsS * sigAt pd i * W.CT := by
-          have ha : L.kOmRate * S.sTilt P N1 k (i.val + 1 + 1) * sigAt pd i ≤
-              L.kOmRate * epsS * sigAt pd i :=
-            mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hs.2 hR0) hσ.le
-          by_cases hpos : 0 ≤ sigAt pd i * (t - S.tB (i.val + 1 + 1))
-          · exact mul_le_mul ha h1 hpos (mul_nonneg (mul_nonneg hR0 hst.hεs.le) hσ.le)
-          · push Not at hpos
-            have hW0 : 0 ≤ W.CT := by
-              change 0 ≤ 2 * W.CS; have := hst.hW.CS_gt; linarith
-            nlinarith [mul_nonneg (mul_nonneg hR0 hs.1.le) hσ.le,
-                mul_nonneg (mul_nonneg hR0 hst.hεs.le) hσ.le]
-        _ = (L.kOmRate * W.CT) * epsS * sigAt pd i := by ring
-        _ ≤ L.kOmegaIncr * epsS * sigAt pd i :=
-          mul_le_mul_of_nonneg_right
-            (mul_le_mul_of_nonneg_right hst.hDom.kOmegaIncr_dom2 hst.hεs.le) hσ.le
+        (t - S.tB (i.val + 1 + 1)) ≤ L.kOmegaIncr * epsS * sigAt pd i :=
+      omega_drift_le hσ hs.1 hs.2 hst.hεs.le hR0
+        (by change 0 ≤ 2 * W.CS; have := hst.hW.CS_gt; linarith) hsp hst.hDom.kOmegaIncr_dom2
     have hwin := hst.hsmall.omega_window.2
     have hCW : cB.carried.omOldHiR = W.CW := by rw [hcBe']; rfl
     rw [hCW]

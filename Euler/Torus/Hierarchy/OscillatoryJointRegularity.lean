@@ -229,7 +229,7 @@ private theorem continuousOn_currySlabWithin {T : ℝ} {S : Set P} {X : ℝ → 
   rw [continuousOn_iff_continuous_domRestrict]
   apply ContinuousMap.continuous_of_continuous_uncurry
   have hproj : Continuous (fun z : S × Icc (0 : ℝ) T => ((z.2 : ℝ), (z.1 : P))) :=
-    (continuous_subtype_val.comp continuous_snd).prodMk (continuous_subtype_val.comp continuous_fst)
+    (continuous_subtypeVal.comp continuous_snd).prodMk (continuous_subtypeVal.comp continuous_fst)
   apply continuousOn_univ.mp
   exact (hX.comp hproj.continuousOn (fun z _ => ⟨z.2.property, z.1.property⟩)).congr
     (fun z _ => currySlabWithin_apply hX z.1.property z.2)
@@ -254,10 +254,10 @@ private noncomputable def slabOperatorPathCLM {T : ℝ} :
     { toFun := slabOperatorPath
       map_add' := fun A B => by
         ext p t
-        simp only [add_apply, slabOperatorPath_apply, ContinuousMap.add_apply]
+        simp only [add_apply, slabOperatorPath_apply, add_apply]
       map_smul' := fun c A => by
         ext p t
-        simp only [smul_apply, slabOperatorPath_apply, ContinuousMap.smul_apply, RingHom.id_apply] }
+        simp only [smul_apply, slabOperatorPath_apply, smul_apply, RingHom.id_apply] }
   have hL (A : C(Icc (0 : ℝ) T, P →L[ℝ] E)) : ‖L A‖ ≤ 1 * ‖A‖ := by
     change ‖slabOperatorPath A‖ ≤ 1 * ‖A‖
     rw [one_mul]
@@ -294,7 +294,7 @@ private theorem hasFDerivWithinAt_currySlab {X : ℝ → P → E}
       inter_subset_right
   have hBound (u : P) (hu : u ∈ Metric.ball p δ ∩ S) : ‖D t u - D t p‖ ≤ ε := by
     have hb := (currySlabWithin hD u - currySlabWithin hD p).norm_coe_le_norm t
-    simp only [ContinuousMap.sub_apply, currySlabWithin_apply hD hu.2,
+    simp only [sub_apply, currySlabWithin_apply hD hu.2,
       currySlabWithin_apply hD hp] at hb
     exact hb.trans (hδb hu).le
   have hr := ((convex_ball p δ).inter hS).norm_image_sub_le_of_norm_hasFDerivWithin_le
@@ -403,7 +403,7 @@ private theorem hasDerivWithinAt_phaseMean {F : Type} [NormedAddCommGroup F] [No
     (hXt : ∀ s ∈ Icc 0 1, ∀ t ∈ S, HasDerivWithinAt (X s) (R s t) S t)
     {t : ℝ} (ht : t ∈ S) :
     HasDerivWithinAt (fun u => phaseMean (fun s => X s u)) (phaseMean (fun s => R s t)) S t := by
-  let J := ContinuousLinearMap.smulRightL ℝ ℝ F (ContinuousLinearMap.id ℝ ℝ)
+  let J := ContinuousLinearMap.smulRightL ℝ ℝ ℝ ℝ F (ContinuousLinearMap.id ℝ ℝ)
   let D (s u : ℝ) := J (R s u)
   have hD : ContinuousOn (Function.uncurry D) (Icc 0 1 ×ˢ S) :=
     J.continuous.comp_continuousOn hR
@@ -516,7 +516,7 @@ theorem trajectoryFamily_joint_contDiff {P E : Type}
         hasFDerivWithinAt_time_param hz.1 hGn.continuousOn hXt
           (hP z.1 hz.1 z.2).hasFDerivAt
       have hBn : ContDiffOn ℝ n B S := by
-        let b₁ := ContinuousLinearMap.smulRightL ℝ (ℝ × P) E (ContinuousLinearMap.fst ℝ ℝ P)
+        let b₁ := ContinuousLinearMap.smulRightL ℝ ℝ ℝ (ℝ × P) E (ContinuousLinearMap.fst ℝ ℝ P)
         let b₂ := (ContinuousLinearMap.compL ℝ (ℝ × P) P E).flip (ContinuousLinearMap.snd ℝ ℝ P)
         have h₁ : ContDiffOn ℝ n (fun z => b₁ (G z.1 z.2)) S :=
           b₁.contDiff.comp_contDiffOn hGn

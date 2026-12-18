@@ -975,7 +975,7 @@ theorem base_exists_ring_aux_records (g : RingGeom) (Pr : Profiles) (Kop : KOp)
       rw [hz1, map_mul, Complex.conj_ofReal,
         show T₁.pl.zc 0 (T₁.pl.t 1) * ((r : ℂ) * (starRingEnd ℂ) Complex.I) =
           (T₁.pl.zc 0 (T₁.pl.t 1) * (starRingEnd ℂ) Complex.I) * (r : ℂ) by ring,
-        Complex.arg_mul_real hrpos]
+        Complex.arg_mul_ofReal _ hrpos]
     rw [htd]
     obtain ⟨hd1, hd2⟩ := hSdelta
     change 0 ≤ _ ∧ _ ≤ 0.312 * T₁.pl.psi0 1

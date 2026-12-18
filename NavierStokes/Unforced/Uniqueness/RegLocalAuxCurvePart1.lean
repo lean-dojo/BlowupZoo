@@ -254,7 +254,7 @@ theorem varConstIntegral_isHsCurve (n : ℕ) {a b : ℝ} (N : ℝ → Space → 
         calc J ξ = 1 * J ξ := (one_mul _).symm
           _ ≤ ENNReal.ofReal (hsWeight n ξ) * J ξ := by gcongr; exact one_le_hsWeight' n ξ
       have hL2 : MemLp (fun s => N s ξ) 2 (volume.restrict (Icc a b)) := by
-        refine memLp_iff.2 ?_
+        refine (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).2 ?_
         rw [eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top (by norm_num) (by norm_num) hξ]
         simpa [ENNReal.rpow_two] using hJξ
       have hint : IntegrableOn (fun s => N s ξ) (Icc a b) := hL2.integrable one_le_two

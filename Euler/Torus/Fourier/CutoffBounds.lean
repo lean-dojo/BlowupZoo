@@ -352,7 +352,7 @@ theorem continuous_toUnitTorus : Continuous toUnitTorus :=
 /-- A Fourier character of the unit torus is multiplicative in its argument. -/
 theorem mFourier_add_arg (k : Fin 3 → ℤ) (z w : UnitAddTorus (Fin 3)) :
     mFourier k (z + w) = mFourier k z * mFourier k w := by
-  simp only [mFourier, ContinuousMap.coe_mk, Pi.add_apply, fourier_apply, zsmul_add,
+  simp only [mFourier, ContinuousMap.coe_mk, Pi.add_apply, AddCircle.fourier_apply, zsmul_add,
     AddCircle.toCircle_add, Circle.coe_mul, Finset.prod_mul_distrib]
 
 private theorem fourier_eq_integral_mode (K : Vec3 → ℂ) (k : Fin 3 → ℤ) :

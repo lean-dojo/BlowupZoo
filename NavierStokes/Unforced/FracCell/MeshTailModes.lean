@@ -73,7 +73,7 @@ theorem modeSquareSum_le {m : ℕ} (hm : 1 ≤ m) (S : Finset ℤ) (h : ℝ → 
   have hab : (0 : ℝ) < 2 * Real.pi := by positivity
   have hsum := hasSum_sq_fourierCoeffOn hab hL2
   have key : ∀ n : ℤ, (1 / (2 * Real.pi) : ℂ) * ∫ θ in (0 : ℝ)..(2 * Real.pi),
-      Complex.exp (-(azimuth m n * θ : ℝ) * Complex.I) * h θ = fourierCoeffOn hab h (n * m) := by
+      Complex.exp (-(azimuth m n * θ : ℝ) * Complex.I) * h θ = AddCircle.fourierCoeffOn hab h (n * m) := by
     intro n
     rw [fourierCoeffOn_eq_integral _ _ hab, Complex.real_smul]
     congr 1
@@ -93,7 +93,7 @@ theorem modeSquareSum_le {m : ℕ} (hm : 1 ≤ m) (S : Finset ℤ) (h : ℝ → 
     exact mul_right_cancel₀ hm' hab'
   calc ∑ n ∈ S, ‖(1 / (2 * Real.pi) : ℂ) * ∫ θ in (0 : ℝ)..(2 * Real.pi),
         Complex.exp (-(azimuth m n * θ : ℝ) * Complex.I) * h θ‖ ^ 2
-        = ∑ k ∈ S.image (fun n : ℤ => n * (m : ℤ)), ‖fourierCoeffOn hab h k‖ ^ 2 := by
+        = ∑ k ∈ S.image (fun n : ℤ => n * (m : ℤ)), ‖AddCircle.fourierCoeffOn hab h k‖ ^ 2 := by
           rw [Finset.sum_image hinj]
           exact Finset.sum_congr rfl fun n _ => by rw [key]
     _ ≤ (2 * Real.pi - 0)⁻¹ • ∫ x in (0 : ℝ)..(2 * Real.pi), ‖h x‖ ^ 2 :=

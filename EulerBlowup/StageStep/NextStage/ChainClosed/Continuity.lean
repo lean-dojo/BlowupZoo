@@ -197,14 +197,14 @@ private theorem Ljets_quantities_continuousOn {g : RingGeom} {κc : ℝ} {Pr : P
     have hXt : ContinuousOn R.Xt I :=
       fun t ht ↦ ((R.phase.solves t (hIt ht)).continuousWithinAt).mono hIt
     have hmon : ∀ ij : Analysis.Idx (T'.pl.P m).M,
-        ContDiff ℝ ∞ (fun x : R2 ↦ Analysis.monom ij.1.1 ij.1.2 x) := fun ij ↦ by
-      have h := Analysis.const_mul_monom_contDiff ij.1.1 ij.1.2 1
+        ContDiff ℝ ∞ (fun x : R2 ↦ Analysis.monom ij.val.1 ij.val.2 x) := fun ij ↦ by
+      have h := Analysis.const_mul_monom_contDiff ij.val.1 ij.val.2 1
       simp only [one_mul] at h
       exact h
     have key : ∀ u ∈ I, iteratedFDeriv ℝ 2 (T'.pl.X m u) 0 =
         ∑ ij : Analysis.Idx (T'.pl.P m).M,
-          (R.Xt u ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))) •
-          iteratedFDeriv ℝ 2 (fun x : R2 ↦ Analysis.monom ij.1.1 ij.1.2 x) 0 := by
+          (R.Xt u ij / ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ))) •
+          iteratedFDeriv ℝ 2 (fun x : R2 ↦ Analysis.monom ij.val.1 ij.val.2 x) 0 := by
       intro u hu
       have e : T'.pl.X m u = Analysis.Poly.eval (R.Xt u) := by
         funext x; exact (hKin.X_eq u (hIt hu) x).symm
@@ -213,15 +213,15 @@ private theorem Ljets_quantities_continuousOn {g : RingGeom} {κc : ℝ} {Pr : P
           (contDiff_infty.mp (contDiff_const.mul (hmon ij)) 2).contDiffAt)]
       refine Finset.sum_congr rfl (fun ij _ ↦ ?_)
       have e2 :
-          (fun x : R2 ↦ R.Xt u ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ)) *
-            Analysis.monom ij.1.1 ij.1.2 x) =
-          fun x ↦ (R.Xt u ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))) •
-            Analysis.monom ij.1.1 ij.1.2 x := by
+          (fun x : R2 ↦ R.Xt u ij / ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ)) *
+            Analysis.monom ij.val.1 ij.val.2 x) =
+          fun x ↦ (R.Xt u ij / ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ))) •
+            Analysis.monom ij.val.1 ij.val.2 x := by
         rfl
       rw [e2, iteratedFDeriv_const_smul_apply' ((contDiff_infty.mp (hmon ij) 2).contDiffAt)]
     have hc : ContinuousOn (fun u ↦ ∑ ij : Analysis.Idx (T'.pl.P m).M,
-        (R.Xt u ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))) •
-          iteratedFDeriv ℝ 2 (fun x : R2 ↦ Analysis.monom ij.1.1 ij.1.2 x) 0) I :=
+        (R.Xt u ij / ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ))) •
+          iteratedFDeriv ℝ 2 (fun x : R2 ↦ Analysis.monom ij.val.1 ij.val.2 x) 0) I :=
       continuousOn_finsetSum _ fun ij _ ↦
         (((continuous_apply ij).comp_continuousOn hXt).div_const _).smul continuousOn_const
     exact hc.congr key

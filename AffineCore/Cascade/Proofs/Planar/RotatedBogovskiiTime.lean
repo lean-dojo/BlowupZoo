@@ -12,6 +12,7 @@ import AffineCore.Cascade.Proofs.Planar.CurlFreePrimitive
 import AffineCore.Framework.Planar.MixedDerivBridge
 import Mathlib.Analysis.Calculus.Deriv.Prod
 import Mathlib.Analysis.Calculus.ParametricIntegral
+import Mathlib.Analysis.Calculus.TangentCone.Prod
 
 public import AffineCore.Design.Statement.Planar
 import BoussinesqBlowup.Lit.BogovskiiPiece

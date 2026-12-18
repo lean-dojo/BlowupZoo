@@ -334,7 +334,7 @@ private theorem smooth_bound {u : Space → Space} (hu : ContDiff ℝ ∞ u) (h6
                 Real.eNorm_of_nonneg (by norm_num), ENNReal.ofReal_ofNat]
             rw [e]
             gcongr
-    have hP2 : MemLp P 2 volume := memLp_iff.2 (lt_of_le_of_lt hPb
+    have hP2 : MemLp P 2 volume := (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).2 (lt_of_le_of_lt hPb
       (ENNReal.add_lt_top.2 ⟨hEPt.lt_top, ENNReal.mul_lt_top (by norm_num)
         (ENNReal.mul_lt_top hDt.lt_top (hTt n).lt_top)⟩))
     have hPE : eLpNorm P 2 volume = ENNReal.ofReal
@@ -412,7 +412,7 @@ private theorem smooth_bound {u : Space → Space} (hu : ContDiff ℝ ∞ u) (h6
                 Real.eNorm_of_nonneg (by positivity)]
             rw [e]
             gcongr
-    have hL2 : MemLp L 2 volume := memLp_iff.2 (lt_of_le_of_lt hLb
+    have hL2 : MemLp L 2 volume := (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).2 (lt_of_le_of_lt hLb
       (ENNReal.add_lt_top.2 ⟨ENNReal.add_lt_top.2 ⟨hELt.lt_top,
         ENNReal.mul_lt_top ENNReal.ofReal_lt_top hEPt.lt_top⟩,
         ENNReal.mul_lt_top hDt.lt_top (hTt n).lt_top⟩))

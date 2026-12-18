@@ -686,6 +686,46 @@ private theorem coef_le_kF (d : Leaves.LeafData) (hst : GrowthPlanting.SubStandi
     mul_le_mul_of_nonneg_left hkE23 (by positivity)
   nlinarith
 
+/-- Arithmetic for the inner bracket of the previous-tilt forcing: from the bounds
+`ω A iG ≤ 6 C Cv ε` and `ω c B iG ≤ 5 C (ε s)`, both nonnegative, with `c ≤ 5/4 s` and
+`0 ≤ s ≤ 1/16`, the bracket `c (2 ω A + ω c B) iG` is at most `(15 C Cv + C) (ε s)`. -/
+private theorem inner_bracket_le {ω A B c iG C Cv ε s : ℝ}
+    (hX : ω * A * iG ≤ 6 * C * Cv * ε) (hY : ω * c * B * iG ≤ 5 * C * (ε * s))
+    (hX0 : 0 ≤ ω * A * iG) (hY0 : 0 ≤ ω * c * B * iG) (hc : c ≤ 5 / 4 * s)
+    (hss : s * s ≤ 1 / 16 * s) (hs0 : 0 ≤ s) (hC : 0 ≤ C) (hε : 0 ≤ ε) :
+    c * (2 * ω * A + ω * c * B) * iG ≤ (15 * C * Cv + C) * (ε * s) := by
+  rw [show c * (2 * ω * A + ω * c * B) * iG = c * (2 * (ω * A * iG) + ω * c * B * iG) by ring]
+  have h1 : 2 * (ω * A * iG) + ω * c * B * iG ≤ 2 * (6 * C * Cv * ε) + 5 * C * (ε * s) := by
+    linarith
+  have h2 := mul_le_mul hc h1 (by linarith) (by positivity)
+  have hCεss : C * ε * (s * s) ≤ C * ε * (1 / 16 * s) :=
+    mul_le_mul_of_nonneg_left hss (by positivity)
+  have hCεs : 0 ≤ C * (ε * s) := by positivity
+  have e3 : 5 / 4 * s * (2 * (6 * C * Cv * ε) + 5 * C * (ε * s)) =
+      15 * C * Cv * (ε * s) + 25 / 4 * (C * ε * (s * s)) := by ring
+  rw [e3] at h2
+  linarith [h2, hCεss, hCεs]
+
+/-- Arithmetic for the outer bracket of the previous-tilt forcing: from the bounds
+`ω A iG ≤ 6 C Cv ε` and `ω c B iG ≤ 5 C (ε s)` with `0 ≤ R ≤ 21/8 s` and `s ≤ 1/16`, the
+bracket `(ω A + ω c B) R iG` is at most `(16 C Cv + C) (ε s)`. -/
+private theorem outer_bracket_le {ω A B c R iG C Cv ε s : ℝ}
+    (hX : ω * A * iG ≤ 6 * C * Cv * ε) (hY : ω * c * B * iG ≤ 5 * C * (ε * s))
+    (hR : R ≤ 21 / 8 * s) (hR0 : 0 ≤ R) (hss : s * s ≤ 1 / 16 * s) (hs0 : 0 ≤ s) (hC : 0 ≤ C)
+    (hCv : 0 ≤ Cv) (hε : 0 ≤ ε) :
+    (ω * A + ω * c * B) * R * iG ≤ (16 * C * Cv + C) * (ε * s) := by
+  rw [show (ω * A + ω * c * B) * R * iG = (ω * A * iG + ω * c * B * iG) * R by ring]
+  have h1 : ω * A * iG + ω * c * B * iG ≤ 6 * C * Cv * ε + 5 * C * (ε * s) := by linarith
+  have h2 := mul_le_mul h1 hR hR0 (by positivity)
+  have hCεss : C * ε * (s * s) ≤ C * ε * (1 / 16 * s) :=
+    mul_le_mul_of_nonneg_left hss (by positivity)
+  have hCεs : 0 ≤ C * (ε * s) := by positivity
+  have hCv0 : 0 ≤ C * Cv * (ε * s) := by positivity
+  have e3 : (6 * C * Cv * ε + 5 * C * (ε * s)) * (21 / 8 * s) =
+      63 / 4 * C * Cv * (ε * s) + 105 / 8 * (C * ε * (s * s)) := by ring
+  rw [e3] at h2
+  linarith [h2, hCεss, hCεs, hCv0]
+
 /-- Under the sub-standing, the forcing of the previous tilt over the blend fits the recovered edge
 `phiPrevR s`. -/
 theorem b1_phiPrev_f0_of_standing (d : Leaves.LeafData) (hst : GrowthPlanting.SubStanding d) :
@@ -821,46 +861,14 @@ theorem b1_phiPrev_f0_of_standing (d : Leaves.LeafData) (hst : GrowthPlanting.Su
     rw [e]; linarith
   have hss : (tiltScaleAt d.pd d.j) * (tiltScaleAt d.pd d.j) ≤ (1 / 16) * (tiltScaleAt d.pd d.j)
       := by nlinarith
-  have hCεs : 0 ≤ d.W.CW * (d.epsS * (tiltScaleAt d.pd d.j)) := by positivity
-  have hCεss : d.W.CW * d.epsS * ((tiltScaleAt d.pd d.j) * (tiltScaleAt d.pd d.j))
-      ≤ d.W.CW * d.epsS * ((1 / 16) * (tiltScaleAt d.pd d.j)) :=
-    mul_le_mul_of_nonneg_left hss (by positivity)
   have hI : (BlendCaps.vthTopCap d.cG d.cB d.pd d.j) * (2 * (BlendRates.omOldAbsB d.cB)
       * (∑ q : Fin (d.j + 1), if q < prevIdx d.j then
         sigAt d.pd q.val * BlendRates.oldTiltSumB d.cB d.pd d.j q else 0)
             + (BlendRates.omOldAbsB d.cB) * (BlendCaps.vthTopCap d.cG d.cB d.pd d.j)
             * (∑ q : Fin (d.j + 1), if q < prevIdx d.j then sigAt d.pd q.val else 0)) * (1
             / (d.S.Gam d.P d.N1 d.k (d.j + 1))) ≤
-      (15 * d.W.CW * d.W.Cvth + d.W.CW) * (d.epsS * (tiltScaleAt d.pd d.j)) := by
-    have e : (BlendCaps.vthTopCap d.cG d.cB d.pd d.j) * (2 * (BlendRates.omOldAbsB d.cB)
-        * (∑ q : Fin (d.j + 1), if q < prevIdx d.j then
-        sigAt d.pd q.val * BlendRates.oldTiltSumB d.cB d.pd d.j q else 0)
-            + (BlendRates.omOldAbsB d.cB) * (BlendCaps.vthTopCap d.cG d.cB d.pd d.j)
-            * (∑ q : Fin (d.j + 1), if q < prevIdx d.j then sigAt d.pd q.val else 0)) * (1
-            / (d.S.Gam d.P d.N1 d.k (d.j + 1))) =
-        (BlendCaps.vthTopCap d.cG d.cB d.pd d.j) * (2 * ((BlendRates.omOldAbsB d.cB)
-            * (∑ q : Fin (d.j + 1), if q < prevIdx d.j then
-        sigAt d.pd q.val * BlendRates.oldTiltSumB d.cB d.pd d.j q else 0) * (1
-            / (d.S.Gam d.P d.N1 d.k (d.j + 1)))) + (BlendRates.omOldAbsB d.cB)
-            * (BlendCaps.vthTopCap d.cG d.cB d.pd d.j) * (∑ q : Fin (d.j
-            + 1), if q < prevIdx d.j then sigAt d.pd q.val else 0) * (1
-            / (d.S.Gam d.P d.N1 d.k (d.j + 1)))) := by ring
-    rw [e]
-    have h1 : 2 * ((BlendRates.omOldAbsB d.cB) * (∑ q : Fin (d.j + 1), if q < prevIdx d.j then
-        sigAt d.pd q.val * BlendRates.oldTiltSumB d.cB d.pd d.j q else 0) * (1
-            / (d.S.Gam d.P d.N1 d.k (d.j + 1)))) + (BlendRates.omOldAbsB d.cB)
-            * (BlendCaps.vthTopCap d.cG d.cB d.pd d.j) * (∑ q : Fin (d.j
-            + 1), if q < prevIdx d.j then sigAt d.pd q.val else 0) * (1
-            / (d.S.Gam d.P d.N1 d.k (d.j + 1))) ≤
-        2 * (6 * d.W.CW * d.W.Cvth * d.epsS) + 5 * d.W.CW * (d.epsS * (tiltScaleAt d.pd d.j))
-            := by linarith
-    have h2 := mul_le_mul hc54 h1 (by linarith) (by positivity)
-    have e3 : 5 / 4 * (tiltScaleAt d.pd d.j) * (2 * (6 * d.W.CW * d.W.Cvth * d.epsS) + 5 * d.W.CW
-        * (d.epsS * (tiltScaleAt d.pd d.j))) =
-        15 * d.W.CW * d.W.Cvth * (d.epsS * (tiltScaleAt d.pd d.j)) + 25 / 4 * (d.W.CW * d.epsS
-            * ((tiltScaleAt d.pd d.j) * (tiltScaleAt d.pd d.j))) := by ring
-    rw [e3] at h2
-    linarith [h2, hCεss, hCεs]
+      (15 * d.W.CW * d.W.Cvth + d.W.CW) * (d.epsS * (tiltScaleAt d.pd d.j)) :=
+      inner_bracket_le hωA hωcB hX0 hY0 hc54 hss hs0 (by linarith) hεs.le
   have hII : ((BlendRates.omOldAbsB d.cB) * (∑ q : Fin (d.j + 1), if q < prevIdx d.j then
         sigAt d.pd q.val * BlendRates.oldTiltSumB d.cB d.pd d.j q else 0)
             + (BlendRates.omOldAbsB d.cB) * (BlendCaps.vthTopCap d.cG d.cB d.pd d.j)
@@ -868,40 +876,8 @@ theorem b1_phiPrev_f0_of_standing (d : Leaves.LeafData) (hst : GrowthPlanting.Su
             * ((d.cB.phiPrevA * tiltScaleAt d.pd d.j + BlendCaps.vthTopCap d.cG d.cB d.pd d.j)
             / Real.cos (d.cB.phiPrevA * tiltScaleAt d.pd d.j
             + BlendCaps.vthTopCap d.cG d.cB d.pd d.j)) * (1 / (d.S.Gam d.P d.N1 d.k (d.j + 1))) ≤
-      (16 * d.W.CW * d.W.Cvth + d.W.CW) * (d.epsS * (tiltScaleAt d.pd d.j)) := by
-    have e : ((BlendRates.omOldAbsB d.cB) * (∑ q : Fin (d.j + 1), if q < prevIdx d.j then
-        sigAt d.pd q.val * BlendRates.oldTiltSumB d.cB d.pd d.j q else 0)
-            + (BlendRates.omOldAbsB d.cB) * (BlendCaps.vthTopCap d.cG d.cB d.pd d.j)
-            * (∑ q : Fin (d.j + 1), if q < prevIdx d.j then sigAt d.pd q.val else 0))
-            * ((d.cB.phiPrevA * tiltScaleAt d.pd d.j + BlendCaps.vthTopCap d.cG d.cB d.pd d.j)
-            / Real.cos (d.cB.phiPrevA * tiltScaleAt d.pd d.j
-            + BlendCaps.vthTopCap d.cG d.cB d.pd d.j)) * (1 / (d.S.Gam d.P d.N1 d.k (d.j + 1))) =
-        ((BlendRates.omOldAbsB d.cB) * (∑ q : Fin (d.j + 1), if q < prevIdx d.j then
-        sigAt d.pd q.val * BlendRates.oldTiltSumB d.cB d.pd d.j q else 0) * (1
-            / (d.S.Gam d.P d.N1 d.k (d.j + 1))) + (BlendRates.omOldAbsB d.cB)
-            * (BlendCaps.vthTopCap d.cG d.cB d.pd d.j) * (∑ q : Fin (d.j
-            + 1), if q < prevIdx d.j then sigAt d.pd q.val else 0) * (1
-            / (d.S.Gam d.P d.N1 d.k (d.j + 1)))) *
-          ((d.cB.phiPrevA * tiltScaleAt d.pd d.j + BlendCaps.vthTopCap d.cG d.cB d.pd d.j)
-              / Real.cos (d.cB.phiPrevA * tiltScaleAt d.pd d.j
-              + BlendCaps.vthTopCap d.cG d.cB d.pd d.j)) := by ring
-    rw [e]
-    have h1 : (BlendRates.omOldAbsB d.cB) * (∑ q : Fin (d.j + 1), if q < prevIdx d.j then
-        sigAt d.pd q.val * BlendRates.oldTiltSumB d.cB d.pd d.j q else 0) * (1
-            / (d.S.Gam d.P d.N1 d.k (d.j + 1))) + (BlendRates.omOldAbsB d.cB)
-            * (BlendCaps.vthTopCap d.cG d.cB d.pd d.j) * (∑ q : Fin (d.j
-            + 1), if q < prevIdx d.j then sigAt d.pd q.val else 0) * (1
-            / (d.S.Gam d.P d.N1 d.k (d.j + 1))) ≤
-        6 * d.W.CW * d.W.Cvth * d.epsS + 5 * d.W.CW * (d.epsS * (tiltScaleAt d.pd d.j))
-            := by linarith
-    have h2 := mul_le_mul h1 hrat hrat0 (by positivity)
-    have e3 : (6 * d.W.CW * d.W.Cvth * d.epsS + 5 * d.W.CW * (d.epsS * (tiltScaleAt d.pd d.j)))
-        * (21 / 8 * (tiltScaleAt d.pd d.j)) =
-        63 / 4 * d.W.CW * d.W.Cvth * (d.epsS * (tiltScaleAt d.pd d.j)) + 105 / 8
-            * (d.W.CW * d.epsS * ((tiltScaleAt d.pd d.j) * (tiltScaleAt d.pd d.j))) := by ring
-    have hCv0 : 0 ≤ d.W.CW * d.W.Cvth * (d.epsS * (tiltScaleAt d.pd d.j)) := by positivity
-    rw [e3] at h2
-    linarith [h2, hCεss, hCεs, hCv0]
+      (16 * d.W.CW * d.W.Cvth + d.W.CW) * (d.epsS * (tiltScaleAt d.pd d.j)) :=
+      outer_bracket_le hωA hωcB hrat hrat0 hss hs0 (by linarith) (by linarith) hεs.le
   rw [hR]
   have hcoef := coef_le_kF d hst
   have hεs0 : 0 ≤ d.epsS * (tiltScaleAt d.pd d.j) := by positivity

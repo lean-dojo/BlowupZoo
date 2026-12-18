@@ -665,7 +665,8 @@ private theorem finiteRate_extend_zero {V : Type} [NormedAddCommGroup V] [Normed
   by_cases hs : z ∈ S
   · exact hbz hs m hm
   · rw [(Filter.EventuallyEq.iteratedFDeriv ℝ (hzz hs) m).self_of_nhds,
-      iteratedFDeriv_fun_zero, Pi.zero_apply, norm_zero]
+      iteratedFDeriv_fun_zero]
+    simp only [norm_zero]
     exact mul_nonneg hC (Real.rpow_nonneg hqz.le _)
 
 /-- The stress-force tail estimate also holds on boxes meeting the axis:
@@ -1114,7 +1115,8 @@ theorem edgeJets_of_outer_collar {V : Type} [NormedAddCommGroup V] [NormedSpace 
       filter_upwards [continuousAt_fst.eventually (Iio_mem_nhds hwi)] with v hv
       exact hzero v hv
     rw [(Filter.EventuallyEq.iteratedFDeriv ℝ he m).self_of_nhds,
-      iteratedFDeriv_fun_zero, Pi.zero_apply, norm_zero]
+      iteratedFDeriv_fun_zero]
+    simp only [norm_zero]
     positivity
   by_cases hwc : w.1 ≤ cut
   · have hb := hAb w ⟨⟨le_of_not_gt hwi, hwc⟩, hw.2⟩

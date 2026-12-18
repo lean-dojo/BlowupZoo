@@ -73,8 +73,8 @@ theorem contDiff_one_extend_Icc {a b : ℝ} (hab : a < b) {f : ℝ → ℝ}
   have hδb : |f' b| * δ ≤ μ := by
     rw [hδ, mul_div_assoc', div_le_iff₀ hKpos]; nlinarith [abs_nonneg (f' a), abs_nonneg (f' b)]
   set P : ℝ → ℝ := fun s ↦ (projIcc a b hab.le s : ℝ) with hP
-  have hPc : Continuous P := continuous_subtype_val.comp continuous_projIcc
-  have hPmem : ∀ s, P s ∈ Icc a b := fun s ↦ (projIcc a b hab.le s).2
+  have hPc : Continuous P := continuous_subtypeVal.comp continuous_projIcc
+  have hPmem : ∀ s, P s ∈ Icc a b := fun s ↦ (projIcc a b hab.le s).property
   have hPid : ∀ s ∈ Icc a b, P s = s := fun s hs ↦ by simp only [hP, projIcc_of_mem hab.le hs]
   have hPa : ∀ s, s ≤ a → P s = a := fun s hs ↦ by simp only [hP, projIcc_of_le_left hab.le hs]
   have hPb : ∀ s, b ≤ s → P s = b := fun s hs ↦ by simp only [hP, projIcc_of_right_le hab.le hs]

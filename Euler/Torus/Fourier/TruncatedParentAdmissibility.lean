@@ -12,6 +12,7 @@ public import Euler.Torus.Flow.PeriodicLift
 public import Euler.Torus.Fourier.PhysicalCutoffEstimates
 public import Mathlib.Analysis.Calculus.ContDiff.Deriv
 public import Mathlib.Analysis.Calculus.MeanValue
+import Mathlib.Analysis.Calculus.TangentCone.Prod
 
 /-!
 # The truncated velocity is again a parent: smooth, odd, divergence free, band limited

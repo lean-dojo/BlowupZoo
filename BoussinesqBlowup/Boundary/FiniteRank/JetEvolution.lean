@@ -967,6 +967,91 @@ theorem remainderJet_zero (R : D.SeparatedSolution) (a : D.Mode → ℝ → ℝ)
   rw [FiniteRankData.SeparatedSolution.remainderJet, h]
   fin_cases j <;> simp [jetWord, iteratedPartialDeriv, partialDeriv_const]
 
+/-- The strain at the origin is additive along the split `W = W₁ + Ŵ₂` at one time `t`:
+`c_ω(ω) = c_ω(ω₁) + c_ω(ω̂₂)`, both integrands being integrable on the quadrant. -/
+private theorem strainAtOrigin_perturbation_split (hP : P.Spec) (R : D.SeparatedSolution)
+    (hstrain : ∀ m k, IntegrableOn (fun y ↦ strainKernel y * (R.field m k).omega y) quadrant)
+    {t ρ : ℝ} (hωt : ContDiff ℝ 3 fun y ↦ sol.vorticity y t)
+    (hsymt : IsSymmetricData (fun y ↦ sol.vorticity y t) (fun y ↦ sol.temperature y t))
+    (hsuppt : ∀ x : ℝ^2, 0 ≤ x 1 → ρ < ‖x‖ → sol.vorticity x t = 0)
+    (hsplitt : W₁ t = perturbation P sol t - finiteRankPart P D W₁ (perturbation P sol) t)
+    (ht : 0 ≤ t) (hct : ∀ m,
+      ContinuousOn (fun s ↦ D.coefficient P (W₁ s) (perturbation P sol s) m) (Icc 0 t)) :
+    strainAtOrigin (perturbation P sol t).omega = strainAtOrigin (W₁ t).omega +
+      strainAtOrigin (D.duhamelSum
+        (fun m s ↦ D.coefficient P (W₁ s) (perturbation P sol s) m) t).omega := by
+  have hiW := integrableOn_strainKernel_mul_perturbation_omega hP (hωt.of_le
+    (by norm_num)) hsymt.vorticity_odd hsuppt
+  have hi₂ : IntegrableOn
+      (fun y ↦ strainKernel y * (finiteRankPart P D W₁ (perturbation P sol) t).omega y)
+      quadrant := by
+    have : (fun y ↦ strainKernel y * (finiteRankPart P D W₁ (perturbation P sol) t).omega y) =
+        fun y ↦ ∑ m, strainKernel y *
+          (duhamel (fun s ↦ D.coefficient P (W₁ s) (perturbation P sol s) m)
+            (D.solution m) t).omega y := by
+      funext y
+      rw [finiteRankPart, FiniteRankData.duhamelSum, PerturbationState.sum_omega,
+        Finset.sum_apply, Finset.mul_sum]
+    rw [this]
+    exact integrable_finsetSum _ fun m _ ↦
+      (R.toSeparatedVorticity hstrain).integrableOn_strain_duhamel ht (hct m) m
+  have h1 : (W₁ t).omega = (perturbation P sol t).omega -
+      (finiteRankPart P D W₁ (perturbation P sol) t).omega := by
+    rw [hsplitt, PerturbationState.sub_omega]
+  rw [h1, strainAtOrigin_sub hiW hi₂]
+  change _ = _ + strainAtOrigin (finiteRankPart P D W₁ (perturbation P sol) t).omega
+  ring
+
+/-- Every word of length at most two in the coordinate derivatives of a component of a state
+with odd `ω`, odd `η` and `ξ` even and zero on the axis tends to zero at the origin, once the
+first-order slots `∂ₓω`, `∂ₓη` and the second-order slots `jetWord j` do. -/
+private theorem tendsto_word_of_jetFields {S : PerturbationState}
+    (hf0 : Boussinesq.IsOddJetField 3 S.omega) (hf1 : Boussinesq.IsOddJetField 3 S.eta)
+    (hf2 : Boussinesq.IsEvenAxisJetField 3 S.xi)
+    (hslot : ∀ j : Fin 3, Tendsto (iteratedPartialDeriv (jetWord j) (S.component j))
+      (𝓝[upperHalfPlane] 0) (𝓝 0))
+    (hfirst : ∀ k : Fin 2, Tendsto (iteratedPartialDeriv [0] (S.component k.castSucc))
+      (𝓝[upperHalfPlane] 0) (𝓝 0)) (i : Fin 3) :
+    ∀ l : List (Fin 2), l.length ≤ 2 →
+      Tendsto (iteratedPartialDeriv l (S.component i)) (𝓝[upperHalfPlane] 0) (𝓝 0) := by
+  have hcomm : ∀ i : Fin 3, Tendsto (iteratedPartialDeriv [0, 1] (S.component i))
+      (𝓝[upperHalfPlane] 0) (𝓝 0) → Tendsto (iteratedPartialDeriv [1, 0] (S.component i))
+      (𝓝[upperHalfPlane] 0) (𝓝 0) := fun i h ↦
+    h.congr' (eventuallyEq_nhdsWithin_of_eqOn
+      (Boussinesq.eqOn_partialDeriv_comm
+        ((Boussinesq.IsSmoothToBoundary.contDiffOn (by
+          fin_cases i
+          · exact hf0.smooth
+          · exact hf1.smooth
+          · exact hf2.smooth)).of_le (by norm_num))).symm)
+  intro l hl
+  rcases l with _ | ⟨a, _ | ⟨c, _ | ⟨e, l⟩⟩⟩
+  · fin_cases i
+    · exact hf0.smooth.tendsto_zero_of_parity [] (by norm_num) hf0.odd (by norm_num)
+    · exact hf1.smooth.tendsto_zero_of_parity [] (by norm_num) hf1.odd (by norm_num)
+    · exact (hf2.smooth.mono (m := 0) (by norm_num)).tendsto_zero_of_axis hf2.axis
+  · fin_cases i <;> fin_cases a
+    · exact hfirst 0
+    · exact hf0.smooth.tendsto_zero_of_parity [1] (by norm_num) hf0.odd (by norm_num)
+    · exact hfirst 1
+    · exact hf1.smooth.tendsto_zero_of_parity [1] (by norm_num) hf1.odd (by norm_num)
+    · exact hf2.smooth.tendsto_zero_of_parity [0] (by norm_num) hf2.even (by norm_num)
+    · exact (hf2.smooth.mono (m := 1) (by norm_num)).tendsto_zero_of_axis hf2.axis
+  · fin_cases i <;> fin_cases a <;> fin_cases c
+    · exact hf0.smooth.tendsto_zero_of_parity [0, 0] (by norm_num) hf0.odd (by norm_num)
+    · exact hslot 0
+    · exact hcomm 0 (hslot 0)
+    · exact hf0.smooth.tendsto_zero_of_parity [1, 1] (by norm_num) hf0.odd (by norm_num)
+    · exact hf1.smooth.tendsto_zero_of_parity [0, 0] (by norm_num) hf1.odd (by norm_num)
+    · exact hslot 1
+    · exact hcomm 1 (hslot 1)
+    · exact hf1.smooth.tendsto_zero_of_parity [1, 1] (by norm_num) hf1.odd (by norm_num)
+    · exact hslot 2
+    · exact hf2.smooth.tendsto_zero_of_parity [0, 1] (by norm_num) hf2.even (by norm_num)
+    · exact hf2.smooth.tendsto_zero_of_parity [1, 0] (by norm_num) hf2.even (by norm_num)
+    · exact (hf2.smooth.mono (m := 2) (by norm_num)).tendsto_zero_of_axis hf2.axis
+  · simp at hl
+
 /-- **The vanishing of the jets of `W₁`, the dynamic part of Part I, Lemma 4.7.** Let `W₁` be the
 energy component of the split `W = W₁ + Ŵ₂` on `[0, t₀]` (Part I (4.21)) for a normalized
 rescaled solution, and suppose:
@@ -1094,30 +1179,8 @@ theorem tendsto_iteratedFDeriv_finiteRankRemainder (hP : P.Spec) (R : D.Separate
     obtain ⟨hY0, hY1, hY2⟩ := R.hasDerivAt_remainderJet hP hb hR hfield hstrain hrange hc ht.1
       htT
     -- the strain is additive along the split: `c_ω(ω) = c_ω(ω₁) + c_ω(ω̂₂)`
-    have hadd : strainAtOrigin (perturbation P sol t).omega = strainAtOrigin (W₁ t).omega +
-        strainAtOrigin (D.duhamelSum
-          (fun m s ↦ D.coefficient P (W₁ s) (perturbation P sol s) m) t).omega := by
-      have hiW := integrableOn_strainKernel_mul_perturbation_omega hP ((hω t htI).of_le
-        (by norm_num)) (hsym t htI).vorticity_odd fun x hx hxρ ↦ (hsupp t htI x hx hxρ).1
-      have hi₂ : IntegrableOn
-          (fun y ↦ strainKernel y * (finiteRankPart P D W₁ (perturbation P sol) t).omega y)
-          quadrant := by
-        have : (fun y ↦ strainKernel y * (finiteRankPart P D W₁ (perturbation P sol) t).omega y) =
-            fun y ↦ ∑ m, strainKernel y *
-              (duhamel (fun s ↦ D.coefficient P (W₁ s) (perturbation P sol s) m)
-                (D.solution m) t).omega y := by
-          funext y
-          rw [finiteRankPart, FiniteRankData.duhamelSum, PerturbationState.sum_omega,
-            Finset.sum_apply, Finset.mul_sum]
-        rw [this]
-        exact integrable_finsetSum _ fun m _ ↦
-          (R.toSeparatedVorticity hstrain).integrableOn_strain_duhamel htI.1 (hct t htI m) m
-      have h1 : (W₁ t).omega = (perturbation P sol t).omega -
-          (finiteRankPart P D W₁ (perturbation P sol) t).omega := by
-        rw [hsplit t htI, PerturbationState.sub_omega]
-      rw [h1, strainAtOrigin_sub hiW hi₂]
-      change _ = _ + strainAtOrigin (finiteRankPart P D W₁ (perturbation P sol) t).omega
-      ring
+    have hadd := strainAtOrigin_perturbation_split hP R hstrain (hω t htI) (hsym t htI)
+      (fun x hx hxρ ↦ (hsupp t htI x hx hxρ).1) (hsplit t htI) htI.1 (hct t htI)
     have e0 : D.coefficient P (W₁ t) (perturbation P sol t) (.inl none) =
         strainAtOrigin (W₁ t).omega := rfl
     have ek : ∀ k, D.coefficient P (W₁ t) (perturbation P sol t) (.inr k) =
@@ -1203,47 +1266,8 @@ theorem tendsto_iteratedFDeriv_finiteRankRemainder (hP : P.Spec) (R : D.Separate
         unfold xxDerivAtOrigin
         ring
     rwa [hv] at h
-  -- the mixed second derivatives commute
-  have hcomm : ∀ i : Fin 3, Tendsto (iteratedPartialDeriv [0, 1] ((W₁ t).component i))
-      (𝓝[upperHalfPlane] 0) (𝓝 0) → Tendsto (iteratedPartialDeriv [1, 0] ((W₁ t).component i))
-      (𝓝[upperHalfPlane] 0) (𝓝 0) := fun i h ↦
-    h.congr' (eventuallyEq_nhdsWithin_of_eqOn
-      (Boussinesq.eqOn_partialDeriv_comm
-        ((Boussinesq.IsSmoothToBoundary.contDiffOn (by
-          fin_cases i
-          · exact hf0.smooth
-          · exact hf1.smooth
-          · exact hf2.smooth)).of_le (by norm_num))).symm)
   -- every word of length at most two tends to zero: by parity, on the axis, or by the slots above
-  have hw : ∀ l : List (Fin 2), l.length ≤ 2 →
-      Tendsto (iteratedPartialDeriv l ((W₁ t).component i)) (𝓝[upperHalfPlane] 0) (𝓝 0) := by
-    intro l hl
-    rcases l with _ | ⟨a, _ | ⟨c, _ | ⟨e, l⟩⟩⟩
-    · fin_cases i
-      · exact hf0.smooth.tendsto_zero_of_parity [] (by norm_num) hf0.odd (by norm_num)
-      · exact hf1.smooth.tendsto_zero_of_parity [] (by norm_num) hf1.odd (by norm_num)
-      · exact (hf2.smooth.mono (m := 0) (by norm_num)).tendsto_zero_of_axis hf2.axis
-    · fin_cases i <;> fin_cases a
-      · exact hfirst 0
-      · exact hf0.smooth.tendsto_zero_of_parity [1] (by norm_num) hf0.odd (by norm_num)
-      · exact hfirst 1
-      · exact hf1.smooth.tendsto_zero_of_parity [1] (by norm_num) hf1.odd (by norm_num)
-      · exact hf2.smooth.tendsto_zero_of_parity [0] (by norm_num) hf2.even (by norm_num)
-      · exact (hf2.smooth.mono (m := 1) (by norm_num)).tendsto_zero_of_axis hf2.axis
-    · fin_cases i <;> fin_cases a <;> fin_cases c
-      · exact hf0.smooth.tendsto_zero_of_parity [0, 0] (by norm_num) hf0.odd (by norm_num)
-      · exact hslot 0
-      · exact hcomm 0 (hslot 0)
-      · exact hf0.smooth.tendsto_zero_of_parity [1, 1] (by norm_num) hf0.odd (by norm_num)
-      · exact hf1.smooth.tendsto_zero_of_parity [0, 0] (by norm_num) hf1.odd (by norm_num)
-      · exact hslot 1
-      · exact hcomm 1 (hslot 1)
-      · exact hf1.smooth.tendsto_zero_of_parity [1, 1] (by norm_num) hf1.odd (by norm_num)
-      · exact hslot 2
-      · exact hf2.smooth.tendsto_zero_of_parity [0, 1] (by norm_num) hf2.even (by norm_num)
-      · exact hf2.smooth.tendsto_zero_of_parity [1, 0] (by norm_num) hf2.even (by norm_num)
-      · exact (hf2.smooth.mono (m := 2) (by norm_num)).tendsto_zero_of_axis hf2.axis
-    · simp at hl
+  have hw := tendsto_word_of_jetFields hf0 hf1 hf2 hslot hfirst i
   -- the derivative of order `j` tends to zero when all its words of coordinate derivatives do
   exact tendsto_iteratedFDeriv_of_forall_word j isOpen_upperHalfPlane
     (hsm.contDiffOn.of_le (by exact_mod_cast (by omega : j ≤ 3))) self_mem_nhdsWithin

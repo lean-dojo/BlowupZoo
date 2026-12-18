@@ -48,7 +48,7 @@ private theorem sum_distribution_eq_zero (f : Fin 3 → ℝ^3 → ℂ)
   change (∑ i : Fin 3, distribution ((hf i).toLp (f i)) ψ) = 0
   simp only [distribution, Lp.toTemperedDistribution_apply, smul_eq_mul]
   have hi (i : Fin 3) : Integrable (fun x : ℝ^3 ↦ ψ x * (hf i).toLp (f i) x) :=
-    (ψ.memLp (p := 2) (μ := volume)).integrable_mul (Lp.memLp ((hf i).toLp (f i)))
+    (ψ.memLp 2 two_ne_zero volume).integrable_mul (Lp.memLp ((hf i).toLp (f i)))
   rw [← integral_finsetSum _ (fun i _ ↦ hi i)]
   apply integral_eq_zero_of_ae
   have hrep : ∀ᵐ x : ℝ^3 ∂volume, ∀ i : Fin 3, (hf i).toLp (f i) x = f i x := by

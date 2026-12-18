@@ -127,7 +127,6 @@ private theorem radial_jets_zero_outside {f : ℕ → FullPoint → E} {α : ℝ
       filter_upwards [hΩ.mem_nhds hx, hρ (isClosed_Icc.isOpen_compl.mem_nhds hc)] with y hy hout
       exact hz n y hy (fun h ↦ hout ⟨h.1.le, h.2.le⟩)
     rw [(hg.iteratedFDeriv ℝ m).eq_of_nhds, iteratedFDeriv_fun_zero]
-    simp only [Pi.zero_apply]
 
 /-- A radial class member that vanishes outside the primary radial interval has bounded jets of
 every order on the full domain. -/
@@ -438,7 +437,7 @@ private theorem zero_native_smooth_and_flat :
       ∀ y ∈ SelectedSignedPhysicalData.nativePast, nativeQ y = 1 / 2 ∨ nativeQ y = 2 → ∀ m,
         iteratedFDeriv ℝ m (fun _ : Native ↦ (0 : E)) y = 0 := by
   refine ⟨contDiffOn_const, fun _ _ _ _ ↦ ?_⟩
-  simp only [iteratedFDeriv_fun_zero, Pi.zero_apply]
+  simp only [iteratedFDeriv_fun_zero]
 
 variable {β : ℝ}
   (hR : ∀ q, PeriodizedWaveBounds.UniformLocalJets SelectedSignedStageControls.fullStrip

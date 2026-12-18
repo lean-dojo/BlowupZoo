@@ -674,6 +674,156 @@ private theorem expansion_constant_le {c m MD M₂ M₃ CH CΦ : ℝ} (hc : 0 �
   have r13 : 0 ≤ CΦ * (c * MD) := r4
   linarith
 
+/-- A continuous function vanishing at the origin tends to `0` within the upper half-plane. -/
+private theorem tendsto_upperHalfPlane_zero {g : ℝ^2 → ℝ} (hg : Continuous g) (h0 : g 0 = 0) :
+    Tendsto g (𝓝[upperHalfPlane] 0) (𝓝 0) := by
+  simpa [h0] using (hg.tendsto 0).mono_left (nhdsWithin_le_nhds (s := upperHalfPlane))
+
+/-- Near the origin, the open upper half-plane lies in the open unit disc. -/
+private theorem eventually_upperHalfPlane_unit :
+    ∀ᶠ z in 𝓝[upperHalfPlane] (0 : ℝ^2), 0 < z 1 ∧ ‖z‖ < 1 := by
+  filter_upwards [self_mem_nhdsWithin,
+    nhdsWithin_le_nhds (isOpen_ball.mem_nhds (mem_ball_self (one_pos : (0 : ℝ) < 1)))]
+    with z hz1 hzb
+  exact ⟨hz1, mem_ball_zero_iff.1 hzb⟩
+
+/-- The near stream of a rescaled stream vanishes at the origin. -/
+private theorem nearStream_apply_zero {c S : ℝ} {f φ : ℝ^2 → ℝ}
+    (hS : IsSupportedRescaledStream c S f φ) : nearStream c φ 0 = 0 := by
+  have hc := hS.scale_pos
+  have h := eq_mul_inverseFactor hc φ (x := 0) (by simpa using (cutoffRadius_pos hc 4).le)
+  have hw0 : inverseFactor c 0 = 1 := by
+    simp [inverseFactor, integratingFactor, radius]
+  have hφ0 : φ 0 = 0 := hS.stream.boundary 0 (Or.inl (by simp))
+  rw [hw0, mul_one, hφ0] at h
+  exact h.symm
+
+/-- The derivatives of the correction `Ψ₂ = -(3/4) c² m κ`, `m = φ_xy(0)`, on the unit disc. -/
+private theorem abs_partialDeriv_streamCorrection_le (c : ℝ) (φ : ℝ^2 → ℝ) {z : ℝ^2}
+    (hz : ‖z‖ < 1) :
+    (∀ k : Fin 2, |(∂[k] (streamCorrection c φ)) z| ≤
+      c ^ 2 * |(∂[(0 : Fin 2)] (∂[(1 : Fin 2)] φ)) 0| * ‖z‖ ^ 3) ∧
+    ∀ k l : Fin 2, |(∂[l] (∂[k] (streamCorrection c φ))) z| ≤
+      c ^ 2 * |(∂[(0 : Fin 2)] (∂[(1 : Fin 2)] φ)) 0| * ‖z‖ ^ 2 := by
+  set Ψ₂ := streamCorrection c φ
+  set m := (∂[(0 : Fin 2)] (∂[(1 : Fin 2)] φ)) 0
+  set a : ℝ := -(3 / 4 * c ^ 2 * m) with ha
+  have hΨ₂1 : ∀ k : Fin 2, ∂[k] Ψ₂ = fun z ↦ a * (∂[k] correctionProfile) z := fun k ↦ by
+    funext z
+    exact partialDeriv_const_mul_apply a correctionProfile k z
+  obtain ⟨hκ1, hκ2⟩ := abs_partialDeriv_correctionProfile_le hz
+  have hab : |a| ≤ c ^ 2 * |m| := by
+    rw [ha, abs_neg, abs_mul, abs_mul, abs_of_nonneg (by positivity : (0 : ℝ) ≤ 3 / 4),
+      abs_of_nonneg (sq_nonneg c)]
+    have : 0 ≤ c ^ 2 * |m| := mul_nonneg (sq_nonneg c) (abs_nonneg m)
+    linarith
+  refine ⟨fun k ↦ ?_, fun k l ↦ ?_⟩
+  · rw [hΨ₂1 k, abs_mul]
+    exact mul_le_mul hab (hκ1 k) (abs_nonneg _) (by positivity)
+  · rw [hΨ₂1 k, partialDeriv_const_mul_apply, abs_mul]
+    exact mul_le_mul hab (hκ2 k l) (abs_nonneg _) (by positivity)
+
+/-- `m = φ_xy(0)` is `m_ψ + m_D` when `∂ₓ∂ᵧψ → m_ψ` and `|∂ₓ∂ᵧΦ - m_D| ≤ K |x|²` at the origin
+and `P - ψ = Φ + Ψ₂` for `P = nearStream c φ`: the limits of `∂ₓ∂ᵧP` at the origin. -/
+private theorem mixedDeriv_eq_add_of_nearStream {c S mψ mD K : ℝ} {f φ ψ Φ : ℝ^2 → ℝ}
+    (hS : IsSupportedRescaledStream c S f φ)
+    (htψ : Tendsto (∂[0] (∂[1] ψ)) (𝓝[upperHalfPlane] 0) (𝓝 mψ))
+    (hΦ2 : ∀ z : ℝ^2, 0 < z 1 → ‖z‖ < 1 →
+      |(∂[0] (∂[1] Φ)) z - mD * (if (1 : Fin 2) = 0 then 0 else 1)| ≤ K * ‖z‖ ^ 2)
+    (hcmp : ∀ z : ℝ^2, 0 < z 1 → (∂[0] (∂[1] (nearStream c φ))) z - (∂[0] (∂[1] ψ)) z =
+      (∂[0] (∂[1] Φ)) z + (∂[0] (∂[1] (streamCorrection c φ))) z) :
+    (∂[(0 : Fin 2)] (∂[(1 : Fin 2)] φ)) 0 = mψ + mD := by
+  have hc := hS.scale_pos
+  have hφ2 := hS.stream.contDiff
+  have hΨ₂b := fun z (hz : ‖z‖ < 1) ↦ abs_partialDeriv_streamCorrection_le c φ hz
+  have hball := eventually_upperHalfPlane_unit
+  set P := nearStream c φ
+  set Ψ₂ := streamCorrection c φ
+  set m := (∂[(0 : Fin 2)] (∂[(1 : Fin 2)] φ)) 0
+  have hM2 := contDiff_mainStream hc hφ2
+  have hK2 := contDiff_streamCorrection c φ 2
+  have hP2 : ContDiff ℝ 2 P := contDiff_nearStream hc hφ2
+  have hd1 : ∀ g : ℝ^2 → ℝ, ContDiff ℝ 2 g → ∀ i : Fin 2, Differentiable ℝ (∂[i] g) :=
+    fun g hg i ↦ (hg.partialDeriv i (k := 1)).differentiable (by norm_num)
+  have hval : (∂[0] (∂[1] P)) 0 = m := by
+    have e1 : ∂[(1 : Fin 2)] P =
+        fun z ↦ (∂[(1 : Fin 2)] (mainStream c φ)) z + (∂[(1 : Fin 2)] Ψ₂) z := by
+      funext z
+      exact partialDeriv_add (hM2.differentiable (by norm_num) z)
+        (hK2.differentiable (by norm_num) z)
+    rw [e1, partialDeriv_add (hd1 _ hM2 1 0) (hd1 _ hK2 1 0), mixedDeriv_mainStream_zero hS]
+    have h0 := (hΨ₂b 0 (by simp)).2 1 0
+    rw [norm_zero] at h0
+    have : (∂[(0 : Fin 2)] (∂[(1 : Fin 2)] Ψ₂)) 0 = 0 := by
+      have h00 : (0 : ℝ) ^ 2 = 0 := by norm_num
+      rw [h00, mul_zero] at h0
+      exact abs_nonpos_iff.1 h0
+    rw [this, add_zero]
+  have hL1 : Tendsto (∂[0] (∂[1] P)) (𝓝[upperHalfPlane] 0) (𝓝 m) := by
+    have hcont : Continuous (∂[(0 : Fin 2)] (∂[(1 : Fin 2)] P)) :=
+      ((hP2.partialDeriv 1 (k := 1)).partialDeriv 0 (k := 0)).continuous
+    rw [← hval]
+    exact (hcont.tendsto 0).mono_left nhdsWithin_le_nhds
+  have hΦl : Tendsto (∂[0] (∂[1] Φ)) (𝓝[upperHalfPlane] 0) (𝓝 mD) := by
+    refine tendsto_iff_norm_sub_tendsto_zero.2 (squeeze_zero_norm' ?_
+      (tendsto_upperHalfPlane_zero (g := fun z : ℝ^2 ↦ K * ‖z‖ ^ 2) (by fun_prop) (by simp)))
+    filter_upwards [hball] with z hz
+    have := hΦ2 z hz.1 hz.2
+    simp only [one_ne_zero, ite_false, mul_one] at this
+    rwa [Real.norm_eq_abs, Real.norm_eq_abs, abs_abs]
+  have hKl : Tendsto (∂[0] (∂[1] Ψ₂)) (𝓝[upperHalfPlane] 0) (𝓝 0) := by
+    refine squeeze_zero_norm' ?_ (tendsto_upperHalfPlane_zero
+      (g := fun z : ℝ^2 ↦ c ^ 2 * |m| * ‖z‖ ^ 2) (by fun_prop) (by simp))
+    filter_upwards [hball] with z hz
+    rw [Real.norm_eq_abs]
+    exact (hΨ₂b z hz.2).2 1 0
+  have hL2 : Tendsto (∂[0] (∂[1] P)) (𝓝[upperHalfPlane] 0) (𝓝 (mψ + mD)) := by
+    have h := (htψ.add hΦl).add hKl
+    rw [add_zero] at h
+    refine h.congr' ?_
+    filter_upwards [hball] with z hz
+    have := hcmp z hz.1
+    change (∂[0] (∂[1] ψ)) z + (∂[0] (∂[1] Φ)) z + (∂[0] (∂[1] Ψ₂)) z = (∂[0] (∂[1] P)) z
+    linarith
+  have : (𝓝[upperHalfPlane] (0 : ℝ^2)).NeBot :=
+    Boussinesq.neBot_upperHalfPlane_axis.mono (nhdsWithin_mono _ inter_subset_left)
+  exact tendsto_nhds_unique hL1 hL2
+
+/-- The cubic Taylor bound `|P - m x₀x₁| ≤ 2 N' |x|³` on the half disc of a `C²` function `P`
+vanishing at the origin with `|∂ₖP - m x₁₋ₖ| ≤ N' |x|²` there. -/
+private theorem abs_sub_mul_coord_le {P : ℝ^2 → ℝ} {m N' : ℝ} (hP2 : ContDiff ℝ 2 P)
+    (hP0 : P 0 = 0) (hN' : 0 ≤ N')
+    (hPk : ∀ z : ℝ^2, 0 < z 1 → ‖z‖ < 1 → ∀ k : Fin 2,
+      |(∂[k] P) z - m * (if k = 0 then z 1 else z 0)| ≤ N' * ‖z‖ ^ 2)
+    {z : ℝ^2} (hz1 : 0 < z 1) (hz : ‖z‖ < 1) : |P z - m * (z 0 * z 1)| ≤ 2 * N' * ‖z‖ ^ 3 := by
+  have hdq : ∀ w : ℝ^2, DifferentiableAt ℝ (fun w : ℝ^2 ↦ m * (w 0 * w 1)) w := fun w ↦
+    ((PiLp.hasFDerivAt_apply (𝕜 := ℝ) 2 w 0).differentiableAt.mul
+      (PiLp.hasFDerivAt_apply (𝕜 := ℝ) 2 w 1).differentiableAt).const_mul m
+  have hpq : ∀ (k : Fin 2) (w : ℝ^2), (∂[k] fun w : ℝ^2 ↦ m * (w 0 * w 1)) w =
+      m * (if k = 0 then w 1 else w 0) := fun k w ↦ by
+    rw [partialDeriv_const_mul_apply,
+      partialDeriv_mul (PiLp.hasFDerivAt_apply (𝕜 := ℝ) 2 w 0).differentiableAt
+        (PiLp.hasFDerivAt_apply (𝕜 := ℝ) 2 w 1).differentiableAt,
+      partialDeriv_coord, partialDeriv_coord]
+    fin_cases k <;> simp
+  have h := PDE.Analysis.abs_le_mul_pow_succ_of_partialDeriv_le
+    (g := fun w ↦ P w - m * (w 0 * w 1)) (r := 1) (m := 2)
+    (fun w _ _ ↦ (hP2.differentiable (by norm_num) w).sub (hdq w))
+    (by
+      have hc' : Continuous fun w : ℝ^2 ↦ P w - m * (w 0 * w 1) :=
+        hP2.continuous.sub (continuous_const.mul
+          ((EuclideanSpace.proj (0 : Fin 2)).continuous.mul
+            (EuclideanSpace.proj (1 : Fin 2)).continuous))
+      have := (hc'.tendsto 0).mono_left (nhdsWithin_le_nhds (s := {w : ℝ^2 | 0 < w 1}))
+      simpa [hP0] using this)
+    hN'
+    (fun w hw1 hw k ↦ by
+      rw [partialDeriv_sub (f := P) (g := fun w : ℝ^2 ↦ m * (w 0 * w 1))
+        (hP2.differentiable (by norm_num) w) (hdq w), hpq]
+      exact hPk w hw1 hw k) hz1 hz
+  calc _ ≤ 2 * N' * ‖z‖ ^ (2 + 1) := h
+    _ = _ := by norm_num
+
 /-- **The Taylor bounds of the near stream** `P = Ψ + Ψ₂` of a rescaled stream `φ` of `f` at
 the origin, under the hypotheses of `exists_rescaledVelocity_sub_planarStreamVelocity_expansion`
 with its constants: `m = φ_xy(0)` is `ψ_xy(0) + c_D` (the mixed jet of the planar stream plus the
@@ -733,14 +883,10 @@ theorem nearStream_taylor {νW CW CΦ CH : ℝ} (hCW : 0 ≤ CW) (hCΦ : 0 ≤ C
           2 * (4 * M₃ + CΦ * MD + c ^ 2 * |(∂[(0 : Fin 2)] (∂[(1 : Fin 2)] φ)) 0|) *
             ‖z‖ ^ 3 := by
   have hc := hS.scale_pos
-  have hS1 := hS.one_le
   have hcS' : c * (1 + S) < νW := hcS.trans_le (min_le_left _ _)
-  have hc512 : c < 1 / 512 := by
-    have h1 : c * 1 ≤ c * (1 + S) := mul_le_mul_of_nonneg_left (by linarith) hc.le
-    have h2 := hcS.trans_le (min_le_right _ _)
-    linarith
-  have hc1 : c ≤ 1 := by linarith
   have hφ2 := hS.stream.contDiff
+  have hP0 := nearStream_apply_zero hS
+  have hΨ₂b := fun z (hz : ‖z‖ < 1) ↦ abs_partialDeriv_streamCorrection_le c φ hz
   set P := nearStream c φ with hPdef
   set Ω := mainSource c f φ with hΩdef
   set D : ℝ^2 → ℝ := fun z ↦ Ω z - f z with hDdef
@@ -763,44 +909,9 @@ theorem nearStream_taylor {νW CW CΦ CH : ℝ} (hCW : 0 ≤ CW) (hCΦ : 0 ≤ C
         ∀ j : Fin 2, (∂[j] (∂[i] P)) z - (∂[j] (∂[i] ψ)) z =
           (∂[j] (∂[i] Φ)) z + (∂[j] (∂[i] Ψ₂)) z :=
     fun z hz ↦ (nearStream_sub_eq hS hψ hω' hΩ' hD' hz).1
-  -- the disc lies in `B(0, R₄)`
-  have hR4 : ∀ z : ℝ^2, ‖z‖ < 1 / 2 → ‖z‖ < cutoffRadius c 4 := by
-    intro z hz
-    have h := mul_cutoffRadius hc.ne' 4
-    have : 2 ≤ cutoffRadius c 4 := by
-      by_contra hlt
-      push Not at hlt
-      have : c * cutoffRadius c 4 < 1 / 512 * 2 :=
-        mul_lt_mul'' hc512 hlt hc.le (cutoffRadius_pos hc 4).le
-      rw [h] at this
-      norm_num at this
-    linarith
-  -- the correction `Ψ₂ = -(3/4) c² m κ`
-  set a : ℝ := -(3 / 4 * c ^ 2 * m) with ha
-  have hΨ₂1 : ∀ k : Fin 2, ∂[k] Ψ₂ = fun z ↦ a * (∂[k] correctionProfile) z := fun k ↦ by
-    funext z
-    exact partialDeriv_const_mul_apply a correctionProfile k z
-  have hΨ₂b : ∀ z : ℝ^2, ‖z‖ < 1 → (∀ k : Fin 2, |(∂[k] Ψ₂) z| ≤ c ^ 2 * |m| * ‖z‖ ^ 3) ∧
-      ∀ k l : Fin 2, |(∂[l] (∂[k] Ψ₂)) z| ≤ c ^ 2 * |m| * ‖z‖ ^ 2 := by
-    intro z hz
-    obtain ⟨hκ1, hκ2⟩ := abs_partialDeriv_correctionProfile_le hz
-    have hab : |a| ≤ c ^ 2 * |m| := by
-      rw [ha, abs_neg, abs_mul, abs_mul, abs_of_nonneg (by positivity : (0 : ℝ) ≤ 3 / 4),
-        abs_of_nonneg (sq_nonneg c)]
-      have : 0 ≤ c ^ 2 * |m| := mul_nonneg (sq_nonneg c) (abs_nonneg m)
-      linarith
-    refine ⟨fun k ↦ ?_, fun k l ↦ ?_⟩
-    · rw [hΨ₂1 k, abs_mul]
-      exact mul_le_mul hab (hκ1 k) (abs_nonneg _) (by positivity)
-    · rw [hΨ₂1 k, partialDeriv_const_mul_apply, abs_mul]
-      exact mul_le_mul hab (hκ2 k l) (abs_nonneg _) (by positivity)
   have : (𝓝[upperHalfPlane] (0 : ℝ^2)).NeBot :=
     Boussinesq.neBot_upperHalfPlane_axis.mono (nhdsWithin_mono _ inter_subset_left)
-  have hball : ∀ᶠ z in 𝓝[upperHalfPlane] (0 : ℝ^2), 0 < z 1 ∧ ‖z‖ < 1 := by
-    filter_upwards [self_mem_nhdsWithin,
-      nhdsWithin_le_nhds (isOpen_ball.mem_nhds (mem_ball_self (one_pos : (0 : ℝ) < 1)))]
-      with z hz1 hzb
-    exact ⟨hz1, mem_ball_zero_iff.1 hzb⟩
+  have hball := eventually_upperHalfPlane_unit
   -- the Hessian of `Φ`
   have hΦ2 : ∀ z : ℝ^2, 0 < z 1 → ‖z‖ < 1 → ∀ k l : Fin 2,
       |(∂[l] (∂[k] Φ)) z - mD * (if k = l then 0 else 1)| ≤ CH * MD * ‖z‖ ^ 2 := by
@@ -812,11 +923,8 @@ theorem nearStream_taylor {νW CW CΦ CH : ℝ} (hCW : 0 ≤ CW) (hCΦ : 0 ≤ C
     (abs_coefficients_le hMD hD.continuousOn hD.odd
       ((weightedNorm_growWeight_le_sourceNorm D).trans hD.norm_le)).1
   have htψ : Tendsto (∂[0] (∂[1] ψ)) (𝓝[upperHalfPlane] 0) (𝓝 mψ) := by
-    have hlim : Tendsto (fun z : ℝ^2 ↦ 2 * M₃ * ‖z‖) (𝓝[upperHalfPlane] 0) (𝓝 0) := by
-      have hc' : Continuous fun z : ℝ^2 ↦ 2 * M₃ * ‖z‖ := by fun_prop
-      have := (hc'.tendsto (0 : ℝ^2)).mono_left (nhdsWithin_le_nhds (s := upperHalfPlane))
-      rwa [norm_zero, mul_zero] at this
-    refine tendsto_iff_norm_sub_tendsto_zero.2 (squeeze_zero_norm' ?_ hlim)
+    refine tendsto_iff_norm_sub_tendsto_zero.2 (squeeze_zero_norm' ?_
+      (tendsto_upperHalfPlane_zero (g := fun z : ℝ^2 ↦ 2 * M₃ * ‖z‖) (by fun_prop) (by simp)))
     filter_upwards [hball] with z hz
     have := hT2 z hz.1 hz.2 1 0
     simp only [one_ne_zero, ite_false] at this
@@ -827,67 +935,14 @@ theorem nearStream_taylor {νW CW CΦ CH : ℝ} (hCW : 0 ≤ CW) (hCΦ : 0 ≤ C
       exact h2 z hz.1 hz.2 1 0
     exact le_of_tendsto htψ.abs hev
   -- `m = m_ψ + m_D`: the limits of `P_xy` at the origin
-  have hrel : m = mψ + mD := by
-    have hM2 := contDiff_mainStream hc hφ2
-    have hK2 := contDiff_streamCorrection c φ 2
-    have hP2 : ContDiff ℝ 2 P := contDiff_nearStream hc hφ2
-    have hd1 : ∀ g : ℝ^2 → ℝ, ContDiff ℝ 2 g → ∀ i : Fin 2, Differentiable ℝ (∂[i] g) :=
-      fun g hg i ↦ (hg.partialDeriv i (k := 1)).differentiable (by norm_num)
-    have hval : (∂[0] (∂[1] P)) 0 = m := by
-      have e1 : ∂[(1 : Fin 2)] P =
-          fun z ↦ (∂[(1 : Fin 2)] (mainStream c φ)) z + (∂[(1 : Fin 2)] Ψ₂) z := by
-        funext z
-        exact partialDeriv_add (hM2.differentiable (by norm_num) z)
-          (hK2.differentiable (by norm_num) z)
-      rw [e1, partialDeriv_add (hd1 _ hM2 1 0) (hd1 _ hK2 1 0), mixedDeriv_mainStream_zero hS]
-      have h0 := (hΨ₂b 0 (by simp)).2 1 0
-      rw [norm_zero] at h0
-      have : (∂[(0 : Fin 2)] (∂[(1 : Fin 2)] Ψ₂)) 0 = 0 := by
-        have h00 : (0 : ℝ) ^ 2 = 0 := by norm_num
-        rw [h00, mul_zero] at h0
-        exact abs_nonpos_iff.1 h0
-      rw [this, add_zero]
-    have hL1 : Tendsto (∂[0] (∂[1] P)) (𝓝[upperHalfPlane] 0) (𝓝 m) := by
-      have hcont : Continuous (∂[(0 : Fin 2)] (∂[(1 : Fin 2)] P)) :=
-        ((hP2.partialDeriv 1 (k := 1)).partialDeriv 0 (k := 0)).continuous
-      rw [← hval]
-      exact (hcont.tendsto 0).mono_left nhdsWithin_le_nhds
-    have hΦl : Tendsto (∂[0] (∂[1] Φ)) (𝓝[upperHalfPlane] 0) (𝓝 mD) := by
-      have hlim : Tendsto (fun z : ℝ^2 ↦ CH * MD * ‖z‖ ^ 2) (𝓝[upperHalfPlane] 0) (𝓝 0) := by
-        have hc' : Continuous fun z : ℝ^2 ↦ CH * MD * ‖z‖ ^ 2 := by fun_prop
-        have := (hc'.tendsto (0 : ℝ^2)).mono_left (nhdsWithin_le_nhds (s := upperHalfPlane))
-        rwa [norm_zero, zero_pow two_ne_zero, mul_zero] at this
-      refine tendsto_iff_norm_sub_tendsto_zero.2 (squeeze_zero_norm' ?_ hlim)
-      filter_upwards [hball] with z hz
-      have := hΦ2 z hz.1 hz.2 1 0
-      simp only [one_ne_zero, ite_false, mul_one] at this
-      rwa [Real.norm_eq_abs, Real.norm_eq_abs, abs_abs]
-    have hKl : Tendsto (∂[0] (∂[1] Ψ₂)) (𝓝[upperHalfPlane] 0) (𝓝 0) := by
-      have hlim : Tendsto (fun z : ℝ^2 ↦ c ^ 2 * |m| * ‖z‖ ^ 2) (𝓝[upperHalfPlane] 0)
-          (𝓝 0) := by
-        have hc' : Continuous fun z : ℝ^2 ↦ c ^ 2 * |m| * ‖z‖ ^ 2 := by fun_prop
-        have := (hc'.tendsto (0 : ℝ^2)).mono_left (nhdsWithin_le_nhds (s := upperHalfPlane))
-        rwa [norm_zero, zero_pow two_ne_zero, mul_zero] at this
-      refine squeeze_zero_norm' ?_ hlim
-      filter_upwards [hball] with z hz
-      rw [Real.norm_eq_abs]
-      exact (hΨ₂b z hz.2).2 1 0
-    have hL2 : Tendsto (∂[0] (∂[1] P)) (𝓝[upperHalfPlane] 0) (𝓝 (mψ + mD)) := by
-      have h := (htψ.add hΦl).add hKl
-      rw [add_zero] at h
-      refine h.congr' ?_
-      filter_upwards [hball] with z hz
-      have := ((hcmp z hz.1 1).2 0)
-      change (∂[0] (∂[1] ψ)) z + (∂[0] (∂[1] Φ)) z + (∂[0] (∂[1] Ψ₂)) z = (∂[0] (∂[1] P)) z
-      linarith
-    exact tendsto_nhds_unique hL1 hL2
+  have hrel : m = mψ + mD := mixedDeriv_eq_add_of_nearStream hS htψ
+    (fun z h1 h2 ↦ hΦ2 z h1 h2 1 0) fun z hz ↦ (hcmp z hz 1).2 0
   have hmb : |m| ≤ M₂ + 66 * MD := by
     rw [hrel]; exact (abs_add_le _ _).trans (add_le_add hmψb hmDb)
   -- the constants of the pieces
   set X : ℝ := CH * MD + c ^ 2 * |m| with hX
   set N : ℝ := 2 * M₃ + CH * MD + c ^ 2 * |m| with hN
   set N' : ℝ := 4 * M₃ + CΦ * MD + c ^ 2 * |m| with hN'
-  set N'' : ℝ := 2 * (|m| + N') with hN''
   have hite : ∀ (k l : Fin 2) (a : ℝ), (if k = l then (0 : ℝ) else a) =
       a * (if k = l then 0 else 1) := fun k l a ↦ by split_ifs <;> simp
   -- the first derivatives of `P`
@@ -917,14 +972,6 @@ theorem nearStream_taylor {νW CW CΦ CH : ℝ} (hCW : 0 ≤ CW) (hCΦ : 0 ≤ C
           have : c ^ 2 * |m| * ‖z‖ ^ 3 ≤ c ^ 2 * |m| * ‖z‖ ^ 2 :=
             mul_le_mul_of_nonneg_left hn3 (mul_nonneg (sq_nonneg c) (abs_nonneg m))
           rw [hN']; linarith
-  -- the value of `P`
-  have hP0 : P 0 = 0 := by
-    have h := eq_mul_inverseFactor hc φ (x := 0) (by simpa using (cutoffRadius_pos hc 4).le)
-    have hw0 : inverseFactor c 0 = 1 := by
-      simp [inverseFactor, integratingFactor, radius]
-    have hφ0 : φ 0 = 0 := hS.stream.boundary 0 (Or.inl (by simp))
-    rw [hw0, mul_one, hφ0] at h
-    exact h.symm
   refine ⟨hrel, hmb, fun z hz1 hz' ↦ ⟨fun i j ↦ (hcmp z hz1 i).2 j, ?_, ?_,
     fun k ↦ hPk z hz1 hz' k, ?_⟩⟩
   · have hDb : ∀ i j : Fin 2, |(∂[j] (∂[i] P)) z - (∂[j] (∂[i] ψ)) z -
@@ -967,35 +1014,7 @@ theorem nearStream_taylor {νW CW CΦ CH : ℝ} (hCW : 0 ≤ CW) (hCΦ : 0 ≤ C
             have := mul_le_mul_of_nonneg_left hn2 (mul_nonneg (sq_nonneg c) (abs_nonneg m))
             linarith
     exact hAb
-  · -- the cubic Taylor bound of `P`
-    have hP2 : ContDiff ℝ 2 P := contDiff_nearStream hc hφ2
-    have hdq : ∀ w : ℝ^2, DifferentiableAt ℝ (fun w : ℝ^2 ↦ m * (w 0 * w 1)) w := fun w ↦
-      ((PiLp.hasFDerivAt_apply (𝕜 := ℝ) 2 w 0).differentiableAt.mul
-        (PiLp.hasFDerivAt_apply (𝕜 := ℝ) 2 w 1).differentiableAt).const_mul m
-    have hpq : ∀ (k : Fin 2) (w : ℝ^2), (∂[k] fun w : ℝ^2 ↦ m * (w 0 * w 1)) w =
-        m * (if k = 0 then w 1 else w 0) := fun k w ↦ by
-      rw [partialDeriv_const_mul_apply,
-        partialDeriv_mul (PiLp.hasFDerivAt_apply (𝕜 := ℝ) 2 w 0).differentiableAt
-          (PiLp.hasFDerivAt_apply (𝕜 := ℝ) 2 w 1).differentiableAt,
-        partialDeriv_coord, partialDeriv_coord]
-      fin_cases k <;> simp
-    have h := PDE.Analysis.abs_le_mul_pow_succ_of_partialDeriv_le
-      (g := fun w ↦ P w - m * (w 0 * w 1)) (r := 1) (m := 2)
-      (fun w _ _ ↦ (hP2.differentiable (by norm_num) w).sub (hdq w))
-      (by
-        have hc' : Continuous fun w : ℝ^2 ↦ P w - m * (w 0 * w 1) :=
-          hP2.continuous.sub (continuous_const.mul
-            ((EuclideanSpace.proj (0 : Fin 2)).continuous.mul
-              (EuclideanSpace.proj (1 : Fin 2)).continuous))
-        have := (hc'.tendsto 0).mono_left (nhdsWithin_le_nhds (s := {w : ℝ^2 | 0 < w 1}))
-        simpa [hP0] using this)
-      (by positivity : (0 : ℝ) ≤ N')
-      (fun w hw1 hw k ↦ by
-        rw [partialDeriv_sub (f := P) (g := fun w : ℝ^2 ↦ m * (w 0 * w 1))
-          (hP2.differentiable (by norm_num) w) (hdq w), hpq]
-        exact hPk w hw1 hw k) hz1 hz'
-    calc _ ≤ 2 * N' * ‖z‖ ^ (2 + 1) := h
-      _ = _ := by norm_num
+  · exact abs_sub_mul_coord_le (contDiff_nearStream hc hφ2) hP0 (by positivity) hPk hz1 hz'
 
 /-- **The gradient part of the expansion**, with the constants of the weighted main-source
 comparison, the Taylor bound of `X₁` potentials and the Hessian expansion. -/
@@ -1059,18 +1078,6 @@ private theorem expansion_gradient {νW CW CΦ CH : ℝ} (hCW : 0 ≤ CW) (hCΦ 
   set mψ := mixedDerivAtOrigin ψ with hmψ
   set mD := mixedCoefficient D with hmD
   have hMD := hD.nonneg
-  -- the disc lies in `B(0, R₄)`
-  have hR4 : ∀ z : ℝ^2, ‖z‖ < 1 / 2 → ‖z‖ < cutoffRadius c 4 := by
-    intro z hz
-    have h := mul_cutoffRadius hc.ne' 4
-    have : 2 ≤ cutoffRadius c 4 := by
-      by_contra hlt
-      push Not at hlt
-      have : c * cutoffRadius c 4 < 1 / 512 * 2 :=
-        mul_lt_mul'' hc512 hlt hc.le (cutoffRadius_pos hc 4).le
-      rw [h] at this
-      norm_num at this
-    linarith
   -- the constants of the pieces
   set X : ℝ := CH * MD + c ^ 2 * |m| with hX
   set N : ℝ := 2 * M₃ + CH * MD + c ^ 2 * |m| with hN
@@ -1079,14 +1086,7 @@ private theorem expansion_gradient {νW CW CΦ CH : ℝ} (hCW : 0 ≤ CW) (hCΦ 
   have hPk : ∀ z : ℝ^2, 0 < z 1 → ‖z‖ < 1 → ∀ k : Fin 2,
       |(∂[k] P) z - m * (if k = 0 then z 1 else z 0)| ≤ N' * ‖z‖ ^ 2 := fun z hz1 hz k ↦
     (hT z hz1 hz).2.2.2.1 k
-  -- the value of `P`
-  have hP0 : P 0 = 0 := by
-    have h := eq_mul_inverseFactor hc φ (x := 0) (by simpa using (cutoffRadius_pos hc 4).le)
-    have hw0 : inverseFactor c 0 = 1 := by
-      simp [inverseFactor, integratingFactor, radius]
-    have hφ0 : φ 0 = 0 := hS.stream.boundary 0 (Or.inl (by simp))
-    rw [hw0, mul_one, hφ0] at h
-    exact h.symm
+  have hP0 : P 0 = 0 := nearStream_apply_zero hS
   have hPv : ∀ z : ℝ^2, 0 < z 1 → ‖z‖ < 1 → |P z| ≤ N'' * ‖z‖ ^ 2 := by
     intro z hz1 hz
     have hP2 : ContDiff ℝ 2 P := contDiff_nearStream hc hφ2
@@ -1129,7 +1129,7 @@ private theorem expansion_gradient {νW CW CΦ CH : ℝ} (hCW : 0 ≤ CW) (hCΦ 
     intro z hz1 hz
     have hz' : ‖z‖ < 1 := by linarith
     have hn := norm_nonneg z
-    have hzR := hR4 z hz
+    have hzR := norm_lt_cutoffRadius_four hc hc512 hz
     have hr := radius_pos_of_norm_lt_cutoffRadius hc hzR
     have hz1a : |z 1| ≤ ‖z‖ := by simpa using PiLp.norm_apply_le z 1
     have hcn : c * ‖z‖ ≤ 1 / 8 := by
@@ -1216,6 +1216,41 @@ private theorem expansion_gradient {νW CW CΦ CH : ℝ} (hCW : 0 ≤ CW) (hCΦ 
     mul_le_mul_of_nonneg_right (by rw [hK, hX, hN, hN'', hN']; exact hKE) (by positivity)
   exact ⟨fun k ↦ (hg0 k).trans hE, fun k ↦ (hg1 k).trans hE⟩
 
+/-- The 3D velocity of a rescaled stream tends to `0` at the origin within the upper half-plane. -/
+private theorem tendsto_rescaledVelocity_zero {c S : ℝ} {f φ : ℝ^2 → ℝ}
+    (hS : IsSupportedRescaledStream c S f φ) (j : Fin 2) :
+    Tendsto (fun z ↦ rescaledVelocity c φ z j) (𝓝[upperHalfPlane] 0) (𝓝 0) := by
+  have hφ2 := hS.stream.contDiff
+  have hu0 : rescaledVelocity c φ 0 0 = 0 := by
+    have hφ0 : φ 0 = 0 := hS.stream.boundary 0 (Or.inl (by simp))
+    have h1 : (∂[(1 : Fin 2)] φ) 0 = 0 := by
+      have hray : ∀ τ : ℝ, 0 ≤ τ →
+          (0 : ℝ^2) + τ • EuclideanSpace.single 1 (1 : ℝ) ∈ (univ : Set (ℝ^2)) ∧
+            φ ((0 : ℝ^2) + τ • EuclideanSpace.single 1 (1 : ℝ)) = 0 := fun τ hτ ↦
+        ⟨mem_univ _, hS.stream.odd.apply_eq_zero (by simp) (by simpa using hτ)⟩
+      have := PDE.fderivWithin_apply_eq_zero_of_ray hray
+        ((hφ2.differentiable (by norm_num)) 0).differentiableWithinAt
+      rw [fderivWithin_univ] at this
+      exact this
+    simp [rescaledVelocity, h1, hφ0]
+  have hu1 : rescaledVelocity c φ 0 1 = 0 := by
+    have h0 : (∂[(0 : Fin 2)] φ) 0 = 0 := by
+      have hray : ∀ τ : ℝ, 0 ≤ τ →
+          (0 : ℝ^2) + τ • EuclideanSpace.single 0 (1 : ℝ) ∈ (univ : Set (ℝ^2)) ∧
+            φ ((0 : ℝ^2) + τ • EuclideanSpace.single 0 (1 : ℝ)) = 0 := fun τ _ ↦ by
+        refine ⟨mem_univ _, hS.stream.boundary _ (Or.inl ?_)⟩
+        simp
+      have := PDE.fderivWithin_apply_eq_zero_of_ray hray
+        ((hφ2.differentiable (by norm_num)) 0).differentiableWithinAt
+      rw [fderivWithin_univ] at this
+      exact this
+    simp [rescaledVelocity, h0]
+  have hd := differentiableAt_rescaledVelocity_apply hφ2 (by simp [radius] : radius c 0 ≠ 0) j
+  have := hd.continuousAt.tendsto.mono_left (nhdsWithin_le_nhds (s := upperHalfPlane))
+  fin_cases j
+  · simpa [hu0] using this
+  · simpa [hu1] using this
+
 /-- **The second-order expansion of the 3D velocity against the planar velocity near the
 origin**, Part I, Section 6.4.9: there are `ν > 0` and `C` such that for a rescaled stream `φ` of
 `f` with support size `S`, `C_l (1 + S) < ν`, `f` in the weighted class
@@ -1295,44 +1330,10 @@ theorem exists_rescaledVelocity_sub_planarStreamVelocity_expansion :
       have : c * ‖z‖ ≤ 1 / 512 * (1 / 2) := mul_le_mul hc512.le hz.le (norm_nonneg _) (by norm_num)
       linarith
     simp only [radius]; linarith
-  have hu0 : rescaledVelocity c φ 0 0 = 0 := by
-    have hφ0 : φ 0 = 0 := hS.stream.boundary 0 (Or.inl (by simp))
-    have h1 : (∂[(1 : Fin 2)] φ) 0 = 0 := by
-      have hray : ∀ τ : ℝ, 0 ≤ τ →
-          (0 : ℝ^2) + τ • EuclideanSpace.single 1 (1 : ℝ) ∈ (univ : Set (ℝ^2)) ∧
-            φ ((0 : ℝ^2) + τ • EuclideanSpace.single 1 (1 : ℝ)) = 0 := fun τ hτ ↦
-        ⟨mem_univ _, hS.stream.odd.apply_eq_zero (by simp) (by simpa using hτ)⟩
-      have := PDE.fderivWithin_apply_eq_zero_of_ray hray
-        ((hφ2.differentiable (by norm_num)) 0).differentiableWithinAt
-      rw [fderivWithin_univ] at this
-      exact this
-    simp [rescaledVelocity, h1, hφ0]
-  have hu1 : rescaledVelocity c φ 0 1 = 0 := by
-    have h0 : (∂[(0 : Fin 2)] φ) 0 = 0 := by
-      have hray : ∀ τ : ℝ, 0 ≤ τ →
-          (0 : ℝ^2) + τ • EuclideanSpace.single 0 (1 : ℝ) ∈ (univ : Set (ℝ^2)) ∧
-            φ ((0 : ℝ^2) + τ • EuclideanSpace.single 0 (1 : ℝ)) = 0 := fun τ _ ↦ by
-        refine ⟨mem_univ _, hS.stream.boundary _ (Or.inl ?_)⟩
-        simp
-      have := PDE.fderivWithin_apply_eq_zero_of_ray hray
-        ((hφ2.differentiable (by norm_num)) 0).differentiableWithinAt
-      rw [fderivWithin_univ] at this
-      exact this
-    simp [rescaledVelocity, h0]
-  have hcont : ∀ j : Fin 2, Tendsto (fun z ↦ rescaledVelocity c φ z j) (𝓝[upperHalfPlane] 0)
-      (𝓝 0) := by
-    intro j
-    have hd := differentiableAt_rescaledVelocity_apply hφ2 (hwall 0 (by simp)) j
-    have := hd.continuousAt.tendsto.mono_left (nhdsWithin_le_nhds (s := upperHalfPlane))
-    fin_cases j
-    · simpa [hu0] using this
-    · simpa [hu1] using this
+  have hcont := tendsto_rescaledVelocity_zero hS
   have hlin' : ∀ (a : ℝ) (g : ℝ^2 → ℝ), Continuous g → g 0 = 0 →
-      Tendsto (fun z : ℝ^2 ↦ a * g z) (𝓝[upperHalfPlane] 0) (𝓝 0) := by
-    intro a g hg hg0
-    have hc' : Continuous fun z : ℝ^2 ↦ a * g z := continuous_const.mul hg
-    have := (hc'.tendsto (0 : ℝ^2)).mono_left (nhdsWithin_le_nhds (s := upperHalfPlane))
-    simpa [hg0] using this
+      Tendsto (fun z : ℝ^2 ↦ a * g z) (𝓝[upperHalfPlane] 0) (𝓝 0) := fun a g hg hg0 ↦
+    tendsto_upperHalfPlane_zero (continuous_const.mul hg) (by simp [hg0])
   have hcoord : ∀ i : Fin 2, Continuous fun z : ℝ^2 ↦ z i :=
     fun i ↦ (EuclideanSpace.proj i).continuous
   have hdl : ∀ (a : ℝ) (i : Fin 2) (z : ℝ^2), DifferentiableAt ℝ (fun z : ℝ^2 ↦ a * z i) z :=
@@ -1350,11 +1351,7 @@ theorem exists_rescaledVelocity_sub_planarStreamVelocity_expansion :
       rw [partialDeriv_const_mul_apply, partialDeriv_coord_pow]
       split_ifs <;> simp
   -- the planar stream near the origin
-  have hball : ∀ᶠ z in 𝓝[upperHalfPlane] (0 : ℝ^2), 0 < z 1 ∧ ‖z‖ < 1 := by
-    filter_upwards [self_mem_nhdsWithin,
-      nhdsWithin_le_nhds (isOpen_ball.mem_nhds (mem_ball_self (one_pos : (0 : ℝ) < 1)))]
-      with z hz1 hzb
-    exact ⟨hz1, mem_ball_zero_iff.1 hzb⟩
+  have hball := eventually_upperHalfPlane_unit
   have hψd : ∀ k : Fin 2, ∀ z : ℝ^2, 0 < z 1 → DifferentiableAt ℝ (∂[k] ψ) z := fun k z hz1 ↦
     ((hψ.contDiffOn.contDiffAt
       (FrozenProfile.closedUpperHalfPlane_mem_nhds_of_mem hz1)).partialDeriv k
@@ -1362,12 +1359,8 @@ theorem exists_rescaledVelocity_sub_planarStreamVelocity_expansion :
   have hψt : ∀ k : Fin 2, Tendsto (∂[k] ψ) (𝓝[upperHalfPlane] 0) (𝓝 0) := by
     intro k
     set mψ := mixedDerivAtOrigin ψ
-    have hlim : Tendsto (fun z : ℝ^2 ↦ |mψ| * ‖z‖ + 4 * M₃ * ‖z‖ ^ 2) (𝓝[upperHalfPlane] 0)
-        (𝓝 0) := by
-      have hc' : Continuous fun z : ℝ^2 ↦ |mψ| * ‖z‖ + 4 * M₃ * ‖z‖ ^ 2 := by fun_prop
-      have := (hc'.tendsto (0 : ℝ^2)).mono_left (nhdsWithin_le_nhds (s := upperHalfPlane))
-      simpa using this
-    refine squeeze_zero_norm' ?_ hlim
+    refine squeeze_zero_norm' ?_ (tendsto_upperHalfPlane_zero
+      (g := fun z : ℝ^2 ↦ |mψ| * ‖z‖ + 4 * M₃ * ‖z‖ ^ 2) (by fun_prop) (by simp))
     filter_upwards [hball] with z hz
     have h := hT1 z hz.1 hz.2 k
     have hzk : |(if k = 0 then z 1 else z 0)| ≤ ‖z‖ := by

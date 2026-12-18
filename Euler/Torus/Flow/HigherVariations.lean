@@ -14,6 +14,7 @@ public import Mathlib.Analysis.Calculus.ContDiff.FaaDiBruno
 public import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.Analysis.ODE.Gronwall
+public import Mathlib.Analysis.Calculus.TangentCone.Prod
 import PDE.Analysis.Calculus.FaaDiBrunoBounds
 
 /-!
@@ -190,6 +191,26 @@ private theorem hasDerivWithinAt_linearImage
     (hu : HasDerivWithinAt u du I t) : HasDerivWithinAt (fun s => L (u s)) (L du) I t :=
   L.hasFDerivAt.comp_hasDerivWithinAt t hu
 
+/-- A map whose linearization error at `p` is at most `C ‖q - p‖²` on the closed unit ball around
+`p` has that linearization as its Fréchet derivative at `p`. -/
+private theorem hasFDerivAt_of_quadratic_error
+    {A B : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A]
+    [NormedAddCommGroup B] [NormedSpace ℝ B] {g : A → B} {L : A →L[ℝ] B} {p : A} {C : ℝ}
+    (h : ∀ q ∈ closedBall p 1, ‖g q - g p - L (q - p)‖ ≤ C * ‖q - p‖ ^ 2) :
+    HasFDerivAt g L p := by
+  rw [hasFDerivAt_iff_isLittleO_nhds_zero, isLittleO_iff]
+  intro c hc
+  have hCont : Continuous (fun h : A => C * ‖h‖) := by fun_prop
+  have hsmall : Tendsto (fun h : A => C * ‖h‖) (𝓝 0) (𝓝 0) := by
+    simpa only [norm_zero, mul_zero] using hCont.continuousAt (x := (0 : A)).tendsto
+  filter_upwards [hsmall (Iio_mem_nhds hc), closedBall_mem_nhds (0 : A) one_pos] with x hx hunit
+  have hmem : p + x ∈ closedBall p 1 := by simpa [dist_eq_norm] using hunit
+  have hbound := h (p + x) hmem
+  rw [add_sub_cancel_left] at hbound
+  exact hbound.trans (by
+    rw [pow_two, ← mul_assoc]
+    exact mul_le_mul_of_nonneg_right (mem_Iio.mp hx).le (norm_nonneg _))
+
 section DifferentiatedSystem
 
 variable {P E : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
@@ -345,18 +366,7 @@ theorem trajectoryFamily_spatialDerivative
         have h := uniform_gronwall K.coe_nonneg (by positivity) hErrD hinit hrate ht
         rwa [gronwallBound_scale_initial_forcing] at h
       -- a quadratic error gives the Fréchet derivative
-      rw [hasFDerivAt_iff_isLittleO_nhds_zero, isLittleO_iff]
-      intro c hc
-      have hCont : Continuous (fun h : P => Pbound * ‖h‖) := by fun_prop
-      have hsmall : Tendsto (fun h : P => Pbound * ‖h‖) (𝓝 0) (𝓝 0) := by
-        simpa only [norm_zero, mul_zero] using hCont.continuousAt (x := (0 : P)).tendsto
-      filter_upwards [hsmall (Iio_mem_nhds hc), closedBall_mem_nhds (0 : P) one_pos] with x hx hunit
-      have hmem : p + x ∈ S := by simpa [S, dist_eq_norm] using hunit
-      have hbound := hErr (p + x) hmem
-      rw [add_sub_cancel_left] at hbound
-      exact hbound.trans (by
-        rw [pow_two, ← mul_assoc]
-        exact mul_le_mul_of_nonneg_right (mem_Iio.mp hx).le (norm_nonneg _))
+      exact hasFDerivAt_of_quadratic_error hErr
     -- `V` is continuous on the slab over `S`: it is Lipschitz in the parameter, uniformly in time
     · let c (t : ℝ) (q : S) := compLeft (A t q)
       let z (t : ℝ) (q : S) := V t q

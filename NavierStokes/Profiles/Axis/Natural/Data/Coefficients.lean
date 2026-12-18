@@ -280,7 +280,7 @@ theorem unitHolomorphic_of_bound {I : Window} {ρ B : ℝ} {f : ℂ → ℂ}
 private theorem coefficient_smul (I : Window) (ε c : ℝ) (a : AxisSpace I ε) (n : ℕ) (x : ℝ) :
     coefficient I (AxisWeightEstimates.weight ε) (c • a) n x =
       c * coefficient I (AxisWeightEstimates.weight ε) a n x := by
-  exact jet_smul I (AxisWeightEstimates.weight ε) c a.1 n 0 x
+  exact jet_smul I (AxisWeightEstimates.weight ε) c a.val n 0 x
 
 /-- An arbitrary finite complex bound is reduced to the unit-bound Cauchy constructor. -/
 def boundedAxisElement {I : Window} {ε ρ B : ℝ} {f : ℂ → ℂ}

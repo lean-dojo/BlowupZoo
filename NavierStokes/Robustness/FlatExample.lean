@@ -203,7 +203,7 @@ private theorem summable_exp_neg_sq_mul_pow {R : ℝ} (hR : 0 ≤ R) :
         Real.exp ((R + 1) ^ 2 + l * (-(2 * (R + 1)))) * R ^ l :=
       mul_le_mul_of_nonneg_right (Real.exp_le_exp.2 hsq) (pow_nonneg hR l)
     _ = Real.exp ((R + 1) ^ 2) * (R * Real.exp (-(2 * (R + 1)))) ^ l := by
-      rw [Real.exp_add, Real.exp_nat_mul, mul_pow]
+      rw [Real.exp_add, Real.exp_natCast_mul, mul_pow]
       ring
 
 /-- For every order `m`, the derivative of order `m` of the bump is bounded on the line. -/

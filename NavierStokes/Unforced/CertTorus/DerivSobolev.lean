@@ -113,7 +113,7 @@ theorem memLp_monoSymbol_smul {n : ℕ} (α : Fin n → Fin 3) (x : X) (hx : hom
   have hg : AEStronglyMeasurable (symX x) volume := (Lp.aestronglyMeasurable (x : L2C))
   have hm : AEStronglyMeasurable (fun ξ => monoSymbol α ξ • symX x ξ) volume :=
     (continuous_monoSymbol α).aestronglyMeasurable.smul hg
-  refine memLp_iff.2 ?_
+  refine (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).2 ?_
   rw [eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top two_ne_zero ENNReal.ofNat_ne_top hm]
   suffices key : ∫⁻ ξ, ‖monoSymbol α ξ • symX x ξ‖ₑ ^ (2 : ℕ) < ⊤ by simpa using key
   have hle : ∀ ξ, ‖monoSymbol α ξ • symX x ξ‖ₑ ^ 2 ≤

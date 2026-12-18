@@ -39,7 +39,7 @@ open PDE
 
 /-- An indexed coefficient of a jet polynomial is its `coeff`. -/
 private theorem row12_Ljets_ring_aux_coeff_eq {M : ℕ} (G : Analysis.Poly M) (ij : Analysis.Idx M) :
-    G ij = Analysis.Poly.coeff G ij.1.1 ij.1.2 := by
+    G ij = Analysis.Poly.coeff G ij.val.1 ij.val.2 := by
   obtain ⟨⟨i, j⟩, h⟩ := ij
   unfold Analysis.Poly.coeff
   rw [dite_eq_left h]
@@ -52,7 +52,7 @@ private theorem row12_Ljets_ring_aux_evalH2 {M : ℕ} (G : Analysis.Poly M) (hM 
   set F : ℕ → ℕ → ℝ := fun i j ↦
       (if i + j = 2 then Analysis.Poly.coeff G i j else 0) * (x 0) ^ i * (x 1) ^ j /
         ((Nat.factorial i : ℝ) * (Nat.factorial j : ℝ)) with hF
-  have h1 : Analysis.Poly.eval (G.homog 2) x = ∑ ij : Analysis.Idx M, F ij.1.1 ij.1.2 := by
+  have h1 : Analysis.Poly.eval (G.homog 2) x = ∑ ij : Analysis.Idx M, F ij.val.1 ij.val.2 := by
     unfold Analysis.Poly.eval
     refine Finset.sum_congr rfl fun ij _ ↦ ?_
     simp only [hF, Analysis.Poly.homog]
@@ -111,8 +111,8 @@ private theorem row12_Ljets_ring_aux_coeff_le {M : ℕ} (G : Analysis.Poly M) (h
 private theorem row12_Ljets_ring_aux_D2_le {M : ℕ} (G : Analysis.Poly M) (hM : 2 ≤ M) :
     ‖iteratedFDeriv ℝ 2 (Analysis.Poly.eval G) 0‖ ≤ 24 * Layer.hnorm (G.homog 2) := by
   have he : Analysis.Poly.eval G = fun y ↦ ∑ ij : Analysis.Idx M,
-      (G ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))) *
-        Analysis.monom ij.1.1 ij.1.2 y := by
+      (G ij / ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ))) *
+        Analysis.monom ij.val.1 ij.val.2 y := by
     funext y; unfold Analysis.Poly.eval Analysis.monom
     exact Finset.sum_congr rfl fun ij _ ↦ by ring
   have hsm : ContDiff ℝ ∞ (Analysis.Poly.eval G) := by
@@ -149,11 +149,11 @@ private theorem row12_Ljets_ring_aux_D2_le {M : ℕ} (G : Analysis.Poly M) (hM :
   have hkey := (BoussinesqBlowup.iteratedFDeriv_iterPartial (Analysis.Poly.eval G) hsm 0).2 2
   have : Nonempty {w : List (Fin 2) // w.length = 2} := ⟨⟨[0, 0], rfl⟩⟩
   have hsup : (⨆ w : {w : List (Fin 2) // w.length = 2},
-      |iteratedPartialDeriv w.1 (Analysis.Poly.eval G) 0|) ≤
-      6 * Layer.hnorm (G.homog 2) := ciSup_le fun w ↦ hjet w.1 w.2
+      |iteratedPartialDeriv w.val (Analysis.Poly.eval G) 0|) ≤
+      6 * Layer.hnorm (G.homog 2) := ciSup_le fun w ↦ hjet w.val w.property
   calc ‖iteratedFDeriv ℝ 2 (Analysis.Poly.eval G) 0‖
       ≤ 2 ^ 2 * ⨆ w : {w : List (Fin 2) // w.length = 2},
-        |iteratedPartialDeriv w.1 (Analysis.Poly.eval G) 0| := hkey
+        |iteratedPartialDeriv w.val (Analysis.Poly.eval G) 0| := hkey
     _ ≤ 2 ^ 2 * (6 * Layer.hnorm (G.homog 2)) := mul_le_mul_of_nonneg_left hsup (by norm_num)
     _ = 24 * Layer.hnorm (G.homog 2) := by ring
 

@@ -69,16 +69,16 @@ private theorem nodeRows_taylorFam {a b : ℝ} (hab : a < b) {h : ℝ → R2 →
       ContDiffOn ℝ ∞ (fun t ↦ Analysis.jet M (h t) ij) (Icc a b) := by
     intro ij
     change ContDiffOn ℝ ∞ (fun t ↦
-        iteratedPartialDeriv (List.replicate ij.1.1 (0 : Fin 2) ++
-          List.replicate ij.1.2 (1 : Fin 2)) (h t) 0) (Icc a b)
+        iteratedPartialDeriv (List.replicate ij.val.1 (0 : Fin 2) ++
+          List.replicate ij.val.2 (1 : Fin 2)) (h t) 0) (Icc a b)
     exact nodeRows_smooth_aux_node hab one_pos hh1 _
   have hXt : ContDiffOn ℝ ∞ (fun t ↦ Analysis.jet M (h t)) (Icc a b) := contDiffOn_pi.2 hcoord
   refine nodeRows_poly hab (fun t ↦ Analysis.jet M (h t)) hXt (A := fun j m _ ↦ B j m)
       (fun j m _ ↦ hB0 j m) ?_ mt
   intro j' hj' t ht ij
-  set w₀ : List (Fin 2) := List.replicate ij.1.1 (0 : Fin 2) ++
-      List.replicate ij.1.2 (1 : Fin 2) with hw₀
-  have hlen : w₀.length = (ij.1.1 : ℕ) + (ij.1.2 : ℕ) := by simp [hw₀]
+  set w₀ : List (Fin 2) := List.replicate ij.val.1 (0 : Fin 2) ++
+      List.replicate ij.val.2 (1 : Fin 2) with hw₀
+  have hlen : w₀.length = (ij.val.1 : ℕ) + (ij.val.2 : ℕ) := by simp [hw₀]
   have hproj : iteratedDerivWithin j' (fun t ↦ Analysis.jet M (h t)) (Icc a b) t ij =
       iteratedDerivWithin j' (fun s ↦ iteratedPartialDeriv w₀ (h s) 0) (Icc a b) t := by
     have hXt' : ContDiffWithinAt ℝ (j' : ℕ) (fun t ↦ Analysis.jet M (h t)) (Icc a b) t :=
@@ -88,7 +88,7 @@ private theorem nodeRows_taylorFam {a b : ℝ} (hab : a < b) {h : ℝ → R2 →
     rw [← h]
     rfl
   rw [hproj, timeRows_Xt_aux_comm hab w₀ _ hh j' t ht 0]
-  have hdeg : (ij.1.1 : ℕ) + (ij.1.2 : ℕ) ≤ M := ij.2
+  have hdeg : (ij.val.1 : ℕ) + (ij.val.2 : ℕ) ≤ M := ij.property
   have hcn := hb j' hj' t ht _ hdeg
   have := BoussinesqBlowup.Evolution.abs_iterPartial_le_of_cnormOn (hB0 _ _) hcn w₀ hlen.le 0
       (Metric.mem_ball_self (by norm_num))
@@ -112,7 +112,7 @@ theorem nodeRows_timeDep {a b : ℝ} {f : ℝ → ℝ} {jm : ℕ} {γ : ℕ → 
 
 /-- A multi index of degree 1 picks a component of the linear coefficient vector. -/
 theorem nodeRows_dX_recipe_aux_idx {M : ℕ} (ij : Analysis.Idx M)
-    (h : (ij.1.1 : ℕ) + (ij.1.2 : ℕ) = 1) :
+    (h : (ij.val.1 : ℕ) + (ij.val.2 : ℕ) = 1) :
     ∃ k : Fin 2, ∀ G : Analysis.Poly M, G ij = Analysis.Poly.linVec G k := by
   obtain ⟨⟨a, b⟩, hab⟩ := ij
   simp only at h
@@ -243,13 +243,13 @@ theorem nodeRows_dX_split {a b : ℝ} (hab : a < b) {c : ℝ} (hc : 2 ≤ c) {M 
     (hXt : ContDiffOn ℝ ∞ Xt (Icc a b)) {jm : ℕ} {R Pg MX : ℝ} (hR : 0 ≤ R)
     (hPg : 0 ≤ Pg) (hMX : 1 ≤ MX)
     (hξ : ∀ t ∈ Icc a b, (2 : ℝ) ^ (-(1 / 2 : ℝ)) ≤ ‖Analysis.Poly.linVec (Xt t)‖)
-    (h1 : ∀ j' ≤ jm, ∀ t ∈ Icc a b, ∀ ij : Analysis.Idx M, (ij.1.1 : ℕ) + (ij.1.2 : ℕ) = 1 →
+    (h1 : ∀ j' ≤ jm, ∀ t ∈ Icc a b, ∀ ij : Analysis.Idx M, (ij.val.1 : ℕ) + (ij.val.2 : ℕ) = 1 →
       |iteratedDerivWithin j' Xt (Icc a b) t ij| ≤
           rowG c j' * R ^ j' * ‖Analysis.Poly.linVec (Xt t)‖)
-    (hd : ∀ j' ≤ jm, ∀ t ∈ Icc a b, ∀ ij : Analysis.Idx M, 2 ≤ (ij.1.1 : ℕ) + (ij.1.2 : ℕ) →
+    (hd : ∀ j' ≤ jm, ∀ t ∈ Icc a b, ∀ ij : Analysis.Idx M, 2 ≤ (ij.val.1 : ℕ) + (ij.val.2 : ℕ) →
       |iteratedDerivWithin j' Xt (Icc a b) t ij| ≤
-          rowG c j' * R ^ j' * Pg ^ ((ij.1.1 : ℕ) + (ij.1.2 : ℕ) - 1) * MX)
-    (h0 : ∀ j' ≤ jm, ∀ t ∈ Icc a b, ∀ ij : Analysis.Idx M, (ij.1.1 : ℕ) + (ij.1.2 : ℕ) = 0 →
+          rowG c j' * R ^ j' * Pg ^ ((ij.val.1 : ℕ) + (ij.val.2 : ℕ) - 1) * MX)
+    (h0 : ∀ j' ≤ jm, ∀ t ∈ Icc a b, ∀ ij : Analysis.Idx M, (ij.val.1 : ℕ) + (ij.val.2 : ℕ) = 0 →
       |iteratedDerivWithin j' Xt (Icc a b) t ij| ≤ rowG c j' * R ^ j' * MX)
     (mt : ℕ) (i : Fin 2) :
     NodeTimeRows (Icc a b) (fun t x ↦ pd i (Analysis.Poly.eval (Xt t)) x) jm mt
@@ -263,13 +263,13 @@ theorem nodeRows_dX_split {a b : ℝ} (hab : a < b) {c : ℝ} (hc : 2 ≤ c) {M 
   have hA0 : ∀ j d t, 0 ≤ A j d t := by
     intro j d t; simp only [hA]; unfold rowG; split_ifs <;> positivity
   have hAX : ∀ j' ≤ jm, ∀ t ∈ Icc a b, ∀ ij : Analysis.Idx M,
-      |iteratedDerivWithin j' Xt (Icc a b) t ij| ≤ A j' ((ij.1.1 : ℕ) + (ij.1.2 : ℕ)) t := by
+      |iteratedDerivWithin j' Xt (Icc a b) t ij| ≤ A j' ((ij.val.1 : ℕ) + (ij.val.2 : ℕ)) t := by
     intro j' hj' t ht ij
     simp only [hA]
     split_ifs with hdeg
     · exact h1 j' hj' t ht ij hdeg
-    · rcases Nat.lt_or_ge ((ij.1.1 : ℕ) + (ij.1.2 : ℕ)) 2 with hlt | hge
-      · have h00 : (ij.1.1 : ℕ) + (ij.1.2 : ℕ) = 0 := by omega
+    · rcases Nat.lt_or_ge ((ij.val.1 : ℕ) + (ij.val.2 : ℕ)) 2 with hlt | hge
+      · have h00 : (ij.val.1 : ℕ) + (ij.val.2 : ℕ) = 0 := by omega
         rw [h00]; simpa using h0 j' hj' t ht ij h00
       · exact hd j' hj' t ht ij hge
   have hX := nodeRows_poly hab Xt hXt hA0 hAX (mt + 1)
@@ -396,7 +396,7 @@ theorem nodeRows_dX_recipe_split (Pr : Profiles) (β Cg : ℝ) :
   have hLP : ∀ j' : ℕ, L ^ j' ≤ (L + K.P ^ 2) ^ j' := fun j' ↦
     pow_le_pow_left₀ hL0 (le_add_of_nonneg_right (by positivity)) j'
   have h1 : ∀ j' ≤ i + 1, ∀ t ∈ Icc t₁ B.τ, ∀ ij : Analysis.Idx p.M,
-      (ij.1.1 : ℕ) + (ij.1.2 : ℕ) = 1 →
+      (ij.val.1 : ℕ) + (ij.val.2 : ℕ) = 1 →
       |iteratedDerivWithin j' R.Xt (Icc t₁ B.τ) t ij| ≤
           rowG c j' * (L + K.P ^ 2) ^ j' * ‖Analysis.Poly.linVec (R.Xt t)‖ := by
     intro j' hj' t ht ij hij
@@ -416,21 +416,22 @@ theorem nodeRows_dX_recipe_split (Pr : Profiles) (β Cg : ℝ) :
     exact mul_le_mul_of_nonneg_right
         (mul_le_mul_of_nonneg_left (hLP j') (by unfold rowG; positivity)) (norm_nonneg _)
   have hd : ∀ j' ≤ i + 1, ∀ t ∈ Icc t₁ B.τ, ∀ ij : Analysis.Idx p.M, 2 ≤
-      (ij.1.1 : ℕ) + (ij.1.2 : ℕ) →
+      (ij.val.1 : ℕ) + (ij.val.2 : ℕ) →
       |iteratedDerivWithin j' R.Xt (Icc t₁ B.τ) t ij| ≤
-        rowG c j' * (L + K.P ^ 2) ^ j' * K.P ^ ((ij.1.1 : ℕ) + (ij.1.2 : ℕ) - 1) * MX := by
+        rowG c j' * (L + K.P ^ 2) ^ j' * K.P ^ ((ij.val.1 : ℕ) + (ij.val.2 : ℕ) - 1) * MX := by
     intro j' hj' t ht ij _
     rw [hres j' t ht]
     refine (hXrows j' hj' t (hera ht) ij).trans ?_
-    have h0 : 0 ≤ (L + K.P ^ 2) ^ j' * K.P ^ ((ij.1.1 : ℕ) + (ij.1.2 : ℕ) - 1) * MX := by positivity
-    calc rowG c₁ j' * (L + K.P ^ 2) ^ j' * K.P ^ ((ij.1.1 : ℕ) + (ij.1.2 : ℕ) - 1) * MX
-        = rowG c₁ j' * ((L + K.P ^ 2) ^ j' * K.P ^ ((ij.1.1 : ℕ) + (ij.1.2 : ℕ) - 1) * MX) := by
+    have h0 : 0 ≤ (L + K.P ^ 2) ^ j' * K.P ^ ((ij.val.1 : ℕ) + (ij.val.2 : ℕ) -
+        1) * MX := by positivity
+    calc rowG c₁ j' * (L + K.P ^ 2) ^ j' * K.P ^ ((ij.val.1 : ℕ) + (ij.val.2 : ℕ) - 1) * MX
+        = rowG c₁ j' * ((L + K.P ^ 2) ^ j' * K.P ^ ((ij.val.1 : ℕ) + (ij.val.2 : ℕ) - 1) * MX) := by
           ring
-      _ ≤ rowG c j' * ((L + K.P ^ 2) ^ j' * K.P ^ ((ij.1.1 : ℕ) + (ij.1.2 : ℕ) - 1) * MX) :=
+      _ ≤ rowG c j' * ((L + K.P ^ 2) ^ j' * K.P ^ ((ij.val.1 : ℕ) + (ij.val.2 : ℕ) - 1) * MX) :=
           mul_le_mul_of_nonneg_right (hrow1 j') h0
       _ = _ := by ring
   have h0 : ∀ j' ≤ i + 1, ∀ t ∈ Icc t₁ B.τ, ∀ ij : Analysis.Idx p.M,
-      (ij.1.1 : ℕ) + (ij.1.2 : ℕ) = 0 →
+      (ij.val.1 : ℕ) + (ij.val.2 : ℕ) = 0 →
       |iteratedDerivWithin j' R.Xt (Icc t₁ B.τ) t ij| ≤ rowG c j' * (L + K.P ^ 2) ^ j' * MX := by
     intro j' hj' t ht ij hij
     rw [hres j' t ht]
@@ -587,16 +588,18 @@ theorem nodeRows_dX_node_split (Pr : Profiles) (β Cg : ℝ) :
       rowG c' j * (L + K.P ^ 2) ^ j * K.P ^ (deg - 1) * MX with hA
   have hA0 : ∀ j deg t, 0 ≤ A j deg t := fun j deg t ↦ by simp only [hA]; unfold rowG; positivity
   have hAX : ∀ j' ≤ i + 1, ∀ t ∈ Icc t₁ B.τ, ∀ ij : Analysis.Idx p.M,
-      |iteratedDerivWithin j' R.Xt (Icc t₁ B.τ) t ij| ≤ A j' ((ij.1.1 : ℕ) + (ij.1.2 : ℕ)) t := by
+      |iteratedDerivWithin j' R.Xt (Icc t₁ B.τ) t ij| ≤ A j' ((ij.val.1 : ℕ) + (ij.val.2 :
+          ℕ)) t := by
     intro j' hj' t ht ij
     rw [hres j' t ht]
     refine (hXrows j' hj' t (hera ht) ij).trans ?_
     simp only [hA]
-    have h0 : 0 ≤ (L + K.P ^ 2) ^ j' * K.P ^ ((ij.1.1 : ℕ) + (ij.1.2 : ℕ) - 1) * MX := by positivity
-    calc rowG c₁ j' * (L + K.P ^ 2) ^ j' * K.P ^ ((ij.1.1 : ℕ) + (ij.1.2 : ℕ) - 1) * MX
-        = rowG c₁ j' * ((L + K.P ^ 2) ^ j' * K.P ^ ((ij.1.1 : ℕ) + (ij.1.2 : ℕ) - 1) * MX) := by
+    have h0 : 0 ≤ (L + K.P ^ 2) ^ j' * K.P ^ ((ij.val.1 : ℕ) + (ij.val.2 : ℕ) -
+        1) * MX := by positivity
+    calc rowG c₁ j' * (L + K.P ^ 2) ^ j' * K.P ^ ((ij.val.1 : ℕ) + (ij.val.2 : ℕ) - 1) * MX
+        = rowG c₁ j' * ((L + K.P ^ 2) ^ j' * K.P ^ ((ij.val.1 : ℕ) + (ij.val.2 : ℕ) - 1) * MX) := by
           ring
-      _ ≤ rowG c' j' * ((L + K.P ^ 2) ^ j' * K.P ^ ((ij.1.1 : ℕ) + (ij.1.2 : ℕ) - 1) * MX) :=
+      _ ≤ rowG c' j' * ((L + K.P ^ 2) ^ j' * K.P ^ ((ij.val.1 : ℕ) + (ij.val.2 : ℕ) - 1) * MX) :=
           mul_le_mul_of_nonneg_right (hrow1 j') h0
       _ = _ := by ring
   have hX := nodeRows_poly ht₁τ R.Xt hXsm' hA0 hAX (mt + 1)
@@ -633,7 +636,7 @@ theorem nodeRows_dX_node_split (Pr : Profiles) (β Cg : ℝ) :
           nodeRows_poly_aux_jet]
       refine Finset.sum_eq_zero fun ij _ ↦ ?_
       split_ifs with h
-      · have hdeg : (ij.1.1 : ℕ) + (ij.1.2 : ℕ) = 2 := by
+      · have hdeg : (ij.val.1 : ℕ) + (ij.val.2 : ℕ) = 2 := by
           have := PDE.count_zero_add_count_one [i', d]
           rw [h.1, h.2] at this; simpa using this
         have hh := congrFun hev ij

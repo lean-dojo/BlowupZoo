@@ -181,6 +181,34 @@ private theorem meanSource_scheduledWordCap {T ℓ h D : ℝ} {k : Vec3} {hT : 0
         (mul_le_mul_of_nonneg_left hTime' (Nat.cast_nonneg _)) hZ)
     _ = _ := by rw [pow_add]; ring
 
+/-- A weighted pointwise bound for a kinetic word of the mean problem. If the weighted suprema of
+the curves `K` and `Ω` are at most `H * D ^ 9 * √ℓ` and `Ainv * D ^ 9 * √ℓ ≤ 1`, then
+`Ainv * (ℓ ^ n * (2 L ‖K t‖))` is at most `2 (1 + L) Hs` at each time `t` of `[0, T]`, for every
+`Hs ≥ H` and `L ≥ 0`. -/
+private theorem weightedWordPoint_le {E : Type*} [NormedAddCommGroup E]
+    {T ℓ D Ainv H Hs L t : ℝ} {K Ω : ℝ → E} (n : ℕ) (hT : 0 ≤ T) (hℓ : 0 ≤ ℓ) (hA : 0 ≤ Ainv)
+    (hH : 0 ≤ H) (hL : 0 ≤ L) (hK : ContinuousOn K (Icc 0 T)) (ht : t ∈ Icc 0 T)
+    (hB : ℓ ^ n * (endpointClosedTimeNorm T K + endpointClosedTimeNorm T Ω) ≤
+      H * D ^ 9 * Real.sqrt ℓ)
+    (hSmall : Ainv * D ^ 9 * Real.sqrt ℓ ≤ 1) (hHs : H ≤ Hs) :
+    Ainv * (ℓ ^ n * (2 * L * ‖K t‖)) ≤ 2 * (1 + L) * Hs := by
+  have hPoint := norm_le_endpointClosedTimeNorm hK ht
+  have hStep : Ainv * (ℓ ^ n * ‖K t‖) ≤ Hs :=
+    calc
+      _ ≤ Ainv * (ℓ ^ n * (endpointClosedTimeNorm T K + endpointClosedTimeNorm T Ω)) :=
+        mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left
+          (hPoint.trans (le_add_of_nonneg_right (endpointClosedTimeNorm_nonneg hT _)))
+          (pow_nonneg hℓ _)) hA
+      _ ≤ Ainv * (H * D ^ 9 * Real.sqrt ℓ) := mul_le_mul_of_nonneg_left hB hA
+      _ = (Ainv * D ^ 9 * Real.sqrt ℓ) * H := by ring
+      _ ≤ H := mul_le_of_le_one_left hH hSmall
+      _ ≤ Hs := hHs
+  calc
+    _ = (2 * L) * (Ainv * (ℓ ^ n * ‖K t‖)) := by ring
+    _ ≤ (2 * L) * Hs := mul_le_mul_of_nonneg_left hStep (by positivity)
+    _ ≤ 2 * (1 + L) * Hs := mul_le_mul_of_nonneg_right
+      (mul_le_mul_of_nonneg_left (le_add_of_nonneg_left zero_le_one) zero_le_two) (hH.trans hHs)
+
 set_option maxHeartbeats 6500000 in
 /-- The exact mean solver of the scheduled approximation gains one time
 derivative. The radius threshold is uniform in the time order, and the
@@ -284,17 +312,10 @@ theorem exists_scheduledMeanTimeBounds :
   have hRadius : ell * D ^ (16 : ℕ) ≤ 1 :=
     d.radius_mul_parent_power ((le_max_left _ _).trans ha₀)
   -- the inverse of the length of the slab is at most `D`
-  have hTime : T⁻¹ ≤ D := by
-    calc
-      _ ≤ μ ^ (1 / 8 : ℝ) := P.terminal_slab_inv_le hInitial (n+1) tip.next_activation_nonnegative
-      _ ≤ μ ^ (9 : ℝ) := Real.rpow_le_rpow_of_exponent_le hμ (by norm_num)
-      _ = D := Real.rpow_natCast _ _
-  have hOldF (t : ℝ) (h_t : t ∈ Icc 0 T) (x : Vec3) :
-      ‖fderiv ℝ (tip.parent.flow 0 t) x‖ ≤ D :=
-    (d.parent.raw_coframe_norm_le_frequency_nine hμ₂ h_t x).1
-  have hOldG (t : ℝ) (h_t : t ∈ Icc 0 T) (x : Vec3) :
-      ‖fderiv ℝ (tip.parent.flow t 0) (tip.parent.flow 0 t x)‖ ≤ D :=
-    (d.parent.raw_coframe_norm_le_frequency_nine hμ₂ h_t x).2
+  have hTime : T⁻¹ ≤ D :=
+    (P.terminal_slab_inv_le hInitial (n+1) tip.next_activation_nonnegative).trans
+      ((Real.rpow_le_rpow_of_exponent_le hμ (by norm_num : (1 / 8 : ℝ) ≤ 9)).trans_eq
+        (Real.rpow_natCast _ _))
   have hFEq (t : ℝ) (h_t : t ∈ Icc 0 T) (x : Vec3) :
       F t x = fderiv ℝ (tip.parent.flow 0 t) x := geom.deformation_value t h_t x
   have hMEq (t : ℝ) (h_t : t ∈ Icc 0 T) (x : Vec3) :
@@ -310,7 +331,9 @@ theorem exists_scheduledMeanTimeBounds :
     (d.parent.inverse_bound.le.trans d.parent_frequency_le_scale) md.strain_bound_nonneg
   obtain ⟨⟨inv⟩, hPosWords⟩ := hInverse ht hT₁ hD₂ md.strain_bound_nonneg
     d.parent.strain_bound.le d.parent.deformationOn.flow d.parent.smooth_velocity
-    (fun t _ => tip.parent.periodic_velocity t) hOldF hOldG
+    (fun t _ => tip.parent.periodic_velocity t)
+    (fun t h_t x => (d.parent.raw_coframe_norm_le_frequency_nine hμ₂ h_t x).1)
+    (fun t h_t x => (d.parent.raw_coframe_norm_le_frequency_nine hμ₂ h_t x).2)
     (fun j i hi hij t h_t x => hOld tip.parent hμ j i hi hij t (d.parent.subset h_t) x)
     md.deformation md.strain ff r.rawVelocity hF hM hFEq hMEq recovery
   let Kcurve := recovery.jets.kinetic.curve
@@ -322,28 +345,10 @@ theorem exists_scheduledMeanTimeBounds :
     Finset.single_le_sum (f := H) (fun j _ => hH j) (Finset.mem_range.mpr (by omega))
   have hK0 (w : List (Fin 3)) (hw₁ : 1 ≤ w.length) (hw : w.length ≤ m) (t : ℝ)
       (h_t : t ∈ Icc 0 T) :
-      D ^ p * (ell ^ w.length * (2 * ‖Leray‖ * ‖Kcurve w t‖)) ≤ Kword m := by
-    have hPoint : ‖Kcurve w t‖ ≤ endpointClosedTimeNorm T (Kcurve w) :=
-      norm_le_endpointClosedTimeNorm (recovery.jets.kinetic.smooth w).continuousOn h_t
-    have hRaw := hPosWords c.radiusExponent ha w hw₁
-    have hStep : D ^ p * (ell ^ w.length * ‖Kcurve w t‖) ≤ Hsum m := by
-      calc
-        _ ≤ D ^ p * (ell ^ w.length * (endpointClosedTimeNorm T (Kcurve w) +
-            endpointClosedTimeNorm T (Ocurve w))) := by
-          exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left
-            (hPoint.trans (le_add_of_nonneg_right (endpointClosedTimeNorm_nonneg ht.le _)))
-            (pow_nonneg hEll.le _)) (pow_nonneg hD₀ _)
-        _ ≤ D ^ p * (H w.length * D ^ 9 * Real.sqrt ell) :=
-          mul_le_mul_of_nonneg_left hRaw (pow_nonneg hD₀ _)
-        _ = (D ^ p * D ^ 9 * Real.sqrt ell) * H w.length := by ring
-        _ ≤ H w.length := mul_le_of_le_one_left (hH _) hSmall
-        _ ≤ Hsum m := hHle w hw
-    calc
-      _ = (2 * ‖Leray‖) * (D ^ p * (ell ^ w.length * ‖Kcurve w t‖)) := by ring
-      _ ≤ (2 * ‖Leray‖) * Hsum m := mul_le_mul_of_nonneg_left hStep (by positivity)
-      _ ≤ Kword m := by
-        exact mul_le_mul_of_nonneg_right
-          (mul_le_mul_of_nonneg_left (le_add_of_nonneg_left zero_le_one) zero_le_two) (hHs m)
+      D ^ p * (ell ^ w.length * (2 * ‖Leray‖ * ‖Kcurve w t‖)) ≤ Kword m :=
+    weightedWordPoint_le w.length ht.le hEll.le (pow_nonneg hD₀ p) (hH _) (norm_nonneg Leray)
+      (recovery.jets.kinetic.smooth w).continuousOn h_t (hPosWords c.radiusExponent ha w hw₁)
+      hSmall (hHle w hw)
   have hBaseK (w : List (Fin 3)) (hw₁ : 1 ≤ w.length) (hw : w.length ≤ m) :
       D ^ p * (ell ^ w.length * endpointPhysicalCoefficientWordNorm T Kcurve Ocurve w) ≤ Kword m := by
     have h₁ := endpointPhysicalCoefficientWordNorm_threshold ht.le hT₁ hEll.le (pow_nonneg hD₀ p)
@@ -359,18 +364,14 @@ theorem exists_scheduledMeanTimeBounds :
   have hDE : 0 ≤ D ^ E := pow_nonneg hD₀ _
   have hEamp : D ^ E ≤ D ^ (3 * E) := pow_le_pow_right₀ hD (by omega)
   obtain ⟨hKraw, hOraw, _⟩ := hCoefficients ht hD₀ hDE hF hM hFraw hMraw
-  have hE2 : D ^ E * D ^ E ≤ D ^ (3 * E) := by
-    rw [← pow_add]
-    exact pow_le_pow_right₀ hD (by omega)
-  have hE3 : D ^ E * (D ^ E * D ^ E) = D ^ (3 * E) := by
-    rw [← pow_add, ← pow_add, show E + (E + E) = 3 * E by omega]
+  have hE2 : D ^ E * D ^ E ≤ D ^ (3 * E) := by rw [← pow_add]; exact pow_le_pow_right₀ hD (by omega)
+  have hE3 : D ^ E * (D ^ E * D ^ E) = D ^ (3 * E) := by ring
   let FK (t : ℝ) (x : Vec3) := kineticForm (F t x)
   let FO (t : ℝ) (x : Vec3) := vorticityForm (F t x) (M t x)
   let Fadj (t : ℝ) (x : Vec3) := (F t x).adjoint
   have hAdjF : ContDiffOn ℝ ∞ (Function.uncurry Fadj) (Icc 0 T ×ˢ (univ : Set Vec3)) :=
     Adj.contDiff.comp_contDiffOn hF
-  have hAdjM : ContDiffOn ℝ ∞ (fun z : ℝ × Vec3 => (M z.1 z.2).adjoint)
-      (Icc 0 T ×ˢ (univ : Set Vec3)) :=
+  have hAdjM : ContDiffOn ℝ ∞ (fun z : ℝ × Vec3 => (M z.1 z.2).adjoint) (Icc 0 T ×ˢ univ) :=
     Adj.contDiff.comp_contDiffOn hM
   have hFK : ContDiffOn ℝ ∞ (Function.uncurry FK) (Icc 0 T ×ˢ (univ : Set Vec3)) :=
     hAdjF.clm_comp hF
@@ -399,26 +400,17 @@ theorem exists_scheduledMeanTimeBounds :
         hRawK recovery.jets.kinetic i hi w hw h_t,
       mixedCoefficientWordCap ht hEll hD 16 (3*E) m Q hTotal hCO hCOF hRadius hFO
         hRawO recovery.jets.vorticity i hi w hw h_t⟩
-  have hTimeF (jet : EndpointSlabHalfHolderJets T coordinateDirection (Function.uncurry F))
-      (i : ℕ) (hi : i ≤ Q) (w : List (Fin 3)) (hw : w.length ≤ m)
-      (t : ℝ) (h_t : t ∈ Icc 0 T) :
-      ell ^ w.length * ‖terminalTimeJet T i (jet.curve w) t‖ ≤ χ :=
-    mixedCoefficientWordCap ht hEll hD 16 (3*E) m Q hTotal hC hCF hRadius hF hRawF jet i hi w hw h_t
-  have hTimeAdj (jet : EndpointSlabHalfHolderJets T coordinateDirection (Function.uncurry Fadj))
-      (i : ℕ) (hi : i ≤ Q-1) (w : List (Fin 3)) (hw : w.length ≤ m)
-      (t : ℝ) (h_t : t ∈ Icc 0 T) :
-      ell ^ w.length * ‖terminalTimeJet T i (jet.curve w) t‖ ≤ χ :=
-    mixedCoefficientWordCap ht hEll hD 16 (3*E) m Q hTotal hCA hCAF hRadius hAdjF hRawAdj jet i
-      (hi.trans (Nat.sub_le Q 1)) w hw h_t
-  have hTimeForce (jet : EndpointSlabHalfHolderJets T coordinateDirection (Function.uncurry ff))
-      (i : ℕ) (hi : i ≤ Q-1) (w : List (Fin 3)) (hw : w.length ≤ m)
-      (t : ℝ) (h_t : t ∈ Icc 0 T) :
-      ell ^ w.length * ‖terminalTimeJet T i (jet.curve w) t‖ ≤ χsrc * Z := by
-    exact meanSource_scheduledWordCap hT₁ hEll hEll₁ hD hTime c.radiusExponent d.radius_inv.le
-      hForce q m jet i (by simpa only [Q, Nat.add_sub_cancel] using hi) w hw h_t
-  -- the gain of one time derivative, with its explicit constant
+  -- the gain of one time derivative, with its explicit constant; the caps for `DₐX`, `(DₐX)ᵀ`
+  -- and the source are the last three arguments
   have hGain := selectedMean_timeJetSeminorm_le_of_holderCaps (ℓ := ell) (h := h)
-    r hT₁ hD hEll hForce m Q p recovery inv hχ hχsrc (hKw m) hZ hK0 hBaseK hTimeK hTimeF hTimeAdj hTimeForce
+    r hT₁ hD hEll hForce m Q p recovery inv hχ hχsrc (hKw m) hZ hK0 hBaseK hTimeK
+    (fun jet i hi w hw t h_t => mixedCoefficientWordCap ht hEll hD 16 (3*E) m Q hTotal hC hCF
+      hRadius hF hRawF jet i hi w hw h_t)
+    (fun jet i hi w hw t h_t => mixedCoefficientWordCap ht hEll hD 16 (3*E) m Q hTotal hCA hCAF
+      hRadius hAdjF hRawAdj jet i (hi.trans (Nat.sub_le Q 1)) w hw h_t)
+    (fun jet i hi w hw t h_t => meanSource_scheduledWordCap hT₁ hEll hEll₁ hD hTime
+      c.radiusExponent d.radius_inv.le hForce q m jet i
+      (by simpa only [Q, Nat.add_sub_cancel] using hi) w hw h_t)
   let K₀ := D ^ p * I₀ m
   let A := max K₀ (K₀ * ‖Leray‖)
   let B := (2 : ℝ) ^ (m + 1) * ((2 : ℝ) ^ Q + (2 : ℝ) ^ Q) * χ
@@ -428,19 +420,12 @@ theorem exists_scheduledMeanTimeBounds :
   have hB : 0 ≤ B := mul_nonneg (by positivity) hχ
   have hG : 0 ≤ G := mul_nonneg (mul_nonneg (by positivity) hχ) (mul_nonneg hχsrc hZ)
   have hAS : A ≤ A₀ m * D ^ p := by
-    apply max_le
-    · dsimp only [K₀]
-      rw [mul_comm (D ^ p)]
-      exact mul_le_mul_of_nonneg_right (le_max_left _ _) (pow_nonneg hD₀ _)
-    · calc
-      K₀ * ‖Leray‖ = (I₀ m * ‖Leray‖) * D ^ p := by dsimp only [K₀]; ring
-      _ ≤ _ := mul_le_mul_of_nonneg_right (le_max_right _ _) (pow_nonneg hD₀ _)
-  have hBS : B ≤ B₀ m * D ^ eCoef := by
-    dsimp only [B, B₀, χ]
-    exact le_of_eq (by ring)
+    dsimp only [A, A₀, K₀]
+    rw [max_mul_of_nonneg _ _ (pow_nonneg hD₀ _)]
+    exact max_le_max (le_of_eq (mul_comm _ _)) (le_of_eq (by ring))
+  have hBS : B ≤ B₀ m * D ^ eCoef := by dsimp only [B, B₀, χ]; exact le_of_eq (by ring)
   have hGS : G ≤ G₀ m * D ^ (eCoef + (q + c.radiusExponent)) * Z := by
-    dsimp only [G, G₀, Q, χ, χsrc]
-    rw [Nat.add_sub_cancel, pow_add D eCoef]
+    dsimp only [G, G₀, Q, χ, χsrc]; rw [Nat.add_sub_cancel, pow_add D eCoef]
     exact le_of_eq (by ring)
   have hCS : Cext ≤ C₀ m * D ^ eCoef := by dsimp only [Cext, C₀, χ]; rw [mul_assoc]
   -- the constant is a fixed number times one power of `D`

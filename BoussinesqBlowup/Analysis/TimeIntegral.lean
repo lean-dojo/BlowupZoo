@@ -218,7 +218,7 @@ private theorem smoothFam_primitive_aux_joint {G : ℝ → ℝ → R2 → ℝ} {
     have hmap : Continuous fun z : (ℝ × R2) × ℝ ↦
         (((projIcc a b hab z.1.1 : ℝ), (projIcc a b hab z.2 : ℝ)), z.1.2) := by fun_prop
     have := hG.comp_continuous hmap (fun z ↦
-        ⟨⟨(projIcc a b hab z.1.1).2, (projIcc a b hab z.2).2⟩, mem_univ _⟩)
+        ⟨⟨(projIcc a b hab z.1.1).property, (projIcc a b hab z.2).property⟩, mem_univ _⟩)
     simpa [hH, Function.comp_def] using this
   have hcont : Continuous fun p : ℝ × R2 ↦ ∫ s in a..p.1, H p s :=
     intervalIntegral.continuous_parametric_intervalIntegral_of_continuous hHc continuous_fst

@@ -1208,7 +1208,8 @@ theorem steerG_rows_ring (NStar Cr Cg : ℝ → ℝ) (K : (R2 → ℝ) → (R2 �
     have hSR : ContDiffOn ℝ ∞ (fun s ↦ ((-(g.rc T.xc s / (g.rc T.xc s + T.nodeRel l s 1) ^ 2)) •
         (EuclideanSpace.proj (1 : Fin 2) : R2 →L[ℝ] ℝ)).smulRight ((Jop : R2 →L[ℝ] R2)
           (T.nodeRel l s))) (Icc a' b') :=
-      (ContinuousLinearMap.smulRightL ℝ R2 R2).isBoundedBilinearMap.contDiff.comp₂_contDiffOn hL hv
+      (ContinuousLinearMap.smulRightL ℝ ℝ ℝ R2
+          R2).isBoundedBilinearMap.contDiff.comp₂_contDiffOn hL hv
     have hform : ContDiffOn ℝ ∞ (fun s ↦
         ((g.rc T.xc s / (g.rc T.xc s + T.nodeRel l s 1)) • (Jop : R2 →L[ℝ] R2) +
           ((-(g.rc T.xc s / (g.rc T.xc s + T.nodeRel l s 1) ^ 2)) •

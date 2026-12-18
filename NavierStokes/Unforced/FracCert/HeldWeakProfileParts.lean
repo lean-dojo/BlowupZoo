@@ -513,7 +513,7 @@ theorem niceSolenoidal : NiceSolenoidalStatement := by
   have hS := FracInternal.NiceField.fieldS_coe hm
   refine ⟨?_, ?_⟩
   · rw [← hS]
-    exact (FracInternal.NiceField.fieldS hm).memLp 2 volume
+    exact (FracInternal.NiceField.fieldS hm).memLp 2 two_ne_zero volume
   intro ψ hψ
   set S := FracInternal.NiceField.fieldS hm
   rw [← hS]

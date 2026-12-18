@@ -220,7 +220,7 @@ private theorem quietRun_of_genStanding (d : LeafData) (hst : GenStanding d) (hj
       (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) 1) hpre hzl hOl hdl
   have hQ := hBR.quietRun_of_Uopen hpf.eta_smooth.continuous
       (th := (Protocol.protocolData W.CS P N1 k).th) (fun x hx ↦ hx)
-    hth.1 hth.2 hth.3
+    hth.det hth.len hth.z2
   exact ⟨hQ, htinta, htat1, ht1tb⟩
 
 /-- In standing at stage index `1`, for every kick `l ∈ [0, lamMax]` and every `t` in the blend

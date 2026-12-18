@@ -204,7 +204,7 @@ theorem baseParent_velocity_match (t : Icc (0 : ℝ) (baseTime P C R hC hR)) (x 
   force_continuous := by
     have hc : Continuous (fun q : Icc (0 : ℝ) (baseTime P C R hC hR) × ℝ^3 ↦
         ((q.1 : ℝ),q.2)) :=
-      (continuous_subtype_val.comp continuous_fst).prodMk continuous_snd
+      (continuous_subtypeVal.comp continuous_fst).prodMk continuous_snd
     exact (localForce_joint_continuous P u C R hC hR hu hdiv).comp hc
   velocity_match := baseParent_velocity_match P u C R hC hR hu hdiv ell hell hell1
   velocity_differentiable t ht x := localVelocity_differentiableAt P u C R hC hR hu hdiv t

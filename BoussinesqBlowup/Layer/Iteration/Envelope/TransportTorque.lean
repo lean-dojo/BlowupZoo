@@ -467,6 +467,95 @@ theorem exists_cnorm_ftOm_transport_le (Pr : Profiles) (β Cg : ℝ) :
     (hN₁ p hβ ((le_max_left _ _).trans hN) R K Nprev hG hS j hj t ht l s').2.1.1
     ((hsupp1 j hj l s').2.1.trans hsupp2) (fun n hn ↦ (hE j hj le_rfl n (by omega) t ht l s').2)
 
+/-- The arithmetic step of `exists_cnorm_ftOm_torqueCurv_le`: the constant `κ (N l)` times the
+product bound `2 ^ m Mb` is at most `ν l C (log N) ^ C e N ^ (2βm) N ^ (-4β)`. -/
+private theorem torqueCurv_coef_arith_le {p : LayerParams} {K : S4Const} {Nprev Cg C₀ C e : ℝ}
+    {m l : ℕ} (hG : GaugeHyp κ p B K Nprev Cg)
+    (hCdef : C = 2 ^ m * (|C₀| + 1) + |C₀| + 4 * |Cg| + 1) (henv : 0 ≤ e) :
+    κ * (p.N * l) * (2 ^ m * (|C₀| * Real.log p.N ^ C₀ * e * K.CX *
+        (p.gammaStar ^ 2 * (lamPow p m * p.N ^ (-(4 * p.β)))))) ≤
+      B.nu κ p.N * l * (C * Real.log p.N ^ C * e * lamPow p m * p.N ^ (-(4 * p.β))) := by
+  obtain ⟨hNpos, hlog, hgpos, _⟩ := gauge_basic_bounds p hG
+  have h2m : (1 : ℝ) ≤ 2 ^ m := one_le_pow₀ (by norm_num)
+  have hC1 : 1 ≤ C := by
+    have := abs_nonneg C₀; have := abs_nonneg Cg
+    have : 0 ≤ 2 ^ m * (|C₀| + 1) := by positivity
+    linarith
+  set L := Real.log p.N with hLdef
+  have hLpos : 0 < L := by linarith
+  have hγ1 : 1 ≤ p.gammaStar := hG.one_le_gammaStar
+  have hγpos : 0 < p.gammaStar := by linarith
+  have hlam : ∀ a : ℕ, 0 < lamPow p a := fun a ↦ by
+    unfold lamPow; exact Real.rpow_pos_of_pos hNpos _
+  have hCX := K.CX_pos
+  set A0 : ℝ := |C₀| * L ^ C₀ * e with hA0
+  set Mb : ℝ := A0 * K.CX * (p.gammaStar ^ 2 * (lamPow p m * p.N ^ (-(4 * p.β)))) with hMb
+  obtain ⟨hk0, hk1, hk2⟩ := hG.kappa
+  obtain ⟨hA1, hA2⟩ := hG.Aflat
+  have hν : B.nu κ p.N = p.N * Real.sqrt (κ / B.Aflat) := rfl
+  have hgauge : p.gauge Cg = L ^ Cg := rfl
+  have hApos : 0 < B.Aflat := by linarith
+  have hsk : 0 < Real.sqrt κ := Real.sqrt_pos.mpr hk0
+  have hsA : 0 < Real.sqrt B.Aflat := Real.sqrt_pos.mpr hApos
+  have hsqrt : Real.sqrt κ * Real.sqrt B.Aflat ≤ L ^ Cg := by
+    rw [← hgauge, ← Real.sqrt_mul hk0.le]
+    calc Real.sqrt (κ * B.Aflat) ≤ Real.sqrt (p.gauge Cg * p.gauge Cg) :=
+          Real.sqrt_le_sqrt (mul_le_mul hk1 hA2 (by linarith) hgpos.le)
+      _ = p.gauge Cg := Real.sqrt_mul_self hgpos.le
+  have hCXg : K.CX ≤ L ^ Cg := hgauge ▸ hG.CX
+  have hγg : p.gammaStar ≤ L ^ Cg := hgauge ▸ hG.gammaStar
+  have hLC₀ : 0 < L ^ C₀ := Real.rpow_pos_of_pos hLpos _
+  have hLCg : 0 < L ^ Cg := Real.rpow_pos_of_pos hLpos _
+  set Q : ℝ := 2 ^ m * |C₀| * L ^ C₀ * K.CX * p.gammaStar ^ 2 with hQ
+  have hQ0 : 0 ≤ Q := by positivity
+  have hpow : L ^ C₀ * (L ^ Cg * (L ^ Cg * L ^ Cg * L ^ Cg)) ≤ L ^ C := by
+    rw [← Real.rpow_add hLpos, ← Real.rpow_add hLpos, ← Real.rpow_add hLpos, ← Real.rpow_add hLpos]
+    exact Real.rpow_le_rpow_of_exponent_le hlog (by
+      have := le_abs_self C₀; have := le_abs_self Cg
+      have : 0 ≤ 2 ^ m * (|C₀| + 1) := by positivity
+      linarith)
+  have hkeyQ : Real.sqrt κ * Real.sqrt B.Aflat * Q ≤ C * L ^ C := by
+    calc Real.sqrt κ * Real.sqrt B.Aflat * Q
+        ≤ L ^ Cg * (2 ^ m * |C₀| * L ^ C₀ * L ^ Cg * (L ^ Cg) ^ 2) := by
+          rw [hQ]
+          apply mul_le_mul hsqrt _ hQ0 hLCg.le
+          have : K.CX * p.gammaStar ^ 2 ≤ L ^ Cg * (L ^ Cg) ^ 2 :=
+            mul_le_mul hCXg (pow_le_pow_left₀ hγpos.le hγg 2) (by positivity) hLCg.le
+          calc 2 ^ m * |C₀| * L ^ C₀ * K.CX * p.gammaStar ^ 2
+              = (2 ^ m * |C₀| * L ^ C₀) * (K.CX * p.gammaStar ^ 2) := by ring
+            _ ≤ (2 ^ m * |C₀| * L ^ C₀) * (L ^ Cg * (L ^ Cg) ^ 2) :=
+                mul_le_mul_of_nonneg_left this (by positivity)
+            _ = _ := by ring
+      _ = (2 ^ m * |C₀|) * (L ^ C₀ * (L ^ Cg * (L ^ Cg * L ^ Cg * L ^ Cg))) := by ring
+      _ ≤ C * L ^ C := by
+          apply mul_le_mul _ hpow (by positivity) (by linarith)
+          have := abs_nonneg Cg; have := abs_nonneg C₀
+          nlinarith
+  have hl0 : (0 : ℝ) ≤ l := Nat.cast_nonneg l
+  have hsq : Real.sqrt κ * Real.sqrt κ = κ := Real.mul_self_sqrt hk0.le
+  have hfin : κ * Q ≤ Real.sqrt (κ / B.Aflat) * (C * L ^ C) := by
+    rw [Real.sqrt_div hk0.le]
+    have e1 : κ * Q = (Real.sqrt κ * Real.sqrt B.Aflat * Q) *
+        (Real.sqrt κ / Real.sqrt B.Aflat) := by
+      rw [show (Real.sqrt κ * Real.sqrt B.Aflat * Q) * (Real.sqrt κ / Real.sqrt B.Aflat)
+          = (Real.sqrt κ * Real.sqrt κ) * (Real.sqrt B.Aflat / Real.sqrt B.Aflat) * Q by ring,
+        hsq, div_self hsA.ne', mul_one]
+    rw [e1, show Real.sqrt κ / Real.sqrt B.Aflat * (C * L ^ C) =
+      (C * L ^ C) * (Real.sqrt κ / Real.sqrt B.Aflat) by ring]
+    exact mul_le_mul_of_nonneg_right hkeyQ (by positivity)
+  have hrest : 0 ≤ e * (lamPow p m * p.N ^ (-(4 * p.β))) := by
+    have := hlam m; have : 0 < p.N ^ (-(4 * p.β)) := Real.rpow_pos_of_pos hNpos _; positivity
+  clear_value Q Mb A0 L
+  calc κ * (p.N * l) * (2 ^ m * Mb)
+      = (p.N * l) * ((κ * Q) * (e * (lamPow p m * p.N ^ (-(4 * p.β))))) := by
+        simp only [hMb, hQ, hA0]; ring
+    _ ≤ (p.N * l) * ((Real.sqrt (κ / B.Aflat) * (C * L ^ C)) *
+        (e * (lamPow p m * p.N ^ (-(4 * p.β))))) := by
+        apply mul_le_mul_of_nonneg_left _ (by positivity)
+        exact mul_le_mul_of_nonneg_right hfin hrest
+    _ = B.nu κ p.N * l * (C * L ^ C * e * lamPow p m * p.N ^ (-(4 * p.β))) := by
+        rw [hν]; ring
+
 /-- Curvature torque row. Under the envelope bounds of the first `j` pieces, the coefficients of the
 torque `FtOm_torqueCurv` from the curvature of the phase are at most
 `ν l C (log N) ^ C envScale_j N ^ (2βm) N ^ (-4β)` in `C^m`. -/
@@ -482,13 +571,8 @@ theorem exists_cnorm_ftOm_torqueCurv_le (Pr : Profiles) (β Cg : ℝ) :
   obtain ⟨N₁, hN₁⟩ := piece_smooth Pr β Cg
   refine ⟨N₁, fun m j hj C₀ ↦ ⟨2 ^ m * (|C₀| + 1) + |C₀| + 4 * |Cg| + 1, ?_⟩⟩
   intro p hβ hN κ B R K Nprev hG hS hE t ht l s
-  obtain ⟨hNpos, hlog, hgpos, _⟩ := gauge_basic_bounds p hG
+  obtain ⟨hNpos, hlog, -, -⟩ := gauge_basic_bounds p hG
   set C : ℝ := 2 ^ m * (|C₀| + 1) + |C₀| + 4 * |Cg| + 1 with hCdef
-  have h2m : (1 : ℝ) ≤ 2 ^ m := one_le_pow₀ (by norm_num)
-  have hC1 : 1 ≤ C := by
-    have := abs_nonneg C₀; have := abs_nonneg Cg
-    have : 0 ≤ 2 ^ m * (|C₀| + 1) := by positivity
-    linarith
   set L := Real.log p.N with hLdef
   have hLpos : 0 < L := by linarith
   have hZ : pieceFam Pr p R Nprev j j = piece Pr p R Nprev j :=
@@ -629,71 +713,7 @@ theorem exists_cnorm_ftOm_torqueCurv_le (Pr : Profiles) (β Cg : ℝ) :
           mul_le_mul_of_nonneg_left (hscale a b hab) (by positivity)
   refine (cnorm_const_mul_le_of_le (by positivity) hprod c).trans (ENNReal.ofReal_le_ofReal ?_)
   rw [hcabs]
-  obtain ⟨hk0, hk1, hk2⟩ := hG.kappa
-  obtain ⟨hA1, hA2⟩ := hG.Aflat
-  have hν : B.nu κ p.N = p.N * Real.sqrt (κ / B.Aflat) := rfl
-  have hgauge : p.gauge Cg = L ^ Cg := rfl
-  have hApos : 0 < B.Aflat := by linarith
-  have hsk : 0 < Real.sqrt κ := Real.sqrt_pos.mpr hk0
-  have hsA : 0 < Real.sqrt B.Aflat := Real.sqrt_pos.mpr hApos
-  have hsqrt : Real.sqrt κ * Real.sqrt B.Aflat ≤ L ^ Cg := by
-    rw [← hgauge, ← Real.sqrt_mul hk0.le]
-    calc Real.sqrt (κ * B.Aflat) ≤ Real.sqrt (p.gauge Cg * p.gauge Cg) :=
-          Real.sqrt_le_sqrt (mul_le_mul hk1 hA2 (by linarith) hgpos.le)
-      _ = p.gauge Cg := Real.sqrt_mul_self hgpos.le
-  have hCXg : K.CX ≤ L ^ Cg := hgauge ▸ hG.CX
-  have hγg : p.gammaStar ≤ L ^ Cg := hgauge ▸ hG.gammaStar
-  have hLC₀ : 0 < L ^ C₀ := Real.rpow_pos_of_pos hLpos _
-  have hLCg : 0 < L ^ Cg := Real.rpow_pos_of_pos hLpos _
-  set Q : ℝ := 2 ^ m * |C₀| * L ^ C₀ * K.CX * p.gammaStar ^ 2 with hQ
-  have hQ0 : 0 ≤ Q := by positivity
-  have hpow : L ^ C₀ * (L ^ Cg * (L ^ Cg * L ^ Cg * L ^ Cg)) ≤ L ^ C := by
-    rw [← Real.rpow_add hLpos, ← Real.rpow_add hLpos, ← Real.rpow_add hLpos, ← Real.rpow_add hLpos]
-    exact Real.rpow_le_rpow_of_exponent_le hlog (by
-      have := le_abs_self C₀; have := le_abs_self Cg
-      have : 0 ≤ 2 ^ m * (|C₀| + 1) := by positivity
-      linarith)
-  have hkeyQ : Real.sqrt κ * Real.sqrt B.Aflat * Q ≤ C * L ^ C := by
-    calc Real.sqrt κ * Real.sqrt B.Aflat * Q
-        ≤ L ^ Cg * (2 ^ m * |C₀| * L ^ C₀ * L ^ Cg * (L ^ Cg) ^ 2) := by
-          rw [hQ]
-          apply mul_le_mul hsqrt _ hQ0 hLCg.le
-          have : K.CX * p.gammaStar ^ 2 ≤ L ^ Cg * (L ^ Cg) ^ 2 :=
-            mul_le_mul hCXg (pow_le_pow_left₀ hγpos.le hγg 2) (by positivity) hLCg.le
-          calc 2 ^ m * |C₀| * L ^ C₀ * K.CX * p.gammaStar ^ 2
-              = (2 ^ m * |C₀| * L ^ C₀) * (K.CX * p.gammaStar ^ 2) := by ring
-            _ ≤ (2 ^ m * |C₀| * L ^ C₀) * (L ^ Cg * (L ^ Cg) ^ 2) :=
-                mul_le_mul_of_nonneg_left this (by positivity)
-            _ = _ := by ring
-      _ = (2 ^ m * |C₀|) * (L ^ C₀ * (L ^ Cg * (L ^ Cg * L ^ Cg * L ^ Cg))) := by ring
-      _ ≤ C * L ^ C := by
-          apply mul_le_mul _ hpow (by positivity) (by linarith)
-          have := abs_nonneg Cg; have := abs_nonneg C₀
-          nlinarith
-  have hl0 : (0 : ℝ) ≤ l := Nat.cast_nonneg l
-  have hsq : Real.sqrt κ * Real.sqrt κ = κ := Real.mul_self_sqrt hk0.le
-  have hfin : κ * Q ≤ Real.sqrt (κ / B.Aflat) * (C * L ^ C) := by
-    rw [Real.sqrt_div hk0.le]
-    have e1 : κ * Q = (Real.sqrt κ * Real.sqrt B.Aflat * Q) *
-        (Real.sqrt κ / Real.sqrt B.Aflat) := by
-      rw [show (Real.sqrt κ * Real.sqrt B.Aflat * Q) * (Real.sqrt κ / Real.sqrt B.Aflat)
-          = (Real.sqrt κ * Real.sqrt κ) * (Real.sqrt B.Aflat / Real.sqrt B.Aflat) * Q by ring,
-        hsq, div_self hsA.ne', mul_one]
-    rw [e1, show Real.sqrt κ / Real.sqrt B.Aflat * (C * L ^ C) =
-      (C * L ^ C) * (Real.sqrt κ / Real.sqrt B.Aflat) by ring]
-    exact mul_le_mul_of_nonneg_right hkeyQ (by positivity)
-  have hrest : 0 ≤ envScale p R j t * (lamPow p m * p.N ^ (-(4 * p.β))) := by
-    have := hlam m; have : 0 < p.N ^ (-(4 * p.β)) := Real.rpow_pos_of_pos hNpos _; positivity
-  clear_value Q Mb A0 L C ℓ'
-  calc κ * (p.N * l) * (2 ^ m * Mb)
-      = (p.N * l) * ((κ * Q) * (envScale p R j t * (lamPow p m * p.N ^ (-(4 * p.β))))) := by
-        simp only [hMb, hQ, hA0]; ring
-    _ ≤ (p.N * l) * ((Real.sqrt (κ / B.Aflat) * (C * L ^ C)) *
-        (envScale p R j t * (lamPow p m * p.N ^ (-(4 * p.β))))) := by
-        apply mul_le_mul_of_nonneg_left _ (by positivity)
-        exact mul_le_mul_of_nonneg_right hfin hrest
-    _ = B.nu κ p.N * l * (C * L ^ C * envScale p R j t * lamPow p m * p.N ^ (-(4 * p.β))) := by
-        rw [hν]; ring
+  exact torqueCurv_coef_arith_le hG hCdef henv
 
 /-- `‖c ∂ᵢg‖_(C^m) ≤ |c| r` when `‖g‖_(C^(m+1)) ≤ r`. -/
 theorem cnorm_const_mul_partial_le {m : ℕ} {g : R2 → ℝ} {r : ℝ} (hr : 0 ≤ r)

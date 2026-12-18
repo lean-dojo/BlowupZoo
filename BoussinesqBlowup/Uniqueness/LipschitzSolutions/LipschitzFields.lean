@@ -170,6 +170,70 @@ theorem lipschitzWith_mul_of_abs_le {n : ℕ} (f g : EuclideanSpace ℝ (Fin n) 
   simp only [NNReal.coe_mul, NNReal.coe_add, Real.coe_toNNReal', max_eq_left hA, max_eq_left hB]
   nlinarith [mul_le_mul (hfb x) h2 (abs_nonneg _) hA, mul_le_mul (hgb y) h1 (abs_nonneg _) hB]
 
+/-- Smooth compactly supported cutoffs on the plane: `χR n` equals one on the ball of radius
+`n + 1`, is bounded by one, and its partial derivatives are at most `Mχ / (n + 1)`. -/
+private theorem uniq_transport_zero_cutoff : ∃ (χR : ℕ → R2 → ℝ) (Mχ : ℝ),
+    (∀ n, ContDiff ℝ ∞ (χR n)) ∧ (∀ n, HasCompactSupport (χR n)) ∧
+    (∀ (n : ℕ) (x : R2), ‖x‖ ≤ (n : ℝ) + 1 → χR n x = 1) ∧ (∀ (n : ℕ) (x : R2), |χR n x| ≤ 1) ∧
+    ∀ (n : ℕ) (x : R2) (j : Fin 2), |pd j (χR n) x| ≤ ((n : ℝ) + 1)⁻¹ * Mχ := by
+  let χ : ContDiffBump (0 : R2) := ⟨1, 2, one_pos, one_lt_two⟩
+  obtain ⟨Mχ, hMχ⟩ : ∃ M, ∀ x, ‖fderiv ℝ (χ : R2 → ℝ) x‖ ≤ M :=
+    (χ.hasCompactSupport.fderiv ℝ).exists_bound_of_continuous
+      ((χ.contDiff (n := 1)).continuous_fderiv (by simp))
+  have hn1 : ∀ n : ℕ, (0 : ℝ) < (n : ℝ) + 1 := fun n ↦ by positivity
+  set χR : ℕ → R2 → ℝ := fun n x ↦ χ (((n : ℝ) + 1)⁻¹ • x) with hχR_def
+  have hχR_smooth : ∀ n, ContDiff ℝ ∞ (χR n) := fun n ↦
+    (χ.contDiff (n := ⊤)).comp (contDiff_const_smul _)
+  have hχR_supp : ∀ n, HasCompactSupport (χR n) := by
+    intro n
+    refine HasCompactSupport.intro (isCompact_closedBall (0 : R2) (2 * ((n : ℝ) + 1))) fun x hx ↦ ?_
+    rw [hχR_def]
+    simp only
+    apply χ.zero_of_le_dist
+    rw [Metric.mem_closedBall, dist_zero_right, not_le] at hx
+    rw [dist_zero_right, norm_smul, Real.norm_eq_abs, abs_inv, abs_of_pos (hn1 n)]
+    change (2 : ℝ) ≤ _
+    rw [le_inv_mul_iff₀ (hn1 n)]
+    linarith
+  have hχR_one : ∀ (n : ℕ) (x : R2), ‖x‖ ≤ (n : ℝ) + 1 → χR n x = 1 := by
+    intro n x hx
+    rw [hχR_def]
+    simp only
+    apply χ.one_of_mem_closedBall
+    rw [Metric.mem_closedBall, dist_zero_right, norm_smul, Real.norm_eq_abs,
+        abs_inv, abs_of_pos (hn1 n)]
+    change _ ≤ (1 : ℝ)
+    rw [inv_mul_le_iff₀ (hn1 n)]
+    linarith
+  have hχR_bound : ∀ (n : ℕ) (x : R2), |χR n x| ≤ 1 := fun n x ↦ by
+    rw [abs_of_nonneg χ.nonneg]
+    exact χ.le_one
+  have hχR_deriv : ∀ (n : ℕ) (x : R2) (j : Fin 2), pd j (χR n) x =
+      ((n : ℝ) + 1)⁻¹ * pd j χ (((n : ℝ) + 1)⁻¹ • x) := by
+    intro n x j
+    have h1 : HasFDerivAt (((n : ℝ) + 1)⁻¹ • (id : R2 → R2))
+        (((n : ℝ) + 1)⁻¹ • ContinuousLinearMap.id ℝ R2) x := (hasFDerivAt_id x).const_smul _
+    have h2 : HasFDerivAt (χ : R2 → ℝ) (fderiv ℝ χ (((n : ℝ) + 1)⁻¹ • x)) (((n : ℝ) + 1)⁻¹ • x) :=
+      ((χ.contDiff (n := 1)).differentiable (by simp) _).hasFDerivAt
+    have h1' : HasFDerivAt (((n : ℝ) + 1)⁻¹ • (id : R2 → R2))
+        (((n : ℝ) + 1)⁻¹ • ContinuousLinearMap.id ℝ R2) x := h1
+    have hx1 : (((n : ℝ) + 1)⁻¹ • (id : R2 → R2)) x = ((n : ℝ) + 1)⁻¹ • x := rfl
+    rw [← hx1] at h2
+    have h := h2.comp x h1'
+    have hfun : (χ : R2 → ℝ) ∘ (((n : ℝ) + 1)⁻¹ • (id : R2 → R2)) = χR n := by rfl
+    rw [hfun] at h
+    change fderiv ℝ (χR n) x (e j) = ((n : ℝ) + 1)⁻¹ * fderiv ℝ χ (((n : ℝ) + 1)⁻¹ • x) (e j)
+    rw [h.fderiv]
+    simp
+  have hχR_dbound : ∀ (n : ℕ) (x : R2) (j : Fin 2), |pd j (χR n) x| ≤ ((n : ℝ) + 1)⁻¹ * Mχ := by
+    intro n x j
+    rw [hχR_deriv, abs_mul, abs_of_pos (inv_pos.2 (hn1 n))]
+    gcongr
+    have := (ContinuousLinearMap.le_opNorm (fderiv ℝ (χ : R2 → ℝ) (((n : ℝ) + 1)⁻¹ • x)) (e j))
+    rw [iteratedFDeriv_iterPartial_aux2, mul_one, Real.norm_eq_abs] at this
+    exact this.trans (hMχ _)
+  exact ⟨χR, Mχ, hχR_smooth, hχR_supp, hχR_one, hχR_bound, hχR_dbound⟩
+
 /-- Transport does no work: `∫ (b · ∇v) v = 0` for a Lipschitz, square integrable, divergence free
 `b` and a Lipschitz, square integrable `v`. -/
 theorem uniq_transport_zero (b : R2 → R2) (v : R2 → ℝ) (Lb Lv : NNReal)
@@ -254,62 +318,8 @@ theorem uniq_transport_zero (b : R2 → R2) (v : R2 → ℝ) (Lb Lv : NNReal)
       _ = 2 * Lv * (‖b x‖ * ‖v x‖) := by ring
   have hIint : Integrable I volume :=
     Integrable.mono' (hbv.const_mul (2 * Lv)) hImeas (Eventually.of_forall hIbound)
-  let χ : ContDiffBump (0 : R2) := ⟨1, 2, one_pos, one_lt_two⟩
-  obtain ⟨Mχ, hMχ⟩ : ∃ M, ∀ x, ‖fderiv ℝ (χ : R2 → ℝ) x‖ ≤ M :=
-    (χ.hasCompactSupport.fderiv ℝ).exists_bound_of_continuous
-      ((χ.contDiff (n := 1)).continuous_fderiv (by simp))
-  have hn1 : ∀ n : ℕ, (0 : ℝ) < (n : ℝ) + 1 := fun n ↦ by positivity
-  set χR : ℕ → R2 → ℝ := fun n x ↦ χ (((n : ℝ) + 1)⁻¹ • x) with hχR_def
-  have hχR_smooth : ∀ n, ContDiff ℝ ∞ (χR n) := fun n ↦
-    (χ.contDiff (n := ⊤)).comp (contDiff_const_smul _)
-  have hχR_supp : ∀ n, HasCompactSupport (χR n) := by
-    intro n
-    refine HasCompactSupport.intro (isCompact_closedBall (0 : R2) (2 * ((n : ℝ) + 1))) fun x hx ↦ ?_
-    rw [hχR_def]
-    simp only
-    apply χ.zero_of_le_dist
-    rw [Metric.mem_closedBall, dist_zero_right, not_le] at hx
-    rw [dist_zero_right, norm_smul, Real.norm_eq_abs, abs_inv, abs_of_pos (hn1 n)]
-    change (2 : ℝ) ≤ _
-    rw [le_inv_mul_iff₀ (hn1 n)]
-    linarith
-  have hχR_one : ∀ (n : ℕ) (x : R2), ‖x‖ ≤ (n : ℝ) + 1 → χR n x = 1 := by
-    intro n x hx
-    rw [hχR_def]
-    simp only
-    apply χ.one_of_mem_closedBall
-    rw [Metric.mem_closedBall, dist_zero_right, norm_smul, Real.norm_eq_abs,
-        abs_inv, abs_of_pos (hn1 n)]
-    change _ ≤ (1 : ℝ)
-    rw [inv_mul_le_iff₀ (hn1 n)]
-    linarith
-  have hχR_bound : ∀ (n : ℕ) (x : R2), |χR n x| ≤ 1 := fun n x ↦ by
-    rw [abs_of_nonneg χ.nonneg]
-    exact χ.le_one
-  have hχR_deriv : ∀ (n : ℕ) (x : R2) (j : Fin 2), pd j (χR n) x =
-      ((n : ℝ) + 1)⁻¹ * pd j χ (((n : ℝ) + 1)⁻¹ • x) := by
-    intro n x j
-    have h1 : HasFDerivAt (((n : ℝ) + 1)⁻¹ • (id : R2 → R2))
-        (((n : ℝ) + 1)⁻¹ • ContinuousLinearMap.id ℝ R2) x := (hasFDerivAt_id x).const_smul _
-    have h2 : HasFDerivAt (χ : R2 → ℝ) (fderiv ℝ χ (((n : ℝ) + 1)⁻¹ • x)) (((n : ℝ) + 1)⁻¹ • x) :=
-      ((χ.contDiff (n := 1)).differentiable (by simp) _).hasFDerivAt
-    have h1' : HasFDerivAt (((n : ℝ) + 1)⁻¹ • (id : R2 → R2))
-        (((n : ℝ) + 1)⁻¹ • ContinuousLinearMap.id ℝ R2) x := h1
-    have hx1 : (((n : ℝ) + 1)⁻¹ • (id : R2 → R2)) x = ((n : ℝ) + 1)⁻¹ • x := rfl
-    rw [← hx1] at h2
-    have h := h2.comp x h1'
-    have hfun : (χ : R2 → ℝ) ∘ (((n : ℝ) + 1)⁻¹ • (id : R2 → R2)) = χR n := by rfl
-    rw [hfun] at h
-    change fderiv ℝ (χR n) x (e j) = ((n : ℝ) + 1)⁻¹ * fderiv ℝ χ (((n : ℝ) + 1)⁻¹ • x) (e j)
-    rw [h.fderiv]
-    simp
-  have hχR_dbound : ∀ (n : ℕ) (x : R2) (j : Fin 2), |pd j (χR n) x| ≤ ((n : ℝ) + 1)⁻¹ * Mχ := by
-    intro n x j
-    rw [hχR_deriv, abs_mul, abs_of_pos (inv_pos.2 (hn1 n))]
-    gcongr
-    have := (ContinuousLinearMap.le_opNorm (fderiv ℝ (χ : R2 → ℝ) (((n : ℝ) + 1)⁻¹ • x)) (e j))
-    rw [iteratedFDeriv_iterPartial_aux2, mul_one, Real.norm_eq_abs] at this
-    exact this.trans (hMχ _)
+  obtain ⟨χR, Mχ, hχR_smooth, hχR_supp, hχR_one, hχR_bound, hχR_dbound⟩ :=
+    uniq_transport_zero_cutoff
   have hχR_lip : ∀ n, ∃ K, LipschitzWith K (χR n) := fun n ↦
     (hχR_smooth n).lipschitzWith_of_hasCompactSupport (hχR_supp n) (by simp)
   have hA : Tendsto (fun n ↦ ∫ x, χR n x * I x) atTop (𝓝 (∫ x, I x)) := by
@@ -699,7 +709,8 @@ theorem uniq_minkowski_L2 {n : ℕ} {E : Type*} [NormedAddCommGroup E] [NormedSp
           (ENNReal.ofReal ((b - a) * G) ^ (2 : ℝ)) ^ (1 / 2 : ℝ) :=
           ENNReal.rpow_le_rpow htot (by norm_num)
       _ = ENNReal.ofReal ((b - a) * G) := by rw [← ENNReal.rpow_mul]; norm_num
-  refine ⟨hnorm.trans_lt ENNReal.ofReal_lt_top, ?_⟩
+  refine ⟨(memLp_iff_eLpNorm_of_ne_zero two_ne_zero).2
+    (hnorm.trans_lt ENNReal.ofReal_lt_top), ?_⟩
   calc (eLpNorm g 2 volume).toReal ≤ (ENNReal.ofReal ((b - a) * G)).toReal :=
         ENNReal.toReal_mono ENNReal.ofReal_ne_top hnorm
     _ = G * (b - a) := by rw [ENNReal.toReal_ofReal (mul_nonneg (by linarith) hG)]; ring
@@ -748,7 +759,8 @@ theorem uniq_fubini_pairing {n : ℕ} {E : Type*} [NormedAddCommGroup E] [InnerP
     have hmeas : Measurable fun x ↦ ∫⁻ τ in Ioc a b, ‖F τ x‖ₑ ^ (2 : ℝ) :=
       (hF.eNorm.pow_const _).lintegral_prod_left'
     filter_upwards [ae_lt_top hmeas hfin] with x hx
-    refine MemLp.integrable (q := 2) (by norm_num) (memLp_iff.2 ?_)
+    refine MemLp.integrable (q := 2) (by norm_num)
+      ((memLp_iff_eLpNorm_of_ne_zero two_ne_zero).2 ?_)
     rw [uniq_minkowski_L2_sq_aux _ _ (hFx x).aestronglyMeasurable]
     exact ENNReal.rpow_lt_top_of_nonneg (by norm_num) hx.ne
   have hpt : ∀ᵐ x ∂(volume : Measure (EuclideanSpace ℝ (Fin n))),

@@ -477,6 +477,109 @@ theorem dip_small (W : StageWindows) (hW : W.Valid) (P : DesignParams) (hP : P.A
             (P.sigma0 * Real.sin P.sStar))) ^ 2 < 2 :=
   (dip_small_le W hW P hP hComp N1 k).trans_lt (by norm_num)
 
+/-- `x d ≤ 1 / Λ` when `x ≤ G` and `d = 1 / Λ / G` with `G, Λ > 0`. -/
+private theorem mul_len_le {x d G Λ : ℝ} (hG : 0 < G) (hΛ : 0 < Λ) (hx : x ≤ G)
+    (hd : d = 1 / Λ / G) : x * d ≤ 1 / Λ := by
+  rw [hd]
+  calc x * (1 / Λ / G) ≤ G * (1 / Λ / G) := mul_le_mul_of_nonneg_right hx (by positivity)
+    _ = 1 / Λ := by field_simp
+
+/-- At `ta` the first trajectory has `-Theta = N1^{β - 1}`, and over the first blend `-Theta` grows
+by the factor `e`. -/
+private theorem landing_gain_blend (W : StageWindows) (P : DesignParams) (hP : P.Admissible)
+    (N1 : ℝ) (hN1 : 1 ≤ N1) (k : ℕ → ℕ) (D : StageRunData 0)
+    (hC : StageConclusions (protocolData W.CS P N1 k).pr (protocolData W.CS P N1 k).th
+      (Readout.stageSetup (protocolData W.CS P N1 k) 0) D) :
+    -((Readout.stageSetup (protocolData W.CS P N1 k) 0).traj (protocolData W.CS P N1 k).pr
+      (protocolData W.CS P N1 k).th
+      ((Readout.stageSetup (protocolData W.CS P N1 k) 0).ta (protocolData W.CS P N1 k).pr
+        (protocolData W.CS P N1 k).th)).Theta 0 = N1 ^ (beta - 1) ∧
+    -((Readout.stageSetup (protocolData W.CS P N1 k) 0).family (protocolData W.CS P N1 k).pr
+        (protocolData W.CS P N1 k).th
+        ((Readout.stageSetup (protocolData W.CS P N1 k) 0).lam (protocolData W.CS P N1 k).pr
+          (protocolData W.CS P N1 k).th)
+        ((Readout.stageSetup (protocolData W.CS P N1 k) 0).t1 (protocolData W.CS P N1 k).pr
+          (protocolData W.CS P N1 k).th)).Theta 0 =
+      Real.exp 1 * -((Readout.stageSetup (protocolData W.CS P N1 k) 0).traj
+        (protocolData W.CS P N1 k).pr (protocolData W.CS P N1 k).th
+        ((Readout.stageSetup (protocolData W.CS P N1 k) 0).ta (protocolData W.CS P N1 k).pr
+          (protocolData W.CS P N1 k).th)).Theta 0 := by
+  obtain ⟨hsin, hσ0, _⟩ := rate_pos hP
+  have hl := lam_mem_Icc hC
+  have hta_mem : ((Readout.stageSetup (protocolData W.CS P N1 k) 0).ta (protocolData W.CS P N1 k).pr
+      (protocolData W.CS P N1 k).th) ∈
+      Icc (Readout.stageSetup (protocolData W.CS P N1 k) 0).tin
+      (Readout.stageSetup (protocolData W.CS P N1 k) 0).thor := concl_ta_mem_Icc hC
+  have hΘa : ((Readout.stageSetup (protocolData W.CS P N1 k) 0).traj (protocolData W.CS P N1 k).pr
+      (protocolData W.CS P N1 k).th
+      ((Readout.stageSetup (protocolData W.CS P N1 k) 0).ta (protocolData W.CS P N1 k).pr
+        (protocolData W.CS P N1 k).th)).Theta 0 =
+      -(N1 ^ (-((k 1 : ℝ) + seedSlack))) *
+        Real.exp ((P.sigma0 * Real.sin P.sStar) *
+          (((Readout.stageSetup (protocolData W.CS P N1 k) 0).ta (protocolData W.CS P N1 k).pr
+            (protocolData W.CS P N1 k).th) -
+        (Readout.stageSetup (protocolData W.CS P N1 k) 0).tin)) := by
+    rw [traj_ta hC, virtualGrowth0_eq W P hP N1 hN1 k D hC _ hta_mem,
+        Stage1GrowthSet.Theta_arcState]
+  have hΘ1 : ((Readout.stageSetup (protocolData W.CS P N1 k) 0).family (protocolData W.CS P N1 k).pr
+      (protocolData W.CS P N1 k).th
+      ((Readout.stageSetup (protocolData W.CS P N1 k) 0).lam (protocolData W.CS P N1 k).pr
+        (protocolData W.CS P N1 k).th)
+      ((Readout.stageSetup (protocolData W.CS P N1 k) 0).t1 (protocolData W.CS P N1 k).pr
+        (protocolData W.CS P N1 k).th)).Theta 0 =
+      -(N1 ^ (-((k 1 : ℝ) + seedSlack))) *
+        Real.exp ((P.sigma0 * Real.sin P.sStar) *
+          (((Readout.stageSetup (protocolData W.CS P N1 k) 0).t1 (protocolData W.CS P N1 k).pr
+            (protocolData W.CS P N1 k).th) -
+        (Readout.stageSetup (protocolData W.CS P N1 k) 0).tin)) := by
+    rw [family0_t1_eq W P hP N1 hN1 k D hC _ hl, Stage1GrowthSet.Theta_arcState]
+  have ht1ta : ((Readout.stageSetup (protocolData W.CS P N1 k) 0).t1 (protocolData W.CS P N1 k).pr
+      (protocolData W.CS P N1 k).th) =
+      ((Readout.stageSetup (protocolData W.CS P N1 k) 0).ta (protocolData W.CS P N1 k).pr
+        (protocolData W.CS P N1 k).th) + 1 / (P.sigma0 * Real.sin P.sStar) := by
+    rw [show ((Readout.stageSetup (protocolData W.CS P N1 k) 0).t1 (protocolData W.CS P N1 k).pr
+        (protocolData W.CS P N1 k).th) =
+        ((Readout.stageSetup (protocolData W.CS P N1 k) 0).ta (protocolData W.CS P N1 k).pr
+          (protocolData W.CS P N1 k).th) +
+        (Readout.stageSetup (protocolData W.CS P N1 k) 0).inp.blendLen /
+        (Readout.stageSetup (protocolData W.CS P N1 k) 0).inp.Gam from rfl,
+      show (Readout.stageSetup (protocolData W.CS P N1 k) 0).inp.blendLen = 1 from rfl,
+        show (Readout.stageSetup (protocolData W.CS P N1 k) 0).inp.Gam = _ from inp0_Gam W P N1 k]
+  have hexp :
+      Real.exp ((P.sigma0 * Real.sin P.sStar) *
+        (((Readout.stageSetup (protocolData W.CS P N1 k) 0).t1 (protocolData W.CS P N1 k).pr
+          (protocolData W.CS P N1 k).th) - (Readout.stageSetup (protocolData W.CS P N1 k) 0).tin)) =
+      Real.exp ((P.sigma0 * Real.sin P.sStar) *
+        (((Readout.stageSetup (protocolData W.CS P N1 k) 0).ta (protocolData W.CS P N1 k).pr
+          (protocolData W.CS P N1 k).th) - (Readout.stageSetup (protocolData W.CS P N1 k) 0).tin)) *
+        Real.exp 1 := by
+    rw [← Real.exp_add]
+    congr 1
+    rw [ht1ta]
+    field_simp
+    ring
+  have hblend :
+      -((Readout.stageSetup (protocolData W.CS P N1 k) 0).family (protocolData W.CS P N1 k).pr
+        (protocolData W.CS P N1 k).th
+        ((Readout.stageSetup (protocolData W.CS P N1 k) 0).lam (protocolData W.CS P N1 k).pr
+          (protocolData W.CS P N1 k).th)
+        ((Readout.stageSetup (protocolData W.CS P N1 k) 0).t1 (protocolData W.CS P N1 k).pr
+          (protocolData W.CS P N1 k).th)).Theta 0 =
+      Real.exp 1 * -((Readout.stageSetup (protocolData W.CS P N1 k) 0).traj
+        (protocolData W.CS P N1 k).pr (protocolData W.CS P N1 k).th
+        ((Readout.stageSetup (protocolData W.CS P N1 k) 0).ta (protocolData W.CS P N1 k).pr
+          (protocolData W.CS P N1 k).th)).Theta 0 := by
+    rw [hΘ1, hΘa, hexp]
+    ring
+  have hPa : -((Readout.stageSetup (protocolData W.CS P N1 k) 0).traj (protocolData W.CS P N1 k).pr
+      (protocolData W.CS P N1 k).th
+      ((Readout.stageSetup (protocolData W.CS P N1 k) 0).ta (protocolData W.CS P N1 k).pr
+        (protocolData W.CS P N1 k).th)).Theta 0 = N1 ^ (beta - 1) := by
+    have h := traj_hit hC
+    rw [(inp0_seed_target W P N1 k).2.1] at h
+    exact h
+  exact ⟨hPa, hblend⟩
+
 /-- The log gain of `Pamp` over the first steer lies in `[1 + log 2, 2 + 1/Lambda1]`. -/
 theorem landing_gain_of_conclusions (W : StageWindows) (hW : W.Valid) (P : DesignParams)
     (hP : P.Admissible) (hComp : P.Compatible W) (N1 : ℝ) (hN1 : 1 ≤ N1) (k : ℕ → ℕ)
@@ -574,44 +677,7 @@ theorem landing_gain_of_conclusions (W : StageWindows) (hW : W.Valid) (P : Desig
         (protocolData W.CS P N1 k).th) + 1 / (P.sigma0 * Real.sin P.sStar)) =
       1 / P.Lambda1 / (P.sigma0 * Real.sin P.sStar) := by
     rw [htbeq]; ring
-  have hxle :
-      (((Readout.stageSetup (protocolData W.CS P N1 k) 0).P.A0 * Real.sin P.sStar /
-        (Readout.stageSetup (protocolData W.CS P N1 k) 0).P.Nlay 0) *
-      ((Readout.stageSetup (protocolData W.CS P N1 k) 0).family (protocolData W.CS P N1 k).pr
-        (protocolData W.CS P N1 k).th
-        ((Readout.stageSetup (protocolData W.CS P N1 k) 0).lam (protocolData W.CS P N1 k).pr
-          (protocolData W.CS P N1 k).th)
-        (((Readout.stageSetup (protocolData W.CS P N1 k) 0).t1 (protocolData W.CS P N1 k).pr
-          (protocolData W.CS P N1 k).th) + 1 / (P.sigma0 * Real.sin P.sStar))).Omega 0 /
-      ((Readout.stageSetup (protocolData W.CS P N1 k) 0).family (protocolData W.CS P N1 k).pr
-        (protocolData W.CS P N1 k).th
-        ((Readout.stageSetup (protocolData W.CS P N1 k) 0).lam (protocolData W.CS P N1 k).pr
-          (protocolData W.CS P N1 k).th)
-        (((Readout.stageSetup (protocolData W.CS P N1 k) 0).t1 (protocolData W.CS P N1 k).pr
-          (protocolData W.CS P N1 k).th) + 1 / (P.sigma0 * Real.sin P.sStar))).Theta 0) *
-      (((Readout.stageSetup (protocolData W.CS P N1 k) 0).tb (protocolData W.CS P N1 k).pr
-        (protocolData W.CS P N1 k).th) -
-      (((Readout.stageSetup (protocolData W.CS P N1 k) 0).t1 (protocolData W.CS P N1 k).pr
-        (protocolData W.CS P N1 k).th) + 1 / (P.sigma0 * Real.sin P.sStar))) ≤ 1 / P.Lambda1 := by
-    rw [hδlen]
-    calc (((Readout.stageSetup (protocolData W.CS P N1 k) 0).P.A0 * Real.sin P.sStar /
-          (Readout.stageSetup (protocolData W.CS P N1 k) 0).P.Nlay 0) *
-          ((Readout.stageSetup (protocolData W.CS P N1 k) 0).family (protocolData W.CS P N1 k).pr
-            (protocolData W.CS P N1 k).th
-            ((Readout.stageSetup (protocolData W.CS P N1 k) 0).lam (protocolData W.CS P N1 k).pr
-              (protocolData W.CS P N1 k).th)
-            (((Readout.stageSetup (protocolData W.CS P N1 k) 0).t1 (protocolData W.CS P N1 k).pr
-              (protocolData W.CS P N1 k).th) + 1 / (P.sigma0 * Real.sin P.sStar))).Omega 0 /
-          ((Readout.stageSetup (protocolData W.CS P N1 k) 0).family (protocolData W.CS P N1 k).pr
-            (protocolData W.CS P N1 k).th
-            ((Readout.stageSetup (protocolData W.CS P N1 k) 0).lam (protocolData W.CS P N1 k).pr
-              (protocolData W.CS P N1 k).th)
-            (((Readout.stageSetup (protocolData W.CS P N1 k) 0).t1 (protocolData W.CS P N1 k).pr
-              (protocolData W.CS P N1 k).th) + 1 / (P.sigma0 * Real.sin P.sStar))).Theta 0) *
-          (1 / P.Lambda1 / (P.sigma0 * Real.sin P.sStar)) ≤
-          (P.sigma0 * Real.sin P.sStar) * (1 / P.Lambda1 / (P.sigma0 * Real.sin P.sStar)) :=
-          mul_le_mul_of_nonneg_right hwhi (by positivity)
-      _ = 1 / P.Lambda1 := by field_simp
+  have hxle := mul_len_le (mul_pos hσ0 hsin) hΛ hwhi hδlen
   have hP1 :
       0 < -((Readout.stageSetup (protocolData W.CS P N1 k) 0).family (protocolData W.CS P N1 k).pr
         (protocolData W.CS P N1 k).th
@@ -647,78 +713,7 @@ theorem landing_gain_of_conclusions (W : StageWindows) (hW : W.Valid) (P : Desig
   obtain ⟨hglo, -, hghi⟩ := Stage1Landing.gain_at_root _ _ _ (1 / P.Lambda1) (Real.log 2) 1 hP1 hPd
     (by rw [neg_div_neg_eq]; exact hlog2) (by rw [neg_div_neg_eq]; exact hlog1) hmono hup'
     (by positivity)
-  have hta_mem : ((Readout.stageSetup (protocolData W.CS P N1 k) 0).ta (protocolData W.CS P N1 k).pr
-      (protocolData W.CS P N1 k).th) ∈
-      Icc (Readout.stageSetup (protocolData W.CS P N1 k) 0).tin
-      (Readout.stageSetup (protocolData W.CS P N1 k) 0).thor := concl_ta_mem_Icc hC
-  have hΘa : ((Readout.stageSetup (protocolData W.CS P N1 k) 0).traj (protocolData W.CS P N1 k).pr
-      (protocolData W.CS P N1 k).th
-      ((Readout.stageSetup (protocolData W.CS P N1 k) 0).ta (protocolData W.CS P N1 k).pr
-        (protocolData W.CS P N1 k).th)).Theta 0 =
-      -(N1 ^ (-((k 1 : ℝ) + seedSlack))) *
-        Real.exp ((P.sigma0 * Real.sin P.sStar) *
-          (((Readout.stageSetup (protocolData W.CS P N1 k) 0).ta (protocolData W.CS P N1 k).pr
-            (protocolData W.CS P N1 k).th) -
-        (Readout.stageSetup (protocolData W.CS P N1 k) 0).tin)) := by
-    rw [traj_ta hC, virtualGrowth0_eq W P hP N1 hN1 k D hC _ hta_mem,
-        Stage1GrowthSet.Theta_arcState]
-  have hΘ1 : ((Readout.stageSetup (protocolData W.CS P N1 k) 0).family (protocolData W.CS P N1 k).pr
-      (protocolData W.CS P N1 k).th
-      ((Readout.stageSetup (protocolData W.CS P N1 k) 0).lam (protocolData W.CS P N1 k).pr
-        (protocolData W.CS P N1 k).th)
-      ((Readout.stageSetup (protocolData W.CS P N1 k) 0).t1 (protocolData W.CS P N1 k).pr
-        (protocolData W.CS P N1 k).th)).Theta 0 =
-      -(N1 ^ (-((k 1 : ℝ) + seedSlack))) *
-        Real.exp ((P.sigma0 * Real.sin P.sStar) *
-          (((Readout.stageSetup (protocolData W.CS P N1 k) 0).t1 (protocolData W.CS P N1 k).pr
-            (protocolData W.CS P N1 k).th) -
-        (Readout.stageSetup (protocolData W.CS P N1 k) 0).tin)) := by
-    rw [family0_t1_eq W P hP N1 hN1 k D hC _ hl, Stage1GrowthSet.Theta_arcState]
-  have ht1ta : ((Readout.stageSetup (protocolData W.CS P N1 k) 0).t1 (protocolData W.CS P N1 k).pr
-      (protocolData W.CS P N1 k).th) =
-      ((Readout.stageSetup (protocolData W.CS P N1 k) 0).ta (protocolData W.CS P N1 k).pr
-        (protocolData W.CS P N1 k).th) + 1 / (P.sigma0 * Real.sin P.sStar) := by
-    rw [show ((Readout.stageSetup (protocolData W.CS P N1 k) 0).t1 (protocolData W.CS P N1 k).pr
-        (protocolData W.CS P N1 k).th) =
-        ((Readout.stageSetup (protocolData W.CS P N1 k) 0).ta (protocolData W.CS P N1 k).pr
-          (protocolData W.CS P N1 k).th) +
-        (Readout.stageSetup (protocolData W.CS P N1 k) 0).inp.blendLen /
-        (Readout.stageSetup (protocolData W.CS P N1 k) 0).inp.Gam from rfl,
-      show (Readout.stageSetup (protocolData W.CS P N1 k) 0).inp.blendLen = 1 from rfl,
-        show (Readout.stageSetup (protocolData W.CS P N1 k) 0).inp.Gam = _ from inp0_Gam W P N1 k]
-  have hexp :
-      Real.exp ((P.sigma0 * Real.sin P.sStar) *
-        (((Readout.stageSetup (protocolData W.CS P N1 k) 0).t1 (protocolData W.CS P N1 k).pr
-          (protocolData W.CS P N1 k).th) - (Readout.stageSetup (protocolData W.CS P N1 k) 0).tin)) =
-      Real.exp ((P.sigma0 * Real.sin P.sStar) *
-        (((Readout.stageSetup (protocolData W.CS P N1 k) 0).ta (protocolData W.CS P N1 k).pr
-          (protocolData W.CS P N1 k).th) - (Readout.stageSetup (protocolData W.CS P N1 k) 0).tin)) *
-        Real.exp 1 := by
-    rw [← Real.exp_add]
-    congr 1
-    rw [ht1ta]
-    field_simp
-    ring
-  have hblend :
-      -((Readout.stageSetup (protocolData W.CS P N1 k) 0).family (protocolData W.CS P N1 k).pr
-        (protocolData W.CS P N1 k).th
-        ((Readout.stageSetup (protocolData W.CS P N1 k) 0).lam (protocolData W.CS P N1 k).pr
-          (protocolData W.CS P N1 k).th)
-        ((Readout.stageSetup (protocolData W.CS P N1 k) 0).t1 (protocolData W.CS P N1 k).pr
-          (protocolData W.CS P N1 k).th)).Theta 0 =
-      Real.exp 1 * -((Readout.stageSetup (protocolData W.CS P N1 k) 0).traj
-        (protocolData W.CS P N1 k).pr (protocolData W.CS P N1 k).th
-        ((Readout.stageSetup (protocolData W.CS P N1 k) 0).ta (protocolData W.CS P N1 k).pr
-          (protocolData W.CS P N1 k).th)).Theta 0 := by
-    rw [hΘ1, hΘa, hexp]
-    ring
-  have hPa : -((Readout.stageSetup (protocolData W.CS P N1 k) 0).traj (protocolData W.CS P N1 k).pr
-      (protocolData W.CS P N1 k).th
-      ((Readout.stageSetup (protocolData W.CS P N1 k) 0).ta (protocolData W.CS P N1 k).pr
-        (protocolData W.CS P N1 k).th)).Theta 0 = N1 ^ (beta - 1) := by
-    have h := traj_hit hC
-    rw [(inp0_seed_target W P N1 k).2.1] at h
-    exact h
+  obtain ⟨hPa, hblend⟩ := landing_gain_blend W P hP N1 hN1 k D hC
   have htraj := hC.traj_eq
   refine ⟨hPa, ?_, ?_⟩
   · rw [htraj]; linarith [hmono]

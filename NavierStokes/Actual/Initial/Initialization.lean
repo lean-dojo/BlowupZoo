@@ -809,7 +809,7 @@ private theorem linearGood_uniform (B N0 : ℕ) :
     (fun _ _ _ ↦ ErrorHarmonics.conjugatePair_symmetric 1 _)
     (fun i j _ ↦ good_coefficients_uniform B N0 i j) ?_
   · intro i j hj
-    simpa only [zeroBlock, Pi.zero_apply, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply,
+    simpa only [zeroBlock, Pi.zero_apply, AddMonoidAlgebra.coeff_zero, _root_.zero_apply,
       zero_add] using hh i j hj
   · intro l n x hx theta i
     change CorrectionStep.linearBlockField _ (primaryBlock l) (primaryBlock l) n (x,theta) i +

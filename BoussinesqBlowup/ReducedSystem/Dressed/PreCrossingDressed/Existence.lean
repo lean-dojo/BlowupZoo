@@ -661,76 +661,17 @@ theorem flat_preCrossingRun_exists_dressed_env_aux {ψ₀ c₀ Θ₀ w T : ℝ} 
       ((1 + d.ε₁ t) * (sin (ψ₀ * flatStep t) / ψ₀)) t := fun t ht ↦
     ((hasDerivAt_pi.1 (hgd t ht)) 1).congr_deriv
       (flat_preCrossingRun_exists_field_aux ψ₀ d t (g t)).2.1
-  have hΦ0 : (g 0).Φ = 0 := by rw [hg0]; simp [rsInit, St.Φ]
-  have hC0 : (g 0).C = ψ₀ * c₀ := by rw [hg0]; simp [rsInit, St.C]
-  have h0I : (0 : ℝ) ∈ Icc (0 : ℝ) T := left_mem_Icc.mpr (by linarith)
   have hε₁ : ∀ s, -0.0015 ≤ d.ε₁ s ∧ d.ε₁ s ≤ 0.0015 := fun s ↦ abs_le.mp (heps s).1
-  have hη' : ∀ s, -0.002 ≤ d.ηadd s ∧ d.ηadd s ≤ 0.002 := fun s ↦ abs_le.mp (hη s)
   have hsH : ∀ t, 0 ≤ sin (ψ₀ * flatStep t) / ψ₀ ∧ sin (ψ₀ * flatStep t) / ψ₀ ≤ flatStep t ∧
       flatStep t ≤ 1 := fun t ↦
     ⟨flat_preCrossingRun_exists_sinH_nonneg_aux hψ (by linarith) t,
       (le_abs_self _).trans (flat_preCrossingRun_exists_sinH_aux hψ t).1,
       (flat_preCrossingRun_exists_sinH_aux hψ t).2.2⟩
-  have hΦ'0 : ∀ t, 0 ≤ (1 + d.ε₁ t) * (sin (ψ₀ * flatStep t) / ψ₀) := fun t ↦
-    mul_nonneg (by linarith [(hε₁ t).1]) (hsH t).1
   have hΦ'1 : ∀ t, (1 + d.ε₁ t) * (sin (ψ₀ * flatStep t) / ψ₀) ≤ 1.0015 * flatStep t := fun t ↦
     mul_le_mul (by linarith [(hε₁ t).2]) (hsH t).2.1 (hsH t).1 (by norm_num)
-  have hΦm : MonotoneOn (fun s ↦ (g s).Φ) (Icc 0 T) :=
-    monotoneOn_of_hasDerivAt_nonneg hΦc hΦd (fun s _ ↦ hΦ'0 s)
-  have hΦnn : ∀ t ∈ Icc (0 : ℝ) T, 0 ≤ (g t).Φ := fun t ht ↦ by
-    have := hΦm h0I ht ht.1; simp only [hΦ0] at this; exact this
-  have hm1 : MonotoneOn (fun s ↦ 1.0015 * s - (g s).Φ) (Icc 0 T) :=
-    monotoneOn_of_hasDerivAt_nonneg ((continuousOn_const.mul continuousOn_id).sub hΦc)
-      (fun s hs ↦ ((hasDerivAt_id s).const_mul (1.0015 : ℝ)).sub (hΦd s hs))
-      (fun s _ ↦ by have := hΦ'1 s; have := (hsH s).2.2; simp only [mul_one]; nlinarith)
-  have hΦub : ∀ t ∈ Icc (0 : ℝ) T, (g t).Φ ≤ 1.0015 * t := fun t ht ↦ by
-    have := hm1 h0I ht ht.1; simp only [mul_zero, hΦ0, sub_zero] at this; linarith
-  have hCup : ∀ t ∈ Icc (0 : ℝ) T, (g t).C - (ψ₀ * c₀ + 1.0015 * t ^ 2 / 2 + 0.01 * t) ≤ 0 := by
-    refine Kit.scalar_comparison_barrier_aux
-      (P' := fun s ↦ ((g s).Φ + (d.Λ s * (g s).C + d.ηadd s)) - (1.0015 * (2 * s) / 2 + 0.01))
-      one_pos (hCc.sub (by fun_prop)) ?_ ?_
-    · simp [hC0]
-    · intro t ht hP hP1
-      refine ⟨(hCd t ht).sub ?_, ?_⟩
-      · have h := ((hasDerivAt_const t (ψ₀ * c₀)).add
-          ((((hasDerivAt_id t).pow 2).const_mul (1.0015 : ℝ)).div_const 2)).add
-          ((hasDerivAt_id t).const_mul (0.01 : ℝ))
-        refine h.congr_deriv ?_
-        norm_num [id]
-      · have htI : t ∈ Icc (0 : ℝ) T := ⟨ht.1.le, ht.2.le⟩
-        have hΦt := hΦub t htI
-        have hCabs : |(g t).C| ≤ 10 := by
-          rw [abs_le]; constructor <;> nlinarith [ht.1, ht.2, hc₀.1, hc₀.2, hT4]
-        have : |d.Λ t * (g t).C| ≤ 0.00032 * 10 := by
-          rw [abs_mul]; exact mul_le_mul (hΛ t) hCabs (abs_nonneg _) (by norm_num)
-        have := (abs_le.mp this).2
-        have := (hη' t).2
-        change ((g t).Φ + (d.Λ t * (g t).C + d.ηadd t)) - (1.0015 * (2 * t) / 2 + 0.01) ≤ 0
-        linarith
-  have hClo : ∀ t ∈ Icc (0 : ℝ) T, (ψ₀ * c₀ - 0.01 * t) - (g t).C ≤ 0 := by
-    refine Kit.scalar_comparison_barrier_aux
-      (P' := fun s ↦ (-0.01) - ((g s).Φ + (d.Λ s * (g s).C + d.ηadd s)))
-      one_pos
-        ((by fun_prop : ContinuousOn (fun s : ℝ ↦ ψ₀ * c₀ - 0.01 * s) (Icc 0 T)).sub hCc) ?_ ?_
-    · simp [hC0]
-    · intro t ht hP hP1
-      refine ⟨?_, ?_⟩
-      · have h := ((hasDerivAt_id t).const_mul (0.01 : ℝ)).const_sub (ψ₀ * c₀)
-        exact (h.congr_deriv (by simp)).sub (hCd t ht)
-      · have htI : t ∈ Icc (0 : ℝ) T := ⟨ht.1.le, ht.2.le⟩
-        have hΦt := hΦnn t htI
-        have hCabs : |(g t).C| ≤ 10 := by
-          rw [abs_le]
-          constructor <;> linarith only [hP, hP1, hc₀.1, hc₀.2, ht.1, ht.2, hT4]
-        have : |d.Λ t * (g t).C| ≤ 0.00032 * 10 := by
-          rw [abs_mul]; exact mul_le_mul (hΛ t) hCabs (abs_nonneg _) (by norm_num)
-        have := (abs_le.mp this).1
-        have := (hη' t).1
-        change (-0.01) - ((g t).Φ + (d.Λ t * (g t).C + d.ηadd t)) ≤ 0
-        linarith
-  have henv : ∀ t ∈ Icc (0 : ℝ) T, 0 ≤ (g t).Φ ∧ (g t).Φ ≤ 1.0015 * t ∧
-      ψ₀ * c₀ - 0.01 * t ≤ (g t).C ∧ (g t).C ≤ ψ₀ * c₀ + 1.0015 * t ^ 2 / 2 + 0.01 * t := fun t ht ↦
-    ⟨hΦnn t ht, hΦub t ht, by linarith [hClo t ht], by linarith [hCup t ht]⟩
+  obtain ⟨hΦm, hΦ0, hC0, henv⟩ := flat_preCrossingRun_exists_dressed_core_aux hψ hψ' hc₀ heps hΛ
+    hη (by linarith) hT4 hg0 hgc hgd
+  have hΦnn : ∀ t ∈ Icc (0 : ℝ) T, 0 ≤ (g t).Φ := fun t ht ↦ (henv t ht).1
   have hC10 : ∀ t ∈ Icc (0 : ℝ) T, |(g t).C| ≤ 10 := by
     intro t ht
     obtain ⟨-, -, h1, h2⟩ := henv t ht

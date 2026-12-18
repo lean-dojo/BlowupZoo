@@ -101,6 +101,73 @@ private theorem holderWeight_far_bounds (i : Fin 3) {x : ℝ^2} (hx : 1 ≤ ‖x
   have h4 : ‖x‖ ^ (-(5 / 6) : ℝ) ≤ 1 := Real.rpow_le_one_of_one_le_of_nonpos hx (by norm_num)
   refine ⟨by linarith, rpow_le_holderWeight_zero x, hd, by linarith⟩
 
+/-- Unweighting the two-point bound (6.62a): for points `a`, `b` of the quadrant with `|b| ≥ 2`
+and `|a - b| < 1`, `|E(a) - E(b)| ≤ 35 A |a|^{1/6} |a - b|^{1/2}`, since `ψ₁` is bounded below by
+`|a|^{-1/6}/5` and Lipschitz with constant `6` on the segment. -/
+private theorem abs_sub_le_of_holderWeight_bound {E : ℝ^2 → ℝ} {A : ℝ} (hA : 0 ≤ A)
+    (hE : ∀ x ∈ quadrant, 1 ≤ ‖x‖ → |E x| ≤ A)
+    (hEh : ∀ x ∈ quadrant, ∀ z ∈ quadrant, 1 ≤ ‖x‖ → 1 ≤ ‖z‖ →
+      |holderWeight 0 x * E x - holderWeight 0 z * E z| ≤ A * ‖x - z‖ ^ (1 / 2 : ℝ))
+    {a b : ℝ^2} (ha : a ∈ quadrant) (hb : b ∈ quadrant) (hb2 : 2 ≤ ‖b‖) (hab : ‖a - b‖ < 1) :
+    |E a - E b| ≤ 35 * A * ‖a‖ ^ (1 / 6 : ℝ) * ‖a - b‖ ^ (1 / 2 : ℝ) := by
+  have hb1 : 1 ≤ ‖b‖ := by linarith
+  have hba : ‖b‖ ≤ ‖a‖ + ‖a - b‖ := by
+    have := norm_sub_norm_le b a; rw [norm_sub_rev] at this; linarith
+  have ha1 : 1 ≤ ‖a‖ := by linarith
+  -- the variation of `ψ₁` on the segment
+  have hseg : ∀ w ∈ segment ℝ b a, 1 ≤ ‖w‖ := by
+    intro w hw
+    obtain ⟨s', t', hs', ht', hst, rfl⟩ := hw
+    have e : s' • b + t' • a - b = t' • (a - b) := by
+      rw [show s' = 1 - t' by linarith, sub_smul, one_smul, smul_sub]; abel
+    have hn : ‖s' • b + t' • a - b‖ ≤ ‖a - b‖ := by
+      rw [e, norm_smul, Real.norm_eq_abs, abs_of_nonneg ht']
+      exact mul_le_of_le_one_left (norm_nonneg _) (by linarith)
+    have := norm_sub_norm_le b (s' • b + t' • a)
+    rw [norm_sub_rev] at this
+    linarith
+  have hmv := (convex_segment b a).norm_image_sub_le_of_norm_fderiv_le
+    (fun w hw ↦ (holderWeight_far_bounds 0 (hseg w hw)).2.2.1)
+    (fun w hw ↦ (holderWeight_far_bounds 0 (hseg w hw)).2.2.2)
+    (left_mem_segment ℝ b a) (right_mem_segment ℝ b a)
+  rw [Real.norm_eq_abs] at hmv
+  have hsq : ‖a - b‖ ≤ ‖a - b‖ ^ (1 / 2 : ℝ) := by
+    have h0 : 0 ≤ ‖a - b‖ := norm_nonneg _
+    calc ‖a - b‖ = ‖a - b‖ ^ (1 : ℝ) := (Real.rpow_one _).symm
+      _ ≤ ‖a - b‖ ^ (1 / 2 : ℝ) :=
+          Real.rpow_le_rpow_of_exponent_ge' h0 hab.le (by norm_num) (by norm_num)
+  have hψd : |holderWeight 0 a - holderWeight 0 b| ≤ 6 * ‖a - b‖ ^ (1 / 2 : ℝ) := by
+    calc |holderWeight 0 a - holderWeight 0 b| ≤ 6 * ‖a - b‖ := hmv
+      _ ≤ 6 * ‖a - b‖ ^ (1 / 2 : ℝ) := by gcongr
+  -- the unweighted increment of `E`
+  have hψ0a : ‖a‖ ^ (-(1 / 6) : ℝ) / 5 ≤ holderWeight 0 a := (holderWeight_far_bounds 0 ha1).2.1
+  have hra : 0 < ‖a‖ := by linarith
+  have hψpos : 0 < holderWeight 0 a := lt_of_lt_of_le (by positivity) hψ0a
+  have hEb := hE b hb hb1
+  have hinc : holderWeight 0 a * |E a - E b| ≤ 7 * A * ‖a - b‖ ^ (1 / 2 : ℝ) := by
+    have e : holderWeight 0 a * (E a - E b) =
+        (holderWeight 0 a * E a - holderWeight 0 b * E b) +
+          E b * (holderWeight 0 b - holderWeight 0 a) := by ring
+    have h1 := hEh a ha b hb ha1 hb1
+    have h2 : |E b * (holderWeight 0 b - holderWeight 0 a)| ≤
+        A * (6 * ‖a - b‖ ^ (1 / 2 : ℝ)) := by
+      rw [abs_mul, abs_sub_comm]; exact mul_le_mul hEb hψd (abs_nonneg _) hA
+    calc holderWeight 0 a * |E a - E b| = |holderWeight 0 a * (E a - E b)| := by
+          rw [abs_mul, abs_of_pos hψpos]
+      _ ≤ A * ‖a - b‖ ^ (1 / 2 : ℝ) + A * (6 * ‖a - b‖ ^ (1 / 2 : ℝ)) := by
+          rw [e]; exact (abs_add_le _ _).trans (add_le_add h1 h2)
+      _ = 7 * A * ‖a - b‖ ^ (1 / 2 : ℝ) := by ring
+  have hinv : (holderWeight 0 a)⁻¹ ≤ 5 * ‖a‖ ^ (1 / 6 : ℝ) := by
+    rw [inv_le_comm₀ hψpos (by positivity)]
+    calc (5 * ‖a‖ ^ (1 / 6 : ℝ))⁻¹ = ‖a‖ ^ (-(1 / 6) : ℝ) / 5 := by
+          rw [Real.rpow_neg hra.le]; field_simp
+      _ ≤ holderWeight 0 a := hψ0a
+  calc |E a - E b| = (holderWeight 0 a)⁻¹ * (holderWeight 0 a * |E a - E b|) := by
+        field_simp
+    _ ≤ (5 * ‖a‖ ^ (1 / 6 : ℝ)) * (7 * A * ‖a - b‖ ^ (1 / 2 : ℝ)) :=
+        mul_le_mul hinv hinc (by positivity) (by positivity)
+    _ = 35 * A * ‖a‖ ^ (1 / 6 : ℝ) * ‖a - b‖ ^ (1 / 2 : ℝ) := by ring
+
 /-- **A corrected Hessian times a tail derivative in `Xᵢ`**: for `ν ≥ 2`, a factor `E` with
 `|E| ≤ A` and the weighted two-point bound `|ψ₁E(x) - ψ₁E(z)| ≤ A |x - z|^{1/2}` on the quadrant
 away from `|x| < 1` (the form (6.62a) of a corrected Hessian), times a factor `g` with the point
@@ -196,62 +263,9 @@ theorem isComponentBounded_hessian_mul_tail {ν : ℝ} (hν : 2 ≤ ν) (i : Fin
       have := norm_sub_norm_le a b; linarith
     have ha1 : 1 ≤ ‖a‖ := by linarith
     have hs : 0 ≤ ‖a - b‖ ^ (1 / 2 : ℝ) := by positivity
-    -- the variation of `ψ₁` on the segment
-    have hseg : ∀ w ∈ segment ℝ b a, 1 ≤ ‖w‖ := by
-      intro w hw
-      obtain ⟨s', t', hs', ht', hst, rfl⟩ := hw
-      have e : s' • b + t' • a - b = t' • (a - b) := by
-        rw [show s' = 1 - t' by linarith, sub_smul, one_smul, smul_sub]; abel
-      have hn : ‖s' • b + t' • a - b‖ ≤ ‖a - b‖ := by
-        rw [e, norm_smul, Real.norm_eq_abs, abs_of_nonneg ht']
-        exact mul_le_of_le_one_left (norm_nonneg _) (by linarith)
-      have := norm_sub_norm_le b (s' • b + t' • a)
-      rw [norm_sub_rev] at this
-      linarith
-    have hmv := (convex_segment b a).norm_image_sub_le_of_norm_fderiv_le
-      (fun w hw ↦ (holderWeight_far_bounds 0 (hseg w hw)).2.2.1)
-      (fun w hw ↦ (holderWeight_far_bounds 0 (hseg w hw)).2.2.2)
-      (left_mem_segment ℝ b a) (right_mem_segment ℝ b a)
-    rw [Real.norm_eq_abs] at hmv
-    have hsq : ‖a - b‖ ≤ ‖a - b‖ ^ (1 / 2 : ℝ) := by
-      have h0 : 0 ≤ ‖a - b‖ := norm_nonneg _
-      calc ‖a - b‖ = ‖a - b‖ ^ (1 : ℝ) := (Real.rpow_one _).symm
-        _ ≤ ‖a - b‖ ^ (1 / 2 : ℝ) :=
-            Real.rpow_le_rpow_of_exponent_ge' h0 hab.le (by norm_num) (by norm_num)
-    have hψd : |holderWeight 0 a - holderWeight 0 b| ≤ 6 * ‖a - b‖ ^ (1 / 2 : ℝ) := by
-      calc |holderWeight 0 a - holderWeight 0 b| ≤ 6 * ‖a - b‖ := hmv
-        _ ≤ 6 * ‖a - b‖ ^ (1 / 2 : ℝ) := by gcongr
-    -- the unweighted increment of `E`
-    obtain ⟨-, hψa, -, -⟩ := holderWeight_far_bounds i ha1
-    have hψ0a : ‖a‖ ^ (-(1 / 6) : ℝ) / 5 ≤ holderWeight 0 a := (holderWeight_far_bounds 0 ha1).2.1
     have hra : 0 < ‖a‖ := by linarith
-    have hψpos : 0 < holderWeight 0 a := lt_of_lt_of_le (by positivity) hψ0a
-    have hEb := hE b hb hb1
     have hEa := hE a ha ha1
-    have hinc : holderWeight 0 a * |E a - E b| ≤ 7 * A * ‖a - b‖ ^ (1 / 2 : ℝ) := by
-      have e : holderWeight 0 a * (E a - E b) =
-          (holderWeight 0 a * E a - holderWeight 0 b * E b) +
-            E b * (holderWeight 0 b - holderWeight 0 a) := by ring
-      have h1 := hEh a ha b hb ha1 hb1
-      have h2 : |E b * (holderWeight 0 b - holderWeight 0 a)| ≤
-          A * (6 * ‖a - b‖ ^ (1 / 2 : ℝ)) := by
-        rw [abs_mul, abs_sub_comm]; exact mul_le_mul hEb hψd (abs_nonneg _) hA
-      calc holderWeight 0 a * |E a - E b| = |holderWeight 0 a * (E a - E b)| := by
-            rw [abs_mul, abs_of_pos hψpos]
-        _ ≤ A * ‖a - b‖ ^ (1 / 2 : ℝ) + A * (6 * ‖a - b‖ ^ (1 / 2 : ℝ)) := by
-            rw [e]; exact (abs_add_le _ _).trans (add_le_add h1 h2)
-        _ = 7 * A * ‖a - b‖ ^ (1 / 2 : ℝ) := by ring
-    have hinv : (holderWeight 0 a)⁻¹ ≤ 5 * ‖a‖ ^ (1 / 6 : ℝ) := by
-      rw [inv_le_comm₀ hψpos (by positivity)]
-      calc (5 * ‖a‖ ^ (1 / 6 : ℝ))⁻¹ = ‖a‖ ^ (-(1 / 6) : ℝ) / 5 := by
-            rw [Real.rpow_neg hra.le]; field_simp
-        _ ≤ holderWeight 0 a := hψ0a
-    have hEab : |E a - E b| ≤ 35 * A * ‖a‖ ^ (1 / 6 : ℝ) * ‖a - b‖ ^ (1 / 2 : ℝ) := by
-      calc |E a - E b| = (holderWeight 0 a)⁻¹ * (holderWeight 0 a * |E a - E b|) := by
-            field_simp
-        _ ≤ (5 * ‖a‖ ^ (1 / 6 : ℝ)) * (7 * A * ‖a - b‖ ^ (1 / 2 : ℝ)) :=
-            mul_le_mul hinv hinc (by positivity) (by positivity)
-        _ = 35 * A * ‖a‖ ^ (1 / 6 : ℝ) * ‖a - b‖ ^ (1 / 2 : ℝ) := by ring
+    have hEab := abs_sub_le_of_holderWeight_bound hA hE hEh ha hb (by linarith) hab
     have ha6 : ‖a‖ ^ (1 / 6 : ℝ) ≤ 2 * ‖b‖ ^ (1 / 6 : ℝ) := by
       have h2b : ‖a‖ ≤ 2 * ‖b‖ := by linarith
       calc ‖a‖ ^ (1 / 6 : ℝ) ≤ (2 * ‖b‖) ^ (1 / 6 : ℝ) :=

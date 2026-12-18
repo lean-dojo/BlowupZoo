@@ -118,7 +118,7 @@ theorem atSecond_pderiv_zero (c : ℂ) (Q : MvPolynomial (Fin 2) ℂ) :
   | C a => simp
   | add p q hp hq => simp only [map_add, hp, hq]
   | mul_X p i hp =>
-    rcases Fin.exists_fin_two.mp ⟨i, rfl⟩ with rfl | rfl <;> simp [hp, MvPolynomial.pderiv_X]
+    rcases Fin.exists_fin_two.mp ⟨i, rfl⟩ with rfl | rfl <;> simp [hp, MvPolynomial.pderiv_X, MvPolynomial.bind₁_X_right]
 
 theorem atFirst_pderiv_one (c : ℂ) (Q : MvPolynomial (Fin 2) ℂ) :
     atFirst c (MvPolynomial.pderiv 1 Q) = MvPolynomial.pderiv 1 (atFirst c Q) := by
@@ -127,7 +127,7 @@ theorem atFirst_pderiv_one (c : ℂ) (Q : MvPolynomial (Fin 2) ℂ) :
   | C a => simp
   | add p q hp hq => simp only [map_add, hp, hq]
   | mul_X p i hp =>
-    rcases Fin.exists_fin_two.mp ⟨i, rfl⟩ with rfl | rfl <;> simp [hp, MvPolynomial.pderiv_X]
+    rcases Fin.exists_fin_two.mp ⟨i, rfl⟩ with rfl | rfl <;> simp [hp, MvPolynomial.pderiv_X, MvPolynomial.bind₁_X_right]
 
 theorem eval_atFirst (c y : ℂ) (R : MvPolynomial (Fin 2) ℂ) :
     MvPolynomial.eval ![c, y] (atFirst c R) = MvPolynomial.eval ![c, y] R := by
@@ -135,7 +135,7 @@ theorem eval_atFirst (c y : ℂ) (R : MvPolynomial (Fin 2) ℂ) :
   induction R using MvPolynomial.induction_on with
   | C a => simp
   | add p q hp hq => simp only [map_add, hp, hq]
-  | mul_X p i hp => rcases Fin.exists_fin_two.mp ⟨i, rfl⟩ with rfl | rfl <;> simp [hp]
+  | mul_X p i hp => rcases Fin.exists_fin_two.mp ⟨i, rfl⟩ with rfl | rfl <;> simp [hp, MvPolynomial.bind₁_X_right]
 
 theorem eval_atSecond (c y : ℂ) (R : MvPolynomial (Fin 2) ℂ) :
     MvPolynomial.eval ![y, c] (atSecond c R) = MvPolynomial.eval ![y, c] R := by
@@ -143,7 +143,7 @@ theorem eval_atSecond (c y : ℂ) (R : MvPolynomial (Fin 2) ℂ) :
   induction R using MvPolynomial.induction_on with
   | C a => simp
   | add p q hp hq => simp only [map_add, hp, hq]
-  | mul_X p i hp => rcases Fin.exists_fin_two.mp ⟨i, rfl⟩ with rfl | rfl <;> simp [hp]
+  | mul_X p i hp => rcases Fin.exists_fin_two.mp ⟨i, rfl⟩ with rfl | rfl <;> simp [hp, MvPolynomial.bind₁_X_right]
 
 theorem cellIndex_lt_count (l : List ℝ) (hl : 2 ≤ l.length) (u : ℝ) : cellIndex l u < cellCount l := by
   have h : cellIndex l u ≤ ((l.drop 1).dropLast).length := List.length_filter_le _ _

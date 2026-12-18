@@ -365,7 +365,7 @@ theorem row_O4_s_asm_4_aux_p6Op (L : R2 →L[ℝ] ℝ) : ‖L‖ ≤ ‖L (e 0)�
 /-- Derivatives on the ball of radius 2 of a Taylor polynomial whose coefficients are at most `A`,
 and of its partial derivatives, are at most an explicit constant in `M` times `A`. -/
 private theorem row_O4_s_pot_1_aux_poly (M : ℕ) (f : R2 → ℝ) (A : ℝ) (hA : 0 ≤ A)
-    (hjet : ∀ ij : Analysis.Idx M, |Analysis.mixedPartial ij.1.1 ij.1.2 f 0| ≤ A) :
+    (hjet : ∀ ij : Analysis.Idx M, |Analysis.mixedPartial ij.val.1 ij.val.2 f 0| ≤ A) :
     ContDiff ℝ (⊤ : ℕ∞) (Analysis.taylorTrunc M f) ∧
     (∀ i : Fin 2, ContDiff ℝ (⊤ : ℕ∞) (pd i (Analysis.taylorTrunc M f))) ∧
     (∀ (v : List (Fin 2)) (x : R2), ‖x‖ ≤ 2 →
@@ -390,12 +390,13 @@ private theorem row_O4_s_pot_1_aux_omJet {p : Layer.LayerParams} {κ : ℝ} {g :
     {B : NodeBackground g}
     {R : NodeRecipeKin κ p.M B} {K : Layer.S4Const} {Nprev Cg : ℝ} (hH : RecipeHyp p R K Nprev Cg)
     (M : ℕ) (hM : M ≤ p.m0 + 2 + (p.M + 1) * (2 * p.M + 2)) (t : ℝ) (ht : t ∈ Icc B.tIn B.τ) :
-    ∀ ij : Analysis.Idx M, |Analysis.mixedPartial ij.1.1 ij.1.2 (B.Om t) 0| ≤ K.P ^ (M + 1) := by
+    ∀ ij : Analysis.Idx M, |Analysis.mixedPartial ij.val.1 ij.val.2 (B.Om t) 0| ≤ K.P ^ (M +
+        1) := by
   intro ij
   unfold Analysis.mixedPartial
-  have h1 := hH.taylorOm t ht ((ij.1.1 : ℕ) + ij.1.2) (by omega)
+  have h1 := hH.taylorOm t ht ((ij.val.1 : ℕ) + ij.val.2) (by omega)
   have h2 := Analysis.abs_iteratedPartialDeriv_le_of_cnormOn (by have := K.P_one; positivity) h1
-    (List.replicate (ij.1.1 : ℕ) (0 : Fin 2) ++ List.replicate (ij.1.2 : ℕ) 1) (by simp) 0
+    (List.replicate (ij.val.1 : ℕ) (0 : Fin 2) ++ List.replicate (ij.val.2 : ℕ) 1) (by simp) 0
     (Metric.mem_ball_self (by norm_num))
   exact h2.trans (pow_le_pow_right₀ K.P_one (by omega))
 
@@ -407,7 +408,8 @@ private theorem row_O4_s_pot_1_aux_omR (g : RingGeom) (M : ℕ) :
       M ≤ p.m0 + 2 + (p.M + 1) * (2 * p.M + 2) →
       ∀ s ∈ Icc B.tIn B.τ,
         ContDiffOn ℝ ∞ (B.Om s) (Metric.ball (0 : R2) (min 1 (g.r₀ / 16))) ∧
-        (∀ ij : Analysis.Idx M, |Analysis.mixedPartial ij.1.1 ij.1.2 (fun x ↦ B.Om s x / B.rad s x)
+        (∀ ij : Analysis.Idx M, |Analysis.mixedPartial ij.val.1 ij.val.2 (fun x ↦ B.Om s x / B.rad
+            s x)
           0| ≤ J₁ * K.P ^ (M + 1)) := by
   obtain ⟨Bq, hBq, hq⟩ := row_O4_s_pot_1_aux_radInv g M
   refine ⟨2 ^ M * Bq, by positivity, fun p κ B R K Nprev Cg hH hM s hs ↦ ?_⟩
@@ -455,11 +457,11 @@ private theorem row_O4_s_pot_1_aux_omR (g : RingGeom) (M : ℕ) :
   have hfun : (fun x ↦ B.Om s x / B.rad s x) = fun x ↦ B.Om s x * (B.rad s x)⁻¹ := by rfl
   have hmul := Evolution.cnormOn_mul_le hSo hOm hqs (by positivity) hBq hb1 hqb
   refine ⟨hOm, fun ij ↦ ?_⟩
-  have hab : (ij.1.1 : ℕ) + ij.1.2 ≤ M := ij.2
+  have hab : (ij.val.1 : ℕ) + ij.val.2 ≤ M := ij.property
   rw [hfun]
   unfold Analysis.mixedPartial
   have h2 := Analysis.abs_iteratedPartialDeriv_le_of_cnormOn (by positivity) hmul
-    (List.replicate (ij.1.1 : ℕ) (0 : Fin 2) ++ List.replicate (ij.1.2 : ℕ) 1)
+    (List.replicate (ij.val.1 : ℕ) (0 : Fin 2) ++ List.replicate (ij.val.2 : ℕ) 1)
       (by simp; omega) 0 h0S
   refine h2.trans (le_of_eq ?_)
   ring
@@ -522,7 +524,7 @@ private theorem row_O4_s_pot_1_auxAdv (g : RingGeom) (Pr : Layer.Profiles) (β C
   have hT1 := row_O4_s_pot_1_aux_poly p.M (B.Om t) A hA0'
     (fun ij ↦ (row_O4_s_pot_1_aux_omJet hH p.M (by nlinarith) t ht ij).trans hA1)
   have hjets2 : ∀ ij : Analysis.Idx p.M,
-      |Analysis.mixedPartial ij.1.1 ij.1.2 (fun x ↦ B.Om t x / B.rad t x) 0| ≤
+      |Analysis.mixedPartial ij.val.1 ij.val.2 (fun x ↦ B.Om t x / B.rad t x) 0| ≤
           J₁ * K.P ^ (p.M + 1) := by
     rw [hpM]
     exact (hJ₁ p R K Nprev Cg hH (by rw [← hpM]; nlinarith) t ht).2

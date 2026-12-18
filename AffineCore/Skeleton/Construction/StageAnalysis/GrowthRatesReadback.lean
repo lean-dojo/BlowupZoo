@@ -37,42 +37,35 @@ open AffineCore AffineCore.StageAnalysis AffineCore.Leaves AffineCore.Skeleton
 open AffineCore.Skeleton.StageAux
 open Protocol GrowthRun GrowthGoals
 
-/-- Rates on the closed window: for a member of the kick family under the bootstrap boxes and the
-growth control up to `t'`, at every `t ∈ [t_in, t']` the coefficients `a` and `b` have one-sided
-derivatives `da`, `db` with `|da / a|` and `|db / b|` at most `kLogCoef 𝔰` and their sum at most
-`2 kLogCoef εs Γ / L`. -/
-private theorem rates_Icc_of_standing (d : LeafData) (hst : GenStanding d)
-    (hC : StageSetup.StageConclusions d.pd.pr d.pd.th (su d) ((recordOf d).runData d.pd d.j))
-    {lam : ℝ} (hl : lam ∈ Icc 0 (su d).inp.lamMax) {t' : ℝ}
-    (hBJ : BootBJ d.W (familyReadout d.W d.P d.N1 d.k (d.j + 1) lam) (d.j + 1) t')
-    (hB : BootB d.W d.P d.eps d.N1 d.k (familyReadout d.W d.P d.N1 d.k (d.j + 1) lam) (d.j + 1) t')
-    (hctrl : ∀ t ∈ Icc ((familyReadout d.W d.P d.N1 d.k (d.j + 1) lam).tIn (d.j + 1)) t',
-      (familyReadout d.W d.P d.N1 d.k (d.j + 1) lam).psidot t =
-        (familyReadout d.W d.P d.N1 d.k (d.j + 1) lam).feedback d.P d.N1 d.k d.j t)
-    {t : ℝ} (ht : t ∈ Icc ((familyReadout d.W d.P d.N1 d.k (d.j + 1) lam).tIn (d.j + 1)) t') :
-    ∃ da db : ℝ,
-      HasDerivWithinAt ((familyReadout d.W d.P d.N1 d.k (d.j + 1) lam).acoef
-        d.P d.N1 d.k (d.j + 1)) da
-        (Icc ((familyReadout d.W d.P d.N1 d.k (d.j + 1) lam).tIn (d.j + 1)) t') t ∧
-      HasDerivWithinAt ((familyReadout d.W d.P d.N1 d.k (d.j + 1) lam).bcoef d.P d.N1 (d.j + 1)) db
-        (Icc ((familyReadout d.W d.P d.N1 d.k (d.j + 1) lam).tIn (d.j + 1)) t') t ∧
-      |da / (familyReadout d.W d.P d.N1 d.k (d.j + 1) lam).acoef d.P d.N1 d.k (d.j + 1) t| ≤
-        d.L.kLogCoef * frakS d.P d.N1 d.k (familyReadout d.W d.P d.N1 d.k (d.j + 1) lam) (d.j + 1) ∧
-      |db / (familyReadout d.W d.P d.N1 d.k (d.j + 1) lam).bcoef d.P d.N1 (d.j + 1) t| ≤
-        d.L.kLogCoef * frakS d.P d.N1 d.k (familyReadout d.W d.P d.N1 d.k (d.j + 1) lam) (d.j + 1) ∧
-      |da / (familyReadout d.W d.P d.N1 d.k (d.j + 1) lam).acoef d.P d.N1 d.k (d.j + 1) t| +
-          |db / (familyReadout d.W d.P d.N1 d.k (d.j + 1) lam).bcoef d.P d.N1 (d.j + 1) t| ≤
-        2 * d.L.kLogCoef * d.epsS *
-            (familyReadout d.W d.P d.N1 d.k (d.j + 1) lam).Gam d.P d.N1 d.k (d.j + 1) /
-          logGain d.P d.N1 d.k (d.j + 1) := by
+/-- On a subsingleton window every function has derivative `0` there, so the rate bounds hold for
+any nonnegative caps. -/
+private theorem rates_of_subsingleton {f g : ℝ → ℝ} {s : Set ℝ} (hs : s.Subsingleton) (t : ℝ)
+    {ca cs : ℝ} (hca : 0 ≤ ca) (hcs : 0 ≤ cs) :
+    ∃ da db : ℝ, HasDerivWithinAt f da s t ∧ HasDerivWithinAt g db s t ∧
+      |da / f t| ≤ ca ∧ |db / g t| ≤ ca ∧ |da / f t| + |db / g t| ≤ cs := by
+  have hd : ∀ u : ℝ → ℝ, HasDerivWithinAt u 0 s t := fun u ↦ by
+    simpa using (HasFDerivWithinAt.of_subsingleton (f := u)
+      (f' := ContinuousLinearMap.smulRight (1 : ℝ →L[ℝ] ℝ) (0 : ℝ)) (x := t) hs).hasDerivWithinAt
+  refine ⟨0, 0, hd f, hd g, ?_, ?_, ?_⟩ <;> simp only [zero_div, abs_zero, add_zero] <;> assumption
+
+/-- The caps of the closed-window rates: the recovered rates `raG`, `rbG` are at most
+`kLogCoef 𝔰`, their sum is at most `2 kLogCoef εs Γ / L`, and both caps are nonnegative. -/
+private theorem rates_Icc_caps (d : LeafData) (hst : GenStanding d) (lam : ℝ) :
+    RecoverGTop.raG d (RecoverGOldRates.alphaCapG d) ≤
+      d.L.kLogCoef * frakS d.P d.N1 d.k (familyReadout d.W d.P d.N1 d.k (d.j + 1) lam) (d.j + 1) ∧
+    RecoverGTop.rbG d ≤
+      d.L.kLogCoef * frakS d.P d.N1 d.k (familyReadout d.W d.P d.N1 d.k (d.j + 1) lam) (d.j + 1) ∧
+    RecoverGTop.raG d (RecoverGOldRates.alphaCapG d) + RecoverGTop.rbG d ≤
+      2 * d.L.kLogCoef * d.epsS *
+          (familyReadout d.W d.P d.N1 d.k (d.j + 1) lam).Gam d.P d.N1 d.k (d.j + 1) /
+        logGain d.P d.N1 d.k (d.j + 1) ∧
+    0 ≤ d.L.kLogCoef * frakS d.P d.N1 d.k (familyReadout d.W d.P d.N1 d.k (d.j + 1) lam) (d.j + 1) ∧
+    0 ≤ 2 * d.L.kLogCoef * d.epsS *
+          (familyReadout d.W d.P d.N1 d.k (d.j + 1) lam).Gam d.P d.N1 d.k (d.j + 1) /
+        logGain d.P d.N1 d.k (d.j + 1) := by
   set R := familyReadout d.W d.P d.N1 d.k (d.j + 1) lam with hR
   have hj := hst.one_le
-  have hth := hst.thNonneg
   have hv := RecoverGTop.growthValues_ofLetters d hst.hcGeq
-  have H := regularInputs_top d hst
-  have ht' := window_of_bootB_J d hBJ
-  have htimes := Bridge.stage_times_eq d.pd d.j
-  have htin : R.tIn (d.j + 1) = (su d).tin := famR_tIn d lam
   have hK0 : 0 ≤ d.L.kLogCoef := hst.hL.kLogCoef_pos.le
   have hcapA : RecoverGTop.raG d (RecoverGOldRates.alphaCapG d) ≤
       d.L.kLogCoef * frakS d.P d.N1 d.k R (d.j + 1) := by
@@ -101,22 +94,49 @@ private theorem rates_Icc_of_standing (d : LeafData) (hst : GenStanding d)
   have hsum0 : 0 ≤ 2 * d.L.kLogCoef * d.epsS * R.Gam d.P d.N1 d.k (d.j + 1) / logGain d.P d.N1 d.k
       (d.j + 1) := by
     positivity
+  exact ⟨hcapA, hcapB, hcapS, hfr0, hsum0⟩
+
+/-- Rates on the closed window: for a member of the kick family under the bootstrap boxes and the
+growth control up to `t'`, at every `t ∈ [t_in, t']` the coefficients `a` and `b` have one-sided
+derivatives `da`, `db` with `|da / a|` and `|db / b|` at most `kLogCoef 𝔰` and their sum at most
+`2 kLogCoef εs Γ / L`. -/
+private theorem rates_Icc_of_standing (d : LeafData) (hst : GenStanding d)
+    (hC : StageSetup.StageConclusions d.pd.pr d.pd.th (su d) ((recordOf d).runData d.pd d.j))
+    {lam : ℝ} (hl : lam ∈ Icc 0 (su d).inp.lamMax) {t' : ℝ}
+    (hBJ : BootBJ d.W (familyReadout d.W d.P d.N1 d.k (d.j + 1) lam) (d.j + 1) t')
+    (hB : BootB d.W d.P d.eps d.N1 d.k (familyReadout d.W d.P d.N1 d.k (d.j + 1) lam) (d.j + 1) t')
+    (hctrl : ∀ t ∈ Icc ((familyReadout d.W d.P d.N1 d.k (d.j + 1) lam).tIn (d.j + 1)) t',
+      (familyReadout d.W d.P d.N1 d.k (d.j + 1) lam).psidot t =
+        (familyReadout d.W d.P d.N1 d.k (d.j + 1) lam).feedback d.P d.N1 d.k d.j t)
+    {t : ℝ} (ht : t ∈ Icc ((familyReadout d.W d.P d.N1 d.k (d.j + 1) lam).tIn (d.j + 1)) t') :
+    ∃ da db : ℝ,
+      HasDerivWithinAt ((familyReadout d.W d.P d.N1 d.k (d.j + 1) lam).acoef
+        d.P d.N1 d.k (d.j + 1)) da
+        (Icc ((familyReadout d.W d.P d.N1 d.k (d.j + 1) lam).tIn (d.j + 1)) t') t ∧
+      HasDerivWithinAt ((familyReadout d.W d.P d.N1 d.k (d.j + 1) lam).bcoef d.P d.N1 (d.j + 1)) db
+        (Icc ((familyReadout d.W d.P d.N1 d.k (d.j + 1) lam).tIn (d.j + 1)) t') t ∧
+      |da / (familyReadout d.W d.P d.N1 d.k (d.j + 1) lam).acoef d.P d.N1 d.k (d.j + 1) t| ≤
+        d.L.kLogCoef * frakS d.P d.N1 d.k (familyReadout d.W d.P d.N1 d.k (d.j + 1) lam) (d.j + 1) ∧
+      |db / (familyReadout d.W d.P d.N1 d.k (d.j + 1) lam).bcoef d.P d.N1 (d.j + 1) t| ≤
+        d.L.kLogCoef * frakS d.P d.N1 d.k (familyReadout d.W d.P d.N1 d.k (d.j + 1) lam) (d.j + 1) ∧
+      |da / (familyReadout d.W d.P d.N1 d.k (d.j + 1) lam).acoef d.P d.N1 d.k (d.j + 1) t| +
+          |db / (familyReadout d.W d.P d.N1 d.k (d.j + 1) lam).bcoef d.P d.N1 (d.j + 1) t| ≤
+        2 * d.L.kLogCoef * d.epsS *
+            (familyReadout d.W d.P d.N1 d.k (d.j + 1) lam).Gam d.P d.N1 d.k (d.j + 1) /
+          logGain d.P d.N1 d.k (d.j + 1) := by
+  obtain ⟨hcapA, hcapB, hcapS, hfr0, hsum0⟩ := rates_Icc_caps d hst lam
+  set R := familyReadout d.W d.P d.N1 d.k (d.j + 1) lam with hR
+  have hj := hst.one_le
+  have hth := hst.thNonneg
+  have hv := RecoverGTop.growthValues_ofLetters d hst.hcGeq
+  have H := regularInputs_top d hst
+  have ht' := window_of_bootB_J d hBJ
+  have htimes := Bridge.stage_times_eq d.pd d.j
+  have htin : R.tIn (d.j + 1) = (su d).tin := famR_tIn d lam
   rcases lt_or_ge (su d).tin t' with hlt | hge
   swap
-  · have hsub : (Icc (R.tIn (d.j + 1)) t').Subsingleton := by
-      rw [htin]; exact Set.subsingleton_Icc_of_ge hge
-    have hda : HasDerivWithinAt (R.acoef d.P d.N1 d.k (d.j + 1)) 0
-        (Icc (R.tIn (d.j + 1)) t') t := by
-      have h := (HasFDerivWithinAt.of_subsingleton (f := R.acoef d.P d.N1 d.k (d.j + 1))
-        (f' := ContinuousLinearMap.smulRight (1 : ℝ →L[ℝ] ℝ) (0 : ℝ))
-          (x := t) hsub).hasDerivWithinAt
-      simpa using h
-    have hdb : HasDerivWithinAt (R.bcoef d.P d.N1 (d.j + 1)) 0 (Icc (R.tIn (d.j + 1)) t') t := by
-      have h := (HasFDerivWithinAt.of_subsingleton (f := R.bcoef d.P d.N1 (d.j + 1))
-        (f' := ContinuousLinearMap.smulRight (1 : ℝ →L[ℝ] ℝ) (0 : ℝ))
-          (x := t) hsub).hasDerivWithinAt
-      simpa using h
-    refine ⟨0, 0, hda, hdb, ?_, ?_, ?_⟩ <;> simp only [zero_div, abs_zero, add_zero] <;> assumption
+  · exact rates_of_subsingleton (by rw [htin]; exact Set.subsingleton_Icc_of_ge hge)
+      t hfr0 hsum0
   have hctrl' : ∀ s ∈ Icc (Readout.tIn d.pd d.j) t', R.psidot s =
       R.feedback d.P d.N1 d.k d.j s := by
     grind

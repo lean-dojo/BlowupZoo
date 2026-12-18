@@ -1376,7 +1376,7 @@ theorem abs10_extend_ring (pde : PDEIface g κc Pr) (Cn Cε : ℝ → ℝ) (T : 
     have hexp12 : (150000 : ℝ) ≤ Real.exp 12 := by cega
     have hek : (150000 : ℝ) ^ k ≤ Real.exp (β * L) := by
       calc (150000 : ℝ) ^ k ≤ (Real.exp 12) ^ k := pow_le_pow_left₀ (by norm_num) hexp12 k
-        _ = Real.exp (12 * k) := by rw [← Real.exp_nat_mul]; ring_nf
+        _ = Real.exp (12 * k) := by rw [← exp_natCast_mul]; ring_nf
         _ ≤ Real.exp (β * L) := Real.exp_le_exp.2 hβL
     rw [show (((k + 1 : ℕ) : ℝ) + 1) = ((k + 2 : ℕ) : ℝ) by push_cast; ring,
         Real.rpow_neg (by norm_num), Real.rpow_natCast]

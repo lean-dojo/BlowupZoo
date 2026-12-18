@@ -477,7 +477,7 @@ of the underlying smooth profiles. -/
 completion source: the twisted profile `(d·V) Y`. Its phase average is the form in which the
 advection of a phase by the divergence correction `C[V]` enters the mean source, by (5.42). -/
 def slowLabelDivergenceProduct (hT : 0 < T) (G : MP) (V Y : VP) : VP :=
-  applyField (map (smulRightL ℝ ℝ Vec3 (ContinuousLinearMap.id ℝ ℝ)) Y)
+  applyField (map (smulRightL ℝ ℝ ℝ ℝ Vec3 (ContinuousLinearMap.id ℝ ℝ)) Y)
     (slowLabelDivergence hT G V)
 
 /-- At a point of the slab, the profile `slowLabelDivergenceProduct hT G V Y` is the label

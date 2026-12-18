@@ -216,6 +216,90 @@ private theorem omega_bounds {P : DesignParams} (hP : P.Admissible) (c : StageCl
   · rw [abs_le]; constructor <;> [skip; skip] <;> simp only [sub_sub_cancel] <;> linarith
   · rw [abs_le]; constructor <;> linarith
 
+/-- The old-strain sums in the previous-tilt rate: in the assumed blend bands, with the relative
+tilt of the top layer at most `V`, `|strainE1| ≤ V E1s` and `|strainE2| ≤ E2s`. -/
+private theorem rate_le_strain {P : DesignParams} (hP : P.Admissible) {W : StageWindows} {N1 : ℝ}
+    {k : ℕ → ℕ} (c : BlendBoxConsts) (j : ℕ) (hj : 1 ≤ j)
+    (hcb : SteerCharts.BlendChartBudgetA c (protocolData W.CS P N1 k) j)
+    (hσ : ∀ i : ℕ, i + 2 ≤ j → 0 ≤ sigAt (protocolData W.CS P N1 k) i) (t : ℝ) {V : ℝ}
+    {y : StageState (j + 1)} (hA : (blendBoxes c (protocolData W.CS P N1 k) j).InAssumed y)
+    (hV : |varthetaIdx (setupAt (protocolData W.CS P N1 k) j).P y (Fin.last j)| ≤ V)
+    (hch : ∀ q : Fin (j + 1), 0 < Readings.zeta (setupAt (protocolData W.CS P N1 k) j).P y q 1) :
+    |OldStrainBlend.strainE1 (protocolData W.CS P N1 k).pr.eta
+        (setupAt (protocolData W.CS P N1 k) j).P t y (prevIdx j) (Fin.last j)| ≤
+      V * ∑ q : Fin (j + 1), (if q < prevIdx j then
+        omOldAbsB c * sigAt (protocolData W.CS P N1 k) q.val *
+          ((BlendRates.oldTiltSumB c (protocolData W.CS P N1 k) j q + V) +
+            BlendRates.oldTiltSumB c (protocolData W.CS P N1 k) j q) else 0) ∧
+    |OldStrainBlend.strainE2 (protocolData W.CS P N1 k).pr.eta
+        (setupAt (protocolData W.CS P N1 k) j).P t y (prevIdx j) (Fin.last j)| ≤
+      ∑ q : Fin (j + 1), (if q < prevIdx j then
+        omOldAbsB c * sigAt (protocolData W.CS P N1 k) q.val *
+          (BlendRates.oldTiltSumB c (protocolData W.CS P N1 k) j q + V) else 0) := by
+  set pd := protocolData W.CS P N1 k
+  set Pl := (setupAt pd j).P
+  set E1s := ∑ q : Fin (j + 1), (if q < prevIdx j then omOldAbsB c * sigAt pd q.val *
+      ((BlendRates.oldTiltSumB c pd j q + V) + BlendRates.oldTiltSumB c pd j q) else 0) with hE1s
+  set E2s := ∑ q : Fin (j + 1), (if q < prevIdx j then omOldAbsB c * sigAt pd q.val *
+      (BlendRates.oldTiltSumB c pd j q + V) else 0) with hE2s
+  have hV0 : 0 ≤ V := (abs_nonneg _).trans hV
+  have hθpt : |OldStrainState.thetaIdx Pl y (prevIdx j) (Fin.last j)| ≤ V := by
+    rw [thetaIdx_prev_last hj]; exact hV
+  have hΘp : ∀ q : Fin (j + 1), q < prevIdx j →
+      |OldStrainState.thetaIdx Pl y q (prevIdx j)| ≤ BlendRates.oldTiltSumB c pd j q := fun q hq ↦
+    (thetaIdx_prev_le hcb.vthOldLo_nonneg hcb.scale_nonneg hA q hq.le).2
+  have hΘt : ∀ q : Fin (j + 1), q < prevIdx j →
+      |OldStrainState.thetaIdx Pl y q (Fin.last j)| ≤ BlendRates.oldTiltSumB c pd j q + V := by
+    intro q hq
+    rw [← OldStrainState.thetaIdx_add Pl y q (prevIdx j) (Fin.last j)]
+    exact (abs_add_le _ _).trans (add_le_add (hΘp q hq) hθpt)
+  have hWb : ∀ q : Fin (j + 1), q < prevIdx j → |Readings.ramp pd.pr.eta Pl t q| ≤ 1 := by
+    intro q _
+    unfold Readings.ramp
+    obtain ⟨h0, h1⟩ := RecoverGParentCore.eta_mem_unit hP (Pl.Gam q * (t - Pl.tin q))
+    exact abs_le.2 ⟨by change -1 ≤ P.eta _; linarith, h1⟩
+  have hBq : ∀ q : Fin (j + 1), q < prevIdx j → |y.Omega q| ≤ omOldAbsB c * sigAt pd q.val := by
+    intro q hq
+    have hq2 : q.val + 2 ≤ j := by
+      have := hq; rw [Fin.lt_def] at this; simp only [prevIdx] at this; omega
+    have hb := bound_of_inAssumed_blend hA (spec_OmegaOld_mem_blend c pd j ⟨q.val, by omega⟩)
+    simp only [spec_OmegaOld] at hb
+    have hqq : (⟨q.val, by omega⟩ : Fin (j + 1)) = q := Fin.eta q _
+    rw [hqq] at hb
+    exact abs_Omega_old_le (hσ q.val hq2) hb
+  have hE1 : |OldStrainBlend.strainE1 pd.pr.eta Pl t y (prevIdx j) (Fin.last j)| ≤ V * E1s := by
+    have h := OldStrainBlend.abs_strainE1_le pd.pr.eta Pl t y (p := prevIdx j) (i := Fin.last j)
+      (Wb := fun _ ↦ 1) (B := fun q ↦ omOldAbsB c * sigAt pd q.val)
+      (Θi := fun q ↦ BlendRates.oldTiltSumB c pd j q + V)
+        (Θp := fun q ↦ BlendRates.oldTiltSumB c pd j q)
+      (hch _) (hch _) (fun q _ ↦ hch q) hWb hBq hΘt hΘp
+    refine h.trans ?_
+    have hsum0 : 0 ≤ ∑ q : Fin (j + 1),
+        (if q < prevIdx j then (1 : ℝ) * (omOldAbsB c * sigAt pd q.val) *
+        ((BlendRates.oldTiltSumB c pd j q + V) + BlendRates.oldTiltSumB c pd j q) else 0) := by
+      refine Finset.sum_nonneg fun q _ ↦ ?_
+      split_ifs with hq
+      · have hq2 : q.val + 2 ≤ j := by
+          have := hq; rw [Fin.lt_def] at this; simp only [prevIdx] at this; omega
+        have hT0 := (abs_nonneg _).trans (hΘp q hq)
+        exact mul_nonneg (mul_nonneg zero_le_one (mul_nonneg (omOldAbsB_nonneg c) (hσ q.val hq2)))
+            (by linarith)
+      · exact le_rfl
+    have hE1s' : (∑ q : Fin (j + 1),
+        (if q < prevIdx j then (1 : ℝ) * (omOldAbsB c * sigAt pd q.val) *
+        ((BlendRates.oldTiltSumB c pd j q + V) + BlendRates.oldTiltSumB c pd j q) else 0)) =
+          E1s := by
+      rw [hE1s]; refine Finset.sum_congr rfl fun q _ ↦ ?_; split_ifs <;> ring
+    rw [hE1s'] at hsum0 ⊢
+    exact mul_le_mul_of_nonneg_right hθpt hsum0
+  have hE2 : |OldStrainBlend.strainE2 pd.pr.eta Pl t y (prevIdx j) (Fin.last j)| ≤ E2s := by
+    have h := OldStrainBlend.abs_strainE2_le pd.pr.eta Pl t y (p := prevIdx j) (i := Fin.last j)
+      (Wb := fun _ ↦ 1) (B := fun q ↦ omOldAbsB c * sigAt pd q.val)
+      (Θi := fun q ↦ BlendRates.oldTiltSumB c pd j q + V) (hch _) (fun q _ ↦ hch q) hWb hBq hΘt
+    refine h.trans (le_of_eq ?_)
+    rw [hE2s]; refine Finset.sum_congr rfl fun q _ ↦ ?_; split_ifs <;> ring
+  exact ⟨hE1, hE2⟩
+
 /-- In the assumed blend bands, with the relative tilt of the top layer at most `V` and
 `phiPrevA s + V < π/2`, the rate `-(control) - SigmaIdx prev` of the previous tilt is bounded by an
 explicit expression in `|tilt|`, the old strain sums and `V`. -/
@@ -248,6 +332,7 @@ theorem rate_le {P : DesignParams} (hP : P.Admissible) {W : StageWindows} {N1 : 
             (BlendRates.oldTiltSumB c (protocolData W.CS P N1 k) j q + V) else 0)) *
           ((c.phiPrevA * tiltScaleAt (protocolData W.CS P N1 k) j + V) /
             Real.cos (c.phiPrevA * tiltScaleAt (protocolData W.CS P N1 k) j + V))) := by
+  obtain ⟨hE1, hE2⟩ := rate_le_strain hP c j hj hcb hσ t hA hV hch
   set pd := protocolData W.CS P N1 k
   set Pl := (setupAt pd j).P
   set ΦT := c.phiPrevA * tiltScaleAt pd j + V with hΦT
@@ -306,59 +391,6 @@ theorem rate_le {P : DesignParams} (hP : P.Admissible) {W : StageWindows} {N1 : 
   have hV0 : 0 ≤ V := (abs_nonneg _).trans hV
   have hθpt : |OldStrainState.thetaIdx Pl y (prevIdx j) (Fin.last j)| ≤ V := by
     rw [thetaIdx_prev_last hj]; exact hV
-  have hΘp : ∀ q : Fin (j + 1), q < prevIdx j →
-      |OldStrainState.thetaIdx Pl y q (prevIdx j)| ≤ BlendRates.oldTiltSumB c pd j q := fun q hq ↦
-    (thetaIdx_prev_le hcb.vthOldLo_nonneg hcb.scale_nonneg hA q hq.le).2
-  have hΘt : ∀ q : Fin (j + 1), q < prevIdx j →
-      |OldStrainState.thetaIdx Pl y q (Fin.last j)| ≤ BlendRates.oldTiltSumB c pd j q + V := by
-    intro q hq
-    rw [← OldStrainState.thetaIdx_add Pl y q (prevIdx j) (Fin.last j)]
-    exact (abs_add_le _ _).trans (add_le_add (hΘp q hq) hθpt)
-  have hWb : ∀ q : Fin (j + 1), q < prevIdx j → |Readings.ramp pd.pr.eta Pl t q| ≤ 1 := by
-    intro q _
-    unfold Readings.ramp
-    obtain ⟨h0, h1⟩ := RecoverGParentCore.eta_mem_unit hP (Pl.Gam q * (t - Pl.tin q))
-    exact abs_le.2 ⟨by change -1 ≤ P.eta _; linarith, h1⟩
-  have hBq : ∀ q : Fin (j + 1), q < prevIdx j → |y.Omega q| ≤ omOldAbsB c * sigAt pd q.val := by
-    intro q hq
-    have hq2 : q.val + 2 ≤ j := by
-      have := hq; rw [Fin.lt_def] at this; simp only [prevIdx] at this; omega
-    have hb := bound_of_inAssumed_blend hA (spec_OmegaOld_mem_blend c pd j ⟨q.val, by omega⟩)
-    simp only [spec_OmegaOld] at hb
-    have hqq : (⟨q.val, by omega⟩ : Fin (j + 1)) = q := Fin.eta q _
-    rw [hqq] at hb
-    exact abs_Omega_old_le (hσ q.val hq2) hb
-  have hE1 : |OldStrainBlend.strainE1 pd.pr.eta Pl t y (prevIdx j) (Fin.last j)| ≤ V * E1s := by
-    have h := OldStrainBlend.abs_strainE1_le pd.pr.eta Pl t y (p := prevIdx j) (i := Fin.last j)
-      (Wb := fun _ ↦ 1) (B := fun q ↦ omOldAbsB c * sigAt pd q.val)
-      (Θi := fun q ↦ BlendRates.oldTiltSumB c pd j q + V)
-        (Θp := fun q ↦ BlendRates.oldTiltSumB c pd j q)
-      (hch _) (hch _) (fun q _ ↦ hch q) hWb hBq hΘt hΘp
-    refine h.trans ?_
-    have hsum0 : 0 ≤ ∑ q : Fin (j + 1),
-        (if q < prevIdx j then (1 : ℝ) * (omOldAbsB c * sigAt pd q.val) *
-        ((BlendRates.oldTiltSumB c pd j q + V) + BlendRates.oldTiltSumB c pd j q) else 0) := by
-      refine Finset.sum_nonneg fun q _ ↦ ?_
-      split_ifs with hq
-      · have hq2 : q.val + 2 ≤ j := by
-          have := hq; rw [Fin.lt_def] at this; simp only [prevIdx] at this; omega
-        have hT0 := (abs_nonneg _).trans (hΘp q hq)
-        exact mul_nonneg (mul_nonneg zero_le_one (mul_nonneg (omOldAbsB_nonneg c) (hσ q.val hq2)))
-            (by linarith)
-      · exact le_rfl
-    have hE1s' : (∑ q : Fin (j + 1),
-        (if q < prevIdx j then (1 : ℝ) * (omOldAbsB c * sigAt pd q.val) *
-        ((BlendRates.oldTiltSumB c pd j q + V) + BlendRates.oldTiltSumB c pd j q) else 0)) =
-          E1s := by
-      rw [hE1s]; refine Finset.sum_congr rfl fun q _ ↦ ?_; split_ifs <;> ring
-    rw [hE1s'] at hsum0 ⊢
-    exact mul_le_mul_of_nonneg_right hθpt hsum0
-  have hE2 : |OldStrainBlend.strainE2 pd.pr.eta Pl t y (prevIdx j) (Fin.last j)| ≤ E2s := by
-    have h := OldStrainBlend.abs_strainE2_le pd.pr.eta Pl t y (p := prevIdx j) (i := Fin.last j)
-      (Wb := fun _ ↦ 1) (B := fun q ↦ omOldAbsB c * sigAt pd q.val)
-      (Θi := fun q ↦ BlendRates.oldTiltSumB c pd j q + V) (hch _) (fun q _ ↦ hch q) hWb hBq hΘt
-    refine h.trans (le_of_eq ?_)
-    rw [hE2s]; refine Finset.sum_congr rfl fun q _ ↦ ?_; split_ifs <;> ring
   have hE2s0 : 0 ≤ E2s := (abs_nonneg _).trans hE2
   have hρs : |OldStrainBlend.rhoSum pd.pr.eta Pl t y (prevIdx j)| ≤ rhoPrevRateB c pd j := by
     unfold OldStrainBlend.rhoSum

@@ -177,7 +177,7 @@ private theorem rbl_exp_seven_eighths_ge {y : ℝ} (hy : 0 ≤ y) :
   have h0 : 0 ≤ 7 / 16 * y + 1 := by positivity
   have h2 : (7 / 16 * y + 1) ^ 2 ≤ Real.exp (7 / 16 * y) ^ 2 :=
     pow_le_pow_left₀ h0 h 2
-  rw [← Real.exp_nat_mul] at h2
+  rw [← Real.exp_natCast_mul] at h2
   have e : ((2 : ℕ) : ℝ) * (7 / 16 * y) = 7 / 8 * y := by push_cast; ring
   rw [e] at h2
   nlinarith

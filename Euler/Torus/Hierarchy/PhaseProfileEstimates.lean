@@ -451,7 +451,7 @@ theorem norm_map_mixedPhaseJet_phaseOps_le {f : P → ℝ → E}
       | succ n => exact phaseMean_iteratedDeriv_succ (hfS y) (hper y) n
     have hJzero : phaseMean J = 0 := by
       change phaseMean (fun σ => iteratedFDeriv ℝ k (fun y => Dj y σ) x) = 0
-      rw [← iteratedFDeriv_phaseMean hDj k x, hDjZero, iteratedFDeriv_fun_zero, Pi.zero_apply]
+      rw [← iteratedFDeriv_phaseMean hDj k x, hDjZero, iteratedFDeriv_fun_zero]
     have hLJzero : phaseMean (L ∘ J) = 0 := by
       rw [phaseMean_map L hJcont, hJzero, map_zero]
     rw [hprim, ← phasePrimitive_map L hJcont]

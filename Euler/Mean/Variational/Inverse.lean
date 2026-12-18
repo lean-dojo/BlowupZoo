@@ -57,13 +57,13 @@ open MeasureTheory Set InnerProductSpace ContinuousLinearMap
   carrier := {u | ∀ t, FInv t (terminalPrimitive T hT u t) ∈ solenoidalSpace}
   zero_mem' := by
     intro t
-    simp only [map_zero, ContinuousMap.zero_apply, Submodule.zero_mem]
+    simp only [map_zero, zero_apply, Submodule.zero_mem]
   add_mem' := by
     intro u v hu hv t
-    simpa only [map_add, ContinuousMap.add_apply] using solenoidalSpace.add_mem (hu t) (hv t)
+    simpa only [map_add, add_apply] using solenoidalSpace.add_mem (hu t) (hv t)
   smul_mem' := by
     intro a u hu t
-    simpa only [map_smul, ContinuousMap.smul_apply] using solenoidalSpace.smul_mem a (hu t)
+    simpa only [map_smul, smul_apply] using solenoidalSpace.smul_mem a (hu t)
 
 /-- Every time constraint is the preimage of the closed solenoidal subspace. -/
 private theorem meanDerivatives_closed (T : ℝ) (hT : 0 ≤ T)

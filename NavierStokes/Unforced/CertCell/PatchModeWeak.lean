@@ -890,7 +890,7 @@ theorem memLp_plane {E : Type*} [NormedAddCommGroup E] {X : ℝ → Space → E}
     (η : ℤ × ℤ) {ρ Rb : ℝ} (hρ : 0 < ρ) :
     MemLp (fun p : ℝ × ℝ => ∫ τ in (0 : ℝ)..1, phase η τ * ((1 / (2 * Real.pi) : ℂ) * orbitMode X R (p, τ))) 2
       (volume.restrict (PatchRoughTest.strip ρ Rb)) := by
-  refine memLp_iff.2 ?_
+  refine (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).2 ?_
   rw [eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top (by norm_num) (by norm_num)
     (aesm_plane hXm hR η).restrict]
   have e : ∀ x : ℝ≥0∞, x ^ (ENNReal.toReal 2) = x ^ 2 := fun x => by

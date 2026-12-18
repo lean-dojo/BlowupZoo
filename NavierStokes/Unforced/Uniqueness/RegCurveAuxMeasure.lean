@@ -94,7 +94,7 @@ theorem memLp_weightedVolume_of_hsNormSq {k : ℕ} {f : Space → Coef}
   obtain ⟨C, hC⟩ := weightedFreqL1_le k
   have hm' : AEStronglyMeasurable f (weightedVolume k) :=
     hm.mono_ac (withDensity_absolutelyContinuous _ _)
-  refine memLp_iff.2 ?_
+  refine (memLp_iff_eLpNorm_of_ne_zero one_ne_zero).2 ?_
   rw [eLpNorm_one_eq_lintegral_eNorm hm', lintegral_weightedVolume]
   exact lt_of_le_of_lt (hC f)
     (ENNReal.mul_lt_top ENNReal.ofReal_lt_top (ENNReal.rpow_lt_top_of_nonneg (by norm_num) hs.ne))

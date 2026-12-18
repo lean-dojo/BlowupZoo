@@ -990,6 +990,68 @@ theorem graph_point_mem_strip_iff (n : ℕ) {t r : ℝ} (hr : 0 < r) (ht : t < 1
   exact ⟨fun h ↦ ⟨h.1.2, h.2⟩,
     fun h ↦ ⟨⟨div_pos (sub_pos.2 ht) (ChartScales.Q_pos n), h.1⟩, h.2⟩⟩
 
+/-! ## Real-number steps of the good-point construction -/
+
+/-- Five profile radii strictly between the edge radii: `rLeft < ρ₁ < P₁ < π₀ < P₂ < ρ₂ < rRight`.
+-/
+private theorem exists_radii_between : ∃ ρ₁ P₁ π₀ P₂ ρ₂ : ℝ,
+    rLeft < ρ₁ ∧ ρ₁ < P₁ ∧ P₁ < π₀ ∧ π₀ < P₂ ∧ P₂ < ρ₂ ∧ ρ₂ < rRight := by
+  obtain ⟨ρ₁, h1, h1'⟩ := exists_between (PrimaryTargetBounds.radii_ordered SelectedPrimary.nominal)
+  obtain ⟨P₁, h2, h2'⟩ := exists_between h1'
+  obtain ⟨π₀, h3, h3'⟩ := exists_between h2'
+  obtain ⟨P₂, h4, h4'⟩ := exists_between h3'
+  obtain ⟨ρ₂, h5, h6⟩ := exists_between h4'
+  exact ⟨ρ₁, P₁, π₀, P₂, ρ₂, h1, h2, h3, h4, h5, h6⟩
+
+/-- A positive number below eight positive numbers (`exists_pos_le_list` for a list of eight). -/
+private theorem exists_pos_le_eight {a b c d e f g h : ℝ} (ha : 0 < a) (hb : 0 < b) (hc : 0 < c)
+    (hd : 0 < d) (he : 0 < e) (hf : 0 < f) (hg : 0 < g) (hh : 0 < h) :
+    ∃ μ : ℝ, 0 < μ ∧ μ ≤ a ∧ μ ≤ b ∧ μ ≤ c ∧ μ ≤ d ∧ μ ≤ e ∧ μ ≤ f ∧ μ ≤ g ∧ μ ≤ h := by
+  obtain ⟨μ, hμ, hl⟩ := exists_pos_le_list [a, b, c, d, e, f, g, h]
+    (by simp [ha, hb, hc, hd, he, hf, hg, hh])
+  exact ⟨μ, hμ, hl _ (by simp), hl _ (by simp), hl _ (by simp), hl _ (by simp), hl _ (by simp),
+    hl _ (by simp), hl _ (by simp), hl _ (by simp)⟩
+
+/-- A move bounded by `K (P Z)` with `Z < δ`, `K P ≤ K'` and `K' δ = μ` is at most `μ`. -/
+private theorem le_of_scale_lt {e K P Z δ K' μ : ℝ} (he : e ≤ K * (P * Z)) (hK : 0 ≤ K)
+    (hP : 0 ≤ P) (hZ : Z < δ) (hKP : K * P ≤ K') (hδ : 0 < δ) (hδK : K' * δ = μ) : e ≤ μ :=
+  calc e ≤ K * (P * δ) := he.trans (mul_le_mul_of_nonneg_left
+        (mul_le_mul_of_nonneg_left hZ.le hP) hK)
+    _ = K * P * δ := (mul_assoc _ _ _).symm
+    _ ≤ K' * δ := mul_le_mul_of_nonneg_right hKP hδ.le
+    _ = μ := hδK
+
+/-- For `s, q > 0`, `|s r - ρ| ≤ A` and `1 / (s q) ≤ P`: `|r / q - ρ / s / q| ≤ P A`. -/
+private theorem abs_div_sub_div_le {r ρ s q A P : ℝ} (hs : 0 < s) (hq : 0 < q)
+    (h : |s * r - ρ| ≤ A) (hP : 1 / (s * q) ≤ P) (hA : 0 ≤ A) : |r / q - ρ / s / q| ≤ P * A := by
+  have hs0 := hs.ne'
+  have hq0 := hq.ne'
+  have hΔ : r / q - ρ / s / q = (s * r - ρ) * (1 / (s * q)) := by field_simp
+  rw [hΔ, abs_mul, abs_of_nonneg (one_div_nonneg.2 (mul_pos hs hq).le), mul_comm P]
+  exact mul_le_mul h hP (one_div_nonneg.2 (mul_pos hs hq).le) hA
+
+/-- **A lower bound survives a small move.** If `c₀ ≤ |f₀|` and `|f - f₀| ≤ C S max a b` with
+`a ≤ u X`, `b ≤ w Y`, `S X < δ`, `S Y < δ`, `C (u + w) ≤ K'`, `K' δ = μ` and `μ ≤ c₀ / 2`, then
+`c₀ / 2 ≤ |f|`. -/
+private theorem half_le_of_move {f f₀ c₀ C S a b u w X Y δ K' μ : ℝ} (h₀ : c₀ ≤ |f₀|)
+    (hlip : |f - f₀| ≤ C * S * max a b) (ha : a ≤ u * X) (hb : b ≤ w * Y) (hu : 0 ≤ u)
+    (hw : 0 ≤ w) (hX0 : 0 ≤ X) (hY0 : 0 ≤ Y) (hS : 0 ≤ S) (hX : S * X < δ) (hY : S * Y < δ)
+    (hC : 0 ≤ C) (hK : C * (u + w) ≤ K') (hδ : 0 < δ) (hδK : K' * δ = μ) (hμ : μ ≤ c₀ / 2) :
+    c₀ / 2 ≤ |f| := by
+  have hm : C * S * max a b ≤ μ :=
+    calc C * S * max a b ≤ C * S * (u * X + w * Y) := mul_le_mul_of_nonneg_left
+          (max_le (ha.trans (le_add_of_nonneg_right (mul_nonneg hw hY0)))
+            (hb.trans (le_add_of_nonneg_left (mul_nonneg hu hX0)))) (mul_nonneg hC hS)
+      _ = C * (u * (S * X) + w * (S * Y)) := by ring
+      _ ≤ C * (u * δ + w * δ) := mul_le_mul_of_nonneg_left
+          (add_le_add (mul_le_mul_of_nonneg_left hX.le hu) (mul_le_mul_of_nonneg_left hY.le hw)) hC
+      _ = C * (u + w) * δ := by ring
+      _ ≤ K' * δ := mul_le_mul_of_nonneg_right hK hδ.le
+      _ = μ := hδK
+  have h := abs_sub_abs_le_abs_sub f₀ f
+  rw [abs_sub_comm] at h
+  linarith
+
 /-! ## The graph point of a physical point is a good point in every large band -/
 
 /-- **A good point near a prescribed slow time, in every large band.** There is `M > 0` such
@@ -1023,15 +1085,7 @@ theorem exists_goodPoint_graph_near (B N0 : ℕ) :
         ResidualOscillation.GoodPoint B N0 M n l
           (PhysicalMeanJetBounds.graph SelectedPrimary.h n (commonGap n) (point t r 0 0)) k := by
   -- five profile radii strictly between the edge radii
-  obtain ⟨ρ₁, P₁, π₀, P₂, ρ₂, h1, h2, h3, h4, h5, h6⟩ : ∃ ρ₁ P₁ π₀ P₂ ρ₂ : ℝ,
-      rLeft < ρ₁ ∧ ρ₁ < P₁ ∧ P₁ < π₀ ∧ π₀ < P₂ ∧ P₂ < ρ₂ ∧ ρ₂ < rRight := by
-    obtain ⟨ρ₁, h1, h1'⟩ := exists_between
-      (PrimaryTargetBounds.radii_ordered SelectedPrimary.nominal)
-    obtain ⟨P₁, h2, h2'⟩ := exists_between h1'
-    obtain ⟨π₀, h3, h3'⟩ := exists_between h2'
-    obtain ⟨P₂, h4, h4'⟩ := exists_between h3'
-    obtain ⟨ρ₂, h5, h6⟩ := exists_between h4'
-    exact ⟨ρ₁, P₁, π₀, P₂, ρ₂, h1, h2, h3, h4, h5, h6⟩
+  obtain ⟨ρ₁, P₁, π₀, P₂, ρ₂, h1, h2, h3, h4, h5, h6⟩ := exists_radii_between
   have hρ₁ : 0 < ρ₁ := (PrimaryTargetBounds.leftRadius_pos SelectedPrimary.nominal).trans h1
   have hρ₂ : 0 < ρ₂ := by linarith
   have hd : 0 < ChartScales.radialExponent SelectedPrimary.h :=
@@ -1075,28 +1129,10 @@ theorem exists_goodPoint_graph_near (B N0 : ℕ) :
     ⟨1 + chartNorm * Pd + chartNorm * P1 + Cm * (Ph * Ci * (chartNorm * Pd) + chartNorm * P1),
       by linarith, by linarith, by linarith, by linarith⟩
   -- a positive number below eight positive numbers, and the smallness threshold
-  obtain ⟨μ, hμ, hμl⟩ := exists_pos_le_list
-    [c₀ / 2, ρ₀ ^ d - R₁ ^ d, R₂ ^ d - ρ₀ ^ d, μ₀, (T₀ - 1 / 2) / 2, (2 - T₀) / 2,
-      (R₁ / ρ₁) ^ 2 - T₀, T₀ - (R₂ / ρ₂) ^ 2] (by
-      intro x hx
-      simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
-      rcases hx with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-      · exact half_pos hc₀
-      · exact sub_pos.2 (Real.rpow_lt_rpow hR₁.le hc3 hd)
-      · exact sub_pos.2 (Real.rpow_lt_rpow hρ₀.le hc4 hd)
-      · exact hμ₀
-      · linarith [hT₀.1]
-      · linarith [hT₀.2]
-      · linarith
-      · linarith)
-  have hμc : μ ≤ c₀ / 2 := hμl _ (by simp)
-  have hμ1 : μ ≤ ρ₀ ^ d - R₁ ^ d := hμl _ (by simp)
-  have hμ2 : μ ≤ R₂ ^ d - ρ₀ ^ d := hμl _ (by simp)
-  have hμ3 : μ ≤ μ₀ := hμl _ (by simp)
-  have hμ4 : μ ≤ (T₀ - 1 / 2) / 2 := hμl _ (by simp)
-  have hμ5 : μ ≤ (2 - T₀) / 2 := hμl _ (by simp)
-  have hμ6 : μ ≤ (R₁ / ρ₁) ^ 2 - T₀ := hμl _ (by simp)
-  have hμ7 : μ ≤ T₀ - (R₂ / ρ₂) ^ 2 := hμl _ (by simp)
+  obtain ⟨μ, hμ, hμc, hμ1, hμ2, hμ3, hμ4, hμ5, hμ6, hμ7⟩ := exists_pos_le_eight (half_pos hc₀)
+    (sub_pos.2 (Real.rpow_lt_rpow hR₁.le hc3 hd)) (sub_pos.2 (Real.rpow_lt_rpow hρ₀.le hc4 hd))
+    hμ₀ (by linarith [hT₀.1] : 0 < (T₀ - 1 / 2) / 2) (by linarith [hT₀.2] : 0 < (2 - T₀) / 2)
+    (by linarith : 0 < (R₁ / ρ₁) ^ 2 - T₀) (by linarith : 0 < T₀ - (R₂ / ρ₂) ^ 2)
   obtain ⟨δ, hδ, hδK⟩ : ∃ δ : ℝ, 0 < δ ∧ Ktot * δ = μ :=
     ⟨μ / Ktot, div_pos hμ hKpos, mul_div_cancel₀ _ hKpos.ne'⟩
   obtain ⟨Nev, hev⟩ := eventually_atTop.1 (eventually_scales_lt hδ)
@@ -1180,16 +1216,10 @@ theorem exists_goodPoint_graph_near (B N0 : ℕ) :
     (1 - T₀ * ChartScales.Q n)
   -- the radius
   have he' : |sq ^ d * (α / Λg)| ≤ chartNorm * (Pd * X) := by
-    have he1 : sq ^ d * (α / Λg) = α * (sq ^ d / Λg) := by ring
-    rw [he1, abs_mul, abs_of_nonneg (div_nonneg hsqd.le hΛ.le)]
+    rw [show sq ^ d * (α / Λg) = α * (sq ^ d / Λg) by ring, abs_mul,
+      abs_of_nonneg (div_nonneg hsqd.le hΛ.le)]
     exact mul_le_mul hα hu (div_nonneg hsqd.le hΛ.le) hK
-  have he : |sq ^ d * (α / Λg)| ≤ μ :=
-    calc |sq ^ d * (α / Λg)| ≤ chartNorm * (Pd * X) := he'
-      _ ≤ chartNorm * (Pd * δ) := mul_le_mul_of_nonneg_left
-          (mul_le_mul_of_nonneg_left hXδ.le (zero_le_one.trans hPd)) hK
-      _ = chartNorm * Pd * δ := (mul_assoc _ _ _).symm
-      _ ≤ Ktot * δ := mul_le_mul_of_nonneg_right hK1 hδ.le
-      _ = μ := hδK
+  have he := le_of_scale_lt he' hK (zero_le_one.trans hPd) hXδ hK1 hδ hδK
   obtain ⟨helo, hehi⟩ := abs_le.1 he
   obtain ⟨r, hr, hrd, hRmem, hRd⟩ := exists_radius hd hsq hρ₀ hR₁ hR₂
     (show R₁ ^ d ≤ ρ₀ ^ d - sq ^ d * (α / Λg) by linarith)
@@ -1202,13 +1232,7 @@ theorem exists_goodPoint_graph_near (B N0 : ℕ) :
   have hf' : |β * (1 / (Tgg * ChartScales.Q n))| ≤ chartNorm * (P1 * Y) := by
     rw [abs_mul, abs_of_nonneg (one_div_nonneg.2 (mul_pos hTg hQ).le)]
     exact mul_le_mul hβ hw (one_div_nonneg.2 (mul_pos hTg hQ).le) hK
-  have hf : |β * (1 / (Tgg * ChartScales.Q n))| ≤ μ :=
-    calc |β * (1 / (Tgg * ChartScales.Q n))| ≤ chartNorm * (P1 * Y) := hf'
-      _ ≤ chartNorm * (P1 * δ) := mul_le_mul_of_nonneg_left
-          (mul_le_mul_of_nonneg_left hYδ.le (zero_le_one.trans hP1)) hK
-      _ = chartNorm * P1 * δ := (mul_assoc _ _ _).symm
-      _ ≤ Ktot * δ := mul_le_mul_of_nonneg_right hK2 hδ.le
-      _ = μ := hδK
+  have hf := le_of_scale_lt hf' hK (zero_le_one.trans hP1) hYδ hK2 hδ hδK
   obtain ⟨hflo, hfhi⟩ := abs_le.1 hf
   set t := 1 - T₀ * ChartScales.Q n - β / Tgg with ht_def
   have h1t : 1 - t = T₀ * ChartScales.Q n + β / Tgg := by
@@ -1240,19 +1264,8 @@ theorem exists_goodPoint_graph_near (B N0 : ℕ) :
     rw [hx1, hx3]
     exact hprof
   -- the mask at the new point
-  have hsq0 : sq ≠ 0 := hsq.ne'
-  have hsqm0 : Real.sqrt (ChartScales.Q m) ≠ 0 := hsqm.ne'
-  have hD1 : |r / Real.sqrt (ChartScales.Q m) - ρ₀ / sq / Real.sqrt (ChartScales.Q m)| ≤
-      Ph * Ci * (chartNorm * (Pd * X)) := by
-    have hΔ : r / Real.sqrt (ChartScales.Q m) - ρ₀ / sq / Real.sqrt (ChartScales.Q m) =
-        (sq * r - ρ₀) * (1 / (sq * Real.sqrt (ChartScales.Q m))) := by
-      field_simp
-    rw [hΔ, abs_mul, abs_of_nonneg (one_div_nonneg.2 (mul_pos hsq hsqm).le)]
-    calc |sq * r - ρ₀| * (1 / (sq * Real.sqrt (ChartScales.Q m)))
-        ≤ Ci * (chartNorm * (Pd * X)) * Ph :=
-          mul_le_mul hRabs hs (one_div_nonneg.2 (mul_pos hsq hsqm).le)
-            (mul_nonneg hCi (mul_nonneg hK (mul_nonneg (zero_le_one.trans hPd) hX0)))
-      _ = Ph * Ci * (chartNorm * (Pd * X)) := by ring
+  have hD1 := abs_div_sub_div_le hsq hsqm hRabs hs
+    (mul_nonneg hCi (mul_nonneg hK (mul_nonneg (zero_le_one.trans hPd) hX0)))
   have hD2 : |(1 - t) / ChartScales.Q m -
       (1 - (1 - T₀ * ChartScales.Q n)) / ChartScales.Q m| ≤ chartNorm * (P1 * Y) := by
     have hΔ : (1 - t) / ChartScales.Q m - (1 - (1 - T₀ * ChartScales.Q n)) / ChartScales.Q m =
@@ -1260,45 +1273,9 @@ theorem exists_goodPoint_graph_near (B N0 : ℕ) :
       rw [h1t, sub_sub_cancel, ← sub_div, add_sub_cancel_left, div_div, mul_one_div]
     rw [hΔ, abs_mul, abs_of_nonneg (one_div_nonneg.2 (mul_pos hTg hQm).le)]
     exact mul_le_mul hβ hw' (one_div_nonneg.2 (mul_pos hTg hQm).le) hK
-  have hsum : ChartScales.S m ^ 3 *
-        (Ph * Ci * (chartNorm * (Pd * X)) + chartNorm * (P1 * Y)) ≤
-      (Ph * Ci * (chartNorm * Pd) + chartNorm * P1) * δ :=
-    calc ChartScales.S m ^ 3 * (Ph * Ci * (chartNorm * (Pd * X)) + chartNorm * (P1 * Y))
-        = Ph * Ci * (chartNorm * Pd) * (ChartScales.S m ^ 3 * X) +
-          chartNorm * P1 * (ChartScales.S m ^ 3 * Y) := by ring
-      _ ≤ Ph * Ci * (chartNorm * Pd) * δ + chartNorm * P1 * δ :=
-        add_le_add (mul_le_mul_of_nonneg_left hX.le hc₁) (mul_le_mul_of_nonneg_left hY.le hKP1)
-      _ = (Ph * Ci * (chartNorm * Pd) + chartNorm * P1) * δ := by ring
-  have hdiff : |SelectedPrimary.spatialMask L (SelectedPrimaryCovariance.nativePoint n x L) -
-      SelectedPrimary.spatialMask L (SelectedPrimaryCovariance.nativePoint n x₀ L)| ≤ μ :=
-    calc _ ≤ Cm * ChartScales.S m ^ 3 *
-          max |r / Real.sqrt (ChartScales.Q m) - ρ₀ / sq / Real.sqrt (ChartScales.Q m)|
-            |(1 - t) / ChartScales.Q m -
-              (1 - (1 - T₀ * ChartScales.Q n)) / ChartScales.Q m| :=
-        hlip B N0 L n hr₀ hr ht₀ ht1
-      _ ≤ Cm * ChartScales.S m ^ 3 *
-          (Ph * Ci * (chartNorm * (Pd * X)) + chartNorm * (P1 * Y)) :=
-        mul_le_mul_of_nonneg_left (max_le
-          (hD1.trans (le_add_of_nonneg_right
-            (mul_nonneg hK (mul_nonneg (zero_le_one.trans hP1) hY0))))
-          (hD2.trans (le_add_of_nonneg_left (mul_nonneg
-            (mul_nonneg (zero_le_one.trans hPh) hCi)
-            (mul_nonneg hK (mul_nonneg (zero_le_one.trans hPd) hX0))))))
-          (mul_nonneg hCm (zero_le_one.trans hS1))
-      _ = Cm * (ChartScales.S m ^ 3 *
-          (Ph * Ci * (chartNorm * (Pd * X)) + chartNorm * (P1 * Y))) := mul_assoc _ _ _
-      _ ≤ Cm * ((Ph * Ci * (chartNorm * Pd) + chartNorm * P1) * δ) :=
-        mul_le_mul_of_nonneg_left hsum hCm
-      _ = Cm * (Ph * Ci * (chartNorm * Pd) + chartNorm * P1) * δ := (mul_assoc _ _ _).symm
-      _ ≤ Ktot * δ := mul_le_mul_of_nonneg_right hK3 hδ.le
-      _ = μ := hδK
-  have hc : c₀ / 2 ≤
-      |SelectedPrimary.spatialMask L (SelectedPrimaryCovariance.nativePoint n x L)| := by
-    have h := abs_sub_abs_le_abs_sub
-      (SelectedPrimary.spatialMask L (SelectedPrimaryCovariance.nativePoint n x₀ L))
-      (SelectedPrimary.spatialMask L (SelectedPrimaryCovariance.nativePoint n x L))
-    rw [abs_sub_comm] at h
-    linarith
+  have hc := half_le_of_move hmask (hlip B N0 L n hr₀ hr ht₀ ht1) (hD1.trans_eq (by ring))
+    (hD2.trans_eq (mul_assoc _ _ _).symm) hc₁ hKP1 hX0 hY0 (zero_le_one.trans hS1) hX hY hCm hK3
+    hδ hδK hμc
   obtain ⟨hδx, hwx⟩ := hM₀ x hprofx
   exact ⟨t, r, (L, 0), k, ht1, hr, hnear, ResidualOscillation.goodPoint_of_native hn3 hx hL
     (half_pos hc₀) hc (hδx.trans ((le_max_right _ _).trans (le_max_left _ _))) (le_max_right _ _)

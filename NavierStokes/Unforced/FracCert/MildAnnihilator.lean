@@ -79,7 +79,7 @@ theorem inner_embed_nice (x : X) {φ : Space → Space} (hφ : IsNiceField φ) :
   have hN := niceFieldProps (9 / 8) (by norm_num) (by norm_num)
   obtain ⟨-, hφd, hψn, -, -⟩ := hN φ hφ
   obtain ⟨⟨S, hS⟩, -, -, -, -⟩ := hN _ hψn
-  have hG : MemLp (negSsp φ) (6 / 5) volume := by rw [← hS]; exact S.memLp (6 / 5) volume
+  have hG : MemLp (negSsp φ) (6 / 5) volume := by rw [← hS]; exact S.memLp (6 / 5) (by norm_num) volume
   have hE : PairingEmbed := pairingEmbed embedNormLinear_holds.1 embedNormLinear_holds.2
   have hspec : VelocitySpec velocity :=
     Freq.velocity_spec velocity_holds

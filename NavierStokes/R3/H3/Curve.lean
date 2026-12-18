@@ -137,13 +137,13 @@ def restrict (h : H3Curve u s) {r : Set ℝ} (hrs : r ⊆ s) : H3Curve u r where
   spatial_continuous := fun t ht ↦ h.spatial_continuous t (hrs ht)
   approximation := fun t ht ↦ h.approximation t (hrs ht)
   velocity_continuous := h.velocity_continuous.comp
-    (continuous_subtype_val.subtype_mk (fun t : r ↦ hrs t.property))
+    (continuous_subtypeVal.subtype_mk (fun t : r ↦ hrs t.property))
   first_continuous := fun i ↦ (h.first_continuous i).comp
-    (continuous_subtype_val.subtype_mk (fun t : r ↦ hrs t.property))
+    (continuous_subtypeVal.subtype_mk (fun t : r ↦ hrs t.property))
   second_continuous := fun i j ↦ (h.second_continuous i j).comp
-    (continuous_subtype_val.subtype_mk (fun t : r ↦ hrs t.property))
+    (continuous_subtypeVal.subtype_mk (fun t : r ↦ hrs t.property))
   third_continuous := fun i j k ↦ (h.third_continuous i j k).comp
-    (continuous_subtype_val.subtype_mk (fun t : r ↦ hrs t.property))
+    (continuous_subtypeVal.subtype_mk (fun t : r ↦ hrs t.property))
 
 /-- On a closed interval an `H³` curve has bounded speed. -/
 theorem uniform_speed_bound {a b : ℝ} (h : H3Curve u (Icc a b)) :

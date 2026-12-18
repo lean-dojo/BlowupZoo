@@ -143,7 +143,7 @@ theorem gradHat_ae {φ : Space → Space} (hφ : IsTestField φ) (S : 𝓢(Space
     apply Lp.ext
     filter_upwards [ContinuousLinearMap.coeFn_compLpL (p := 2) (μ := volume) complexifyVec
         (toLpOrZero 2 (partialField φ k)), toLpOrZero_ae (partialField_memLp hφ k 2),
-        SchwartzMap.coeFn_toLp (∂_{unitVector k} S) 2 volume] with x h1 h2 h3
+        SchwartzMap.coeFn_toLp (∂_{unitVector k} S) (p := 2) two_ne_zero volume] with x h1 h2 h3
     rw [complexify, h1, h2, h3, lineDerivOp_apply_eq_fderiv, hSf]
     have hd : HasFDerivAt (fun x => complexifyVec (φ x)) (complexifyVec.comp (fderiv ℝ φ x)) x :=
       complexifyVec.hasFDerivAt.comp x ((hφ.1.differentiable (by simp) x).hasFDerivAt)
@@ -152,7 +152,7 @@ theorem gradHat_ae {φ : Space → Space} (hφ : IsTestField φ) (S : 𝓢(Space
   have e2 : freqTrR ((∂_{unitVector k} S).toLp 2) = (𝓕 (∂_{unitVector k} S)).toLp 2 :=
     SchwartzMap.toLp_fourier_eq _
   rw [e1, e2]
-  filter_upwards [SchwartzMap.coeFn_toLp (𝓕 (∂_{unitVector k} S)) 2 volume] with ξ h
+  filter_upwards [SchwartzMap.coeFn_toLp (𝓕 (∂_{unitVector k} S)) (p := 2) two_ne_zero volume] with ξ h
   rw [h, fourier_lineDerivOp_eq]
   have hg : (fun x : Space => inner ℝ x (unitVector k)).HasTemperateGrowth :=
     ((innerSL ℝ).flip (unitVector k)).hasTemperateGrowth

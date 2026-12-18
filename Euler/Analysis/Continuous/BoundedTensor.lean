@@ -119,7 +119,7 @@ private theorem tensorPath_norm_le (n : ℕ) (A : E [×n]→L[ℝ] C(K, X →ᵇ
     intro x
     apply ContinuousMultilinearMap.ext
     intro v
-    simp only [tensorPath_apply, add_apply, ContinuousMap.add_apply]
+    simp only [tensorPath_apply, add_apply, add_apply]
   map_smul' c A := by
     apply ContinuousMap.ext
     intro t
@@ -127,7 +127,7 @@ private theorem tensorPath_norm_le (n : ℕ) (A : E [×n]→L[ℝ] C(K, X →ᵇ
     intro x
     apply ContinuousMultilinearMap.ext
     intro v
-    simp only [tensorPath_apply, smul_apply, ContinuousMap.smul_apply, RingHom.id_apply]
+    simp only [tensorPath_apply, smul_apply, smul_apply, RingHom.id_apply]
 
 /-- Transposition as a continuous linear map of norm at most one. -/
 @[expose] def tensorPathMap (n : ℕ) :

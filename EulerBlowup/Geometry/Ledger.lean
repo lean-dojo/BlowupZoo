@@ -114,7 +114,8 @@ theorem sum_fGamma_eq (Γb : R2 → ℝ) (vSt : ℝ → R2 → R2) (v : ℕ → 
   have hpdt : pdt (gammaLt Γb Γ n) t x = ∑ m ∈ range n, pdt (Γ m) t x := by
     unfold pdt gammaLt
     rw [derivWithin_fun_add (differentiableWithinAt_const _) (DifferentiableWithinAt.fun_sum hΓt'),
-      derivWithin_fun_sum hΓt', derivWithin_fun_const, Pi.zero_apply, zero_add]
+      derivWithin_fun_sum hΓt', derivWithin_fun_const]
+    exact zero_add _
   have hpd : ∀ k ≤ n, ∀ j : Fin 2,
       pd j (gammaLt Γb Γ k t) x = pd j Γb x + ∑ m ∈ range k, pd j (Γ m t) x := by
     intro k hk j

@@ -43,7 +43,7 @@ private theorem three_quarters_le_originCutoff {x : ℝ} (hx : x ≤ 9 / 2) :
     have h := Real.add_one_le_exp (1 / 3 : ℝ)
     have hp : (4 / 3 : ℝ) ^ 4 ≤ Real.exp (1 / 3 : ℝ) ^ 4 :=
       pow_le_pow_left₀ (by norm_num) (by linarith) 4
-    have hexp := Real.exp_nat_mul (1 / 3 : ℝ) 4
+    have hexp := Real.exp_natCast_mul 4 (1 / 3 : ℝ)
     norm_num at hexp
     rw [← hexp] at hp
     norm_num at hp

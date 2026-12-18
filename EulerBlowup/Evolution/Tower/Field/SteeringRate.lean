@@ -171,7 +171,7 @@ private theorem rate_fixedPoint_aux_window (Φ : (ℝ → ℝ) → ℝ → ℝ) 
     intro u hu
     obtain ⟨a1, a2, a3⟩ := adm u hu
     exact ((hcont _ a1 a2 a3).mono (Icc_subset_Icc hs.1 hs'.2)).comp_continuous
-        continuous_subtype_val (fun t ↦ t.2)
+        continuous_subtypeVal (fun t ↦ t.property)
   set Ψ : C(Icc s s', ℝ) → C(Icc s s', ℝ) := fun u ↦
     if hu : u ∈ X₁ then ⟨fun t ↦ Φ (ext u) t, Φ_cont u hu⟩ else u with hΨ
   have Ψ_apply : ∀ u (_ : u ∈ X₁) (t : Icc s s'), Ψ u t = Φ (ext u) t := by
@@ -195,7 +195,7 @@ private theorem rate_fixedPoint_aux_window (Φ : (ℝ → ℝ) → ℝ → ℝ) 
     obtain ⟨a1, a2, a3⟩ := adm u hu
     refine ⟨by rw [Ψ_apply u hu, hx₀]; exact hpin u hu, fun x ↦ ?_⟩
     rw [Ψ_apply u hu]
-    exact hbd _ a1 a2 a3 x ⟨hs.1.trans x.2.1, x.2.2.trans hs'.2⟩
+    exact hbd _ a1 a2 a3 x ⟨hs.1.trans x.property.1, x.property.2.trans hs'.2⟩
   have hlipΨ : ∀ u ∈ X₁, ∀ v ∈ X₁, dist (Ψ u) (Ψ v) ≤ (1 / 2) * dist u v := by
     intro u hu v hv
     rw [ContinuousMap.dist_le (by positivity)]
@@ -203,15 +203,15 @@ private theorem rate_fixedPoint_aux_window (Φ : (ℝ → ℝ) → ℝ → ℝ) 
     rw [Ψ_apply u hu, Ψ_apply v hv, Real.dist_eq]
     obtain ⟨a1, a2, a3⟩ := adm u hu
     obtain ⟨b1, b2, b3⟩ := adm v hv
-    have hxm : (x : ℝ) ∈ Icc s T' := ⟨x.2.1, x.2.2.trans hs'.2⟩
+    have hxm : (x : ℝ) ∈ Icc s T' := ⟨x.property.1, x.property.2.trans hs'.2⟩
     have h := hvol (ext u) (ext v) a1 a2 a3 b1 b2 b3 s hs (fun r hr ↦ by
       rw [ext_le u r hr.2, ext_le v r hr.2]) x hxm (dist u v)
       (fun r hr ↦ by
-        have hr' : r ∈ Icc s s' := ⟨hr.1, hr.2.trans x.2.2⟩
+        have hr' : r ∈ Icc s s' := ⟨hr.1, hr.2.trans x.property.2⟩
         rw [ext_Icc u hu.1 r hr', ext_Icc v hv.1 r hr', ← Real.dist_eq]
         exact ContinuousMap.dist_apply_le_dist _)
     refine h.trans ?_
-    have h1 : (x : ℝ) - s ≤ s' - s := sub_le_sub_right x.2.2 _
+    have h1 : (x : ℝ) - s ≤ s' - s := sub_le_sub_right x.property.2 _
     have h3 : Kv * ((x : ℝ) - s) ≤ 1 / 2 := (mul_le_mul_of_nonneg_left h1 hKv).trans hδ
     nlinarith [dist_nonneg (x := u) (y := v)]
   set K : NNReal := ⟨1 / 2, by norm_num⟩
@@ -220,7 +220,7 @@ private theorem rate_fixedPoint_aux_window (Φ : (ℝ → ℝ) → ℝ → ℝ) 
         LipschitzWith.of_dist_le_mul fun u v ↦ ?_⟩
     rw [Subtype.dist_eq, Set.MapsTo.val_restrict_apply,
         Set.MapsTo.val_restrict_apply, Subtype.dist_eq]
-    exact hlipΨ u u.2 v v.2
+    exact hlipΨ u u.property v v.property
   set u₀ : C(Icc s s', ℝ) := ContinuousMap.const _ (υ₀ s)
   have hu₀ : u₀ ∈ X₁ := ⟨rfl, fun _ ↦ h₀b s ⟨ht₀.trans hs.1, hs.2⟩⟩
   obtain ⟨u, huX, hfixu, -, -⟩ :=

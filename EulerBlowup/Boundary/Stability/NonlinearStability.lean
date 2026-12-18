@@ -265,6 +265,43 @@ theorem exists_bootstrap_parameters {C₁ C₂ CG ν₁ γ β ε : ℝ} (hν₁ 
     _ = 4 * (K * q) := by ring
     _ < ε := by linarith
 
+/-- **The smallness (6.112) gives the margins**: from `K σ < min (min ε₆ (τ / K₀)) q` with
+`K = |C₁| + C_M + |C₂| + |C_G / (κ μ)|` and `σ = a + b + δ + d` (for `a = ν^{-1/32}`, `b = ν^{-γ}`,
+`d = δ^{1/16}`), the errors of the modes, the inner errors and the far-field forcing are below
+their margins. -/
+private theorem smallness_margins {C₁ CM C₂ CG κ μ a b δ d ε₆ τ K₀ q N E : ℝ} (hCM : 0 ≤ CM)
+    (hκ : 0 < κ) (hμ : 0 < μ) (hμ1 : μ ≤ 1) (hE : 0 < E) (hK₀ : 0 < K₀) (ha : 0 ≤ a) (hb : 0 ≤ b)
+    (hδ : 0 ≤ δ) (hd : 0 ≤ d) (hN : 0 < N) (hε₆ : ε₆ ≤ N / 100) (hε₆E : ε₆ < E)
+    (hsmall : (|C₁| + CM + |C₂| + |CG / (κ * μ)|) * (a + b + δ + d) <
+      min (min ε₆ (τ / K₀)) q) :
+    CM * (δ + b) < N ∧ CM * (δ + b) < q ∧ |C₁| * (δ + b) * K₀ < τ ∧ CG * a < κ * E := by
+  set K := |C₁| + CM + |C₂| + |CG / (κ * μ)| with hKdef
+  have hσ : 0 ≤ a + b + δ + d := by positivity
+  have hK₁ : |C₁| ≤ K := by linarith [abs_nonneg C₂, abs_nonneg (CG / (κ * μ))]
+  have hKM : CM ≤ K := by linarith [abs_nonneg C₁, abs_nonneg C₂, abs_nonneg (CG / (κ * μ))]
+  have hKG : |CG / (κ * μ)| ≤ K := by linarith [abs_nonneg C₁, abs_nonneg C₂]
+  have hC₁ : |C₁| * (δ + b) ≤ K * (a + b + δ + d) :=
+    (mul_le_mul_of_nonneg_left (by linarith) (abs_nonneg _)).trans
+      (mul_le_mul_of_nonneg_right hK₁ hσ)
+  have hCG' : |CG / (κ * μ)| * a ≤ K * (a + b + δ + d) :=
+    (mul_le_mul_of_nonneg_left (by linarith) (abs_nonneg _)).trans
+      (mul_le_mul_of_nonneg_right hKG hσ)
+  have hCMσ : CM * (δ + b) ≤ K * (a + b + δ + d) :=
+    (mul_le_mul_of_nonneg_left (by linarith) hCM).trans (mul_le_mul_of_nonneg_right hKM hσ)
+  refine ⟨?_, hCMσ.trans_lt (hsmall.trans_le (min_le_right _ _)), ?_, ?_⟩
+  · have h := hCMσ.trans_lt (hsmall.trans_le ((min_le_left _ _).trans (min_le_left _ _)))
+    linarith
+  · have h := hC₁.trans_lt (hsmall.trans_le ((min_le_left _ _).trans (min_le_right _ _)))
+    rwa [lt_div_iff₀ hK₀] at h
+  · have h := (hCG'.trans_lt (hsmall.trans_le ((min_le_left _ _).trans
+      (min_le_left _ _)))).trans hε₆E
+    rw [abs_div, abs_of_pos (mul_pos hκ hμ), div_mul_eq_mul_div, div_lt_iff₀ (mul_pos hκ hμ)] at h
+    have : κ * μ * E ≤ κ * E := by
+      have h2 := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hμ1 hκ.le) hE.le
+      rwa [mul_one] at h2
+    have hK : |CG| * a < κ * E := h.trans_le ((mul_comm _ _).trans_le this)
+    exact lt_of_le_of_lt (mul_le_mul_of_nonneg_right (le_abs_self _) ha) hK
+
 /-- **The improvement (6.114) for 3D Euler**, from the bundle of 2D Boussinesq, `P.Spec`, the
 cylinder facts `CylinderCertificates` (the budgets of the mode vorticities in the weighted class,
 the input of (6.92) for the rate) and the estimates of Part I, Sections 6.4.4-6.4.9
@@ -405,51 +442,13 @@ theorem exists_modifiedEnergy₄_lt_of_certificates (C : Certificates P D B) (hP
   have hδνE : δ ≤ νE⁻¹ := hδν₁''.trans (inv_anti₀ (lt_of_lt_of_le one_pos hνE1) hνE'')
   set J := perturbationBound C₁ γ δ ν with hJ
   have hνpos : 0 < ν := lt_of_lt_of_le one_pos (hν₁.trans hνν₁)
-  have hν32 : 0 ≤ ν ^ (-(1 / 32 : ℝ)) := Real.rpow_nonneg hνpos.le _
   have hνγ : 0 ≤ ν ^ (-γ) := Real.rpow_nonneg hνpos.le _
-  have hδβ : 0 ≤ δ ^ (1 / 16 : ℝ) := Real.rpow_nonneg hδ.le _
-  have hσ : 0 ≤ ν ^ (-(1 / 32 : ℝ)) + ν ^ (-γ) + δ + δ ^ (1 / 16 : ℝ) := by positivity
-  have hK₁ : |C₁| ≤ |C₁| + CM + |C₂| + |CG / (κ * growScale 2)| := by
-    linarith [abs_nonneg C₂, abs_nonneg (CG / (κ * growScale 2))]
-  have hKM : CM ≤ |C₁| + CM + |C₂| + |CG / (κ * growScale 2)| := by
-    linarith [abs_nonneg C₁, abs_nonneg C₂, abs_nonneg (CG / (κ * growScale 2))]
-  have hKG : |CG / (κ * growScale 2)| ≤ |C₁| + CM + |C₂| + |CG / (κ * growScale 2)| := by
-    linarith [abs_nonneg C₁, abs_nonneg C₂]
-  have hC₁ : |C₁| * (δ + ν ^ (-γ)) ≤
-      (|C₁| + CM + |C₂| + |CG / (κ * growScale 2)|) *
-        (ν ^ (-(1 / 32 : ℝ)) + ν ^ (-γ) + δ + δ ^ (1 / 16 : ℝ)) :=
-    (mul_le_mul_of_nonneg_left (by linarith) (abs_nonneg _)).trans
-      (mul_le_mul_of_nonneg_right hK₁ hσ)
-  have hCG' : |CG / (κ * growScale 2)| * ν ^ (-(1 / 32 : ℝ)) ≤
-      (|C₁| + CM + |C₂| + |CG / (κ * growScale 2)|) *
-        (ν ^ (-(1 / 32 : ℝ)) + ν ^ (-γ) + δ + δ ^ (1 / 16 : ℝ)) :=
-    (mul_le_mul_of_nonneg_left (by linarith) (abs_nonneg _)).trans
-      (mul_le_mul_of_nonneg_right hKG hσ)
-  have hCMσ : CM * (δ + ν ^ (-γ)) ≤
-      (|C₁| + CM + |C₂| + |CG / (κ * growScale 2)|) *
-        (ν ^ (-(1 / 32 : ℝ)) + ν ^ (-γ) + δ + δ ^ (1 / 16 : ℝ)) :=
-    (mul_le_mul_of_nonneg_left (by linarith) hCM).trans (mul_le_mul_of_nonneg_right hKM hσ)
-  have hJm : CM * (δ + ν ^ (-γ)) < P.nonlinearModeGap := by
-    have h := hCMσ.trans_lt (hsmall.trans_le ((min_le_left _ _).trans (min_le_left _ _)))
-    have hgap := C.scalar.nonlinearModeGap_pos
-    have h1 : ε₆ ≤ P.nonlinearModeGap / 100 := by
-      rw [hε₆]
-      exact div_le_div_of_nonneg_right ((min_le_left _ _).trans (min_le_right _ _))
-        (by norm_num)
-    have h2 : P.nonlinearModeGap / 100 < P.nonlinearModeGap := by linarith
-    exact h.trans_le h1 |>.trans h2
-  have hCMq : CM * (δ + ν ^ (-γ)) < q := hCMσ.trans_lt (hsmall.trans_le (min_le_right _ _))
-  have hJsmall : |C₁| * (δ + ν ^ (-γ)) * K₀ < τ := by
-    have h := hC₁.trans_lt (hsmall.trans_le ((min_le_left _ _).trans (min_le_right _ _)))
-    rwa [lt_div_iff₀ hK₀pos] at h
-  have hK : |CG| * ν ^ (-(1 / 32 : ℝ)) < κ * energyThreshold := by
-    have h := (hCG'.trans_lt (hsmall.trans_le ((min_le_left _ _).trans
-      (min_le_left _ _)))).trans hε₆E
-    rw [habsCG, div_mul_eq_mul_div, div_lt_iff₀ (mul_pos hκ hμ)] at h
-    have : κ * growScale 2 * (energyThreshold : ℝ) ≤ κ * energyThreshold := by
-      have h2 := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hμ1 hκ.le) hEs.le
-      rwa [mul_one] at h2
-    exact h.trans_le ((mul_comm _ _).trans_le this)
+  have hε₆N : ε₆ ≤ P.nonlinearModeGap / 100 := by
+    rw [hε₆]
+    exact div_le_div_of_nonneg_right ((min_le_left _ _).trans (min_le_right _ _)) (by norm_num)
+  obtain ⟨hJm, hCMq, hJsmall, hK'⟩ := smallness_margins hCM hκ hμ hμ1 hEs hK₀pos
+    (Real.rpow_nonneg hνpos.le _) hνγ hδ.le (Real.rpow_nonneg hδ.le _)
+    C.scalar.nonlinearModeGap_pos hε₆N hε₆E hsmall
   have hJle : J ≤ |C₁| * (δ + ν ^ (-γ)) * K₀ := by
     have hpos : 0 ≤ δ + ν ^ (-γ) := add_nonneg hδ.le hνγ
     rw [hJ, perturbationBound]
@@ -459,8 +458,6 @@ theorem exists_modifiedEnergy₄_lt_of_certificates (C : Certificates P D B) (hP
     have h := hJτ.trans_le (min_le_left _ _)
     rw [lt_div_iff₀ (by norm_num [energyThreshold])] at h
     linarith
-  have hK' : CG * ν ^ (-(1 / 32 : ℝ)) < κ * energyThreshold :=
-    lt_of_le_of_lt (mul_le_mul_of_nonneg_right (le_abs_self _) hν32) hK
   -- the regularity of the history
   obtain ⟨S₀, k, α, ω₀, θ₀, T, hA, hT⟩ := hS.admissible
   have hχ := hA.cutoff

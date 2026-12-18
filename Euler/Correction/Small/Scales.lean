@@ -117,7 +117,7 @@ structure Scale (C R E : ℝ) where
 /-- The linearly decreasing Gevrey radius on `[0, 1]`. -/
 @[expose] def Scale.radius {C R E : ℝ} (S : Scale P C R E) : C(Icc (0 : ℝ) 1,ℝ) :=
   ⟨fun t ↦ initialRadius R-2*growth P*(4*S.value*C+S.value)*t.val,
-    continuous_const.sub (continuous_const.mul continuous_subtype_val)⟩
+    continuous_const.sub (continuous_const.mul continuous_subtypeVal)⟩
 
 /-- The radius stays between half the initial radius and the initial radius. -/
 private theorem Scale.radius_bounds {C R E : ℝ} (S : Scale P C R E) (hC : 0 ≤ C)

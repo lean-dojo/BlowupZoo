@@ -390,17 +390,17 @@ theorem bao_of_laddered_windows_pos {E : Type*} [NormedAddCommGroup E] [NormedSp
     (hlad : ∀ n l : ℕ, m ≤ l → Ladders.IsLaddered C n (a l) (b l) f Sz X (amp l) l)
     (hsum : ∀ k l : ℕ, 1 ≤ k → m ≤ l → Ladders.ladderSum X (amp l) l k ≤ L k)
     (hC : ∀ k : ℕ, 0 ≤ C k) : IsBoundedAllOrders t₁ T f := by
-  refine bao_of_cover hf (ι := {l : ℕ // m ≤ l}) (fun i ↦ a i.1) (fun i ↦ b i.1)
-    (fun i ↦ hwin i.1 i.2) (fun t ht ↦ ?_) (fun n ↦ ?_)
+  refine bao_of_cover hf (ι := {l : ℕ // m ≤ l}) (fun i ↦ a i.val) (fun i ↦ b i.val)
+    (fun i ↦ hwin i.val i.property) (fun t ht ↦ ?_) (fun n ↦ ?_)
   · obtain ⟨l, hl, ht'⟩ := hcover t ht
     exact ⟨⟨l, hl⟩, ht'⟩
   · rcases Nat.eq_zero_or_pos n with hn | hn
     · refine ⟨Sz, fun i t ht ↦ ?_⟩
       rw [hn, iteratedDerivWithin_zero]
-      exact (hlad 0 i.1 i.2).2.1 t ht
+      exact (hlad 0 i.val i.property).2.1 t ht
     · refine ⟨C n * L n, fun i t ht ↦ ?_⟩
-      have h := (hlad n i.1 i.2).2.2 n hn le_rfl t ht
-      exact h.trans (mul_le_mul_of_nonneg_left (hsum n i.1 hn i.2) (hC n))
+      have h := (hlad n i.val i.property).2.2 n hn le_rfl t ht
+      exact h.trans (mul_le_mul_of_nonneg_left (hsum n i.val hn i.property) (hC n))
 
 /-- `bao_of_laddered_windows_pos` with the ladder sum bounded at every order. -/
 theorem bao_of_laddered_windows {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -441,7 +441,7 @@ theorem bao_perp {t₁ T : ℝ} {v : ℝ → R2} (hv : IsBoundedAllOrders t₁ T
 theorem bao_outer {t₁ T : ℝ} {u v : ℝ → R2} (hu : IsBoundedAllOrders t₁ T u)
     (hv : IsBoundedAllOrders t₁ T v) :
       IsBoundedAllOrders t₁ T (fun t ↦ Mat2.outer (u t) (v t)) := by
-  have h := bao_bilin ((ContinuousLinearMap.smulRightL ℝ R2 R2).comp
+  have h := bao_bilin ((ContinuousLinearMap.smulRightL ℝ ℝ ℝ R2 R2).comp
     (innerSL ℝ : R2 →L[ℝ] R2 →L[ℝ] ℝ)) hv hu
   refine bao_congr (fun t _ ↦ ?_) h
   simp [Mat2.outer]

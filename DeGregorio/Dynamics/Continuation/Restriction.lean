@@ -31,7 +31,7 @@ theorem restrict {w₀ : ℝ → ℝ} {fields : Fields} {ρ : ℝ → ℝ} {T S 
   have hoo : Ioo (0 : ℝ) S ⊆ Ioo 0 T := Ioo_subset_Ioo_right hST
   have hc : Continuous (fun p : ℝ × Icc (0 : ℝ) S ↦
       (p.1, (⟨(p.2 : ℝ), hcc p.2.property⟩ : Icc (0 : ℝ) T))) :=
-    continuous_fst.prodMk ((continuous_subtype_val.comp continuous_snd).subtype_mk _)
+    continuous_fst.prodMk ((continuous_subtypeVal.comp continuous_snd).subtype_mk _)
   refine ⟨hS, ⟨⟨?_, ?_⟩, ?_, ?_⟩, h.initial, h.initial_velocity,
     h.continuous_vorticity.comp hc, h.continuous_velocity.comp hc,
     fun t ht ↦ h.spatial_vorticity t (hcc ht), h.continuous_rate.mono hcc,

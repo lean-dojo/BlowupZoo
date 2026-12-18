@@ -98,10 +98,10 @@ theorem IsNormalizedHalfOpenTrajectory.exists_extension
   refine ⟨extended, rate, T + S, lt_add_of_pos_right T hn.duration_pos, hj, hagree, ?_, ?_, ?_⟩
   · exact (Iteration.continuous_deriv_joinTimeSlabs h.duration_pos.le hn.duration_pos.le
       hlwx hnwx hwmatch).comp
-      (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd))
+      (continuous_fst.prodMk (continuous_subtypeVal.comp continuous_snd))
   · exact (Iteration.continuous_deriv_joinTimeSlabs h.duration_pos.le hn.duration_pos.le
       hlux hnux humatch).comp
-      (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd))
+      (continuous_fst.prodMk (continuous_subtypeVal.comp continuous_snd))
   · obtain ⟨K, V, hK, hV, hVrep⟩ := hgraph
     choose W hW hWbase using fun t : Ico (0 : ℝ) T ↦ (hB t t.property).1
     let Q : Icc (0 : ℝ) (T + S) → W^{2,2}(ℝ^1) := fun t ↦

@@ -725,8 +725,8 @@ private theorem base_Theta_self {W : StageWindows} {P : DesignParams} {B : Profi
   have hTP : S.Theta m = fun t ↦ -S.Pamp m t := by
     funext t
     simp [SkeletonReadout.Pamp]
-  refine bao_of_cover hsm (ι := {l : ℕ // m ≤ l}) (fun i ↦ S.tIn i.1) (fun i ↦ S.tB i.1)
-    (fun i ↦ tiling_window W P ε N1 k S hS.b m i.1 hm i.2) (fun t ht ↦ ?_) (fun n ↦ ?_)
+  refine bao_of_cover hsm (ι := {l : ℕ // m ≤ l}) (fun i ↦ S.tIn i.val) (fun i ↦ S.tB i.val)
+    (fun i ↦ tiling_window W P ε N1 k S hS.b m i.val hm i.property) (fun t ht ↦ ?_) (fun n ↦ ?_)
   · obtain ⟨l, hl, ht'⟩ := tiling_cover W P ε N1 k S hS.b m hm t ht
     exact ⟨⟨l, hl⟩, ht'⟩
   · obtain ⟨-, -, hrows⟩ := h411 n
@@ -734,12 +734,12 @@ private theorem base_Theta_self {W : StageWindows} {P : DesignParams} {B : Profi
     obtain ⟨_, hwin2, -⟩ := tiling_window W P ε N1 k S hS.b m m hm le_rfl
     obtain ⟨B6, hB6⟩ := base_E6_clm hwin2 hE6 (PiLp.proj (𝕜 := ℝ) 2 (fun _ : Fin 2 ↦ ℝ) 0)
     refine ⟨max B6 (max ((1 + 2 * ε) * S.Pamp m (S.tB m)) (Cm n * L n)), fun i t ht ↦ ?_⟩
-    rcases Nat.eq_or_lt_of_le i.2 with hi | hi
-    · have hi' : i.1 = m := hi.symm
+    rcases Nat.eq_or_lt_of_le i.property with hi | hi
+    · have hi' : i.val = m := hi.symm
       rw [hi', Theta_eq_Ytop S P N1 m]
       exact (hB6 t (hi' ▸ ht)).trans (le_max_left _ _)
     · obtain ⟨-, -, hrows'⟩ := h411 n
-      obtain ⟨-, -, -, hE3, -⟩ := hrows' i.1 (hm.trans i.2)
+      obtain ⟨-, -, -, hE3, -⟩ := hrows' i.val (hm.trans i.property)
       have hlad := hE3 m hm (Nat.succ_le_of_lt hi)
       rw [hTP, iteratedDerivWithin_fun_neg, norm_neg]
       refine le_trans ?_ (le_max_right _ _)
@@ -747,7 +747,7 @@ private theorem base_Theta_self {W : StageWindows} {P : DesignParams} {B : Profi
       · rw [hn, iteratedDerivWithin_zero]
         exact (hlad.2.1 t ht).trans (le_max_left _ _)
       · exact ((hlad.2.2 n hn le_rfl t ht).trans
-          (mul_le_mul_of_nonneg_left (hL n i.1 (Nat.succ_le_of_lt hi))
+          (mul_le_mul_of_nonneg_left (hL n i.val (Nat.succ_le_of_lt hi))
             (bao_masterConst_nonneg h411 n))).trans
           (le_max_right _ _)
 
@@ -766,8 +766,8 @@ private theorem base_Omega_self {W : StageWindows} {P : DesignParams} {B : Profi
     funext t
     simp [SkeletonReadout.Ytop, SkeletonReadout.OmegaHat, e]
     field_simp
-  refine bao_of_cover hsm (ι := {l : ℕ // m ≤ l}) (fun i ↦ S.tIn i.1) (fun i ↦ S.tB i.1)
-    (fun i ↦ tiling_window W P ε N1 k S hS.b m i.1 hm i.2) (fun t ht ↦ ?_) (fun n ↦ ?_)
+  refine bao_of_cover hsm (ι := {l : ℕ // m ≤ l}) (fun i ↦ S.tIn i.val) (fun i ↦ S.tB i.val)
+    (fun i ↦ tiling_window W P ε N1 k S hS.b m i.val hm i.property) (fun t ht ↦ ?_) (fun n ↦ ?_)
   · obtain ⟨l, hl, ht'⟩ := tiling_cover W P ε N1 k S hS.b m hm t ht
     exact ⟨⟨l, hl⟩, ht'⟩
   · obtain ⟨-, -, hrows⟩ := h411 n
@@ -776,19 +776,19 @@ private theorem base_Omega_self {W : StageWindows} {P : DesignParams} {B : Profi
     obtain ⟨B6, hB6⟩ := base_E6_clm hwin2 hE6
       ((N P N1 m / S.sigma (m - 1)) • PiLp.proj (𝕜 := ℝ) 2 (fun _ : Fin 2 ↦ ℝ) 1)
     refine ⟨max B6 (max (W.CW * S.sigma m) (Cm n * L n)), fun i t ht ↦ ?_⟩
-    rcases Nat.eq_or_lt_of_le i.2 with hi | hi
-    · have hi' : i.1 = m := hi.symm
+    rcases Nat.eq_or_lt_of_le i.property with hi | hi
+    · have hi' : i.val = m := hi.symm
       rw [hi', hOY]
       exact (hB6 t (hi' ▸ ht)).trans (le_max_left _ _)
     · obtain ⟨-, -, hrows'⟩ := h411 n
-      obtain ⟨-, -, -, -, hE4, -⟩ := hrows' i.1 (hm.trans i.2)
+      obtain ⟨-, -, -, -, hE4, -⟩ := hrows' i.val (hm.trans i.property)
       have hlad := hE4 m hm (Nat.succ_le_of_lt hi)
       refine le_trans ?_ (le_max_right _ _)
       rcases Nat.eq_zero_or_pos n with hn | hn
       · rw [hn, iteratedDerivWithin_zero]
         exact (hlad.2.1 t ht).trans (le_max_left _ _)
       · exact ((hlad.2.2 n hn le_rfl t ht).trans
-          (mul_le_mul_of_nonneg_left (hL n i.1 (Nat.succ_le_of_lt hi))
+          (mul_le_mul_of_nonneg_left (hL n i.val (Nat.succ_le_of_lt hi))
             (bao_masterConst_nonneg h411 n))).trans
           (le_max_right _ _)
 

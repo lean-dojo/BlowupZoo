@@ -47,21 +47,22 @@ private theorem abs_poly_eval_le_mul_norm {M : ℕ} (G : Analysis.Poly M) (x : R
   have hx1 : |x 1| ≤ 1 := (Real.norm_eq_abs _ ▸ PiLp.norm_apply_le x 1).trans hx
   unfold Analysis.Poly.eval
   refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
-  have hterm : ∀ ij : Analysis.Idx M, |G ij * (x 0) ^ (ij.1.1 : ℕ) * (x 1) ^ (ij.1.2 : ℕ) /
-      ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))| ≤ ‖G‖ := by
+  have hterm : ∀ ij : Analysis.Idx M, |G ij * (x 0) ^ (ij.val.1 : ℕ) * (x 1) ^ (ij.val.2 : ℕ) /
+      ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ))| ≤ ‖G‖ := by
     intro ij
-    have hf : (1 : ℝ) ≤ (Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ) := by
-      have h1 : (1 : ℝ) ≤ Nat.factorial ij.1.1 := by exact_mod_cast Nat.factorial_pos _
-      have h2 : (1 : ℝ) ≤ Nat.factorial ij.1.2 := by exact_mod_cast Nat.factorial_pos _
+    have hf : (1 : ℝ) ≤ (Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ) := by
+      have h1 : (1 : ℝ) ≤ Nat.factorial ij.val.1 := by exact_mod_cast Nat.factorial_pos _
+      have h2 : (1 : ℝ) ≤ Nat.factorial ij.val.2 := by exact_mod_cast Nat.factorial_pos _
       nlinarith
-    have hfpos : (0 : ℝ) < (Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ) := by linarith
+    have hfpos : (0 : ℝ) < (Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 :
+        ℝ) := by linarith
     rw [abs_div, abs_of_pos hfpos, div_le_iff₀ hfpos, abs_mul, abs_mul, abs_pow, abs_pow]
-    have ha : |x 0| ^ (ij.1.1 : ℕ) ≤ 1 := pow_le_one₀ (abs_nonneg _) hx0
-    have hb : |x 1| ^ (ij.1.2 : ℕ) ≤ 1 := pow_le_one₀ (abs_nonneg _) hx1
+    have ha : |x 0| ^ (ij.val.1 : ℕ) ≤ 1 := pow_le_one₀ (abs_nonneg _) hx0
+    have hb : |x 1| ^ (ij.val.2 : ℕ) ≤ 1 := pow_le_one₀ (abs_nonneg _) hx1
     have hG : |G ij| ≤ ‖G‖ := by rw [← Real.norm_eq_abs]; exact norm_le_pi_norm G ij
-    calc |G ij| * |x 0| ^ (ij.1.1 : ℕ) * |x 1| ^ (ij.1.2 : ℕ) ≤ ‖G‖ * 1 * 1 := by
+    calc |G ij| * |x 0| ^ (ij.val.1 : ℕ) * |x 1| ^ (ij.val.2 : ℕ) ≤ ‖G‖ * 1 * 1 := by
           gcongr
-      _ ≤ ‖G‖ * ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ)) := by
+      _ ≤ ‖G‖ * ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ)) := by
           nlinarith [norm_nonneg G]
   have hcard : (Fintype.card (Analysis.Idx M) : ℝ) ≤ ((M : ℝ) + 1) ^ 2 := by
     have h1 : Fintype.card (Analysis.Idx M) ≤ (M + 1) ^ 2 := by
@@ -69,8 +70,8 @@ private theorem abs_poly_eval_le_mul_norm {M : ℕ} (G : Analysis.Poly M) (x : R
             Fintype.card_subtype_le _
         _ = (M + 1) ^ 2 := by simp [pow_two]
     exact_mod_cast h1
-  calc ∑ ij : Analysis.Idx M, |G ij * (x 0) ^ (ij.1.1 : ℕ) * (x 1) ^ (ij.1.2 : ℕ) /
-        ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))|
+  calc ∑ ij : Analysis.Idx M, |G ij * (x 0) ^ (ij.val.1 : ℕ) * (x 1) ^ (ij.val.2 : ℕ) /
+        ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ))|
       ≤ ∑ _ij : Analysis.Idx M, ‖G‖ := Finset.sum_le_sum fun ij _ ↦ hterm ij
     _ = Fintype.card (Analysis.Idx M) * ‖G‖ := by simp
     _ ≤ ((M : ℝ) + 1) ^ 2 * ‖G‖ := by gcongr
@@ -171,19 +172,20 @@ private theorem eq_zero_of_hnorm_eq_zero {M : ℕ} (G : Analysis.Poly M)
 the sup norm. -/
 private theorem exists_norm_le_mul_hnorm_of_homogeneous (M n : ℕ) : ∃ C : ℝ, 0 ≤ C ∧ ∀ G :
     Analysis.Poly M,
-    (∀ ij : Analysis.Idx M, (ij.1.1 : ℕ) + ij.1.2 ≠ n → G ij = 0) → ‖G‖ ≤ C * Layer.hnorm G := by
+    (∀ ij : Analysis.Idx M, (ij.val.1 : ℕ) + ij.val.2 ≠ n → G ij =
+        0) → ‖G‖ ≤ C * Layer.hnorm G := by
   set W : Set (Analysis.Poly M) :=
-    {G | ∀ ij : Analysis.Idx M, (ij.1.1 : ℕ) + ij.1.2 ≠ n → G ij = 0} with hW
+    {G | ∀ ij : Analysis.Idx M, (ij.val.1 : ℕ) + ij.val.2 ≠ n → G ij = 0} with hW
   have hWc : IsClosed W := by
     have : W = ⋂ ij : Analysis.Idx M,
-        {G : Analysis.Poly M | (ij.1.1 : ℕ) + ij.1.2 ≠ n → G ij = 0} := by
+        {G : Analysis.Poly M | (ij.val.1 : ℕ) + ij.val.2 ≠ n → G ij = 0} := by
       ext G; simp [hW]
     rw [this]
     refine isClosed_iInter fun ij ↦ ?_
-    by_cases hij : (ij.1.1 : ℕ) + ij.1.2 = n
-    · have : {G : Analysis.Poly M | (ij.1.1 : ℕ) + ij.1.2 ≠ n → G ij = 0} = Set.univ := by grind
+    by_cases hij : (ij.val.1 : ℕ) + ij.val.2 = n
+    · have : {G : Analysis.Poly M | (ij.val.1 : ℕ) + ij.val.2 ≠ n → G ij = 0} = Set.univ := by grind
       rw [this]; exact isClosed_univ
-    · have : {G : Analysis.Poly M | (ij.1.1 : ℕ) + ij.1.2 ≠ n → G ij = 0} =
+    · have : {G : Analysis.Poly M | (ij.val.1 : ℕ) + ij.val.2 ≠ n → G ij = 0} =
           {G | G ij = 0} := by grind
       rw [this]
       exact isClosed_eq (continuous_apply ij) continuous_const
@@ -225,11 +227,11 @@ private theorem exists_norm_le_mul_hnorm_of_homogeneous (M n : ℕ) : ∃ C : �
 part of that degree. -/
 private theorem exists_abs_coeff_le_mul_hnorm_homog (M : ℕ) : ∃ C : ℝ, 0 ≤ C ∧
     ∀ (G : Analysis.Poly M) (ij : Analysis.Idx M),
-    |G ij| ≤ C * Layer.hnorm (G.homog ((ij.1.1 : ℕ) + ij.1.2)) := by
+    |G ij| ≤ C * Layer.hnorm (G.homog ((ij.val.1 : ℕ) + ij.val.2)) := by
   choose C hC using fun n ↦ exists_norm_le_mul_hnorm_of_homogeneous M n
   refine ⟨∑ n ∈ Finset.range (M + 1), C n, Finset.sum_nonneg fun n _ ↦ (hC n).1, fun G ij ↦ ?_⟩
-  set n : ℕ := (ij.1.1 : ℕ) + ij.1.2 with hn
-  have hH : ∀ ab : Analysis.Idx M, (ab.1.1 : ℕ) + ab.1.2 ≠ n → G.homog n ab = 0 := by
+  set n : ℕ := (ij.val.1 : ℕ) + ij.val.2 with hn
+  have hH : ∀ ab : Analysis.Idx M, (ab.val.1 : ℕ) + ab.val.2 ≠ n → G.homog n ab = 0 := by
     intro ab hab; simp [Analysis.Poly.homog, hab]
   have h1 := (hC n).2 (G.homog n) hH
   have h2 : |G ij| = |G.homog n ij| := by simp [Analysis.Poly.homog, hn]
@@ -248,20 +250,20 @@ an explicit constant in `M` times `A ℓ' ^ max (2 - (p + q)) 0`, when the coeff
 least 1 are at most `A`. -/
 theorem abs_mixedPartial_beyond_linear_le {M : ℕ} (G : Analysis.Poly M) (A ℓ' : ℝ) (hA : 0 ≤ A)
     (hℓ : 0 < ℓ') (hℓ1 : ℓ' ≤ 1)
-    (hG : ∀ ij : Analysis.Idx M, 1 ≤ (ij.1.1 : ℕ) + ij.1.2 → |G ij| ≤ A)
+    (hG : ∀ ij : Analysis.Idx M, 1 ≤ (ij.val.1 : ℕ) + ij.val.2 → |G ij| ≤ A)
     (p q : ℕ) (x : R2) (hx : ‖x‖ ≤ 2 * ℓ') :
     |Analysis.mixedPartial p q (fun y ↦ ∑ ij : Analysis.Idx M,
-        (if (ij.1.1 : ℕ) + ij.1.2 ≤ 1 then 0 else
-        G ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))) *
-            Analysis.monom ij.1.1 ij.1.2 y) x| ≤
+        (if (ij.val.1 : ℕ) + ij.val.2 ≤ 1 then 0 else
+        G ij / ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ))) *
+            Analysis.monom ij.val.1 ij.val.2 y) x| ≤
       ((M : ℝ) + 1) ^ 2 * (A * ((M : ℝ) + 1) ^ (M + 2) * ((M : ℝ) + 1) ^ (M + 2) * 2 ^ M) *
         ℓ' ^ (max (2 - (p + q)) 0) := by
-  have hfun : (fun y ↦ ∑ ij : Analysis.Idx M, (if (ij.1.1 : ℕ) + ij.1.2 ≤ 1 then 0 else
-      G ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))) *
-          Analysis.monom ij.1.1 ij.1.2 y) =
-      fun y ↦ ∑ ij : Analysis.Idx M, (if (ij.1.1 : ℕ) + ij.1.2 < 2 then 0 else
-        G ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))) *
-            Analysis.monom ij.1.1 ij.1.2 y := by
+  have hfun : (fun y ↦ ∑ ij : Analysis.Idx M, (if (ij.val.1 : ℕ) + ij.val.2 ≤ 1 then 0 else
+      G ij / ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ))) *
+          Analysis.monom ij.val.1 ij.val.2 y) =
+      fun y ↦ ∑ ij : Analysis.Idx M, (if (ij.val.1 : ℕ) + ij.val.2 < 2 then 0 else
+        G ij / ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ))) *
+            Analysis.monom ij.val.1 ij.val.2 y := by
     norm_num
   rw [hfun]
   exact Layer.abs_mixedPartial_high_part_le G A ℓ' hA hℓ hℓ1 2
@@ -307,11 +309,11 @@ private theorem phase_nonlinear_part_small : ∀ M : ℕ, ∃ C : ℝ, 1 ≤ C �
   set G := R.Xt t
   set A : ℝ := (CN + 1) * Cmax * (γ * (1 + T) * P) ^ (M ^ 2) with hA
   have hA0 : 0 ≤ A := by positivity
-  have hcoef : ∀ ij : Analysis.Idx M, 1 ≤ (ij.1.1 : ℕ) + ij.1.2 → |G ij| ≤ A := by
+  have hcoef : ∀ ij : Analysis.Idx M, 1 ≤ (ij.val.1 : ℕ) + ij.val.2 → |G ij| ≤ A := by
     intro ij h1
     refine (hCN G ij).trans ?_
-    set n : ℕ := (ij.1.1 : ℕ) + ij.1.2
-    have hnM : n ≤ M := ij.2
+    set n : ℕ := (ij.val.1 : ℕ) + ij.val.2
+    have hnM : n ≤ M := ij.property
     have hh := hC0 κ g B R γ P T hL t ht n hnM
     have hc1 : C0 n ≤ Cmax := by
       have hsingle : C0 n ≤ ∑ m ∈ Finset.range (M + 1), C0 m :=
@@ -327,18 +329,18 @@ private theorem phase_nonlinear_part_small : ∀ M : ℕ, ∃ C : ℝ, 1 ≤ C �
       _ ≤ (CN + 1) * (C0 n * γ ^ (n ^ 2) * (1 + T) ^ n * P ^ n) := by gcongr
       _ ≤ (CN + 1) * (Cmax * γ ^ (M ^ 2) * (1 + T) ^ (M ^ 2) * P ^ (M ^ 2)) := by gcongr
       _ = A := by rw [hA, mul_pow, mul_pow]; ring
-  set c : Analysis.Idx M → ℝ := fun ij ↦ if (ij.1.1 : ℕ) + ij.1.2 ≤ 1 then 0 else
-      G ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))
+  set c : Analysis.Idx M → ℝ := fun ij ↦ if (ij.val.1 : ℕ) + ij.val.2 ≤ 1 then 0 else
+      G ij / ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ))
   have hRf : (fun x ↦ R.X t x - Analysis.taylorTrunc 1 (R.X t) x) =
-      fun x ↦ ∑ ij : Analysis.Idx M, c ij * Analysis.monom ij.1.1 ij.1.2 x := by
+      fun x ↦ ∑ ij : Analysis.Idx M, c ij * Analysis.monom ij.val.1 ij.val.2 x := by
     funext x
     exact Layer.poly_eval_sub_taylorTrunc_one G x
   have hsmooth : ContDiff ℝ (⊤ : ℕ∞) (fun x ↦
-      ∑ ij : Analysis.Idx M, c ij * Analysis.monom ij.1.1 ij.1.2 x) :=
+      ∑ ij : Analysis.Idx M, c ij * Analysis.monom ij.val.1 ij.val.2 x) :=
     ContDiff.sum fun ij _ ↦ Analysis.const_mul_monom_contDiff _ _ _
   have hpt : ∀ (p q : ℕ), p + q ≤ M + 2 → ∀ x : R2, ‖x‖ ≤ 2 * ℓ' →
       |Analysis.mixedPartial p q (fun y ↦ ∑ ij : Analysis.Idx M,
-          c ij * Analysis.monom ij.1.1 ij.1.2 y) x| ≤
+          c ij * Analysis.monom ij.val.1 ij.val.2 y) x| ≤
         K0 * A * ℓ' ^ (max (2 - (p + q)) 0) := by
     intro p q hpq x hx
     have := abs_mixedPartial_beyond_linear_le G A ℓ' hA0 hℓ hℓ1 hcoef p q x hx
@@ -355,7 +357,7 @@ private theorem phase_nonlinear_part_small : ∀ M : ℕ, ∃ C : ℝ, 1 ≤ C �
       rw [dist_zero_right] at this
       exact this.le
     have hk : ContDiff ℝ (w.length : ℕ) (fun y ↦
-        ∑ ij : Analysis.Idx M, c ij * Analysis.monom ij.1.1 ij.1.2 y) :=
+        ∑ ij : Analysis.Idx M, c ij * Analysis.monom ij.val.1 ij.val.2 y) :=
       hsmooth.of_le (by exact_mod_cast le_top)
     rw [Analysis.iterPartial_eq_mixedPartial hk w le_rfl]
     have hcnt := PDE.count_zero_add_count_one w
@@ -382,22 +384,22 @@ private theorem phase_nonlinear_part_small : ∀ M : ℕ, ∃ C : ℝ, 1 ≤ C �
       exact Differentiable.fun_sum fun i _ ↦ Differentiable.fun_sum fun j _ ↦
         (Analysis.monom_differentiable _ _).const_mul _
     have hRf' : (fun y ↦ Analysis.Poly.eval G y - Analysis.taylorTrunc 1 (Analysis.Poly.eval G) y) =
-        fun y ↦ ∑ ij : Analysis.Idx M, c ij * Analysis.monom ij.1.1 ij.1.2 y := by cas
+        fun y ↦ ∑ ij : Analysis.Idx M, c ij * Analysis.monom ij.val.1 ij.val.2 y := by cas
     have hsub : fderiv ℝ (Analysis.Poly.eval G) x - fderiv ℝ (Analysis.Poly.eval G) 0 =
-        fderiv ℝ (fun y ↦ ∑ ij : Analysis.Idx M, c ij * Analysis.monom ij.1.1 ij.1.2 y) x := by
+        fderiv ℝ (fun y ↦ ∑ ij : Analysis.Idx M, c ij * Analysis.monom ij.val.1 ij.val.2 y) x := by
       rw [← hRf', fderiv_fun_sub (hD x) (hDT x), Layer.fderiv_taylorTrunc_one_poly G x]
     rw [hsub]
     refine (BoussinesqBlowup.norm_le_abs_apply_e_add _).trans ?_
     have h0 := hpt 1 0 (by omega) x hxn
     have h1 := hpt 0 1 (by omega) x hxn
     have e0 : fderiv ℝ (fun y ↦ ∑ ij : Analysis.Idx M,
-        c ij * Analysis.monom ij.1.1 ij.1.2 y) x (e 0) =
+        c ij * Analysis.monom ij.val.1 ij.val.2 y) x (e 0) =
         Analysis.mixedPartial 1 0 (fun y ↦
-          ∑ ij : Analysis.Idx M, c ij * Analysis.monom ij.1.1 ij.1.2 y) x := rfl
+          ∑ ij : Analysis.Idx M, c ij * Analysis.monom ij.val.1 ij.val.2 y) x := rfl
     have e1 : fderiv ℝ (fun y ↦ ∑ ij : Analysis.Idx M,
-        c ij * Analysis.monom ij.1.1 ij.1.2 y) x (e 1) =
+        c ij * Analysis.monom ij.val.1 ij.val.2 y) x (e 1) =
         Analysis.mixedPartial 0 1 (fun y ↦
-          ∑ ij : Analysis.Idx M, c ij * Analysis.monom ij.1.1 ij.1.2 y) x := rfl
+          ∑ ij : Analysis.Idx M, c ij * Analysis.monom ij.val.1 ij.val.2 y) x := rfl
     rw [e0, e1]
     have hmax : max (2 - (1 + 0)) 0 = 1 := by norm_num
     have hmax' : max (2 - (0 + 1)) 0 = 1 := by norm_num
@@ -440,10 +442,10 @@ private theorem advect_term_indices (M : ℕ) (V : R2 → R2) (G : Analysis.Poly
     (hk : ((if ((k.2.1.2 : ℕ) ≤ (k.2.1.1 : ℕ)) then
       Analysis.vjet V k.1 k.2.1.2 ((k.2.1.1 : ℕ) - k.2.1.2) / ((Nat.factorial (k.2.1.2 : ℕ) : ℝ) *
         (Nat.factorial ((k.2.1.1 : ℕ) - k.2.1.2) : ℝ)) else 0) *
-    (G k.2.2 / ((Nat.factorial (k.2.2.1.1 : ℕ) : ℝ) * (Nat.factorial (k.2.2.1.2 : ℕ) : ℝ))) *
-    (if k.1 = 0 then ((k.2.2.1.1 : ℕ) : ℝ) else ((k.2.2.1.2 : ℕ) : ℝ))) ≠ 0) :
-    (k.2.1.2 : ℕ) ≤ (k.2.1.1 : ℕ) ∧ (k.1 = 0 → 1 ≤ (k.2.2.1.1 : ℕ)) ∧
-    (k.1 ≠ 0 → 1 ≤ (k.2.2.1.2 : ℕ)) := by
+    (G k.2.2 / ((Nat.factorial (k.2.2.val.1 : ℕ) : ℝ) * (Nat.factorial (k.2.2.val.2 : ℕ) : ℝ))) *
+    (if k.1 = 0 then ((k.2.2.val.1 : ℕ) : ℝ) else ((k.2.2.val.2 : ℕ) : ℝ))) ≠ 0) :
+    (k.2.1.2 : ℕ) ≤ (k.2.1.1 : ℕ) ∧ (k.1 = 0 → 1 ≤ (k.2.2.val.1 : ℕ)) ∧
+    (k.1 ≠ 0 → 1 ≤ (k.2.2.val.2 : ℕ)) := by
   have h1 := left_ne_zero_of_mul (left_ne_zero_of_mul hk)
   have h3 := right_ne_zero_of_mul hk
   refine ⟨?_, ?_, ?_⟩
@@ -453,13 +455,13 @@ private theorem advect_term_indices (M : ℕ) (V : R2 → R2) (G : Analysis.Poly
     by_contra ha
     apply h3
     rw [ite_eq_left hm]
-    have : (k.2.2.1.1 : ℕ) = 0 := by omega
+    have : (k.2.2.val.1 : ℕ) = 0 := by omega
     simp [this]
   · intro hm
     by_contra hb
     apply h3
     rw [ite_eq_right hm]
-    have : (k.2.2.1.2 : ℕ) = 0 := by omega
+    have : (k.2.2.val.2 : ℕ) = 0 := by omega
     simp [this]
 
 /-- Degree bookkeeping for a term of the transport remainder: the degree of the product monomial is
@@ -469,21 +471,23 @@ theorem advect_term_degree (M : ℕ) (V : R2 → R2) (G : Analysis.Poly M)
     (hk : ((if ((k.2.1.2 : ℕ) ≤ (k.2.1.1 : ℕ)) then
       Analysis.vjet V k.1 k.2.1.2 ((k.2.1.1 : ℕ) - k.2.1.2) / ((Nat.factorial (k.2.1.2 : ℕ) : ℝ) *
         (Nat.factorial ((k.2.1.1 : ℕ) - k.2.1.2) : ℝ)) else 0) *
-    (G k.2.2 / ((Nat.factorial (k.2.2.1.1 : ℕ) : ℝ) * (Nat.factorial (k.2.2.1.2 : ℕ) : ℝ))) *
-    (if k.1 = 0 then ((k.2.2.1.1 : ℕ) : ℝ) else ((k.2.2.1.2 : ℕ) : ℝ))) ≠ 0) :
-    (if k.1 = 0 then (k.2.1.2 : ℕ) + ((k.2.2.1.1 : ℕ) - 1) else (k.2.1.2 : ℕ) + (k.2.2.1.1 : ℕ)) +
+    (G k.2.2 / ((Nat.factorial (k.2.2.val.1 : ℕ) : ℝ) * (Nat.factorial (k.2.2.val.2 : ℕ) : ℝ))) *
+    (if k.1 = 0 then ((k.2.2.val.1 : ℕ) : ℝ) else ((k.2.2.val.2 : ℕ) : ℝ))) ≠ 0) :
+    (if k.1 = 0 then (k.2.1.2 : ℕ) + ((k.2.2.val.1 : ℕ) - 1) else (k.2.1.2 : ℕ) + (k.2.2.val.1 :
+        ℕ)) +
       (if k.1 =
         0 then
         ((k.2.1.1 : ℕ) - k.2.1.2) +
-         (k.2.2.1.2 : ℕ) else ((k.2.1.1 : ℕ) - k.2.1.2) + ((k.2.2.1.2 : ℕ) - 1)) ≤ 2 * M - 1 ∧
-      (if k.1 = 0 then (k.2.1.2 : ℕ) + ((k.2.2.1.1 : ℕ) - 1) else (k.2.1.2 : ℕ) + (k.2.2.1.1 : ℕ)) +
+         (k.2.2.val.2 : ℕ) else ((k.2.1.1 : ℕ) - k.2.1.2) + ((k.2.2.val.2 : ℕ) - 1)) ≤ 2 * M - 1 ∧
+      (if k.1 = 0 then (k.2.1.2 : ℕ) + ((k.2.2.val.1 : ℕ) - 1) else (k.2.1.2 : ℕ) + (k.2.2.val.1 :
+          ℕ)) +
         (if k.1 =
           0 then
           ((k.2.1.1 : ℕ) - k.2.1.2) +
-           (k.2.2.1.2 : ℕ) else ((k.2.1.1 : ℕ) - k.2.1.2) + ((k.2.2.1.2 : ℕ) - 1)) + 1 =
-        (k.2.1.1 : ℕ) + ((k.2.2.1.1 : ℕ) + k.2.2.1.2) := by
+           (k.2.2.val.2 : ℕ) else ((k.2.1.1 : ℕ) - k.2.1.2) + ((k.2.2.val.2 : ℕ) - 1)) + 1 =
+        (k.2.1.1 : ℕ) + ((k.2.2.val.1 : ℕ) + k.2.2.val.2) := by
   obtain ⟨hji, ha, hb⟩ := advect_term_indices M V G k hk
-  have habM : (k.2.2.1.1 : ℕ) + k.2.2.1.2 ≤ M := k.2.2.2
+  have habM : (k.2.2.val.1 : ℕ) + k.2.2.val.2 ≤ M := k.2.2.property
   by_cases hm : k.1 = 0
   · have ha1 := ha hm
     simp only [hm, ite_true]
@@ -508,17 +512,19 @@ theorem RX_poly {κ : ℝ} {M : ℕ} {g : RingGeom} {B : NodeBackground g}
           Analysis.vjet V k.1 k.2.1.2 ((k.2.1.1 : ℕ) - k.2.1.2) /
               ((Nat.factorial (k.2.1.2 : ℕ) : ℝ) *
             (Nat.factorial ((k.2.1.1 : ℕ) - k.2.1.2) : ℝ)) else 0) *
-        (G k.2.2 / ((Nat.factorial (k.2.2.1.1 : ℕ) : ℝ) * (Nat.factorial (k.2.2.1.2 : ℕ) : ℝ))) *
-        (if k.1 = 0 then ((k.2.2.1.1 : ℕ) : ℝ) else ((k.2.2.1.2 : ℕ) : ℝ)))
+        (G k.2.2 / ((Nat.factorial (k.2.2.val.1 : ℕ) : ℝ) * (Nat.factorial (k.2.2.val.2 : ℕ) :
+            ℝ))) *
+        (if k.1 = 0 then ((k.2.2.val.1 : ℕ) : ℝ) else ((k.2.2.val.2 : ℕ) : ℝ)))
   set Pf : (Fin 2 × (Fin (M + 1) × Fin (M + 1)) × Analysis.Idx M) → ℕ :=
     fun k ↦
-        (if k.1 = 0 then (k.2.1.2 : ℕ) + ((k.2.2.1.1 : ℕ) - 1) else (k.2.1.2 : ℕ) + (k.2.2.1.1 : ℕ))
+        (if k.1 = 0 then (k.2.1.2 : ℕ) + ((k.2.2.val.1 : ℕ) - 1) else (k.2.1.2 : ℕ) + (k.2.2.val.1
+            : ℕ))
   set Qf : (Fin 2 × (Fin (M + 1) × Fin (M + 1)) × Analysis.Idx M) → ℕ :=
     fun k ↦
         (if k.1 =
           0 then
           ((k.2.1.1 : ℕ) - k.2.1.2) +
-           (k.2.2.1.2 : ℕ) else ((k.2.1.1 : ℕ) - k.2.1.2) + ((k.2.2.1.2 : ℕ) - 1))
+           (k.2.2.val.2 : ℕ) else ((k.2.1.1 : ℕ) - k.2.1.2) + ((k.2.2.val.2 : ℕ) - 1))
   have hfacts : ∀ k, C k ≠ 0 → Pf k + Qf k ≤ 2 * M - 1 := fun k hk ↦
     (advect_term_degree M V G k hk).1
   have hF : advect (Analysis.taylorTruncVec M V) (Analysis.Poly.eval G) =
@@ -611,11 +617,11 @@ theorem exists_cnormOn_RX_le : ∀ M : ℕ, ∃ C : ℝ, 1 ≤ C ∧ ∃ e : ℕ
   set G := R.Xt t
   set A : ℝ := (CN + 1) * Cmax * (γ * (1 + T) * P) ^ (M ^ 2) with hA
   have hA0 : 0 ≤ A := by positivity
-  have hcoef : ∀ ij : Analysis.Idx M, 1 ≤ (ij.1.1 : ℕ) + ij.1.2 → |G ij| ≤ A := by
+  have hcoef : ∀ ij : Analysis.Idx M, 1 ≤ (ij.val.1 : ℕ) + ij.val.2 → |G ij| ≤ A := by
     intro ij h1
     refine (hCN G ij).trans ?_
-    set n : ℕ := (ij.1.1 : ℕ) + ij.1.2
-    have hnM : n ≤ M := ij.2
+    set n : ℕ := (ij.val.1 : ℕ) + ij.val.2
+    have hnM : n ≤ M := ij.property
     have hh := hC0 κ g B R γ P T hL t ht n hnM
     have hc1 : C0 n ≤ Cmax := by
       have hsingle : C0 n ≤ ∑ m ∈ Finset.range (M + 1), C0 m :=
@@ -637,17 +643,19 @@ theorem exists_cnormOn_RX_le : ∀ M : ℕ, ∃ C : ℝ, 1 ≤ C ∧ ∃ e : ℕ
           Analysis.vjet V k.1 k.2.1.2 ((k.2.1.1 : ℕ) - k.2.1.2) /
               ((Nat.factorial (k.2.1.2 : ℕ) : ℝ) *
             (Nat.factorial ((k.2.1.1 : ℕ) - k.2.1.2) : ℝ)) else 0) *
-        (G k.2.2 / ((Nat.factorial (k.2.2.1.1 : ℕ) : ℝ) * (Nat.factorial (k.2.2.1.2 : ℕ) : ℝ))) *
-        (if k.1 = 0 then ((k.2.2.1.1 : ℕ) : ℝ) else ((k.2.2.1.2 : ℕ) : ℝ))) with hC
+        (G k.2.2 / ((Nat.factorial (k.2.2.val.1 : ℕ) : ℝ) * (Nat.factorial (k.2.2.val.2 : ℕ) :
+            ℝ))) *
+        (if k.1 = 0 then ((k.2.2.val.1 : ℕ) : ℝ) else ((k.2.2.val.2 : ℕ) : ℝ))) with hC
   set Pf : (Fin 2 × (Fin (M + 1) × Fin (M + 1)) × Analysis.Idx M) → ℕ :=
     fun k ↦
-        (if k.1 = 0 then (k.2.1.2 : ℕ) + ((k.2.2.1.1 : ℕ) - 1) else (k.2.1.2 : ℕ) + (k.2.2.1.1 : ℕ))
+        (if k.1 = 0 then (k.2.1.2 : ℕ) + ((k.2.2.val.1 : ℕ) - 1) else (k.2.1.2 : ℕ) + (k.2.2.val.1
+            : ℕ))
   set Qf : (Fin 2 × (Fin (M + 1) × Fin (M + 1)) × Analysis.Idx M) → ℕ :=
     fun k ↦
         (if k.1 =
           0 then
           ((k.2.1.1 : ℕ) - k.2.1.2) +
-           (k.2.2.1.2 : ℕ) else ((k.2.1.1 : ℕ) - k.2.1.2) + ((k.2.2.1.2 : ℕ) - 1))
+           (k.2.2.val.2 : ℕ) else ((k.2.1.1 : ℕ) - k.2.1.2) + ((k.2.2.val.2 : ℕ) - 1))
   have hF : advect (Analysis.taylorTruncVec M V) (Analysis.Poly.eval G) =
       fun x ↦ ∑ k, C k * Analysis.monom (Pf k) (Qf k) x := by
     funext x
@@ -669,14 +677,14 @@ theorem exists_cnormOn_RX_le : ∀ M : ℕ, ∃ C : ℝ, 1 ≤ C ∧ ∃ e : ℕ
     have hk' : C k ≠ 0 ∧ M < Pf k + Qf k := by grind
     obtain ⟨hCk, hdeg⟩ := hk'
     obtain ⟨_, hsum⟩ := advect_term_degree M V G k hCk
-    have hsum' : Pf k + Qf k + 1 = (k.2.1.1 : ℕ) + ((k.2.2.1.1 : ℕ) + k.2.2.1.2) := hsum
+    have hsum' : Pf k + Qf k + 1 = (k.2.1.1 : ℕ) + ((k.2.2.val.1 : ℕ) + k.2.2.val.2) := hsum
     obtain ⟨hji, _, _⟩ := advect_term_indices M V G k hCk
-    have habM : (k.2.2.1.1 : ℕ) + k.2.2.1.2 ≤ M := k.2.2.2
+    have habM : (k.2.2.val.1 : ℕ) + k.2.2.val.2 ≤ M := k.2.2.property
     have hval : C' k = C k := by simp only [hC']; rw [ite_eq_right (by omega)]
     refine ⟨?_, hdeg, by omega⟩
     rw [hval]
     have hi2 : 2 ≤ (k.2.1.1 : ℕ) := by omega
-    have hab2 : 1 ≤ (k.2.2.1.1 : ℕ) + k.2.2.1.2 := by omega
+    have hab2 : 1 ≤ (k.2.2.val.1 : ℕ) + k.2.2.val.2 := by omega
     have hU : |(if ((k.2.1.2 : ℕ) ≤ (k.2.1.1 : ℕ)) then
         Analysis.vjet V k.1 k.2.1.2 ((k.2.1.1 : ℕ) - k.2.1.2) / ((Nat.factorial (k.2.1.2 : ℕ) : ℝ) *
           (Nat.factorial ((k.2.1.1 : ℕ) - k.2.1.2) : ℝ)) else 0)| ≤ P := by
@@ -690,25 +698,25 @@ theorem exists_cnormOn_RX_le : ∀ M : ℕ, ∃ C : ℝ, 1 ≤ C ∧ ∃ e : ℕ
       rw [abs_of_pos (lt_of_lt_of_le zero_lt_one hfac)]
       refine (div_le_self (abs_nonneg _) hfac).trans ?_
       exact hL.gaugeJet t ht k.1 k.2.1.2 ((k.2.1.1 : ℕ) - k.2.1.2) (by omega) (by omega)
-    have hGb : |(G k.2.2 / ((Nat.factorial (k.2.2.1.1 : ℕ) : ℝ) *
-        (Nat.factorial (k.2.2.1.2 : ℕ) : ℝ)))| ≤ A := by
+    have hGb : |(G k.2.2 / ((Nat.factorial (k.2.2.val.1 : ℕ) : ℝ) *
+        (Nat.factorial (k.2.2.val.2 : ℕ) : ℝ)))| ≤ A := by
       rw [abs_div]
-      have hfac : (1 : ℝ) ≤ (Nat.factorial (k.2.2.1.1 : ℕ) : ℝ) *
-          (Nat.factorial (k.2.2.1.2 : ℕ) : ℝ) := by
-        have h1 : (1 : ℝ) ≤ Nat.factorial (k.2.2.1.1 : ℕ) := by exact_mod_cast Nat.factorial_pos _
-        have h2 : (1 : ℝ) ≤ Nat.factorial (k.2.2.1.2 : ℕ) := by exact_mod_cast Nat.factorial_pos _
+      have hfac : (1 : ℝ) ≤ (Nat.factorial (k.2.2.val.1 : ℕ) : ℝ) *
+          (Nat.factorial (k.2.2.val.2 : ℕ) : ℝ) := by
+        have h1 : (1 : ℝ) ≤ Nat.factorial (k.2.2.val.1 : ℕ) := by exact_mod_cast Nat.factorial_pos _
+        have h2 : (1 : ℝ) ≤ Nat.factorial (k.2.2.val.2 : ℕ) := by exact_mod_cast Nat.factorial_pos _
         nlinarith
       rw [abs_of_pos (lt_of_lt_of_le zero_lt_one hfac)]
       refine (div_le_self (abs_nonneg _) hfac).trans ?_
       exact hcoef k.2.2 hab2
-    have hfacb : |(if k.1 = 0 then ((k.2.2.1.1 : ℕ) : ℝ) else ((k.2.2.1.2 : ℕ) : ℝ))| ≤
+    have hfacb : |(if k.1 = 0 then ((k.2.2.val.1 : ℕ) : ℝ) else ((k.2.2.val.2 : ℕ) : ℝ))| ≤
         (M : ℝ) + 1 := by
       split_ifs
       · rw [Nat.abs_cast]
-        have : ((k.2.2.1.1 : ℕ) : ℝ) ≤ M := by exact_mod_cast (by omega : (k.2.2.1.1 : ℕ) ≤ M)
+        have : ((k.2.2.val.1 : ℕ) : ℝ) ≤ M := by exact_mod_cast (by omega : (k.2.2.val.1 : ℕ) ≤ M)
         linarith
       · rw [Nat.abs_cast]
-        have : ((k.2.2.1.2 : ℕ) : ℝ) ≤ M := by exact_mod_cast (by omega : (k.2.2.1.2 : ℕ) ≤ M)
+        have : ((k.2.2.val.2 : ℕ) : ℝ) ≤ M := by exact_mod_cast (by omega : (k.2.2.val.2 : ℕ) ≤ M)
         linarith
     simp only [hC]
     rw [abs_mul, abs_mul]

@@ -1134,10 +1134,10 @@ private theorem RInputsRing.lemma65H1_aux_main {g : RingGeom} {κc : ℝ} {Pr : 
       have h1 : ContinuousOn (fun u ↦ Layer.ampGen (R.ac u) (R.bc u)) (Icc (T.pl.tIn m) t) := by
         unfold Layer.ampGen
         apply ContinuousOn.add
-        · exact ((ContinuousLinearMap.smulRightL ℝ R2 R2
+        · exact ((ContinuousLinearMap.smulRightL ℝ ℝ ℝ R2 R2
               (EuclideanSpace.proj (1 : Fin 2))).continuous.comp_continuousOn
             (hac.smul continuousOn_const))
-        · exact ((ContinuousLinearMap.smulRightL ℝ R2 R2
+        · exact ((ContinuousLinearMap.smulRightL ℝ ℝ ℝ R2 R2
               (EuclideanSpace.proj (0 : Fin 2))).continuous.comp_continuousOn
             (hbc.smul continuousOn_const))
       exact h1.const_smul ((T.nbg m t).sigma κc)

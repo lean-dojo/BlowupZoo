@@ -642,7 +642,7 @@ private theorem nbg_mu_sharp_ring_s_nr_1_aux_core {g : RingGeom} {κc : ℝ} {Pr
           derivWithin (T.node m) (Icc (T.pl.tIn m) τ') (max (min t τ') (T.pl.tIn m)) = T.node m τ'
         rw [hcl t, hs, derivWithin_zero_of_not_accPt hnot, smul_zero, add_zero]
       have : nodeVel (T.nbg m τ').xc u = 0 := by
-        unfold nodeVel; rw [hxcc, derivWithin_fun_const]; rfl
+        unfold nodeVel; rw [hxcc, derivWithin_fun_const]
       rw [this, norm_zero]; exact hb0
     · have hd' : HasDerivWithinAt (T.nbg m τ').xc V (Icc (T.pl.tIn m) τ') u :=
         hnode.congr (fun t ht ↦ pdeR_row12_Ljets_s_cyl_8_aux_nbg_xc_eq T m τ' ht)

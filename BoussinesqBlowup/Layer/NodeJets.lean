@@ -8,6 +8,7 @@ This file has been modified from its original form in fluid_lean
 -/
 module
 
+import Mathlib.Analysis.Calculus.TangentCone.Prod
 import BoussinesqBlowup.Basic
 import BoussinesqBlowup.Kit.ParamConvolution
 import BoussinesqBlowup.Kit.SmoothODE
@@ -570,7 +571,6 @@ theorem biotSavart_iteratedDerivWithin_comm {a b : ℝ} (hab : a < b) (om : ℝ 
         intro s hs x hx
         have h : EqOn (fun s' ↦ om s' x) (fun _ ↦ (0 : ℝ)) (Icc a b) := fun s' hs' ↦ hs0 s' hs' x hx
         rw [derivWithin_congr h (h hs), derivWithin_fun_const]
-        rfl
       rw [iteratedDerivWithin_succ']
       have hcongr : EqOn (derivWithin (fun s' ↦ biotSavart (om s') x i) (Icc a b))
           (fun s' ↦ biotSavart (fun y ↦ derivWithin (fun s'' ↦ om s'' y) (Icc a b) s') x i)

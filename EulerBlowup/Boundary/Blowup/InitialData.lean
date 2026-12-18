@@ -878,10 +878,8 @@ theorem exists_smooth_admissibleData (hP : P.Spec) (hcl : 0 < P.spatialRate)
       have hθ1 : θ₁ (x + t • v) = 0 := hθ₁axis _ hy0
       simp only [hθ₀, ha₀, hc1, hθ1, add_zero, one_mul]
       exact Real.sq_sqrt (lt_of_lt_of_le (by positivity) (le_smoothFloor hm m)).le
-    have hd := (hθ₀s.differentiable (by simp)) x
-    have hl := hd.lineDeriv_eq_fderiv (v := v)
     change fderiv ℝ θ₀ x v = 0
-    rw [← hl]
+    rw [← ((hθ₀s.differentiable (by simp)) x).lineDeriv_eq_fderiv (v := v)]
     unfold lineDeriv
     rw [hconst.deriv_eq]
     exact deriv_const _ _
@@ -895,10 +893,9 @@ theorem exists_smooth_admissibleData (hP : P.Spec) (hcl : 0 < P.spatialRate)
     have hxn : ‖x‖ = ν := by simp [x, abs_of_pos hν0]
     refine ⟨x, by rw [hx1]; exact hν0.le, by rw [hxn]; exact hr, Or.inr ?_⟩
     have hc1 : χ (‖x‖ / ν) = 1 := hχ.radialCutoff_eq_one hν0 hxn.le
-    have hpos' : 0 < θ₀ x := by
-      simp only [hθ₀, ha₀, hc1, one_mul]
-      exact pow_pos (Real.sqrt_pos.2 (hqpos x)) 2
-    exact hpos'.ne'
+    refine ne_of_gt ?_
+    simp only [hθ₀, ha₀, hc1, one_mul]
+    exact pow_pos (Real.sqrt_pos.2 (hqpos x)) 2
   refine ⟨ω₀, θ₀, a₀, hω₀s, hθ₀s, ha₀s, hω₀odd, hθ₀even, ha₀even, hsupp, fun x ↦ rfl,
     fun k α hα1 ↦ ?_, hreach, henergy⟩
   exact

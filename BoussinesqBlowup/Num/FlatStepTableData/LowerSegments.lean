@@ -24,6 +24,8 @@ public section
 namespace BoussinesqBlowup.Num
 
 
+-- Certificate data, kept in one command.
+set_option linter.longDeclaration false in
 /-- March data for the fifth segment, from `12/128` down to `8/128`. -/
 @[expose] def gSeg5 : List (List (ℚ × List ℚ × List ℚ)) :=
   [
@@ -319,6 +321,8 @@ namespace BoussinesqBlowup.Num
           mkRat (-1019560940888379551) 18014398509481984,
           mkRat 1568444971688477091 4503599627370496, mkRat 4286745775271685527 562949953421312])]]
 
+-- Certificate data, kept in one command.
+set_option linter.longDeclaration false in
 /-- March data for the sixth segment, from `8/128` down to `6/128`. -/
 @[expose] def gSeg6 : List (List (ℚ × List ℚ × List ℚ)) :=
   [
@@ -648,6 +652,8 @@ namespace BoussinesqBlowup.Num
           mkRat (-2912395339031881449) 288230376151711744,
           mkRat 3001307194982046131 9007199254740992])]]
 
+-- Certificate data, kept in one command.
+set_option linter.longDeclaration false in
 /-- March data for the seventh segment, from `6/128` down to `5/128`. -/
 @[expose] def gSeg7 : List (List (ℚ × List ℚ × List ℚ)) :=
   [
@@ -878,6 +884,8 @@ namespace BoussinesqBlowup.Num
 @[expose] def gData : List (List (ℚ × List ℚ × List ℚ)) :=
   gSeg1 ++ gSeg2 ++ gSeg3 ++ gSeg4 ++ gSeg5 ++ gSeg6 ++ gSeg7
 
+-- Certificate data, kept in one command.
+set_option linter.longDeclaration false in
 /-- The first 64 cells of the smooth-step table, `y ∈ [0, 1/2]`. The five tail cells are constants.
 -/
 @[expose] def hTabA : List HCell :=

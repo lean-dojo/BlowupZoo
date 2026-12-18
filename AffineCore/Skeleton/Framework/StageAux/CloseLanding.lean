@@ -322,7 +322,7 @@ private theorem tin_le_of_stageIndex {pd : Protocol.ProtocolData} {t : ℝ} {m :
   unfold Protocol.Readout.stageIndex Protocol.stageIndex at h
   have hne : {m : ℕ | ∀ i ≤ m, Protocol.tIn pd.pr pd.th pd.schedule pd.H0 i ≤ t}.Nonempty := by
     by_contra h0
-    rw [Set.not_nonempty_iff_eq_empty.1 h0, csSup_empty, Nat.bot_eq_zero] at h
+    rw [Set.not_nonempty_iff_eq_empty.1 h0, sSup_empty, Nat.bot_eq_zero] at h
     omega
   have hbdd : BddAbove {m : ℕ | ∀ i ≤ m, Protocol.tIn pd.pr pd.th pd.schedule pd.H0 i ≤ t} := by
     by_contra h0

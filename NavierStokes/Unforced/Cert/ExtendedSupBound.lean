@@ -119,7 +119,8 @@ theorem extendedSupBoundHolds_of (h1 : FreeEnergyLocalHolds) (h2 : ExtendedFroze
   have hB : (bordered d.toCertificateData q (f, κ)).1 =
       f + convection d.toCertificateData q (freeInv (d.period q) f)
         + actuatorH d.toCertificateData κ := by
-    simp [bordered]
+    unfold bordered
+    simp
     rfl
   have hb := core_bound hN hP hd.weight_pos hd.weightFn_measurable hd.weightFn_lower
     hd.weightFn_upper hfb (freeInv (d.period q) f) f (bordered d.toCertificateData q (f, κ)).1

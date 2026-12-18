@@ -227,7 +227,7 @@ theorem pairing_bound {χ : ℝ → Space → Space} (hχc : Continuous (fun z :
       (1 / (1 : ℝ≥0∞).toReal - 1 / (2 : ℝ≥0∞).toReal) * ‖F‖ₑ < ⊤ :=
     ENNReal.mul_lt_top hVt eNorm_lt_top
   have hI1 : Integrable ((Metric.closedBall (0 : Space) R).indicator (F : Space → Space)) :=
-    memLp_one_iff_integrable.1 (memLp_iff.2 (hL1.trans_lt hfin))
+    memLp_one_iff_integrable.1 ((memLp_iff_eLpNorm_of_ne_zero one_ne_zero).2 (hL1.trans_lt hfin))
   have hg := hI1.norm.const_mul M
   refine ⟨hg, hpt, fun r => ?_⟩
   have hmeas : AEStronglyMeasurable (fun y => inner ℝ ((F : Space → Space) y) (χ r y)) volume :=

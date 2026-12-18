@@ -470,6 +470,60 @@ private theorem chart (W : StageWindows) (P : DesignParams) (N1 : ℝ) (k : ℕ 
 
 end SteerReductionAnglesStatement
 
+/-- The two polar-angle clauses of `R0` from the scalar bands: `|φ_m|` is at most
+`c (1 + kφ ε) ϖ` and `|φ_{m-1}|` is at most `(c + 1) (1 + kφ ε) ϖ`. -/
+private theorem SteerReductionAnglesStatement.proof_phi {φ φp ϑ z χ χ₁ s ϖ c kχ k₁ kφ ε : ℝ}
+    (hε : 0 ≤ ε) (hε2 : ε ≤ 1 / 2) (hc : 0 < c) (hkχ : 0 ≤ kχ) (hk₁ : 0 ≤ k₁) (hs0 : 0 < s)
+    (hϖ0 : 0 ≤ ϖ) (hϖε : ϖ ≤ ε) (hsϖ : s ≤ ε * ϖ) (hsϖ' : s ≤ ϖ) (hkφ0 : 0 ≤ kφ)
+    (hdom : (1 + 4 * kχ + 6 / c) * (8 + 2 * c + 4 * kχ * c) + 16 * kχ + 8 * k₁ + 1 ≤ kφ)
+    (hχpos : 0 < χ) (hq : 1 / 4 ≤ χ) (hχ₁χ : χ₁ / χ ≤ 1 + 4 * kχ * ε)
+    (hsinφ : Real.sin φ = z / χ) (hZabs : |z| ≤ 3 / 2 * s + c * ϖ * χ₁)
+    (hφlo : -(π / 2) ≤ φ) (hφhi : φ ≤ π / 2) (hϑdef : ϑ = φ - φp) (hϑ0 : 0 < ϑ)
+    (hϑup : ϑ ≤ (1 + (8 * (2 * kχ + k₁) + 1) * ε) * s) :
+    |φ| ≤ c * (1 + kφ * ε) * ϖ ∧ |φp| ≤ (c + 1) * (1 + kφ * ε) * ϖ := by
+  have hsinabs : |Real.sin φ| ≤ ϖ * (c + (4 * kχ * c + 6) * ε) := by
+    rw [hsinφ, abs_div, abs_of_pos hχpos, div_eq_mul_inv]
+    have hinv4 : χ⁻¹ ≤ 4 := by
+      rw [inv_le_comm₀ hχpos (by norm_num)]; linarith only [hq]
+    have hA : 3 / 2 * s * χ⁻¹ ≤ 6 * (ε * ϖ) := by
+      have := mul_le_mul hsϖ hinv4 (inv_nonneg.2 hχpos.le) (by positivity)
+      linarith only [this]
+    have hBt : c * ϖ * χ₁ * χ⁻¹ ≤ c * ϖ * (1 + 4 * kχ * ε) := by
+      rw [mul_assoc, ← div_eq_mul_inv]
+      exact mul_le_mul_of_nonneg_left hχ₁χ (by positivity)
+    calc |z| * χ⁻¹ ≤ (3 / 2 * s + c * ϖ * χ₁) * χ⁻¹ :=
+          mul_le_mul_of_nonneg_right hZabs (inv_nonneg.2 hχpos.le)
+      _ ≤ 6 * (ε * ϖ) + c * ϖ * (1 + 4 * kχ * ε) := by linarith
+      _ = _ := by ring
+  have hφb := phi_bound (c := c) (K₀ := 4 * kχ * c + 6) hε2 hc (by positivity) hϖ0 hϖε hφlo hφhi
+    hsinabs
+  have hKφ : (1 + (4 * kχ * c + 6) / c) * (2 + 2 * c + (4 * kχ * c + 6)) +
+      (16 * kχ + 8 * k₁ + 1) ≤ kφ := by
+    rw [K0_div kχ c hc.ne']
+    linarith only [hdom]
+  have hKφ0 : 0 ≤ 16 * kχ + 8 * k₁ + 1 := by positivity
+  have T1 : |φ| ≤ c * (1 + kφ * ε) * ϖ := by
+    refine hφb.trans ?_
+    have : (1 + (4 * kχ * c + 6) / c) * (2 + 2 * c + (4 * kχ * c + 6)) ≤ kφ := by
+      linarith only [hKφ, hKφ0]
+    have := mul_le_mul_of_nonneg_right this hε
+    have := mul_le_mul_of_nonneg_right (add_le_add_left this 1) hϖ0
+    have := mul_le_mul_of_nonneg_left this hc.le
+    linarith only [this]
+  refine ⟨T1, ?_⟩
+  rw [show φp = φ - ϑ by rw [hϑdef]; ring]
+  refine (abs_sub _ _).trans ?_
+  rw [abs_of_pos hϑ0]
+  have hϑϖ : ϑ ≤ (1 + kφ * ε) * ϖ := by
+    refine hϑup.trans ?_
+    have h1 : 8 * (2 * kχ + k₁) + 1 ≤ kφ := by
+      have : 0 ≤ (1 + (4 * kχ * c + 6) / c) * (2 + 2 * c + (4 * kχ * c + 6)) := by positivity
+      linarith only [this, hKφ]
+    have h2 := mul_le_mul_of_nonneg_right h1 hε
+    exact mul_le_mul (by linarith only [h2]) hsϖ' hs0.le
+      (add_nonneg zero_le_one (mul_nonneg hkφ0 hε))
+  linarith only [T1, hϑϖ]
+
 open StageAnalysis.SteerReductionAnglesStatement in
 /-- Part `R0` of Lemma 4.14 holds along every member of the kick family of every later stage. At
 each time of the steer the proof reads the bands of `χ`, `κ`, `ϑ` and the prescription off the
@@ -650,67 +704,12 @@ theorem SteerReductionAnglesStatement.proof : SteerReductionAnglesStatement := b
     have := mul_le_mul_of_nonneg_right this hεs0
     linarith only [this, hz2']
   have hχ₁χ := ratio_le hεs0 hkχ hχ₁pos hbs1' hrc1'
-  have hsinabs : |Real.sin (S.phi (n + 1) t)| ≤
-      S.varpi P N1 k (n + 1) * (P.cLam * P.H2 + (4 * L.kChi * (P.cLam * P.H2) + 6) * εs) := by
-    rw [hsinφ, abs_div, abs_of_pos hχpos, div_eq_mul_inv]
-    have hinv4 : ‖S.zeta (n + 1) t‖⁻¹ ≤ 4 := by
-      rw [inv_le_comm₀ hχpos (by norm_num)]; linarith only [hq]
-    have hA : 3 / 2 * S.sTilt P N1 k (n + 1) * ‖S.zeta (n + 1) t‖⁻¹ ≤
-        6 * (εs * S.varpi P N1 k (n + 1)) := by
-      have := mul_le_mul hsϖ hinv4 (inv_nonneg.2 hχpos.le) (by positivity)
-      linarith only [this]
-    have hBt : P.cLam * P.H2 * S.varpi P N1 k (n + 1) * ‖S.zeta (n + 1) (S.tOne (n + 1))‖ *
-        ‖S.zeta (n + 1) t‖⁻¹ ≤ P.cLam * P.H2 * S.varpi P N1 k (n + 1) * (1 + 4 * L.kChi * εs) := by
-      rw [mul_assoc, ← div_eq_mul_inv]
-      exact mul_le_mul_of_nonneg_left hχ₁χ (by positivity)
-    calc |(S.zeta (n + 1) t) 0| * ‖S.zeta (n + 1) t‖⁻¹
-        ≤ (3 / 2 * S.sTilt P N1 k (n + 1) +
-            P.cLam * P.H2 * S.varpi P N1 k (n + 1) * ‖S.zeta (n + 1) (S.tOne (n + 1))‖) *
-            ‖S.zeta (n + 1) t‖⁻¹ := mul_le_mul_of_nonneg_right hZabs (inv_nonneg.2 hχpos.le)
-      _ ≤ 6 * (εs * S.varpi P N1 k (n + 1)) + P.cLam * P.H2 * S.varpi P N1 k (n + 1) *
-          (1 + 4 * L.kChi * εs) := by
-          linarith
-      _ = _ := by ring
-  have hφb := phi_bound (c := P.cLam * P.H2)
-      (K₀ := 4 * L.kChi * (P.cLam * P.H2) + 6)
-    hεh hc (by positivity) hϖ0 hϖε hφlo hφhi hsinabs
-  have hKφ : (1 + (4 * L.kChi * (P.cLam * P.H2) + 6) / (P.cLam * P.H2)) *
-      (2 + 2 * (P.cLam * P.H2) + (4 * L.kChi * (P.cLam * P.H2) + 6)) +
-        (16 * L.kChi + 8 * L.kChi1 + 1) ≤
-      L.kPhiSteer := by
-    rw [K0_div L.kChi (P.cLam * P.H2) hc.ne']
-    linarith only [kPhiSteer_dom]
-  have hKφ0 : 0 ≤ 16 * L.kChi + 8 * L.kChi1 + 1 := by positivity
-  have T1 : |S.phi (n + 1) t| ≤ P.cLam * P.H2 * (1 + L.kPhiSteer * εs) *
-      S.varpi P N1 k (n + 1) := by
-    refine hφb.trans ?_
-    have : (1 + (4 * L.kChi * (P.cLam * P.H2) + 6) / (P.cLam * P.H2)) *
-        (2 + 2 * (P.cLam * P.H2) + (4 * L.kChi * (P.cLam * P.H2) + 6)) ≤ L.kPhiSteer := by
-          linarith only [hKφ, hKφ0]
-    have := mul_le_mul_of_nonneg_right this hεs0
-    have := mul_le_mul_of_nonneg_right (add_le_add_left this 1) hϖ0
-    have := mul_le_mul_of_nonneg_left this hc.le
-    linarith only [this]
   have hϑdef : S.vartheta (n + 1) t = S.phi (n + 1) t - S.phi n t := by
     unfold SkeletonReadout.vartheta SkeletonReadout.tilt
     rw [ite_eq_right (by omega), Nat.add_sub_cancel, ite_eq_right (by omega)]
-  have T4 : |S.phi (n + 1 - 1) t| ≤ (P.cLam * P.H2 + 1) * (1 + L.kPhiSteer * εs) *
-      S.varpi P N1 k (n + 1) := by
-    rw [Nat.add_sub_cancel, show S.phi n t =
-        S.phi (n + 1) t - S.vartheta (n + 1) t by rw [hϑdef]; ring]
-    refine (abs_sub _ _).trans ?_
-    rw [abs_of_pos T2]
-    have hϑϖ : S.vartheta (n + 1) t ≤ (1 + L.kPhiSteer * εs) * S.varpi P N1 k (n + 1) := by
-      refine hϑup.trans ?_
-      have h1 : 8 * (2 * L.kChi + L.kChi1) + 1 ≤ L.kPhiSteer := by
-        have : 0 ≤ (1 + (4 * L.kChi * (P.cLam * P.H2) + 6) / (P.cLam * P.H2)) *
-            (2 + 2 * (P.cLam * P.H2) + (4 * L.kChi * (P.cLam * P.H2) + 6)) := by positivity
-        linarith only [this, hKφ]
-      have h2 := mul_le_mul_of_nonneg_right h1 hεs0
-      exact mul_le_mul (by linarith only [h2]) hsϖ' hs0.le
-        (add_nonneg zero_le_one (mul_nonneg hL.kPhiSteer_pos.le hεs0))
-    linarith only [T1, hϑϖ]
-  exact ⟨T1, T2, T3, T4, T5, T6, T7⟩
+  obtain ⟨T1, T4⟩ := SteerReductionAnglesStatement.proof_phi hεs0 hεh hc hkχ hk₁ hs0 hϖ0 hϖε hsϖ
+    hsϖ' hL.kPhiSteer_pos.le kPhiSteer_dom hχpos hq hχ₁χ hsinφ hZabs hφlo hφhi hϑdef T2 hϑup
+  exact ⟨T1, T2, T3, by rw [Nat.add_sub_cancel]; exact T4, T5, T6, T7⟩
 
 end StageAnalysis
 end AffineCore

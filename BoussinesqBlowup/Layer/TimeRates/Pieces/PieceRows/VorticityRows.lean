@@ -134,11 +134,11 @@ private theorem timeRows_rowOm_taylor_aux_gradOm {κ : ℝ} (p : LayerParams)
   rw [hpoly, iteratedPartialDeriv_pd i _ v]
   refine abs_deriv_poly_le (Analysis.jet p.M g) (2 * K.P ^ (p.M + 2) * L ^ a) (by positivity)
     (fun ij ↦ ?_) (v ++ [i]) x hx
-  have habM : (ij.1.1 : ℕ) + ij.1.2 ≤ p.M := ij.2
-  change |Analysis.mixedPartial ij.1.1 ij.1.2 g 0| ≤ 2 * K.P ^ (p.M + 2) * L ^ a
+  have habM : (ij.val.1 : ℕ) + ij.val.2 ≤ p.M := ij.property
+  change |Analysis.mixedPartial ij.val.1 ij.val.2 g 0| ≤ 2 * K.P ^ (p.M + 2) * L ^ a
   unfold Analysis.mixedPartial
-  set w := List.replicate (ij.1.1 : ℕ) (0 : Fin 2) ++ List.replicate (ij.1.2 : ℕ) 1 with hw
-  have hwl : w.length = (ij.1.1 : ℕ) + ij.1.2 := by simp [hw]
+  set w := List.replicate (ij.val.1 : ℕ) (0 : Fin 2) ++ List.replicate (ij.val.2 : ℕ) 1 with hw
+  have hwl : w.length = (ij.val.1 : ℕ) + ij.val.2 := by simp [hw]
   have e1 : iteratedPartialDeriv w g 0 =
       iteratedDerivWithin a (fun s ↦ iteratedPartialDeriv w (B.Om s) 0) (Icc B.tIn B.τ) t :=
     (congrFun (timeRows_parA_aux_commw hab a t ht w B.Om hOmS) 0).symm
@@ -760,8 +760,8 @@ derivative `w` of `G - T₁G` is at most a constant in `M` times `A ℓ'^max(3 -
 `|x| ≤ 2ℓ'`, for `0 < ℓ' ≤ 1`. -/
 private theorem timeRows_rowOm_torqueCurv_auxBall {M : ℕ} (G : Analysis.Poly M) (A ℓ' : ℝ)
     (hA : 0 ≤ A) (hℓ : 0 < ℓ')
-    (hℓ1 : ℓ' ≤ 1) (hG : ∀ ij : Analysis.Idx M, 1 ≤ (ij.1.1 : ℕ) + ij.1.2 → |G ij| ≤ A)
-    (hGe : ∀ ij : Analysis.Idx M, Even ((ij.1.1 : ℕ) + ij.1.2) → G ij = 0)
+    (hℓ1 : ℓ' ≤ 1) (hG : ∀ ij : Analysis.Idx M, 1 ≤ (ij.val.1 : ℕ) + ij.val.2 → |G ij| ≤ A)
+    (hGe : ∀ ij : Analysis.Idx M, Even ((ij.val.1 : ℕ) + ij.val.2) → G ij = 0)
     (w : List (Fin 2)) (e : ℕ) (he : max (3 - w.length) 0 = e)
     (x : R2) (hx : ‖x‖ ≤ 2 * ℓ') :
     |iteratedPartialDeriv w (fun y ↦
@@ -769,14 +769,14 @@ private theorem timeRows_rowOm_torqueCurv_auxBall {M : ℕ} (G : Analysis.Poly M
       ((M : ℝ) + 1) ^ 2 * (((M : ℝ) + 1) ^ (M + 2) * ((M : ℝ) + 1) ^ (M + 2) * 2 ^ M) *
         A * ℓ' ^ e := by
   have hRf : (fun y ↦ Analysis.Poly.eval G y - Analysis.taylorTrunc 1 (Analysis.Poly.eval G) y) =
-      fun y ↦ ∑ ij : Analysis.Idx M, (if (ij.1.1 : ℕ) + ij.1.2 ≤ 1 then 0 else
-        G ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))) *
-            Analysis.monom ij.1.1 ij.1.2 y := by
+      fun y ↦ ∑ ij : Analysis.Idx M, (if (ij.val.1 : ℕ) + ij.val.2 ≤ 1 then 0 else
+        G ij / ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ))) *
+            Analysis.monom ij.val.1 ij.val.2 y := by
     funext y; exact poly_eval_sub_taylorTrunc_one G y
   have hsmooth : ContDiff ℝ (⊤ : ℕ∞) (fun y ↦
-      ∑ ij : Analysis.Idx M, (if (ij.1.1 : ℕ) + ij.1.2 ≤ 1 then 0 else
-        G ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))) *
-            Analysis.monom ij.1.1 ij.1.2 y) :=
+      ∑ ij : Analysis.Idx M, (if (ij.val.1 : ℕ) + ij.val.2 ≤ 1 then 0 else
+        G ij / ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ))) *
+            Analysis.monom ij.val.1 ij.val.2 y) :=
     ContDiff.sum fun ij _ ↦ Analysis.const_mul_monom_contDiff _ _ _
   rw [hRf, Analysis.iterPartial_eq_mixedPartial (hsmooth.of_le (by exact_mod_cast le_top)) w le_rfl]
   have hcnt := PDE.count_zero_add_count_one w
@@ -1006,7 +1006,7 @@ theorem timeRows_rowOm_torqueCurv (Pr : Profiles) (β Cg : ℝ) :
     fun b hb ↦ (hXnode b (by omega) t ht).1
   obtain ⟨AX, hAX⟩ : ∃ AX : ℝ, AX = rowG c₂ n * K.P ^ M₀ * p.gauge Cg ^ 2 := ⟨_, rfl⟩
   have hAX0 : 0 ≤ AX := by rw [hAX]; positivity
-  have hGcoef : ∀ b ≤ n, ∀ ij : Analysis.Idx p.M, 1 ≤ (ij.1.1 : ℕ) + ij.1.2 →
+  have hGcoef : ∀ b ≤ n, ∀ ij : Analysis.Idx p.M, 1 ≤ (ij.val.1 : ℕ) + ij.val.2 →
       |iteratedDerivWithin b R.Xt (Icc B.tIn B.τ) t ij| ≤ AX * (2 * Lr) ^ b := by
     intro b hb ij hij
     refine (hXsp b (by omega) t ht ij).trans ?_
@@ -1014,12 +1014,13 @@ theorem timeRows_rowOm_torqueCurv (Pr : Profiles) (β Cg : ℝ) :
     have h2 : (L + K.P ^ 2) ^ b ≤ (2 * Lr) ^ b := by
       apply pow_le_pow_left₀ (by positivity)
       linarith [hBT.P2_le]
-    have h3 : K.P ^ ((ij.1.1 : ℕ) + (ij.1.2 : ℕ) - 1) ≤ K.P ^ M₀ :=
-      pow_le_pow_right₀ hP1 (by have := ij.2; omega)
-    calc rowG c₂ b * (L + K.P ^ 2) ^ b * K.P ^ ((ij.1.1 : ℕ) + (ij.1.2 : ℕ) - 1) * p.gauge Cg ^ 2
+    have h3 : K.P ^ ((ij.val.1 : ℕ) + (ij.val.2 : ℕ) - 1) ≤ K.P ^ M₀ :=
+      pow_le_pow_right₀ hP1 (by have := ij.property; omega)
+    calc rowG c₂ b * (L + K.P ^ 2) ^ b * K.P ^ ((ij.val.1 : ℕ) + (ij.val.2 : ℕ) -
+        1) * p.gauge Cg ^ 2
         ≤ rowG c₂ n * (2 * Lr) ^ b * K.P ^ M₀ * p.gauge Cg ^ 2 := by gcongr
       _ = AX * (2 * Lr) ^ b := by rw [hAX]; ring
-  have hGeven : ∀ b ≤ n, ∀ ij : Analysis.Idx p.M, Even ((ij.1.1 : ℕ) + ij.1.2) →
+  have hGeven : ∀ b ≤ n, ∀ ij : Analysis.Idx p.M, Even ((ij.val.1 : ℕ) + ij.val.2) →
       iteratedDerivWithin b R.Xt (Icc B.tIn B.τ) t ij = 0 := by
     intro b _ ij hev
     have hproj : iteratedDerivWithin b R.Xt (Icc B.tIn B.τ) t ij =

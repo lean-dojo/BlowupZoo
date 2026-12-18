@@ -1391,7 +1391,7 @@ private theorem divd_pderiv_atFirst (c : ℂ) (P : MvPolynomial (Fin 2) ℂ) :
   | mul_X p i hp =>
     rw [atFirst_mul_X, Derivation.leibniz, Derivation.leibniz, divd_atFirst_add]
     unfold atFirst at hp ⊢
-    fin_cases i <;> simp [MvPolynomial.pderiv_X, hp]
+    fin_cases i <;> simp [MvPolynomial.pderiv_X, hp, MvPolynomial.bind₁_X_right]
 
 private theorem divd_xDeriv_atFirst (c : ℂ) (o : ℕ) (P : MvPolynomial (Fin 2) ℂ) :
     xDeriv o (atFirst c P) = atFirst c (xDeriv o P) := by
@@ -1406,7 +1406,7 @@ private theorem divd_atSecond_atFirst (c d : ℂ) (P : MvPolynomial (Fin 2) ℂ)
   unfold atFirst atSecond
   rw [MvPolynomial.bind₁_bind₁, MvPolynomial.bind₁_bind₁]
   refine congrArg (fun f => MvPolynomial.bind₁ f P) (funext fun i => ?_)
-  fin_cases i <;> simp
+  fin_cases i <;> simp [MvPolynomial.bind₁]
 
 private theorem divd_split (o : ℕ) (d : ℂ) (P Q : MvPolynomial (Fin 2) ℂ)
     (h : P = atFirst 0 P + MvPolynomial.X 0 * Q) :

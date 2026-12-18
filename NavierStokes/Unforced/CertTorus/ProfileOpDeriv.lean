@@ -307,7 +307,7 @@ theorem profileOpDeriv_holds (hKm : LerayKernelMeasurable) (hKs : KernelConvSup)
         (volume.restrict (Ioi (0 : ℝ))) :=
       (hcolm (unitVector k)).aestronglyMeasurable.congr
         ((ae_restrict_mem measurableSet_Ioi).mono fun τ hτ => (hcol τ hτ _).symm)
-    exact (ContinuousLinearMap.smulRightL ℝ Space Space
+    exact (ContinuousLinearMap.smulRightL ℝ ℝ ℝ Space Space
       (EuclideanSpace.proj k : Space →L[ℝ] ℝ)).continuous.comp_aestronglyMeasurable hk
   have hf'int : Integrable
       (fun τ : ℝ => (1 + τ) ^ (-β) • fderiv ℝ (kernelConv τ (tensorShift F s τ)) y)

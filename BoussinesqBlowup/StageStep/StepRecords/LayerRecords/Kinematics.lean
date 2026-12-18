@@ -286,25 +286,25 @@ theorem child_Xt_bound_aux_op (M : ℕ) (u : ℝ → R2 → R2) (t : ℝ) (KU : 
           gcongr
       _ = ((M : ℝ) + 1) ^ 2 * CM := by ring
   refine (pi_norm_le_iff_of_nonneg (by positivity)).2 fun ij ↦ ?_
-  have hi : (ij.1.1 : ℕ) ≤ M := by have := ij.2; omega
-  have hj : (ij.1.2 : ℕ) ≤ M := by have := ij.2; omega
+  have hi : (ij.val.1 : ℕ) ≤ M := by have := ij.property; omega
+  have hj : (ij.val.2 : ℕ) ≤ M := by have := ij.property; omega
   rw [Real.norm_eq_abs]
-  change |(-(∑ a ∈ Finset.range ((ij.1.1 : ℕ) + 1), ∑ b ∈ Finset.range ((ij.1.2 : ℕ) + 1),
+  change |(-(∑ a ∈ Finset.range ((ij.val.1 : ℕ) + 1), ∑ b ∈ Finset.range ((ij.val.2 : ℕ) + 1),
       Analysis.truncJet M (u t) 0 a b *
-        ((Nat.factorial (ij.1.1 : ℕ) : ℝ) * Nat.factorial (ij.1.2 : ℕ) /
+        ((Nat.factorial (ij.val.1 : ℕ) : ℝ) * Nat.factorial (ij.val.2 : ℕ) /
           (Nat.factorial a * Nat.factorial b)) *
-        G.coeff ((ij.1.1 : ℕ) - a + 1) ((ij.1.2 : ℕ) - b) /
-          ((Nat.factorial ((ij.1.1 : ℕ) - a) : ℝ) * Nat.factorial ((ij.1.2 : ℕ) - b))) -
-    (∑ a ∈ Finset.range ((ij.1.1 : ℕ) + 1), ∑ b ∈ Finset.range ((ij.1.2 : ℕ) + 1),
+        G.coeff ((ij.val.1 : ℕ) - a + 1) ((ij.val.2 : ℕ) - b) /
+          ((Nat.factorial ((ij.val.1 : ℕ) - a) : ℝ) * Nat.factorial ((ij.val.2 : ℕ) - b))) -
+    (∑ a ∈ Finset.range ((ij.val.1 : ℕ) + 1), ∑ b ∈ Finset.range ((ij.val.2 : ℕ) + 1),
       Analysis.truncJet M (u t) 1 a b *
-        ((Nat.factorial (ij.1.1 : ℕ) : ℝ) * Nat.factorial (ij.1.2 : ℕ) /
+        ((Nat.factorial (ij.val.1 : ℕ) : ℝ) * Nat.factorial (ij.val.2 : ℕ) /
           (Nat.factorial a * Nat.factorial b)) *
-        G.coeff ((ij.1.1 : ℕ) - a) ((ij.1.2 : ℕ) - b + 1) /
-          ((Nat.factorial ((ij.1.1 : ℕ) - a) : ℝ) * Nat.factorial ((ij.1.2 : ℕ) - b))))| ≤ _
-  have h1 := hsum 0 (ij.1.1 : ℕ)
-      (ij.1.2 : ℕ) (fun a b ↦ ((ij.1.1 : ℕ) - a + 1, (ij.1.2 : ℕ) - b)) hi hj
-  have h2 := hsum 1 (ij.1.1 : ℕ)
-      (ij.1.2 : ℕ) (fun a b ↦ ((ij.1.1 : ℕ) - a, (ij.1.2 : ℕ) - b + 1)) hi hj
+        G.coeff ((ij.val.1 : ℕ) - a) ((ij.val.2 : ℕ) - b + 1) /
+          ((Nat.factorial ((ij.val.1 : ℕ) - a) : ℝ) * Nat.factorial ((ij.val.2 : ℕ) - b))))| ≤ _
+  have h1 := hsum 0 (ij.val.1 : ℕ)
+      (ij.val.2 : ℕ) (fun a b ↦ ((ij.val.1 : ℕ) - a + 1, (ij.val.2 : ℕ) - b)) hi hj
+  have h2 := hsum 1 (ij.val.1 : ℕ)
+      (ij.val.2 : ℕ) (fun a b ↦ ((ij.val.1 : ℕ) - a, (ij.val.2 : ℕ) - b + 1)) hi hj
   calc _ ≤ ((M : ℝ) + 1) ^ 2 * CM + ((M : ℝ) + 1) ^ 2 * CM := by
         refine (abs_sub _ _).trans (add_le_add ?_ h2)
         rw [abs_neg]; exact h1

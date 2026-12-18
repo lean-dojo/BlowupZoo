@@ -116,12 +116,12 @@ theorem aestronglyMeasurable_gradField {F : Type*} [NormedAddCommGroup F] [Norme
     (hp : ∀ j, AEStronglyMeasurable (fun z : ℝ × Space => p j z.1 z.2) μ) :
     AEStronglyMeasurable (fun z : ℝ × Space => gradField (fun j => p j z.1) z.2) μ := by
   have h : (fun z : ℝ × Space => gradField (fun j => p j z.1) z.2) = fun z =>
-      ∑ j : Fin 3, ContinuousLinearMap.smulRightL ℝ Space F (EuclideanSpace.proj j : Space →L[ℝ] ℝ) (p j z.1 z.2) := by
+      ∑ j : Fin 3, ContinuousLinearMap.smulRightL ℝ ℝ ℝ Space F (EuclideanSpace.proj j : Space →L[ℝ] ℝ) (p j z.1 z.2) := by
     funext z
     simp [gradField]
   rw [h]
   exact Finset.aestronglyMeasurable_fun_sum _ fun j _ =>
-    (ContinuousLinearMap.smulRightL ℝ Space F (EuclideanSpace.proj j : Space →L[ℝ] ℝ)).continuous.comp_aestronglyMeasurable (hp j)
+    (ContinuousLinearMap.smulRightL ℝ ℝ ℝ Space F (EuclideanSpace.proj j : Space →L[ℝ] ℝ)).continuous.comp_aestronglyMeasurable (hp j)
 
 theorem weakGradient_velocity (x : X) :
     IsWeakGradient (velocity x : Space → Space) (gradField fun j => (partialX j x : Space → Space)) :=

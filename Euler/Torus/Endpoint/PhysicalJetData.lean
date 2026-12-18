@@ -11,6 +11,7 @@ public import Euler.Torus.Endpoint.JointHaarRegularity
 public import Euler.Torus.Fourier.PeriodicLerayHolderLift
 public import Euler.Torus.Fourier.SmoothPeriodicHolder
 public import Mathlib.Analysis.Calculus.Deriv.Prod
+public import Mathlib.Analysis.Calculus.TangentCone.Prod
 
 /-!
 # The coefficients and the source of the endpoint problem with all their label derivatives

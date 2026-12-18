@@ -455,7 +455,7 @@ theorem exists_velocity_pairing_bound {ψ : ℝ → Space → Space}
           ring
   have hfin : ‖velocity‖ₑ * V * ‖h‖ₑ < ⊤ := ENNReal.mul_lt_top (ENNReal.mul_lt_top eNorm_lt_top hVt) eNorm_lt_top
   have hI1 : Integrable ((Metric.closedBall (0 : Space) R).indicator (velocity h : Space → Space)) :=
-    memLp_one_iff_integrable.1 (hL1.trans_lt hfin)
+    memLp_one_iff_integrable.1 ((memLp_iff_eLpNorm_of_ne_zero one_ne_zero).2 (hL1.trans_lt hfin))
   have hg := hI1.norm.const_mul M
   refine ⟨⟨_, hg, hpt⟩, fun r => ?_⟩
   have hmeas : AEStronglyMeasurable (fun y => inner ℝ ((velocity h : Space → Space) y) (ψ r y)) volume :=

@@ -655,7 +655,7 @@ Taylor polynomial, has partial derivatives on the ball of radius `2 ℓ'` at mos
 polynomial constant `(M + 1) ^ 2 (M + 1) ^ (M + 2) (M + 1) ^ (M + 2) 2 ^ M` times `ℓ' ^ e`, where
 `e = 2 - |w|` for orders below two and `0` beyond. -/
 private theorem trow_O8_aux_ball {M : ℕ} (G : Analysis.Poly M) (A ℓ' : ℝ) (hA : 0 ≤ A) (hℓ : 0 < ℓ')
-    (hℓ1 : ℓ' ≤ 1) (hG : ∀ ij : Analysis.Idx M, 1 ≤ (ij.1.1 : ℕ) + ij.1.2 → |G ij| ≤ A)
+    (hℓ1 : ℓ' ≤ 1) (hG : ∀ ij : Analysis.Idx M, 1 ≤ (ij.val.1 : ℕ) + ij.val.2 → |G ij| ≤ A)
     (w : List (Fin 2)) (e : ℕ) (he : max (2 - w.length) 0 = e)
     (x : R2) (hx : ‖x‖ ≤ 2 * ℓ') :
     |iteratedPartialDeriv w (fun y ↦
@@ -663,14 +663,14 @@ private theorem trow_O8_aux_ball {M : ℕ} (G : Analysis.Poly M) (A ℓ' : ℝ) 
       ((M : ℝ) + 1) ^ 2 * (((M : ℝ) + 1) ^ (M + 2) * ((M : ℝ) + 1) ^ (M + 2) * 2 ^ M) *
         A * ℓ' ^ e := by
   have hRf : (fun y ↦ Analysis.Poly.eval G y - Analysis.taylorTrunc 1 (Analysis.Poly.eval G) y) =
-      fun y ↦ ∑ ij : Analysis.Idx M, (if (ij.1.1 : ℕ) + ij.1.2 ≤ 1 then 0 else
-        G ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))) *
-            Analysis.monom ij.1.1 ij.1.2 y := by
+      fun y ↦ ∑ ij : Analysis.Idx M, (if (ij.val.1 : ℕ) + ij.val.2 ≤ 1 then 0 else
+        G ij / ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ))) *
+            Analysis.monom ij.val.1 ij.val.2 y := by
     funext y; exact Layer.poly_eval_sub_taylorTrunc_one G y
   have hsmooth : ContDiff ℝ (⊤ : ℕ∞) (fun y ↦
-      ∑ ij : Analysis.Idx M, (if (ij.1.1 : ℕ) + ij.1.2 ≤ 1 then 0 else
-        G ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))) *
-            Analysis.monom ij.1.1 ij.1.2 y) :=
+      ∑ ij : Analysis.Idx M, (if (ij.val.1 : ℕ) + ij.val.2 ≤ 1 then 0 else
+        G ij / ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ))) *
+            Analysis.monom ij.val.1 ij.val.2 y) :=
     ContDiff.sum fun ij _ ↦ Analysis.const_mul_monom_contDiff _ _ _
   rw [hRf, Analysis.iterPartial_eq_mixedPartial (hsmooth.of_le (by exact_mod_cast le_top)) w le_rfl]
   have hcnt := PDE.count_zero_add_count_one w
@@ -910,7 +910,7 @@ theorem trow_O8 (g : RingGeom) (Pr : Layer.Profiles) (β Cg : ℝ) :
     fun b hb ↦ (hXnode b (by omega) t ht).1
   obtain ⟨AX, hAX⟩ : ∃ AX : ℝ, AX = Layer.rowG c₂ n * K.P ^ M₀ * p.gauge Cg ^ 2 := ⟨_, rfl⟩
   have hAX0 : 0 ≤ AX := by rw [hAX]; positivity
-  have hGcoef : ∀ b ≤ n, ∀ ij : Analysis.Idx p.M, 1 ≤ (ij.1.1 : ℕ) + ij.1.2 →
+  have hGcoef : ∀ b ≤ n, ∀ ij : Analysis.Idx p.M, 1 ≤ (ij.val.1 : ℕ) + ij.val.2 →
       |iteratedDerivWithin b R.Xt (Icc B.tIn B.τ) t ij| ≤ AX * (2 * Lr) ^ b := by
     intro b hb ij hij
     refine (hXsp b (by omega) t ht ij).trans ?_
@@ -918,10 +918,10 @@ theorem trow_O8 (g : RingGeom) (Pr : Layer.Profiles) (β Cg : ℝ) :
     have h2 : (L + K.P ^ 2) ^ b ≤ (2 * Lr) ^ b := by
       apply pow_le_pow_left₀ (by positivity)
       linarith [hBT.planar.P2_le]
-    have h3 : K.P ^ ((ij.1.1 : ℕ) + (ij.1.2 : ℕ) - 1) ≤ K.P ^ M₀ :=
-      pow_le_pow_right₀ hP1 (by have := ij.2; omega)
+    have h3 : K.P ^ ((ij.val.1 : ℕ) + (ij.val.2 : ℕ) - 1) ≤ K.P ^ M₀ :=
+      pow_le_pow_right₀ hP1 (by have := ij.property; omega)
     calc Layer.rowG c₂ b * (L + K.P ^ 2) ^ b * K.P ^
-          ((ij.1.1 : ℕ) + (ij.1.2 : ℕ) - 1) * p.gauge Cg ^ 2
+          ((ij.val.1 : ℕ) + (ij.val.2 : ℕ) - 1) * p.gauge Cg ^ 2
         ≤ Layer.rowG c₂ n * (2 * Lr) ^ b * K.P ^ M₀ * p.gauge Cg ^ 2 := by gcongr
       _ = AX * (2 * Lr) ^ b := by rw [hAX]; ring
   have hdt : ∀ b ≤ n, Hb b =

@@ -340,8 +340,8 @@ theorem cotlarStein {ι : Type*} (s : Finset ι) (T : ι → (H →L[ℂ] H)) (�
     ‖∑ i ∈ s, T i‖ ≤ S := by
   have key := cstar_cotlarStein (A := H →L[ℂ] H) (α := ↥s) (fun a ↦ T a) (fun a b ↦ γ a b)
     (fun a b ↦ hγ a b) S hS
-    (fun a ↦ by rw [Finset.sum_coe_sort s (fun j ↦ γ (a : ι) j)]; exact hrow a a.2)
-    (fun a b ↦ h1 a a.2 b b.2) (fun a b ↦ h2 a a.2 b b.2)
+    (fun a ↦ by rw [Finset.sum_coe_sort s (fun j ↦ γ (a : ι) j)]; exact hrow a a.property)
+    (fun a b ↦ h1 a a.property b b.property) (fun a b ↦ h2 a a.property b b.property)
   rw [← Finset.sum_coe_sort s T]
   exact key
 

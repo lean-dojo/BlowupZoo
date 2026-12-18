@@ -209,7 +209,7 @@ theorem genericPressure_hessian_upper_of_switch_family (reg : seed.HierarchyRegu
     rw [heq]
     have hz : (0 : Vec3 → ℝ) = fun _ => 0 := rfl
     rw [hz, gradient_fun_const', fderiv_fun_const]
-    simp only [Pi.zero_apply, zero_apply, inner_zero_right]
+    simp only [zero_apply, inner_zero_right]
     positivity
   -- after it: compare with the switch of rate `1/(u - t₀)`, which equals one at the time `u`
   have hInterior (u : ℝ) (hu : u ∈ Ioc t₀ T) : ⟪v, Hess[p u] x v⟫_ℝ ≤ Q * ‖v‖ ^ 2 := by

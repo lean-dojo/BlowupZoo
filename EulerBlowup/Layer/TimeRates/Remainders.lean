@@ -375,9 +375,9 @@ theorem time_rates_force_good_rem_ring (g : RingGeom) (Kop : (R2 → ℝ) → R2
   have hKN := fun m ↦ vM_ring_s_cyl_4_aux_p9_KN_cbound (g := g) hK m
   choose CK hCK using hKN
   set CKs : ℝ := ∑ m ∈ Finset.range (k + 1), (CK m : ℝ)
-  have hCKs0 : 0 ≤ CKs := Finset.sum_nonneg fun m _ ↦ (CK m).2
+  have hCKs0 : 0 ≤ CKs := Finset.sum_nonneg fun m _ ↦ (CK m).val_nonneg
   have hCKle : ∀ m ≤ k, (CK m : ℝ) ≤ CKs := fun m hm ↦
-    Finset.single_le_sum (f := fun m ↦ (CK m : ℝ)) (fun i _ ↦ (CK i).2)
+    Finset.single_le_sum (f := fun m ↦ (CK m : ℝ)) (fun i _ ↦ (CK i).val_nonneg)
       (Finset.mem_range.mpr (by omega))
   have hWR := fun jm ↦ time_rates_force_good_transport_ring_s_asm_1_aux_weightRem g jm Mβ
   choose Crf hCrf0 hCrf using hWR

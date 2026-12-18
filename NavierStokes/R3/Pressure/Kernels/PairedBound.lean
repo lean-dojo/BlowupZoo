@@ -80,7 +80,8 @@ private theorem dominated_section_integrable_and_integral_norm_le
     (eLpNorm_smul_le_mul_eLpNorm (𝕜 := ℝ) (p := 4 / 3) (q := 4) (r := 1)
       hm hr.aestronglyMeasurable).trans (mul_le_mul_left hmk _)
   have hmul : MemLp (fun y ↦ m y • r y) 1 volume :=
-    hbound'.trans_lt (ENNReal.mul_lt_top hk.eLpNorm_lt_top hr.eLpNorm_lt_top)
+    (memLp_iff_eLpNorm_of_ne_zero one_ne_zero).2 <|
+      hbound'.trans_lt (ENNReal.mul_lt_top hk.eLpNorm_lt_top hr.eLpNorm_lt_top)
   refine ⟨memLp_one_iff_integrable.mp hmul, ?_⟩
   rw [← MeasureTheory.lpNorm_one_eq_integral_norm hmul.aestronglyMeasurable]
   simpa only [comparisonLpNorm, lpNorm, ENNReal.toReal_mul] using

@@ -201,7 +201,8 @@ private theorem clockEnergy_le_envelope (c : Parameters) {y T : ℝ} (hy : 0 ≤
   have ha : 0 ≤ radialAmplitude c.P c.dropLength c.lam y :=
     (mul_pos c.P_pos (Real.exp_pos _)).le
   have hsq := pow_le_pow_left₀ ha (hb.trans he) 2
-  simpa only [clockEnergy, energyEnvelope, mul_pow, ← Real.exp_nat_mul, Nat.cast_ofNat] using hsq
+  simpa only [clockEnergy, energyEnvelope, mul_pow, ← Real.exp_natCast_mul, Nat.cast_ofNat]
+    using hsq
 
 /-- Up to `T`, `E ≥ P e^{-T}/2`. -/
 theorem angular_lower_envelope (c : Parameters) {y T η : ℝ} (hy : 0 ≤ y)

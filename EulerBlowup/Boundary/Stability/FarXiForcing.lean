@@ -571,6 +571,14 @@ namespace SplitHistory
 variable {S : SplitHistory} {P : FrozenProfile} {D : FiniteRankData} {B : Budgets D}
   {χ : ℝ → ℝ} {ν ν₂ δ t : ℝ}
 
+/-- `r s ≤ 2 max(M, 0)` for `0 ≤ r ≤ 2` and `s ≤ M`. -/
+private theorem mul_le_two_mul_max {r s M : ℝ} (hr0 : 0 ≤ r) (hr2 : r ≤ 2) (hs : s ≤ M) :
+    r * s ≤ 2 * max M 0 := by
+  have h2 : s ≤ max M 0 := hs.trans (le_max_left _ _)
+  rcases le_total 0 s with h | h
+  · nlinarith
+  · nlinarith [le_max_right M 0]
+
 /-- **The nonlinear Hölder forcing at the Euler state with the far bound of `ξ₁`**, Part I,
 Section 6.4.8: at a bootstrap time with the coefficients within `r ≤ 2` times their bounds, for a
 half-plane stream `ψ` of `ω` with the velocity regularity `hUH` and the bound `M` of the
@@ -619,11 +627,7 @@ theorem IsBootstrapTime.holderScale_mul_abs_holderNonlinearForcing_le_far (hP : 
     intro k y hy
     refine (St.abs_strainFreeGradient_le hP I L k hy).trans ?_
     change r * B.forcing.strainFreeGradient k y ≤ Λ
-    have h1 := hM k y hy
-    have h2 : B.forcing.strainFreeGradient k y ≤ max M 0 := h1.trans (le_max_left _ _)
-    rcases le_total 0 (B.forcing.strainFreeGradient k y) with h | h
-    · nlinarith
-    · nlinarith [le_max_right M 0]
+    exact mul_le_two_mul_max (by linarith) hr2 (hM k y hy)
   have hΛ0 : 0 ≤ Λ := by positivity
   have hUf := St.modifiedVelocityField_bounds hP hc hΛ
   -- the pair bounds of `W₁` from `E_{4,m}`

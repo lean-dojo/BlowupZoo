@@ -291,6 +291,32 @@ private theorem c3p_logP_drift (Q : FullCtx) {t : ℝ} (ht : t ∈ Icc (Q.c3S.tI
   rw [hp1] at hdrift
   exact ⟨hP, hdrift⟩
 
+/-- The cap of the log-amplitude rate of the layer below by the letters: for `p = n - 1`,
+`c3dLogPNum p · 2 CWall σ_n / ((1 - 2ε) σ_n²) ≤ kLogPRate σ_{n-1}² s_n / σ_n`, by
+`c3d_logPRate_le_of_cap` with `C = CWall`. -/
+private theorem c3p_logP_cap (Q : FullCtx) (p : Fin (Q.n + 1)) (hp1 : p.val + 1 = Q.n) :
+    c3dLogPNum Q.toRec p * (2 * Q.W.CWall * Q.c3S.sigma Q.n) /
+        ((1 - 2 * Q.eps) * Q.c3S.sigma Q.n ^ 2) ≤
+      Q.L.kLogPRate *
+        (Q.c3S.sigma (Q.n - 1) ^ 2 * Q.c3S.sTilt Q.P Q.N1 Q.k Q.n / Q.c3S.sigma Q.n) := by
+  have hpv : p.val = Q.n - 1 := by omega
+  have hCW1 : 1 ≤ Q.W.CWall := Q.eA_one_le_CWall
+  have hkL : 2 * Q.W.CWall + 30 * Q.W.CWall * Q.W.Cvth ≤ Q.L.kLogPRate := by
+    have hd1 := Q.hDom.kLogPRate_dom
+    have hd2 := Q.hDom.kCalG_dom
+    have h3 : 2 * Q.W.CWall ≤ max (2 * Q.W.CW) (max (2 * Q.W.CWall) (Q.W.vbar + 3 / 2)) :=
+      le_max_of_le_right (le_max_left _ _)
+    have h4 : 0 ≤ Q.L.kCalG := Q.hL.kCalG_pos.le
+    nlinarith
+  have h := c3d_logPRate_le_of_cap Q.toRec p (by change p.val + 1 ≤ Q.n; omega)
+    Q.W.CWall hCW1 hkL
+  change c3dLogPNum Q.toRec p * (2 * Q.W.CWall * Q.c3S.sigma (p.val + 1)) /
+      ((1 - 2 * Q.eps) * Q.c3S.sigma (p.val + 1) ^ 2) ≤
+      Q.L.kLogPRate * (Q.c3S.sigma p.val ^ 2 * Q.c3S.sTilt Q.P Q.N1 Q.k (p.val + 1) /
+        Q.c3S.sigma (p.val + 1)) at h
+  rw [hp1, hpv] at h
+  exact h
+
 /-- The log amplitude clause of part (d) for the layer below: along the curve its amplitude stays
 positive, and its log moves from the landing value at `t_b(n) = t_in(n + 1)` by at most
 `kLogPRate σ_{n-1}² s_n / σ_n` per unit time, by `c3d_logPRate_le_of_cap` with `C = CWall`. -/
@@ -304,21 +330,8 @@ private theorem c3p_parentP (Q : FullCtx) {t : ℝ} (ht : t ∈ Icc (Q.c3S.tIn (
   have hpv : p.val = Q.n - 1 := by simp [hp]
   have hp1 : p.val + 1 = Q.n := by simp [hp]; omega
   have H := Q.toRec.hHyp
-  have hCW1 : 1 ≤ Q.W.CWall := Q.eA_one_le_CWall
   obtain ⟨hP, hdrift⟩ := Q.c3p_logP_drift ht
-  have hkL : 2 * Q.W.CWall + 30 * Q.W.CWall * Q.W.Cvth ≤ Q.L.kLogPRate := by
-    have hd1 := Q.hDom.kLogPRate_dom
-    have hd2 := Q.hDom.kCalG_dom
-    have h3 : 2 * Q.W.CWall ≤ max (2 * Q.W.CW) (max (2 * Q.W.CWall) (Q.W.vbar + 3 / 2)) :=
-      le_max_of_le_right (le_max_left _ _)
-    have h4 : 0 ≤ Q.L.kCalG := Q.hL.kCalG_pos.le
-    nlinarith
-  have hdom := c3d_logPRate_le_of_cap Q.toRec p (by rw [hp1]; exact le_rfl) Q.W.CWall hCW1 hkL
-  change c3dLogPNum Q.toRec p * (2 * Q.W.CWall * Q.c3S.sigma (p.val + 1)) /
-      ((1 - 2 * Q.eps) * Q.c3S.sigma (p.val + 1) ^ 2) ≤
-      Q.L.kLogPRate * (Q.c3S.sigma p.val ^ 2 * Q.c3S.sTilt Q.P Q.N1 Q.k (p.val + 1) /
-        Q.c3S.sigma (p.val + 1)) at hdom
-  rw [hp1, hpv] at hdom
+  have hdom := Q.c3p_logP_cap p hp1
   have htB : Q.c3S.tB Q.n = Q.c3S.tIn (Q.n + 1) :=
     (H.times Q.n h1 (by change Q.n < Q.n + 1; omega)).2.2.2
   have ePt : Q.c3R.Pamp (p.val + 1) t = Readings.Pamp (Q.x t) p := Q.toRec.R_Pamp p t
@@ -329,6 +342,20 @@ private theorem c3p_parentP (Q : FullCtx) {t : ℝ} (ht : t ∈ Icc (Q.c3S.tIn (
   rw [htB, ePt, ← eP0]
   refine ⟨hP t ht, hdrift.trans ?_⟩
   exact mul_le_mul_of_nonneg_right hdom (by linarith [ht.1])
+
+/-- The elapsed rate of the first layer: with `σ₀ ≤ εs σ₁`, `s₁ ≤ 1` and `τ σ₀ ≤ CS`, the rate
+scale `s₁ σ₀² / σ₁` times the elapsed time `τ` is at most `εs CS`. -/
+private theorem first_rate_elapsed {σ0 σ1 s1 τ εs CS : ℝ} (hσ0 : 0 < σ0) (hσ1 : 0 < σ1)
+    (hε0 : 0 ≤ εs) (hτ : 0 ≤ τ) (hsep1 : σ0 ≤ εs * σ1) (hs1le : s1 ≤ 1) (hel : τ * σ0 ≤ CS) :
+    s1 * (σ0 ^ 2 / σ1) * τ ≤ εs * CS := by
+  have hq : σ0 / σ1 ≤ εs := by rw [div_le_iff₀ hσ1]; exact hsep1
+  have hq0 : 0 ≤ σ0 / σ1 := div_nonneg hσ0.le hσ1.le
+  have e2 : s1 * (σ0 ^ 2 / σ1) * τ = s1 * ((σ0 / σ1) * (τ * σ0)) := by ring
+  rw [e2]
+  have h4 : (σ0 / σ1) * (τ * σ0) ≤ εs * CS := mul_le_mul hq hel (mul_nonneg hτ hσ0.le) hε0
+  calc s1 * ((σ0 / σ1) * (τ * σ0)) ≤ 1 * (εs * CS) :=
+        mul_le_mul hs1le h4 (mul_nonneg hq0 (mul_nonneg hτ hσ0.le)) zero_le_one
+    _ = εs * CS := one_mul _
 
 /-- The gradient clause of part (d) for the layer below: along the curve its gradient ratio
 `A_n / σ_n²` differs from its landing value by at most the gradient rate of (H) at stage `n` times
@@ -361,7 +388,6 @@ private theorem c3p_aDrift (Q : FullCtx) {t : ℝ} (ht : t ∈ Icc (Q.c3S.tIn (Q
   have hdomA := Q.hDom.kARate_dom
   have hdomH := Q.hDom.kAmpHold_dom2
   have hamp := Q.hsmall.ampHold_eps
-  have hCW1 : 1 ≤ Q.W.CWall := Q.eA_one_le_CWall
   have hσ : ∀ q : ℕ, q ≤ Q.n → 0 < Q.c3S.sigma q :=
     fun q hq ↦ StageAnalysis.OldStrainDriftStatement.c3s_sigma_pos Q.hH q hq
   have hσn : 0 < Q.c3S.sigma Q.n := hσ Q.n le_rfl
@@ -417,23 +443,9 @@ private theorem c3p_aDrift (Q : FullCtx) {t : ℝ} (ht : t ∈ Icc (Q.c3S.tIn (Q
         Real.exp w at hrw
   rw [hp1, ← hr0] at hrw
   replace hw : |w| ≤ D * (t - Q.c3S.tIn (Q.n + 1)) := by rw [hD, hDp]; exact hw
-  have hkLd : 2 * Q.W.CWall + 30 * Q.W.CWall * Q.W.Cvth ≤ Q.L.kLogPRate := by
-    have hd1 := Q.hDom.kLogPRate_dom
-    have hd2 := Q.hDom.kCalG_dom
-    have h3 : 2 * Q.W.CWall ≤ max (2 * Q.W.CW) (max (2 * Q.W.CWall) (Q.W.vbar + 3 / 2)) :=
-      le_max_of_le_right (le_max_left _ _)
-    have h4 : 0 ≤ Q.L.kCalG := Q.hL.kCalG_pos.le
-    nlinarith
   have hDp : Dp ≤ Q.L.kLogPRate *
       (Q.c3S.sigma (Q.n - 1) ^ 2 * Q.c3S.sTilt Q.P Q.N1 Q.k Q.n / Q.c3S.sigma Q.n) := by
-    have h := c3d_logPRate_le_of_cap Q.toRec p (by change p.val + 1 ≤ Q.n; omega)
-        Q.W.CWall hCW1 hkLd
-    change c3dLogPNum Q.toRec p * (2 * Q.W.CWall * Q.c3S.sigma (p.val + 1)) /
-        ((1 - 2 * Q.eps) * Q.c3S.sigma (p.val + 1) ^ 2) ≤
-      Q.L.kLogPRate * (Q.c3S.sigma p.val ^ 2 * Q.c3S.sTilt Q.P Q.N1 Q.k (p.val + 1) /
-        Q.c3S.sigma (p.val + 1)) at h
-    rw [hp1, hpv] at h
-    rw [hDp]; exact h
+    rw [hDp]; exact Q.c3p_logP_cap p hp1
   have hrhoD : Q.toRec.dRhoRate p ≤ Q.L.kRhoRate * Q.c3S.sTilt Q.P Q.N1 Q.k Q.n *
       Q.c3S.sigma (Q.n - 1) := by
     have h : (∑ kk : Fin (Q.n + 1), if kk < p then
@@ -473,32 +485,16 @@ private theorem c3p_aDrift (Q : FullCtx) {t : ℝ} (ht : t ∈ Icc (Q.c3S.tIn (Q
           mul_le_mul_of_nonneg_right (by linarith only [hdomA, hkR]) hw0
         linarith only [hDp, e, h3]
       · have hσ0 := hσ 0 (by omega)
-        have hσ1 := hσ 1 (by omega)
         have hsep1 : Q.c3S.sigma 0 ≤ Q.epsS * Q.c3S.sigma 1 := by
           have := StageAnalysis.OldStrainDriftStatement.c3s_sigma_sep Q.hH Q.hsched 1
               le_rfl (by omega)
           rwa [Nat.sub_self] at this
-        have hq : Q.c3S.sigma 0 / Q.c3S.sigma 1 ≤ Q.epsS := by rw [div_le_iff₀ hσ1]; exact hsep1
-        have hq0 : 0 ≤ Q.c3S.sigma 0 / Q.c3S.sigma 1 := div_nonneg hσ0.le hσ1.le
         have hs1le : Q.c3S.sTilt Q.P Q.N1 Q.k 1 ≤ 1 := by
           rw [StageAnalysis.OldStrainDriftStatement.c3s_sTilt_one]; exact Q.hP.sStar_lt_one.le
         have hel : (t - Q.c3S.tIn (Q.n + 1)) * Q.c3S.sigma 0 ≤ Q.W.CS := by
           have h := hlen
           rw [show Q.n - 1 = 0 by omega, le_div_iff₀ hσ0] at h; exact h
-        have e2 : Q.c3S.sTilt Q.P Q.N1 Q.k 1 * (Q.c3S.sigma 0 ^ 2 / Q.c3S.sigma 1) *
-            (t - Q.c3S.tIn (Q.n + 1)) =
-            Q.c3S.sTilt Q.P Q.N1 Q.k 1 *
-              ((Q.c3S.sigma 0 / Q.c3S.sigma 1) * ((t - Q.c3S.tIn (Q.n + 1)) * Q.c3S.sigma 0)) := by
-          ring
-        rw [e2]
-        have h4 : (Q.c3S.sigma 0 / Q.c3S.sigma 1) * ((t - Q.c3S.tIn (Q.n + 1)) * Q.c3S.sigma 0) ≤
-            Q.epsS * Q.W.CS :=
-          mul_le_mul hq hel (mul_nonneg htt hσ0.le) hε0
-        calc Q.c3S.sTilt Q.P Q.N1 Q.k 1 * ((Q.c3S.sigma 0 / Q.c3S.sigma 1) *
-            ((t - Q.c3S.tIn (Q.n + 1)) * Q.c3S.sigma 0))
-            ≤ 1 * (Q.epsS * Q.W.CS) :=
-              mul_le_mul hs1le h4 (mul_nonneg hq0 (mul_nonneg htt hσ0.le)) zero_le_one
-          _ = Q.epsS * Q.W.CS := one_mul _
+        exact first_rate_elapsed hσ0 (hσ 1 (by omega)) hε0 htt hsep1 hs1le hel
     · refine ⟨Q.c3S.sTilt Q.P Q.N1 Q.k Q.n * Q.c3S.sigma (Q.n - 1),
           mul_nonneg hsn hσp.le, ?_, ?_, ?_⟩
       · rw [hRate2 Q.n hn2]; ring

@@ -146,7 +146,7 @@ theorem freqTr_scaleOp (h1 : FieldOpRealized) {s : ℝ} (hs : s ≠ 0) (g : L2C)
   set ψ := SchwartzMap.compCLMOfContinuousLinearEquiv ℂ (scaleEquiv s hs) φ with hψ
   have e1 : scaleOp s (φ.toLp 2) = ψ.toLp 2 := by
     apply Lp.ext
-    filter_upwards [scaleOp_ae h1 hs (φ.toLp 2), ae_comp_smul hs (φ.coeFn_toLp 2), ψ.coeFn_toLp 2]
+    filter_upwards [scaleOp_ae h1 hs (φ.toLp 2), ae_comp_smul hs (φ.coeFn_toLp (p := 2) two_ne_zero), ψ.coeFn_toLp (p := 2) two_ne_zero]
       with ξ h₁ h₂ h₃
     rw [h₁, h₂, h₃]
     rfl
@@ -154,10 +154,10 @@ theorem freqTr_scaleOp (h1 : FieldOpRealized) {s : ℝ} (hs : s ≠ 0) (g : L2C)
     fun χ => SchwartzMap.toLp_fourier_eq χ
   rw [e1, e2, e2]
   apply Lp.ext
-  filter_upwards [(FourierTransform.fourier ψ).coeFn_toLp 2,
+  filter_upwards [(FourierTransform.fourier ψ).coeFn_toLp (p := 2) two_ne_zero,
     Lp.coeFn_smul (|(s ^ 3)⁻¹|) (scaleOp s⁻¹ ((FourierTransform.fourier φ).toLp 2)),
     scaleOp_ae h1 (inv_ne_zero hs) ((FourierTransform.fourier φ).toLp 2),
-    ae_comp_smul (inv_ne_zero hs) ((FourierTransform.fourier φ).coeFn_toLp 2)] with ξ h₁ h₂ h₃ h₄
+    ae_comp_smul (inv_ne_zero hs) ((FourierTransform.fourier φ).coeFn_toLp (p := 2) two_ne_zero)] with ξ h₁ h₂ h₃ h₄
   rw [h₁, h₂, Pi.smul_apply, h₃, h₄, SchwartzMap.fourier_coe, SchwartzMap.fourier_coe]
   exact freqTr_comp_smul hs φ ξ
 

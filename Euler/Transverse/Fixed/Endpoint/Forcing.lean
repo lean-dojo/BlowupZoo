@@ -50,14 +50,14 @@ omit [CompleteSpace U] [CompleteSpace E] in
 /-- The velocity `Q₁(t) (t Y / T) + Q(t) (Y / T)` of the affine lift `t ↦ t Y / T` in the frame. -/
 def affineVelocity (Y : U) : C(Icc (0 : ℝ) T, E) :=
   ⟨fun t ↦ Q₁ t ((t : ℝ) • (T⁻¹ • Y)) + Q t (T⁻¹ • Y),
-    (Q₁.continuous.clm_apply (continuous_subtype_val.smul continuous_const)).add
+    (Q₁.continuous.clm_apply (continuous_subtypeVal.smul continuous_const)).add
       (Q.continuous.clm_apply continuous_const)⟩
 
 omit [CompleteSpace U] [CompleteSpace E] in
 /-- The acceleration `Q₂(t) (t Y / T) + 2 Q₁(t) (Y / T)` of the affine lift in the frame. -/
 def affineAcceleration (Y : U) : C(Icc (0 : ℝ) T, E) :=
   ⟨fun t ↦ Q₂ t ((t : ℝ) • (T⁻¹ • Y)) + (2 : ℝ) • Q₁ t (T⁻¹ • Y),
-    (Q₂.continuous.clm_apply (continuous_subtype_val.smul continuous_const)).add
+    (Q₂.continuous.clm_apply (continuous_subtypeVal.smul continuous_const)).add
       ((Q₁.continuous.clm_apply continuous_const).const_smul (2 : ℝ))⟩
 
 omit [CompleteSpace U] [CompleteSpace E] in

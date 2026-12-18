@@ -321,7 +321,7 @@ theorem hfam_of_Lr_aux_lam_adm_of_ge {g : RingGeom} {κc : ℝ} {Pr : Profiles} 
   have he1 := Real.exp_one_lt_d9
   have hlnρ : 50 ≤ Real.log (T.pl.rho k) := by
     rw [Real.le_log_iff_exp_le hρpos]
-    have h2 : Real.exp 50 = Real.exp 1 ^ 50 := by rw [← Real.exp_nat_mul]; norm_num
+    have h2 : Real.exp 50 = Real.exp 1 ^ 50 := by rw [← exp_natCast_mul]; norm_num
     rw [h2]
     exact (pow_le_pow_left₀ (Real.exp_pos _).le he1.le 50).trans (le_trans (by norm_num) hρbig)
   have hlnr : Real.log r = Real.log (T.pl.rho k) / 2 := by rw [hrdef, Real.log_rpow hρpos]; ring

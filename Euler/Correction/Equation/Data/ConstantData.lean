@@ -69,7 +69,7 @@ private local instance : NormedSpace ℝ (LiftTangent →L[ℝ] LiftTangent →L
   secondBound := 0
   norm_second _ y := by
     change ‖fderiv ℝ (fderiv ℝ (fun _ : LiftTangent ↦ A)) y‖ ≤ 0
-    simp only [fderiv_fun_const,fderiv_zero,Pi.zero_apply,norm_zero,le_refl]
+    simp only [fderiv_fun_const, norm_zero,le_refl]
 
 /-- The coefficient jet of a constant coefficient: every derivative is the zero coefficient. -/
 def jet (A : ℝ^3 →L[ℝ] ℝ^3) :
@@ -163,7 +163,7 @@ direction zero, for the given approximation `F` and residual `R`. -/
   time_nonneg := le_rfl
   bound_le _ := by simp only [coefficient,coe_nnNorm]; exact norm_id_le
   first_le _ := le_rfl
-  time_le _ := by simp only [ContinuousMap.zero_apply,norm_zero,le_refl]
+  time_le _ := by simp only [zero_apply,norm_zero,le_refl]
 
 /-- The pressure-inverse constant used for the identity metric. It is the general bound `(9 L)^729`
 of `fixed_pressure_constants` at `L = 1`, and it is not sharp for this metric. -/

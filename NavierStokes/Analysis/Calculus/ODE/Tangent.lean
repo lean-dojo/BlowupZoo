@@ -115,7 +115,7 @@ private theorem hasDerivAt_integralCurve (f : C(Icc v.left v.right, E)) (t : ℝ
   ⟨fun t ↦ v.integralCurve f t,
     by
       exact (continuous_iff_continuousAt.mpr (fun t ↦
-        (v.hasDerivAt_integralCurve f t).continuousAt)).comp continuous_subtype_val⟩
+        (v.hasDerivAt_integralCurve f t).continuousAt)).comp continuous_subtypeVal⟩
 
 /-- The Picard map evaluated at a time. -/
 private theorem next_apply (f : C(Icc v.left v.right, E)) (t : Icc v.left v.right) :
@@ -130,7 +130,7 @@ theorem exists_contracting_iterate :
     v.next_apply ?_
   intro f g t
   simpa only [composeField, proj, projIcc_val, IccExtend_val, dist_eq_norm] using
-    (v.lipschitz t t.2).norm_sub_le (f t) (g t)
+    (v.lipschitz t t.property).norm_sub_le (f t) (g t)
 
 end IntervalSystem
 

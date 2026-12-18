@@ -13,6 +13,7 @@ public import Mathlib.Analysis.Calculus.ContDiff.Operations
 public import Mathlib.Analysis.Calculus.Deriv.Slope
 public import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 public import Mathlib.Analysis.Calculus.UniformLimitsDeriv
+import Mathlib.Analysis.Calculus.TangentCone.Prod
 
 /-!
 # Joint smoothness in time and label from families of derivative words
@@ -428,9 +429,9 @@ theorem contDiffOn_endpointWordLift_of_time_and_spatial
     let U (z : ℝ × Vec3) := HalfHolder.eval (toUnitTorus z.2) (dg q z.1)
     let W (i : Fin 3) (z : ℝ × Vec3) := HalfHolder.eval (toUnitTorus z.2) (g (i :: q) z.1)
     let A : E →L[ℝ] (ℝ × Vec3) →L[ℝ] E :=
-      (ContinuousLinearMap.smulRightL ℝ (ℝ × Vec3) E) (fst ℝ ℝ Vec3)
+      (ContinuousLinearMap.smulRightL ℝ ℝ ℝ (ℝ × Vec3) E) (fst ℝ ℝ Vec3)
     let B (i : Fin 3) : E →L[ℝ] (ℝ × Vec3) →L[ℝ] E :=
-      (ContinuousLinearMap.smulRightL ℝ (ℝ × Vec3) E)
+      (ContinuousLinearMap.smulRightL ℝ ℝ ℝ (ℝ × Vec3) E)
         ((EuclideanSpace.proj (𝕜 := ℝ) i).comp (snd ℝ ℝ Vec3))
     let F (z : ℝ × Vec3) := A (U z) + ∑ i : Fin 3, B i (W i z)
     -- both parts are `Cⁿ` by the induction hypothesis, hence so is `F`

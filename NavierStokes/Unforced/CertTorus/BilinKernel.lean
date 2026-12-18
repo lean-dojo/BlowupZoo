@@ -130,7 +130,7 @@ theorem eLpNorm_tensorField_le {a b : Space → Space}
 /-- The tensor product of two fields in `L⁶` is in `L³`. -/
 theorem tensorField_memLp {a b : Space → Space} (ha : MemLp a 6 volume) (hb : MemLp b 6 volume) :
     MemLp (tensorField a b) 3 volume :=
-  memLp_iff.2 (lt_of_le_of_lt (eLpNorm_tensorField_le ha.aestronglyMeasurable hb.aestronglyMeasurable)
+  (memLp_iff_eLpNorm_of_ne_zero (by norm_num)).2 (lt_of_le_of_lt (eLpNorm_tensorField_le ha.aestronglyMeasurable hb.aestronglyMeasurable)
     (ENNReal.mul_lt_top ha.eLpNorm_lt_top hb.eLpNorm_lt_top))
 
 theorem kernelConv_sub (τ : ℝ) (F G : Space → Fin 3 → Fin 3 → ℝ) (y : Space)

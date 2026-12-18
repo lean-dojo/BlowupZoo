@@ -88,7 +88,7 @@ private theorem endpointDisplacement_eq_affine_sub (Y : CylinderL2 P U) (t : Icc
       (D.velocityLp P (pathLp T D.time_pos.le (D.endpointForcing P Y))) = 0 :=
     (D.coordinateSolver P (pathLp T D.time_pos.le (D.endpointForcing P Y))).property
   change initialPrimitive T D.time_pos.le (D.endpointSlope P Y) t = _
-  rw [D.endpointSlope_eq_const_sub P Y,map_sub,ContinuousMap.sub_apply,
+  rw [D.endpointSlope_eq_const_sub P Y,map_sub,sub_apply,
     initialPrimitive_constantFieldOperator,initialPrimitive_eq_terminal_sub,
     hz,sub_zero]
   rfl

@@ -93,7 +93,7 @@ private theorem taylorTrunc_eq_sum_monom_square (M : ℕ) (g : R2 → ℝ) (x : 
   simp only
   rw [← Fin.sum_univ_eq_sum_range]
   refine Finset.sum_congr rfl fun i _ ↦ ?_
-  have hiM : (i : ℕ) ≤ M := Nat.lt_succ_iff.mp i.2
+  have hiM : (i : ℕ) ≤ M := Nat.lt_succ_iff.mp i.isLt
   have hf : (Finset.range (M + 1)).filter (fun j ↦ j ≤ (i : ℕ)) = Finset.range ((i : ℕ) + 1) := by
     grind
   rw [← hf, Finset.sum_filter, ← Fin.sum_univ_eq_sum_range]
@@ -104,13 +104,13 @@ private theorem taylorTrunc_eq_sum_monom_square (M : ℕ) (g : R2 → ℝ) (x : 
 the differentiated variable. -/
 private theorem pd_poly_eval_eq_sum {M : ℕ} (G : Analysis.Poly M) (m : Fin 2) (x : R2) :
     pd m (Analysis.Poly.eval G) x = ∑ ab : Analysis.Idx M,
-      (G ab / ((Nat.factorial (ab.1.1 : ℕ) : ℝ) * (Nat.factorial (ab.1.2 : ℕ) : ℝ))) *
-        (if m = 0 then ((ab.1.1 : ℕ) : ℝ) else ((ab.1.2 : ℕ) : ℝ)) *
-        Analysis.monom (if m = 0 then (ab.1.1 : ℕ) - 1 else ab.1.1) (if m =
-          0 then (ab.1.2 : ℕ) else ab.1.2 - 1) x := by
+      (G ab / ((Nat.factorial (ab.val.1 : ℕ) : ℝ) * (Nat.factorial (ab.val.2 : ℕ) : ℝ))) *
+        (if m = 0 then ((ab.val.1 : ℕ) : ℝ) else ((ab.val.2 : ℕ) : ℝ)) *
+        Analysis.monom (if m = 0 then (ab.val.1 : ℕ) - 1 else ab.val.1) (if m =
+          0 then (ab.val.2 : ℕ) else ab.val.2 - 1) x := by
   have he : Analysis.Poly.eval G = fun y ↦ ∑ ab : Analysis.Idx M,
-      (G ab / ((Nat.factorial (ab.1.1 : ℕ) : ℝ) * (Nat.factorial (ab.1.2 : ℕ) : ℝ))) *
-        Analysis.monom ab.1.1 ab.1.2 y := by
+      (G ab / ((Nat.factorial (ab.val.1 : ℕ) : ℝ) * (Nat.factorial (ab.val.2 : ℕ) : ℝ))) *
+        Analysis.monom ab.val.1 ab.val.2 y := by
     funext y; unfold Analysis.Poly.eval Analysis.monom
     exact Finset.sum_congr rfl fun _ _ ↦ by ring
   change ∂[m] (Analysis.Poly.eval G) x = _
@@ -134,13 +134,15 @@ theorem advect_taylorTruncVec_eq_sum (M : ℕ) (V : R2 → R2) (G : Analysis.Pol
           Analysis.vjet V k.1 k.2.1.2 ((k.2.1.1 : ℕ) - k.2.1.2) /
               ((Nat.factorial (k.2.1.2 : ℕ) : ℝ) *
             (Nat.factorial ((k.2.1.1 : ℕ) - k.2.1.2) : ℝ)) else 0) *
-        (G k.2.2 / ((Nat.factorial (k.2.2.1.1 : ℕ) : ℝ) * (Nat.factorial (k.2.2.1.2 : ℕ) : ℝ))) *
-        (if k.1 = 0 then ((k.2.2.1.1 : ℕ) : ℝ) else ((k.2.2.1.2 : ℕ) : ℝ))) *
+        (G k.2.2 / ((Nat.factorial (k.2.2.val.1 : ℕ) : ℝ) *
+          (Nat.factorial (k.2.2.val.2 : ℕ) : ℝ))) *
+        (if k.1 = 0 then ((k.2.2.val.1 : ℕ) : ℝ) else ((k.2.2.val.2 : ℕ) : ℝ))) *
               Analysis.monom (if k.1 =
-        0 then (k.2.1.2 : ℕ) + ((k.2.2.1.1 : ℕ) - 1) else (k.2.1.2 : ℕ) + (k.2.2.1.1 : ℕ)) (if k.1 =
+        0 then (k.2.1.2 : ℕ) + ((k.2.2.val.1 : ℕ) - 1) else (k.2.1.2 : ℕ) + (k.2.2.val.1 : ℕ))
+        (if k.1 =
         0 then
         ((k.2.1.1 : ℕ) - k.2.1.2) +
-         (k.2.2.1.2 : ℕ) else ((k.2.1.1 : ℕ) - k.2.1.2) + ((k.2.2.1.2 : ℕ) - 1)) x := by
+         (k.2.2.val.2 : ℕ) else ((k.2.1.1 : ℕ) - k.2.1.2) + ((k.2.2.val.2 : ℕ) - 1)) x := by
   have hcomp : ∀ m : Fin 2, Analysis.taylorTruncVec M V x m =
       Analysis.taylorTrunc M (fun y ↦ V y m) x := by
     intro m; fin_cases m <;> simp [Analysis.taylorTruncVec]
@@ -168,19 +170,19 @@ coefficient of `G` of odd degree that the derivative does not kill. -/
 private theorem odd_degrees_of_advect_term_ne_zero (M : ℕ) (V : R2 → R2) (G : Analysis.Poly M)
     (hVodd : ∀ m : Fin 2, Analysis.IsOdd (fun x ↦ V x m))
     (hVs : ∀ m : Fin 2, ContDiff ℝ M (fun x ↦ V x m))
-    (hGe : ∀ ab : Analysis.Idx M, Even ((ab.1.1 : ℕ) + ab.1.2) → G ab = 0)
+    (hGe : ∀ ab : Analysis.Idx M, Even ((ab.val.1 : ℕ) + ab.val.2) → G ab = 0)
     (k : Fin 2 × (Fin (M + 1) × Fin (M + 1)) × Analysis.Idx M)
     (hk : ((if ((k.2.1.2 : ℕ) ≤ (k.2.1.1 : ℕ)) then
       Analysis.vjet V k.1 k.2.1.2 ((k.2.1.1 : ℕ) - k.2.1.2) / ((Nat.factorial (k.2.1.2 : ℕ) : ℝ) *
         (Nat.factorial ((k.2.1.1 : ℕ) - k.2.1.2) : ℝ)) else 0) *
-    (G k.2.2 / ((Nat.factorial (k.2.2.1.1 : ℕ) : ℝ) * (Nat.factorial (k.2.2.1.2 : ℕ) : ℝ))) *
-    (if k.1 = 0 then ((k.2.2.1.1 : ℕ) : ℝ) else ((k.2.2.1.2 : ℕ) : ℝ))) ≠ 0) :
-    Odd (k.2.1.1 : ℕ) ∧ Odd ((k.2.2.1.1 : ℕ) + k.2.2.1.2) ∧ (k.2.1.2 : ℕ) ≤ (k.2.1.1 : ℕ) ∧
-      (k.1 = 0 → 1 ≤ (k.2.2.1.1 : ℕ)) ∧ (k.1 ≠ 0 → 1 ≤ (k.2.2.1.2 : ℕ)) := by
+    (G k.2.2 / ((Nat.factorial (k.2.2.val.1 : ℕ) : ℝ) * (Nat.factorial (k.2.2.val.2 : ℕ) : ℝ))) *
+    (if k.1 = 0 then ((k.2.2.val.1 : ℕ) : ℝ) else ((k.2.2.val.2 : ℕ) : ℝ))) ≠ 0) :
+    Odd (k.2.1.1 : ℕ) ∧ Odd ((k.2.2.val.1 : ℕ) + k.2.2.val.2) ∧ (k.2.1.2 : ℕ) ≤ (k.2.1.1 : ℕ) ∧
+      (k.1 = 0 → 1 ≤ (k.2.2.val.1 : ℕ)) ∧ (k.1 ≠ 0 → 1 ≤ (k.2.2.val.2 : ℕ)) := by
   have h1 := left_ne_zero_of_mul (left_ne_zero_of_mul hk)
   have h2 := right_ne_zero_of_mul (left_ne_zero_of_mul hk)
   have h3 := right_ne_zero_of_mul hk
-  have hiM : (k.2.1.1 : ℕ) ≤ M := Nat.lt_succ_iff.mp k.2.1.1.2
+  have hiM : (k.2.1.1 : ℕ) ≤ M := Nat.lt_succ_iff.mp k.2.1.1.isLt
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
   · by_contra hno
     rw [Nat.not_odd_iff_even] at hno
@@ -201,13 +203,13 @@ private theorem odd_degrees_of_advect_term_ne_zero (M : ℕ) (V : R2 → R2) (G 
     by_contra ha
     apply h3
     rw [ite_eq_left hm]
-    have : (k.2.2.1.1 : ℕ) = 0 := by omega
+    have : (k.2.2.val.1 : ℕ) = 0 := by omega
     simp [this]
   · intro hm
     by_contra hb
     apply h3
     rw [ite_eq_right hm]
-    have : (k.2.2.1.2 : ℕ) = 0 := by omega
+    have : (k.2.2.val.2 : ℕ) = 0 := by omega
     simp [this]
 
 /-- Every nonzero term of the expansion `advect_taylorTruncVec_eq_sum` is a monomial of odd degree
@@ -215,33 +217,35 @@ at most `2M - 1`, and its degree plus 1 is the sum of the two degrees it comes f
 theorem advect_term_odd_degree (M : ℕ) (V : R2 → R2) (G : Analysis.Poly M)
     (hVodd : ∀ m : Fin 2, Analysis.IsOdd (fun x ↦ V x m))
     (hVs : ∀ m : Fin 2, ContDiff ℝ M (fun x ↦ V x m))
-    (hGe : ∀ ab : Analysis.Idx M, Even ((ab.1.1 : ℕ) + ab.1.2) → G ab = 0)
+    (hGe : ∀ ab : Analysis.Idx M, Even ((ab.val.1 : ℕ) + ab.val.2) → G ab = 0)
     (k : Fin 2 × (Fin (M + 1) × Fin (M + 1)) × Analysis.Idx M)
     (hk : ((if ((k.2.1.2 : ℕ) ≤ (k.2.1.1 : ℕ)) then
       Analysis.vjet V k.1 k.2.1.2 ((k.2.1.1 : ℕ) - k.2.1.2) / ((Nat.factorial (k.2.1.2 : ℕ) : ℝ) *
         (Nat.factorial ((k.2.1.1 : ℕ) - k.2.1.2) : ℝ)) else 0) *
-    (G k.2.2 / ((Nat.factorial (k.2.2.1.1 : ℕ) : ℝ) * (Nat.factorial (k.2.2.1.2 : ℕ) : ℝ))) *
-    (if k.1 = 0 then ((k.2.2.1.1 : ℕ) : ℝ) else ((k.2.2.1.2 : ℕ) : ℝ))) ≠ 0) :
+    (G k.2.2 / ((Nat.factorial (k.2.2.val.1 : ℕ) : ℝ) * (Nat.factorial (k.2.2.val.2 : ℕ) : ℝ))) *
+    (if k.1 = 0 then ((k.2.2.val.1 : ℕ) : ℝ) else ((k.2.2.val.2 : ℕ) : ℝ))) ≠ 0) :
     Odd
       ((if k.1 =
-        0 then (k.2.1.2 : ℕ) + ((k.2.2.1.1 : ℕ) - 1) else (k.2.1.2 : ℕ) + (k.2.2.1.1 : ℕ)) +
+        0 then (k.2.1.2 : ℕ) + ((k.2.2.val.1 : ℕ) - 1) else (k.2.1.2 : ℕ) + (k.2.2.val.1 : ℕ)) +
       (if k.1 =
         0 then
         ((k.2.1.1 : ℕ) - k.2.1.2) +
-         (k.2.2.1.2 : ℕ) else ((k.2.1.1 : ℕ) - k.2.1.2) + ((k.2.2.1.2 : ℕ) - 1))) ∧
-      (if k.1 = 0 then (k.2.1.2 : ℕ) + ((k.2.2.1.1 : ℕ) - 1) else (k.2.1.2 : ℕ) + (k.2.2.1.1 : ℕ)) +
+         (k.2.2.val.2 : ℕ) else ((k.2.1.1 : ℕ) - k.2.1.2) + ((k.2.2.val.2 : ℕ) - 1))) ∧
+      (if k.1 = 0 then (k.2.1.2 : ℕ) + ((k.2.2.val.1 : ℕ) - 1)
+        else (k.2.1.2 : ℕ) + (k.2.2.val.1 : ℕ)) +
       (if k.1 =
         0 then
         ((k.2.1.1 : ℕ) - k.2.1.2) +
-         (k.2.2.1.2 : ℕ) else ((k.2.1.1 : ℕ) - k.2.1.2) + ((k.2.2.1.2 : ℕ) - 1)) ≤ 2 * M - 1 ∧
-      (if k.1 = 0 then (k.2.1.2 : ℕ) + ((k.2.2.1.1 : ℕ) - 1) else (k.2.1.2 : ℕ) + (k.2.2.1.1 : ℕ)) +
+         (k.2.2.val.2 : ℕ) else ((k.2.1.1 : ℕ) - k.2.1.2) + ((k.2.2.val.2 : ℕ) - 1)) ≤ 2 * M - 1 ∧
+      (if k.1 = 0 then (k.2.1.2 : ℕ) + ((k.2.2.val.1 : ℕ) - 1)
+        else (k.2.1.2 : ℕ) + (k.2.2.val.1 : ℕ)) +
         (if k.1 =
           0 then
           ((k.2.1.1 : ℕ) - k.2.1.2) +
-           (k.2.2.1.2 : ℕ) else ((k.2.1.1 : ℕ) - k.2.1.2) + ((k.2.2.1.2 : ℕ) - 1)) + 1 =
-        (k.2.1.1 : ℕ) + ((k.2.2.1.1 : ℕ) + k.2.2.1.2) := by
+           (k.2.2.val.2 : ℕ) else ((k.2.1.1 : ℕ) - k.2.1.2) + ((k.2.2.val.2 : ℕ) - 1)) + 1 =
+        (k.2.1.1 : ℕ) + ((k.2.2.val.1 : ℕ) + k.2.2.val.2) := by
   obtain ⟨hi, hab, hji, ha, hb⟩ := odd_degrees_of_advect_term_ne_zero M V G hVodd hVs hGe k hk
-  have habM : (k.2.2.1.1 : ℕ) + k.2.2.1.2 ≤ M := k.2.2.2
+  have habM : (k.2.2.val.1 : ℕ) + k.2.2.val.2 ≤ M := k.2.2.property
   obtain ⟨r, hr⟩ := hi
   obtain ⟨s, hs⟩ := hab
   by_cases hm : k.1 = 0
@@ -266,7 +270,7 @@ theorem RX_odd_poly {κ : ℝ} {M : ℕ} {B : Background} (R : RecipeKin κ M B)
     intro m x; change B.U t (-x) m = -(B.U t x m); rw [hB.oddU t ht x, PiLp.neg_apply]
   have hVs : ∀ m : Fin 2, ContDiff ℝ M (fun x ↦ V x m) :=
     fun m ↦ contDiff_U_component B hB t ht m M
-  have hGe : ∀ ab : Analysis.Idx M, Even ((ab.1.1 : ℕ) + ab.1.2) → G ab = 0 := by
+  have hGe : ∀ ab : Analysis.Idx M, Even ((ab.val.1 : ℕ) + ab.val.2) → G ab = 0 := by
     intro ab he
     have := congrFun (Xt_homog_even_eq_zero R hB t ht _ he) ab
     simpa [Analysis.Poly.homog] using this
@@ -276,17 +280,19 @@ theorem RX_odd_poly {κ : ℝ} {M : ℕ} {B : Background} (R : RecipeKin κ M B)
           Analysis.vjet V k.1 k.2.1.2 ((k.2.1.1 : ℕ) - k.2.1.2) /
               ((Nat.factorial (k.2.1.2 : ℕ) : ℝ) *
             (Nat.factorial ((k.2.1.1 : ℕ) - k.2.1.2) : ℝ)) else 0) *
-        (G k.2.2 / ((Nat.factorial (k.2.2.1.1 : ℕ) : ℝ) * (Nat.factorial (k.2.2.1.2 : ℕ) : ℝ))) *
-        (if k.1 = 0 then ((k.2.2.1.1 : ℕ) : ℝ) else ((k.2.2.1.2 : ℕ) : ℝ)))
+        (G k.2.2 / ((Nat.factorial (k.2.2.val.1 : ℕ) : ℝ) *
+          (Nat.factorial (k.2.2.val.2 : ℕ) : ℝ))) *
+        (if k.1 = 0 then ((k.2.2.val.1 : ℕ) : ℝ) else ((k.2.2.val.2 : ℕ) : ℝ)))
   set Pf : (Fin 2 × (Fin (M + 1) × Fin (M + 1)) × Analysis.Idx M) → ℕ :=
     fun k ↦
-        (if k.1 = 0 then (k.2.1.2 : ℕ) + ((k.2.2.1.1 : ℕ) - 1) else (k.2.1.2 : ℕ) + (k.2.2.1.1 : ℕ))
+        (if k.1 = 0 then (k.2.1.2 : ℕ) + ((k.2.2.val.1 : ℕ) - 1)
+          else (k.2.1.2 : ℕ) + (k.2.2.val.1 : ℕ))
   set Qf : (Fin 2 × (Fin (M + 1) × Fin (M + 1)) × Analysis.Idx M) → ℕ :=
     fun k ↦
         (if k.1 =
           0 then
           ((k.2.1.1 : ℕ) - k.2.1.2) +
-           (k.2.2.1.2 : ℕ) else ((k.2.1.1 : ℕ) - k.2.1.2) + ((k.2.2.1.2 : ℕ) - 1))
+           (k.2.2.val.2 : ℕ) else ((k.2.1.1 : ℕ) - k.2.1.2) + ((k.2.2.val.2 : ℕ) - 1))
   have hfacts : ∀ k, C k ≠ 0 → Odd (Pf k + Qf k) ∧ Pf k + Qf k ≤ 2 * M - 1 := by
     intro k hk
     have := advect_term_odd_degree M V G hVodd hVs hGe k hk
@@ -461,7 +467,7 @@ theorem exists_cnormOn_RX_le : ∀ M : ℕ, ∃ C : ℝ, 1 ≤ C ∧ ∃ e : ℕ
     intro m x; change B.U t (-x) m = -(B.U t x m); rw [hB.oddU t ht x, PiLp.neg_apply]
   have hVs : ∀ m : Fin 2, ContDiff ℝ M (fun x ↦ V x m) :=
     fun m ↦ contDiff_U_component B hB t ht m M
-  have hGe : ∀ ab : Analysis.Idx M, Even ((ab.1.1 : ℕ) + ab.1.2) → G ab = 0 := by
+  have hGe : ∀ ab : Analysis.Idx M, Even ((ab.val.1 : ℕ) + ab.val.2) → G ab = 0 := by
     intro ab he
     have := congrFun (Xt_homog_even_eq_zero R hB t ht _ he) ab
     simpa [Analysis.Poly.homog] using this
@@ -470,10 +476,10 @@ theorem exists_cnormOn_RX_le : ∀ M : ℕ, ∃ C : ℝ, 1 ≤ C ∧ ∃ e : ℕ
   have hts : |B.tIn - t| ≤ T := by
     rw [abs_sub_comm, abs_of_nonneg (by linarith [ht.1])]
     linarith [ht.2, hL.era]
-  have hcoef : ∀ ij : Analysis.Idx M, 1 ≤ (ij.1.1 : ℕ) + ij.1.2 → |G ij| ≤ A := by
+  have hcoef : ∀ ij : Analysis.Idx M, 1 ≤ (ij.val.1 : ℕ) + ij.val.2 → |G ij| ≤ A := by
     intro ij h1
     refine (hCg κ B R γ P T hL t ht ij h1).trans ?_
-    set n : ℕ := (ij.1.1 : ℕ) + ij.1.2
+    set n : ℕ := (ij.val.1 : ℕ) + ij.val.2
     have hc1 : |Cg n| ≤ Cmax := by
       have hsingle : |Cg n| ≤ ∑ m ∈ Finset.range (M + 1), |Cg m| :=
         Finset.single_le_sum (f := fun m ↦ |Cg m|) (fun m _ ↦ abs_nonneg _)
@@ -501,17 +507,19 @@ theorem exists_cnormOn_RX_le : ∀ M : ℕ, ∃ C : ℝ, 1 ≤ C ∧ ∃ e : ℕ
           Analysis.vjet V k.1 k.2.1.2 ((k.2.1.1 : ℕ) - k.2.1.2) /
               ((Nat.factorial (k.2.1.2 : ℕ) : ℝ) *
             (Nat.factorial ((k.2.1.1 : ℕ) - k.2.1.2) : ℝ)) else 0) *
-        (G k.2.2 / ((Nat.factorial (k.2.2.1.1 : ℕ) : ℝ) * (Nat.factorial (k.2.2.1.2 : ℕ) : ℝ))) *
-        (if k.1 = 0 then ((k.2.2.1.1 : ℕ) : ℝ) else ((k.2.2.1.2 : ℕ) : ℝ))) with hC
+        (G k.2.2 / ((Nat.factorial (k.2.2.val.1 : ℕ) : ℝ) *
+          (Nat.factorial (k.2.2.val.2 : ℕ) : ℝ))) *
+        (if k.1 = 0 then ((k.2.2.val.1 : ℕ) : ℝ) else ((k.2.2.val.2 : ℕ) : ℝ))) with hC
   set Pf : (Fin 2 × (Fin (M + 1) × Fin (M + 1)) × Analysis.Idx M) → ℕ :=
     fun k ↦
-        (if k.1 = 0 then (k.2.1.2 : ℕ) + ((k.2.2.1.1 : ℕ) - 1) else (k.2.1.2 : ℕ) + (k.2.2.1.1 : ℕ))
+        (if k.1 = 0 then (k.2.1.2 : ℕ) + ((k.2.2.val.1 : ℕ) - 1)
+          else (k.2.1.2 : ℕ) + (k.2.2.val.1 : ℕ))
   set Qf : (Fin 2 × (Fin (M + 1) × Fin (M + 1)) × Analysis.Idx M) → ℕ :=
     fun k ↦
         (if k.1 =
           0 then
           ((k.2.1.1 : ℕ) - k.2.1.2) +
-           (k.2.2.1.2 : ℕ) else ((k.2.1.1 : ℕ) - k.2.1.2) + ((k.2.2.1.2 : ℕ) - 1))
+           (k.2.2.val.2 : ℕ) else ((k.2.1.1 : ℕ) - k.2.1.2) + ((k.2.2.val.2 : ℕ) - 1))
   have hF : advect (Analysis.taylorTruncVec M V) (Analysis.Poly.eval G) =
       fun x ↦ ∑ k, C k * Analysis.monom (Pf k) (Qf k) x := by
     funext x
@@ -533,9 +541,9 @@ theorem exists_cnormOn_RX_le : ∀ M : ℕ, ∃ C : ℝ, 1 ≤ C ∧ ∃ e : ℕ
     have hk' : C k ≠ 0 ∧ M < Pf k + Qf k := by grind
     obtain ⟨hCk, hdeg⟩ := hk'
     obtain ⟨_, _, hsum⟩ := advect_term_odd_degree M V G hVodd hVs hGe k hCk
-    have hsum' : Pf k + Qf k + 1 = (k.2.1.1 : ℕ) + ((k.2.2.1.1 : ℕ) + k.2.2.1.2) := hsum
+    have hsum' : Pf k + Qf k + 1 = (k.2.1.1 : ℕ) + ((k.2.2.val.1 : ℕ) + k.2.2.val.2) := hsum
     obtain ⟨_, hab, hji, _, _⟩ := odd_degrees_of_advect_term_ne_zero M V G hVodd hVs hGe k hCk
-    have habM : (k.2.2.1.1 : ℕ) + k.2.2.1.2 ≤ M := k.2.2.2
+    have habM : (k.2.2.val.1 : ℕ) + k.2.2.val.2 ≤ M := k.2.2.property
     have hval : C' k = C k := by simp only [hC']; rw [ite_eq_right (by omega)]
     refine ⟨?_, hdeg, by omega⟩
     rw [hval]
@@ -553,26 +561,26 @@ theorem exists_cnormOn_RX_le : ∀ M : ℕ, ∃ C : ℝ, 1 ≤ C ∧ ∃ e : ℕ
       rw [abs_of_pos (lt_of_lt_of_le zero_lt_one hfac)]
       refine (div_le_self (abs_nonneg _) hfac).trans ?_
       exact hL.gaugeJet t ht k.1 k.2.1.2 ((k.2.1.1 : ℕ) - k.2.1.2) (by omega) (by omega)
-    have hGb : |(G k.2.2 / ((Nat.factorial (k.2.2.1.1 : ℕ) : ℝ) *
-        (Nat.factorial (k.2.2.1.2 : ℕ) : ℝ)))| ≤ A := by
+    have hGb : |(G k.2.2 / ((Nat.factorial (k.2.2.val.1 : ℕ) : ℝ) *
+        (Nat.factorial (k.2.2.val.2 : ℕ) : ℝ)))| ≤ A := by
       rw [abs_div]
-      have hfac : (1 : ℝ) ≤ (Nat.factorial (k.2.2.1.1 : ℕ) : ℝ) *
-          (Nat.factorial (k.2.2.1.2 : ℕ) : ℝ) := by
-        have h1 : (1 : ℝ) ≤ Nat.factorial (k.2.2.1.1 : ℕ) := by exact_mod_cast Nat.factorial_pos _
-        have h2 : (1 : ℝ) ≤ Nat.factorial (k.2.2.1.2 : ℕ) := by exact_mod_cast Nat.factorial_pos _
+      have hfac : (1 : ℝ) ≤ (Nat.factorial (k.2.2.val.1 : ℕ) : ℝ) *
+          (Nat.factorial (k.2.2.val.2 : ℕ) : ℝ) := by
+        have h1 : (1 : ℝ) ≤ Nat.factorial (k.2.2.val.1 : ℕ) := by exact_mod_cast Nat.factorial_pos _
+        have h2 : (1 : ℝ) ≤ Nat.factorial (k.2.2.val.2 : ℕ) := by exact_mod_cast Nat.factorial_pos _
         nlinarith
       rw [abs_of_pos (lt_of_lt_of_le zero_lt_one hfac)]
       refine (div_le_self (abs_nonneg _) hfac).trans ?_
       obtain ⟨s, hs⟩ := hab
       exact hcoef k.2.2 (by omega)
-    have hfacb : |(if k.1 = 0 then ((k.2.2.1.1 : ℕ) : ℝ) else ((k.2.2.1.2 : ℕ) : ℝ))| ≤
+    have hfacb : |(if k.1 = 0 then ((k.2.2.val.1 : ℕ) : ℝ) else ((k.2.2.val.2 : ℕ) : ℝ))| ≤
         (M : ℝ) + 1 := by
       split_ifs
       · rw [Nat.abs_cast]
-        have : ((k.2.2.1.1 : ℕ) : ℝ) ≤ M := by exact_mod_cast (by omega : (k.2.2.1.1 : ℕ) ≤ M)
+        have : ((k.2.2.val.1 : ℕ) : ℝ) ≤ M := by exact_mod_cast (by omega : (k.2.2.val.1 : ℕ) ≤ M)
         linarith
       · rw [Nat.abs_cast]
-        have : ((k.2.2.1.2 : ℕ) : ℝ) ≤ M := by exact_mod_cast (by omega : (k.2.2.1.2 : ℕ) ≤ M)
+        have : ((k.2.2.val.2 : ℕ) : ℝ) ≤ M := by exact_mod_cast (by omega : (k.2.2.val.2 : ℕ) ≤ M)
         linarith
     simp only [hC]
     rw [abs_mul, abs_mul]

@@ -133,7 +133,7 @@ private theorem esc_gap_num_aux : (1.07 : ℝ) ≤ Real.log (3.2 / (0.45 * 2.19)
     norm_num
   · have h1 := Real.exp_one_gt_d9
     have h2 : (2 : ℝ) ^ 67 ≤ Real.exp 1 ^ 67 := pow_le_pow_left₀ (by norm_num) (by linarith) 67
-    rw [← Real.exp_nat_mul] at h2
+    rw [← exp_natCast_mul] at h2
     norm_num at h2 ⊢
     linarith
 
@@ -334,7 +334,7 @@ theorem esc_available (NStar : ℝ → ℝ) (κ : ℝ) (frakA rho N Λ β steer 
     rw [Real.rpow_def_of_pos hρpos]; ring_nf
   have hew : Real.exp (Real.log (rho (n + 1)) / 2 - 2 * ((n : ℝ) - 1)) =
       (Real.exp (-((n : ℝ) - 1))) ^ 2 * Real.exp (Real.log (rho (n + 1)) / 2) := by
-    rw [← Real.exp_nat_mul, ← Real.exp_add]; ring_nf
+    rw [← exp_natCast_mul, ← Real.exp_add]; ring_nf
   have hRHS : Real.exp (Real.log (rho (n + 1)) / 2 - 2 * ((n : ℝ) - 1)) / 800 ≤
       qβ (β (n + 1)) * rho (n + 1) ^ (1 / 2 : ℝ) := by
     rw [hsqrt, hew]
@@ -417,7 +417,7 @@ theorem beta_tendsto_zero_growth_aux (frakA rho : ℕ → ℝ) (hgl : GapLaw fra
     rw [Real.le_log_iff_exp_le hAn]
     have he := Real.exp_one_lt_d9
     have h := pow_le_pow_left₀ (Real.exp_pos 1).le he.le 11
-    rw [← Real.exp_nat_mul] at h
+    rw [← exp_natCast_mul] at h
     norm_num at h
     linarith [hfloor n]
   refine ⟨hρ, h1, ?_, ?_⟩

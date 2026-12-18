@@ -1092,6 +1092,45 @@ theorem mixedDeriv_weightedStream_zero (hS : IsSupportedRescaledStream c S ω φ
   ring
 
 
+/-- The coefficient of the potential source in `abs_mixedDeriv_weightedStream_sub_le`:
+`|c_{Z₂}| ≤ 12 B C_l^β`. -/
+private theorem abs_mixedCoefficient_potentialSource_le (hS : IsSupportedRescaledStream c S ω φ)
+    (hβ1 : β < 1) (hB : 0 ≤ B)
+    (hgrad : ∀ x : ℝ^2, 0 ≤ x 1 → ‖x‖ ≤ 2 * cutoffRadius c 2 →
+      ‖fderiv ℝ (weightedStream c φ) x‖ ≤ B * min ‖x‖ (‖x‖ ^ (1 - β))) :
+    |mixedCoefficient (potentialSource c 2 φ)| ≤ 12 * B * c ^ β := by
+  have hc := hS.scale_pos
+  have hR := cutoffRadius_pos hc 2
+  have hpi := Real.pi_pos
+  have hp3 : ∀ y : ℝ^2, 0 < y 1 → |potentialSource c 2 φ y| ≤ 3 * c ^ 2 * B * ‖y‖ ^ (2 - β) :=
+    fun y hy ↦ abs_potentialSource_le hS hβ1 hB hgrad hy.le
+  unfold mixedCoefficient
+  rw [abs_mul, abs_of_pos (by positivity : (0 : ℝ) < 4 / Real.pi)]
+  have h2β : 0 < 2 - β := by linarith
+  have hI : |∫ y in quadrant, hessianKernel 0 1 y * potentialSource c 2 φ y| ≤
+      3 * c ^ 2 * B / 2 * (2 * Real.pi * (2 * cutoffRadius c 2) ^ (2 - β) / (2 - β)) := by
+    refine abs_setIntegral_le_of_support measurableSet_quadrant
+      (measurableSet_ball (x := (0 : ℝ^2)) (ε := 2 * cutoffRadius c 2))
+      (g := fun y ↦ 3 * c ^ 2 * B / 2 * ‖y‖ ^ ((2 - β) - 2))
+      (mul_nonneg (by positivity) (div_nonneg (by positivity) h2β.le)) ?_ ?_ ?_
+    · intro y _ hyT
+      rw [potentialSource_eq_zero hc φ (by simpa using hyT), mul_zero]
+    · intro y ⟨hy, _⟩
+      exact abs_hessianKernel_mul_le (by positivity) (hp3 y hy.2)
+    · exact le_of_eq (lintegral_ball_zero_rpow (by positivity) (by positivity) h2β)
+  have hk2 := sq_mul_rpow_two_cutoffRadius_le hc hβ1
+  have hdiv : (2 * cutoffRadius c 2) ^ (2 - β) / (2 - β) ≤ (2 * cutoffRadius c 2) ^ (2 - β) :=
+    div_le_self (Real.rpow_nonneg (by positivity) _) (by linarith)
+  calc 4 / Real.pi * |∫ y in quadrant, hessianKernel 0 1 y * potentialSource c 2 φ y|
+      ≤ 4 / Real.pi *
+          (3 * c ^ 2 * B / 2 * (2 * Real.pi * (2 * cutoffRadius c 2) ^ (2 - β) / (2 - β))) := by
+        gcongr
+    _ = 12 * B * (c ^ 2 * ((2 * cutoffRadius c 2) ^ (2 - β) / (2 - β))) := by
+        field_simp; ring
+    _ ≤ 12 * B * c ^ β := by
+        gcongr
+        exact (mul_le_mul_of_nonneg_left hdiv (sq_nonneg c)).trans hk2
+
 /-- **Part I (6.30), the coefficient estimate.** With the gradient bound of Proposition 6.6,
 `|∂₀∂₁φ†(0) - c_{Ω†}| ≤ 18 (64 C₁ + 256 C₂) B C_l^β + 12 B C_l^β`, where
 `c_f = (4/π) ∫_{ℝ²₊₊} y₀ y₁ |y|⁻⁴ f(y) dy` is the coefficient of `x₀ x₁` in the Green potential
@@ -1288,33 +1327,7 @@ theorem abs_mixedDeriv_weightedStream_sub_le {α M : ℝ} (hS : IsSupportedResca
     calc 4 / Real.pi * |∫ y in quadrant, hessianKernel 0 1 y * commutatorSource c 2 φ y|
         ≤ 4 / Real.pi * (9 * Real.pi / 2 * K) := by gcongr
       _ = 18 * K := by field_simp; ring
-  have hcZ2 : |mixedCoefficient (potentialSource c 2 φ)| ≤ 12 * B * c ^ β := by
-    unfold mixedCoefficient
-    rw [abs_mul, abs_of_pos (by positivity : (0 : ℝ) < 4 / Real.pi)]
-    have h2β : 0 < 2 - β := by linarith
-    have hI : |∫ y in quadrant, hessianKernel 0 1 y * potentialSource c 2 φ y| ≤
-        3 * c ^ 2 * B / 2 * (2 * Real.pi * (2 * cutoffRadius c 2) ^ (2 - β) / (2 - β)) := by
-      refine abs_setIntegral_le_of_support measurableSet_quadrant
-        (measurableSet_ball (x := (0 : ℝ^2)) (ε := 2 * cutoffRadius c 2))
-        (g := fun y ↦ 3 * c ^ 2 * B / 2 * ‖y‖ ^ ((2 - β) - 2))
-        (mul_nonneg (by positivity) (div_nonneg (by positivity) h2β.le)) ?_ ?_ ?_
-      · intro y _ hyT
-        rw [potentialSource_eq_zero hc φ (by simpa using hyT), mul_zero]
-      · intro y ⟨hy, _⟩
-        exact abs_hessianKernel_mul_le (by positivity) (hp3 y hy.2)
-      · exact le_of_eq (lintegral_ball_zero_rpow (by positivity) (by positivity) h2β)
-    have hk2 := sq_mul_rpow_two_cutoffRadius_le hc hβ1
-    have hdiv : (2 * cutoffRadius c 2) ^ (2 - β) / (2 - β) ≤ (2 * cutoffRadius c 2) ^ (2 - β) :=
-      div_le_self (Real.rpow_nonneg (by positivity) _) (by linarith)
-    calc 4 / Real.pi * |∫ y in quadrant, hessianKernel 0 1 y * potentialSource c 2 φ y|
-        ≤ 4 / Real.pi *
-            (3 * c ^ 2 * B / 2 * (2 * Real.pi * (2 * cutoffRadius c 2) ^ (2 - β) / (2 - β))) := by
-          gcongr
-      _ = 12 * B * (c ^ 2 * ((2 * cutoffRadius c 2) ^ (2 - β) / (2 - β))) := by
-          field_simp; ring
-      _ ≤ 12 * B * c ^ β := by
-          gcongr
-          exact (mul_le_mul_of_nonneg_left hdiv (sq_nonneg c)).trans hk2
+  have hcZ2 := abs_mixedCoefficient_potentialSource_le hS hβ1 hB hgrad
   calc |mixedCoefficient (weightedVorticity c ω) - mixedCoefficient (commutatorSource c 2 φ) -
         mixedCoefficient (potentialSource c 2 φ) - mixedCoefficient (weightedVorticity c ω)|
       = |mixedCoefficient (commutatorSource c 2 φ) +

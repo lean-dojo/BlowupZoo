@@ -15,6 +15,7 @@ import AffineCore.Skeleton.Framework.StageAux.RecoverSPamp
 import AffineCore.Skeleton.Framework.StageAux.SteerAcoefState
 import AffineCore.Skeleton.Framework.StageAux.Angles
 import AffineCore.Skeleton.Framework.StageAux.SteerSystemBridge
+import AffineCore.Skeleton.Framework.StageAux.RecoverGTop.CoefficientRates.Windows
 import AffineCore.Skeleton.Framework.InstanceFacts
 import AffineCore.Skeleton.Framework.ReadoutDict
 import AffineCore.Skeleton.Proofs.Leaves.LandingNegAtZero
@@ -80,6 +81,96 @@ open AffineCore.Protocol AffineCore.Protocol.StageSetup AffineCore.Skeleton
     AffineCore.Skeleton.StageAux
   AffineCore.Skeleton.StageAux.BoxesGeneric
 
+/-- A state in the recovered blend boxes has its top amplitude below `pTopHiR` times the target,
+  its top slope below `rHiR` times `u*`, and `0 ≤ rHiR`. -/
+private theorem blendEnd_upper_bounds (cB : BlendBoxConsts) (pd : ProtocolData) (j : ℕ)
+    {y : StageState (j + 1 + 1)}
+    (hB : (Boxes.ofList (blendList cB pd (j + 1)) (blendC cB pd (j + 1))).InRecovered y)
+    (hplo : 0 < cB.pTopLoR) (htarget : 0 < (Readout.stageSetup pd (j + 1)).inp.target)
+    (hu : 0 < ustarAt pd (j + 1)) (hseed : 0 < seedAmpAt pd (j + 1)) (hslo : 0 < cB.rLoR)
+    (hclamp : seedAmpAt pd (j + 1) / 2 ≤ cB.pTopLoR * (Readout.stageSetup pd (j + 1)).inp.target) :
+    Readings.Pamp y (Fin.last (j + 1)) ≤ cB.pTopHiR * (Readout.stageSetup pd (j + 1)).inp.target ∧
+      Readings.slope y (Fin.last (j + 1)) ≤ cB.rHiR * ustarAt pd (j + 1) ∧ 0 ≤ cB.rHiR := by
+  obtain ⟨_, _, hP1lo⟩ := RecoverSPamp.blendEnd_signs cB pd (j + 1) hB hplo htarget hu hseed hslo
+  have hrec := ((Boxes.ofList_inRecovered _ _ _).1 hB).2
+  have h2 : Readings.Pamp y (Fin.last (j + 1)) / (Readout.stageSetup pd (j + 1)).inp.target ≤
+      cB.pTopHiR := (hrec _ (spec_PampTopB_mem cB pd (j + 1))).2
+  rw [div_le_iff₀ htarget] at h2
+  have hr := hrec _ (spec_slopeRatioB_mem cB pd (j + 1))
+  change cB.rLoR ≤ SlopeRatio.slopeRatio (ustarAt pd (j + 1)) (seedAmpAt pd (j + 1))
+      (Fin.last (j + 1)) y ∧
+    SlopeRatio.slopeRatio (ustarAt pd (j + 1)) (seedAmpAt pd (j + 1)) (Fin.last (j + 1)) y ≤
+      cB.rHiR at hr
+  have hΘle : y.Theta (Fin.last (j + 1)) ≤ -(seedAmpAt pd (j + 1) / 2) := by
+    have hP1lo' : cB.pTopLoR * (Readout.stageSetup pd (j + 1)).inp.target ≤
+        -y.Theta (Fin.last (j + 1)) := hP1lo
+    exact le_neg.1 (hclamp.trans hP1lo')
+  have hsl := hr.2
+  rw [SlopeRatio.slopeRatio_eq_div hΘle, div_le_iff₀ hu] at hsl
+  exact ⟨h2, hsl, hslo.le.trans (hr.1.trans hr.2)⟩
+
+/-- For a state in the recovered blend boxes whose top covector has length at most `lenHiA`, the
+  first component of that covector lies in `[0, lenHiA * (phiTopHiR * s)]`, with `s` the tilt
+  scale. -/
+private theorem blendEnd_zeta_one_bounds (cB : BlendBoxConsts) (cS : SteerBoxConsts)
+    (pd : ProtocolData) (j : ℕ) {y : StageState (j + 1 + 1)}
+    (hB : (Boxes.ofList (blendList cB pd (j + 1)) (blendC cB pd (j + 1))).InRecovered y)
+    (hs0 : 0 ≤ tiltScaleAt pd (j + 1)) (hphiTopLo : 0 ≤ cB.phiTopLoR)
+    (hlen : ‖Readings.zeta (Readout.stageSetup pd (j + 1)).P y (Fin.last (j + 1))‖ ≤ cS.lenHiA) :
+    0 ≤ (Readings.zeta (Readout.stageSetup pd (j + 1)).P y (Fin.last (j + 1))) 0 ∧
+      (Readings.zeta (Readout.stageSetup pd (j + 1)).P y (Fin.last (j + 1))) 0 ≤
+        cS.lenHiA * (cB.phiTopHiR * tiltScaleAt pd (j + 1)) := by
+  set Q := (Readout.stageSetup pd (j + 1)).P
+  have hphi := ((Boxes.ofList_inRecovered _ _ _).1 hB).2 _ (spec_phiTopB_mem cB pd (j + 1))
+  have htilt0 : 0 ≤ tiltIdx Q y (Fin.last (j + 1)) := le_trans (mul_nonneg hphiTopLo hs0) hphi.1
+  have htiltHi : tiltIdx Q y (Fin.last (j + 1)) ≤ cB.phiTopHiR * tiltScaleAt pd (j + 1) := hphi.2
+  refine ⟨?_, ?_⟩
+  · have h := htilt0
+    unfold tiltIdx at h
+    rw [Real.arcsin_nonneg] at h
+    rw [Angles.zeta_one_eq_norm_mul_ehat_one]
+    exact mul_nonneg (norm_nonneg _) h
+  · have h := Angles.abs_zeta_one_le_norm_mul_abs_tilt Q y (Fin.last (j + 1))
+    have habs : |Real.arcsin (Readings.ehat Q y (Fin.last (j + 1)) 0)| ≤
+        cB.phiTopHiR * tiltScaleAt pd (j + 1) := by
+      have e : Real.arcsin (Readings.ehat Q y (Fin.last (j + 1)) 0) =
+          tiltIdx Q y (Fin.last (j + 1)) := rfl
+      rw [e, abs_of_nonneg htilt0]; exact htiltHi
+    refine (le_abs_self _).trans (h.trans ?_)
+    exact mul_le_mul hlen habs (abs_nonneg _) ((norm_nonneg _).trans hlen)
+
+/-- The ceiling `acoefHiSteer` of the top coefficient during the steer is nonnegative as soon as
+  one state lies in the assumed steer boxes. -/
+private theorem acoefHiSteer_nonneg (cS : SteerBoxConsts) (pd : ProtocolData) (j : ℕ)
+    {y : StageState (j + 1 + 1)} (hAt1 : (steerBoxes cS pd (j + 1)).InAssumed y)
+    (hNinp : 0 < (Readout.stageSetup pd (j + 1)).inp.Nlay) (hlenLoA : 0 < cS.lenLoA)
+    (hang0 : 0 ≤ cS.vthTopLoA * tiltScaleAt pd (j + 1))
+    (hangHi : cS.vthTopHiA * tiltScaleAt pd (j + 1) ≤ Real.pi / 2) :
+    0 ≤ SteerAcoefState.acoefHiSteer cS pd (j + 1) := by
+  unfold SteerAcoefState.acoefHiSteer
+  refine div_nonneg (add_nonneg (add_nonneg ?_ (abs_nonneg _)) ?_)
+      (mul_nonneg hNinp.le hlenLoA.le)
+  · have haprev := bound_of_inAssumed_steer hAt1 (spec_AratioPrev_mem_steer cS pd (j + 1))
+    have ha'0 : 0 ≤ cS.carried.aPrevTolA := by
+      have h1 := haprev.1; have h2 := haprev.2
+      change 1 - cS.carried.aPrevTolA ≤ _ at h1
+      change _ ≤ 1 + cS.carried.aPrevTolA at h2
+      linarith only [h1, h2]
+    refine mul_nonneg (mul_nonneg (by linarith only [ha'0]) (sq_nonneg _)) ?_
+    have hvth := bound_of_inAssumed_steer hAt1 (spec_varthetaTopS_mem cS pd (j + 1))
+    exact Real.sin_nonneg_of_nonneg_of_le_pi (hang0.trans (hvth.1.trans hvth.2))
+        (by linarith only [hangHi, Real.pi_pos])
+  · unfold SteerAcoefState.oldMassS
+    exact Finset.sum_nonneg fun kk _ ↦ by
+      split_ifs with hk2
+      · have hold := bound_of_inAssumed_steer hAt1
+            (spec_AratioOld_mem_steer cS pd (j + 1) ⟨kk.val, by omega⟩)
+        have h1 := hold.1; have h2 := hold.2
+        change 1 - cS.carried.aOldTolA ≤ _ at h1
+        change _ ≤ 1 + cS.carried.aOldTolA at h2
+        exact mul_nonneg (by linarith only [h1, h2]) (sq_nonneg _)
+      · exact le_rfl
+
 /-- The upper recovery of steer box 11, the top amplitude over its target, at stage `j + 1`, under a
 budget that keeps the growth of `-Θ` during the steer below `pTopHiR`. -/
 private theorem main (W : StageWindows) (L : StageAnalysis.StageLetters)
@@ -143,9 +234,6 @@ private theorem main (W : StageWindows) (L : StageAnalysis.StageLetters)
   have htarget : 0 < Sset.inp.target := hst.initBS.b_target_pos
   have hu : 0 < ustarAt pd (j + 1) := hst.boxFacts.scales.ustar_pos
   have hseed : 0 < seedAmpAt pd (j + 1) := hst.boxFacts.scales.seedAmp_pos
-  have hplo : 0 < cB.pTopLoR := lt_trans hst.boxFacts.blend.pTopLoA_pos hst.boxFacts.strictB.pTopLo
-  have hslo : 0 < cB.rLoR := hst.steerPamp.slopeRatio_lo_pos
-  have hclamp : seedAmpAt pd (j + 1) / 2 ≤ cB.pTopLoR * Sset.inp.target := hst.steerData.clamp
   have hsig : ∀ kk : Fin (j + 1 + 1), kk.val + 1 ≤ j + 1 → 0 < sigAt pd kk := fun kk hkk ↦
     hst.boxFacts.scales.sig kk.val hkk
   have hNP : Sset.P.Nlay (Fin.last (j + 1)) = Sset.inp.Nlay := by
@@ -167,45 +255,17 @@ private theorem main (W : StageWindows) (L : StageAnalysis.StageLetters)
     have : 0 ≤ Sset.inp.blendLen / Sset.inp.Gam := div_nonneg (by rw [hbl1]; norm_num) hΓ.le
     linarith
   have hBt1 := hB _ ht1
-  obtain ⟨_, _, hP1lo⟩ := RecoverSPamp.blendEnd_signs cB pd (j + 1) hBt1 hplo htarget hu hseed hslo
+  obtain ⟨hP1', hu1', hrHi0⟩ := blendEnd_upper_bounds cB pd j hBt1
+    (lt_trans hst.boxFacts.blend.pTopLoA_pos hst.boxFacts.strictB.pTopLo) htarget hu hseed
+    hst.steerPamp.slopeRatio_lo_pos hst.steerData.clamp
   have hP1 : Readings.Pamp (x (Sset.t1 pd.pr pd.th)) (Fin.last (j + 1)) ≤
-      cB.pTopHiR * Sset.inp.target := by
-    have hb := ((Boxes.ofList_inRecovered _ _ _).1 hBt1).2 _ (spec_PampTopB_mem cB pd (j + 1))
-    have h2 : Readings.Pamp (Sset.preSteer pd.pr pd.th (Sset.t1 pd.pr pd.th)) (Fin.last (j + 1)) /
-        Sset.inp.target ≤
-        cB.pTopHiR := hb.2
-    rw [div_le_iff₀ htarget] at h2
-    rw [hx0]; exact h2
+      cB.pTopHiR * Sset.inp.target := by rw [hx0]; exact hP1'
   have hu1 : Readings.slope (x (Sset.t1 pd.pr pd.th)) (Fin.last (j + 1)) ≤
-      cB.rHiR * ustarAt pd (j + 1) := by
-    rw [hx0]
-    have hr :=
-      (((Boxes.ofList_inRecovered _ _ _).1 hBt1).2 _ (spec_slopeRatioB_mem cB pd (j + 1))).2
-    change SlopeRatio.slopeRatio (ustarAt pd (j + 1)) (seedAmpAt pd (j + 1)) (Fin.last (j + 1))
-      (Sset.preSteer pd.pr pd.th (Sset.t1 pd.pr pd.th)) ≤ cB.rHiR at hr
-    have hΘle : (Sset.preSteer pd.pr pd.th (Sset.t1 pd.pr pd.th)).Theta (Fin.last (j + 1)) ≤
-        -(seedAmpAt pd (j + 1) / 2) := by
-      have hP1lo' : cB.pTopLoR * Sset.inp.target ≤
-          -(Sset.preSteer pd.pr pd.th (Sset.t1 pd.pr pd.th)).Theta (Fin.last (j + 1)) := hP1lo
-      have hcl : seedAmpAt pd (j + 1) / 2 ≤ cB.pTopLoR * Sset.inp.target := hclamp
-      exact le_neg.1 (hcl.trans hP1lo')
-    rw [SlopeRatio.slopeRatio_eq_div hΘle, div_le_iff₀ hu] at hr
-    exact hr
+      cB.rHiR * ustarAt pd (j + 1) := by rw [hx0]; exact hu1'
   have hramp : ∀ s ∈ Ioo (Sset.t1 pd.pr pd.th) cc,
-      Readings.ramp pd.pr.eta Sset.P s (prevIdx (j + 1)) = 1 := by
-    intro s hs
-    have hprev : (prevIdx (j + 1) : Fin (j + 1 + 1)) = ⟨j, by omega⟩ := Fin.ext (by simp [prevIdx])
-    rw [hprev, ← (StageAux.Bridge.stage_times_eq pd (j + 1)).2.2.2.2.2.2]
-    change Readings.ramp P.eta (Readout.stageOut (protocolData W.CS P N1 k) (j + 1)).P s
-        ⟨j, by omega⟩ = 1
-    rw [← ReadoutDict.readout_ramp_succ W P N1 k (j + 1) ⟨j, by omega⟩ s]
-    refine SteerSystemBridge.ramp_eq_one_of_hypH hst.hH hP.eta_one ?_ (j + 1)
-        (Finset.mem_Ico.2 ⟨by omega, by dsimp only; omega⟩)
-    change (Protocol.readout W P N1 k).tIn (j + 1 + 1) ≤ s
-    rw [StageAux.Bridge.readout_tIn_succ, (StageAux.Bridge.stage_times_eq pd (j + 1)).1]
-    have h1 : Sset.tin ≤ Sset.ta pd.pr pd.th := (ODE.hitTime_mem hst.initBS.b_tin_le_thor).1
-    have h2 : Sset.ta pd.pr pd.th ≤ Sset.t1 pd.pr pd.th := ht1.1
-    linarith [hs.1]
+      Readings.ramp pd.pr.eta Sset.P s (prevIdx (j + 1)) = 1 := fun _ hs ↦
+    RecoverGTop.growth_ramp_prev_one _ hst
+      ((ODE.hitTime_mem hst.initBS.b_tin_le_thor).1.trans (ht1.1.trans hs.1.le))
   have hAt1 : (steerBoxes cS pd (j + 1)).InAssumed
       (Sset.preSteer pd.pr pd.th (Sset.t1 pd.pr pd.th)) := by
     have := hA (Sset.t1 pd.pr pd.th) ⟨le_rfl, hcc.1⟩; rwa [hx0] at this
@@ -215,37 +275,10 @@ private theorem main (W : StageWindows) (L : StageAnalysis.StageLetters)
         (Fin.last (j + 1))‖| ≤ cS.lenHiA
     rw [abs_of_nonneg (norm_nonneg _)]; exact hlen1.2
   have hlenHiA0 : 0 ≤ cS.lenHiA := (norm_nonneg _).trans hlen1.2
-  have hs0 : 0 ≤ tiltScaleAt pd (j + 1) := (hst.boxFacts.scales.tilt (j + 1) le_rfl).le
-  have hphi := ((Boxes.ofList_inRecovered _ _ _).1 hBt1).2 _ (spec_phiTopB_mem cB pd (j + 1))
-  have htilt0 : 0 ≤ tiltIdx Sset.P (Sset.preSteer pd.pr pd.th (Sset.t1 pd.pr pd.th))
-      (Fin.last (j + 1)) :=
-    le_trans (mul_nonneg hphiTopLo hs0) hphi.1
-  have htiltHi : tiltIdx Sset.P (Sset.preSteer pd.pr pd.th (Sset.t1 pd.pr pd.th))
-      (Fin.last (j + 1)) ≤
-      cB.phiTopHiR * tiltScaleAt pd (j + 1) := hphi.2
-  have hz1nn : 0 ≤ Sset.z1 pd.pr pd.th := by
-    have h := htilt0
-    unfold tiltIdx at h
-    rw [Real.arcsin_nonneg] at h
-    change 0 ≤
-        (Readings.zeta Sset.P (Sset.preSteer pd.pr pd.th (Sset.t1 pd.pr pd.th))
-          (Fin.last (j + 1))) 0
-    rw [Angles.zeta_one_eq_norm_mul_ehat_one]
-    exact mul_nonneg (norm_nonneg _) h
-  have hz1hi : Sset.z1 pd.pr pd.th ≤ cS.lenHiA * (cB.phiTopHiR * tiltScaleAt pd (j + 1)) := by
-    change (Readings.zeta Sset.P
-        (Sset.preSteer pd.pr pd.th (Sset.t1 pd.pr pd.th)) (Fin.last (j + 1))) 0 ≤ _
-    have h := Angles.abs_zeta_one_le_norm_mul_abs_tilt Sset.P
-        (Sset.preSteer pd.pr pd.th (Sset.t1 pd.pr pd.th)) (Fin.last (j + 1))
-    have habs : |Real.arcsin (Readings.ehat Sset.P (Sset.preSteer pd.pr pd.th (Sset.t1 pd.pr pd.th))
-        (Fin.last (j + 1)) 0)| ≤
-        cB.phiTopHiR * tiltScaleAt pd (j + 1) := by
-      have e : Real.arcsin (Readings.ehat Sset.P (Sset.preSteer pd.pr pd.th (Sset.t1 pd.pr pd.th))
-          (Fin.last (j + 1)) 0) =
-          tiltIdx Sset.P (Sset.preSteer pd.pr pd.th (Sset.t1 pd.pr pd.th)) (Fin.last (j + 1)) := rfl
-      rw [e, abs_of_nonneg htilt0]; exact htiltHi
-    refine (le_abs_self _).trans (h.trans ?_)
-    exact mul_le_mul hlen1.2 habs (abs_nonneg _) hlenHiA0
+  obtain ⟨hz1nn, hz1hi⟩ := blendEnd_zeta_one_bounds cB cS pd j hBt1
+    (hst.boxFacts.scales.tilt (j + 1) le_rfl).le hphiTopLo hlen1.2
+  change 0 ≤ Sset.z1 pd.pr pd.th at hz1nn
+  change Sset.z1 pd.pr pd.th ≤ cS.lenHiA * (cB.phiTopHiR * tiltScaleAt pd (j + 1)) at hz1hi
   have hH2nn : 0 ≤ P.H2 := le_trans (abs_nonneg _) (hH2 0)
   set B₁ := Sset.inp.Nlay * (cS.lenHiA * (cB.phiTopHiR * tiltScaleAt pd (j + 1))) with hB₁
   set B₂ := Sset.inp.Nlay * (Sset.inp.lamMax * cS.lenHiA * P.H2) with hB₂
@@ -329,61 +362,15 @@ private theorem main (W : StageWindows) (L : StageAnalysis.StageLetters)
     rw [hUeq]
     linarith only [h1, h2, hu1]
   have hU0 : 0 ≤ U := by
-    have hr :=
-      (((Boxes.ofList_inRecovered _ _ _).1 hBt1).2 _ (spec_slopeRatioB_mem cB pd (j + 1))).1
-    change cB.rLoR ≤ SlopeRatio.slopeRatio (ustarAt pd (j + 1)) (seedAmpAt pd (j + 1))
-        (Fin.last (j + 1))
-      (Sset.preSteer pd.pr pd.th (Sset.t1 pd.pr pd.th)) at hr
-    have hrHi :=
-      (((Boxes.ofList_inRecovered _ _ _).1 hBt1).2 _ (spec_slopeRatioB_mem cB pd (j + 1))).2
-    change SlopeRatio.slopeRatio (ustarAt pd (j + 1)) (seedAmpAt pd (j + 1)) (Fin.last (j + 1))
-      (Sset.preSteer pd.pr pd.th (Sset.t1 pd.pr pd.th)) ≤ cB.rHiR at hrHi
-    have hrHi0 : 0 ≤ cB.rHiR := hslo.le.trans (hr.trans hrHi)
     rw [hUeq]
     exact add_nonneg (add_nonneg (mul_nonneg hrHi0 hu.le) (mul_nonneg hB₁0 (one_div_pos.2 hΓ).le))
       (mul_nonneg hB₂0 (one_div_pos.2 (mul_pos hΛ hΓ)).le)
-  have haHi0 : 0 ≤ aHi := by
-    rcases eq_or_lt_of_le hcc.1 with _ | hlt
-    · rw [haHi]
-      unfold SteerAcoefState.acoefHiSteer
-      refine div_nonneg (add_nonneg (add_nonneg ?_ (abs_nonneg _)) ?_)
-          (mul_nonneg hNinp.le hlenLoA.le)
-      · have haprev := bound_of_inAssumed_steer hAt1 (spec_AratioPrev_mem_steer cS pd (j + 1))
-        have ha'0 : 0 ≤ cS.carried.aPrevTolA := by
-          have h1 := haprev.1; have h2 := haprev.2
-          change 1 - cS.carried.aPrevTolA ≤ _ at h1
-          change _ ≤ 1 + cS.carried.aPrevTolA at h2
-          linarith only [h1, h2]
-        refine mul_nonneg (mul_nonneg (by linarith only [ha'0]) (sq_nonneg _)) ?_
-        have hvth := bound_of_inAssumed_steer hAt1 (spec_varthetaTopS_mem cS pd (j + 1))
-        exact Real.sin_nonneg_of_nonneg_of_le_pi (hang0.trans (hvth.1.trans hvth.2))
-            (by linarith only [hangHi, Real.pi_pos])
-      · unfold SteerAcoefState.oldMassS
-        exact Finset.sum_nonneg fun kk _ ↦ by
-          split_ifs with hk2
-          · have hold := bound_of_inAssumed_steer hAt1
-                (spec_AratioOld_mem_steer cS pd (j + 1) ⟨kk.val, by omega⟩)
-            have h1 := hold.1; have h2 := hold.2
-            change 1 - cS.carried.aOldTolA ≤ _ at h1
-            change _ ≤ 1 + cS.carried.aOldTolA at h2
-            exact mul_nonneg (by linarith only [h1, h2]) (sq_nonneg _)
-          · exact le_rfl
-    · obtain ⟨s, hs⟩ : ∃ s, s ∈ Ioo (Sset.t1 pd.pr pd.th) cc := ⟨(Sset.t1 pd.pr pd.th + cc) / 2,
-          ⟨by linarith only [hlt], by linarith only [hlt]⟩⟩
-      exact (hac s hs).le.trans (hale s hs)
+  have haHi0 : 0 ≤ aHi := acoefHiSteer_nonneg cS pd j hAt1 hNinp hlenLoA hang0 hangHi
   have hhi : 0 ≤ aHi * U := mul_nonneg haHi0 hU0
   have hrate : ∀ s ∈ Ioo (Sset.t1 pd.pr pd.th) cc,
       Readings.acoef pd.pr.eta Sset.P s (x s) (Fin.last (j + 1)) * Readings.slope (x s)
-        (Fin.last (j + 1)) ≤ aHi * U := by
-    intro s hs
-    have ha0 := (hac s hs).le
-    rcases le_or_gt 0 (Readings.slope (x s) (Fin.last (j + 1))) with hu0 | huneg
-    · calc Readings.acoef pd.pr.eta Sset.P s (x s) (Fin.last (j + 1)) * Readings.slope (x s)
-            (Fin.last (j + 1))
-          ≤ aHi * Readings.slope (x s) (Fin.last (j + 1)) :=
-            mul_le_mul_of_nonneg_right (hale s hs) hu0
-        _ ≤ aHi * U := mul_le_mul_of_nonneg_left (huU s (Ioo_subset_Icc_self hs)) haHi0
-    · exact (mul_nonpos_of_nonneg_of_nonpos ha0 huneg.le).trans hhi
+        (Fin.last (j + 1)) ≤ aHi * U := fun s hs ↦ by
+    nlinarith [hac s hs, hale s hs, huU s (Ioo_subset_Icc_self hs), haHi0, hU0]
   exact RecoverSPamp.PampTop_upper cS pd (j + 1) hcc hx hΘ htarget hP1 hhi hrate hcap t ht
 
 end SteerTopAmplitudeUpperStatement

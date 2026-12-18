@@ -33,29 +33,29 @@ namespace AffineCore.Skeleton.StageAux.RateSharpSched
 
 open Protocol BoxesGeneric
 
-/-- In standing at `j ≥ 2`, for a nonnegative vorticity parameter `Wp`, the summed contribution of
-the older layers to the sharp blend rate is at most explicit multiples of the sums of `sigAt` and
-`sigAt^2` over them. -/
-theorem old_sum_le (d : Leaves.LeafData) (hst : Leaves.GenStanding d) (hj2 : 2 ≤ d.j) (Wp : ℝ)
-    (hWp0 : 0 ≤ Wp) (hH1p : 0 ≤ d.P.H1p)
+/-- In standing at `j ≥ 2`, the contribution to the sharp blend rate of one older layer `kk`
+(below the one under the newest) is at most explicit multiples of `sigAt kk ^ 2` and
+`sigAt kk`. -/
+private theorem old_term_le (d : Leaves.LeafData) (hst : Leaves.GenStanding d) (hj2 : 2 ≤ d.j)
+    (Wp : ℝ) (hWp0 : 0 ≤ Wp) (hH1p : 0 ≤ d.P.H1p)
     (hGam : ∀ kk : Fin (d.j + 1), kk < prevIdx d.j →
-      |(setupAt d.pd d.j).P.Gam kk| ≤ (sigAt d.pd (d.j - 2))) :
-    (∑ kk : Fin (d.j + 1), if kk < prevIdx d.j then
-        BlendAcoefRate.AcapB d.cB d.pd d.j kk *
-          (BlendAcoefRate.omegaB d.P d.pd d.j kk * BlendAcoefRate.thetaCapB d.cG d.cB d.pd d.j kk +
-            BlendAcoefRate.alphaSharpB d.cB d.pd d.j Wp kk *
-              BlendAcoefRate.thetaCapB d.cG d.cB d.pd d.j kk +
-            BlendAcoefRate.sigDiffCapB d.cG d.cB d.pd d.j Wp kk) else 0) ≤
-      3 / 2 * ((sigAt d.pd (d.j - 2)) * d.P.H1p * (5 / 2 * d.W.Cvth * d.epsS +
-          (BlendCaps.vthTopCap d.cG d.cB d.pd d.j)) +
-          (BlendRates.rhoOldRateSharpB d.cB d.pd d.j 0) * (5 / 2 * d.W.Cvth * d.epsS +
-          (BlendCaps.vthTopCap d.cG d.cB d.pd d.j))
-          + ((BlendRates.rhoOldRateSharpB d.cB d.pd d.j 0) +
-          (BlendAcoefRate.SigCapSharpB d.cG d.cB d.pd d.j Wp))) * (∑ q : Fin (d.j
-          + 1), if q < prevIdx d.j then sigAt d.pd q.val ^ 2 else 0) +
+      |(setupAt d.pd d.j).P.Gam kk| ≤ (sigAt d.pd (d.j - 2)))
+    (kk : Fin (d.j + 1)) (hk : kk < prevIdx d.j) :
+    BlendAcoefRate.AcapB d.cB d.pd d.j kk *
+        (BlendAcoefRate.omegaB d.P d.pd d.j kk * BlendAcoefRate.thetaCapB d.cG d.cB d.pd d.j kk +
+          BlendAcoefRate.alphaSharpB d.cB d.pd d.j Wp kk *
+            BlendAcoefRate.thetaCapB d.cG d.cB d.pd d.j kk +
+          BlendAcoefRate.sigDiffCapB d.cG d.cB d.pd d.j Wp kk) ≤
+    3 / 2 * ((sigAt d.pd (d.j - 2)) * d.P.H1p * (5 / 2 * d.W.Cvth * d.epsS +
+        (BlendCaps.vthTopCap d.cG d.cB d.pd d.j)) +
+        (BlendRates.rhoOldRateSharpB d.cB d.pd d.j 0) * (5 / 2 * d.W.Cvth * d.epsS +
+        (BlendCaps.vthTopCap d.cG d.cB d.pd d.j))
+        + ((BlendRates.rhoOldRateSharpB d.cB d.pd d.j 0) +
+        (BlendAcoefRate.SigCapSharpB d.cG d.cB d.pd d.j Wp))) *
+          sigAt d.pd kk.val ^ 2 +
         3 * (BlendRates.gOldCeilB d.cB d.pd d.j) * (BlendRates.omOldAbsB d.cB) * (5 / 2
-            * d.W.Cvth * d.epsS + (BlendCaps.vthTopCap d.cG d.cB d.pd d.j)) * (∑ q : Fin (d.j
-            + 1), if q < prevIdx d.j then sigAt d.pd q.val else 0) := by
+            * d.W.Cvth * d.epsS + (BlendCaps.vthTopCap d.cG d.cB d.pd d.j))
+            * sigAt d.pd kk.val := by
   have hεs := hst.hεs
   obtain ⟨hω0, _⟩ := omOldAbsB_le d hst
   obtain ⟨hε16, hs0, _, hVlo, _⟩ := cap_window d hst
@@ -92,6 +92,147 @@ theorem old_sum_le (d : Leaves.LeafData) (hst : Leaves.GenStanding d) (hj2 : 2 �
     · rw [haO]; positivity
     · exact le_rfl
   have hσpp : 0 ≤ (sigAt d.pd (d.j - 2)) := hσnn (d.j - 2) (by omega)
+  have hkval : kk.val < d.j - 1 := by have := Fin.lt_def.1 hk; simp [prevIdx] at this; omega
+  have hkne : kk ≠ prevIdx d.j := ne_of_lt hk
+  have hσk : 0 < sigAt d.pd kk.val := by
+    rw [Construction.StageAnalysis.RecoverBCompactSchedAux.rbcs_sigAt_eq];
+        exact hst.hH.sigma_pos _ (by omega)
+  have hA : BlendAcoefRate.AcapB d.cB d.pd d.j kk = (1 + 2 * d.eps) * sigAt d.pd kk.val ^ 2 := by
+    unfold BlendAcoefRate.AcapB; rw [ite_eq_right hkne, haO]
+  have hL : BlendAcoefRate.LfloorB d.cB d.pd d.j kk = (1 - 2 * d.eps) * sigAt d.pd kk.val ^ 2
+      := by
+    unfold BlendAcoefRate.LfloorB; rw [ite_eq_right hkne, haO]
+  have hWc : BlendAcoefRate.WcapB d.cB d.pd d.j Wp kk = (BlendRates.omOldAbsB d.cB)
+      * sigAt d.pd kk.val := by
+    unfold BlendAcoefRate.WcapB; rw [ite_eq_right hkne]
+  have hom : BlendAcoefRate.omegaB d.P d.pd d.j kk = |(setupAt d.pd d.j).P.Gam kk| * d.P.H1p := by
+    unfold BlendAcoefRate.omegaB; rw [ite_eq_right hkne]
+  have hsd : BlendAcoefRate.sigDiffCapB d.cG d.cB d.pd d.j Wp kk =
+      (BlendRates.rhoOldRateSharpB d.cB d.pd d.j 0) +
+      (BlendAcoefRate.SigCapSharpB d.cG d.cB d.pd d.j Wp) := by
+    unfold BlendAcoefRate.sigDiffCapB; rw [ite_eq_right hkne]
+  have hth : BlendAcoefRate.thetaCapB d.cG d.cB d.pd d.j kk =
+      BlendRates.oldTiltSumB d.cB d.pd d.j kk + (BlendCaps.vthTopCap d.cG d.cB d.pd d.j) := rfl
+  obtain ⟨hT0, hT, hsq⟩ := oldTiltSumB_le d hst kk hkval
+  have hthle : BlendAcoefRate.thetaCapB d.cG d.cB d.pd d.j kk ≤ (5 / 2 * d.W.Cvth * d.epsS +
+      (BlendCaps.vthTopCap d.cG d.cB d.pd d.j)) := by
+    rw [hth]
+    have := mul_le_mul_of_nonneg_left hsq (show 0 ≤ 5 / 2 * d.W.Cvth by positivity)
+    linarith
+  have hth0 : 0 ≤ BlendAcoefRate.thetaCapB d.cG d.cB d.pd d.j kk := by rw [hth]; positivity
+  have homle : BlendAcoefRate.omegaB d.P d.pd d.j kk ≤ (sigAt d.pd (d.j - 2)) * d.P.H1p := by
+    rw [hom]; exact mul_le_mul_of_nonneg_right (hGam kk hk) hH1p
+  have hom0 : 0 ≤ BlendAcoefRate.omegaB d.P d.pd d.j kk := by rw [hom]; positivity
+  have hal : BlendAcoefRate.alphaSharpB d.cB d.pd d.j Wp kk ≤
+      (BlendRates.rhoOldRateSharpB d.cB d.pd d.j 0) + 2 * (BlendRates.gOldCeilB d.cB d.pd d.j)
+          * (BlendRates.omOldAbsB d.cB) / sigAt d.pd kk.val := by
+    unfold BlendAcoefRate.alphaSharpB
+    rw [hWc, hL]
+    have hfl : 0 < (1 - 2 * d.eps) * sigAt d.pd kk.val ^ 2 := by
+      have : 0 < 1 - 2 * d.eps := by linarith
+      positivity
+    have : (BlendRates.gOldCeilB d.cB d.pd d.j) * ((BlendRates.omOldAbsB d.cB)
+        * sigAt d.pd kk.val) / ((1 - 2 * d.eps) * sigAt d.pd kk.val ^ 2) ≤
+        2 * (BlendRates.gOldCeilB d.cB d.pd d.j) *
+            (BlendRates.omOldAbsB d.cB) / sigAt d.pd kk.val := by
+      rw [div_le_div_iff₀ hfl hσk]
+      have h12 : 1 / 2 ≤ 1 - 2 * d.eps := by linarith
+      have hp : 0 ≤ (BlendRates.gOldCeilB d.cB d.pd d.j) * (BlendRates.omOldAbsB d.cB)
+          * sigAt d.pd kk.val ^ 2 := by positivity
+      nlinarith [mul_le_mul_of_nonneg_left h12 hp]
+    linarith
+  have hal0 : 0 ≤ BlendAcoefRate.alphaSharpB d.cB d.pd d.j Wp kk := by
+    unfold BlendAcoefRate.alphaSharpB
+    rw [hWc, hL]
+    have : 0 < 1 - 2 * d.eps := by linarith
+    positivity
+  have hbr : BlendAcoefRate.omegaB d.P d.pd d.j kk
+      * BlendAcoefRate.thetaCapB d.cG d.cB d.pd d.j kk +
+        BlendAcoefRate.alphaSharpB d.cB d.pd d.j Wp kk
+            * BlendAcoefRate.thetaCapB d.cG d.cB d.pd d.j kk +
+        BlendAcoefRate.sigDiffCapB d.cG d.cB d.pd d.j Wp kk ≤
+      ((sigAt d.pd (d.j - 2)) * d.P.H1p * (5 / 2 * d.W.Cvth * d.epsS +
+          (BlendCaps.vthTopCap d.cG d.cB d.pd d.j)) +
+          (BlendRates.rhoOldRateSharpB d.cB d.pd d.j 0) * (5 / 2 * d.W.Cvth * d.epsS +
+          (BlendCaps.vthTopCap d.cG d.cB d.pd d.j))
+          + ((BlendRates.rhoOldRateSharpB d.cB d.pd d.j 0) +
+          (BlendAcoefRate.SigCapSharpB d.cG d.cB d.pd d.j Wp))) +
+        2 * (BlendRates.gOldCeilB d.cB d.pd d.j) *
+            (BlendRates.omOldAbsB d.cB) / sigAt d.pd kk.val * (5 / 2 * d.W.Cvth * d.epsS +
+            (BlendCaps.vthTopCap d.cG d.cB d.pd d.j)) := by
+    rw [hsd]
+    have h1 := mul_le_mul homle hthle hth0 (by positivity)
+    have h2 := mul_le_mul hal hthle hth0 (hrho0.trans (by
+      have : 0 ≤ 2 * (BlendRates.gOldCeilB d.cB d.pd d.j) * (BlendRates.omOldAbsB d.cB) /
+          sigAt d.pd kk.val := by positivity
+      linarith))
+    have e : ((BlendRates.rhoOldRateSharpB d.cB d.pd d.j 0) +
+        2 * (BlendRates.gOldCeilB d.cB d.pd d.j) *
+            (BlendRates.omOldAbsB d.cB) / sigAt d.pd kk.val) *
+        (5 / 2 * d.W.Cvth * d.epsS + (BlendCaps.vthTopCap d.cG d.cB d.pd d.j)) =
+      (BlendRates.rhoOldRateSharpB d.cB d.pd d.j 0) *
+          (5 / 2 * d.W.Cvth * d.epsS + (BlendCaps.vthTopCap d.cG d.cB d.pd d.j)) +
+        2 * (BlendRates.gOldCeilB d.cB d.pd d.j) *
+            (BlendRates.omOldAbsB d.cB) / sigAt d.pd kk.val *
+          (5 / 2 * d.W.Cvth * d.epsS + (BlendCaps.vthTopCap d.cG d.cB d.pd d.j)) := by ring
+    linarith only [h1, h2, e]
+  have hbr0 : 0 ≤ BlendAcoefRate.omegaB d.P d.pd d.j kk
+      * BlendAcoefRate.thetaCapB d.cG d.cB d.pd d.j kk +
+        BlendAcoefRate.alphaSharpB d.cB d.pd d.j Wp kk
+            * BlendAcoefRate.thetaCapB d.cG d.cB d.pd d.j kk +
+        BlendAcoefRate.sigDiffCapB d.cG d.cB d.pd d.j Wp kk := by
+    rw [hsd]; positivity
+  have hAle : BlendAcoefRate.AcapB d.cB d.pd d.j kk ≤ 3 / 2 * sigAt d.pd kk.val ^ 2 := by
+    rw [hA]
+    have := mul_le_mul_of_nonneg_right (show 1 + 2 * d.eps ≤ 3 / 2 by linarith)
+      (sq_nonneg (sigAt d.pd kk.val))
+    linarith only [this]
+  calc BlendAcoefRate.AcapB d.cB d.pd d.j kk * _
+      ≤ (3 / 2 * sigAt d.pd kk.val ^ 2) *
+          (((sigAt d.pd (d.j - 2)) * d.P.H1p * (5 / 2 * d.W.Cvth * d.epsS +
+              (BlendCaps.vthTopCap d.cG d.cB d.pd d.j)) +
+              (BlendRates.rhoOldRateSharpB d.cB d.pd d.j 0) * (5 / 2 * d.W.Cvth * d.epsS +
+              (BlendCaps.vthTopCap d.cG d.cB d.pd d.j))
+              + ((BlendRates.rhoOldRateSharpB d.cB d.pd d.j 0) +
+              (BlendAcoefRate.SigCapSharpB d.cG d.cB d.pd d.j Wp))) +
+            2 * (BlendRates.gOldCeilB d.cB d.pd d.j) *
+                (BlendRates.omOldAbsB d.cB) / sigAt d.pd kk.val * (5 / 2 * d.W.Cvth * d.epsS +
+                (BlendCaps.vthTopCap d.cG d.cB d.pd d.j))) :=
+        mul_le_mul hAle hbr hbr0 (by positivity)
+    _ = 3 / 2 * ((sigAt d.pd (d.j - 2)) * d.P.H1p * (5 / 2 * d.W.Cvth * d.epsS +
+        (BlendCaps.vthTopCap d.cG d.cB d.pd d.j)) +
+        (BlendRates.rhoOldRateSharpB d.cB d.pd d.j 0) * (5 / 2 * d.W.Cvth * d.epsS +
+        (BlendCaps.vthTopCap d.cG d.cB d.pd d.j))
+        + ((BlendRates.rhoOldRateSharpB d.cB d.pd d.j 0) +
+        (BlendAcoefRate.SigCapSharpB d.cG d.cB d.pd d.j Wp))) *
+          sigAt d.pd kk.val ^ 2 +
+        3 * (BlendRates.gOldCeilB d.cB d.pd d.j) * (BlendRates.omOldAbsB d.cB) * (5 / 2
+            * d.W.Cvth * d.epsS + (BlendCaps.vthTopCap d.cG d.cB d.pd d.j))
+            * sigAt d.pd kk.val := by grind
+
+/-- In standing at `j ≥ 2`, for a nonnegative vorticity parameter `Wp`, the summed contribution of
+the older layers to the sharp blend rate is at most explicit multiples of the sums of `sigAt` and
+`sigAt^2` over them. -/
+theorem old_sum_le (d : Leaves.LeafData) (hst : Leaves.GenStanding d) (hj2 : 2 ≤ d.j) (Wp : ℝ)
+    (hWp0 : 0 ≤ Wp) (hH1p : 0 ≤ d.P.H1p)
+    (hGam : ∀ kk : Fin (d.j + 1), kk < prevIdx d.j →
+      |(setupAt d.pd d.j).P.Gam kk| ≤ (sigAt d.pd (d.j - 2))) :
+    (∑ kk : Fin (d.j + 1), if kk < prevIdx d.j then
+        BlendAcoefRate.AcapB d.cB d.pd d.j kk *
+          (BlendAcoefRate.omegaB d.P d.pd d.j kk * BlendAcoefRate.thetaCapB d.cG d.cB d.pd d.j kk +
+            BlendAcoefRate.alphaSharpB d.cB d.pd d.j Wp kk *
+              BlendAcoefRate.thetaCapB d.cG d.cB d.pd d.j kk +
+            BlendAcoefRate.sigDiffCapB d.cG d.cB d.pd d.j Wp kk) else 0) ≤
+      3 / 2 * ((sigAt d.pd (d.j - 2)) * d.P.H1p * (5 / 2 * d.W.Cvth * d.epsS +
+          (BlendCaps.vthTopCap d.cG d.cB d.pd d.j)) +
+          (BlendRates.rhoOldRateSharpB d.cB d.pd d.j 0) * (5 / 2 * d.W.Cvth * d.epsS +
+          (BlendCaps.vthTopCap d.cG d.cB d.pd d.j))
+          + ((BlendRates.rhoOldRateSharpB d.cB d.pd d.j 0) +
+          (BlendAcoefRate.SigCapSharpB d.cG d.cB d.pd d.j Wp))) * (∑ q : Fin (d.j
+          + 1), if q < prevIdx d.j then sigAt d.pd q.val ^ 2 else 0) +
+        3 * (BlendRates.gOldCeilB d.cB d.pd d.j) * (BlendRates.omOldAbsB d.cB) * (5 / 2
+            * d.W.Cvth * d.epsS + (BlendCaps.vthTopCap d.cG d.cB d.pd d.j)) * (∑ q : Fin (d.j
+            + 1), if q < prevIdx d.j then sigAt d.pd q.val else 0) := by
   have hrhs : 3 / 2 * ((sigAt d.pd (d.j - 2)) * d.P.H1p * (5 / 2 * d.W.Cvth * d.epsS +
       (BlendCaps.vthTopCap d.cG d.cB d.pd d.j)) + (BlendRates.rhoOldRateSharpB d.cB d.pd d.j 0)
       * (5 / 2 * d.W.Cvth * d.epsS + (BlendCaps.vthTopCap d.cG d.cB d.pd d.j))
@@ -121,123 +262,7 @@ theorem old_sum_le (d : Leaves.LeafData) (hst : Leaves.GenStanding d) (hj2 : 2 �
   refine Finset.sum_le_sum fun kk _ ↦ ?_
   by_cases hk : kk < prevIdx d.j
   · rw [ite_eq_left hk, ite_eq_left hk]
-    have hkval : kk.val < d.j - 1 := by have := Fin.lt_def.1 hk; simp [prevIdx] at this; omega
-    have hkne : kk ≠ prevIdx d.j := ne_of_lt hk
-    have hσk : 0 < sigAt d.pd kk.val := by
-      rw [Construction.StageAnalysis.RecoverBCompactSchedAux.rbcs_sigAt_eq];
-          exact hst.hH.sigma_pos _ (by omega)
-    have hA : BlendAcoefRate.AcapB d.cB d.pd d.j kk = (1 + 2 * d.eps) * sigAt d.pd kk.val ^ 2 := by
-      unfold BlendAcoefRate.AcapB; rw [ite_eq_right hkne, haO]
-    have hL : BlendAcoefRate.LfloorB d.cB d.pd d.j kk = (1 - 2 * d.eps) * sigAt d.pd kk.val ^ 2
-        := by
-      unfold BlendAcoefRate.LfloorB; rw [ite_eq_right hkne, haO]
-    have hWc : BlendAcoefRate.WcapB d.cB d.pd d.j Wp kk = (BlendRates.omOldAbsB d.cB)
-        * sigAt d.pd kk.val := by
-      unfold BlendAcoefRate.WcapB; rw [ite_eq_right hkne]
-    have hom : BlendAcoefRate.omegaB d.P d.pd d.j kk = |(setupAt d.pd d.j).P.Gam kk| * d.P.H1p := by
-      unfold BlendAcoefRate.omegaB; rw [ite_eq_right hkne]
-    have hsd : BlendAcoefRate.sigDiffCapB d.cG d.cB d.pd d.j Wp kk =
-        (BlendRates.rhoOldRateSharpB d.cB d.pd d.j 0) +
-        (BlendAcoefRate.SigCapSharpB d.cG d.cB d.pd d.j Wp) := by
-      unfold BlendAcoefRate.sigDiffCapB; rw [ite_eq_right hkne]
-    have hth : BlendAcoefRate.thetaCapB d.cG d.cB d.pd d.j kk =
-        BlendRates.oldTiltSumB d.cB d.pd d.j kk + (BlendCaps.vthTopCap d.cG d.cB d.pd d.j) := rfl
-    obtain ⟨hT0, hT, hsq⟩ := oldTiltSumB_le d hst kk hkval
-    have hthle : BlendAcoefRate.thetaCapB d.cG d.cB d.pd d.j kk ≤ (5 / 2 * d.W.Cvth * d.epsS +
-        (BlendCaps.vthTopCap d.cG d.cB d.pd d.j)) := by
-      rw [hth]
-      have := mul_le_mul_of_nonneg_left hsq (show 0 ≤ 5 / 2 * d.W.Cvth by positivity)
-      linarith
-    have hth0 : 0 ≤ BlendAcoefRate.thetaCapB d.cG d.cB d.pd d.j kk := by rw [hth]; positivity
-    have homle : BlendAcoefRate.omegaB d.P d.pd d.j kk ≤ (sigAt d.pd (d.j - 2)) * d.P.H1p := by
-      rw [hom]; exact mul_le_mul_of_nonneg_right (hGam kk hk) hH1p
-    have hom0 : 0 ≤ BlendAcoefRate.omegaB d.P d.pd d.j kk := by rw [hom]; positivity
-    have hal : BlendAcoefRate.alphaSharpB d.cB d.pd d.j Wp kk ≤
-        (BlendRates.rhoOldRateSharpB d.cB d.pd d.j 0) + 2 * (BlendRates.gOldCeilB d.cB d.pd d.j)
-            * (BlendRates.omOldAbsB d.cB) / sigAt d.pd kk.val := by
-      unfold BlendAcoefRate.alphaSharpB
-      rw [hWc, hL]
-      have hfl : 0 < (1 - 2 * d.eps) * sigAt d.pd kk.val ^ 2 := by
-        have : 0 < 1 - 2 * d.eps := by linarith
-        positivity
-      have : (BlendRates.gOldCeilB d.cB d.pd d.j) * ((BlendRates.omOldAbsB d.cB)
-          * sigAt d.pd kk.val) / ((1 - 2 * d.eps) * sigAt d.pd kk.val ^ 2) ≤
-          2 * (BlendRates.gOldCeilB d.cB d.pd d.j) *
-              (BlendRates.omOldAbsB d.cB) / sigAt d.pd kk.val := by
-        rw [div_le_div_iff₀ hfl hσk]
-        have h12 : 1 / 2 ≤ 1 - 2 * d.eps := by linarith
-        have hp : 0 ≤ (BlendRates.gOldCeilB d.cB d.pd d.j) * (BlendRates.omOldAbsB d.cB)
-            * sigAt d.pd kk.val ^ 2 := by positivity
-        nlinarith [mul_le_mul_of_nonneg_left h12 hp]
-      linarith
-    have hal0 : 0 ≤ BlendAcoefRate.alphaSharpB d.cB d.pd d.j Wp kk := by
-      unfold BlendAcoefRate.alphaSharpB
-      rw [hWc, hL]
-      have : 0 < 1 - 2 * d.eps := by linarith
-      positivity
-    have hbr : BlendAcoefRate.omegaB d.P d.pd d.j kk
-        * BlendAcoefRate.thetaCapB d.cG d.cB d.pd d.j kk +
-          BlendAcoefRate.alphaSharpB d.cB d.pd d.j Wp kk
-              * BlendAcoefRate.thetaCapB d.cG d.cB d.pd d.j kk +
-          BlendAcoefRate.sigDiffCapB d.cG d.cB d.pd d.j Wp kk ≤
-        ((sigAt d.pd (d.j - 2)) * d.P.H1p * (5 / 2 * d.W.Cvth * d.epsS +
-            (BlendCaps.vthTopCap d.cG d.cB d.pd d.j)) +
-            (BlendRates.rhoOldRateSharpB d.cB d.pd d.j 0) * (5 / 2 * d.W.Cvth * d.epsS +
-            (BlendCaps.vthTopCap d.cG d.cB d.pd d.j))
-            + ((BlendRates.rhoOldRateSharpB d.cB d.pd d.j 0) +
-            (BlendAcoefRate.SigCapSharpB d.cG d.cB d.pd d.j Wp))) +
-          2 * (BlendRates.gOldCeilB d.cB d.pd d.j) *
-              (BlendRates.omOldAbsB d.cB) / sigAt d.pd kk.val * (5 / 2 * d.W.Cvth * d.epsS +
-              (BlendCaps.vthTopCap d.cG d.cB d.pd d.j)) := by
-      rw [hsd]
-      have h1 := mul_le_mul homle hthle hth0 (by positivity)
-      have h2 := mul_le_mul hal hthle hth0 (hrho0.trans (by
-        have : 0 ≤ 2 * (BlendRates.gOldCeilB d.cB d.pd d.j) * (BlendRates.omOldAbsB d.cB) /
-            sigAt d.pd kk.val := by positivity
-        linarith))
-      have e : ((BlendRates.rhoOldRateSharpB d.cB d.pd d.j 0) +
-          2 * (BlendRates.gOldCeilB d.cB d.pd d.j) *
-              (BlendRates.omOldAbsB d.cB) / sigAt d.pd kk.val) *
-          (5 / 2 * d.W.Cvth * d.epsS + (BlendCaps.vthTopCap d.cG d.cB d.pd d.j)) =
-        (BlendRates.rhoOldRateSharpB d.cB d.pd d.j 0) *
-            (5 / 2 * d.W.Cvth * d.epsS + (BlendCaps.vthTopCap d.cG d.cB d.pd d.j)) +
-          2 * (BlendRates.gOldCeilB d.cB d.pd d.j) *
-              (BlendRates.omOldAbsB d.cB) / sigAt d.pd kk.val *
-            (5 / 2 * d.W.Cvth * d.epsS + (BlendCaps.vthTopCap d.cG d.cB d.pd d.j)) := by ring
-      linarith only [h1, h2, e]
-    have hbr0 : 0 ≤ BlendAcoefRate.omegaB d.P d.pd d.j kk
-        * BlendAcoefRate.thetaCapB d.cG d.cB d.pd d.j kk +
-          BlendAcoefRate.alphaSharpB d.cB d.pd d.j Wp kk
-              * BlendAcoefRate.thetaCapB d.cG d.cB d.pd d.j kk +
-          BlendAcoefRate.sigDiffCapB d.cG d.cB d.pd d.j Wp kk := by
-      rw [hsd]; positivity
-    have hAle : BlendAcoefRate.AcapB d.cB d.pd d.j kk ≤ 3 / 2 * sigAt d.pd kk.val ^ 2 := by
-      rw [hA]
-      have := mul_le_mul_of_nonneg_right (show 1 + 2 * d.eps ≤ 3 / 2 by linarith)
-        (sq_nonneg (sigAt d.pd kk.val))
-      linarith only [this]
-    calc BlendAcoefRate.AcapB d.cB d.pd d.j kk * _
-        ≤ (3 / 2 * sigAt d.pd kk.val ^ 2) *
-            (((sigAt d.pd (d.j - 2)) * d.P.H1p * (5 / 2 * d.W.Cvth * d.epsS +
-                (BlendCaps.vthTopCap d.cG d.cB d.pd d.j)) +
-                (BlendRates.rhoOldRateSharpB d.cB d.pd d.j 0) * (5 / 2 * d.W.Cvth * d.epsS +
-                (BlendCaps.vthTopCap d.cG d.cB d.pd d.j))
-                + ((BlendRates.rhoOldRateSharpB d.cB d.pd d.j 0) +
-                (BlendAcoefRate.SigCapSharpB d.cG d.cB d.pd d.j Wp))) +
-              2 * (BlendRates.gOldCeilB d.cB d.pd d.j) *
-                  (BlendRates.omOldAbsB d.cB) / sigAt d.pd kk.val * (5 / 2 * d.W.Cvth * d.epsS +
-                  (BlendCaps.vthTopCap d.cG d.cB d.pd d.j))) :=
-          mul_le_mul hAle hbr hbr0 (by positivity)
-      _ = 3 / 2 * ((sigAt d.pd (d.j - 2)) * d.P.H1p * (5 / 2 * d.W.Cvth * d.epsS +
-          (BlendCaps.vthTopCap d.cG d.cB d.pd d.j)) +
-          (BlendRates.rhoOldRateSharpB d.cB d.pd d.j 0) * (5 / 2 * d.W.Cvth * d.epsS +
-          (BlendCaps.vthTopCap d.cG d.cB d.pd d.j))
-          + ((BlendRates.rhoOldRateSharpB d.cB d.pd d.j 0) +
-          (BlendAcoefRate.SigCapSharpB d.cG d.cB d.pd d.j Wp))) *
-            sigAt d.pd kk.val ^ 2 +
-          3 * (BlendRates.gOldCeilB d.cB d.pd d.j) * (BlendRates.omOldAbsB d.cB) * (5 / 2
-              * d.W.Cvth * d.epsS + (BlendCaps.vthTopCap d.cG d.cB d.pd d.j))
-              * sigAt d.pd kk.val := by grind
+    exact old_term_le d hst hj2 Wp hWp0 hH1p hGam kk hk
   · rw [ite_eq_right hk, ite_eq_right hk]
 
 /-- The older tilt sum from the layer under the newest is `0`. -/

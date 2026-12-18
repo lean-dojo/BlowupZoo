@@ -816,6 +816,140 @@ private theorem part_old (W : StageWindows) (L : StageLetters) (P : DesignParams
   refine ⟨hbase, fun t ht j hj hjm ↦ ?_⟩
   exact ⟨hold t ht j hj hjm, hold_zeta2 t ht j hj hjm, hold_len_hi t ht j hj hjm⟩
 
+/-- The vertical component `1 - kZeta2 εs ≤ ζ_{m,1}` of the newest layer on the stage window. Before
+`t₁` it comes from `|ζ_m| cos δ ≤ ζ_{m,1}` with `|φ_m| ≤ δ = (kTheta0 + kPsi) εs s*` and the length
+floor `hlen`; on the steer from the reduction (R0) under the narrow band `bootBS_rec`. -/
+private theorem new_zeta2 (W : StageWindows) (L : StageLetters) (P : DesignParams)
+    (ε εs N1 : ℝ) (k : ℕ → ℕ) (n : ℕ) (h : Inputs W L P ε εs N1 k n)
+    (hlen : ∀ t ∈ Icc ((Protocol.readout W P N1 k).tIn (n + 2))
+      ((Protocol.readout W P N1 k).tOne (n + 2)),
+        1 - L.kZetaLen * εs ≤ ‖(Protocol.readout W P N1 k).zeta (n + 2) t‖) :
+    ∀ t ∈ (Protocol.readout W P N1 k).Wwin (n + 2),
+      1 - L.kZeta2 * εs ≤ ((Protocol.readout W P N1 k).zeta (n + 2) t) 1 := by
+  obtain ⟨hHR, hJ⟩ := family_hypH_bootBJ W L P ε εs N1 k n h
+  obtain ⟨hW, hL, hD, hP, -, -, hεle, hεs, hsmall, hsched, hm, hND, hH, -, -, -, hB, -,
+      hS, h13, h14, hclo, hroot, -, hv⟩ := h
+  set S := Protocol.readout W P N1 k
+  obtain ⟨hσ, _, hs, _, _, hord⟩ :=
+    Skeleton.StageAux.ClosureGlue.stage_kit W L P ε εs N1 k n hsmall hsched hH
+  have hord3 : S.tIn (n + 2) ≤ S.tA (n + 2) ∧ S.tA (n + 2) ≤ S.tOne (n + 2) ∧
+      S.tOne (n + 2) ≤ S.tB (n + 2) := ⟨hord.1, hord.2.1, (hord.2.2.1.trans hord.2.2.2).le⟩
+  have hε4 : ε ≤ 1 / 4 := (hεle.trans (min_le_left _ _)).trans (min_le_left _ _)
+  obtain ⟨H, _, _, _, _, hN⟩ :=
+    Skeleton.StageAux.ClosureGlue.stage_setup_kit W L P ε εs N1 k n hW hP hsmall hsched hH
+  have hlam : S.lam (n + 2) ∈ Icc 0 (S.lamMax P N1 k (n + 2)) := hroot.2.2.2.2.1.1
+  have hsol := Skeleton.StageAux.FamilyWindow.solvesOn_family_protocolData W hP N1 k (n + 1) hN
+    H.Gam_nonneg H.Lam_nonneg H.blend_nonneg hND (lam_mem_stageSetup W P N1 k n hlam)
+  have hAt : FamilyAtLam W P N1 k (n + 2) := hroot.2.2.2.2.2.2
+  intro t ht
+  set Rm := Protocol.familyReadout W P N1 k (n + 2) (S.lam (n + 2))
+  rcases lt_or_ge t (S.tOne (n + 2)) with hte | hts
+  · obtain ⟨-, hθ0, hψ, -⟩ := hv
+    obtain ⟨h0lo, h0hi⟩ := hθ0 (n + 2) (by omega) le_rfl t ht
+    obtain ⟨hψlo, hψhi⟩ := hψ t ht
+    have hφ : S.phi (n + 2) t = S.thetaPair 0 (n + 2) t - S.psi t := by
+      change S.phi (n + 2) t = (if n + 2 = 0 then -S.psi t else S.phi (n + 2) t) -
+        (if (0 : ℕ) = 0 then -S.psi t else S.phi 0 t) - S.psi t
+      rw [ite_eq_right (by omega), ite_eq_left rfl]; ring
+    set δ := (L.kTheta0 + L.kPsi) * εs * P.sStar with hδ
+    have habs : |S.phi (n + 2) t| ≤ δ := by
+      rw [hφ, abs_le]
+      constructor <;> linarith
+    have hδ1 : δ ≤ 1 := by
+      have h1 : L.kTheta0 * εs ≤ ε := hsmall.theta0_eps
+      have h2 : L.kPsi * εs ≤ ε := hsmall.psi_eps
+      have : δ = (L.kTheta0 * εs + L.kPsi * εs) * P.sStar := by rw [hδ]; ring
+      rw [this]
+      have hsum : L.kTheta0 * εs + L.kPsi * εs ≤ 1 := by linarith
+      have : (L.kTheta0 * εs + L.kPsi * εs) * P.sStar ≤ 1 * 1 :=
+        mul_le_mul hsum hP.sStar_lt_one.le hP.sStar_pos.le zero_le_one
+      linarith
+    have hδπ : δ ≤ Real.pi := by linarith [Real.pi_gt_three]
+    have htW : t ∈ Icc (S.tIn (n + 2)) (S.tB (n + 2)) := ht
+    have hz := Skeleton.StageAux.Bridge.familyReadout_zeta_eq W P N1 k (S.lam (n + 2))
+      (by rw [← Skeleton.StageAux.Bridge.readout_tIn_succ W P N1 k (n + 1),
+        ← Skeleton.StageAux.Bridge.readout_tB_succ W P N1 k (n + 1)]; exact ⟨htW.1, htW.2⟩)
+      (Fin.last (n + 1))
+    have hφR := Skeleton.StageAux.Bridge.familyReadout_phi_eq W P N1 k (S.lam (n + 2))
+      (by rw [← Skeleton.StageAux.Bridge.readout_tIn_succ W P N1 k (n + 1),
+        ← Skeleton.StageAux.Bridge.readout_tB_succ W P N1 k (n + 1)]; exact ⟨htW.1, htW.2⟩)
+      (Fin.last (n + 1))
+    simp only [Fin.val_last] at hz hφR
+    have hmem := hsol.mem t (by
+      obtain ⟨e0, -, -, e3, -⟩ := Skeleton.StageAux.Bridge.stage_times_eq
+        (Protocol.protocolData W.CS P N1 k) (n + 1)
+      rw [← e0, ← e3, ← Skeleton.StageAux.Bridge.readout_tIn_succ W P N1 k (n + 1),
+        ← Skeleton.StageAux.Bridge.readout_tB_succ W P N1 k (n + 1)]
+      exact ⟨htW.1, htW.2⟩)
+    have hz2 : 0 < (Readings.zeta (Protocol.Readout.stageOut (Protocol.protocolData W.CS P N1
+        k) (n + 1)).P
+        ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).family
+          (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th (S.lam
+              (n + 2)) t)
+        (Fin.last (n + 1))) 1 :=
+      lt_of_le_of_lt H.thresholds.z2 ((hmem (Fin.last (n + 1))).2.2 (by simp))
+    have hφ' : |Real.arcsin ((Readings.ehat (Protocol.Readout.stageOut (Protocol.protocolData
+        W.CS P N1 k) (n + 1)).P
+        ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).family
+          (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th (S.lam
+              (n + 2)) t)
+        (Fin.last (n + 1))) 0)| ≤ δ := by
+      rw [← hφR, Skeleton.StageAux.FamilyAtLam.atLam_phi_eq hAt htW (by omega) le_rfl]; exact habs
+    have hineq := Skeleton.StageAux.Angles.norm_mul_cos_le_zeta_two _ _ (Fin.last (n + 1)) hz2
+        hφ' hδπ
+    rw [← hz] at hineq hz2
+    rw [Skeleton.StageAux.FamilyAtLam.atLam_zeta_eq hAt htW (by omega) le_rfl] at hineq
+    have hlen := hlen t ⟨ht.1, hte.le⟩
+    have hcosδ : 1 - δ ^ 2 / 2 ≤ Real.cos δ := Real.one_sub_sq_div_two_le_cos
+    have hc0 : 0 ≤ 1 - δ ^ 2 / 2 := by
+      have : δ ^ 2 ≤ 1 := by nlinarith
+      linarith
+    calc 1 - L.kZeta2 * εs ≤ (1 - L.kZetaLen * εs) * (1 - δ ^ 2 / 2) := by rw [hδ]; exact
+        (letters_chart W L P ε εs hW hL hD hεs.le hsmall)
+      _ ≤ ‖S.zeta (n + 2) t‖ * Real.cos δ := mul_le_mul hlen hcosδ hc0 (norm_nonneg _)
+      _ ≤ _ := hineq
+  obtain ⟨hctrlR, -⟩ := Skeleton.StageAux.ClosureGlue.controls_of_head_family W L P ε εs N1 k
+    n hW hP hsmall hsched hND hH hclo hroot
+  have hhyp := Skeleton.StageAux.ClosureGlue.steerReductionHyp_selected W L P ε εs N1 k (n + 2)
+    (S.tB (n + 2)) hroot ⟨hsmall, hε4, hm, hHR, hclo, hB (S.lam (n + 2)) hlam, hS (S.lam (n + 2)),
+      h13 (S.lam (n + 2)) hlam, hJ, hctrlR, hord3, hs.1.le, hσ, ⟨hord3.2.2, le_rfl⟩⟩
+  have hrec : bootBS_rec L εs Rm (n + 2) (S.tB (n + 2)) := by
+    intro s hs'
+    obtain ⟨-, -, hsteer⟩ := hclo (S.lam (n + 2)) hlam
+    obtain ⟨-, hrel, -, -, -, -, -, -, -, hOm, -⟩ := hsteer s hs'
+    have hχ1 : 0 ≤ chiOne Rm (n + 2) := norm_nonneg _
+    have hK : 0 ≤ L.kChi * εs := mul_nonneg hL.kChi_pos.le hεs.le
+    have hKO : 0 ≤ L.kOmegaPrev * εs := mul_nonneg hL.kOmegaPrev_pos.le hεs.le
+    have hKχ : 0 ≤ L.kChi * εs * chiOne Rm (n + 2) := mul_nonneg hK hχ1
+    have hKσ : 0 ≤ L.kOmegaPrev * εs * (Protocol.readout W P N1 k).sigma (n + 1) :=
+      mul_nonneg hKO hσ.le
+    refine ⟨?_, ?_, ?_⟩
+    · change _ ≤ ‖_‖
+      have h1 := hrel.1
+      change (1 - L.kChi * εs) * chiOne Rm (n + 2) ≤ ‖_‖ at h1
+      have e : (1 - 2 * L.kChi * εs) * chiOne Rm (n + 2) =
+          (1 - L.kChi * εs) * chiOne Rm (n + 2) - L.kChi * εs * chiOne Rm (n + 2) := by ring
+      rw [e]; linarith
+    · change ‖_‖ ≤ _
+      have h1 := hrel.2
+      change ‖_‖ ≤ (3 / 2 + L.kChi * εs) * chiOne Rm (n + 2) at h1
+      have e : (3 / 2 + 2 * L.kChi * εs) * chiOne Rm (n + 2) =
+          (3 / 2 + L.kChi * εs) * chiOne Rm (n + 2) + L.kChi * εs * chiOne Rm (n + 2) := by ring
+      rw [e]; linarith
+    · change -(2 * L.kOmegaPrev * εs) ≤ Rm.Omega (n + 1) s / (Protocol.readout W P N1 k).sigma
+        (n + 1)
+      rw [le_div_iff₀ hσ]
+      have h1 := hOm.1
+      change -(L.kOmegaPrev * εs) * (Protocol.readout W P N1 k).sigma (n + 1) ≤ Rm.Omega (n +
+          1) s at h1
+      have e : -(2 * L.kOmegaPrev * εs) * (Protocol.readout W P N1 k).sigma (n + 1) =
+          -(L.kOmegaPrev * εs) * (Protocol.readout W P N1 k).sigma (n + 1) -
+            L.kOmegaPrev * εs * (Protocol.readout W P N1 k).sigma (n + 1) := by ring
+      rw [e]; linarith
+  have hR0 := (h14 (S.lam (n + 2)) (S.tB (n + 2))).1 hhyp hrec t ⟨hts, ht.2⟩
+  have h := hR0.2.2.2.2.1
+  rwa [Skeleton.StageAux.FamilyAtLam.atLam_zeta_eq hAt ht (by omega) le_rfl] at h
+
 /-- The part of Step H (vi) for the newest layer `m` on the window of the stage: the length band and
 vertical component of `ζ_m`, `Θ_m < 0`, the upper bound on `P_m`, and after `t_a` the lower bounds
 on `P_m` and `A_m`. Growth and blend come from the boxes along the member at the root, and the steer
@@ -834,16 +968,15 @@ private theorem part_new (W : StageWindows) (L : StageLetters) (P : DesignParams
         N P N1 (n + 2) ^ (-(7 : ℝ) / 8) ≤ (Protocol.readout W P N1 k).Pamp (n + 2) t ∧
         (1 - L.kZetaLen * εs) * N P N1 (n + 2) ^ beta ≤ (Protocol.readout W P N1 k).Aamp P N1 (n
             + 2) t) := by
+  have hz2 := new_zeta2 W L P ε εs N1 k n h
   obtain ⟨hHR, hJ⟩ := family_hypH_bootBJ W L P ε εs N1 k n h
-  obtain ⟨hW, hL, hD, hP, -, hε, hεle, hεs, hsmall, hsched, hm, hND, hH, hidx, hG, -, hB, hBg,
-      hS, h13, h14, hclo, hroot, -, hv⟩ := h
+  obtain ⟨hW, hL, hD, hP, -, hε, -, hεs, hsmall, hsched, hm, hND, hH, hidx, hG, -, hB, hBg,
+      -, -, -, hclo, hroot, -, -⟩ := h
   set S := Protocol.readout W P N1 k
   obtain ⟨hσ, _, hs, _, _, hord⟩ :=
     Skeleton.StageAux.ClosureGlue.stage_kit W L P ε εs N1 k n hsmall hsched hH
   have hord3 : S.tIn (n + 2) ≤ S.tA (n + 2) ∧ S.tA (n + 2) ≤ S.tOne (n + 2) ∧
       S.tOne (n + 2) ≤ S.tB (n + 2) := ⟨hord.1, hord.2.1, (hord.2.2.1.trans hord.2.2.2).le⟩
-  have hW' : S.tIn (n + 2) ≤ S.tB (n + 2) := hord3.1.trans (hord3.2.1.trans hord3.2.2)
-  have hε4 : ε ≤ 1 / 4 := (hεle.trans (min_le_left _ _)).trans (min_le_left _ _)
   have hHH := hH.1
   have hclkl : SchedClockLaw W P N1 S.sigma (n + 2 - 1) :=
     Skeleton.StageAux.GenSchedGlue.clockLaw_of_hypH W L P εs N1 k hHH
@@ -877,7 +1010,6 @@ private theorem part_new (W : StageWindows) (L : StageLetters) (P : DesignParams
     rw [show beta - 1 = -(7 : ℝ) / 8 by delta beta; norm_num]
   have hAt : FamilyAtLam W P N1 k (n + 2) := hroot.2.2.2.2.2.2
   have hbootR := (hclo (S.lam (n + 2)) hlam).1
-  have h13d := (h13 (S.lam (n + 2)) hlam (S.tB (n + 2))).2.2.2 hm hJ hHR hbootR
   have hAamp : ∀ t, S.Aamp P N1 (n + 2) t = N P N1 (n + 2) * ‖S.zeta (n + 2) t‖ * S.Pamp (n + 2)
       t := by
     intro t
@@ -1006,126 +1138,7 @@ private theorem part_new (W : StageWindows) (L : StageLetters) (P : DesignParams
     obtain ⟨hlo, hhi⟩ := hρ t ht
     have hld := letters_len W L P ε εs hL hD hεs.le hsmall
     exact ⟨hld.1.trans hlo, hhi.trans hld.2⟩
-  have hnew_zeta2 : ∀ t ∈ S.Wwin (n + 2), 1 - L.kZeta2 * εs ≤ (S.zeta (n + 2) t) 1 := by
-    intro t ht
-    set Rm := Protocol.familyReadout W P N1 k (n + 2) (S.lam (n + 2))
-    rcases lt_or_ge t (S.tOne (n + 2)) with hte | hts
-    · obtain ⟨-, hθ0, hψ, -⟩ := hv
-      obtain ⟨h0lo, h0hi⟩ := hθ0 (n + 2) (by omega) le_rfl t ht
-      obtain ⟨hψlo, hψhi⟩ := hψ t ht
-      have hφ : S.phi (n + 2) t = S.thetaPair 0 (n + 2) t - S.psi t := by
-        change S.phi (n + 2) t = (if n + 2 = 0 then -S.psi t else S.phi (n + 2) t) -
-          (if (0 : ℕ) = 0 then -S.psi t else S.phi 0 t) - S.psi t
-        rw [ite_eq_right (by omega), ite_eq_left rfl]; ring
-      set δ := (L.kTheta0 + L.kPsi) * εs * P.sStar with hδ
-      have habs : |S.phi (n + 2) t| ≤ δ := by
-        rw [hφ, abs_le]
-        constructor <;> linarith
-      have hδπ : δ ≤ Real.pi := by
-        have h1 : L.kTheta0 * εs ≤ ε := hsmall.theta0_eps
-        have h2 : L.kPsi * εs ≤ ε := hsmall.psi_eps
-        have : δ = (L.kTheta0 * εs + L.kPsi * εs) * P.sStar := by rw [hδ]; ring
-        rw [this]
-        have hs1 := hP.sStar_lt_one
-        have hs0 := hP.sStar_pos
-        have hsum : L.kTheta0 * εs + L.kPsi * εs ≤ 1 := by linarith
-        have : (L.kTheta0 * εs + L.kPsi * εs) * P.sStar ≤ 1 * 1 :=
-          mul_le_mul hsum hs1.le hs0.le zero_le_one
-        linarith [Real.pi_gt_three]
-      have htW : t ∈ Icc (S.tIn (n + 2)) (S.tB (n + 2)) := ht
-      have hz := Skeleton.StageAux.Bridge.familyReadout_zeta_eq W P N1 k (S.lam (n + 2))
-        (by rw [← Skeleton.StageAux.Bridge.readout_tIn_succ W P N1 k (n + 1),
-          ← Skeleton.StageAux.Bridge.readout_tB_succ W P N1 k (n + 1)]; exact ⟨htW.1, htW.2⟩)
-        (Fin.last (n + 1))
-      have hφR := Skeleton.StageAux.Bridge.familyReadout_phi_eq W P N1 k (S.lam (n + 2))
-        (by rw [← Skeleton.StageAux.Bridge.readout_tIn_succ W P N1 k (n + 1),
-          ← Skeleton.StageAux.Bridge.readout_tB_succ W P N1 k (n + 1)]; exact ⟨htW.1, htW.2⟩)
-        (Fin.last (n + 1))
-      simp only [Fin.val_last] at hz hφR
-      have hmem := hsol.mem t (by
-        obtain ⟨e0, -, -, e3, -⟩ := Skeleton.StageAux.Bridge.stage_times_eq
-          (Protocol.protocolData W.CS P N1 k) (n + 1)
-        rw [← e0, ← e3, ← Skeleton.StageAux.Bridge.readout_tIn_succ W P N1 k (n + 1),
-          ← Skeleton.StageAux.Bridge.readout_tB_succ W P N1 k (n + 1)]
-        exact ⟨htW.1, htW.2⟩)
-      have hz2 : 0 < (Readings.zeta (Protocol.Readout.stageOut (Protocol.protocolData W.CS P N1
-          k) (n + 1)).P
-          ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).family
-            (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th (S.lam
-                (n + 2)) t)
-          (Fin.last (n + 1))) 1 :=
-        lt_of_le_of_lt H.thresholds.z2 ((hmem (Fin.last (n + 1))).2.2 (by simp))
-      have hφ' : |Real.arcsin ((Readings.ehat (Protocol.Readout.stageOut (Protocol.protocolData
-          W.CS P N1 k) (n + 1)).P
-          ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).family
-            (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th (S.lam
-                (n + 2)) t)
-          (Fin.last (n + 1))) 0)| ≤ δ := by
-        rw [← hφR, Skeleton.StageAux.FamilyAtLam.atLam_phi_eq hAt htW (by omega) le_rfl]; exact habs
-      have hineq := Skeleton.StageAux.Angles.norm_mul_cos_le_zeta_two _ _ (Fin.last (n + 1)) hz2
-          hφ' hδπ
-      rw [← hz] at hineq hz2
-      rw [Skeleton.StageAux.FamilyAtLam.atLam_zeta_eq hAt htW (by omega) le_rfl] at hineq
-      have hlen := (hearly t ⟨ht.1, hte.le⟩).2.1
-      have hcosδ : 1 - δ ^ 2 / 2 ≤ Real.cos δ := Real.one_sub_sq_div_two_le_cos
-      have hc0 : 0 ≤ 1 - δ ^ 2 / 2 := by
-        have : δ ^ 2 ≤ 1 := by
-          have hδ1 : δ ≤ 1 := by
-            have h1 : L.kTheta0 * εs ≤ ε := hsmall.theta0_eps
-            have h2 : L.kPsi * εs ≤ ε := hsmall.psi_eps
-            have : δ = (L.kTheta0 * εs + L.kPsi * εs) * P.sStar := by rw [hδ]; ring
-            rw [this]
-            have hsum : L.kTheta0 * εs + L.kPsi * εs ≤ 1 := by linarith
-            have : (L.kTheta0 * εs + L.kPsi * εs) * P.sStar ≤ 1 * 1 :=
-              mul_le_mul hsum hP.sStar_lt_one.le hP.sStar_pos.le zero_le_one
-            linarith
-          nlinarith
-        linarith
-      calc 1 - L.kZeta2 * εs ≤ (1 - L.kZetaLen * εs) * (1 - δ ^ 2 / 2) := by rw [hδ]; exact
-          (letters_chart W L P ε εs hW hL hD hεs.le hsmall)
-        _ ≤ ‖S.zeta (n + 2) t‖ * Real.cos δ := mul_le_mul hlen hcosδ hc0 (norm_nonneg _)
-        _ ≤ _ := hineq
-    obtain ⟨hctrlR, -⟩ := Skeleton.StageAux.ClosureGlue.controls_of_head_family W L P ε εs N1 k
-      n hW hP hsmall hsched hND hH hclo hroot
-    have hhyp := Skeleton.StageAux.ClosureGlue.steerReductionHyp_selected W L P ε εs N1 k (n + 2)
-      (S.tB (n + 2)) hroot ⟨hsmall, hε4, hm, hHR, hclo, hB (S.lam (n + 2)) hlam, hS (S.lam (n + 2)),
-        h13 (S.lam (n + 2)) hlam, hJ, hctrlR, hord3, hs.1.le, hσ, ⟨hord3.2.2, le_rfl⟩⟩
-    have hrec : bootBS_rec L εs Rm (n + 2) (S.tB (n + 2)) := by
-      intro s hs'
-      obtain ⟨-, -, hsteer⟩ := hclo (S.lam (n + 2)) hlam
-      obtain ⟨-, hrel, -, -, -, -, -, -, -, hOm, -⟩ := hsteer s hs'
-      have hχ1 : 0 ≤ chiOne Rm (n + 2) := norm_nonneg _
-      have hK : 0 ≤ L.kChi * εs := mul_nonneg hL.kChi_pos.le hεs.le
-      have hKO : 0 ≤ L.kOmegaPrev * εs := mul_nonneg hL.kOmegaPrev_pos.le hεs.le
-      have hKχ : 0 ≤ L.kChi * εs * chiOne Rm (n + 2) := mul_nonneg hK hχ1
-      have hKσ : 0 ≤ L.kOmegaPrev * εs * (Protocol.readout W P N1 k).sigma (n + 1) :=
-        mul_nonneg hKO hσ.le
-      refine ⟨?_, ?_, ?_⟩
-      · change _ ≤ ‖_‖
-        have h1 := hrel.1
-        change (1 - L.kChi * εs) * chiOne Rm (n + 2) ≤ ‖_‖ at h1
-        have e : (1 - 2 * L.kChi * εs) * chiOne Rm (n + 2) =
-            (1 - L.kChi * εs) * chiOne Rm (n + 2) - L.kChi * εs * chiOne Rm (n + 2) := by ring
-        rw [e]; linarith
-      · change ‖_‖ ≤ _
-        have h1 := hrel.2
-        change ‖_‖ ≤ (3 / 2 + L.kChi * εs) * chiOne Rm (n + 2) at h1
-        have e : (3 / 2 + 2 * L.kChi * εs) * chiOne Rm (n + 2) =
-            (3 / 2 + L.kChi * εs) * chiOne Rm (n + 2) + L.kChi * εs * chiOne Rm (n + 2) := by ring
-        rw [e]; linarith
-      · change -(2 * L.kOmegaPrev * εs) ≤ Rm.Omega (n + 1) s / (Protocol.readout W P N1 k).sigma
-          (n + 1)
-        rw [le_div_iff₀ hσ]
-        have h1 := hOm.1
-        change -(L.kOmegaPrev * εs) * (Protocol.readout W P N1 k).sigma (n + 1) ≤ Rm.Omega (n +
-            1) s at h1
-        have e : -(2 * L.kOmegaPrev * εs) * (Protocol.readout W P N1 k).sigma (n + 1) =
-            -(L.kOmegaPrev * εs) * (Protocol.readout W P N1 k).sigma (n + 1) -
-              L.kOmegaPrev * εs * (Protocol.readout W P N1 k).sigma (n + 1) := by ring
-        rw [e]; linarith
-    have hR0 := (h14 (S.lam (n + 2)) (S.tB (n + 2))).1 hhyp hrec t ⟨hts, ht.2⟩
-    have h := hR0.2.2.2.2.1
-    rwa [Skeleton.StageAux.FamilyAtLam.atLam_zeta_eq hAt ht (by omega) le_rfl] at h
+  have hnew_zeta2 := hz2 (fun t ht ↦ (hearly t ht).2.1)
   intro t ht
   rcases le_or_gt t (S.tOne (n + 2)) with hte | hts
   · obtain ⟨⟨hΘ, hP', hfl⟩, hlen⟩ := hearly t ⟨ht.1, hte⟩
@@ -1135,6 +1148,87 @@ private theorem part_new (W : StageWindows) (L : StageLetters) (P : DesignParams
       hlen.1 hPt (by have := hΘ; change 0 ≤ -S.Theta (n+2) t; linarith)⟩
   · obtain ⟨hlen, hΘ, hP', hfl⟩ := hsteer t ⟨hts.le, ht.2⟩
     exact ⟨hlen, hnew_zeta2 t ht, hΘ, hP', fun _ ↦ hfl⟩
+
+/-- The growth coefficient of the first layer: with `ϑ_1 = s*` and `σ_0 = √A0`, `𝒢_1 = σ_0 Γ_1`,
+which is positive and inside the band `(1 + kCalGsharp εs) σ_0 Γ_1`. -/
+private theorem calG_first {L : StageLetters} {P : DesignParams} {εs N1 : ℝ} {k : ℕ → ℕ}
+    {S : SkeletonReadout} {t : ℝ} (hL : L.Valid) (hP : P.Admissible) (hεs : 0 < εs)
+    (hϑ1 : S.vartheta 1 t = P.sStar) (hσ0 : S.sigma 0 = P.sigma0) :
+    0 < S.calG P N1 k 1 t ∧
+      S.calG P N1 k 1 t ≤ (1 + L.kCalGsharp * εs) * (S.sigma (1 - 1) * S.Gam P N1 k 1) ∧
+      (1 = 1 → S.calG P N1 k 1 t = S.sigma 0 * S.Gam P N1 k 1) := by
+  have hθ : S.thetaPair 0 1 t = P.sStar := by cas
+  have hcalG : S.calG P N1 k 1 t = S.ramp P N1 k 0 t * S.Aamp P N1 0 t * Real.sin (S.thetaPair
+      0 1 t) := by
+    change (∑ i ∈ Finset.range 1, _) = _
+    simp
+  have hramp0 : S.ramp P N1 k 0 t = 1 := by rfl
+  have hA0 : S.Aamp P N1 0 t = P.A0 := by rfl
+  have hGam1 : S.Gam P N1 k 1 = S.sigma 0 * Real.sin P.sStar := by rfl
+  have heq : S.calG P N1 k 1 t = S.sigma 0 * S.Gam P N1 k 1 := by
+    rw [hcalG, hramp0, hA0, hθ, hGam1, hσ0, one_mul, ← mul_assoc]
+    congr 1
+    unfold DesignParams.sigma0
+    rw [← Real.sqrt_mul_self (le_trans zero_le_one hP.one_le_A0), Real.sqrt_mul_self
+      (le_trans zero_le_one hP.one_le_A0)]
+    exact (Real.mul_self_sqrt (le_trans zero_le_one hP.one_le_A0)).symm
+  have hpos : 0 < S.sigma 0 * S.Gam P N1 k 1 := by
+    rw [hGam1, hσ0]
+    have hσ0p : 0 < P.sigma0 := by
+      unfold DesignParams.sigma0; exact Real.sqrt_pos.2 (lt_of_lt_of_le zero_lt_one hP.one_le_A0)
+    have hsin1 : 0 < Real.sin P.sStar :=
+      Real.sin_pos_of_pos_of_lt_pi hP.sStar_pos (by linarith [hP.sStar_lt_one, Real.pi_gt_three])
+    positivity
+  refine ⟨by rw [heq]; exact hpos, ?_, fun _ ↦ heq⟩
+  rw [heq]
+  have : 0 ≤ L.kCalGsharp * εs := mul_nonneg hL.kCalGsharp_pos.le hεs.le
+  nlinarith
+
+/-- The older amplitudes below layer `q` on the stage window: `|A0| + Σ_{1 ≤ i < q-1} |A_i|` is at
+most `(1 + 2 εs (1 + kAmpHold εs) CSig/cSig) εs σ_{q-1}² sin s_q`, by `old_tail` with the tail bound
+of the schedule. -/
+private theorem old_tail_window (W : StageWindows) (L : StageLetters) (P : DesignParams)
+    (ε εs N1 : ℝ) (k : ℕ → ℕ) (n : ℕ) (h : Inputs W L P ε εs N1 k n) (q : ℕ) (hq2 : 2 ≤ q)
+    (hqm : q ≤ n + 2) (t : ℝ) (ht : t ∈ (Protocol.readout W P N1 k).Wwin (n + 2)) :
+    |P.A0| + ∑ i ∈ Finset.Ico 1 (q - 1), |(Protocol.readout W P N1 k).Aamp P N1 i t| ≤
+      (1 + 2 * εs * (1 + L.kAmpHold * εs) * (W.CSig / W.cSig)) * εs *
+        (Protocol.readout W P N1 k).sigma (q - 1) ^ 2 *
+          Real.sin ((Protocol.readout W P N1 k).sTilt P N1 k q) := by
+  obtain ⟨-, hL, -, hP, -, -, hεle, hεs, hsmall, hsched, -, -, hH, -, -, -, -, -,
+      -, -, -, -, -, hii, -⟩ := h
+  set S := Protocol.readout W P N1 k
+  have hε4 : ε ≤ 1 / 4 := (hεle.trans (min_le_left _ _)).trans (min_le_left _ _)
+  have hHH := hH.1
+  have hclkl : SchedClockLaw W P N1 S.sigma (n + 2 - 1) :=
+    Skeleton.StageAux.GenSchedGlue.clockLaw_of_hypH W L P εs N1 k hHH
+  obtain ⟨-, -, -, -, -, -, hS7, -, -, -, -, -, -, -, hS15⟩ := hsched (n + 2) hclkl
+  have hNpos : ∀ j : ℕ, 1 ≤ j → j ≤ n + 2 → 0 < N P N1 j := fun j hj hjm ↦
+    lt_trans zero_lt_one (sched_S15.one_lt_N hS15 hj hjm)
+  obtain ⟨-, hrho, -⟩ := hii
+  have hεs4 : εs ≤ 1 / 4 := hsmall.epss_le_eps.trans hε4
+  have htail0 := ScheduleFacts.oldAmp_tail_le_two_eps_sq hsched hclkl hεs4 hq2 hqm
+  have hA0U : P.A0 ≤ εs * (S.sigma (q - 1) * S.Gam P N1 k q) := hS7.2.2.1 q hq2 hqm
+  have htail := old_tail W P N1 S (t := t) (q := q) (K := L.kAmpHold) (εs := εs)
+    (mul_nonneg hL.kAmpHold_pos.le hεs.le) (Real.exp_pos _)
+    (le_trans zero_le_one hP.one_le_A0) hA0U
+    (fun i hi1 hiq ↦ ?_) (fun i hi1 hiq ↦ ?_) (fun i hi1 hiq ↦ (hHH.clock_all i hi1 (by
+        omega)).2)
+    htail0
+  rotate_left
+  · obtain ⟨-, hρi⟩ := hrho i hi1 (by omega)
+    obtain ⟨-, -, -, hPi, -⟩ := hρi t ht
+    change 0 ≤ (if i = 0 then P.A0 else N P N1 i * ‖S.zeta i t‖ * S.Pamp i t)
+    rw [ite_eq_right (by omega)]
+    exact mul_nonneg (mul_nonneg (hNpos i hi1 (by omega)).le (norm_nonneg _)) hPi.le
+  · obtain ⟨-, hρi⟩ := hrho i hi1 (by omega)
+    obtain ⟨-, -, -, -, -, -, -, -, -, hAi⟩ := hρi t ht
+    have hσi : 0 < S.sigma i ^ 2 := pow_pos (hHH.sigma_pos i (by omega)) 2
+    have := (hAi (by omega)).2
+    rwa [div_le_iff₀ hσi] at this
+  have hGam : S.Gam P N1 k q = S.sigma (q - 1) * Real.sin (S.sTilt P N1 k q) := rfl
+  rw [hGam, show εs * (S.sigma (q - 1) * (S.sigma (q - 1) * Real.sin (S.sTilt P N1 k q))) =
+    εs * S.sigma (q - 1) ^ 2 * Real.sin (S.sTilt P N1 k q) by ring] at htail
+  linarith
 
 /-- The part of Step H (vi) for the growth coefficients: `0 < 𝒢_q ≤ (1 + kCalGsharp εs) σ_{q-1} Γ_q`
 for every `q ≤ m` on the stage window, with `𝒢_1 = σ_0 Γ_1`. -/
@@ -1147,6 +1241,7 @@ theorem part_sharp (W : StageWindows) (L : StageLetters) (P : DesignParams)
           (Protocol.readout W P N1 k).Gam P N1 k q) ∧
       (q = 1 → (Protocol.readout W P N1 k).calG P N1 k 1 t =
         (Protocol.readout W P N1 k).sigma 0 * (Protocol.readout W P N1 k).Gam P N1 k 1) := by
+  have htailW := old_tail_window W L P ε εs N1 k n h
   obtain ⟨hHR, hJ⟩ := family_hypH_bootBJ W L P ε εs N1 k n h
   obtain ⟨hW, hL, hD, hP, hPW, hε, hεle, hεs, hsmall, hsched, hm, hND, hH, -, hG, -, hB, -,
       -, h13, -, hclo, hroot, hii, -⟩ := h
@@ -1170,37 +1265,9 @@ theorem part_sharp (W : StageWindows) (L : StageLetters) (P : DesignParams)
   have h13d := (h13 (S.lam (n + 2)) hlam (S.tB (n + 2))).2.2.2 hm hJ hHR hbootR
   intro q hq1 hqm t ht
   rcases Nat.lt_or_ge q 2 with hq2 | hq2
-  · have : q = 1 := by omega
-    subst this
+  · obtain rfl : q = 1 := by omega
     obtain ⟨-, -, -, -, hone⟩ := hii
-    have hϑ1 : S.vartheta 1 t = P.sStar := hone t ht
-    have hθ : S.thetaPair 0 1 t = P.sStar := by cas
-    have hcalG : S.calG P N1 k 1 t = S.ramp P N1 k 0 t * S.Aamp P N1 0 t * Real.sin (S.thetaPair
-        0 1 t) := by
-      change (∑ i ∈ Finset.range 1, _) = _
-      simp
-    have hramp0 : S.ramp P N1 k 0 t = 1 := by rfl
-    have hA0 : S.Aamp P N1 0 t = P.A0 := by rfl
-    have hσ0 : S.sigma 0 = P.sigma0 := hHH.sigma_zero
-    have hGam1 : S.Gam P N1 k 1 = S.sigma 0 * Real.sin P.sStar := by rfl
-    have heq : S.calG P N1 k 1 t = S.sigma 0 * S.Gam P N1 k 1 := by
-      rw [hcalG, hramp0, hA0, hθ, hGam1, hσ0, one_mul, ← mul_assoc]
-      congr 1
-      unfold DesignParams.sigma0
-      rw [← Real.sqrt_mul_self (le_trans zero_le_one hP.one_le_A0), Real.sqrt_mul_self
-        (le_trans zero_le_one hP.one_le_A0)]
-      exact (Real.mul_self_sqrt (le_trans zero_le_one hP.one_le_A0)).symm
-    have hpos : 0 < S.sigma 0 * S.Gam P N1 k 1 := by
-      rw [hGam1, hσ0]
-      have hσ0p : 0 < P.sigma0 := by
-        unfold DesignParams.sigma0; exact Real.sqrt_pos.2 (lt_of_lt_of_le zero_lt_one hP.one_le_A0)
-      have hsin1 : 0 < Real.sin P.sStar :=
-        Real.sin_pos_of_pos_of_lt_pi hP.sStar_pos (by linarith [hP.sStar_lt_one, Real.pi_gt_three])
-      positivity
-    refine ⟨by rw [heq]; exact hpos, ?_, fun _ ↦ heq⟩
-    rw [heq]
-    have : 0 ≤ L.kCalGsharp * εs := mul_nonneg hL.kCalGsharp_pos.le hεs.le
-    nlinarith
+    exact calG_first hL hP hεs (hone t ht) hHH.sigma_zero
   rcases Nat.lt_or_ge q (n + 2) with hqm' | hqm'
   · have hq' : q ≤ n + 2 - 1 := by omega
     have hramps := ramps_one W L P ε εs N1 k S (n + 2) hP hH ht.1
@@ -1215,32 +1282,7 @@ theorem part_sharp (W : StageWindows) (L : StageLetters) (P : DesignParams)
     have hsq := hS3.1 q hq2 hqm
     have hσq : 0 < S.sigma (q - 1) := hHH.sigma_pos (q - 1) (by omega)
     have hGam : S.Gam P N1 k q = S.sigma (q - 1) * Real.sin (S.sTilt P N1 k q) := rfl
-    have hεs4 : εs ≤ 1 / 4 := hsmall.epss_le_eps.trans hε4
-    have htail0 := ScheduleFacts.oldAmp_tail_le_two_eps_sq hsched hclkl hεs4 hq2 hqm
-    obtain ⟨-, -, -, -, -, -, hS7, -⟩ := hsched (n + 2) hclkl
-    have hA0U : P.A0 ≤ εs * (S.sigma (q - 1) * S.Gam P N1 k q) := hS7.2.2.1 q hq2 hqm
-    have htail := old_tail W P N1 S (t := t) (q := q) (K := L.kAmpHold) (εs := εs)
-      (mul_nonneg hL.kAmpHold_pos.le hεs.le) (Real.exp_pos _)
-      (le_trans zero_le_one hP.one_le_A0) hA0U
-      (fun i hi1 hiq ↦ ?_) (fun i hi1 hiq ↦ ?_) (fun i hi1 hiq ↦ (hHH.clock_all i hi1 (by
-          omega)).2)
-      htail0
-    rotate_left
-    · obtain ⟨-, hρi⟩ := hrho i hi1 (by omega)
-      obtain ⟨-, -, -, hPi, -⟩ := hρi t ht
-      change 0 ≤ (if i = 0 then P.A0 else N P N1 i * ‖S.zeta i t‖ * S.Pamp i t)
-      rw [ite_eq_right (by omega)]
-      exact mul_nonneg (mul_nonneg (hNpos i hi1 (by omega)).le (norm_nonneg _)) hPi.le
-    · obtain ⟨-, hρi⟩ := hrho i hi1 (by omega)
-      obtain ⟨-, -, -, -, -, -, -, -, -, hAi⟩ := hρi t ht
-      have hσi : 0 < S.sigma i ^ 2 := pow_pos (hHH.sigma_pos i (by omega)) 2
-      have := (hAi (by omega)).2
-      rwa [div_le_iff₀ hσi] at this
-    rw [hGam, show εs * (S.sigma (q - 1) * (S.sigma (q - 1) * Real.sin (S.sTilt P N1 k q))) =
-      εs * S.sigma (q - 1) ^ 2 * Real.sin (S.sTilt P N1 k q) by ring] at htail
-    have htail' : |P.A0| + ∑ i ∈ Finset.Ico 1 (q - 1), |S.Aamp P N1 i t| ≤
-        (1 + 2 * εs * (1 + L.kAmpHold * εs) * (W.CSig / W.cSig)) * εs * S.sigma (q - 1) ^ 2 *
-          Real.sin (S.sTilt P N1 k q) := by linarith
+    have htail' := htailW q hq2 hqm t ht
     have hlet := letters_calG W L P ε εs hW hL hD hP hPW hεs hε4 hsmall
       (kA := L.kAmpHold) (ϑ0 := 2 / 3 - L.kVarthetaFloor * εs) (s := S.sTilt P N1 k q)
       hL.kAmpHold_pos.le le_rfl
@@ -1331,38 +1373,11 @@ theorem part_sharp (W : StageWindows) (L : StageLetters) (P : DesignParams)
     have hcone := top_cone L εs S P N1 k (n + 2) hεs.le hL hs.1.le hsmall.blend_chi1
       hord3
       hGd hBd hSt t ht
-    obtain ⟨-, hrho, -, hvm', -⟩ := hii
-    have hεs4 : εs ≤ 1 / 4 := hsmall.epss_le_eps.trans hε4
-    have htail0 := ScheduleFacts.oldAmp_tail_le_two_eps_sq hsched hclkl hεs4 hq2 hqm
-    obtain ⟨-, -, -, -, -, -, hS7, -⟩ := hsched (n + 2) hclkl
-    have hA0U : P.A0 ≤ εs * (S.sigma (n + 2 - 1) * S.Gam P N1 k (n + 2)) := hS7.2.2.1 (n + 2) hq2
-        hqm
-    have htail := old_tail W P N1 S (t := t) (q := n + 2) (K := L.kAmpHold)
-      (εs := εs)
-      (mul_nonneg hL.kAmpHold_pos.le hεs.le) (Real.exp_pos _)
-      (le_trans zero_le_one hP.one_le_A0) hA0U
-      (fun i hi1 hiq ↦ ?_) (fun i hi1 hiq ↦ ?_) (fun i hi1 hiq ↦ (hHH.clock_all i hi1 (by
-          omega)).2)
-      htail0
-    rotate_left
-    · obtain ⟨-, hρi⟩ := hrho i hi1 (by omega)
-      obtain ⟨-, -, -, hPi, -⟩ := hρi t ht
-      change 0 ≤ (if i = 0 then P.A0 else N P N1 i * ‖S.zeta i t‖ * S.Pamp i t)
-      rw [ite_eq_right (by omega)]
-      exact mul_nonneg (mul_nonneg (hNpos i hi1 (by omega)).le (norm_nonneg _)) hPi.le
-    · obtain ⟨-, hρi⟩ := hrho i hi1 (by omega)
-      obtain ⟨-, -, -, -, -, -, -, -, -, hAi⟩ := hρi t ht
-      have hσi : 0 < S.sigma i ^ 2 := pow_pos (hHH.sigma_pos i (by omega)) 2
-      have := (hAi (by omega)).2
-      rwa [div_le_iff₀ hσi] at this
+    obtain ⟨-, -, -, hvm', -⟩ := hii
     have hGam : S.Gam P N1 k (n + 2) = S.sigma (n + 2 - 1) * Real.sin (S.sTilt P N1 k (n + 2)) :=
         rfl
-    rw [hGam, show εs * (S.sigma (n + 2 - 1) * (S.sigma (n + 2 - 1) * Real.sin (S.sTilt P N1 k (n
-        + 2)))) =
-      εs * S.sigma (n + 2 - 1) ^ 2 * Real.sin (S.sTilt P N1 k (n + 2)) by ring] at htail
-    have htail' : |P.A0| + ∑ i ∈ Finset.Ico 1 (n + 2 - 1), |S.Aamp P N1 i t| ≤
-        (1 + 2 * εs * (1 + L.kAmpHold * εs) * (W.CSig / W.cSig)) * εs * S.sigma (n + 2 - 1) ^ 2 *
-          Real.sin (S.sTilt P N1 k (n + 2)) := by linarith
+    have htail' := htailW (n + 2) hq2 hqm t ht
+    have hεs4 : εs ≤ 1 / 4 := hsmall.epss_le_eps.trans hε4
     have hsπ : S.sTilt P N1 k (n + 2) ≤ Real.pi / 2 := by linarith [hs.2, Real.pi_gt_three]
     have hsinc := Skeleton.StageAux.ScheduleItemsS1.schedB1_le_sin_mul _ _ hs.1
         (hS3.1 (n + 2) (by omega) le_rfl).2.1 (by linarith)

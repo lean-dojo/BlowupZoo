@@ -85,8 +85,8 @@ theorem IsNormalizedLocalTrajectory.join
   · intro x
     exact (Iteration.joinTimeSlabs_eq_left hT hS _ _ x (left_mem_Icc.mpr hT)).trans
       (hl.initial_velocity x)
-  · exact hω.comp (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd))
-  · exact hu.comp (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd))
+  · exact hω.comp (continuous_fst.prodMk (continuous_subtypeVal.comp continuous_snd))
+  · exact hu.comp (continuous_fst.prodMk (continuous_subtypeVal.comp continuous_snd))
   · intro t _
     by_cases ht : t ≤ T
     · simpa only [Iteration.joinFields, Iteration.joinTimeSlabs, ite_eq_left ht] using

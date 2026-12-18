@@ -227,6 +227,7 @@ theorem angular_tame_even (M : ℤ) {ap : ℕ} (hap : 1 ≤ ap) {v0 : Space} (hv
   have hn : ‖v‖ ≠ 0 := norm_ne_zero_iff.2 hv
   simp only [angPart, Bool.false_eq_true, ite_false, mul_one, one_sub_height hv, phaseRing, pointAngle_eq]
   push_cast
+  simp only [div_pow, ← pow_mul]
   field_simp
   ring
 
@@ -259,6 +260,7 @@ theorem angular_tame_odd (M : ℤ) {ap : ℕ} (hap : 1 ≤ ap) {v0 : Space} (hv0
   have hn : ‖v‖ ≠ 0 := norm_ne_zero_iff.2 hv
   simp only [angPart, one_sub_height hv, polarSine_eq hv, pointAngle_eq, phaseRing_mul_plane]
   push_cast
+  simp only [div_pow, ← pow_mul]
   field_simp
   ring
 

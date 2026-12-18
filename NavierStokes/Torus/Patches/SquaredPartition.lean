@@ -392,7 +392,7 @@ theorem dyadicMask_sum_sq {q : ℝ} (hq : 0 < q) : (∑ᶠ n : ℤ, dyadicMask n
 theorem dyadicMask_locallyFinite :
     LocallyFinite fun n : ℤ ↦ support (fun q : Ioi (0 : ℝ) ↦ dyadicMask n q) := by
   have hc : Continuous (fun q : Ioi (0 : ℝ) ↦ logCoordinate q) :=
-    ((continuous_subtype_val.log (fun q ↦ q.property.ne')).neg).div_const (Real.log 2)
+    ((continuous_subtypeVal.log (fun q ↦ q.property.ne')).neg).div_const (Real.log 2)
   have hl : LocallyFinite fun n ↦ support (lineMask n) :=
     lineMask_locallyFinite.subset fun _ ↦ subset_closure
   have h := hl.preimage_continuous hc

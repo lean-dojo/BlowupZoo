@@ -9,6 +9,7 @@ module
 
 import Mathlib.Analysis.Calculus.Deriv.Prod
 import Mathlib.Analysis.Calculus.FDeriv.Extend
+import Mathlib.Analysis.Calculus.TangentCone.Prod
 public import NavierStokes.Analysis.Calculus.EvenSmoothDescent
 import NavierStokes.Analysis.Parametric.Rephase
 public import Core.Geometry.EuclideanNotation

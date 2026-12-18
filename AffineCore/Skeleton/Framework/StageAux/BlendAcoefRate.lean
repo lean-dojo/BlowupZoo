@@ -670,6 +670,127 @@ private theorem abs_SigmaIdx_prev_sub_top_sharp_le {P : DesignParams} (hP : P.Ad
               (by positivity) (by positivity)
       _ = Wp * V ^ 2 := by ring
 
+/-- In the assumed blend bands, the strain sum on the newest layer is at most `SigCapSharpB`. -/
+private theorem acoef_logRate_blend_sharp_sigTop {P : DesignParams} (hP : P.Admissible)
+    {W : StageWindows} {N1 : ℝ} {k : ℕ → ℕ} (cG : BoxesGrowth.GrowthBoxConsts)
+    (cB : BlendBoxConsts) (j : ℕ) (hj : 1 ≤ j)
+    (hσ : ∀ kk : Fin (j + 1), kk.val + 1 ≤ j → 0 < sigAt (protocolData W.CS P N1 k) kk)
+    (hlo : 0 ≤ cB.carried.vthOldLoA)
+    (hsc : ∀ l : ℕ, l ≤ j → 0 ≤ tiltScaleAt (protocolData W.CS P N1 k) l)
+    {y : StageState (j + 1)} (t : ℝ)
+    (hAt : (blendBoxes cB (protocolData W.CS P N1 k) j).InAssumed y)
+    (hcht : ∀ kk : Fin (j + 1), 0 < Readings.zeta
+      (setupAt (protocolData W.CS P N1 k) j).P y kk 1)
+    {Wp : ℝ} (hWpt : |y.Omega (prevIdx j)| ≤ Wp)
+    (hθV : |OldStrainState.thetaIdx (setupAt (protocolData W.CS P N1 k) j).P y (prevIdx j)
+      (Fin.last j)| ≤
+      BlendCaps.vthTopCap cG cB (protocolData W.CS P N1 k) j) :
+    |Readings.SigmaIdx (protocolData W.CS P N1 k).pr.eta
+      (setupAt (protocolData W.CS P N1 k) j).P t y (Fin.last j)| ≤
+      SigCapSharpB cG cB (protocolData W.CS P N1 k) j Wp := by
+  set pd := protocolData W.CS P N1 k
+  set Pl := (setupAt pd j).P
+  set V := BlendCaps.vthTopCap cG cB pd j
+  have hV0 : 0 ≤ V := (abs_nonneg _).trans hθV
+  have hzp := hcht (prevIdx j)
+  have hi2 := hcht (Fin.last j)
+  unfold SigCapSharpB Readings.SigmaIdx
+  rw [sum_lt_last_eq hj]
+  refine (abs_add_le _ _).trans (add_le_add ?_ ?_)
+  · exact abs_sigmaSum_below_sharp_le hP cB j hσ hlo hsc t hAt hWpt hV0 hcht
+        (prevIdx j) (Fin.last j)
+      le_rfl (fun q hq ↦ abs_thetaIdx_old_top_le hlo hsc hAt q hq.le hθV)
+  · have hw1 : |Readings.ramp pd.pr.eta Pl t (prevIdx j)| ≤ 1 := by
+      unfold Readings.ramp
+      obtain ⟨h0, h1⟩ :=
+        RecoverGParentCore.eta_mem_unit hP (Pl.Gam (prevIdx j) * (t - Pl.tin (prevIdx j)))
+      exact abs_le.2 ⟨by change -1 ≤ P.eta _; linarith, h1⟩
+    have h2 : |inner ℝ (Mat2.perp (Readings.ehat Pl y (prevIdx j)))
+        (Readings.ehat Pl y (Fin.last j))| ≤ V :=
+      (OldStrainState.abs_inner_perp_ehat_ehat_le Pl y (prevIdx j)
+        (Fin.last j) hzp hi2).trans hθV
+    have hsq : |inner ℝ (Mat2.perp (Readings.ehat Pl y (prevIdx j)))
+        (Readings.ehat Pl y (Fin.last j))| ^ 2 ≤ V ^ 2 :=
+      pow_le_pow_left₀ (abs_nonneg _) h2 2
+    have hW0 : 0 ≤ Wp := (abs_nonneg _).trans hWpt
+    rw [abs_mul, abs_mul, abs_pow]
+    calc |Readings.ramp pd.pr.eta Pl t (prevIdx j)| * |y.Omega (prevIdx j)| *
+          |inner ℝ (Mat2.perp (Readings.ehat Pl y (prevIdx j)))
+              (Readings.ehat Pl y (Fin.last j))| ^ 2
+        ≤ 1 * Wp * V ^ 2 := mul_le_mul (mul_le_mul hw1 hWpt (abs_nonneg _) zero_le_one) hsq
+              (by positivity) (by positivity)
+      _ = Wp * V ^ 2 := by ring
+
+/-- In the assumed blend bands, the log rate of the newest covector norm is at most
+`RhoCapSharpB`. -/
+private theorem acoef_logRate_blend_sharp_rho {P : DesignParams} (hP : P.Admissible)
+    {W : StageWindows} {N1 : ℝ} {k : ℕ → ℕ} (cG : BoxesGrowth.GrowthBoxConsts)
+    (cB : BlendBoxConsts) (j : ℕ) (hj : 1 ≤ j)
+    (hσ : ∀ kk : Fin (j + 1), kk.val + 1 ≤ j → 0 < sigAt (protocolData W.CS P N1 k) kk)
+    (hlo : 0 ≤ cB.carried.vthOldLoA)
+    (hsc : ∀ l : ℕ, l ≤ j → 0 ≤ tiltScaleAt (protocolData W.CS P N1 k) l)
+    {u : ℝ → StageState (j + 1) → ℝ} {ta c : ℝ} {x : ℝ → StageState (j + 1)}
+    (hx : ODE.SolvesOn (StageField.fieldWith (protocolData W.CS P N1 k).pr.eta
+      (setupAt (protocolData W.CS P N1 k) j).P u)
+      ((setupAt (protocolData W.CS P N1 k) j).U (protocolData W.CS P N1 k).th) ta c x)
+    {t : ℝ} (ht : t ∈ Ioo ta c)
+    (hAt : (blendBoxes cB (protocolData W.CS P N1 k) j).InAssumed (x t))
+    (hcht : ∀ kk : Fin (j + 1), 0 < Readings.zeta
+      (setupAt (protocolData W.CS P N1 k) j).P (x t) kk 1)
+    (hζt : Readings.zeta (setupAt (protocolData W.CS P N1 k) j).P (x t) (Fin.last j) ≠ 0)
+    {Wp : ℝ} (hWpt : |(x t).Omega (prevIdx j)| ≤ Wp)
+    (hθV : |OldStrainState.thetaIdx (setupAt (protocolData W.CS P N1 k) j).P (x t) (prevIdx j)
+      (Fin.last j)| ≤
+      BlendCaps.vthTopCap cG cB (protocolData W.CS P N1 k) j) :
+    |(-(inner ℝ (Readings.Dbelow (protocolData W.CS P N1 k).pr.eta
+          (setupAt (protocolData W.CS P N1 k) j).P t (x t) (u t (x t)) ((Fin.last j).val + 1)
+          (Readings.zeta (setupAt (protocolData W.CS P N1 k) j).P (x t) (Fin.last j)))
+        (Readings.zeta (setupAt (protocolData W.CS P N1 k) j).P (x t) (Fin.last j))) /
+        ‖Readings.zeta (setupAt (protocolData W.CS P N1 k) j).P (x t) (Fin.last j)‖) /
+        ‖Readings.zeta (setupAt (protocolData W.CS P N1 k) j).P (x t) (Fin.last j)‖| ≤
+          RhoCapSharpB cG cB (protocolData W.CS P N1 k) j Wp := by
+  set pd := protocolData W.CS P N1 k
+  set Pl := (setupAt pd j).P
+  set V := BlendCaps.vthTopCap cG cB pd j
+  have hV0 : 0 ≤ V := (abs_nonneg _).trans hθV
+  have hzp := hcht (prevIdx j)
+  have hi2 := hcht (Fin.last j)
+  rw [GrowthReadings.norm_logDeriv_eq_rhoSum hx ht (Fin.last j) hζt,
+      abs_neg, sum_lt_last_eq hj]
+  unfold RhoCapSharpB
+  refine (abs_add_le _ _).trans (add_le_add ?_ ?_)
+  · exact abs_rhoSum_below_sharp_le hP cB j hσ hlo hsc t hAt hWpt hV0 hcht
+        (prevIdx j) (Fin.last j)
+      le_rfl (fun q hq ↦ abs_thetaIdx_old_top_le hlo hsc hAt q hq.le hθV)
+  · have hw1 : |Readings.ramp pd.pr.eta Pl t (prevIdx j)| ≤ 1 := by
+      unfold Readings.ramp
+      obtain ⟨h0, h1⟩ :=
+        RecoverGParentCore.eta_mem_unit hP (Pl.Gam (prevIdx j) * (t - Pl.tin (prevIdx j)))
+      exact abs_le.2 ⟨by change -1 ≤ P.eta _; linarith, h1⟩
+    have hk1 := norm_ehat_le_one Pl (x t) (prevIdx j)
+    have hi1 := norm_ehat_le_one Pl (x t) (Fin.last j)
+    have h11 : ‖Readings.ehat Pl (x t) (prevIdx j)‖ * ‖Readings.ehat Pl (x t) (Fin.last j)‖ ≤
+        1 * 1 :=
+      mul_le_mul hk1 hi1 (norm_nonneg _) zero_le_one
+    have h1 : |inner ℝ (Readings.ehat Pl (x t) (prevIdx j))
+        (Readings.ehat Pl (x t) (Fin.last j))| ≤ 1 :=
+      (abs_real_inner_le_norm _ _).trans (by rw [one_mul] at h11; exact h11)
+    have h2 : |inner ℝ (Mat2.perp (Readings.ehat Pl (x t) (prevIdx j)))
+        (Readings.ehat Pl (x t) (Fin.last j))| ≤ V :=
+      (OldStrainState.abs_inner_perp_ehat_ehat_le Pl (x t) (prevIdx j)
+        (Fin.last j) hzp hi2).trans hθV
+    have hW0 : 0 ≤ Wp := (abs_nonneg _).trans hWpt
+    rw [abs_mul, abs_mul, abs_mul]
+    calc |Readings.ramp pd.pr.eta Pl t (prevIdx j)| * |(x t).Omega (prevIdx j)| *
+          (|inner ℝ (Readings.ehat Pl (x t) (prevIdx j)) (Readings.ehat Pl (x t) (Fin.last j))| *
+            |inner ℝ (Mat2.perp (Readings.ehat Pl (x t) (prevIdx j)))
+                (Readings.ehat Pl (x t) (Fin.last j))|)
+        ≤ 1 * Wp * (1 * V) :=
+          mul_le_mul (mul_le_mul hw1 hWpt (abs_nonneg _) zero_le_one)
+                (mul_le_mul h1 h2 (abs_nonneg _) zero_le_one)
+            (mul_nonneg (abs_nonneg _) (abs_nonneg _)) (by positivity)
+      _ = Wp * V := by ring
+
 /-- Along a blend trajectory in the assumed blend bands with `|Ω_prev| ≤ Wp`, `acoef` of the new
 layer has a derivative `a'` with `|a'| ≤ raBlendSharp · acoef` at every interior time. -/
 theorem acoef_logRate_blend_sharp {P : DesignParams} (hP : P.Admissible)
@@ -730,7 +851,6 @@ theorem acoef_logRate_blend_sharp {P : DesignParams} (hP : P.Admissible)
       rw [dite_eq_right (by simp; omega)]
       rfl
     rw [h]; exact hVcap
-  have hzp : 0 < Readings.zeta Pl (x t) (prevIdx j) 1 := hch t htI (prevIdx j)
   have heta : ∀ yy : ℝ, HasDerivAt pd.pr.eta (deriv P.eta yy) yy := fun yy ↦
     ((hP.eta_smooth.differentiable (by simp)) yy).hasDerivAt
   have hA' := fun kk (_ : kk < Fin.last j) ↦ Along.hasDerivAt_Aamp hx ht kk (hζ kk)
@@ -782,7 +902,8 @@ theorem acoef_logRate_blend_sharp {P : DesignParams} (hP : P.Admissible)
       rw [Fin.lt_def] at hk; rw [Fin.le_def]; simp [prevIdx] at hk ⊢; omega
     unfold thetaCapB
     exact abs_thetaIdx_old_top_le hlo hsc hAt kk hkp hθV
-  have hV0 : 0 ≤ V := (abs_nonneg _).trans hθV
+  have hSi := acoef_logRate_blend_sharp_sigTop hP cG cB j hj hσ hlo hsc t hAt (hch t htI) hWpt
+    hθV
   have hGhi := GrowthReadings.abs_calGState_deriv_le' pd.pr.eta Pl t (x t) (Fin.last j)
     (A' := fun kk ↦ Pl.Nlay kk *
       (-(inner ℝ (Readings.Dbelow pd.pr.eta Pl t (x t) (u t (x t)) (kk.val + 1)
@@ -794,33 +915,7 @@ theorem acoef_logRate_blend_sharp {P : DesignParams} (hP : P.Admissible)
     (ω := omegaB P pd j) (α := alphaSharpB cB pd j Wp) (Acap := AcapB cB pd j)
       (Θc := thetaCapB cG cB pd j)
     (Dcap := sigDiffCapB cG cB pd j Wp) (Si := SigCapSharpB cG cB pd j Wp)
-    (by
-      unfold SigCapSharpB Readings.SigmaIdx
-      rw [sum_lt_last_eq hj]
-      refine (abs_add_le _ _).trans (add_le_add ?_ ?_)
-      · exact abs_sigmaSum_below_sharp_le hP cB j hσ hlo hsc t hAt hWpt hV0 (hch t htI)
-            (prevIdx j) (Fin.last j)
-          le_rfl (fun q hq ↦ abs_thetaIdx_old_top_le hlo hsc hAt q hq.le hθV)
-      · have hw1 : |Readings.ramp pd.pr.eta Pl t (prevIdx j)| ≤ 1 := by
-          unfold Readings.ramp
-          obtain ⟨h0, h1⟩ :=
-            RecoverGParentCore.eta_mem_unit hP (Pl.Gam (prevIdx j) * (t - Pl.tin (prevIdx j)))
-          exact abs_le.2 ⟨by change -1 ≤ P.eta _; linarith, h1⟩
-        have h2 : |inner ℝ (Mat2.perp (Readings.ehat Pl (x t) (prevIdx j)))
-            (Readings.ehat Pl (x t) (Fin.last j))| ≤ V :=
-          (OldStrainState.abs_inner_perp_ehat_ehat_le Pl (x t) (prevIdx j)
-            (Fin.last j) hzp hi2).trans hθV
-        have hsq : |inner ℝ (Mat2.perp (Readings.ehat Pl (x t) (prevIdx j)))
-            (Readings.ehat Pl (x t) (Fin.last j))| ^ 2 ≤ V ^ 2 :=
-          pow_le_pow_left₀ (abs_nonneg _) h2 2
-        have hW0 : 0 ≤ Wp := (abs_nonneg _).trans hWpt
-        rw [abs_mul, abs_mul, abs_pow]
-        calc |Readings.ramp pd.pr.eta Pl t (prevIdx j)| * |(x t).Omega (prevIdx j)| *
-              |inner ℝ (Mat2.perp (Readings.ehat Pl (x t) (prevIdx j)))
-                  (Readings.ehat Pl (x t) (Fin.last j))| ^ 2
-            ≤ 1 * Wp * V ^ 2 := mul_le_mul (mul_le_mul hw1 hWpt (abs_nonneg _) zero_le_one) hsq
-                  (by positivity) (by positivity)
-          _ = Wp * V ^ 2 := by ring)
+    hSi
     (fun kk hk ↦ by
       have hkp : kk ≤ prevIdx j := by
         rw [Fin.lt_def] at hk; rw [Fin.le_def]; simp [prevIdx] at hk ⊢; omega
@@ -834,32 +929,7 @@ theorem acoef_logRate_blend_sharp {P : DesignParams} (hP : P.Admissible)
           exact abs_sigmaSum_below_sharp_le hP cB j hσ hlo hsc t hAt hWpt le_rfl
               (hch t htI) kk kk hkp
             (fun q hq ↦ by rw [add_zero]; exact abs_thetaIdx_old_le hlo hsc hAt q kk hq.le hkp)
-        · unfold SigCapSharpB Readings.SigmaIdx
-          rw [sum_lt_last_eq hj]
-          refine (abs_add_le _ _).trans (add_le_add ?_ ?_)
-          · exact abs_sigmaSum_below_sharp_le hP cB j hσ hlo hsc t hAt hWpt hV0 (hch t htI)
-                (prevIdx j) (Fin.last j)
-              le_rfl (fun q hq ↦ abs_thetaIdx_old_top_le hlo hsc hAt q hq.le hθV)
-          · have hw1 : |Readings.ramp pd.pr.eta Pl t (prevIdx j)| ≤ 1 := by
-              unfold Readings.ramp
-              obtain ⟨h0, h1⟩ :=
-                RecoverGParentCore.eta_mem_unit hP (Pl.Gam (prevIdx j) * (t - Pl.tin (prevIdx j)))
-              exact abs_le.2 ⟨by change -1 ≤ P.eta _; linarith, h1⟩
-            have h2 : |inner ℝ (Mat2.perp (Readings.ehat Pl (x t) (prevIdx j)))
-                (Readings.ehat Pl (x t) (Fin.last j))| ≤ V :=
-              (OldStrainState.abs_inner_perp_ehat_ehat_le Pl (x t) (prevIdx j)
-                (Fin.last j) hzp hi2).trans hθV
-            have hsq : |inner ℝ (Mat2.perp (Readings.ehat Pl (x t) (prevIdx j)))
-                (Readings.ehat Pl (x t) (Fin.last j))| ^ 2 ≤ V ^ 2 :=
-              pow_le_pow_left₀ (abs_nonneg _) h2 2
-            have hW0 : 0 ≤ Wp := (abs_nonneg _).trans hWpt
-            rw [abs_mul, abs_mul, abs_pow]
-            calc |Readings.ramp pd.pr.eta Pl t (prevIdx j)| * |(x t).Omega (prevIdx j)| *
-                  |inner ℝ (Mat2.perp (Readings.ehat Pl (x t) (prevIdx j)))
-                      (Readings.ehat Pl (x t) (Fin.last j))| ^ 2
-                ≤ 1 * Wp * V ^ 2 := mul_le_mul (mul_le_mul hw1 hWpt (abs_nonneg _) zero_le_one) hsq
-                      (by positivity) (by positivity)
-              _ = Wp * V ^ 2 := by ring)
+        · exact hSi)
     (fun kk hk ↦ by
       refine le_trans Real.abs_sin_le_abs ?_
       have he : Real.arcsin (Readings.ehat Pl (x t) (Fin.last j) 0) -
@@ -907,45 +977,8 @@ theorem acoef_logRate_blend_sharp {P : DesignParams} (hP : P.Admissible)
       · simp only [hp, ite_true, abs_zero, le_refl]
       · rw [ite_eq_right hp, ite_eq_right hp, abs_mul]
         exact mul_le_mul_of_nonneg_left (hP.eta_deriv_bound _) (abs_nonneg _))
-  have hρ : |(-(inner ℝ (Readings.Dbelow pd.pr.eta Pl t (x t) (u t (x t)) ((Fin.last j).val + 1)
-        (Readings.zeta Pl (x t) (Fin.last j))) (Readings.zeta Pl (x t) (Fin.last j))) /
-        ‖Readings.zeta Pl (x t) (Fin.last j)‖) / ‖Readings.zeta Pl (x t) (Fin.last j)‖| ≤
-          RhoCapSharpB cG cB pd j Wp := by
-    rw [GrowthReadings.norm_logDeriv_eq_rhoSum hx ht (Fin.last j) (hζ _),
-        abs_neg, sum_lt_last_eq hj]
-    unfold RhoCapSharpB
-    refine (abs_add_le _ _).trans (add_le_add ?_ ?_)
-    · exact abs_rhoSum_below_sharp_le hP cB j hσ hlo hsc t hAt hWpt hV0 (hch t htI)
-          (prevIdx j) (Fin.last j)
-        le_rfl (fun q hq ↦ abs_thetaIdx_old_top_le hlo hsc hAt q hq.le hθV)
-    · have hw1 : |Readings.ramp pd.pr.eta Pl t (prevIdx j)| ≤ 1 := by
-        unfold Readings.ramp
-        obtain ⟨h0, h1⟩ :=
-          RecoverGParentCore.eta_mem_unit hP (Pl.Gam (prevIdx j) * (t - Pl.tin (prevIdx j)))
-        exact abs_le.2 ⟨by change -1 ≤ P.eta _; linarith, h1⟩
-      have hk1 := norm_ehat_le_one Pl (x t) (prevIdx j)
-      have hi1 := norm_ehat_le_one Pl (x t) (Fin.last j)
-      have h11 : ‖Readings.ehat Pl (x t) (prevIdx j)‖ * ‖Readings.ehat Pl (x t) (Fin.last j)‖ ≤
-          1 * 1 :=
-        mul_le_mul hk1 hi1 (norm_nonneg _) zero_le_one
-      have h1 : |inner ℝ (Readings.ehat Pl (x t) (prevIdx j))
-          (Readings.ehat Pl (x t) (Fin.last j))| ≤ 1 :=
-        (abs_real_inner_le_norm _ _).trans (by rw [one_mul] at h11; exact h11)
-      have h2 : |inner ℝ (Mat2.perp (Readings.ehat Pl (x t) (prevIdx j)))
-          (Readings.ehat Pl (x t) (Fin.last j))| ≤ V :=
-        (OldStrainState.abs_inner_perp_ehat_ehat_le Pl (x t) (prevIdx j)
-          (Fin.last j) hzp hi2).trans hθV
-      have hW0 : 0 ≤ Wp := (abs_nonneg _).trans hWpt
-      rw [abs_mul, abs_mul, abs_mul]
-      calc |Readings.ramp pd.pr.eta Pl t (prevIdx j)| * |(x t).Omega (prevIdx j)| *
-            (|inner ℝ (Readings.ehat Pl (x t) (prevIdx j)) (Readings.ehat Pl (x t) (Fin.last j))| *
-              |inner ℝ (Mat2.perp (Readings.ehat Pl (x t) (prevIdx j)))
-                  (Readings.ehat Pl (x t) (Fin.last j))|)
-          ≤ 1 * Wp * (1 * V) :=
-            mul_le_mul (mul_le_mul hw1 hWpt (abs_nonneg _) zero_le_one)
-                  (mul_le_mul h1 h2 (abs_nonneg _) zero_le_one)
-              (mul_nonneg (abs_nonneg _) (abs_nonneg _)) (by positivity)
-        _ = Wp * V := by ring
+  have hρ := acoef_logRate_blend_sharp_rho hP cG cB j hj hσ hlo hsc hx ht hAt (hch t htI)
+    (hζ _) hWpt hθV
   have hfin := GrowthReadings.abs_acoef_deriv_le pd.pr.eta Pl t (x t) (Fin.last j) hN (hζ _) hcalG
       hGlo0 hGlo hGhi hρ
   unfold raBlendSharp GhiSharpB

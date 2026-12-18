@@ -1138,7 +1138,7 @@ private theorem exists_sq_ge {ι : Type*} (s : Finset ι) (f : ι → ℝ) {K : 
     refine Finset.sum_congr rfl fun i _ ↦ ?_
     by_cases hi : f i = 0 <;> simp [hi]
   have hne : (s.filter (fun i ↦ f i ≠ 0)).Nonempty := by
-    rw [Finset.nonempty_iff_ne_empty]
+    rw [← Finset.ne_empty_iff_nonempty]
     intro hemp
     rw [hemp, Finset.sum_empty, hsum] at hst
     exact zero_ne_one hst

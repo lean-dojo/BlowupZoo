@@ -121,8 +121,8 @@ theorem rotRapid_apply (R : Space ≃ₗᵢ[ℝ] Space) (f : 𝓢(Space, Coef)) 
 theorem rotL2_toLp (h3 : FieldOpRealized) (R : Space ≃ₗᵢ[ℝ] Space) (f : 𝓢(Space, Coef)) :
     rotL2 R (f.toLp 2) = (rotRapid R f).toLp 2 := by
   apply Lp.ext
-  filter_upwards [rotL2_ae h3 R (f.toLp 2), ae_comp_symm R (f.coeFn_toLp 2 volume),
-    (rotRapid R f).coeFn_toLp 2 volume] with x h1 h2 h4
+  filter_upwards [rotL2_ae h3 R (f.toLp 2), ae_comp_symm R (f.coeFn_toLp (p := 2) two_ne_zero volume),
+    (rotRapid R f).coeFn_toLp (p := 2) two_ne_zero volume] with x h1 h2 h4
   rw [h1, h4, rotRapid_apply]
   rw [h2]
 

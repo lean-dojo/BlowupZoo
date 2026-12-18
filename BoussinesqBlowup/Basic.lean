@@ -213,7 +213,6 @@ theorem pdt_eq_zero_of_forall_mem_Ico (F : ℝ → R2 → ℝ) (T t : ℝ) (ht :
     filter_upwards [hm, self_mem_nhdsWithin] with s hs hs0
     exact h s ⟨hs0, hs⟩
   rw [hev.derivWithin_eq (h t ht), derivWithin_fun_const]
-  rfl
 
 namespace Staircase
 

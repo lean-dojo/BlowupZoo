@@ -416,7 +416,8 @@ open scoped ENNReal Topology
 with this property, and `freeInv P` is defined as a chosen one. -/
 theorem freeInv_spec (h : FreeInvHolds) {P : ℝ} (hP : 0 < P) : FreeInvSpec P (freeInv P) := by
   have hex := (h P hP).1
-  rw [freeInv, dite_eq_left hex]
+  unfold freeInv
+  rw [dite_eq_left hex]
   exact hex.choose_spec
 
 /-- Under `FreeInvHolds`, for every `P > 0` and every `f` in `HH`,

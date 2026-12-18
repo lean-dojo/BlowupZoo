@@ -856,6 +856,170 @@ theorem abs_deriv_neg_coef_le (P : Analysis.Pres) (l : ℕ) (q : Fin 2) (s : ℝ
     exact abs_iteratedPartialDeriv_le_of_cnorm_le h v hv y
   · rw [Analysis.iterPartial_zero v]; simp
 
+/-- The propagator step of `exists_envBoundAt_of_srcBound`: for `s ≤ t`, the norm of `R̂(t, s)`
+times the source bound `Ch (log N) ^ Ch envScale_j(s) λ_m N ^ (-3β)` at `s` is at most
+`|Ch| CR' (log N) ^ |Ch| envScale_j(t) λ_m N ^ (-3β)`. -/
+private theorem envBound_propagator_le {p : LayerParams} {R : RecipeKin κ p.M B} {K : S4Const}
+    (hS : S4Hyp R p K) (hA : AmpBound p R) (hNpos : 0 < p.N) (hlog : 1 ≤ Real.log p.N)
+    (j m : ℕ) (Ch : ℝ) {s t : ℝ} (ht : t ∈ Icc B.tIn B.τ) (hs : s ∈ Icc B.tIn t) :
+    ‖R.Rhat t s‖ * max (Ch * (Real.log p.N ^ Ch * envScale p R j s * lamPow p m *
+        p.N ^ (-(3 * p.β)))) 0 ≤
+      |Ch| * K.CR' * (Real.log p.N ^ |Ch| * envScale p R j t * lamPow p m *
+        p.N ^ (-(3 * p.β))) := by
+  set L := Real.log p.N with hLdef
+  set W : ℝ := L ^ Ch * envScale p R j s * lamPow p m * p.N ^ (-(3 * p.β)) with hWdef
+  have hLpos : 0 < L := by linarith
+  have hs' : s ∈ Icc B.tIn B.τ := ⟨hs.1, hs.2.trans ht.2⟩
+  have hth : 0 < p.thetaSeed := p.thetaSeed_pos
+  have hW0 : 0 ≤ W := by
+    have : 0 < L ^ Ch := Real.rpow_pos_of_pos hLpos _
+    have : 0 < p.N ^ (-(3 * p.β)) := Real.rpow_pos_of_pos hNpos _
+    have : 0 ≤ envScale p R j s :=
+      mul_nonneg (mul_nonneg (hA s hs').1 hth.le) (Real.rpow_nonneg hNpos.le _)
+    have := lamPow_pos p m
+    simp only [hWdef]; positivity
+  have hmax : max (Ch * W) 0 ≤ |Ch| * W :=
+    max_le (mul_le_mul_of_nonneg_right (le_abs_self _) hW0) (mul_nonneg (abs_nonneg _) hW0)
+  have hprop := hS.propagator s hs' t ht hs.2
+  have hLCh : L ^ Ch ≤ L ^ |Ch| := Real.rpow_le_rpow_of_exponent_le hlog (le_abs_self _)
+  have hrest : 0 ≤ p.thetaSeed * p.N ^ (-(2 * p.β * ((j : ℝ) - 1))) * lamPow p m * p.N ^
+      (-(3 * p.β)) := by
+    have := lamPow_pos p m
+    positivity
+  calc ‖R.Rhat t s‖ * max (Ch * W) 0 ≤ ‖R.Rhat t s‖ * (|Ch| * W) :=
+        mul_le_mul_of_nonneg_left hmax (norm_nonneg _)
+    _ = |Ch| * L ^ Ch * ((‖R.Rhat t s‖ * R.growth s) *
+          (p.thetaSeed * p.N ^ (-(2 * p.β * ((j : ℝ) - 1))) *
+            lamPow p m * p.N ^ (-(3 * p.β)))) := by
+        simp only [hWdef, envScale]; ring
+    _ ≤ |Ch| * L ^ |Ch| * ((K.CR' * R.growth t) *
+          (p.thetaSeed * p.N ^ (-(2 * p.β * ((j : ℝ) - 1))) *
+            lamPow p m * p.N ^ (-(3 * p.β)))) := by
+        have h0 : 0 ≤ (‖R.Rhat t s‖ * R.growth s) := mul_nonneg (norm_nonneg _) (hA s hs').1
+        apply mul_le_mul (mul_le_mul_of_nonneg_left hLCh (abs_nonneg _))
+          (mul_le_mul_of_nonneg_right hprop hrest) (mul_nonneg h0 hrest)
+        exact mul_nonneg (abs_nonneg _) (Real.rpow_nonneg hLpos.le _)
+    _ = _ := by simp only [envScale]; ring
+
+/-- The gain of `exists_envBoundAt_of_srcBound`: the length `T_era` of the stage, the propagator
+constant `CR'` and `γ* ^ m` are powers of the gauge `(log N) ^ Cg`, and the factor `N ^ (-3β)` of
+the source bound leaves the factor `N ^ (-2β)` that turns `envScale_j` into `envScale_(j + 1)`. -/
+private theorem envBound_gain_le {p : LayerParams} {R : RecipeKin κ p.M B} {K : S4Const}
+    {Nprev Cg Ch C L Q : ℝ} (hG : GaugeHyp κ p B K Nprev Cg) (m j : ℕ) (t : ℝ)
+    (hCdef : C = 2 ^ (m + 1) * |Ch| + |Ch| + ((m : ℝ) + 2) * |Cg| + 1) (hLdef : L = Real.log p.N)
+    (hQdef : Q = |Ch| * K.CR' * (L ^ |Ch| * envScale p R j t * lamPow p m * p.N ^ (-(3 * p.β))))
+    (hγ1 : 1 ≤ p.gammaStar) (henv : 0 ≤ envScale p R j t) :
+    K.Tera * (2 * (2 * p.gammaStar) ^ m * Q) ≤ C * L ^ C * envScale p R (j + 1) t * lamPow p m := by
+  subst hQdef
+  obtain ⟨hNpos, hlog, _, _⟩ := gauge_basic_bounds p hG
+  rw [← hLdef] at hlog
+  have hLpos : 0 < L := by linarith
+  have hγpos : 0 < p.gammaStar := by linarith
+  have hCR := K.CR'_pos
+  have hT : 0 ≤ K.Tera := K.Tera_pos.le
+  have hlam := lamPow_pos p m
+  have hgauge : p.gauge Cg = L ^ Cg := by rw [hLdef]; rfl
+  have hTg : K.Tera ≤ L ^ Cg := hgauge ▸ hG.Tera
+  have hRg : K.CR' ≤ L ^ Cg := hgauge ▸ hG.CR'
+  have hγg : p.gammaStar ≤ L ^ Cg := hgauge ▸ hG.gammaStar
+  have henv1 : envScale p R (j + 1) t = envScale p R j t * p.N ^ (-(2 * p.β)) := by
+    unfold envScale
+    rw [show (-(2 * p.β * (((j + 1 : ℕ) : ℝ) - 1))) = -(2 * p.β * ((j : ℝ) - 1)) + -(2 * p.β) by
+      push_cast; ring, Real.rpow_add hNpos]
+    ring
+  have hN1 : 1 ≤ p.N := le_trans (by have := Real.add_one_le_exp (1 : ℝ); linarith) hG.N_ge
+  have hNβ : p.N ^ (-(3 * p.β)) ≤ p.N ^ (-(2 * p.β)) :=
+    Real.rpow_le_rpow_of_exponent_le hN1 (by linarith [p.β_pos])
+  have hpow : p.gammaStar ^ m * K.CR' * K.Tera ≤ L ^ (Cg * ((m : ℝ) + 2)) := by
+    calc p.gammaStar ^ m * K.CR' * K.Tera ≤ (L ^ Cg) ^ m * L ^ Cg * L ^ Cg := by
+          apply mul_le_mul (mul_le_mul (pow_le_pow_left₀ hγpos.le hγg m) hRg
+              hCR.le (by positivity))
+            hTg hT (by positivity)
+      _ = L ^ (Cg * ((m : ℝ) + 2)) := by
+          rw [← Real.rpow_natCast (L ^ Cg) m, ← Real.rpow_mul hLpos.le, ← Real.rpow_add hLpos,
+            ← Real.rpow_add hLpos]; ring_nf
+  have hLtot : L ^ |Ch| * L ^ (Cg * ((m : ℝ) + 2)) ≤ L ^ C := by
+    rw [← Real.rpow_add hLpos]
+    apply Real.rpow_le_rpow_of_exponent_le hlog
+    have : Cg * ((m : ℝ) + 2) ≤ ((m : ℝ) + 2) * |Cg| := by
+      nlinarith [le_abs_self Cg, abs_nonneg Cg]
+    have : 0 ≤ 2 ^ (m + 1) * |Ch| := by positivity
+    rw [hCdef]; linarith
+  have hC1 : 2 ^ (m + 1) * |Ch| ≤ C := by
+    have := abs_nonneg Ch; have := abs_nonneg Cg; rw [hCdef]; nlinarith
+  have hC0 : 0 ≤ C := le_trans (by positivity) hC1
+  have hE0 : 0 ≤ envScale p R j t * lamPow p m := mul_nonneg henv hlam.le
+  calc K.Tera * (2 * (2 * p.gammaStar) ^ m *
+        (|Ch| * K.CR' * (L ^ |Ch| * envScale p R j t * lamPow p m * p.N ^ (-(3 * p.β)))))
+      = (2 ^ (m + 1) * |Ch|) * (p.gammaStar ^ m * K.CR' * K.Tera) * L ^ |Ch| *
+          (envScale p R j t * lamPow p m) * p.N ^ (-(3 * p.β)) := by ring
+    _ ≤ C * L ^ (Cg * ((m : ℝ) + 2)) * L ^ |Ch| * (envScale p R j t * lamPow p m) * p.N ^
+        (-(2 * p.β)) := by
+        have : 0 ≤ L ^ |Ch| := Real.rpow_nonneg hLpos.le _
+        have : 0 ≤ L ^ (Cg * ((m : ℝ) + 2)) := Real.rpow_nonneg hLpos.le _
+        have : 0 ≤ p.gammaStar ^ m * K.CR' * K.Tera := by positivity
+        have : 0 ≤ p.N ^ (-(3 * p.β)) := Real.rpow_nonneg hNpos.le _
+        gcongr
+    _ = C * (L ^ |Ch| * L ^ (Cg * ((m : ℝ) + 2))) *
+        (envScale p R j t * lamPow p m * p.N ^ (-(2 * p.β))) := by
+        linarith
+    _ ≤ C * L ^ C * (envScale p R j t * lamPow p m * p.N ^ (-(2 * p.β))) := by
+        apply mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hLtot hC0)
+        have : 0 ≤ p.N ^ (-(2 * p.β)) := Real.rpow_nonneg hNpos.le _
+        positivity
+    _ = C * L ^ C * envScale p R (j + 1) t * lamPow p m := by rw [henv1]; ring
+
+/-- The coefficient `a / (ν l)` of the vorticity slot against its bound `max (ν l X) 0`: when
+`|a| ≤ n` and `0 < ν`, the product is at most `n max X 0`. For `l = 0` the left side vanishes. -/
+private theorem abs_div_mul_max_le {a n ν X : ℝ} {l : ℕ} (hν : 0 < ν) (ha : |a| ≤ n) :
+    |a / (ν * l)| * max (ν * l * X) 0 ≤ n * max X 0 := by
+  have hM0 : 0 ≤ max X 0 := le_max_right _ _
+  rcases Nat.eq_zero_or_pos l with hl0 | hlpos
+  · subst hl0
+    simp only [Nat.cast_zero, mul_zero, div_zero, abs_zero, zero_mul]
+    exact mul_nonneg ((abs_nonneg a).trans ha) hM0
+  · have hνl : 0 < ν * l := mul_pos hν (by exact_mod_cast hlpos)
+    have hmaxeq : max (ν * l * X) 0 = ν * l * max X 0 := by
+      rw [mul_max_of_nonneg _ _ hνl.le, mul_zero]
+    rw [hmaxeq, abs_div, abs_of_pos hνl]
+    calc |a| / (ν * l) * (ν * l * max X 0) = |a| * max X 0 := by field_simp
+      _ ≤ n * max X 0 := mul_le_mul_of_nonneg_right ha hM0
+
+/-- Pulling a point back with the propagator: `‖x‖ ≤ ‖Φ(t, s)‖ ‖Φ(s, t) x‖` for `s` and `t` in the
+stage, since `Φ(t, s)` inverts `Φ(s, t)`. -/
+private theorem norm_le_opNorm_mul_norm_Phi (R : RecipeKin κ M B) (hwf : B.WellFormed) {s t : ℝ}
+    (hs : s ∈ Icc B.tIn B.τ) (ht : t ∈ Icc B.tIn B.τ) (x : R2) :
+    ‖x‖ ≤ ‖R.Phi t s‖ * ‖R.Phi s t x‖ := by
+  have hinv : R.Phi t s (R.Phi s t x) = x := by
+    have h := linPropagator_inv (fun t ↦ B.D t) B.tIn B.τ (continuousOn_D _ hwf) R.Phi R.flow s hs
+      t ht
+    simpa using DFunLike.congr_fun h x
+  calc ‖x‖ = ‖R.Phi t s (R.Phi s t x)‖ := by rw [hinv]
+    _ ≤ ‖R.Phi t s‖ * ‖R.Phi s t x‖ := ContinuousLinearMap.le_opNorm _ _
+
+/-- The `C^m` norm of a time integral `x ↦ ∫ s in a..t, F s x` is at most `b T` when the slices
+`F s` are smooth with support in a fixed ball, their derivatives up to order `m` are at most `b`,
+and `|t - a| ≤ T`. -/
+private theorem cnorm_intervalIntegral_le_of_abs_le {a t b T r : ℝ} {m : ℕ} {F : ℝ → R2 → ℝ}
+    (hat : a ≤ t)
+    (hF : (∀ s ∈ Icc a t, ContDiff ℝ (⊤ : ℕ∞) (F s)) ∧ ∀ w : List (Fin 2),
+      ContinuousOn (fun qz : ℝ × R2 ↦ iteratedPartialDeriv w (F qz.1) qz.2) (Icc a t ×ˢ univ))
+    (hsupp : ∀ s ∈ Icc a t, tsupport (F s) ⊆ Metric.closedBall (0 : R2) r)
+    (hb : ∀ s ∈ Icc a t, ∀ w : List (Fin 2), w.length ≤ m → ∀ x,
+      |iteratedPartialDeriv w (F s) x| ≤ b)
+    (hb0 : 0 ≤ b) (hT : |t - a| ≤ T) :
+    Analysis.cnorm m (fun x ↦ ∫ s in a..t, F s x) ≤ ENNReal.ofReal (b * T) := by
+  have hbd := Analysis.Reg_auxD_bound_of_supp hF hsupp
+  refine Analysis.cnorm_le_of_forall_le fun w hw x ↦ ?_
+  rw [Analysis.Reg_auxD_int_iter a t hF hbd ⟨hat, le_rfl⟩ w]
+  have hptw : ∀ s ∈ Set.uIoc a t, ‖iteratedPartialDeriv w (F s) x‖ ≤ b := by
+    intro s hs
+    rw [Set.uIoc_of_le hat] at hs
+    rw [Real.norm_eq_abs]; exact hb s ⟨hs.1.le, hs.2⟩ w hw x
+  have hI := intervalIntegral.norm_integral_le_of_norm_le_const hptw
+  rw [Real.norm_eq_abs] at hI
+  exact hI.trans (mul_le_mul_of_nonneg_left hT hb0)
+
 /-- Source bounds give envelope bounds. Above a threshold, if the error passed on by piece `j`
 satisfies `SrcBoundAt` with constant `Ch` at all times, the next piece `j + 1`, its Duhamel
 integral, satisfies `EnvBoundAt` with some constant `C`. The gain `N ^ (-3β)` pays for the
@@ -878,19 +1042,9 @@ private theorem exists_envBoundAt_of_srcBound (Pr : Profiles) (β Cg : ℝ) :
   set L := Real.log p.N with hLdef
   have hLpos : 0 < L := by linarith
   have htIn : B.tIn ∈ Icc B.tIn B.τ := left_mem_Icc.2 hwf.tIn_lt.le
-  have hZ : ∀ i, (∀ (l : ℕ) (sl : Fin 2),
-      ((∀ tt ∈ Icc B.tIn B.τ, ContDiff ℝ (⊤ : ℕ∞) ((((pieceFam Pr p R Nprev j i).th).g l sl) tt)) ∧
-        ∀ w : List (Fin 2), ContinuousOn (fun qz : ℝ × R2 ↦
-          iteratedPartialDeriv w ((((pieceFam Pr p R Nprev j i).th).g l sl) qz.1) qz.2)
-        (Icc B.tIn B.τ ×ˢ univ))) ∧
-      (∀ (l : ℕ) (sl : Fin 2),
-        ((∀ tt ∈ Icc B.tIn B.τ, ContDiff ℝ (⊤ : ℕ∞)
-          ((((pieceFam Pr p R Nprev j i).om).g l sl) tt)) ∧ ∀ w : List (Fin 2),
-      ContinuousOn (fun qz : ℝ × R2 ↦
-        iteratedPartialDeriv w ((((pieceFam Pr p R Nprev j i).om).g l sl) qz.1) qz.2)
-      (Icc B.tIn B.τ ×ˢ univ))) :=
-    fun i ↦ ⟨fun l sl ↦ (hFam j i l sl).1, fun l sl ↦ (hFam j i l sl).2⟩
-  obtain ⟨hFtTh, hFtOm⟩ := piece_smooth_auxFt R p.N hN0 hwf hr hpos hξ hZ (hFs j) j
+  obtain ⟨hFtTh, hFtOm⟩ := piece_smooth_auxFt R p.N hN0 hwf hr hpos hξ
+    (Z := pieceFam Pr p R Nprev j)
+    (fun i ↦ ⟨fun l sl ↦ (hFam j i l sl).1, fun l sl ↦ (hFam j i l sl).2⟩) (hFs j) j
   obtain ⟨H, hHdef⟩ : ∃ H : Pres2, H = Pres2.neg (Ftilde Pr p R Nprev j) := ⟨_, rfl⟩
   have hHth : ∀ (l : ℕ) (sl : Fin 2), (∀ tt ∈ Icc B.tIn B.τ, ContDiff ℝ (⊤ : ℕ∞) (H.th.g l sl tt)) ∧
       ∀ w : List (Fin 2), ContinuousOn (fun qz : ℝ × R2 ↦
@@ -919,10 +1073,6 @@ private theorem exists_envBoundAt_of_srcBound (Pr : Profiles) (β Cg : ℝ) :
     unfold envScale
     exact mul_nonneg (mul_nonneg (hA s hs).1 hth.le) (Real.rpow_nonneg hNpos.le _)
   set W : ℝ → ℝ := fun s ↦ L ^ Ch * envScale p R j s * lamPow p m * p.N ^ (-(3 * p.β)) with hWdef
-  have hW0 : ∀ s ∈ Icc B.tIn B.τ, 0 ≤ W s := fun s hs ↦ by
-    have : 0 < L ^ Ch := Real.rpow_pos_of_pos hLpos _
-    have : 0 < p.N ^ (-(3 * p.β)) := Real.rpow_pos_of_pos hNpos _
-    have := henv j s hs; simp only [hWdef]; positivity
   set Q : ℝ := |Ch| * K.CR' *
       (L ^ |Ch| * envScale p R j t * lamPow p m * p.N ^ (-(3 * p.β))) with hQdef
   have hCR := K.CR'_pos
@@ -930,31 +1080,8 @@ private theorem exists_envBoundAt_of_srcBound (Pr : Profiles) (β Cg : ℝ) :
     have : 0 < L ^ |Ch| := Real.rpow_pos_of_pos hLpos _
     have : 0 < p.N ^ (-(3 * p.β)) := Real.rpow_pos_of_pos hNpos _
     have := henv j t ht; simp only [hQdef]; positivity
-  have hkey : ∀ s ∈ Icc B.tIn t, ‖R.Rhat t s‖ * max (Ch * W s) 0 ≤ Q := by
-    intro s hs
-    have hs' : s ∈ Icc B.tIn B.τ := ⟨hs.1, hs.2.trans ht.2⟩
-    have hmax : max (Ch * W s) 0 ≤ |Ch| * W s := by
-      refine max_le ?_ (mul_nonneg (abs_nonneg _) (hW0 s hs'))
-      exact mul_le_mul_of_nonneg_right (le_abs_self _) (hW0 s hs')
-    have hprop := hS.propagator s hs' t ht hs.2
-    have hLCh : L ^ Ch ≤ L ^ |Ch| := Real.rpow_le_rpow_of_exponent_le hlog (le_abs_self _)
-    have hrest : 0 ≤ p.thetaSeed * p.N ^ (-(2 * p.β * ((j : ℝ) - 1))) * lamPow p m * p.N ^
-        (-(3 * p.β)) := by
-      positivity
-    calc ‖R.Rhat t s‖ * max (Ch * W s) 0 ≤ ‖R.Rhat t s‖ * (|Ch| * W s) :=
-          mul_le_mul_of_nonneg_left hmax (norm_nonneg _)
-      _ = |Ch| * L ^ Ch * ((‖R.Rhat t s‖ * R.growth s) *
-            (p.thetaSeed * p.N ^ (-(2 * p.β * ((j : ℝ) - 1))) *
-              lamPow p m * p.N ^ (-(3 * p.β)))) := by
-          simp only [hWdef, envScale]; ring
-      _ ≤ |Ch| * L ^ |Ch| * ((K.CR' * R.growth t) *
-            (p.thetaSeed * p.N ^ (-(2 * p.β * ((j : ℝ) - 1))) *
-              lamPow p m * p.N ^ (-(3 * p.β)))) := by
-          have h0 : 0 ≤ (‖R.Rhat t s‖ * R.growth s) := mul_nonneg (norm_nonneg _) (hA s hs').1
-          apply mul_le_mul (mul_le_mul_of_nonneg_left hLCh (abs_nonneg _))
-            (mul_le_mul_of_nonneg_right hprop hrest) (mul_nonneg h0 hrest)
-          exact mul_nonneg (abs_nonneg _) (Real.rpow_nonneg hLpos.le _)
-      _ = Q := by simp only [hQdef, envScale]; ring
+  have hkey : ∀ s ∈ Icc B.tIn t, ‖R.Rhat t s‖ * max (Ch * W s) 0 ≤ Q :=
+    fun s hs ↦ envBound_propagator_le hS hA hNpos hlog j m Ch ht hs
   have hbθ : ∀ s ∈ Icc B.tIn B.τ, ∀ v : List (Fin 2), v.length ≤ m → ∀ y,
       |iteratedPartialDeriv v (H.th.coef l q s) y| ≤ max (Ch * W s) 0 := by
     intro s hs v hv y
@@ -975,12 +1102,6 @@ private theorem exists_envBoundAt_of_srcBound (Pr : Profiles) (β Cg : ℝ) :
     fun s hs ↦ (Analysis.Reg_auxD_P_coef hHth l q).1 s hs
   have hcω : ∀ s ∈ Icc B.tIn B.τ, ContDiff ℝ (⊤ : ℕ∞) (H.om.coef l q s) :=
     fun s hs ↦ (Analysis.Reg_auxD_P_coef hHom l q).1 s hs
-  have hcomp : ∀ (T : R2 →L[ℝ] R2) (i j : Fin 2), |T (e i) j| ≤ ‖T‖ := by
-    intro T i j
-    calc |T (e i) j| = ‖T (e i) j‖ := (Real.norm_eq_abs _).symm
-      _ ≤ ‖T (e i)‖ := PiLp.norm_apply_le _ _
-      _ ≤ ‖T‖ * ‖e i‖ := T.le_opNorm _
-      _ = ‖T‖ := by simp [e]
   have hint : ∀ (i : Fin 2), ∀ s ∈ Icc B.tIn t, ∀ w : List (Fin 2), w.length ≤ m → ∀ x,
       |iteratedPartialDeriv w (fun x ↦ (R.Rhat t s (e 0)) i * H.th.coef l q s (R.Phi s t x) +
         ((R.Rhat t s (e 1)) i / (B.nu κ p.N * l)) * H.om.coef l q s (R.Phi s t x)) x| ≤
@@ -989,25 +1110,13 @@ private theorem exists_envBoundAt_of_srcBound (Pr : Profiles) (β Cg : ℝ) :
     have hs' : s ∈ Icc B.tIn B.τ := ⟨hs.1, hs.2.trans ht.2⟩
     have hM0 : 0 ≤ max (Ch * W s) 0 := le_max_right _ _
     have hMω0 : 0 ≤ max (B.nu κ p.N * l * (Ch * W s)) 0 := le_max_right _ _
-    have hc1 : |(R.Rhat t s (e 1)) i / (B.nu κ p.N * l)| * max (B.nu κ p.N * l * (Ch * W s)) 0 ≤
-        ‖R.Rhat t s‖ * max (Ch * W s) 0 := by
-      rcases Nat.eq_zero_or_pos l with hl0 | hlpos
-      · subst hl0
-        simp only [Nat.cast_zero, mul_zero, div_zero, abs_zero, zero_mul]
-        positivity
-      · have hνl : 0 < B.nu κ p.N * l := mul_pos hνpos (by exact_mod_cast hlpos)
-        have hmaxeq : max (B.nu κ p.N * l * (Ch * W s)) 0 =
-            (B.nu κ p.N * l) * max (Ch * W s) 0 := by
-          rw [mul_max_of_nonneg _ _ hνl.le, mul_zero]
-        rw [hmaxeq, abs_div, abs_of_pos hνl]
-        calc |(R.Rhat t s (e 1)) i| / (B.nu κ p.N * l) * ((B.nu κ p.N * l) * max (Ch * W s) 0)
-            = |(R.Rhat t s (e 1)) i| * max (Ch * W s) 0 := by field_simp
-          _ ≤ ‖R.Rhat t s‖ * max (Ch * W s) 0 := mul_le_mul_of_nonneg_right (hcomp _ 1 i) hM0
+    have hc1 := abs_div_mul_max_le (X := Ch * W s) (l := l) hνpos
+      (abs_apply_e_le_opNorm (R.Rhat t s) i 1)
     have hcore := abs_deriv_evolved_coef_le (R.Phi s t) p.gammaStar (hS.deform t ht s hs') hγ1
       (H.th.coef l q s) (H.om.coef l q s) (hcθ s hs') (hcω s hs') m _ _ hM0 hMω0
         (hbθ s hs') (hbω s hs')
       ((R.Rhat t s (e 0)) i) ((R.Rhat t s (e 1)) i / (B.nu κ p.N * l)) ‖R.Rhat t s‖ (norm_nonneg _)
-      (hcomp _ 0 i) hc1 w hw x
+      (abs_apply_e_le_opNorm _ i 0) hc1 w hw x
     refine hcore.trans ?_
     have := hkey s hs
     calc 2 * ‖R.Rhat t s‖ * (2 * p.gammaStar) ^ m * max (Ch * W s) 0
@@ -1016,46 +1125,30 @@ private theorem exists_envBoundAt_of_srcBound (Pr : Profiles) (β Cg : ℝ) :
   obtain ⟨hsupp1, hsupp2⟩ := layer_tsupport_subset_seedSupp Pr p R K Nprev hS
     |> fun h ↦ (⟨fun s hs ↦ (h s hs).1, fun s hs ↦ (h s hs).2⟩ :
       (∀ s ∈ Icc B.tIn B.τ, _) ∧ (∀ s ∈ Icc B.tIn B.τ, _))
-  have hDc := continuousOn_D _ hwf
   have hvan0 : ∀ s ∈ Icc B.tIn B.τ, ∀ y : R2, p.gammaStar * p.ell < ‖y‖ →
       H.th.coef l q s y = 0 ∧ H.om.coef l q s y = 0 := by
     intro s hs y hy
     have hyb : y ∉ Metric.ball (0 : R2) (p.gammaStar * p.ell) := by
       rw [Metric.mem_ball, dist_zero_right]; linarith
-    have hθ0 : (Ftilde Pr p R Nprev j).th.g l q s y = 0 :=
+    have hθ0 : ∀ (l' : ℕ) (q' : Fin 2), ∀ y ∉ Metric.ball (0 : R2) (p.gammaStar * p.ell),
+        (Ftilde Pr p R Nprev j).th.g l' q' s y = 0 := fun l' q' y hy ↦
       image_eq_zero_of_notMem_tsupport fun hm ↦
-        hyb (hsupp2 s hs (((hsupp1 s hs) j hj l q).2.2.1 hm))
-    have hω0 : (Ftilde Pr p R Nprev j).om.g l q s y = 0 :=
+        hy (hsupp2 s hs (((hsupp1 s hs) j hj l' q').2.2.1 hm))
+    have hω0 : ∀ (l' : ℕ) (q' : Fin 2), ∀ y ∉ Metric.ball (0 : R2) (p.gammaStar * p.ell),
+        (Ftilde Pr p R Nprev j).om.g l' q' s y = 0 := fun l' q' y hy ↦
       image_eq_zero_of_notMem_tsupport fun hm ↦
-        hyb (hsupp2 s hs (((hsupp1 s hs) j hj l q).2.2.2 hm))
+        hy (hsupp2 s hs (((hsupp1 s hs) j hj l' q').2.2.2 hm))
     rw [hHdef]
-    constructor
-    · rcases Analysis.coef_eq_g_or_eq_zero (Analysis.Pres.neg (Ftilde Pr p R Nprev j).th) l
-          q s with hc | hc
-      · change (Analysis.Pres.neg (Ftilde Pr p R Nprev j).th).coef l q s y = 0
-        rw [hc]; simp [Analysis.Pres.neg, hθ0]
-      · change (Analysis.Pres.neg (Ftilde Pr p R Nprev j).th).coef l q s y = 0
-        rw [hc]
-    · rcases Analysis.coef_eq_g_or_eq_zero (Analysis.Pres.neg (Ftilde Pr p R Nprev j).om) l
-          q s with hc | hc
-      · change (Analysis.Pres.neg (Ftilde Pr p R Nprev j).om).coef l q s y = 0
-        rw [hc]; simp [Analysis.Pres.neg, hω0]
-      · change (Analysis.Pres.neg (Ftilde Pr p R Nprev j).om).coef l q s y = 0
-        rw [hc]
+    exact ⟨pres_coef_eq_zero_off (pres_neg_eq_zero_off hθ0) l q y hyb,
+      pres_coef_eq_zero_off (pres_neg_eq_zero_off hω0) l q y hyb⟩
   have hvan : ∀ s ∈ Icc B.tIn B.τ, ∀ x : R2, p.gammaStar * (p.gammaStar * p.ell) < ‖x‖ →
       (solOp R p.N s H).th.g l q t x = 0 ∧ (solOp R p.N s H).om.g l q t x = 0 := by
     intro s hs x hx
-    have hinv : R.Phi t s (R.Phi s t x) = x := by
-      have h := linPropagator_inv (fun t ↦ B.D t) B.tIn B.τ hDc R.Phi R.flow s hs t ht
-      simpa using DFunLike.congr_fun h x
     have hy : p.gammaStar * p.ell < ‖R.Phi s t x‖ := by
       by_contra hle
       push Not at hle
-      have : ‖x‖ ≤ p.gammaStar * (p.gammaStar * p.ell) := by
-        calc ‖x‖ = ‖R.Phi t s (R.Phi s t x)‖ := by rw [hinv]
-          _ ≤ ‖R.Phi t s‖ * ‖R.Phi s t x‖ := ContinuousLinearMap.le_opNorm _ _
-          _ ≤ p.gammaStar * (p.gammaStar * p.ell) :=
-              mul_le_mul (hS.deform s hs t ht) hle (norm_nonneg _) hγpos.le
+      have := (norm_le_opNorm_mul_norm_Phi R hwf hs ht x).trans
+        (mul_le_mul (hS.deform s hs t ht) hle (norm_nonneg _) hγpos.le)
       linarith
     obtain ⟨h0, h1⟩ := hvan0 s hs _ hy
     obtain ⟨eθ, eω⟩ := exists_envBoundAt_of_srcBound_auxK R p.N H l q s t x
@@ -1066,56 +1159,8 @@ private theorem exists_envBoundAt_of_srcBound (Pr : Profiles) (β Cg : ℝ) :
     rw [abs_of_nonneg (by linarith [ht.1])]; linarith [ht.2, hS.eraLength]
   have hBnd0 : 0 ≤ 2 * (2 * p.gammaStar) ^ m * Q := by positivity
   have hgain : K.Tera * (2 * (2 * p.gammaStar) ^ m * Q) ≤
-      C * L ^ C * envScale p R (j + 1) t * lamPow p m := by
-    have hgauge : p.gauge Cg = L ^ Cg := rfl
-    have hTg : K.Tera ≤ L ^ Cg := hgauge ▸ hG.Tera
-    have hRg : K.CR' ≤ L ^ Cg := hgauge ▸ hG.CR'
-    have hγg : p.gammaStar ≤ L ^ Cg := hgauge ▸ hG.gammaStar
-    have henv1 : envScale p R (j + 1) t = envScale p R j t * p.N ^ (-(2 * p.β)) := by
-      unfold envScale
-      rw [show (-(2 * p.β * (((j + 1 : ℕ) : ℝ) - 1))) = -(2 * p.β * ((j : ℝ) - 1)) + -(2 * p.β) by
-        push_cast; ring, Real.rpow_add hNpos]
-      ring
-    have hN1 : 1 ≤ p.N := le_trans (by have := Real.add_one_le_exp (1 : ℝ); linarith) hG.N_ge
-    have hNβ : p.N ^ (-(3 * p.β)) ≤ p.N ^ (-(2 * p.β)) :=
-      Real.rpow_le_rpow_of_exponent_le hN1 (by linarith [p.β_pos])
-    have hpow : p.gammaStar ^ m * K.CR' * K.Tera ≤ L ^ (Cg * ((m : ℝ) + 2)) := by
-      calc p.gammaStar ^ m * K.CR' * K.Tera ≤ (L ^ Cg) ^ m * L ^ Cg * L ^ Cg := by
-            apply mul_le_mul (mul_le_mul (pow_le_pow_left₀ hγpos.le hγg m) hRg
-                hCR.le (by positivity))
-              hTg hT (by positivity)
-        _ = L ^ (Cg * ((m : ℝ) + 2)) := by
-            rw [← Real.rpow_natCast (L ^ Cg) m, ← Real.rpow_mul hLpos.le, ← Real.rpow_add hLpos,
-              ← Real.rpow_add hLpos]; ring_nf
-    have hLtot : L ^ |Ch| * L ^ (Cg * ((m : ℝ) + 2)) ≤ L ^ C := by
-      rw [← Real.rpow_add hLpos]
-      apply Real.rpow_le_rpow_of_exponent_le hlog
-      have : Cg * ((m : ℝ) + 2) ≤ ((m : ℝ) + 2) * |Cg| := by
-        nlinarith [le_abs_self Cg, abs_nonneg Cg]
-      have : 0 ≤ 2 ^ (m + 1) * |Ch| := by positivity
-      rw [hCdef]; linarith
-    have hC1 : 2 ^ (m + 1) * |Ch| ≤ C := by
-      have := abs_nonneg Ch; have := abs_nonneg Cg; rw [hCdef]; nlinarith
-    have hC0 : 0 ≤ C := le_trans (by positivity) hC1
-    have hE0 : 0 ≤ envScale p R j t * lamPow p m := mul_nonneg (henv j t ht) hlam.le
-    calc K.Tera * (2 * (2 * p.gammaStar) ^ m * Q)
-        = (2 ^ (m + 1) * |Ch|) * (p.gammaStar ^ m * K.CR' * K.Tera) * L ^ |Ch| *
-            (envScale p R j t * lamPow p m) * p.N ^ (-(3 * p.β)) := by ring
-      _ ≤ C * L ^ (Cg * ((m : ℝ) + 2)) * L ^ |Ch| * (envScale p R j t * lamPow p m) * p.N ^
-          (-(2 * p.β)) := by
-          have : 0 ≤ L ^ |Ch| := Real.rpow_nonneg hLpos.le _
-          have : 0 ≤ L ^ (Cg * ((m : ℝ) + 2)) := Real.rpow_nonneg hLpos.le _
-          have : 0 ≤ p.gammaStar ^ m * K.CR' * K.Tera := by positivity
-          have : 0 ≤ p.N ^ (-(3 * p.β)) := Real.rpow_nonneg hNpos.le _
-          gcongr
-      _ = C * (L ^ |Ch| * L ^ (Cg * ((m : ℝ) + 2))) *
-          (envScale p R j t * lamPow p m * p.N ^ (-(2 * p.β))) := by
-          linarith
-      _ ≤ C * L ^ C * (envScale p R j t * lamPow p m * p.N ^ (-(2 * p.β))) := by
-          apply mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hLtot hC0)
-          have : 0 ≤ p.N ^ (-(2 * p.β)) := Real.rpow_nonneg hNpos.le _
-          positivity
-      _ = C * L ^ C * envScale p R (j + 1) t * lamPow p m := by rw [henv1]; ring
+      C * L ^ C * envScale p R (j + 1) t * lamPow p m :=
+    envBound_gain_le hG m j t hCdef hLdef hQdef hγ1 (henv j t ht)
   have hslot : ∀ (i : Fin 2) (pref : ℝ), 0 ≤ pref →
       (∀ s x, (if i = 0 then (solOp R p.N s H).th.g l q t x else (solOp R p.N s H).om.g l q t x) =
         pref * ((R.Rhat t s (e 0)) i * H.th.coef l q s (R.Phi s t x) +
@@ -1150,18 +1195,9 @@ private theorem exists_envBoundAt_of_srcBound (Pr : Profiles) (β Cg : ℝ) :
       have hs' : s ∈ Icc B.tIn B.τ := ⟨hs.1, hs.2.trans ht.2⟩
       obtain ⟨h0, h1⟩ := hvan s hs' x hx
       by_cases hi : i = 0 <;> simp [hi, h0, h1]
-    have hbd := Analysis.Reg_auxD_bound_of_supp hpk hsuppK
-    have htt : t ∈ Icc B.tIn t := ⟨ht.1, le_rfl⟩
-    refine Analysis.cnorm_le_of_forall_le fun w hw x ↦ ?_
-    rw [Analysis.Reg_auxD_int_iter B.tIn t hpk hbd htt w]
-    have hptw : ∀ s ∈ Set.uIoc B.tIn t, ‖iteratedPartialDeriv w ((fun s x ↦
-        (if i = 0 then (solOp R p.N s H).th.g l q t x else (solOp R p.N s H).om.g l q t x)) s) x‖ ≤
-        pref * (2 * (2 * p.gammaStar) ^ m * Q) := by
-      intro s hs
-      have hs2 : s ∈ Icc B.tIn t := by
-        rw [Set.uIoc_of_le ht.1] at hs; exact ⟨hs.1.le, hs.2⟩
-      rw [Real.norm_eq_abs]
-      have hfun :
+    refine (cnorm_intervalIntegral_le_of_abs_le ht.1 hpk hsuppK (fun s hs w hw x ↦ ?_)
+      (mul_nonneg hpref hBnd0) hTt).trans (ENNReal.ofReal_le_ofReal ?_)
+    · have hfun :
           (fun x ↦
             (if i = 0 then (solOp R p.N s H).th.g l q t x else (solOp R p.N s H).om.g l q t x)) =
           fun x ↦ pref * ((R.Rhat t s (e 0)) i * H.th.coef l q s (R.Phi s t x) +
@@ -1170,15 +1206,10 @@ private theorem exists_envBoundAt_of_srcBound (Pr : Profiles) (β Cg : ℝ) :
       change |iteratedPartialDeriv w (fun x ↦ (if i = 0 then (solOp R p.N s H).th.g l q t x
         else (solOp R p.N s H).om.g l q t x)) x| ≤ _
       rw [hfun, Analysis.iterPartial_const_mul, abs_mul, abs_of_nonneg hpref]
-      exact mul_le_mul_of_nonneg_left (hint i s hs2 w hw x) hpref
-    have hI := intervalIntegral.norm_integral_le_of_norm_le_const hptw
-    rw [Real.norm_eq_abs] at hI
-    refine hI.trans ?_
-    calc pref * (2 * (2 * p.gammaStar) ^ m * Q) * |t - B.tIn|
-        ≤ pref * (2 * (2 * p.gammaStar) ^ m * Q) * K.Tera :=
-          mul_le_mul_of_nonneg_left hTt (mul_nonneg hpref hBnd0)
-      _ = pref * (K.Tera * (2 * (2 * p.gammaStar) ^ m * Q)) := by ring
-      _ ≤ pref * (C * L ^ C * envScale p R (j + 1) t * lamPow p m) :=
+      exact mul_le_mul_of_nonneg_left (hint i s hs w hw x) hpref
+    · calc pref * (2 * (2 * p.gammaStar) ^ m * Q) * K.Tera
+          = pref * (K.Tera * (2 * (2 * p.gammaStar) ^ m * Q)) := by ring
+        _ ≤ pref * (C * L ^ C * envScale p R (j + 1) t * lamPow p m) :=
           mul_le_mul_of_nonneg_left hgain hpref
   rw [hpiece]
   constructor

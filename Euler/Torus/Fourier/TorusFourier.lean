@@ -237,7 +237,7 @@ theorem fourierMode_eq_exp (k : Fin 3 → ℤ) (x : Vec3) :
     fourierMode k x =
       Complex.exp (2 * (Real.pi : ℂ) * Complex.I * ∑ i, (k i : ℂ) * (x i : ℂ)) := by
   rw [Finset.mul_sum, Complex.exp_sum]
-  simp only [fourierMode, mFourier, ContinuousMap.coe_mk, toUnitTorus, fourier_coe_apply,
+  simp only [fourierMode, mFourier, ContinuousMap.coe_mk, toUnitTorus, AddCircle.fourier_coe_apply,
     Complex.ofReal_one, div_one, mul_assoc]
 
 private theorem fourierMode_eq_exp_phase (k : Fin 3 → ℤ) (x : Vec3) :
@@ -246,7 +246,7 @@ private theorem fourierMode_eq_exp_phase (k : Fin 3 → ℤ) (x : Vec3) :
 
 /-- Every Fourier mode has modulus one at every point. -/
 theorem norm_fourierMode (k : Fin 3 → ℤ) (x : Vec3) : ‖fourierMode k x‖ = 1 := by
-  simp only [fourierMode, mFourier, fourier_apply, ContinuousMap.coe_mk, norm_prod,
+  simp only [fourierMode, mFourier, AddCircle.fourier_apply, ContinuousMap.coe_mk, norm_prod,
     Circle.norm_coe, Finset.prod_const_one]
 
 /-- Every Fourier mode is a smooth function on `ℝ³`. -/
@@ -322,7 +322,7 @@ theorem mem_frequencyBand_neg (R : ℝ) (k : Fin 3 → ℤ) :
 /-- The character of frequency `k` at the point `-z` is the character of frequency `-k` at `z`. -/
 theorem mFourier_neg_arg (k : Fin 3 → ℤ) (z : UnitAddTorus (Fin 3)) :
     mFourier k (-z) = mFourier (-k) z := by
-  simp only [mFourier, ContinuousMap.coe_mk, Pi.neg_apply, fourier_apply, zsmul_neg, neg_zsmul]
+  simp only [mFourier, ContinuousMap.coe_mk, Pi.neg_apply, AddCircle.fourier_apply, zsmul_neg, neg_zsmul]
 
 /-- The product measure on the unit torus is an additive Haar measure. -/
 instance : Measure.IsAddHaarMeasure unitTorusMeasure :=

@@ -584,7 +584,7 @@ theorem child_sweep_band_aux_delta {κ : ℝ} {Pr : Profiles} (T : TowerData κ 
     rw [hxi]
     apply Complex.ext <;> simp [e]
   rw [hz, map_mul, Complex.conj_ofReal, ← mul_assoc, mul_comm (T.zc m t) (y : ℂ), mul_assoc]
-  exact Complex.arg_real_mul _ hy
+  exact Complex.arg_ofReal_mul hy _
 
 /-- Towers that agree up to stage `k` have the same wave vectors, amplitudes, growths, gradient
 sizes, frequencies, flat values, rates and parking times for the layers up to `k`. -/

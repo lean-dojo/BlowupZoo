@@ -131,7 +131,7 @@ private theorem candidate_integrable_dissipation {ν : ℝ} (hν : 0 < ν)
       nlinarith
     simpa only [Real.norm_of_nonneg (dissipation_nonneg u _),
       intervalIntegral.integral_of_le hT.1.le] using hd_bound
-  let b : Ioo (0 : ℝ) 1 → ℝ := fun t ↦ t.1
+  let b : Ioo (0 : ℝ) 1 → ℝ := fun t ↦ t.val
   have hb : Tendsto b (comap b (𝓝[<] (1 : ℝ))) (𝓝 1) := by
     exact tendsto_comap.trans nhdsWithin_le_nhds
   have : NeBot (comap b (𝓝[<] (1 : ℝ))) := by
@@ -141,8 +141,8 @@ private theorem candidate_integrable_dissipation {ν : ℝ} (hν : 0 < ν)
   have hwhole : IntegrableOn (dissipation u) (Ioc (0 : ℝ) 1) :=
     integrableOn_Ioc_of_intervalIntegral_norm_bounded_right
       (l := comap b (𝓝[<] (1 : ℝ))) (b := b)
-      (fun t ↦ (hlocal t.1 t.2).1) hb
-      (Filter.Eventually.of_forall (fun t ↦ (hlocal t.1 t.2).2))
+      (fun t ↦ (hlocal t.val t.property).1) hb
+      (Filter.Eventually.of_forall (fun t ↦ (hlocal t.val t.property).2))
   exact (integrableOn_Ico_iff_integrableOn_Ioo).mpr
     ((integrableOn_Ioc_iff_integrableOn_Ioo).mp hwhole)
 

@@ -163,7 +163,7 @@ theorem IsRescaledParticleField.exists_isTangentLipschitzField_cutoffField
         have := norm_sub_norm_le (v t y - w y) (v t 0 - w 0)
         linarith
       have h3 : (Kw : ℝ) * ‖y‖ ≤ Kw * (r / scale t) :=
-        mul_le_mul_of_nonneg_left hy.le Kw.2
+        mul_le_mul_of_nonneg_left hy.le Kw.val_nonneg
       linarith
     have hprod := lipschitzWith_smul_of_eq_zero hζt hζ1 hζR (hw t ht) hB (by positivity)
     have hsum := hwL.add hprod
@@ -179,7 +179,7 @@ theorem IsRescaledParticleField.exists_isTangentLipschitzField_cutoffField
           Kζ * (scale t * ‖v t 0 - w 0‖) + Kζ * Kw * r := by
         field_simp
       have e3 : (Kζ : ℝ) * (scale t * ‖v t 0 - w 0‖) ≤ Kζ * |M| :=
-        mul_le_mul_of_nonneg_left (hM'.trans (le_abs_self M)) Kζ.2
+        mul_le_mul_of_nonneg_left (hM'.trans (le_abs_self M)) Kζ.val_nonneg
       simp only [coe_nnNorm] at e1 ⊢
       rw [hK']
       linarith

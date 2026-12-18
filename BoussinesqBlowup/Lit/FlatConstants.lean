@@ -28,6 +28,8 @@ open Real Set MeasureTheory Filter Topology
 open scoped ContDiff
 namespace BoussinesqBlowup.Lit
 
+-- Certificate data, kept in one command.
+set_option linter.longDeclaration false in
 /-- The fine certificate for `flatZ_mem`, checked by kernel evaluation. -/
 private theorem flatZ_mem_aux :
     certOK (163 / 2000) [

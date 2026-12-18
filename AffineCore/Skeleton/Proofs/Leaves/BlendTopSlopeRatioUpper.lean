@@ -31,6 +31,7 @@ import AffineCore.Skeleton.Framework.StageAux.SteerCharts
 import AffineCore.Skeleton.Framework.StageAux.ChartBudgetsOfStanding
 import AffineCore.Skeleton.Framework.StageAux.SteerSystemBridge
 import AffineCore.Skeleton.Framework.StageAux.RecoverGParentCore
+import AffineCore.Skeleton.Framework.StageAux.RecoverGTop.CoefficientRates.Windows
 import AffineCore.Skeleton.Proofs.Leaves.BlendPrevVorticityUpper
 import AffineCore.Skeleton.Proofs.Leaves.TrackLettersRec
 import Mathlib.Algebra.Order.Floor.Extended
@@ -92,6 +93,44 @@ open AffineCore.Protocol AffineCore.Protocol.StageSetup AffineCore.Skeleton
     AffineCore.Skeleton.StageAux
   AffineCore.Skeleton.StageAux.BoxesGeneric AffineCore.Skeleton.StageAux.BlendRates
 
+/-- The blend track letters of the top layer, assembled from the standing hypotheses and the
+  track letters of the stage. -/
+private theorem blendTrackLetters_of_standing (W : StageWindows) (L : StageAnalysis.StageLetters)
+    (P : DesignParams) (eps epsS dev N1 : ℝ) (k : ℕ → ℕ) (C : StageAnalysis.HypConsts)
+    (cG : BoxesGrowth.GrowthBoxConsts) (cB : BlendBoxConsts) (cS : SteerBoxConsts) (K : CoreConsts)
+    (k1 : BoxesStage1.FirstStageLetters) (j : ℕ)
+    (hst : GenStanding ⟨W, L, P, eps, epsS, dev, N1, k, C, cG, cB, cS, K, k1, j + 1⟩)
+    (hTL : TrackLetters P cG cB L epsS (Protocol.protocolData W.CS P N1 k) (j + 1)) :
+    BlendReadings.TrackLetters cG cB (Protocol.protocolData W.CS P N1 k) (j + 1) := by
+  let pd := Protocol.protocolData W.CS P N1 k
+  let Sset := Readout.stageSetup pd (j + 1)
+  obtain ⟨-, hL_phiLo, hL_phiHi, -⟩ := hTL
+  have hNP : Sset.P.Nlay (Fin.last (j + 1)) = Sset.inp.Nlay := by
+    rw [← (StageAux.Bridge.stage_times_eq pd (j + 1)).2.2.2.2.2.2, show (Fin.last (j + 1)) =
+        ⟨j + 1, by omega⟩ from rfl,
+      ReadoutDict.stageOut_P_Nlay_eq' W P N1 k (j + 1) (j + 1) (by omega)]
+    exact (ReadoutDict.inputs_Nlay W P N1 k (j + 1)).symm
+  have hNinp : 0 < Sset.inp.Nlay := by rw [← hNP]; exact hst.growthFacts.nlay_pos
+  have hnum : 0 < (1 - cB.carried.aPrevTolA) * sigAt pd (j + 1 - 1) ^ 2 *
+      Real.sin ((cG.box.vthTopLoR - cB.vthTopDriftA) * tiltScaleAt pd (j + 1)) -
+      |(setupAt pd (j + 1)).P.A0| - RecoverBPampBoxes.oldMassB cB pd (j + 1) :=
+        hst.initBS.rb_num_pos
+  exact
+    { aPrev_le_one := hst.initBS.rb_aPrevTolA_le_one
+      chiHi_pos := hst.hitsGap.chiHiR_pos
+      chiLo_pos := hst.initBS.s_chiLo_pos
+      ang_lo := hst.initBS.rb_angle_nonneg
+      ang_hi := hst.initBS.rb_angle_le
+      num_nonneg := hnum.le
+      aLo_pos := by
+        unfold RecoverBPampBoxes.acoefLoBlend
+        exact div_pos hnum (mul_pos hNinp (mul_pos hst.hitsGap.chiHiR_pos (Real.exp_pos _)))
+      phiLo_nonneg := hL_phiLo.le
+      phiHi_le := hL_phiHi.le
+      Nlay_pos := hNinp
+      Nlay_eq := hNP
+      scale_nonneg := (hst.boxFacts.scales.tilt (j + 1) le_rfl).le }
+
 /-- On a pre-field curve inside the assumed blend boxes, the slope ratio stays between its two blend
   bounds. -/
 theorem slopeRatioB_bounds_of_blendAssumed (W : StageWindows) (L : StageAnalysis.StageLetters)
@@ -124,6 +163,7 @@ theorem slopeRatioB_bounds_of_blendAssumed (W : StageWindows) (L : StageAnalysis
         (blendStart pd (j + 1)) (Fin.last (j + 1)) ∈
           Icc (1 - L.kLogCoef * epsS) (1 + L.kLogCoef * epsS) :=
     hSB ⟨W, L, P, eps, epsS, dev, N1, k, C, cG, cB, cS, K, k1, j + 1⟩ hst hG hGsol
+  have hL := blendTrackLetters_of_standing W L P eps epsS dev N1 k C cG cB cS K k1 j hst hTL
   obtain ⟨hL_aOld, hL_phiLo, hL_phiHi, hL_bLo, hL_seed, hL_wlo, hL_whi, hL_budget⟩ := hTL
   set mu : ℝ := L.kLogCoef * epsS
   have hmu0 : 0 < mu := hst.hitsGap.mu_pos
@@ -142,32 +182,7 @@ theorem slopeRatioB_bounds_of_blendAssumed (W : StageWindows) (L : StageAnalysis
   have hthd : 0 ≤ pd.th.detLo := hst.thNonneg.det
   have hη : ∀ τ : ℝ, 0 ≤ pd.pr.eta τ ∧ pd.pr.eta τ ≤ 1 :=
     fun τ ↦ RecoverGParentCore.eta_mem_unit hP τ
-  have hNP : Sset.P.Nlay (Fin.last (j + 1)) = Sset.inp.Nlay := by
-    rw [← (StageAux.Bridge.stage_times_eq pd (j + 1)).2.2.2.2.2.2, show (Fin.last (j + 1)) =
-        ⟨j + 1, by omega⟩ from rfl,
-      ReadoutDict.stageOut_P_Nlay_eq' W P N1 k (j + 1) (j + 1) (by omega)]
-    exact (ReadoutDict.inputs_Nlay W P N1 k (j + 1)).symm
-  have hNinp : 0 < Sset.inp.Nlay := by rw [← hNP]; exact hst.growthFacts.nlay_pos
   have hs0' : 0 ≤ tiltScaleAt pd (j + 1) := (hst.boxFacts.scales.tilt (j + 1) le_rfl).le
-  have hnum : 0 < (1 - cB.carried.aPrevTolA) * sigAt pd (j + 1 - 1) ^ 2 *
-      Real.sin ((cG.box.vthTopLoR - cB.vthTopDriftA) * tiltScaleAt pd (j + 1)) -
-      |(setupAt pd (j + 1)).P.A0| - RecoverBPampBoxes.oldMassB cB pd (j + 1) :=
-        hst.initBS.rb_num_pos
-  have hL : BlendReadings.TrackLetters cG cB pd (j + 1) :=
-    { aPrev_le_one := hst.initBS.rb_aPrevTolA_le_one
-      chiHi_pos := hst.hitsGap.chiHiR_pos
-      chiLo_pos := hst.initBS.s_chiLo_pos
-      ang_lo := hst.initBS.rb_angle_nonneg
-      ang_hi := hst.initBS.rb_angle_le
-      num_nonneg := hnum.le
-      aLo_pos := by
-        unfold RecoverBPampBoxes.acoefLoBlend
-        exact div_pos hnum (mul_pos hNinp (mul_pos hst.hitsGap.chiHiR_pos (Real.exp_pos _)))
-      phiLo_nonneg := hL_phiLo.le
-      phiHi_le := hL_phiHi.le
-      Nlay_pos := hNinp
-      Nlay_eq := hNP
-      scale_nonneg := hs0' }
   set ta : ℝ := Sset.ta pd.pr pd.th
   have hta0 : ta ∈ Icc ta cc := ⟨le_rfl, hcc.1⟩
   have hta_mem : ta ∈ Icc Sset.tin Sset.thor := ODE.hitTime_mem htil
@@ -191,18 +206,8 @@ theorem slopeRatioB_bounds_of_blendAssumed (W : StageWindows) (L : StageAnalysis
     intro s hs
     exact abs_le.2 ⟨h0l' hn0 hG hGsol hhit cc hcc x hx hx0 hA s hs,
         h0u' hn0 hG hGsol hhit cc hcc x hx hx0 hA s hs⟩
-  have hw : ∀ s ∈ Icc ta cc, Readings.ramp pd.pr.eta Sset.P s (prevIdx (j + 1)) = 1 := by
-    intro s hs
-    have hprev : (prevIdx (j + 1) : Fin (j + 1 + 1)) = ⟨j, by omega⟩ := Fin.ext (by simp [prevIdx])
-    rw [hprev, ← (StageAux.Bridge.stage_times_eq pd (j + 1)).2.2.2.2.2.2]
-    change Readings.ramp P.eta (Readout.stageOut (protocolData W.CS P N1 k) (j + 1)).P s
-        ⟨j, by omega⟩ = 1
-    rw [← ReadoutDict.readout_ramp_succ W P N1 k (j + 1) ⟨j, by omega⟩ s]
-    refine SteerSystemBridge.ramp_eq_one_of_hypH hst.hH hP.eta_one ?_ (j + 1)
-      (Finset.mem_Ico.2 ⟨by omega, by dsimp only; omega⟩)
-    change (Protocol.readout W P N1 k).tIn (j + 1 + 1) ≤ s
-    rw [StageAux.Bridge.readout_tIn_succ, (StageAux.Bridge.stage_times_eq pd (j + 1)).1]
-    linarith [hta_mem.1, hs.1]
+  have hw : ∀ s ∈ Icc ta cc, Readings.ramp pd.pr.eta Sset.P s (prevIdx (j + 1)) = 1 :=
+    fun _ hs ↦ RecoverGTop.growth_ramp_prev_one _ hst (hta_mem.1.trans hs.1)
   have hxF : ODE.SolvesOn ((setupAt pd (j + 1)).preField pd.pr pd.th)
       ((setupAt pd (j + 1)).U pd.th) ta cc x := hx
   rw [RecoverBLeaves.preField_eq_fieldWith] at hxF

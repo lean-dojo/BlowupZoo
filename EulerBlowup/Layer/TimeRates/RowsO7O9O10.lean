@@ -60,14 +60,14 @@ private theorem trow_O9_s_unq_4_aux_c2_jetPath {a₀ b₀ : ℝ} (hab : a₀ < b
       ContDiffOn ℝ ∞ (fun t ↦ Analysis.jet M (h t) ij) (Icc a₀ b₀) := by
     intro ij
     change ContDiffOn ℝ ∞ (fun t ↦
-        iteratedPartialDeriv (List.replicate ij.1.1 (0 : Fin 2) ++
-          List.replicate ij.1.2 (1 : Fin 2)) (h t) 0) (Icc a₀ b₀)
+        iteratedPartialDeriv (List.replicate ij.val.1 (0 : Fin 2) ++
+          List.replicate ij.val.2 (1 : Fin 2)) (h t) 0) (Icc a₀ b₀)
     exact Layer.nodeRows_smooth_aux_node hab hρ hj _
   have hXt : ContDiffOn ℝ ∞ (fun t ↦ Analysis.jet M (h t)) (Icc a₀ b₀) := contDiffOn_pi.2 hcoord
   refine ⟨hXt, fun t x ↦ by rw [Analysis.D3_1_eval_jet], fun a ha t ht ij ↦ ?_⟩
-  set w₀ : List (Fin 2) := List.replicate ij.1.1 (0 : Fin 2) ++
-      List.replicate ij.1.2 (1 : Fin 2) with hw₀
-  have hlen : w₀.length = (ij.1.1 : ℕ) + (ij.1.2 : ℕ) := by simp [hw₀]
+  set w₀ : List (Fin 2) := List.replicate ij.val.1 (0 : Fin 2) ++
+      List.replicate ij.val.2 (1 : Fin 2) with hw₀
+  have hlen : w₀.length = (ij.val.1 : ℕ) + (ij.val.2 : ℕ) := by simp [hw₀]
   have hproj : iteratedDerivWithin a (fun s ↦ Analysis.jet M (h s)) (Icc a₀ b₀) t ij =
       iteratedDerivWithin a (fun s ↦ iteratedPartialDeriv w₀ (h s) 0) (Icc a₀ b₀) t := by
     have h1 := Layer.timeRows_Xt_aux_clm (ContinuousLinearMap.proj ij : Analysis.Poly M →L[ℝ] ℝ)
@@ -76,7 +76,7 @@ private theorem trow_O9_s_unq_4_aux_c2_jetPath {a₀ b₀ : ℝ} (hab : a₀ < b
     rw [← h1]
     rfl
   rw [hproj]
-  have hdeg : w₀.length ≤ M := by rw [hlen]; exact ij.2
+  have hdeg : w₀.length ≤ M := by rw [hlen]; exact ij.property
   exact (hh.2 w₀ hdeg a ha t ht).trans (hAA a ha _ hdeg t ht)
 
 /-- The jet facts of `trow_O9_s_unq_4_aux_c2_jetPath` for the effective buoyancy field and the
@@ -144,8 +144,8 @@ private theorem trow_O9_s_unq_4_aux_evalComm {M : ℕ} {a b : ℝ} (hab : a < b)
     iteratedDerivWithin n (fun s ↦ Analysis.Poly.eval (J s) y) (Icc a b) t =
       Analysis.Poly.eval (iteratedDerivWithin n J (Icc a b) t) y := by
   let Λ : Analysis.Poly M →L[ℝ] ℝ := ∑ ij : Analysis.Idx M,
-    ((y 0) ^ (ij.1.1 : ℕ) * (y 1) ^ (ij.1.2 : ℕ) /
-      ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))) •
+    ((y 0) ^ (ij.val.1 : ℕ) * (y 1) ^ (ij.val.2 : ℕ) /
+      ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ))) •
       (ContinuousLinearMap.proj ij : Analysis.Poly M →L[ℝ] ℝ)
   have hΛ : ∀ G : Analysis.Poly M, Λ G = Analysis.Poly.eval G y := by
     intro G
@@ -161,22 +161,22 @@ private theorem trow_O9_s_unq_4_aux_polyVan {M : ℕ} (G : Analysis.Poly M) :
     ∀ w : List (Fin 2), M < w.length →
     ∀ x, iteratedPartialDeriv w (Analysis.Poly.eval G) x = 0 := by
   set c : Analysis.Idx M → ℝ :=
-    fun ij ↦ G ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))
+    fun ij ↦ G ij / ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ))
   have hRf : Analysis.Poly.eval G = fun y ↦ ∑ ij : Analysis.Idx M,
-      c ij * Analysis.monom ij.1.1 ij.1.2 y :=
+      c ij * Analysis.monom ij.val.1 ij.val.2 y :=
     Analysis.D3_2_equiv_aux1 G
   have hsmooth : ContDiff ℝ (⊤ : ℕ∞) (fun y ↦
-      ∑ ij : Analysis.Idx M, c ij * Analysis.monom ij.1.1 ij.1.2 y) :=
+      ∑ ij : Analysis.Idx M, c ij * Analysis.monom ij.val.1 ij.val.2 y) :=
     ContDiff.sum fun ij _ ↦ Analysis.const_mul_monom_contDiff _ _ _
   rw [hRf]
   intro w hw x
   rw [Analysis.iterPartial_eq_mixedPartial (hsmooth.of_le (by exact_mod_cast le_top)) w le_rfl,
-    Layer.mixedPartial_sum_monom c (fun ij ↦ (ij.1.1 : ℕ)) (fun ij ↦ (ij.1.2 : ℕ))]
+    Layer.mixedPartial_sum_monom c (fun ij ↦ (ij.val.1 : ℕ)) (fun ij ↦ (ij.val.2 : ℕ))]
   refine Finset.sum_eq_zero fun ij _ ↦ ?_
   have hcnt := PDE.count_zero_add_count_one w
-  rcases Nat.lt_or_ge (ij.1.1 : ℕ) (w.count 0) with h1 | h1
+  rcases Nat.lt_or_ge (ij.val.1 : ℕ) (w.count 0) with h1 | h1
   · rw [Nat.descFactorial_eq_zero_iff_lt.mpr h1]; simp
-  · have h2 : (ij.1.2 : ℕ) < w.count 1 := by omega
+  · have h2 : (ij.val.2 : ℕ) < w.count 1 := by omega
     rw [Nat.descFactorial_eq_zero_iff_lt.mpr h2]; simp
 
 /-- The constant bookkeeping of `trow_O9`: with `C = X0 + |C₀| + (2 M₀ + n + 2) |Cg| + 1`, the bound
@@ -1082,15 +1082,15 @@ private theorem trow_O11_s_cyl_2_aux_n_tTrows {a b : ℝ} (hab : a < b) {h : ℝ
       ContDiffOn ℝ ∞ (fun t ↦ Analysis.jet M (h t) ij) (Icc a b) := by
     intro ij
     change ContDiffOn ℝ ∞ (fun t ↦
-        iteratedPartialDeriv (List.replicate ij.1.1 (0 : Fin 2) ++
-          List.replicate ij.1.2 (1 : Fin 2)) (h t) 0) (Icc a b)
+        iteratedPartialDeriv (List.replicate ij.val.1 (0 : Fin 2) ++
+          List.replicate ij.val.2 (1 : Fin 2)) (h t) 0) (Icc a b)
     exact Layer.nodeRows_smooth_aux_node hab hρ hj _
   have hXt : ContDiffOn ℝ ∞ (fun t ↦ Analysis.jet M (h t)) (Icc a b) := contDiffOn_pi.2 hcoord
   refine Layer.nodeRows_poly hab (fun t ↦ Analysis.jet M (h t)) hXt (A := A) hA0 ?_ mt
   intro j' hj' t ht ij
-  set w₀ : List (Fin 2) := List.replicate ij.1.1 (0 : Fin 2) ++
-      List.replicate ij.1.2 (1 : Fin 2) with hw₀
-  have hlen : w₀.length = (ij.1.1 : ℕ) + (ij.1.2 : ℕ) := by simp [hw₀]
+  set w₀ : List (Fin 2) := List.replicate ij.val.1 (0 : Fin 2) ++
+      List.replicate ij.val.2 (1 : Fin 2) with hw₀
+  have hlen : w₀.length = (ij.val.1 : ℕ) + (ij.val.2 : ℕ) := by simp [hw₀]
   have hproj : iteratedDerivWithin j' (fun t ↦ Analysis.jet M (h t)) (Icc a b) t ij =
       iteratedDerivWithin j' (fun s ↦ iteratedPartialDeriv w₀ (h s) 0) (Icc a b) t := by
     have hXt' : ContDiffWithinAt ℝ (j' : ℕ) (fun t ↦ Analysis.jet M (h t)) (Icc a b) t :=
@@ -1101,7 +1101,7 @@ private theorem trow_O11_s_cyl_2_aux_n_tTrows {a b : ℝ} (hab : a < b) {h : ℝ
     rw [← h]
     rfl
   rw [hproj, ← hlen]
-  exact hh.2 w₀ (by rw [hlen]; exact ij.2) j' hj' t ht
+  exact hh.2 w₀ (by rw [hlen]; exact ij.property) j' hj' t ht
 
 /-- The Taylor polynomial of degree `M` of `1 / r` has node time rows up to time order `i + 1`. -/
 theorem trow_O11_s_cyl_2_aux_n_PMinvRRows {κ : ℝ} {g : RingGeom} {p : Layer.LayerParams}

@@ -134,6 +134,7 @@ theorem forcingWordPath_time_tendsto {q m : ℕ} (hm : m ≤ q + 1) (w : Fin m �
       timePathApply_tendsto T hT A _ _ (regularizedWordPath_first_tendsto period hm w T hT u U hU)
   have hp := timePathApply_tendsto T hT G _ _ (sourceWordPath_time_tendsto period hm w T hT p P hP)
   have h := (hs.add ht).add hp
-  simpa only [forcingWordPath, map_add, forcingWordTime] using h
+  unfold forcingWordPath forcingWordTime
+  simpa only [map_add] using h
 
 end Euler.RegularizedForcingWord

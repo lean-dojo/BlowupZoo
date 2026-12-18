@@ -105,7 +105,7 @@ def RealNormedTorusFourierBand (R : ℝ) (g : C(Labels, E)) : Prop :=
 the real part or the imaginary part of the Fourier mode `e^{2πi k·z}` on the torus, according
 to the second component of the index. -/
 def realFourierMode {R : ℝ} (i : (frequencyBand R) × Bool) : Labels → ℝ :=
-  fun z => if i.2 then (mFourier i.1.1 z).re else (mFourier i.1.1 z).im
+  fun z => if i.2 then (mFourier i.1.val z).re else (mFourier i.1.val z).im
 
 /-- The real trigonometric polynomials on the torus with frequencies at most `R`: the linear
 span of the functions `realFourierMode`. -/

@@ -354,15 +354,6 @@ theorem eq_zero_of_sublinearBound_lt (hsol : IsRescaledSolutionOn sol scale cl c
       hbound htt
     simp only [hX0] at h
     exact h.trans (sublinearBound_mono hδ hA ht.1 (by linarith [norm_nonneg y]) hyR)
-  -- the label of `x`
-  set a := flowOn v 0 t 0 t x with hadef
-  have hXa : X t a = x := hv.flowOn_flowOn_self h0t htt x
-  have ha0 : 0 ≤ a 1 := hv.mapsTo_flowOn_nonneg (j := 1) htan h0t htt hx
-  have haR : R₀ < ‖a‖ := by
-    by_contra hle
-    have h := hfwd a ha0 (not_lt.1 hle)
-    rw [hXa] at h
-    linarith
   -- labels outside the initial support
   set U : Set (ℝ^2) := {y | 0 < y 1} ∩ {y | R₀ < ‖y‖} with hUdef
   have hUopen : IsOpen U :=
@@ -397,7 +388,7 @@ theorem eq_zero_of_sublinearBound_lt (hsol : IsRescaledSolutionOn sol scale cl c
             (hsol.regularity.temperature_differentiableAt_time (hsub_t s hs)) h3,
           h1.eq_of_nhds]
         simp
-    have hzero := eq_zero_of_abs_deriv_le_mul_abs_self_of_eq_zero_right
+    exact eq_zero_of_abs_deriv_le_mul_abs_self_of_eq_zero_right
       (f := fun r ↦ sol.temperature (X r y) r) (K := M)
       (fun s hs ↦ (hchain s hs).continuousWithinAt)
       (fun s hs ↦ (hchain s (Ico_subset_Icc_self hs)).mono_of_mem_nhdsWithin
@@ -407,7 +398,6 @@ theorem eq_zero_of_sublinearBound_lt (hsol : IsRescaledSolutionOn sol scale cl c
         rw [hid s (Ico_subset_Icc_self hs), norm_mul]
         exact mul_le_mul_of_nonneg_right ((hM s (Ico_subset_Icc_self hs)).2)
           (norm_nonneg _))
-    exact hzero
   -- so the forcing `θ_x` vanishes at these particles
   have hθx : ∀ y ∈ U, ∀ s ∈ Icc 0 t,
       (∂[(0 : Fin 2)] (fun z ↦ sol.temperature z s)) (X s y) = 0 := by

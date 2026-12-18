@@ -179,12 +179,12 @@ theorem complexify_toLpOrZero {S : 𝓢(Space, Coef)} {h : Space → Space}
       funext x
       simp [hS, realVec_complexifyVec]
     rw [e]
-    exact realVec.comp_memLp' (S.memLp 2)
+    exact realVec.comp_memLp' (S.memLp 2 two_ne_zero)
   unfold toLpOrZero
   rw [dite_eq_left hm]
   apply Lp.ext
   filter_upwards [ContinuousLinearMap.coeFn_compLpL (p := 2) (μ := volume) complexifyVec (hm.toLp h),
-    hm.coeFn_toLp, S.coeFn_toLp 2] with x h1 h2 h3
+    hm.coeFn_toLp, S.coeFn_toLp (p := 2) two_ne_zero] with x h1 h2 h3
   change (ContinuousLinearMap.compLpL 2 volume complexifyVec (hm.toLp h) : Space → Coef) x = _
   rw [h1, h2, h3, hS]
 
@@ -198,7 +198,7 @@ theorem ofGrad_ae (h1 : FieldOpRealized) {f : Space → Space} {T : Fin 3 → �
   have hr : ∀ᵐ ξ ∂volume, ∀ k, (fieldOp id (fun ξ => cmul (gradSymbol k ξ))
       ((𝓕 (T k)).toLp 2) : Space → Coef) ξ = cmul (gradSymbol k ξ) (𝓕 (T k) ξ) := by
     refine ae_all_iff.2 fun k => ?_
-    filter_upwards [ofgrad_fieldOp_ae h1 k ((𝓕 (T k)).toLp 2), (𝓕 (T k)).coeFn_toLp 2] with ξ a b
+    filter_upwards [ofgrad_fieldOp_ae h1 k ((𝓕 (T k)).toLp 2), (𝓕 (T k)).coeFn_toLp (p := 2) two_ne_zero] with ξ a b
     rw [a, b]
   rw [e]
   filter_upwards [coeFn_sum3 _, hr] with ξ hs hk

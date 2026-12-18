@@ -248,7 +248,7 @@ theorem second_term {W : ℝ → Space → Space} {D : ℝ} (hW : IsCoefficient 
           exact mul_le_mul' hw hv
       _ = ENNReal.ofReal (D * weightCube * ‖(velocity : X →L[ℝ] L6R)‖ * ‖h‖) := by
           rw [← ENNReal.ofReal_mul hD, ← ENNReal.ofReal_mul (mul_nonneg hD hwc0), mul_assoc _ ‖_‖]
-  exact ⟨memLp_iff.2 (hbound.trans_lt ENNReal.ofReal_lt_top), hbound⟩
+  exact ⟨(memLp_iff_eLpNorm_of_ne_zero two_ne_zero).2 (hbound.trans_lt ENNReal.ofReal_lt_top), hbound⟩
 
 theorem slice_bound {W : ℝ → Space → Space} {D : ℝ} (hW : IsCoefficient W D) (σ : ℝ) (h : X) :
     MemLp (sliceConvection (W σ) h) 2 volume ∧

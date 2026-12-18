@@ -81,6 +81,20 @@ namespace BlendPrevTiltUpperStatement
 open AffineCore.Protocol AffineCore.Protocol.StageSetup AffineCore.Skeleton.StageAux
   AffineCore.Skeleton.StageAux.BoxesGeneric AffineCore.Skeleton.StageAux.BlendRates
 
+/-- A sum over the layers before the previous one of `omOldAbsB cB * sigAt pd q * g q` is
+  nonnegative once the scales and every `g q` with `q < prevIdx (j + 1)` are nonnegative. -/
+private theorem sum_older_nonneg (cB : BlendBoxConsts) (pd : ProtocolData) (j : ℕ)
+    (hσ' : ∀ i : ℕ, i + 2 ≤ j + 1 → 0 ≤ sigAt pd i) (g : Fin (j + 1 + 1) → ℝ)
+    (hg : ∀ q : Fin (j + 1 + 1), q < prevIdx (j + 1) → 0 ≤ g q) :
+    0 ≤ ∑ q : Fin (j + 1 + 1),
+      (if q < prevIdx (j + 1) then omOldAbsB cB * sigAt pd q.val * g q else 0) := by
+  refine Finset.sum_nonneg fun q _ ↦ ?_
+  split_ifs with hq
+  · have hq2 : q.val + 2 ≤ j + 1 := by
+      have := hq; rw [Fin.lt_def] at this; simp only [prevIdx] at this; omega
+    exact mul_nonneg (mul_nonneg (omOldAbsB_nonneg cB) (hσ' q.val hq2)) (hg q hq)
+  · exact le_rfl
+
 /-- On a pre-field curve inside the assumed blend boxes, the previous tilt stays between its two
   blend bounds. -/
 theorem phiPrevB_bounds_of_blendAssumed (W : StageWindows) (L : StageAnalysis.StageLetters)
@@ -254,22 +268,12 @@ theorem phiPrevB_bounds_of_blendAssumed (W : StageWindows) (L : StageAnalysis.St
   have hsum1 : 0 ≤ ∑ q : Fin (j + 1 + 1),
       (if q < prevIdx (j + 1) then omOldAbsB cB * sigAt pd q.val *
       ((BlendRates.oldTiltSumB cB pd (j + 1) q + V) + BlendRates.oldTiltSumB cB pd (j + 1) q) else
-        0) := by
-    refine Finset.sum_nonneg fun q _ ↦ ?_
-    split_ifs with hq
-    · have hq2 : q.val + 2 ≤ j + 1 := by
-        have := hq; rw [Fin.lt_def] at this; simp only [prevIdx] at this; omega
-      exact mul_nonneg (mul_nonneg (omOldAbsB_nonneg cB) (hσ' q.val hq2)) (by linarith [hT0 q hq])
-    · exact le_rfl
+        0) :=
+    sum_older_nonneg cB pd j hσ' _ fun q hq ↦ by linarith [hT0 q hq]
   have hsum2 : 0 ≤ ∑ q : Fin (j + 1 + 1),
       (if q < prevIdx (j + 1) then omOldAbsB cB * sigAt pd q.val *
-      (BlendRates.oldTiltSumB cB pd (j + 1) q + V) else 0) := by
-    refine Finset.sum_nonneg fun q _ ↦ ?_
-    split_ifs with hq
-    · have hq2 : q.val + 2 ≤ j + 1 := by
-        have := hq; rw [Fin.lt_def] at this; simp only [prevIdx] at this; omega
-      exact mul_nonneg (mul_nonneg (omOldAbsB_nonneg cB) (hσ' q.val hq2)) (by linarith [hT0 q hq])
-    · exact le_rfl
+      (BlendRates.oldTiltSumB cB pd (j + 1) q + V) else 0) :=
+    sum_older_nonneg cB pd j hσ' _ fun q hq ↦ by linarith [hT0 q hq]
   have hf0 : 0 ≤ f₀ := by
     rw [hf₀def]
     exact add_nonneg (mul_nonneg hV0 hsum1) (mul_nonneg hsum2 (div_nonneg hΦT0 hcT.le))

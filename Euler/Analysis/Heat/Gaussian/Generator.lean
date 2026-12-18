@@ -113,7 +113,7 @@ private theorem varianceMoment_eq_half_derivative (a : LiftTangent) {t : ℝ} (h
       gaussianReal 0 ⟨t, ht.le⟩ := by
     have h := gaussianReal_map_const_mul (μ := 0) (v := (1 : ℝ≥0)) (Real.sqrt t)
     have he : NNReal.mk (Real.sqrt t ^ 2) (sq_nonneg _) * 1 = (⟨t, ht.le⟩ : ℝ≥0) := by
-      apply Subtype.ext
+      apply Nonneg.ext
       change Real.sqrt t ^ 2 * 1 = t
       rw [mul_one, Real.sq_sqrt ht.le]
     rw [mul_zero, he] at h

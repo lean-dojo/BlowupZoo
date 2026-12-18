@@ -899,7 +899,6 @@ private theorem s_pot_12_aux_src (T R₀ : ℝ) (Om : ℝ → R2 → ℝ)
     have hp : pdt Om t y = 0 := by
       unfold pdt
       rw [hev.derivWithin_eq (hzero t ht), derivWithin_fun_const]
-      rfl
     exact hy hp
   exact ⟨s_pot_12_aux_deriv_smooth T Om hOm t ht, hcpt _ hts, hts⟩
 

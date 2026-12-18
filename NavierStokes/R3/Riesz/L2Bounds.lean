@@ -46,7 +46,7 @@ private theorem norm_rieszTest_pairing_le (i j : Fin 3) (ψ φ : ComplexTest) :
   let Fψ : ComplexTest := FourierTransform.fourierCLE ℂ ComplexTest ψ
   let Fφ : ComplexTest := FourierTransform.fourierCLE ℂ ComplexTest φ
   have hprod : Integrable (fun ξ : ℝ^3 ↦ ‖Fψ ξ‖ * ‖Fφ ξ‖) :=
-    (Fψ.memLp 2).norm.integrable_mul (Fφ.memLp 2).norm
+    (Fψ.memLp 2 two_ne_zero).norm.integrable_mul (Fφ.memLp 2 two_ne_zero).norm
   rw [rieszTest_pairing_fourier_conj]
   change ‖∫ ξ : ℝ^3, (rieszSymbol i j ξ : ℂ) * Fψ ξ * conj (Fφ ξ)‖ ≤ _
   calc
@@ -64,7 +64,7 @@ private theorem norm_rieszTest_pairing_le (i j : Fin 3) (ψ φ : ComplexTest) :
       have h := integral_mul_norm_le_Lp_mul_Lq
         (μ := (volume : Measure ℝ^3)) (f := (Fψ : ℝ^3 → ℂ))
         (g := (Fφ : ℝ^3 → ℂ)) Real.HolderConjugate.two_two
-        (by simpa using Fψ.memLp 2) (by simpa using Fφ.memLp 2)
+        (by simpa using Fψ.memLp 2 two_ne_zero) (by simpa using Fφ.memLp 2 two_ne_zero)
       have hψ : (∫ ξ : ℝ^3, ‖Fψ ξ‖ ^ 2) = ∫ x : ℝ^3, ‖ψ x‖ ^ 2 :=
         SchwartzParseval.integral_norm_sq_fourier ψ
       have hφ : (∫ ξ : ℝ^3, ‖Fφ ξ‖ ^ 2) = ∫ x : ℝ^3, ‖φ x‖ ^ 2 :=

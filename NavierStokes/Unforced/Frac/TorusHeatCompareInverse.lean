@@ -170,9 +170,9 @@ theorem fracHeat_ae {α : ℝ} (hα : 0 < α) (t : ℝ) (f : L2C) :
   rw [hξ]
   rfl
 
-theorem memLp_fracHeat {α : ℝ} (hα : 0 < α) (τ : ℝ) (T : 𝓢(Space, PDE.Analysis.Coef)) (p : ℝ≥0∞) :
+theorem memLp_fracHeat {α : ℝ} (hα : 0 < α) (τ : ℝ) (T : 𝓢(Space, PDE.Analysis.Coef)) (p : ℝ≥0∞) (hp : p ≠ 0) :
     MemLp (fun ξ => Freq.fracHeatFactor α τ ξ • T ξ) p volume := by
-  refine (T.memLp p volume).of_le
+  refine (T.memLp p hp volume).of_le
     ((Freq.continuous_heatF hα τ).smul T.continuous).aestronglyMeasurable
     (Filter.Eventually.of_forall fun ξ => ?_)
   rw [norm_smul, Real.norm_eq_abs, abs_of_pos (Freq.factor_pos _ _ _)]
@@ -193,11 +193,11 @@ theorem toPhys_fracHeat {α : ℝ} (hα : 0 < α) (τ : ℝ) (T : 𝓢(Space, PD
     (hf : (f : Space → PDE.Analysis.Coef) =ᵐ[volume] fun ξ => Freq.fracHeatFactor α τ ξ • T ξ) :
     (toPhys f : Space → Space) =ᵐ[volume]
       fun y => realVec (∫ ξ, expChar y ξ • (Freq.fracHeatFactor α τ ξ • T ξ)) := by
-  have h2 := memLp_fracHeat hα τ T 2
+  have h2 := memLp_fracHeat hα τ T 2 two_ne_zero
   have hf' : f = toLpOrZero 2 (fun ξ => Freq.fracHeatFactor α τ ξ • T ξ) := by
     apply Lp.ext
     exact hf.trans (Freq.toLpOrZero_ae h2).symm
-  have h4' := freqTrL1L2.2 _ (memLp_fracHeat hα τ T 1) h2
+  have h4' := freqTrL1L2.2 _ (memLp_fracHeat hα τ T 1 one_ne_zero) h2
   rw [← hf'] at h4'
   have e : toPhys f = realPart (freqTrL2.symm f) := rfl
   rw [e]

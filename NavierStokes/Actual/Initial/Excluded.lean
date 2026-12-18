@@ -689,7 +689,7 @@ private theorem copiedGaussian_all_gains (a β : ℝ) :
     have hd : fderiv ℝ (SelectedPrimary.gaussian l.2) =ᶠ[𝓝 x]
         fderiv ℝ (fun _ : Native ↦ (1 : ℝ)) := he.fderiv
     filter_upwards [hd] with z hz
-    simp only [nativeGaussian, hz, fderiv_fun_const, Pi.zero_apply, _root_.zero_apply, zero_smul]
+    simp only [nativeGaussian, hz, fderiv_fun_const, _root_.zero_apply, zero_smul]
   let K : ℕ → SignedLabel B N0 × TorusInverse.Frequency → Set Native :=
     fun n i ↦ {x | Near i.1 n ∧ x ∈ (copyCells i.1).carrier n i.2}
   have hj := copied_uniformLocalJets (a := a) (B := B) (N0 := N0)

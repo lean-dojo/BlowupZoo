@@ -205,6 +205,170 @@ theorem supNormOn_rescaledDomain_lt {f : ℝ^2 → ℝ} {c e : ℝ} (he : e < en
   rw [Real.eNorm_eq_ofReal_abs]
   exact ENNReal.ofReal_le_ofReal (hf x hx.2.1)
 
+/-- The constant of the support control: for `0 ≤ s ≤ S₀`, the bound
+`((1 + S₀)^δu + a)^(1/δu) C₀ ≤ m/2` gives the same bound with `s` in place of `S₀`, and
+`C₀ (1 + s) ≤ m/2`. -/
+private theorem support_control_constant_le {s S₀ δu a C₀ m : ℝ} (hs : 0 ≤ s) (hsS : s ≤ S₀)
+    (hδu : 0 < δu) (ha : 0 ≤ a) (hC₀ : 0 < C₀)
+    (hK : ((1 + S₀) ^ δu + a) ^ (1 / δu) * C₀ ≤ m / 2) :
+    ((1 + s) ^ δu + a) ^ (1 / δu) * C₀ ≤ m / 2 ∧ C₀ * (1 + s) ≤ m / 2 := by
+  have hKmono : ((1 + s) ^ δu + a) ^ (1 / δu) ≤ ((1 + S₀) ^ δu + a) ^ (1 / δu) := by
+    have h1 : (1 + s) ^ δu ≤ (1 + S₀) ^ δu :=
+      Real.rpow_le_rpow (by linarith) (by linarith) hδu.le
+    exact Real.rpow_le_rpow (add_nonneg (Real.rpow_nonneg (by linarith) _) ha) (by linarith)
+      (one_div_nonneg.2 hδu.le)
+  have hKge : 1 + S₀ ≤ ((1 + S₀) ^ δu + a) ^ (1 / δu) := by
+    have hb : 0 ≤ 1 + S₀ := by linarith
+    calc 1 + S₀ = ((1 + S₀) ^ δu) ^ (1 / δu) := by
+          rw [← Real.rpow_mul hb, mul_one_div_cancel hδu.ne', Real.rpow_one]
+      _ ≤ _ := Real.rpow_le_rpow (Real.rpow_nonneg hb _) (by linarith)
+          (one_div_nonneg.2 hδu.le)
+  refine ⟨(mul_le_mul_of_nonneg_right hKmono hC₀.le).trans hK, ?_⟩
+  calc C₀ * (1 + s) ≤ C₀ * (1 + S₀) := mul_le_mul_of_nonneg_left (by linarith) hC₀.le
+    _ ≤ ((1 + S₀) ^ δu + a) ^ (1 / δu) * C₀ :=
+      (mul_comm C₀ (1 + S₀)).trans_le (mul_le_mul_of_nonneg_right hKge hC₀.le)
+    _ ≤ m / 2 := hK
+
+/-- The support of the history of the normalized rescaling at time zero lies between `ν` and
+`S₀`: the data vanish outside the radius `S₀` and reach the radius `ν`. -/
+private theorem wallHistory_support_zero {P : FrozenProfile} {χ : ℝ → ℝ} {ν C₀ S₀ : ℝ}
+    {Q : VorticityStreamFields} {J : Set ℝ} {k : ℕ} {α : ℝ≥0} {ω₀ θ₀ : ℝ^2 → ℝ}
+    (hC₀ : 0 < C₀) (hS₀1 : 1 ≤ S₀) (hS : C₀ * S₀ < 1 / 16)
+    (hd : IsAdmissibleData ν S₀ k α ω₀ θ₀)
+    (hreach : ∀ r, 0 ≤ r → r < ν → ∃ x : ℝ^2, 0 ≤ x 1 ∧ r < ‖x‖ ∧ (ω₀ x ≠ 0 ∨ θ₀ x ≠ 0))
+    (hinit : HasInitialData (wallRescaledSolution Q J C₀) ω₀ θ₀)
+    (hC0 : (wallRescaling Q J C₀).spatialScale 0 = C₀) :
+    ν ≤ (wallHistory P χ ν Q J C₀).support 0 ∧ (wallHistory P χ ν Q J C₀).support 0 ≤ S₀ := by
+  set sol := wallRescaledSolution Q J C₀ with hsol
+  set Dr := wallRescaling Q J C₀ with hDr
+  have hzero0 : ∀ x : ℝ^2, 0 ≤ x 1 → S₀ ≤ ‖x‖ →
+      sol.temperature x 0 = 0 ∧ sol.vorticity x 0 = 0 := fun x hx hxS ↦ by
+    rw [(hinit x hx).1, (hinit x hx).2]
+    exact ⟨(hd.support.2 x hx hxS).2, (hd.support.2 x hx hxS).1⟩
+  have hreach' : ∀ r, 0 ≤ r → r < ν → ∃ x : ℝ^2, 0 ≤ x 1 ∧ r < ‖x‖ ∧
+      (sol.vorticity x 0 ≠ 0 ∨ sol.temperature x 0 ≠ 0) := fun r hr hrν ↦ by
+    obtain ⟨x, hx, hrx, hne⟩ := hreach r hr hrν
+    refine ⟨x, hx, hrx, ?_⟩
+    rw [(hinit x hx).1, (hinit x hx).2]
+    exact hne
+  obtain ⟨hνR, hRS⟩ := le_supportRadius_zero (sol := sol) hC₀ (by linarith)
+    (hS.le.trans (by norm_num)) hzero0 hreach'
+  have hSup0 : (wallHistory P χ ν Q J C₀).support 0 = max (supportRadius sol 2 C₀ 0) 1 := by
+    change max (max (supportRadius sol 2 (Dr.spatialScale 0) 0)
+      (supportRadius sol 2 (Dr.spatialScale 0) 0)) 1 = _
+    rw [max_self, hC0]
+  rw [hSup0]
+  exact ⟨hνR.trans (le_max_left _ _), max_le hRS hS₀1⟩
+
+/-- Assumption 2 for the history of the normalized rescaling is open and closed in time: it
+persists for a short time after a time where it holds, and a margin `μ` of the flow on the circle
+`|x| = ν/2` before a positive time `t₀` gives it at `t₀`. On the circle the flow of the history is
+the flow written with the particle field. -/
+private theorem wallHistory_isOutgoing_open_closed {P : FrozenProfile} {χ : ℝ → ℝ} {ν C₀ μ : ℝ}
+    {Q : VorticityStreamFields} {v : ℝ → ℝ^2 → ℝ^2} {Tp T : ℝ≥0∞} {J : Set ℝ}
+    (hset : IsWallNormalizationSetting Q v Tp J) (hC₀ : 0 < C₀) (hν0 : 0 < ν) (hμ : 0 < μ)
+    (h8 : 8 * C₀ * ν ≤ 1) (hlife : lifeSpan T = wallRescaledTimes Q J ∩ Ici 0)
+    (hscale : ∀ σ ∈ lifeSpan T, (wallRescaling Q J C₀).spatialScale σ ≤ C₀)
+    (hclσ : ∀ σ ∈ lifeSpan T, (wallRescaling Q J C₀).spatialRate σ = P.spatialRate) :
+    (∀ t₀ ∈ lifeSpan T, (wallHistory P χ ν Q J C₀).IsOutgoing ν t₀ →
+      ∃ h > 0, ∀ t ∈ Ico t₀ (t₀ + h), t ∈ lifeSpan T →
+        (wallHistory P χ ν Q J C₀).IsOutgoing ν t) ∧
+    (∀ t₀ ∈ lifeSpan T, 0 < t₀ →
+      (∀ t ∈ Ico 0 t₀, ∀ x : ℝ^2, 0 ≤ x 1 → ‖x‖ = ν / 2 →
+        μ ≤ (wallHistory P χ ν Q J C₀).outflow t x) →
+      (wallHistory P χ ν Q J C₀).IsOutgoing ν t₀) := by
+  set S := wallHistory P χ ν Q J C₀ with hSdef
+  set Dr := wallRescaling Q J C₀ with hDr
+  set sol := wallRescaledSolution Q J C₀ with hsol
+  have hmem {σ : ℝ} (hσ : σ ∈ lifeSpan T) : σ ∈ wallRescaledTimes Q J ∩ Ici 0 := hlife ▸ hσ
+  have heqo : ∀ t ∈ lifeSpan T, ∀ x : ℝ^2, 0 ≤ x 1 → ‖x‖ = ν / 2 →
+      S.outflow t x = wallOutflow Q v J C₀ P.spatialRate t x := fun t ht x hx hxν ↦ by
+    have h2 : 2 * Dr.spatialScale t * ν < 1 := by
+      have := mul_le_mul_of_nonneg_right (hscale t ht) hν0.le
+      linarith
+    have hS : S.outflow t x = (P.spatialRate * x 0 + rescaledVelocity (Dr.spatialScale t)
+          (fun q ↦ sol.streamFunction q t) x 0) * x 0 +
+        (P.spatialRate * x 1 + rescaledVelocity (Dr.spatialScale t)
+          (fun q ↦ sol.streamFunction q t) x 1) * x 1 := by
+      unfold SplitHistory.outflow
+      rw [show S.cl t = P.spatialRate from hclσ t ht]
+      rfl
+    rw [hS]
+    exact hset.outflow_eq_outflowField hC₀ (c := P.spatialRate) (hmem ht) h2 hx hxν
+  refine ⟨fun t₀ ht₀ hout₀ ↦ ?_, fun t₀ ht₀ hpos hμt ↦ ?_⟩
+  · obtain ⟨h₀, hh₀, hpos⟩ := hset.exists_forall_outflowField_pos hC₀ (hmem ht₀)
+      fun x hx hxν ↦ (heqo t₀ ht₀ x hx hxν) ▸ (S.isOutgoing_iff ν t₀).1 hout₀ x hx hxν
+    exact ⟨h₀, hh₀, fun t ht htl ↦ (S.isOutgoing_iff ν t).2 fun x hx hxν ↦
+      (heqo t htl x hx hxν) ▸ hpos t ht x hx hxν⟩
+  · refine (S.isOutgoing_iff ν t₀).2 fun x hx hxν ↦ ?_
+    have hsubl : ∀ t ∈ Ico 0 t₀, t ∈ lifeSpan T := fun t ht ↦
+      ⟨ht.1, (ENNReal.ofReal_le_ofReal ht.2.le).trans_lt ht₀.2⟩
+    have := hset.le_outflowField_of_forall_lt hC₀ (hmem ht₀) hpos
+      (fun t ht y hy hyν ↦ (heqo t (hsubl t ht) y hy hyν) ▸ hμt t ht y hy hyν) hx hxν
+    rw [heqo t₀ ht₀ x hx hxν]
+    linarith
+
+/-- On a ball of radius `R` in the quadrant, the vorticity perturbation of every bootstrap history
+with horizon in `[0, τ]` is `1/2`-Hölder at its horizon, with a constant independent of the
+history: the remainder `ω₁` by the energy and the finite-rank part by its Lipschitz bound. -/
+private theorem exists_holder_perturbation_omega {P : FrozenProfile} {D : FiniteRankData}
+    {χ : ℝ → ℝ} {ν₂ νG ν δ : ℝ} (hLip : FiniteRankLipschitz P D χ ν₂ νG) (hGν : νG ≤ ν)
+    (hGδ : δ ≤ νG⁻¹)
+    (hEc : ∀ S : SplitHistory, S.IsBootstrapHistory P D χ ν ν₂ δ →
+      ContinuousOn (S.energy P χ ν) (Icc 0 S.horizon))
+    (hboot : ∀ S : SplitHistory, S.IsBootstrapHistory P D χ ν ν₂ δ → ∀ t ∈ Icc 0 S.horizon,
+      S.energy P χ ν t < ENNReal.ofReal energyThreshold ∧
+        ∀ k, |S.nonlinearCoefficient P χ ν k t| < nonlinearModeBound k)
+    {R : ℝ} (hR : 0 < R) (τ : ℝ) :
+    ∃ M : ℝ, 0 ≤ M ∧ ∀ S : SplitHistory, S.IsBootstrapHistory P D χ ν ν₂ δ →
+      0 ≤ S.horizon → S.horizon ≤ τ → ∀ x ∈ quadrant, ∀ z ∈ quadrant, ‖x‖ ≤ R → ‖z‖ ≤ R →
+        |(S.perturbation P χ ν S.horizon).omega x - (S.perturbation P χ ν S.horizon).omega z| ≤
+          M * ‖x - z‖ ^ (1 / 2 : ℝ) := by
+  obtain ⟨CH, hCH, hHold⟩ := exists_abs_omega_sub_le_of_modifiedEnergy₄ hR
+  obtain ⟨L, hL0, hL⟩ := hLip R τ
+  have hE0 : (0 : ℝ) < energyThreshold := by norm_num [energyThreshold]
+  refine ⟨CH * energyThreshold + L * √(2 * R), by positivity, ?_⟩
+  intro S hS hσ0 hστ x hx z hz hxR hzR
+  set σ := S.horizon with hσdef
+  have hσI : σ ∈ Icc 0 S.horizon := ⟨hσ0, le_rfl⟩
+  have hEcS := hEc S hS
+  have hrun : runningMax (S.energy P χ ν) σ < ENNReal.ofReal energyThreshold :=
+    runningMax_lt hσ0 (hEcS.mono (Icc_subset_Icc_right le_rfl))
+      fun s hs ↦ (hboot S hS s ⟨hs.1, hs.2⟩).1
+  have hlip := hL ν hGν δ hGδ S hS.toIsSupportedHistory σ hσI hστ hrun
+    fun s hs ↦ (hboot S hS s ⟨hs.1, hs.2.le⟩).2
+  have hEt := (hboot S hS σ hσI).1
+  have htop : S.energy P χ ν σ ≠ ⊤ := (hEt.trans ENNReal.ofReal_lt_top).ne
+  have he0 : 0 ≤ (S.energy P χ ν σ).toReal := ENNReal.toReal_nonneg
+  have heE : (S.energy P χ ν σ).toReal < energyThreshold :=
+    ENNReal.toReal_lt_of_lt_ofReal hEt
+  have hle : modifiedEnergy₄ ν (S.remainder σ) (S.perturbation P χ ν σ) ≤
+      ENNReal.ofReal (S.energy P χ ν σ).toReal := (ENNReal.ofReal_toReal htop).ge
+  have h1 := hHold ν _ (S.remainder σ) (S.perturbation P χ ν σ) he0 hle x hx z hz hxR hzR
+  have hxz : ‖x - z‖ ≤ 2 * R := by
+    have := norm_sub_le x z
+    linarith
+  have h2 : |(S.finiteRankPart P D χ ν σ).omega x - (S.finiteRankPart P D χ ν σ).omega z| ≤
+      L * √(2 * R) * ‖x - z‖ ^ (1 / 2 : ℝ) :=
+    (hlip x z hxR hzR).trans (mul_norm_le_mul_sqrt_mul_rpow hL0 hxz)
+  have hdx := hS.split.perturbation_component_eq hσI 0 x
+  have hdz := hS.split.perturbation_component_eq hσI 0 z
+  simp only [PerturbationState.component_zero] at hdx hdz
+  rw [hdx, hdz]
+  have heq : (S.remainder σ).omega x + (S.finiteRankPart P D χ ν σ).omega x -
+      ((S.remainder σ).omega z + (S.finiteRankPart P D χ ν σ).omega z) =
+      ((S.remainder σ).omega x - (S.remainder σ).omega z) +
+        ((S.finiteRankPart P D χ ν σ).omega x - (S.finiteRankPart P D χ ν σ).omega z) := by
+    ring
+  rw [heq]
+  refine (abs_add_le _ _).trans ?_
+  have h1' : CH * (S.energy P χ ν σ).toReal * ‖x - z‖ ^ (1 / 2 : ℝ) ≤
+      CH * energyThreshold * ‖x - z‖ ^ (1 / 2 : ℝ) :=
+    mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left heE.le hCH)
+      (Real.rpow_nonneg (norm_nonneg _) _)
+  rw [add_mul]
+  exact add_le_add (h1.trans h1') h2
+
 /-- **The closing for one datum** (Part I, Section 6.5): for `ν`, `δ` as in the parameter choice,
 with `E_{4,m}` continuous on the horizon of every bootstrap history, admissible data near the
 truncated profile whose support reaches the radius `ν`, and an initial scale `C₀` with
@@ -293,60 +457,24 @@ theorem exists_isGlobalWallSolution {P : FrozenProfile} {D : FiniteRankData}
   have hadm := hset.isAdmissible_wallHistory hC₀ hP hχ hν0 hk hα hα1 hd hT hlife hinit' hclσ hE
     h8 hscale hslices hjω hjθ hsym
   -- the support at time zero
-  have hzero0 : ∀ x : ℝ^2, 0 ≤ x 1 → S₀ ≤ ‖x‖ →
-      sol.temperature x 0 = 0 ∧ sol.vorticity x 0 = 0 := fun x hx hxS ↦ by
-    rw [(hinit' x hx).1, (hinit' x hx).2]
-    exact ⟨(hd.support.2 x hx hxS).2, (hd.support.2 x hx hxS).1⟩
-  have hreach' : ∀ r, 0 ≤ r → r < ν → ∃ x : ℝ^2, 0 ≤ x 1 ∧ r < ‖x‖ ∧
-      (sol.vorticity x 0 ≠ 0 ∨ sol.temperature x 0 ≠ 0) := fun r hr hrν ↦ by
-    obtain ⟨x, hx, hrx, hne⟩ := hreach r hr hrν
-    refine ⟨x, hx, hrx, ?_⟩
-    rw [(hinit' x hx).1, (hinit' x hx).2]
-    exact hne
-  obtain ⟨hνR, hRS⟩ := le_supportRadius_zero (sol := sol) hC₀ hS₀0 (hS.le.trans (by norm_num))
-    hzero0 hreach'
-  have hSup0 : S.support 0 = max (supportRadius sol 2 C₀ 0) 1 := by
-    change max (max (supportRadius sol 2 (Dr.spatialScale 0) 0)
-      (supportRadius sol 2 (Dr.spatialScale 0) 0)) 1 = _
-    rw [max_self, hC0]
-  have hsupp0 : ν ≤ S.support 0 := by
-    rw [hSup0]
-    exact hνR.trans (le_max_left _ _)
-  have hS0le : S.support 0 ≤ S₀ := by
-    rw [hSup0]
-    exact max_le hRS (by linarith)
+  obtain ⟨hsupp0, hS0le⟩ := wallHistory_support_zero (P := P) (χ := χ) hC₀ (by linarith) hS hd
+    hreach hinit' hC0
   -- the margins
   set m := min δ (min ν₂ (1 / 4 ^ 6)) with hmdef
   have hm4 : m ≤ 1 / 4 ^ 6 := (min_le_right _ _).trans (min_le_right _ _)
   have hAc : 0 ≤ A / P.spatialRate := div_nonneg hA hcl.le
-  have hKmono : ((1 + S.support 0) ^ δu + A / P.spatialRate) ^ (1 / δu) ≤
-      ((1 + S₀) ^ δu + A / P.spatialRate) ^ (1 / δu) := by
-    have h1 : (1 + S.support 0) ^ δu ≤ (1 + S₀) ^ δu :=
-      Real.rpow_le_rpow (by linarith [one_le_supportSize sol 2 Dr.spatialScale 0])
-        (by linarith) hδu.1.le
-    exact Real.rpow_le_rpow
-      (add_nonneg (Real.rpow_nonneg (by linarith [one_le_supportSize sol 2 Dr.spatialScale 0]) _)
-        hAc) (by linarith) (one_div_nonneg.2 hδu.1.le)
-  have hKge : 1 + S₀ ≤ ((1 + S₀) ^ δu + A / P.spatialRate) ^ (1 / δu) := by
-    have hb : 0 ≤ 1 + S₀ := by linarith
-    calc 1 + S₀ = ((1 + S₀) ^ δu) ^ (1 / δu) := by
-          rw [← Real.rpow_mul hb, mul_one_div_cancel hδu.1.ne', Real.rpow_one]
-      _ ≤ _ := Real.rpow_le_rpow (Real.rpow_nonneg hb _) (by linarith)
-          (one_div_nonneg.2 hδu.1.le)
+  obtain ⟨hKS, hzero'⟩ := support_control_constant_le (s := S.support 0) (by linarith) hS0le
+    hδu.1 hAc hC₀ hK
   have hzero : S.scale 0 * (1 + S.support 0) ≤ m / 2 := by
     change Dr.spatialScale 0 * (1 + S.support 0) ≤ m / 2
     rw [hC0]
-    calc C₀ * (1 + S.support 0) ≤ C₀ * (1 + S₀) :=
-          mul_le_mul_of_nonneg_left (by linarith) hC₀.le
-      _ ≤ ((1 + S₀) ^ δu + A / P.spatialRate) ^ (1 / δu) * C₀ :=
-        (mul_comm C₀ (1 + S₀)).trans_le (mul_le_mul_of_nonneg_right hKge hC₀.le)
-      _ ≤ m / 2 := hK
+    exact hzero'
   -- the support control: while Assumption 1' and the velocity growth hold, `C_l (1 + S) ≤ m/2`
   have hcontrol : ∀ t₀ ∈ lifeSpan T, (∀ t ∈ Ico 0 t₀, S.IsSupportSmall ν₂ δ t) →
       (∀ t ∈ Ico 0 t₀, S.HasVelocityGrowth A δu t) →
       ∀ t ∈ Ico 0 t₀, S.scale t * (1 + S.support t) ≤ m / 2 := fun t₀ ht₀ hsmall hgr ↦
     hset.scale_mul_one_add_supportSize_le_half hC₀ hcl hcl' hA hδu.1 hm4
-      ((mul_le_mul_of_nonneg_right hKmono hC₀.le).trans hK) (hmem ht₀) hsmall hgr
+      hKS (hmem ht₀) hsmall hgr
   -- the outward margin `μ = c̄_l ν²/8` of the flow on the circle `|x| = ν/2`
   set μ := P.spatialRate * ν ^ 2 / 8 with hμdef
   have hμ : 0 < μ := by positivity
@@ -372,41 +500,9 @@ theorem exists_isGlobalWallSolution {P : FrozenProfile} {D : FiniteRankData}
     obtain ⟨h₀, hh₀, hp⟩ := hset.exists_scale_mul_lt_of_le_half hC₀ hslices hcl hcl'
       (hmem ht₀) hm
     exact ⟨h₀, hh₀, fun t₁ ht₁ h1 h2 t ht htl ↦ hp t₁ ht₁ h1 h2 t ht (hmem htl)⟩
-  -- on the circle the flow of the history is the flow written with the particle field
-  have heqo : ∀ t ∈ lifeSpan T, ∀ x : ℝ^2, 0 ≤ x 1 → ‖x‖ = ν / 2 →
-      S.outflow t x = wallOutflow Q v J C₀ P.spatialRate t x := fun t ht x hx hxν ↦ by
-    have h2 : 2 * Dr.spatialScale t * ν < 1 := by
-      have := mul_le_mul_of_nonneg_right (hscale t ht) hν0.le
-      linarith
-    have hS : S.outflow t x = (P.spatialRate * x 0 + rescaledVelocity (Dr.spatialScale t)
-          (fun q ↦ sol.streamFunction q t) x 0) * x 0 +
-        (P.spatialRate * x 1 + rescaledVelocity (Dr.spatialScale t)
-          (fun q ↦ sol.streamFunction q t) x 1) * x 1 := by
-      unfold SplitHistory.outflow
-      rw [show S.cl t = P.spatialRate from hclσ t ht]
-      rfl
-    rw [hS]
-    exact hset.outflow_eq_outflowField hC₀ (c := P.spatialRate) (hmem ht) h2 hx hxν
-  -- Assumption 2 is open in time: it holds for a short time after a time where it holds
-  have hopen : ∀ t₀ ∈ lifeSpan T, S.IsOutgoing ν t₀ →
-      ∃ h > 0, ∀ t ∈ Ico t₀ (t₀ + h), t ∈ lifeSpan T → S.IsOutgoing ν t := by
-    intro t₀ ht₀ hout₀
-    obtain ⟨h₀, hh₀, hpos⟩ := hset.exists_forall_outflowField_pos hC₀ (hmem ht₀)
-      fun x hx hxν ↦ (heqo t₀ ht₀ x hx hxν) ▸ (S.isOutgoing_iff ν t₀).1 hout₀ x hx hxν
-    exact ⟨h₀, hh₀, fun t ht htl ↦ (S.isOutgoing_iff ν t).2 fun x hx hxν ↦
-      (heqo t htl x hx hxν) ▸ hpos t ht x hx hxν⟩
-  -- Assumption 2 is closed in time: the margin `μ` before `t₀` passes to the limit `t₀`
-  have hclosed : ∀ t₀ ∈ lifeSpan T, 0 < t₀ →
-      (∀ t ∈ Ico 0 t₀, ∀ x : ℝ^2, 0 ≤ x 1 → ‖x‖ = ν / 2 → μ ≤ S.outflow t x) →
-      S.IsOutgoing ν t₀ := by
-    intro t₀ ht₀ hpos hμt
-    refine (S.isOutgoing_iff ν t₀).2 fun x hx hxν ↦ ?_
-    have hsubl : ∀ t ∈ Ico 0 t₀, t ∈ lifeSpan T := fun t ht ↦
-      ⟨ht.1, (ENNReal.ofReal_le_ofReal ht.2.le).trans_lt ht₀.2⟩
-    have := hset.le_outflowField_of_forall_lt hC₀ (hmem ht₀) hpos
-      (fun t ht y hy hyν ↦ (heqo t (hsubl t ht) y hy hyν) ▸ hμt t ht y hy hyν) hx hxν
-    rw [heqo t₀ ht₀ x hx hxν]
-    linarith
+  -- Assumption 2 is open and closed in time
+  obtain ⟨hopen, hclosed⟩ := wallHistory_isOutgoing_open_closed (P := P) (χ := χ) (μ := μ) hset
+    hC₀ hν0 hμ h8 hlife hscale hclσ
   -- the persistence of Assumptions 1' and 2
   have hpers := forall_isSupportSmall_and_isOutgoing hadm E hν hδν hG hGν hGδ hboot
     hEc hsupp0 hm hzero hcontrol hμ hmargin hprop
@@ -459,58 +555,14 @@ theorem exists_isGlobalWallSolution {P : FrozenProfile} {D : FiniteRankData}
             (sol.vorticity z σ - (truncatedProfile P χ ν).1 z)| ≤
               M * ‖x - z‖ ^ (1 / 2 : ℝ) := by
       intro R hR
-      obtain ⟨CH, hCH, hHold⟩ := exists_abs_omega_sub_le_of_modifiedEnergy₄ hR
-      obtain ⟨L, hL0, hL⟩ := hLip R T.toReal
-      refine ⟨CH * energyThreshold + L * √(2 * R), by positivity, ?_⟩
-      intro σ hσ x hx z hz hxR hzR
+      obtain ⟨M, hM, hH⟩ := exists_holder_perturbation_omega hLip hGν hGδ hEc hboot hR T.toReal
+      refine ⟨M, hM, fun σ hσ x hx z hz hxR hzR ↦ ?_⟩
       have hσT : σ ≤ T.toReal := by
         have h2 := hσ.2
         rw [← ENNReal.ofReal_toReal hT] at h2
         exact (ENNReal.ofReal_lt_ofReal_iff_of_nonneg hσ.1).1 h2 |>.le
       obtain ⟨W₁, φ₁, ψ₂, hS'⟩ := hhist σ hσ
-      set S' := S.withSplit σ W₁ φ₁ ψ₂ with hS'def
-      have hσI : σ ∈ Icc 0 S'.horizon := ⟨hσ.1, le_rfl⟩
-      have hEcS := hEc S' hS'
-      have hrun : runningMax (S'.energy P χ ν) σ < ENNReal.ofReal energyThreshold :=
-        runningMax_lt hσ.1 (hEcS.mono (Icc_subset_Icc_right le_rfl))
-          fun s hs ↦ (hboot S' hS' s ⟨hs.1, hs.2⟩).1
-      have hlip := hL ν hGν δ hGδ S' hS'.toIsSupportedHistory σ hσI hσT hrun
-        fun s hs ↦ (hboot S' hS' s ⟨hs.1, hs.2.le⟩).2
-      have hEt := (hboot S' hS' σ hσI).1
-      have htop : S'.energy P χ ν σ ≠ ⊤ := (hEt.trans ENNReal.ofReal_lt_top).ne
-      have he0 : 0 ≤ (S'.energy P χ ν σ).toReal := ENNReal.toReal_nonneg
-      have heE : (S'.energy P χ ν σ).toReal < energyThreshold :=
-        ENNReal.toReal_lt_of_lt_ofReal hEt
-      have hle : modifiedEnergy₄ ν (S'.remainder σ) (S'.perturbation P χ ν σ) ≤
-          ENNReal.ofReal (S'.energy P χ ν σ).toReal := (ENNReal.ofReal_toReal htop).ge
-      have h1 := hHold ν _ (S'.remainder σ) (S'.perturbation P χ ν σ) he0 hle x hx z hz hxR hzR
-      have hxz : ‖x - z‖ ≤ 2 * R := by
-        have := norm_sub_le x z
-        linarith
-      have h2 : |(S'.finiteRankPart P D χ ν σ).omega x - (S'.finiteRankPart P D χ ν σ).omega z| ≤
-          L * √(2 * R) * ‖x - z‖ ^ (1 / 2 : ℝ) :=
-        (hlip x z hxR hzR).trans (mul_norm_le_mul_sqrt_mul_rpow hL0 hxz)
-      have hdx := hS'.split.perturbation_component_eq hσI 0 x
-      have hdz := hS'.split.perturbation_component_eq hσI 0 z
-      simp only [PerturbationState.component_zero] at hdx hdz
-      have hpx : (S'.perturbation P χ ν σ).omega x = sol.vorticity x σ -
-          (truncatedProfile P χ ν).1 x := rfl
-      have hpz : (S'.perturbation P χ ν σ).omega z = sol.vorticity z σ -
-          (truncatedProfile P χ ν).1 z := rfl
-      rw [← hpx, ← hpz, hdx, hdz]
-      have heq : (S'.remainder σ).omega x + (S'.finiteRankPart P D χ ν σ).omega x -
-          ((S'.remainder σ).omega z + (S'.finiteRankPart P D χ ν σ).omega z) =
-          ((S'.remainder σ).omega x - (S'.remainder σ).omega z) +
-            ((S'.finiteRankPart P D χ ν σ).omega x - (S'.finiteRankPart P D χ ν σ).omega z) := by
-        ring
-      rw [heq]
-      refine (abs_add_le _ _).trans ?_
-      have h1' : CH * (S'.energy P χ ν σ).toReal * ‖x - z‖ ^ (1 / 2 : ℝ) ≤
-          CH * energyThreshold * ‖x - z‖ ^ (1 / 2 : ℝ) :=
-        mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left heE.le hCH)
-          (Real.rpow_nonneg (norm_nonneg _) _)
-      rw [add_mul]
-      exact add_le_add (h1.trans h1') h2
+      exact hH _ hS' hσ.1 hσT x hx z hz hxR hzR
     exact hT (hset.eq_top_of_forall_near hC₀ hP hχ hν0 hlife hcontT hclσ hrateAll
       hsmallAll (fun σ hσ ↦ ⟨(hadm.symmetric σ hσ).1,
         (hadm.slices σ hσ).1.1.of_le (by exact_mod_cast (by omega : 2 ≤ k))⟩)

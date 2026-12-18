@@ -496,7 +496,7 @@ theorem ae_endpointMixedCoefficient_spatialSlice_of_pathAction {T : ℝ}
     have hs : ContinuousOn (fun q : ℝ × A => K q.1) slab :=
       hK.comp continuous_fst.continuousOn (fun _ hq => hq.1)
     have hb : ContinuousOn (fun q : ℝ × A => (K q.1).val.1) slab :=
-      continuous_subtype_val.fst.comp_continuousOn hs
+      continuous_subtypeVal.fst.comp_continuousOn hs
     exact hb.eval continuous_snd.continuousOn
   have hCompact : IsCompact slab := isCompact_Icc.prod isCompact_univ
   have hTime : ∀ᵐ q ∂endpointTorusMeasure T, q.1 ∈ Ioc (0 : ℝ) T :=

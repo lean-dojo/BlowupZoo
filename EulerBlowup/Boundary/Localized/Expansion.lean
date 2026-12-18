@@ -144,6 +144,30 @@ private theorem abs_weightedStream_le_min_mul {c β B ρ : ℝ} (hc : 0 < c) {ω
     apply mul_le_mul_of_nonneg_left _ hB
     exact min_le_min hz' (Real.rpow_le_rpow (norm_nonneg _) hz' (by linarith))
 
+/-- The weight bound of the potential term in `abs_localizedSource_mul_le`:
+`min(t, t^{1-β}) t (t^{-α} + t^β) ≤ 1 + 2 t²` for `t > 0` and `0 < α < 2`. -/
+private theorem localizedSource_weight_le {t α β : ℝ} (htpos : 0 < t) (hα : 0 < α)
+    (hα2 : α < 2) : min t (t ^ (1 - β)) * t * (t ^ (-α) + t ^ β) ≤ 1 + 2 * t ^ 2 := by
+  have h1 : min t (t ^ (1 - β)) * t * t ^ (-α) ≤ t ^ (2 - α) := by
+    calc min t (t ^ (1 - β)) * t * t ^ (-α) ≤ t * t * t ^ (-α) := by
+          gcongr; exact min_le_left _ _
+      _ = t ^ (2 - α) := by
+          rw [show (2 - α) = (2 : ℝ) + -α by ring, Real.rpow_add htpos,
+            Real.rpow_two]; ring
+  have h2 : min t (t ^ (1 - β)) * t * t ^ β ≤ t ^ 2 := by
+    calc min t (t ^ (1 - β)) * t * t ^ β ≤ t ^ (1 - β) * t * t ^ β := by
+          gcongr; exact min_le_right _ _
+      _ = t * (t ^ β * t ^ (1 - β)) := by ring
+      _ = t ^ 2 := by rw [← Real.rpow_add htpos]; simp; ring
+  have h3 : t ^ (2 - α) ≤ 1 + t ^ 2 := by
+    rcases le_total t 1 with h | h
+    · have : t ^ (2 - α) ≤ 1 := Real.rpow_le_one htpos.le h (by linarith)
+      nlinarith [sq_nonneg t]
+    · have : t ^ (2 - α) ≤ t ^ (2 : ℝ) :=
+        Real.rpow_le_rpow_of_exponent_le h (by linarith)
+      rw [Real.rpow_two] at this; linarith
+  rw [mul_add]; linarith
+
 /-- The weighted norm of the localized source `F = χ₄ Ω† - Z₁,₄ - Z₂,₄` of (6.19), under the
 gradient bound of Proposition 6.6 with constant `B`: `|F(y)| (|y|^{-α} + |y|^β) ≤ K (B + M)` on
 the open upper half-plane, for `α < 2` and `C_l < 4^{-6}`. The constants `A₀`, `A₁`, `A₂` bound
@@ -309,26 +333,8 @@ theorem abs_localizedSource_mul_le {c S M B α β A₀ A₁ A₂ : ℝ} {ω φ :
             mul_le_mul (mul_le_mul_of_nonneg_right h1 (abs_nonneg _)) (localCutoff_le_one c 4 y)
               (localCutoff_nonneg c 4 y) (by positivity)
         _ = _ := by ring
-    have hmw : min t (t ^ (1 - β)) * t * w ≤ 1 + 2 * t ^ 2 := by
-      have h1 : min t (t ^ (1 - β)) * t * t ^ (-α) ≤ t ^ (2 - α) := by
-        calc min t (t ^ (1 - β)) * t * t ^ (-α) ≤ t * t * t ^ (-α) := by
-              gcongr; exact min_le_left _ _
-          _ = t ^ (2 - α) := by
-              rw [show (2 - α) = (2 : ℝ) + -α by ring, Real.rpow_add htpos,
-                Real.rpow_two]; ring
-      have h2 : min t (t ^ (1 - β)) * t * t ^ β ≤ t ^ 2 := by
-        calc min t (t ^ (1 - β)) * t * t ^ β ≤ t ^ (1 - β) * t * t ^ β := by
-              gcongr; exact min_le_right _ _
-          _ = t * (t ^ β * t ^ (1 - β)) := by ring
-          _ = t ^ 2 := by rw [← Real.rpow_add htpos]; simp; ring
-      have h3 : t ^ (2 - α) ≤ 1 + t ^ 2 := by
-        rcases le_total t 1 with h | h
-        · have : t ^ (2 - α) ≤ 1 := Real.rpow_le_one htpos.le h (by linarith)
-          nlinarith [sq_nonneg t]
-        · have : t ^ (2 - α) ≤ t ^ (2 : ℝ) :=
-            Real.rpow_le_rpow_of_exponent_le h (by linarith)
-          rw [Real.rpow_two] at this; linarith
-      rw [hw, mul_add]; linarith
+    have hmw : min t (t ^ (1 - β)) * t * w ≤ 1 + 2 * t ^ 2 :=
+      localizedSource_weight_le htpos hα hα2
     calc |potentialSource c 4 φ y| * w ≤ 3 * c ^ 2 * (B * min t (t ^ (1 - β)) * t) * w :=
           mul_le_mul_of_nonneg_right (hZ.trans (mul_le_mul_of_nonneg_left he (by positivity))) hw0
       _ = 3 * B * c ^ 2 * (min t (t ^ (1 - β)) * t * w) := by ring

@@ -292,7 +292,7 @@ theorem sourceJets_continuous {ε : ℝ} (hε : 0 < ε) (x : CoefficientPair ε)
     apply continuous_iff_continuousAt.mpr
     intro p
     exact (AxisEvaluation.mixedSeries_smooth window hε A k m
-      (entrance_mem_strip p.property)).continuousAt.comp continuous_subtype_val.continuousAt
+      (entrance_mem_strip p.property)).continuousAt.comp continuous_subtypeVal.continuousAt
   apply continuous_pi
   intro i
   fin_cases i
@@ -390,14 +390,14 @@ private theorem reference_source_absorption {h j σ : ℝ} {P0 : ℝ → ℝ}
       (v : CoefficientFamily h j σ P0) (hσ : 0 < σ) : Continuous (referenceRemainder v) := by
     let m : entranceSet → (ℝ × ℝ) × (ℝ × (Fin 6 → ℝ)) :=
       fun p ↦ (p.val, (0, sourceJets v.epsilon_pos (referencePair v) p.val))
-    have hm : Continuous m := continuous_subtype_val.prodMk
+    have hm : Continuous m := continuous_subtypeVal.prodMk
       (continuous_const.prodMk (sourceJets_continuous v.epsilon_pos (referencePair v)))
     have hc := (sourceRemainder_continuous h j hσ).comp hm
     exact hc
   have hL : Continuous (NaturalAxisData.L h) := by unfold NaturalAxisData.L; fun_prop
   apply compact_absorption _ _
-    ((continuous_const.mul (hL.comp (continuous_snd.comp continuous_subtype_val))).mul
-      ((chi_continuous h j hσ).comp (continuous_snd.comp continuous_subtype_val)))
+    ((continuous_const.mul (hL.comp (continuous_snd.comp continuous_subtypeVal))).mul
+      ((chi_continuous h j hσ).comp (continuous_snd.comp continuous_subtypeVal)))
     (referenceRemainder_continuous v hσ)
   · intro p
     exact mul_nonneg
@@ -429,7 +429,7 @@ private theorem sourceRemainder_uniform_limit {h j σ : ℝ} {P0 : ℝ → ℝ}
     let m : entranceSet × (ℝ × (Fin 6 → ℝ)) → (ℝ × ℝ) × (ℝ × (Fin 6 → ℝ)) :=
       fun q ↦ (q.1.val, (q.2.1,
         sourceJets v.epsilon_pos (referencePair v) q.1.val + q.2.2))
-    have hm : Continuous m := (continuous_subtype_val.comp continuous_fst).prodMk
+    have hm : Continuous m := (continuous_subtypeVal.comp continuous_fst).prodMk
       ((continuous_fst.comp continuous_snd).prodMk
         (((sourceJets_continuous v.epsilon_pos (referencePair v)).comp continuous_fst).add
           (continuous_snd.comp continuous_snd)))

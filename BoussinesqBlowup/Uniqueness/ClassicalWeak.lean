@@ -319,6 +319,224 @@ theorem uniq_classical_supp {E' F' : Type*} [Zero E'] [Zero F']
   have hs : Function.support h ⊆ Function.support g := fun z hz hg ↦ hz (h0 z hg)
   exact ⟨closure_mono hs, fun hc ↦ hc.mono hs⟩
 
+/-- The directional derivative of a smooth compactly supported function supported in `U` is
+continuous, supported in `U` and compactly supported. -/
+private theorem uniq_classical_test_fderiv {U : Set (ℝ × R2)} (ψ : ℝ × R2 → ℝ)
+    (hψ : ContDiff ℝ ∞ ψ) (hψc : HasCompactSupport ψ) (hψs : tsupport ψ ⊆ U) (w : ℝ × R2) :
+    Continuous (fun z ↦ fderiv ℝ ψ z w) ∧ tsupport (fun z ↦ fderiv ℝ ψ z w) ⊆ U ∧
+      HasCompactSupport (fun z ↦ fderiv ℝ ψ z w) := by
+  have h := uniq_classical_supp (fderiv ℝ ψ) (fun z ↦ fderiv ℝ ψ z w) (fun z hz ↦ by simp [hz])
+  exact ⟨(hψ.continuous_fderiv (by norm_cast)).clm_apply continuous_const,
+    (tsupport_fderiv_apply_subset ℝ w).trans hψs, h.2 (hψc.fderiv ℝ)⟩
+
+/-- Transport against a test function, integrated by parts: for a smooth divergence free field `u`
+on an open set `U` and a smooth compactly supported `ψ` supported in `U`, the integral of
+`(u · ∇) u_i ψ` is minus that of `u_i (u · ∇) ψ`. -/
+private theorem uniq_classical_advect_ibp {U : Set (ℝ × R2)} (hUo : IsOpen U)
+    (u : ℝ → R2 → R2) (ψ : ℝ × R2 → ℝ) (i : Fin 2)
+    (hu : ∀ j : Fin 2, ContDiffOn ℝ ∞ (fun z : ℝ × R2 ↦ u z.1 z.2 j) U)
+    (hdiv : ∀ z ∈ U, div2 (u z.1) z.2 = 0)
+    (hψ : ContDiff ℝ ∞ ψ) (hψc : HasCompactSupport ψ) (hψs : tsupport ψ ⊆ U) :
+    ∫ z, advect (u z.1) (fun y ↦ u z.1 y i) z.2 * ψ z =
+      - ∫ z, ∑ j : Fin 2, u z.1 z.2 i * u z.1 z.2 j * fderiv ℝ ψ z ((0 : ℝ), e j) := by
+  have hHaar : (volume : Measure (ℝ × R2)).IsAddHaarMeasure := Measure.prod.instIsAddHaarMeasure _ _
+  set ui : Fin 2 → ℝ × R2 → ℝ := fun j z ↦ u z.1 z.2 j with huidef
+  set vx : Fin 2 → ℝ × R2 := fun j ↦ ((0 : ℝ), e j)
+  have hψd : Differentiable ℝ ψ := hψ.differentiable (by norm_cast)
+  have hui_d : ∀ j, DifferentiableOn ℝ (ui j) U := fun j ↦ (hu j).differentiableOn (by norm_cast)
+  have hui_c : ∀ j, ContinuousOn (ui j) U := fun j ↦ (hu j).continuousOn
+  have hDui_c : ∀ j (w : ℝ × R2), ContinuousOn (fun z ↦ fderiv ℝ (ui j) z w) U := fun j w ↦
+    ((hu j).continuousOn_fderiv_of_isOpen hUo (by norm_cast)).clm_apply continuousOn_const
+  have hDψ := uniq_classical_test_fderiv ψ hψ hψc hψs
+  have hin : ∀ z, ψ z ≠ 0 → z ∈ U := fun z hz ↦ hψs (subset_tsupport _ hz)
+  have hj : ∀ j : Fin 2, ∫ z, ui j z * pd j (fun y ↦ u z.1 y i) z.2 * ψ z =
+      - ∫ z, ui i z * (fderiv ℝ (ui j) z (vx j) * ψ z +
+        ui j z * fderiv ℝ (ψ) z (vx j)) := by
+    intro j
+    set g : ℝ × R2 → ℝ := fun z ↦ ui j z * ψ z with hgdef
+    have hg := fun z w ↦ Kit.fderiv_mul_of_tsupport_subset hUo (ui j) (ψ) (hui_d j) hψd
+        hψs z w
+    have h1 : (fun z : ℝ × R2 ↦ ui j z * pd j (fun y ↦ u z.1 y i) z.2 * ψ z) =
+        fun z ↦ fderiv ℝ (ui i) z (vx j) * g z := by
+      funext z
+      by_cases hz : ψ z = 0
+      · simp [hgdef, hz]
+      · have hzU := hin z hz
+        have hd : DifferentiableAt ℝ (ui i) z := (hui_d i).differentiableAt (hUo.mem_nhds hzU)
+        rw [uniq_classical_pdx (fun τ y ↦ u τ y i) z.1 z.2 j hd]
+        simp only [hgdef]; ring
+    have h2 :
+        (fun z ↦ ui i z * (fderiv ℝ (ui j) z (vx j) * ψ z +
+          ui j z * fderiv ℝ (ψ) z (vx j))) =
+        fun z ↦ ui i z * fderiv ℝ g z (vx j) := by
+      funext z; rw [(hg z (vx j)).2]
+    rw [h1, h2]
+    have hgs : tsupport g ⊆ U ∧ HasCompactSupport g := by
+      have h := uniq_classical_supp (ψ) g (fun z hz ↦ by simp [hgdef, hz])
+      exact ⟨h.1.trans hψs, h.2 hψc⟩
+    have hI1 : Integrable (fun z ↦ fderiv ℝ (ui i) z (vx j) * g z) := by
+      have : (fun z ↦ fderiv ℝ (ui i) z (vx j) * g z) = fun z ↦
+          (fderiv ℝ (ui i) z (vx j) * ui j z) * ψ z := by
+        funext z; simp only [hgdef]; ring
+      rw [this]
+      exact uniq_classical_integrable hUo _ _ ((hDui_c i (vx j)).mul (hui_c j))
+          hψ.continuous
+        hψc hψs
+    have hI2 : Integrable (fun z ↦ ui i z * fderiv ℝ g z (vx j)) := by
+      have : (fun z ↦ ui i z * fderiv ℝ g z (vx j)) =
+          fun z ↦ (ui i z * fderiv ℝ (ui j) z (vx j)) * ψ z + (ui i z * ui j z) *
+            fderiv ℝ (ψ) z (vx j) := by
+        funext z; rw [(hg z (vx j)).2]; ring
+      rw [this]
+      exact (uniq_classical_integrable hUo _ _ ((hui_c i).mul (hDui_c j (vx j)))
+          hψ.continuous
+        hψc hψs).add
+        (uniq_classical_integrable hUo _ _ ((hui_c i).mul (hui_c j)) (hDψ (vx j)).1
+        (hDψ (vx j)).2.2 (hDψ (vx j)).2.1)
+    have hI3 : Integrable (fun z ↦ ui i z * g z) := by
+      have : (fun z ↦ ui i z * g z) = fun z ↦ (ui i z * ui j z) * ψ z := by
+        funext z; simp only [hgdef]; ring
+      rw [this]
+      exact uniq_classical_integrable hUo _ _ ((hui_c i).mul (hui_c j)) hψ.continuous
+        hψc hψs
+    have hibp := integral_mul_fderiv_eq_neg_fderiv_mul_of_integrable (μ := volume) (v := vx j)
+      (f := ui i) (g := g) hI1 hI2 hI3
+      (fun z hz ↦ (hui_d i).differentiableAt (hUo.mem_nhds (hgs.1 hz)))
+      (fun z _ ↦ (hg z (vx j)).1)
+    linarith
+  have hsplit : (fun z : ℝ × R2 ↦ advect (u z.1) (fun y ↦ u z.1 y i) z.2 * ψ z) =
+      fun z ↦ ui 0 z * pd 0 (fun y ↦ u z.1 y i) z.2 * ψ z +
+        ui 1 z * pd 1 (fun y ↦ u z.1 y i) z.2 * ψ z := by
+    funext z; simp only [advect, huidef]; ring
+  have hI : ∀ j : Fin 2, Integrable (fun z ↦ ui j z * pd j (fun y ↦ u z.1 y i) z.2 * ψ z) := by
+    intro j
+    have h1 : (fun z : ℝ × R2 ↦ ui j z * pd j (fun y ↦ u z.1 y i) z.2 * ψ z) =
+        fun z ↦ (fderiv ℝ (ui i) z (vx j) * ui j z) * ψ z := by
+      funext z
+      by_cases hz : ψ z = 0
+      · simp [hz]
+      · have hzU := hin z hz
+        have hd : DifferentiableAt ℝ (ui i) z := (hui_d i).differentiableAt (hUo.mem_nhds hzU)
+        rw [uniq_classical_pdx (fun τ y ↦ u τ y i) z.1 z.2 j hd]; ring
+    rw [h1]
+    exact uniq_classical_integrable hUo _ _ ((hDui_c i (vx j)).mul (hui_c j))
+        hψ.continuous
+      hψc hψs
+  rw [hsplit, integral_add (hI 0) (hI 1), hj 0, hj 1]
+  have hdivz : ∀ z, ui i z * (fderiv ℝ (ui 0) z (vx 0) * ψ z) +
+      ui i z * (fderiv ℝ (ui 1) z (vx 1) * ψ z) = 0 := by
+    intro z
+    by_cases hz : ψ z = 0
+    · simp [hz]
+    · have hzU := hin z hz
+      have hd : ∀ j, DifferentiableAt ℝ (ui j) z :=
+        fun j ↦ (hui_d j).differentiableAt (hUo.mem_nhds hzU)
+      have h0 := hdiv z hzU
+      simp only [div2] at h0
+      rw [uniq_classical_pdx (fun τ y ↦ u τ y 0) z.1 z.2 0 (hd 0),
+        uniq_classical_pdx (fun τ y ↦ u τ y 1) z.1 z.2 1 (hd 1)] at h0
+      have : ui i z * (fderiv ℝ (ui 0) z (vx 0) * ψ z) +
+          ui i z * (fderiv ℝ (ui 1) z (vx 1) * ψ z) =
+          ui i z * ψ z * (fderiv ℝ (fun z : ℝ × R2 ↦ u z.1 z.2 0) z (vx 0) +
+            fderiv ℝ (fun z : ℝ × R2 ↦ u z.1 z.2 1) z (vx 1)) := by linarith
+      rw [this, h0, mul_zero]
+  have hIuu : ∀ j : Fin 2, Integrable (fun z ↦ ui i z * (ui j z * fderiv ℝ (ψ) z (vx j))) := by
+    intro j
+    have : (fun z ↦ ui i z * (ui j z * fderiv ℝ (ψ) z (vx j))) = fun z ↦
+        (ui i z * ui j z) * fderiv ℝ (ψ) z (vx j) := by
+      funext z; ring
+    rw [this]
+    exact uniq_classical_integrable hUo _ _ ((hui_c i).mul (hui_c j)) (hDψ (vx j)).1
+      (hDψ (vx j)).2.2 (hDψ (vx j)).2.1
+  have hIdu : ∀ j : Fin 2, Integrable (fun z ↦ ui i z * (fderiv ℝ (ui j) z (vx j) * ψ z)) := by
+    intro j
+    have : (fun z ↦ ui i z * (fderiv ℝ (ui j) z (vx j) * ψ z)) = fun z ↦
+        (ui i z * fderiv ℝ (ui j) z (vx j)) * ψ z := by
+      funext z; ring
+    rw [this]
+    exact uniq_classical_integrable hUo _ _ ((hui_c i).mul (hDui_c j (vx j)))
+        hψ.continuous
+      hψc hψs
+  have e1 : ∀ j : Fin 2, ∫ z,
+      ui i z * (fderiv ℝ (ui j) z (vx j) * ψ z + ui j z * fderiv ℝ (ψ) z (vx j)) =
+      (∫ z, ui i z * (fderiv ℝ (ui j) z (vx j) * ψ z)) + ∫ z,
+        ui i z * (ui j z * fderiv ℝ (ψ) z (vx j)) := by
+    intro j
+    rw [← integral_add (hIdu j) (hIuu j)]
+    congr 1; funext z; ring
+  have e2 : (∫ z, ui i z * (fderiv ℝ (ui 0) z (vx 0) * ψ z)) + ∫ z,
+      ui i z * (fderiv ℝ (ui 1) z (vx 1) * ψ z) = 0 := by
+    rw [← integral_add (hIdu 0) (hIdu 1)]
+    simp only [hdivz, integral_zero]
+  have e3 : ∫ z, ∑ j : Fin 2, ui i z * ui j z * fderiv ℝ (ψ) z (vx j) =
+      (∫ z, ui i z * (ui 0 z * fderiv ℝ (ψ) z (vx 0))) + ∫ z,
+        ui i z * (ui 1 z * fderiv ℝ (ψ) z (vx 1)) := by
+    rw [← integral_add (hIuu 0) (hIuu 1)]
+    congr 1; funext z; simp only [Fin.sum_univ_two]; ring
+  rw [e1 0, e1 1, e3]
+  linarith
+
+/-- The pressure term of the weak form vanishes against a smooth compactly supported divergence free
+test field `φ` supported in an open set `U` on which the pressure `p` is smooth. -/
+private theorem uniq_classical_pressure_ibp {U : Set (ℝ × R2)} (hUo : IsOpen U)
+    (p : ℝ → R2 → ℝ) (φ : ℝ × R2 → R2)
+    (hp : ContDiffOn ℝ ∞ (fun z : ℝ × R2 ↦ p z.1 z.2) U) (hφ : ContDiff ℝ ∞ φ)
+    (hφc : HasCompactSupport φ) (hφU : tsupport φ ⊆ U)
+    (hφdiv : ∀ z : ℝ × R2, div2 (fun y ↦ φ (z.1, y)) z.2 = 0) :
+    (∫ z, pd 0 (p z.1) z.2 * φ z 0) + ∫ z, pd 1 (p z.1) z.2 * φ z 1 = 0 := by
+  have hHaar : (volume : Measure (ℝ × R2)).IsAddHaarMeasure := Measure.prod.instIsAddHaarMeasure _ _
+  set φi : Fin 2 → ℝ × R2 → ℝ := fun i z ↦ φ z i with hφidef
+  set P : ℝ × R2 → ℝ := fun z ↦ p z.1 z.2
+  set vx : Fin 2 → ℝ × R2 := fun j ↦ ((0 : ℝ), e j)
+  have hφi_sm : ∀ i, ContDiff ℝ ∞ (φi i) := fun i ↦ contDiff_euclidean.1 hφ i
+  have hφi_d : ∀ i, Differentiable ℝ (φi i) := fun i ↦ (hφi_sm i).differentiable (by norm_cast)
+  have hP_d : DifferentiableOn ℝ P U := hp.differentiableOn (by norm_cast)
+  have hDP_c : ∀ (w : ℝ × R2), ContinuousOn (fun z ↦ fderiv ℝ P z w) U := fun w ↦
+    (hp.continuousOn_fderiv_of_isOpen hUo (by norm_cast)).clm_apply continuousOn_const
+  have hφi_s : ∀ i, tsupport (φi i) ⊆ U ∧ HasCompactSupport (φi i) := fun i ↦ by
+    have h := uniq_classical_supp φ (φi i) (fun z hz ↦ by simp [hφidef, hz])
+    exact ⟨h.1.trans hφU, h.2 hφc⟩
+  have hDφi : ∀ i (w : ℝ × R2), Continuous (fun z ↦ fderiv ℝ (φi i) z w) ∧
+      tsupport (fun z ↦ fderiv ℝ (φi i) z w) ⊆ U ∧
+      HasCompactSupport (fun z ↦ fderiv ℝ (φi i) z w) := fun i ↦
+    uniq_classical_test_fderiv (φi i) (hφi_sm i) (hφi_s i).2 (hφi_s i).1
+  have hin : ∀ i z, φi i z ≠ 0 → z ∈ U := fun i z hz ↦ (hφi_s i).1 (subset_tsupport _ hz)
+  have hi : ∀ i : Fin 2, ∫ z, pd i (p z.1) z.2 * φi i z = - ∫ z,
+      P z * fderiv ℝ (φi i) z (vx i) := by
+    intro i
+    have h1 : (fun z : ℝ × R2 ↦ pd i (p z.1) z.2 * φi i z) = fun z ↦
+        fderiv ℝ P z (vx i) * φi i z := by
+      funext z
+      by_cases hz : φi i z = 0
+      · simp [hz]
+      · have hzU := hin i z hz
+        have hd : DifferentiableAt ℝ P z := hP_d.differentiableAt (hUo.mem_nhds hzU)
+        rw [uniq_classical_pdx p z.1 z.2 i hd]
+    rw [h1]
+    have hibp := integral_mul_fderiv_eq_neg_fderiv_mul_of_integrable (μ := volume) (v := vx i)
+      (f := P) (g := φi i)
+      (uniq_classical_integrable hUo _ _ (hDP_c (vx i)) (hφi_sm i).continuous
+        (hφi_s i).2 (hφi_s i).1)
+      (uniq_classical_integrable hUo _ _ hp.continuousOn (hDφi i (vx i)).1 (hDφi i (vx i)).2.2
+        (hDφi i (vx i)).2.1)
+      (uniq_classical_integrable hUo _ _ hp.continuousOn (hφi_sm i).continuous
+        (hφi_s i).2 (hφi_s i).1)
+      (fun z hz ↦ hP_d.differentiableAt (hUo.mem_nhds ((hφi_s i).1 hz)))
+      (fun z _ ↦ hφi_d i z)
+    linarith
+  have hI : ∀ i : Fin 2, Integrable (fun z ↦ P z * fderiv ℝ (φi i) z (vx i)) := fun i ↦
+    uniq_classical_integrable hUo _ _ hp.continuousOn (hDφi i (vx i)).1 (hDφi i (vx i)).2.2
+      (hDφi i (vx i)).2.1
+  have hdz : ∀ z, P z * fderiv ℝ (φi 0) z (vx 0) + P z * fderiv ℝ (φi 1) z (vx 1) = 0 := by
+    intro z
+    have h0 := hφdiv z
+    simp only [div2] at h0
+    rw [(uniq_classical_test (φi 0) (hφi_sm 0) z.1 z.2 0).2,
+      (uniq_classical_test (φi 1) (hφi_sm 1) z.1 z.2 1).2] at h0
+    rw [← mul_add, h0, mul_zero]
+  rw [hi 0, hi 1, ← neg_add, ← integral_add (hI 0) (hI 1)]
+  simp only [hdz, integral_zero, neg_zero]
+
 /-- A classical solution of the forced Boussinesq equations on `[0, Tst)`, smooth with a smooth
 pressure, satisfies the weak form of the velocity equation against every compactly supported smooth
 test field on `(0, T') × ℝ^2`. -/
@@ -366,15 +584,8 @@ theorem uniq_classical_weak (κ Tst T' : ℝ) (hT' : T' ≤ Tst)
     exact ⟨h.1.trans hφU, h.2 hφc⟩
   have hDφi : ∀ i (w : ℝ × R2), Continuous (fun z ↦ fderiv ℝ (φi i) z w) ∧
       tsupport (fun z ↦ fderiv ℝ (φi i) z w) ⊆ U ∧
-      HasCompactSupport (fun z ↦ fderiv ℝ (φi i) z w) := by
-    intro i w
-    have hc : Continuous (fun z ↦ fderiv ℝ (φi i) z w) :=
-      ((hφi_sm i).continuous_fderiv (by norm_cast)).clm_apply continuous_const
-    have h := uniq_classical_supp (fderiv ℝ (φi i)) (fun z ↦ fderiv ℝ (φi i) z w)
-      (fun z hz ↦ by simp [hz])
-    have h2 : tsupport (fun z ↦ fderiv ℝ (φi i) z w) ⊆ tsupport (φi i) :=
-      tsupport_fderiv_apply_subset ℝ w
-    exact ⟨hc, h2.trans (hφi_s i).1, h.2 ((hφi_s i).2.fderiv ℝ)⟩
+      HasCompactSupport (fun z ↦ fderiv ℝ (φi i) z w) := fun i ↦
+    uniq_classical_test_fderiv (φi i) (hφi_sm i) (hφi_s i).2 (hφi_s i).1
   have hin : ∀ i z, φi i z ≠ 0 → z ∈ U := fun i z hz ↦ (hφi_s i).1 (subset_tsupport _ hz)
   have hA : ∀ i, ∫ z, pdt (fun τ y ↦ u τ y i) z.1 z.2 * φi i z = - ∫ z,
       ui i z * fderiv ℝ (φi i) z v0 := by
@@ -399,170 +610,11 @@ theorem uniq_classical_weak (κ Tst T' : ℝ) (hT' : T' ≤ Tst)
       (fun z _ ↦ hφi_d i z)
     linarith
   have hB : ∀ i, ∫ z, advect (u z.1) (fun y ↦ u z.1 y i) z.2 * φi i z =
-      - ∫ z, ∑ j : Fin 2, ui i z * ui j z * fderiv ℝ (φi i) z (vx j) := by
-    intro i
-    have hj : ∀ j : Fin 2, ∫ z, ui j z * pd j (fun y ↦ u z.1 y i) z.2 * φi i z =
-        - ∫ z, ui i z * (fderiv ℝ (ui j) z (vx j) * φi i z +
-          ui j z * fderiv ℝ (φi i) z (vx j)) := by
-      intro j
-      set g : ℝ × R2 → ℝ := fun z ↦ ui j z * φi i z with hgdef
-      have hg := fun z w ↦ Kit.fderiv_mul_of_tsupport_subset hUo (ui j) (φi i) (hui_d j) (hφi_d i)
-          (hφi_s i).1 z w
-      have h1 : (fun z : ℝ × R2 ↦ ui j z * pd j (fun y ↦ u z.1 y i) z.2 * φi i z) =
-          fun z ↦ fderiv ℝ (ui i) z (vx j) * g z := by
-        funext z
-        by_cases hz : φi i z = 0
-        · simp [hgdef, hz]
-        · have hzU := hin i z hz
-          have hd : DifferentiableAt ℝ (ui i) z := (hui_d i).differentiableAt (hUo.mem_nhds hzU)
-          rw [uniq_classical_pdx (fun τ y ↦ u τ y i) z.1 z.2 j hd]
-          simp only [hgdef]; ring
-      have h2 :
-          (fun z ↦ ui i z * (fderiv ℝ (ui j) z (vx j) * φi i z +
-            ui j z * fderiv ℝ (φi i) z (vx j))) =
-          fun z ↦ ui i z * fderiv ℝ g z (vx j) := by
-        funext z; rw [(hg z (vx j)).2]
-      rw [h1, h2]
-      have hgs : tsupport g ⊆ U ∧ HasCompactSupport g := by
-        have h := uniq_classical_supp (φi i) g (fun z hz ↦ by simp [hgdef, hz])
-        exact ⟨h.1.trans (hφi_s i).1, h.2 (hφi_s i).2⟩
-      have hI1 : Integrable (fun z ↦ fderiv ℝ (ui i) z (vx j) * g z) := by
-        have : (fun z ↦ fderiv ℝ (ui i) z (vx j) * g z) = fun z ↦
-            (fderiv ℝ (ui i) z (vx j) * ui j z) * φi i z := by
-          funext z; simp only [hgdef]; ring
-        rw [this]
-        exact uniq_classical_integrable hUo _ _ ((hDui_c i (vx j)).mul (hui_c j))
-            (hφi_sm i).continuous
-          (hφi_s i).2 (hφi_s i).1
-      have hI2 : Integrable (fun z ↦ ui i z * fderiv ℝ g z (vx j)) := by
-        have : (fun z ↦ ui i z * fderiv ℝ g z (vx j)) =
-            fun z ↦ (ui i z * fderiv ℝ (ui j) z (vx j)) * φi i z + (ui i z * ui j z) *
-              fderiv ℝ (φi i) z (vx j) := by
-          funext z; rw [(hg z (vx j)).2]; ring
-        rw [this]
-        exact (uniq_classical_integrable hUo _ _ ((hui_c i).mul (hDui_c j (vx j)))
-            (hφi_sm i).continuous
-          (hφi_s i).2 (hφi_s i).1).add
-          (uniq_classical_integrable hUo _ _ ((hui_c i).mul (hui_c j)) (hDφi i (vx j)).1
-          (hDφi i (vx j)).2.2 (hDφi i (vx j)).2.1)
-      have hI3 : Integrable (fun z ↦ ui i z * g z) := by
-        have : (fun z ↦ ui i z * g z) = fun z ↦ (ui i z * ui j z) * φi i z := by
-          funext z; simp only [hgdef]; ring
-        rw [this]
-        exact uniq_classical_integrable hUo _ _ ((hui_c i).mul (hui_c j)) (hφi_sm i).continuous
-          (hφi_s i).2 (hφi_s i).1
-      have hibp := integral_mul_fderiv_eq_neg_fderiv_mul_of_integrable (μ := volume) (v := vx j)
-        (f := ui i) (g := g) hI1 hI2 hI3
-        (fun z hz ↦ (hui_d i).differentiableAt (hUo.mem_nhds (hgs.1 hz)))
-        (fun z _ ↦ (hg z (vx j)).1)
-      linarith
-    have hsplit : (fun z : ℝ × R2 ↦ advect (u z.1) (fun y ↦ u z.1 y i) z.2 * φi i z) =
-        fun z ↦ ui 0 z * pd 0 (fun y ↦ u z.1 y i) z.2 * φi i z +
-          ui 1 z * pd 1 (fun y ↦ u z.1 y i) z.2 * φi i z := by
-      funext z; simp only [advect, huidef]; ring
-    have hI : ∀ j : Fin 2, Integrable (fun z ↦ ui j z * pd j (fun y ↦ u z.1 y i) z.2 * φi i z) := by
-      intro j
-      have h1 : (fun z : ℝ × R2 ↦ ui j z * pd j (fun y ↦ u z.1 y i) z.2 * φi i z) =
-          fun z ↦ (fderiv ℝ (ui i) z (vx j) * ui j z) * φi i z := by
-        funext z
-        by_cases hz : φi i z = 0
-        · simp [hz]
-        · have hzU := hin i z hz
-          have hd : DifferentiableAt ℝ (ui i) z := (hui_d i).differentiableAt (hUo.mem_nhds hzU)
-          rw [uniq_classical_pdx (fun τ y ↦ u τ y i) z.1 z.2 j hd]; ring
-      rw [h1]
-      exact uniq_classical_integrable hUo _ _ ((hDui_c i (vx j)).mul (hui_c j))
-          (hφi_sm i).continuous
-        (hφi_s i).2 (hφi_s i).1
-    rw [hsplit, integral_add (hI 0) (hI 1), hj 0, hj 1]
-    have hdivz : ∀ z, ui i z * (fderiv ℝ (ui 0) z (vx 0) * φi i z) +
-        ui i z * (fderiv ℝ (ui 1) z (vx 1) * φi i z) = 0 := by
-      intro z
-      by_cases hz : φi i z = 0
-      · simp [hz]
-      · have hzU := hin i z hz
-        have hd : ∀ j, DifferentiableAt ℝ (ui j) z :=
-          fun j ↦ (hui_d j).differentiableAt (hUo.mem_nhds hzU)
-        have h0 := hdiv z.1 (hUS hzU).1 z.2
-        simp only [div2] at h0
-        rw [uniq_classical_pdx (fun τ y ↦ u τ y 0) z.1 z.2 0 (hd 0),
-          uniq_classical_pdx (fun τ y ↦ u τ y 1) z.1 z.2 1 (hd 1)] at h0
-        have : ui i z * (fderiv ℝ (ui 0) z (vx 0) * φi i z) +
-            ui i z * (fderiv ℝ (ui 1) z (vx 1) * φi i z) =
-            ui i z * φi i z * (fderiv ℝ (fun z : ℝ × R2 ↦ u z.1 z.2 0) z (vx 0) +
-              fderiv ℝ (fun z : ℝ × R2 ↦ u z.1 z.2 1) z (vx 1)) := by linarith
-        rw [this, h0, mul_zero]
-    have hIuu : ∀ j : Fin 2, Integrable (fun z ↦ ui i z * (ui j z * fderiv ℝ (φi i) z (vx j))) := by
-      intro j
-      have : (fun z ↦ ui i z * (ui j z * fderiv ℝ (φi i) z (vx j))) = fun z ↦
-          (ui i z * ui j z) * fderiv ℝ (φi i) z (vx j) := by
-        funext z; ring
-      rw [this]
-      exact uniq_classical_integrable hUo _ _ ((hui_c i).mul (hui_c j)) (hDφi i (vx j)).1
-        (hDφi i (vx j)).2.2 (hDφi i (vx j)).2.1
-    have hIdu : ∀ j : Fin 2, Integrable (fun z ↦ ui i z * (fderiv ℝ (ui j) z (vx j) * φi i z)) := by
-      intro j
-      have : (fun z ↦ ui i z * (fderiv ℝ (ui j) z (vx j) * φi i z)) = fun z ↦
-          (ui i z * fderiv ℝ (ui j) z (vx j)) * φi i z := by
-        funext z; ring
-      rw [this]
-      exact uniq_classical_integrable hUo _ _ ((hui_c i).mul (hDui_c j (vx j)))
-          (hφi_sm i).continuous
-        (hφi_s i).2 (hφi_s i).1
-    have e1 : ∀ j : Fin 2, ∫ z,
-        ui i z * (fderiv ℝ (ui j) z (vx j) * φi i z + ui j z * fderiv ℝ (φi i) z (vx j)) =
-        (∫ z, ui i z * (fderiv ℝ (ui j) z (vx j) * φi i z)) + ∫ z,
-          ui i z * (ui j z * fderiv ℝ (φi i) z (vx j)) := by
-      intro j
-      rw [← integral_add (hIdu j) (hIuu j)]
-      congr 1; funext z; ring
-    have e2 : (∫ z, ui i z * (fderiv ℝ (ui 0) z (vx 0) * φi i z)) + ∫ z,
-        ui i z * (fderiv ℝ (ui 1) z (vx 1) * φi i z) = 0 := by
-      rw [← integral_add (hIdu 0) (hIdu 1)]
-      simp only [hdivz, integral_zero]
-    have e3 : ∫ z, ∑ j : Fin 2, ui i z * ui j z * fderiv ℝ (φi i) z (vx j) =
-        (∫ z, ui i z * (ui 0 z * fderiv ℝ (φi i) z (vx 0))) + ∫ z,
-          ui i z * (ui 1 z * fderiv ℝ (φi i) z (vx 1)) := by
-      rw [← integral_add (hIuu 0) (hIuu 1)]
-      congr 1; funext z; simp only [Fin.sum_univ_two]; ring
-    rw [e1 0, e1 1, e3]
-    linarith
-  have hC : (∫ z, pd 0 (p z.1) z.2 * φi 0 z) + ∫ z, pd 1 (p z.1) z.2 * φi 1 z = 0 := by
-    have hi : ∀ i : Fin 2, ∫ z, pd i (p z.1) z.2 * φi i z = - ∫ z,
-        P z * fderiv ℝ (φi i) z (vx i) := by
-      intro i
-      have h1 : (fun z : ℝ × R2 ↦ pd i (p z.1) z.2 * φi i z) = fun z ↦
-          fderiv ℝ P z (vx i) * φi i z := by
-        funext z
-        by_cases hz : φi i z = 0
-        · simp [hz]
-        · have hzU := hin i z hz
-          have hd : DifferentiableAt ℝ P z := hP_d.differentiableAt (hUo.mem_nhds hzU)
-          rw [uniq_classical_pdx p z.1 z.2 i hd]
-      rw [h1]
-      have hibp := integral_mul_fderiv_eq_neg_fderiv_mul_of_integrable (μ := volume) (v := vx i)
-        (f := P) (g := φi i)
-        (uniq_classical_integrable hUo _ _ (hDP_c (vx i)) (hφi_sm i).continuous
-          (hφi_s i).2 (hφi_s i).1)
-        (uniq_classical_integrable hUo _ _ hP_sm.continuousOn (hDφi i (vx i)).1 (hDφi i (vx i)).2.2
-          (hDφi i (vx i)).2.1)
-        (uniq_classical_integrable hUo _ _ hP_sm.continuousOn (hφi_sm i).continuous
-          (hφi_s i).2 (hφi_s i).1)
-        (fun z hz ↦ hP_d.differentiableAt (hUo.mem_nhds ((hφi_s i).1 hz)))
-        (fun z _ ↦ hφi_d i z)
-      linarith
-    have hI : ∀ i : Fin 2, Integrable (fun z ↦ P z * fderiv ℝ (φi i) z (vx i)) := fun i ↦
-      uniq_classical_integrable hUo _ _ hP_sm.continuousOn (hDφi i (vx i)).1 (hDφi i (vx i)).2.2
-        (hDφi i (vx i)).2.1
-    have hdz : ∀ z, P z * fderiv ℝ (φi 0) z (vx 0) + P z * fderiv ℝ (φi 1) z (vx 1) = 0 := by
-      intro z
-      have h0 := hφdiv z
-      simp only [div2] at h0
-      rw [(uniq_classical_test (φi 0) (hφi_sm 0) z.1 z.2 0).2,
-        (uniq_classical_test (φi 1) (hφi_sm 1) z.1 z.2 1).2] at h0
-      rw [← mul_add, h0, mul_zero]
-    rw [hi 0, hi 1, ← neg_add, ← integral_add (hI 0) (hI 1)]
-    simp only [hdz, integral_zero, neg_zero]
+      - ∫ z, ∑ j : Fin 2, ui i z * ui j z * fderiv ℝ (φi i) z (vx j) := fun i ↦
+    uniq_classical_advect_ibp hUo u (φi i) i (fun j ↦ hui_sm j)
+      (fun z hz ↦ hdiv z.1 (hUS hz).1 z.2) (hφi_sm i) (hφi_s i).2 (hφi_s i).1
+  have hC : (∫ z, pd 0 (p z.1) z.2 * φi 0 z) + ∫ z, pd 1 (p z.1) z.2 * φi 1 z = 0 :=
+    uniq_classical_pressure_ibp hUo p φ hP_sm hφ hφc hφU hφdiv
   set fi : Fin 2 → ℝ × R2 → ℝ :=
     fun i z ↦ κ * θ z.1 z.2 * (if i = 1 then 1 else 0) + fu z.1 z.2 i with hfidef
   have hfi_c : ∀ i, ContinuousOn (fi i) U := fun i ↦

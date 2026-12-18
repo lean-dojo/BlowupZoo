@@ -312,7 +312,7 @@ theorem eval_torusHalfHolderDirection (v : Vec3) (H : HalfHolder CTorus (Vec3 �
 /-- Apply a scalar-domain spatial operator to the columns of a derivative field. -/
 def torusHalfHolderProjectedDerivative (P : HalfHolder CTorus E →L[ℝ] HalfHolder CTorus E)
     (H : HalfHolder CTorus (Vec3 →L[ℝ] E)) : HalfHolder CTorus (Vec3 →L[ℝ] E) :=
-  ∑ i : Fin 3, HalfHolder.map (ContinuousLinearMap.smulRightL ℝ Vec3 E (EuclideanSpace.proj i))
+  ∑ i : Fin 3, HalfHolder.map (ContinuousLinearMap.smulRightL ℝ ℝ ℝ Vec3 E (EuclideanSpace.proj i))
     (P (torusHalfHolderDirection (EuclideanSpace.single i 1) H))
 
 /-- Projecting the columns agrees with projecting any directional derivative. -/

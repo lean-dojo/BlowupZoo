@@ -89,13 +89,13 @@ omit [CompleteSpace E] in
 /-- The trial frame: the ramp times the projection path. -/
 def trialFrame : C(Icc (0 : ℝ) T, U →L[ℝ] E) :=
   ⟨fun t ↦ ramp T L t • P t,
-    ((ramp_continuous T L).comp continuous_subtype_val).smul P.continuous⟩
+    ((ramp_continuous T L).comp continuous_subtypeVal).smul P.continuous⟩
 
 /-- The product-rule derivative of the trial frame. -/
 @[expose] def trialFrameDerivative : C(Icc (0 : ℝ) T, U →L[ℝ] E) :=
   ⟨fun t ↦ rampDerivative T L t • P t + ramp T L t • P₁ t,
-    (((rampDerivative_continuous T L).comp continuous_subtype_val).smul P.continuous).add
-      (((ramp_continuous T L).comp continuous_subtype_val).smul P₁.continuous)⟩
+    (((rampDerivative_continuous T L).comp continuous_subtypeVal).smul P.continuous).add
+      (((ramp_continuous T L).comp continuous_subtypeVal).smul P₁.continuous)⟩
 
 /-- The trial derivative as a bounded map into `L²` in time. -/
 @[expose] def trialDerivative : U →L[ℝ] TimeLp T E :=

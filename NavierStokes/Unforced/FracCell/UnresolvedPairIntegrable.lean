@@ -193,7 +193,7 @@ theorem modeVec_lift (m : ℕ) (n : ℤ) (X : Space → Space) (a : Fin 3) (p : 
 theorem lift_meas {X : Space → Space} (hX : AEStronglyMeasurable X volume) :
     AEStronglyMeasurable (lift X) volume := by
   have hc : Continuous (fun u : Space => (innerSL ℝ axialUnit).smulRight u) :=
-    (ContinuousLinearMap.smulRightL ℝ Space Space (innerSL ℝ axialUnit)).continuous
+    (ContinuousLinearMap.smulRightL ℝ ℝ ℝ Space Space (innerSL ℝ axialUnit)).continuous
   exact hc.comp_aestronglyMeasurable hX
 
 theorem lift_sq {X : Space → Space} (hX : MemLp X 2 volume) : Integrable (fun y => entrySq (lift X y)) := by

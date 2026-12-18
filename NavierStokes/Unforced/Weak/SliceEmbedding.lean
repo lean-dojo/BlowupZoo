@@ -129,7 +129,7 @@ private theorem sq_norm_partial_le {g : Space → (Space →L[ℝ] Space)} {C : 
 
 private theorem memLp_six_of_bound {f : Space → Space} {C : ℝ} (hf : LocallyIntegrable f volume)
     (hC : ∫⁻ y, ENNReal.ofReal (‖f y‖ ^ 6) ≤ ENNReal.ofReal C) : MemLp f 6 volume := by
-  refine memLp_iff.2 ?_
+  refine (memLp_iff_eLpNorm_of_ne_zero (by norm_num)).2 ?_
   rw [eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top (by norm_num) (by norm_num)
     hf.aestronglyMeasurable]
   have he : ∀ y, ‖f y‖ₑ ^ (6 : ℝ≥0∞).toReal = ENNReal.ofReal (‖f y‖ ^ 6) := by

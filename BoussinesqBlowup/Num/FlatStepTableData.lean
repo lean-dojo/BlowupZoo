@@ -33,6 +33,8 @@ private local instance : DecidableEq CState := fun s t ↦
     (s.b = t.b ∧ s.Fhi = t.Fhi ∧ s.Flo = t.Flo ∧ s.Ihi = t.Ihi ∧ s.Ilo = t.Ilo)
     (by cases s; cases t; simp only [CState.mk.injEq])
 
+-- Certificate data, kept in one command.
+set_option linter.longDeclaration false in
 /-- The last 64 cells of the smooth-step table, `y ∈ [1/2, 1]`. -/
 @[expose] def hTabB : List HCell :=
   [

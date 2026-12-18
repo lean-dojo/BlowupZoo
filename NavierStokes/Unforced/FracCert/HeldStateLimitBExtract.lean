@@ -87,7 +87,7 @@ namespace SteadyCert
 namespace WeakFieldLimit
 
 def opOp (c : Fin 3 → Space → (Space →L[ℝ] Space)) (y : Space) : Space →L[ℝ] Space →L[ℝ] Space :=
-  ∑ j : Fin 3, ContinuousLinearMap.smulRightL ℝ Space (Space →L[ℝ] Space) (innerSL ℝ (unitVector j)) (c j y)
+  ∑ j : Fin 3, ContinuousLinearMap.smulRightL ℝ ℝ ℝ Space (Space →L[ℝ] Space) (innerSL ℝ (unitVector j)) (c j y)
 
 theorem opOp_apply (c : Fin 3 → Space → (Space →L[ℝ] Space)) (y : Space) (i : Fin 3) :
     opOp c y (unitVector i) = c i y := by
@@ -96,10 +96,10 @@ theorem opOp_apply (c : Fin 3 → Space → (Space →L[ℝ] Space)) (y : Space)
 theorem opOp_meas {c : Fin 3 → Space → (Space →L[ℝ] Space)} (hc : ∀ i, AEStronglyMeasurable (c i) volume) :
     AEStronglyMeasurable (opOp c) volume := by
   have e : opOp c = fun y => ∑ j : Fin 3,
-      ContinuousLinearMap.smulRightL ℝ Space (Space →L[ℝ] Space) (innerSL ℝ (unitVector j)) (c j y) := rfl
+      ContinuousLinearMap.smulRightL ℝ ℝ ℝ Space (Space →L[ℝ] Space) (innerSL ℝ (unitVector j)) (c j y) := rfl
   rw [e]
   refine (Finset.aestronglyMeasurable_sum Finset.univ fun j _ =>
-    (ContinuousLinearMap.smulRightL ℝ Space (Space →L[ℝ] Space)
+    (ContinuousLinearMap.smulRightL ℝ ℝ ℝ Space (Space →L[ℝ] Space)
       (innerSL ℝ (unitVector j))).continuous.comp_aestronglyMeasurable (hc j)).congr
     (ae_of_all _ fun y => ?_)
   simp [Finset.sum_apply]

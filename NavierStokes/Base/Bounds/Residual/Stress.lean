@@ -516,8 +516,8 @@ theorem finset_monomial_rate {l : Filter SpaceTime} {h lo hi : ℝ}
   apply finiteJetRate_of_jetRate (hq.mono (fun _ hz ↦ hz.1))
   intro m hm
   obtain ⟨C, hC, hb⟩ := cartesian_finite_monomials_bound hh hh1 hU
-    (innerBox_isCompact lo hi) hKU (fun i : s ↦ f i) (fun i ↦ hf i i.2)
-    (fun i ↦ b i) bmin lo hi (fun i ↦ hmin i i.2) A.compact m
+    (innerBox_isCompact lo hi) hKU (fun i : s ↦ f i) (fun i ↦ hf i i.property)
+    (fun i ↦ b i) bmin lo hi (fun i ↦ hmin i i.property) A.compact m
   have hr : JetRate l (fun z ↦ (cartesianChart h z).1)
       (fun z ↦ ∑ i : s, cartesianMonomial h (b i) (f i) z) m (bmin - m) := by
     refine ⟨C, hC.le, ?_⟩

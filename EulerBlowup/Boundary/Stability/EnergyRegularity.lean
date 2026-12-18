@@ -375,6 +375,180 @@ theorem IsSupportedHistory.exists_support_radius (h : S.IsSupportedHistory P D �
 
 namespace IsBootstrapHistory
 
+/-- The time differences of a `C³` family `F s i` with the parities of the components, and with
+the traces `T₀` of `∂ₓ` (`i ≠ 2`), the jets `J₀` and the vanishing of `∂ᵧᵐ F s 2` (`m ≤ 2`) at
+the origin independent of time, vanish to second order at the origin. -/
+private theorem iteratedFDeriv_sub_eq_zero_of_jets {I : Set ℝ} {F : ℝ → Fin 3 → ℝ^2 → ℝ}
+    {T₀ J₀ : Fin 3 → ℝ} (hFc : ∀ s ∈ I, ∀ i, ContDiff ℝ 3 (F s i))
+    (hFpar : ∀ s ∈ I, ∀ i,
+      IsReflectionEigenfunctionOn upperHalfPlane 0 (componentParity i) (F s i))
+    (T0 : ∀ s ∈ I, ∀ i : Fin 3, i ≠ 2 → iteratedPartialDeriv [0] (F s i) 0 = T₀ i)
+    (J : ∀ s ∈ I, ∀ i, iteratedPartialDeriv (jetWord i) (F s i) 0 = J₀ i)
+    (Ax : ∀ s ∈ I, ∀ m ≤ 2, iteratedPartialDeriv (List.replicate m (1 : Fin 2)) (F s 2) 0 = 0) :
+    ∀ s ∈ I, ∀ t ∈ I, ∀ i, ∀ j < 3, iteratedFDeriv ℝ j (fun y ↦ F s i y - F t i y) 0 = 0 := by
+  have P0 : ∀ s ∈ I, ∀ i (w : List (Fin 2)), w.length ≤ 2 →
+      componentParity i * (-1) ^ w.count 0 = -1 → iteratedPartialDeriv w (F s i) 0 = 0 :=
+    fun s hs i w hw hε ↦
+      iteratedPartialDeriv_eq_zero_of_parity (k := 3) (hFc s hs i) (hFpar s hs i) w (by omega) hε
+  have Sw : ∀ s ∈ I, ∀ i,
+      iteratedPartialDeriv [1, 0] (F s i) 0 = iteratedPartialDeriv [0, 1] (F s i) 0 :=
+    fun s hs i ↦ partialDeriv_partialDeriv_comm 1 0 ((hFc s hs i).of_le (by norm_num)) 0
+  -- so every word of length at most two has the same value at the origin at all times
+  have hword : ∀ s ∈ I, ∀ t ∈ I, ∀ i (w : List (Fin 2)),
+      w.length ≤ 2 → iteratedPartialDeriv w (F s i) 0 = iteratedPartialDeriv w (F t i) 0 := by
+    intro s hs t ht i w hw
+    have par : componentParity i * (-1) ^ w.count 0 = -1 →
+        iteratedPartialDeriv w (F s i) 0 = iteratedPartialDeriv w (F t i) 0 :=
+      fun hε ↦ (P0 s hs i w hw hε).trans (P0 t ht i w hw hε).symm
+    rcases w with _ | ⟨a, _ | ⟨c, _ | ⟨e, w⟩⟩⟩
+    · fin_cases i
+      · exact par (by norm_num [componentParity])
+      · exact par (by norm_num [componentParity])
+      · exact (Ax s hs 0 (by norm_num)).trans (Ax t ht 0 (by norm_num)).symm
+    · fin_cases i <;> fin_cases a
+      · exact (T0 s hs 0 (by decide)).trans (T0 t ht 0 (by decide)).symm
+      · exact par (by norm_num [componentParity])
+      · exact (T0 s hs 1 (by decide)).trans (T0 t ht 1 (by decide)).symm
+      · exact par (by norm_num [componentParity])
+      · exact par (by norm_num [componentParity])
+      · exact (Ax s hs 1 (by norm_num)).trans (Ax t ht 1 (by norm_num)).symm
+    · fin_cases i <;> fin_cases a <;> fin_cases c
+      · exact par (by norm_num [componentParity])
+      · exact (J s hs 0).trans (J t ht 0).symm
+      · exact (Sw s hs 0).trans ((J s hs 0).trans ((J t ht 0).symm.trans (Sw t ht 0).symm))
+      · exact par (by norm_num [componentParity])
+      · exact par (by norm_num [componentParity])
+      · exact (J s hs 1).trans (J t ht 1).symm
+      · exact (Sw s hs 1).trans ((J s hs 1).trans ((J t ht 1).symm.trans (Sw t ht 1).symm))
+      · exact par (by norm_num [componentParity])
+      · exact (J s hs 2).trans (J t ht 2).symm
+      · exact par (by norm_num [componentParity])
+      · exact par (by norm_num [componentParity])
+      · exact (Ax s hs 2 (by norm_num)).trans (Ax t ht 2 (by norm_num)).symm
+    · simp at hw
+  intro s hs t ht i j hj
+  have hgC : ContDiff ℝ 3 (fun y ↦ F s i y - F t i y) := (hFc s hs i).sub (hFc t ht i)
+  have hle := norm_iteratedFDeriv_le_of_forall_word j (x := (0 : ℝ^2)) (η := 0)
+    ((hgC.of_le (by exact_mod_cast (by omega : j ≤ 3))).contDiffAt) fun w hw ↦ by
+      have hw3 : w.length ≤ 3 := by omega
+      have e : iteratedPartialDeriv w (fun y ↦ F s i y - F t i y) 0 =
+          iteratedPartialDeriv w (F s i) 0 - iteratedPartialDeriv w (F t i) 0 :=
+        congrFun (iteratedPartialDeriv_sub_of_contDiff w (f := F s i) (g := F t i)
+          ((hFc s hs i).of_le (by exact_mod_cast hw3))
+          ((hFc t ht i).of_le (by exact_mod_cast hw3))) 0
+      rw [e, hword s hs t ht i w (by omega), sub_self, norm_zero]
+  exact norm_le_zero_iff.1 (hle.trans (by simp))
+
+/-- The bounds `sub_le` and `sub_le_of_axis` of `IsModifiedEnergyRegularOn` for states `W₁`
+whose time differences on the open upper half-plane are those of a `C³` representative `F`
+vanishing beyond `r` and on the axis (`ξ₁` inside `ν/2`), whose differences vanish to second order
+at the origin and have third derivatives uniformly small on `B(0, r)` for nearby times. -/
+private theorem sub_le_of_representative {ν r : ℝ} {I : Set ℝ} {W₁ : ℝ → PerturbationState}
+    {F : ℝ → Fin 3 → ℝ^2 → ℝ} (hFc : ∀ s ∈ I, ∀ i, ContDiff ℝ 3 (F s i))
+    (hD : ∀ s ∈ I, ∀ t ∈ I, ∀ i, ∀ y ∈ upperHalfPlane,
+      (W₁ s).component i y - (W₁ t).component i y = F s i y - F t i y)
+    (hFfar : ∀ s ∈ I, ∀ i, ∀ y ∈ upperHalfPlane, r < ‖y‖ → F s i y = 0)
+    (hFaxis : ∀ s ∈ I, ∀ i, ∀ y : ℝ, 0 ≤ y → (i = 2 → y < ν / 2) →
+      F s i (EuclideanSpace.single 1 y) = 0)
+    (h0 : ∀ s ∈ I, ∀ t ∈ I, ∀ i, ∀ j < 3, iteratedFDeriv ℝ j (fun y ↦ F s i y - F t i y) 0 = 0)
+    (hthird : ∀ t ∈ I, ∀ ε > 0, ∀ᶠ s in 𝓝[I] t, ∀ i, ∀ z ∈ closedBall (0 : ℝ^2) r,
+      ‖iteratedFDeriv ℝ 3 (fun y ↦ F s i y - F t i y) z‖ ≤ ε) :
+    (∀ t ∈ I, ∀ ε > 0, ∀ᶠ s in 𝓝[I] t, ∀ i, ∀ x ∈ quadrant,
+      |(W₁ s).component i x - (W₁ t).component i x| ≤ ε * ‖x‖ ^ 3 ∧
+        ‖fderiv ℝ (fun y ↦ (W₁ s).component i y - (W₁ t).component i y) x‖ ≤ ε * ‖x‖ ^ 2) ∧
+    ∀ t ∈ I, ∀ ε > 0, ∀ᶠ s in 𝓝[I] t, ∀ i, ∀ x ∈ quadrant, (i = 2 → ‖x‖ < ν / 2) →
+      |(W₁ s).component i x - (W₁ t).component i x| ≤ ε * (x 0 * ‖x‖ ^ 2) := by
+  -- the near-field bounds of the differences
+  have hnear : ∀ t ∈ I, ∀ ε > 0, ∀ᶠ s in 𝓝[I] t,
+      s ∈ I ∧ ∀ i, ∀ x ∈ quadrant, ‖x‖ ≤ r →
+        (|F s i x - F t i x| ≤ ε * ‖x‖ ^ 3 ∧
+          ‖fderiv ℝ (fun y ↦ F s i y - F t i y) x‖ ≤ ε * ‖x‖ ^ 2) ∧
+        ((i = 2 → ‖x‖ < ν / 2) → |F s i x - F t i x| ≤ ε * (x 0 * ‖x‖ ^ 2)) := by
+    intro t ht ε hε
+    filter_upwards [self_mem_nhdsWithin, hthird t ht ε hε] with s hsI hs
+    refine ⟨hsI, fun i x hx hxr ↦ ?_⟩
+    have hgC : ContDiff ℝ 3 (fun y ↦ F s i y - F t i y) := (hFc s hsI i).sub (hFc t ht i)
+    have hδ : ∀ z : ℝ^2, 0 ≤ z 0 → 0 ≤ z 1 → ‖z‖ ≤ r →
+        ‖iteratedFDeriv ℝ 3 (fun y ↦ F s i y - F t i y) z‖ ≤ ε :=
+      fun z _ _ hzr ↦ hs i z (mem_closedBall_zero_iff.2 hzr)
+    refine ⟨abs_le_and_norm_fderiv_le_of_jets hgC (h0 s hsI t ht i) hδ hx.1.le hx.2.le hxr,
+      fun hi ↦ ?_⟩
+    have hx1 : x 1 ≤ ‖x‖ := (le_abs_self _).trans (abs_apply_le_norm x 1)
+    have hfoot : F s i (EuclideanSpace.single 1 (x 1)) -
+        F t i (EuclideanSpace.single 1 (x 1)) = 0 := by
+      rw [hFaxis s hsI i (x 1) hx.2.le (fun h2 ↦ hx1.trans_lt (hi h2)),
+        hFaxis t ht i (x 1) hx.2.le (fun h2 ↦ hx1.trans_lt (hi h2)), sub_zero]
+    exact (abs_le_and_norm_fderiv_le_of_foot hgC (h0 s hsI t ht i) hδ hx hxr hfoot).1
+  -- beyond the radius the differences vanish near the point
+  have hfar : ∀ s ∈ I, ∀ t ∈ I, ∀ i, ∀ x ∈ quadrant, r < ‖x‖ →
+      (fun y ↦ (W₁ s).component i y - (W₁ t).component i y) =ᶠ[𝓝 x]
+        fun _ ↦ 0 := by
+    intro s hs t ht i x hx hxr
+    have hU : IsOpen {y : ℝ^2 | 0 < y 1 ∧ r < ‖y‖} :=
+      (isOpen_lt continuous_const (EuclideanSpace.proj (1 : Fin 2)).continuous).and
+        (isOpen_lt continuous_const continuous_norm)
+    filter_upwards [hU.mem_nhds ⟨hx.2, hxr⟩] with y hy
+    rw [hD s hs t ht i y hy.1, hFfar s hs i y hy.1 hy.2, hFfar t ht i y hy.1 hy.2, sub_zero]
+  refine ⟨fun t ht ε hε ↦ ?_, fun t ht ε hε ↦ ?_⟩
+  · filter_upwards [hnear t ht ε hε] with s hs i x hx
+    obtain ⟨hsI, hs⟩ := hs
+    by_cases hxr : ‖x‖ ≤ r
+    · have hev : (fun y ↦ (W₁ s).component i y - (W₁ t).component i y) =ᶠ[𝓝 x]
+          fun y ↦ F s i y - F t i y := by
+        filter_upwards [isOpen_upperHalfPlane.mem_nhds hx.2] with y hy using hD s hsI t ht i y hy
+      rw [hD s hsI t ht i x hx.2, hev.fderiv_eq]
+      exact (hs i x hx hxr).1
+    · push Not at hxr
+      have hev := hfar s hsI t ht i x hx hxr
+      rw [hD s hsI t ht i x hx.2, hFfar s hsI i x hx.2 hxr, hFfar t ht i x hx.2 hxr, sub_zero,
+        abs_zero, hev.fderiv_eq, (hasFDerivAt_const (0 : ℝ) x).fderiv, norm_zero]
+      exact ⟨by positivity, by positivity⟩
+  · filter_upwards [hnear t ht ε hε] with s hs i x hx hi
+    obtain ⟨hsI, hs⟩ := hs
+    by_cases hxr : ‖x‖ ≤ r
+    · rw [hD s hsI t ht i x hx.2]
+      exact (hs i x hx hxr).2 hi
+    · push Not at hxr
+      rw [hD s hsI t ht i x hx.2, hFfar s hsI i x hx.2 hxr, hFfar t ht i x hx.2 hxr, sub_zero,
+        abs_zero]
+      have := hx.1
+      positivity
+
+/-- The jets `θ_xxy(0) = η_xy(0)` and `ω_xy(0)` of `W` are continuous on the horizon of a
+bootstrap history. -/
+private theorem continuousOn_mixedDerivAtOrigin_perturbation
+    (h : S.IsBootstrapHistory P D χ ν ν₂ δ) (hP : P.Spec) (hν : 0 < ν) :
+    ContinuousOn (fun t ↦ mixedDerivAtOrigin (S.perturbation P χ ν t).eta) (Icc 0 S.horizon) ∧
+      ContinuousOn (fun t ↦ mixedDerivAtOrigin (S.perturbation P χ ν t).omega)
+        (Icc 0 S.horizon) := by
+  obtain ⟨_, kk, _, _, _, T, hA, hT⟩ := h.admissible
+  have hχ := hA.cutoff
+  have hsub := Icc_subset_lifeSpan hT
+  have hk := hA.order
+  have hω : ∀ s ∈ Icc 0 S.horizon, ContDiff ℝ 3 (fun y ↦ S.sol.vorticity y s) := fun s hs ↦
+    ((hA.slices s (hsub hs)).1.1).of_le (by exact_mod_cast (by omega))
+  have hθ : ∀ s ∈ Icc 0 S.horizon, ContDiff ℝ 4 (fun y ↦ S.sol.temperature y s) := fun s hs ↦
+    ((hA.slices s (hsub hs)).2.1).of_le (by exact_mod_cast (by omega))
+  constructor
+  · -- the jet `η_xy(0)` of `W`
+    have hYc : ContinuousOn (fun s ↦ (∂[(0 : Fin 2)] (∂[(1 : Fin 2)]
+        (∂[(0 : Fin 2)] fun y ↦ S.sol.temperature y s))) 0) (Icc 0 S.horizon) :=
+      IsSmoothFamilyOn.continuousOn_iteratedPartialDeriv_apply [0, 1, 0]
+        ((hA.isSmoothFamilyOn_temperature.mono_set hsub).mono (by norm_num)) 0
+    refine (hYc.sub (continuousOn_const (c := mixedDerivAtOrigin P.state.eta))).congr
+      fun s hs ↦ ?_
+    exact (originJet_perturbation_eq hP hχ hν ((hω s hs).of_le (by norm_num))
+      ((hθ s hs).of_le (by norm_num))).2.1
+  · -- the jet `ω_xy(0)` of `W`
+    have hXc : ContinuousOn (fun s ↦ (∂[(0 : Fin 2)] (∂[(1 : Fin 2)]
+        fun y ↦ S.sol.vorticity y s)) 0) (Icc 0 S.horizon) :=
+      IsSmoothFamilyOn.continuousOn_iteratedPartialDeriv_apply [0, 1]
+        ((hA.isSmoothFamilyOn_vorticity.mono_set hsub).mono (by norm_num)) 0
+    refine (hXc.sub (continuousOn_const (c := mixedDerivAtOrigin P.vorticity))).congr
+      fun s hs ↦ ?_
+    exact (originJet_perturbation_eq hP hχ hν ((hω s hs).of_le (by norm_num))
+      ((hθ s hs).of_le (by norm_num))).1
+
 /-- **The regularity behind the continuity of `E_{4,m}` along a bootstrap history**, Part I,
 Lemma 4.7 for the 3D Euler split: under `P.Spec`, the certificate bundle and a bound of the 3D
 strain `u_x(Ψ̄)(0)` of the profile stream on the horizon, `W₁` and `W` satisfy
@@ -464,11 +638,6 @@ theorem isModifiedEnergyRegularOn (h : S.IsBootstrapHistory P D χ ν ν₂ δ) 
     simp only [hFdef]
     rw [hA', hG']
     ring
-  -- the jets of the representative at the origin do not depend on time
-  have P0 : ∀ s ∈ Icc 0 S.horizon, ∀ i (w : List (Fin 2)), w.length ≤ 2 →
-      componentParity i * (-1) ^ w.count 0 = -1 → iteratedPartialDeriv w (F s i) 0 = 0 :=
-    fun s hs i w hw hε ↦
-      iteratedPartialDeriv_eq_zero_of_parity (k := 3) (hFc s hs i) (hFpar s hs i) w (by omega) hε
   have T0 : ∀ s ∈ Icc 0 S.horizon, ∀ i : Fin 3, i ≠ 2 → iteratedPartialDeriv [0] (F s i) 0 =
       ![xDerivAtOrigin P.vorticity, xxDerivAtOrigin P.temperature, 0] i := by
     intro s hs i hi
@@ -489,62 +658,12 @@ theorem isModifiedEnergyRegularOn (h : S.IsBootstrapHistory P D χ ν ν₂ δ) 
   have J : ∀ s ∈ Icc 0 S.horizon, ∀ i,
       iteratedPartialDeriv (jetWord i) (F s i) 0 = P.state.originJet i :=
     fun s hs i ↦ h.jets_totalState_sub_finiteRankPart hP C hν hd s hs i
-  have Sw : ∀ s ∈ Icc 0 S.horizon, ∀ i,
-      iteratedPartialDeriv [1, 0] (F s i) 0 = iteratedPartialDeriv [0, 1] (F s i) 0 :=
-    fun s hs i ↦ partialDeriv_partialDeriv_comm 1 0 ((hFc s hs i).of_le (by norm_num)) 0
   have Ax : ∀ s ∈ Icc 0 S.horizon, ∀ m ≤ 2,
       iteratedPartialDeriv (List.replicate m (1 : Fin 2)) (F s 2) 0 = 0 := fun s hs m hm ↦
     iteratedPartialDeriv_replicate_one_eq_zero_of_axis
       ((hFc s hs 2).of_le (by exact_mod_cast (by omega : m ≤ 3))) (half_pos hν)
       fun y hy ↦ hFaxis s hs 2 y hy.1.le fun _ ↦ hy.2
-  -- so every word of length at most two has the same value at the origin at all times
-  have hword : ∀ s ∈ Icc 0 S.horizon, ∀ t ∈ Icc 0 S.horizon, ∀ i (w : List (Fin 2)),
-      w.length ≤ 2 → iteratedPartialDeriv w (F s i) 0 = iteratedPartialDeriv w (F t i) 0 := by
-    intro s hs t ht i w hw
-    have par : componentParity i * (-1) ^ w.count 0 = -1 →
-        iteratedPartialDeriv w (F s i) 0 = iteratedPartialDeriv w (F t i) 0 :=
-      fun hε ↦ (P0 s hs i w hw hε).trans (P0 t ht i w hw hε).symm
-    rcases w with _ | ⟨a, _ | ⟨c, _ | ⟨e, w⟩⟩⟩
-    · fin_cases i
-      · exact par (by norm_num [componentParity])
-      · exact par (by norm_num [componentParity])
-      · exact (Ax s hs 0 (by norm_num)).trans (Ax t ht 0 (by norm_num)).symm
-    · fin_cases i <;> fin_cases a
-      · exact (T0 s hs 0 (by decide)).trans (T0 t ht 0 (by decide)).symm
-      · exact par (by norm_num [componentParity])
-      · exact (T0 s hs 1 (by decide)).trans (T0 t ht 1 (by decide)).symm
-      · exact par (by norm_num [componentParity])
-      · exact par (by norm_num [componentParity])
-      · exact (Ax s hs 1 (by norm_num)).trans (Ax t ht 1 (by norm_num)).symm
-    · fin_cases i <;> fin_cases a <;> fin_cases c
-      · exact par (by norm_num [componentParity])
-      · exact (J s hs 0).trans (J t ht 0).symm
-      · exact (Sw s hs 0).trans ((J s hs 0).trans ((J t ht 0).symm.trans (Sw t ht 0).symm))
-      · exact par (by norm_num [componentParity])
-      · exact par (by norm_num [componentParity])
-      · exact (J s hs 1).trans (J t ht 1).symm
-      · exact (Sw s hs 1).trans ((J s hs 1).trans ((J t ht 1).symm.trans (Sw t ht 1).symm))
-      · exact par (by norm_num [componentParity])
-      · exact (J s hs 2).trans (J t ht 2).symm
-      · exact par (by norm_num [componentParity])
-      · exact par (by norm_num [componentParity])
-      · exact (Ax s hs 2 (by norm_num)).trans (Ax t ht 2 (by norm_num)).symm
-    · simp at hw
-  -- hence the difference of two times vanishes to second order at the origin
-  have h0 : ∀ s ∈ Icc 0 S.horizon, ∀ t ∈ Icc 0 S.horizon, ∀ i, ∀ j < 3,
-      iteratedFDeriv ℝ j (fun y ↦ F s i y - F t i y) 0 = 0 := by
-    intro s hs t ht i j hj
-    have hgC : ContDiff ℝ 3 (fun y ↦ F s i y - F t i y) := (hFc s hs i).sub (hFc t ht i)
-    have hle := norm_iteratedFDeriv_le_of_forall_word j (x := (0 : ℝ^2)) (η := 0)
-      ((hgC.of_le (by exact_mod_cast (by omega : j ≤ 3))).contDiffAt) fun w hw ↦ by
-        have hw3 : w.length ≤ 3 := by omega
-        have e : iteratedPartialDeriv w (fun y ↦ F s i y - F t i y) 0 =
-            iteratedPartialDeriv w (F s i) 0 - iteratedPartialDeriv w (F t i) 0 :=
-          congrFun (iteratedPartialDeriv_sub_of_contDiff w (f := F s i) (g := F t i)
-            ((hFc s hs i).of_le (by exact_mod_cast hw3))
-            ((hFc t ht i).of_le (by exact_mod_cast hw3))) 0
-        rw [e, hword s hs t ht i w (by omega), sub_self, norm_zero]
-    exact norm_le_zero_iff.1 (hle.trans (by simp))
+  have h0 := iteratedFDeriv_sub_eq_zero_of_jets hFc hFpar T0 J Ax
   -- the third derivatives of the representative are close for nearby times
   have hthird : ∀ t ∈ Icc 0 S.horizon, ∀ ε > 0, ∀ᶠ s in 𝓝[Icc 0 S.horizon] t, ∀ i,
       ∀ z ∈ closedBall (0 : ℝ^2) r,
@@ -581,38 +700,9 @@ theorem isModifiedEnergyRegularOn (h : S.IsBootstrapHistory P D χ ν ν₂ δ) 
           abel
       _ ≤ ε / 2 + ε / 2 := (norm_sub_le _ _).trans (add_le_add hAz hGz)
       _ = ε := by ring
-  -- the near-field bounds of the differences
-  have hnear : ∀ t ∈ Icc 0 S.horizon, ∀ ε > 0, ∀ᶠ s in 𝓝[Icc 0 S.horizon] t,
-      s ∈ Icc 0 S.horizon ∧ ∀ i, ∀ x ∈ quadrant, ‖x‖ ≤ r →
-        (|F s i x - F t i x| ≤ ε * ‖x‖ ^ 3 ∧
-          ‖fderiv ℝ (fun y ↦ F s i y - F t i y) x‖ ≤ ε * ‖x‖ ^ 2) ∧
-        ((i = 2 → ‖x‖ < ν / 2) → |F s i x - F t i x| ≤ ε * (x 0 * ‖x‖ ^ 2)) := by
-    intro t ht ε hε
-    filter_upwards [self_mem_nhdsWithin, hthird t ht ε hε] with s hsI hs
-    refine ⟨hsI, fun i x hx hxr ↦ ?_⟩
-    have hgC : ContDiff ℝ 3 (fun y ↦ F s i y - F t i y) := (hFc s hsI i).sub (hFc t ht i)
-    have hδ : ∀ z : ℝ^2, 0 ≤ z 0 → 0 ≤ z 1 → ‖z‖ ≤ r →
-        ‖iteratedFDeriv ℝ 3 (fun y ↦ F s i y - F t i y) z‖ ≤ ε :=
-      fun z _ _ hzr ↦ hs i z (mem_closedBall_zero_iff.2 hzr)
-    refine ⟨abs_le_and_norm_fderiv_le_of_jets hgC (h0 s hsI t ht i) hδ hx.1.le hx.2.le hxr,
-      fun hi ↦ ?_⟩
-    have hx1 : x 1 ≤ ‖x‖ := (le_abs_self _).trans (abs_apply_le_norm x 1)
-    have hfoot : F s i (EuclideanSpace.single 1 (x 1)) -
-        F t i (EuclideanSpace.single 1 (x 1)) = 0 := by
-      rw [hFaxis s hsI i (x 1) hx.2.le (fun h2 ↦ hx1.trans_lt (hi h2)),
-        hFaxis t ht i (x 1) hx.2.le (fun h2 ↦ hx1.trans_lt (hi h2)), sub_zero]
-    exact (abs_le_and_norm_fderiv_le_of_foot hgC (h0 s hsI t ht i) hδ hx hxr hfoot).1
-  -- beyond the radius the differences vanish near the point
-  have hfar : ∀ s ∈ Icc 0 S.horizon, ∀ t ∈ Icc 0 S.horizon, ∀ i, ∀ x ∈ quadrant, r < ‖x‖ →
-      (fun y ↦ (S.remainder s).component i y - (S.remainder t).component i y) =ᶠ[𝓝 x]
-        fun _ ↦ 0 := by
-    intro s hs t ht i x hx hxr
-    have hU : IsOpen {y : ℝ^2 | 0 < y 1 ∧ r < ‖y‖} :=
-      (isOpen_lt continuous_const (EuclideanSpace.proj (1 : Fin 2)).continuous).and
-        (isOpen_lt continuous_const continuous_norm)
-    filter_upwards [hU.mem_nhds ⟨hx.2, hxr⟩] with y hy
-    rw [hD s hs t ht i y hy.1, hFfar s hs i y hy.1 hy.2, hFfar t ht i y hy.1 hy.2, sub_zero]
-  refine ⟨r + 1, ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩⟩
+  obtain ⟨hsub_le, hsub_le_axis⟩ := sub_le_of_representative hFc hD hFfar hFaxis h0 hthird
+  obtain ⟨hjη, hjω⟩ := continuousOn_mixedDerivAtOrigin_perturbation h hP hν
+  refine ⟨r + 1, ⟨?_, ?_, ?_, hsub_le, hsub_le_axis, ?_, hjη, hjω⟩⟩
   · -- the components of `W₁(t)` are differentiable on the quadrant
     intro t ht i x hx
     have hW := (SplitHistory.isSmoothToBoundary_perturbation (ν := ν) hP hχ S
@@ -640,33 +730,6 @@ theorem isModifiedEnergyRegularOn (h : S.IsBootstrapHistory P D χ ν ν₂ δ) 
         totalState_component_eq_zero_of_lt_norm (hsupp t ht) 0 hx.2
           ((le_max_left _ _).trans_lt hxr), sub_zero] at e
       exact sub_eq_zero.1 e
-  · -- the cubic bounds
-    intro t ht ε hε
-    filter_upwards [hnear t ht ε hε] with s hs i x hx
-    obtain ⟨hsI, hs⟩ := hs
-    by_cases hxr : ‖x‖ ≤ r
-    · have hev : (fun y ↦ (S.remainder s).component i y - (S.remainder t).component i y) =ᶠ[𝓝 x]
-          fun y ↦ F s i y - F t i y := by
-        filter_upwards [isOpen_upperHalfPlane.mem_nhds hx.2] with y hy using hD s hsI t ht i y hy
-      rw [hD s hsI t ht i x hx.2, hev.fderiv_eq]
-      exact (hs i x hx hxr).1
-    · push Not at hxr
-      have hev := hfar s hsI t ht i x hx hxr
-      rw [hD s hsI t ht i x hx.2, hFfar s hsI i x hx.2 hxr, hFfar t ht i x hx.2 hxr, sub_zero,
-        abs_zero, hev.fderiv_eq, (hasFDerivAt_const (0 : ℝ) x).fderiv, norm_zero]
-      exact ⟨by positivity, by positivity⟩
-  · -- the bounds vanishing on the axis
-    intro t ht ε hε
-    filter_upwards [hnear t ht ε hε] with s hs i x hx hi
-    obtain ⟨hsI, hs⟩ := hs
-    by_cases hxr : ‖x‖ ≤ r
-    · rw [hD s hsI t ht i x hx.2]
-      exact (hs i x hx hxr).2 hi
-    · push Not at hxr
-      rw [hD s hsI t ht i x hx.2, hFfar s hsI i x hx.2 hxr, hFfar t ht i x hx.2 hxr, sub_zero,
-        abs_zero]
-      have := hx.1
-      positivity
   · -- the vorticity of `W`
     intro t ht ε hε
     have hjω1 := (hA.jets.vorticity 1 (by norm_num)).mono (prod_mono subset_rfl hsub)
@@ -694,24 +757,6 @@ theorem isModifiedEnergyRegularOn (h : S.IsBootstrapHistory P D χ ν ν₂ δ) 
       rw [(hsupp s hsI x hx.2.le ((le_max_left _ _).trans hxr.le)).2,
         (hsupp t ht x hx.2.le ((le_max_left _ _).trans hxr.le)).2, sub_zero, abs_zero]
       exact mul_nonneg hε.le hx.1.le
-  · -- the jet `η_xy(0)` of `W`
-    have hYc : ContinuousOn (fun s ↦ (∂[(0 : Fin 2)] (∂[(1 : Fin 2)]
-        (∂[(0 : Fin 2)] fun y ↦ S.sol.temperature y s))) 0) (Icc 0 S.horizon) :=
-      IsSmoothFamilyOn.continuousOn_iteratedPartialDeriv_apply [0, 1, 0]
-        ((hA.isSmoothFamilyOn_temperature.mono_set hsub).mono (by norm_num)) 0
-    refine (hYc.sub (continuousOn_const (c := mixedDerivAtOrigin P.state.eta))).congr
-      fun s hs ↦ ?_
-    exact (originJet_perturbation_eq hP hχ hν ((hω s hs).of_le (by norm_num))
-      ((hθ s hs).of_le (by norm_num))).2.1
-  · -- the jet `ω_xy(0)` of `W`
-    have hXc : ContinuousOn (fun s ↦ (∂[(0 : Fin 2)] (∂[(1 : Fin 2)]
-        fun y ↦ S.sol.vorticity y s)) 0) (Icc 0 S.horizon) :=
-      IsSmoothFamilyOn.continuousOn_iteratedPartialDeriv_apply [0, 1]
-        ((hA.isSmoothFamilyOn_vorticity.mono_set hsub).mono (by norm_num)) 0
-    refine (hXc.sub (continuousOn_const (c := mixedDerivAtOrigin P.vorticity))).congr
-      fun s hs ↦ ?_
-    exact (originJet_perturbation_eq hP hχ hν ((hω s hs).of_le (by norm_num))
-      ((hθ s hs).of_le (by norm_num))).1
 
 /-- **Continuity of `E_{4,m}` along a bootstrap history**, given a bound of the 3D strain
 `u_x(Ψ̄)(0)` of the profile stream on the horizon: `t ↦ E_{4,m}(W₁(t), W(t))` is continuous on

@@ -701,7 +701,7 @@ theorem s_unq_4_auxEnergy (M : NNReal) (u₁ u₂ : R3 → R3)
       ≤ (6 * (M : ℝ)) * ∫ x, ∑ i : Fin 3, ((u₂ x) i - (u₁ x) i) ^ 2 := by
   have hc1 := fun i ↦ s_unq_4_auxEnergy_comp u₁ M hu₁ hu₁2 i
   have hc2 := fun i ↦ s_unq_4_auxEnergy_comp u₂ M hu₂ hu₂2 i
-  have hM0 : (0 : ℝ) ≤ M := M.2
+  have hM0 : (0 : ℝ) ≤ M := M.val_nonneg
   have hpm : ∀ (g : R3 → ℝ) (j : Fin 3), Measurable (pd3 j g) := fun g j ↦
     measurable_fderiv_apply_const ℝ g (e3 j)
   have hdl : ∀ i : Fin 3, LipschitzWith (M + M) (fun y ↦ (u₂ y) i - (u₁ y) i) := fun i ↦

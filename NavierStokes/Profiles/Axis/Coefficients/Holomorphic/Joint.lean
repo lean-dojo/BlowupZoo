@@ -71,7 +71,7 @@ private theorem hasDerivAt_compactFamily {K : Type*} [TopologicalSpace K] [Compa
     simpa only [mem_ball, dist_eq_norm, add_sub_cancel_left, sub_zero] using hv
   apply (ContinuousMap.norm_le _ (mul_nonneg hε.le (norm_nonneg v))).mpr
   intro z
-  simp only [ContinuousMap.sub_apply, ContinuousMap.smul_apply]
+  simp only [sub_apply, smul_apply]
   have hder : ∀ q ∈ ball y δ,
       HasDerivWithinAt (fun q ↦ V q z - q • V' y z)
         (V' q z - V' y z) (ball y δ) q := by
@@ -105,7 +105,7 @@ private theorem diskProfile_apply (I : Window) {ε R s : ℝ} (hε : 0 < ε)
     diskProfile I ε A c σ k Y z = complexProfile I ε A k Y z := by
   apply CompactSmoothFamily.family_apply
   exact (complexProfile_analytic I hε hR hs hs1 A k hY).continuousOn.comp_continuous
-    continuous_subtype_val (fun z ↦ hK z.2)
+    continuous_subtypeVal (fun z ↦ hK z.property)
 
 /-- The next radial derivative controls a whole disk in the supremum norm. -/
 private theorem diskProfile_norm_sub_le (I : Window) {ε R s : ℝ} (hε : 0 < ε)
@@ -118,15 +118,15 @@ private theorem diskProfile_norm_sub_le (I : Window) {ε R s : ℝ} (hε : 0 < �
     mul_nonneg (mul_nonneg (by norm_num) (jetConstant_nonneg hR hs hs1 _)) (norm_nonneg A)
   apply (ContinuousMap.norm_le _ (mul_nonneg hB (norm_nonneg (Y' - Y)))).mpr
   intro z
-  simp only [ContinuousMap.sub_apply,
+  simp only [sub_apply,
     diskProfile_apply I hε hR hs hs1 A c σ hK k hY.le z,
     diskProfile_apply I hε hR hs hs1 A c σ hK k hY'.le z]
   apply (convex_Ioo (-R) R).norm_image_sub_le_of_norm_hasDerivWithin_le
     (f' := fun y ↦ complexProfile I ε A (k + 1) y z)
     (fun y hy ↦ (complexProfile_hasDerivAt_Y I hε hR hs hs1 A k
-      (abs_lt.mpr hy) (hK z.2)).hasDerivWithinAt)
+      (abs_lt.mpr hy) (hK z.property)).hasDerivWithinAt)
     (fun y hy ↦ complexProfile_bound I hε hR hs hs1 A (k + 1)
-      (abs_lt.mpr hy).le (hK z.2).2.le)
+      (abs_lt.mpr hy).le (hK z.property).2.le)
     (abs_lt.mp hY) (abs_lt.mp hY')
 
 /-- The disk profile is continuous in the radius, in the supremum norm over the disk. -/
@@ -155,7 +155,7 @@ private theorem diskProfile_hasDerivAt (I : Window) {ε R s : ℝ} (hε : 0 < ε
   intro y hy z
   have hy' : |y| < R := abs_lt.mpr hy
   rw [diskProfile_apply I hε hR hs hs1 A c σ hK (k + 1) hy'.le z]
-  apply (complexProfile_hasDerivAt_Y I hε hR hs hs1 A k hy' (hK z.2)).congr_of_eventuallyEq
+  apply (complexProfile_hasDerivAt_Y I hε hR hs hs1 A k hy' (hK z.property)).congr_of_eventuallyEq
   filter_upwards [isOpen_Ioo.mem_nhds hy] with q hq
   exact diskProfile_apply I hε hR hs hs1 A c σ hK k (abs_lt.mpr hq).le z
 

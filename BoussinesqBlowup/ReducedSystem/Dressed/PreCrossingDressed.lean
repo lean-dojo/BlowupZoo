@@ -311,6 +311,66 @@ private theorem flatRealizedControl_derivs_bounded_aux_alg2 {ψ₀ t C H b : ℝ
       ψ₀ * (t / ψ₀ * (1 - H) + (1 + b) * H * C⁻¹) := by
   field_simp
 
+/-- The value of the argument of the arctangent in the over-tilt control lies in `[-Y, Y]`, a
+step of `flatRealizedControl_derivs_bounded_aux_ot`. -/
+private theorem flatRealizedControl_derivs_bounded_aux_otval {ψ₀ σv σM D DM sv Clo Y x c : ℝ}
+    (hψ : 0 < ψ₀) (htanpos : 0 < Real.tan ψ₀) (hτ2 : Real.tan ψ₀ / ψ₀ ≤ 1.0001) (hσM : 1 ≤ σM)
+    (hDM : 1 ≤ DM) (hσ : |σv| ≤ σM) (hD0 : 0 < D) (hDu : D ≤ DM) (hClo : 0 < Clo)
+    (hY : 2 + (1 + σM * DM) / Clo + 1 / Clo ≤ Y) (hx : x ∈ Ioo sv (sv + D)) (hc : Clo ≤ c) :
+    Real.tan ψ₀ / ψ₀ * (1 - flatStep (5 * x + -(5 * sv))) +
+      (1 + (σv * x + -(σv * sv)) * (-(1 / D) * x + (1 + sv / D)) * (-(1 / D) * x + (1 + sv / D)) *
+        (1 - flatStep (5 * x + (-(5 * (sv + D)) + 1)))) * flatStep (5 * x + -(5 * sv)) * c⁻¹ ∈
+      Icc (-Y) Y := by
+  have hxs : 0 < x - sv ∧ x - sv < D := ⟨by linarith [hx.1], by linarith [hx.2]⟩
+  have hH01 : ∀ z : ℝ, 0 ≤ flatStep z ∧ flatStep z ≤ 1 := flatRealizedControl_smooth_step_aux
+  have h1 := hH01 (5 * x + -(5 * sv))
+  have h2 := hH01 (5 * x + (-(5 * (sv + D)) + 1))
+  have hl : 0 ≤ -(1 / D) * x + (1 + sv / D) ∧ -(1 / D) * x + (1 + sv / D) ≤ 1 := by
+    have e : -(1 / D) * x + (1 + sv / D) = 1 - (x - sv) / D := by ring
+    rw [e]; exact ⟨by rw [sub_nonneg, div_le_one hD0]; linarith,
+        by linarith [div_nonneg hxs.1.le hD0.le]⟩
+  have ha : |σv * x + -(σv * sv)| ≤ σM * DM := by
+    rw [show σv * x + -(σv * sv) = σv * (x - sv) by ring, abs_mul]
+    have : |x - sv| ≤ DM := by rw [abs_of_pos hxs.1]; linarith
+    exact mul_le_mul hσ this (abs_nonneg _) (by linarith)
+  have hbPx : |(σv * x + -(σv * sv)) * (-(1 / D) * x + (1 + sv / D)) *
+      (-(1 / D) * x + (1 + sv / D))| ≤ σM * DM := by
+    rw [abs_mul, abs_mul, abs_of_nonneg hl.1]
+    calc |σv * x + -(σv * sv)| * (-(1 / D) * x + (1 + sv / D)) * (-(1 / D) * x + (1 + sv / D))
+        ≤ σM * DM * 1 * 1 := by
+          refine mul_le_mul (mul_le_mul ha hl.2 hl.1 (by positivity)) hl.2 hl.1 (by positivity)
+      _ = σM * DM := by ring
+  have hCx : 0 < c := hClo.trans_le hc
+  have hinv : c⁻¹ ≤ 1 / Clo := by rw [one_div]; exact inv_anti₀ hClo hc
+  have hinv0 : 0 ≤ c⁻¹ := by positivity
+  have hT1x : |Real.tan ψ₀ / ψ₀ * (1 - flatStep (5 * x + -(5 * sv)))| ≤ 2 := by
+    rw [abs_mul, abs_of_pos (by positivity), abs_of_nonneg (by linarith [h1.2])]
+    have := mul_le_mul hτ2 (by linarith [h1.1] : 1 - flatStep (5 * x + -(5 * sv)) ≤ 1)
+        (by linarith [h1.2]) (by norm_num)
+    linarith
+  have hq : |1 + (σv * x + -(σv * sv)) * (-(1 / D) * x + (1 + sv / D)) *
+      (-(1 / D) * x + (1 + sv / D)) *
+      (1 - flatStep (5 * x + (-(5 * (sv + D)) + 1)))| ≤ 1 + σM * DM := by
+    refine (abs_add_le _ _).trans ?_
+    rw [abs_one, abs_mul, abs_of_nonneg
+        (by linarith [h2.2] : 0 ≤ 1 - flatStep (5 * x + (-(5 * (sv + D)) + 1)))]
+    have :=
+      mul_le_mul hbPx (by linarith [h2.1] : 1 - flatStep (5 * x + (-(5 * (sv + D)) + 1)) ≤ 1)
+      (by linarith [h2.2]) (by positivity)
+    linarith
+  have hT2x : |(1 + (σv * x + -(σv * sv)) * (-(1 / D) * x + (1 + sv / D)) *
+      (-(1 / D) * x + (1 + sv / D)) *
+      (1 - flatStep (5 * x + (-(5 * (sv + D)) + 1)))) * flatStep (5 * x +
+        -(5 * sv)) * c⁻¹| ≤
+      (1 + σM * DM) / Clo := by
+    rw [abs_mul, abs_mul, abs_of_nonneg h1.1, abs_of_nonneg hinv0]
+    calc _ ≤ (1 + σM * DM) * 1 * (1 / Clo) :=
+          mul_le_mul (mul_le_mul hq h1.2 h1.1 (by positivity)) hinv hinv0 (by positivity)
+      _ = (1 + σM * DM) / Clo := by ring
+  have hsum := (abs_add_le _ _).trans (add_le_add hT1x hT2x)
+  have hY' : 2 + (1 + σM * DM) / Clo ≤ Y := by have := one_div_pos.2 hClo; linarith
+  exact ⟨by linarith [(abs_le.mp (hsum.trans hY')).1], (abs_le.mp (hsum.trans hY')).2⟩
+
 /-- Derivative bounds for the realized control inside the over-tilt window. Some `K ≥ 0` works
 uniformly for `ψ₀ ∈ (0, 1 / 100]`, `|σv| ≤ σM`, `D ∈ [Dlo, DM]` and every smooth turn `Cfun` with
 values in `[Clo, CM]` after `sv` and derivatives of order `1` to `J` at most `B ^ i`. For such data
@@ -457,55 +517,9 @@ private theorem flatRealizedControl_derivs_bounded_aux_ot {J : ℕ} {σM Dlo DM 
     (((contDiffOn_const.add ((((haff σv _).mul (haff _ _)).mul (haff _ _)).contDiffOn.mul
       (contDiffOn_const.sub (hHs 5 _)))).mul (hHs 5 _)).mul hicV) hx hT1 hT2
   have hH01 : ∀ z : ℝ, 0 ≤ flatStep z ∧ flatStep z ≤ 1 := flatRealizedControl_smooth_step_aux
-  have hAfx : Af x ∈ Icc (-Y) Y := by
-    have h1 := hH01 (5 * x + -(5 * sv))
-    have h2 := hH01 (5 * x + (-(5 * (sv + D)) + 1))
-    have hl : 0 ≤ -(1 / D) * x + (1 + sv / D) ∧ -(1 / D) * x + (1 + sv / D) ≤ 1 := by
-      have e : -(1 / D) * x + (1 + sv / D) = 1 - (x - sv) / D := by ring
-      rw [e]; exact ⟨by rw [sub_nonneg, div_le_one hD0]; linarith,
-          by linarith [div_nonneg hxs.1.le hD0.le]⟩
-    have ha : |σv * x + -(σv * sv)| ≤ σM * DM := by
-      rw [show σv * x + -(σv * sv) = σv * (x - sv) by ring, abs_mul]
-      have : |x - sv| ≤ DM := by rw [abs_of_pos hxs.1]; linarith
-      exact mul_le_mul hσ this (abs_nonneg _) (by linarith)
-    have hbPx : |(σv * x + -(σv * sv)) * (-(1 / D) * x + (1 + sv / D)) *
-        (-(1 / D) * x + (1 + sv / D))| ≤ σM * DM := by
-      rw [abs_mul, abs_mul, abs_of_nonneg hl.1]
-      calc |σv * x + -(σv * sv)| * (-(1 / D) * x + (1 + sv / D)) * (-(1 / D) * x + (1 + sv / D))
-          ≤ σM * DM * 1 * 1 := by
-            refine mul_le_mul (mul_le_mul ha hl.2 hl.1 (by positivity)) hl.2 hl.1 (by positivity)
-        _ = σM * DM := by ring
-    have hCx : 0 < Cfun x := hCpos x hx
-    have hinv : (Cfun x)⁻¹ ≤ 1 / Clo := by rw [one_div]; exact inv_anti₀ hClo (hCI x (hVsv x hx)).1
-    have hinv0 : 0 ≤ (Cfun x)⁻¹ := by positivity
-    have hT1x : |Real.tan ψ₀ / ψ₀ * (1 - flatStep (5 * x + -(5 * sv)))| ≤ 2 := by
-      rw [abs_mul, abs_of_pos (by positivity), abs_of_nonneg (by linarith [h1.2])]
-      have := mul_le_mul hτ2 (by linarith [h1.1] : 1 - flatStep (5 * x + -(5 * sv)) ≤ 1)
-          (by linarith [h1.2]) (by norm_num)
-      linarith
-    have hq : |1 + (σv * x + -(σv * sv)) * (-(1 / D) * x + (1 + sv / D)) *
-        (-(1 / D) * x + (1 + sv / D)) *
-        (1 - flatStep (5 * x + (-(5 * (sv + D)) + 1)))| ≤ 1 + σM * DM := by
-      refine (abs_add_le _ _).trans ?_
-      rw [abs_one, abs_mul, abs_of_nonneg
-          (by linarith [h2.2] : 0 ≤ 1 - flatStep (5 * x + (-(5 * (sv + D)) + 1)))]
-      have :=
-        mul_le_mul hbPx (by linarith [h2.1] : 1 - flatStep (5 * x + (-(5 * (sv + D)) + 1)) ≤ 1)
-        (by linarith [h2.2]) (by positivity)
-      linarith
-    have hT2x : |(1 + (σv * x + -(σv * sv)) * (-(1 / D) * x + (1 + sv / D)) *
-        (-(1 / D) * x + (1 + sv / D)) *
-        (1 - flatStep (5 * x + (-(5 * (sv + D)) + 1)))) * flatStep (5 * x +
-          -(5 * sv)) * (Cfun x)⁻¹| ≤
-        (1 + σM * DM) / Clo := by
-      rw [abs_mul, abs_mul, abs_of_nonneg h1.1, abs_of_nonneg hinv0]
-      calc _ ≤ (1 + σM * DM) * 1 * (1 / Clo) :=
-            mul_le_mul (mul_le_mul hq h1.2 h1.1 (by positivity)) hinv hinv0 (by positivity)
-        _ = (1 + σM * DM) / Clo := by ring
-    have hsum := (abs_add_le _ _).trans (add_le_add hT1x hT2x)
-    have hY' : 2 + (1 + σM * DM) / Clo ≤ Y := by have := one_div_pos.2 hClo; linarith
-    simp only [hAf]
-    exact ⟨by linarith [(abs_le.mp (hsum.trans hY')).1], (abs_le.mp (hsum.trans hY')).2⟩
+  have hAfx : Af x ∈ Icc (-Y) Y :=
+    flatRealizedControl_derivs_bounded_aux_otval hψ htanpos hτ2 hσM hDM hσ hD0 hDu hClo hY hx
+      (hCI x (hVsv x hx)).1
   have hg : ContDiff ℝ ∞ (fun y : ℝ ↦ Real.arctan (ψ₀ * y) / ψ₀) :=
     (Real.contDiff_arctan.comp (contDiff_const.mul contDiff_id)).div_const ψ₀
   have hKA1 : 1 ≤ KA := le_max_left _ _

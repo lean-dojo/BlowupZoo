@@ -342,9 +342,9 @@ private theorem trow_O9_s_unq_4_aux_c2_polyBall0 {M : ℕ} (G : Analysis.Poly M)
     |iteratedPartialDeriv w (Analysis.Poly.eval G) x| ≤
       ((M : ℝ) + 1) ^ 2 * (A * ((M : ℝ) + 1) ^ (M + 2) * ((M : ℝ) + 1) ^ (M + 2) * 2 ^ M) := by
   have hRf : Analysis.Poly.eval G = fun y ↦ ∑ ij : Analysis.Idx M,
-      (if (ij.1.1 : ℕ) + ij.1.2 < 0 then 0 else
-        G ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))) *
-            Analysis.monom ij.1.1 ij.1.2 y := by
+      (if (ij.val.1 : ℕ) + ij.val.2 < 0 then 0 else
+        G ij / ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ))) *
+            Analysis.monom ij.val.1 ij.val.2 y := by
     rw [Analysis.D3_2_equiv_aux1]
     funext y; simp
   have hsmooth : ContDiff ℝ (⊤ : ℕ∞) (Analysis.Poly.eval G) := Analysis.D3_2_equiv_aux2 G
@@ -358,32 +358,32 @@ private theorem trow_O9_s_unq_4_aux_c2_polyBall0 {M : ℕ} (G : Analysis.Poly M)
 `(M + 1) ^ 2 (M + 1) ^ (M + 2) (M + 1) ^ (M + 2) 2 ^ M`, with an extra factor `ℓ'` at order zero. -/
 theorem trow_O11_s_cyl_2_aux_polyBall1 {M : ℕ} (G : Analysis.Poly M) (A ℓ' : ℝ) (hA : 0 ≤ A)
     (hℓ : 0 < ℓ') (hℓ1 : ℓ' ≤ 1)
-    (hG : ∀ ij : Analysis.Idx M, 1 ≤ (ij.1.1 : ℕ) + ij.1.2 → |G ij| ≤ A) (w : List (Fin 2))
+    (hG : ∀ ij : Analysis.Idx M, 1 ≤ (ij.val.1 : ℕ) + ij.val.2 → |G ij| ≤ A) (w : List (Fin 2))
     (e : ℕ) (he : max (1 - w.length) 0 = e) (x : R2) (hx : ‖x‖ ≤ 2 * ℓ') :
     |iteratedPartialDeriv w (fun y ↦ Analysis.Poly.eval G y - Analysis.Poly.eval G 0) x| ≤
       ((M : ℝ) + 1) ^ 2 * (A * ((M : ℝ) + 1) ^ (M + 2) * ((M : ℝ) + 1) ^ (M + 2) * 2 ^ M) *
         ℓ' ^ e := by
   have hRf : (fun y ↦ Analysis.Poly.eval G y - Analysis.Poly.eval G 0) =
-      fun y ↦ ∑ ij : Analysis.Idx M, (if (ij.1.1 : ℕ) + ij.1.2 < 1 then 0 else
-        G ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))) *
-            Analysis.monom ij.1.1 ij.1.2 y := by
+      fun y ↦ ∑ ij : Analysis.Idx M, (if (ij.val.1 : ℕ) + ij.val.2 < 1 then 0 else
+        G ij / ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ))) *
+            Analysis.monom ij.val.1 ij.val.2 y := by
     funext y
     rw [Analysis.D3_2_equiv_aux1]
     simp only
     rw [← Finset.sum_sub_distrib]
     refine Finset.sum_congr rfl fun ij _ ↦ ?_
-    by_cases h0 : (ij.1.1 : ℕ) + ij.1.2 < 1
-    · have hi : (ij.1.1 : ℕ) = 0 := by omega
-      have hj : (ij.1.2 : ℕ) = 0 := by omega
+    by_cases h0 : (ij.val.1 : ℕ) + ij.val.2 < 1
+    · have hi : (ij.val.1 : ℕ) = 0 := by omega
+      have hj : (ij.val.2 : ℕ) = 0 := by omega
       rw [ite_eq_left h0, hi, hj]
       simp [Analysis.monom]
     · rw [ite_eq_right h0, Analysis.monom_zero]
-      have : ¬ ((ij.1.1 : ℕ) = 0 ∧ (ij.1.2 : ℕ) = 0) := by omega
+      have : ¬ ((ij.val.1 : ℕ) = 0 ∧ (ij.val.2 : ℕ) = 0) := by omega
       rw [ite_eq_right this]; ring
   have hsmooth : ContDiff ℝ (⊤ : ℕ∞) (fun y ↦
-      ∑ ij : Analysis.Idx M, (if (ij.1.1 : ℕ) + ij.1.2 < 1 then 0 else
-        G ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))) *
-            Analysis.monom ij.1.1 ij.1.2 y) :=
+      ∑ ij : Analysis.Idx M, (if (ij.val.1 : ℕ) + ij.val.2 < 1 then 0 else
+        G ij / ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ))) *
+            Analysis.monom ij.val.1 ij.val.2 y) :=
     ContDiff.sum fun ij _ ↦ Analysis.const_mul_monom_contDiff _ _ _
   rw [hRf, Analysis.iterPartial_eq_mixedPartial (hsmooth.of_le (by exact_mod_cast le_top)) w le_rfl]
   have hcnt := PDE.count_zero_add_count_one w
@@ -413,8 +413,8 @@ private theorem trow_O9_s_unq_4_aux_c2_coeffBall {a₀ b₀ : ℝ} (hab : a₀ <
       ContDiffOn ℝ ∞ (fun t ↦ Analysis.jet M (h t) ij) (Icc a₀ b₀) := by
     intro ij
     change ContDiffOn ℝ ∞ (fun t ↦
-        iteratedPartialDeriv (List.replicate ij.1.1 (0 : Fin 2) ++
-          List.replicate ij.1.2 (1 : Fin 2)) (h t) 0) (Icc a₀ b₀)
+        iteratedPartialDeriv (List.replicate ij.val.1 (0 : Fin 2) ++
+          List.replicate ij.val.2 (1 : Fin 2)) (h t) 0) (Icc a₀ b₀)
     exact Layer.nodeRows_smooth_aux_node hab hρ hj _
   have hXt : ContDiffOn ℝ ∞ (fun t ↦ Analysis.jet M (h t)) (Icc a₀ b₀) := contDiffOn_pi.2 hcoord
   have hfam : ∀ t x, Analysis.taylorTrunc M (h t) x =
@@ -423,8 +423,8 @@ private theorem trow_O9_s_unq_4_aux_c2_coeffBall {a₀ b₀ : ℝ} (hab : a₀ <
   have hevalLin : ∀ x : R2, ∃ Ev : Analysis.Poly M →L[ℝ] ℝ, ∀ G, Ev G = Analysis.Poly.eval G x := by
     intro x
     refine ⟨∑ ij : Analysis.Idx M,
-        (Analysis.monom ij.1.1 ij.1.2 x /
-          ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))) •
+        (Analysis.monom ij.val.1 ij.val.2 x /
+          ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ))) •
       (ContinuousLinearMap.proj ij : Analysis.Poly M →L[ℝ] ℝ), fun G ↦ ?_⟩
     rw [Analysis.D3_2_equiv_aux1]
     simp only [FunLike.coe_sum, Finset.sum_apply, FunLike.coe_smul, Pi.smul_apply,
@@ -434,8 +434,9 @@ private theorem trow_O9_s_unq_4_aux_c2_coeffBall {a₀ b₀ : ℝ} (hab : a₀ <
   refine ⟨?_, ?_⟩
   · have heq : (fun z : ℝ × R2 ↦ Analysis.taylorTrunc M (h z.1) z.2) = fun z ↦
         ∑ ij : Analysis.Idx M,
-        (Analysis.jet M (h z.1) ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))) *
-          Analysis.monom ij.1.1 ij.1.2 z.2 := by
+        (Analysis.jet M (h z.1) ij / ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 :
+            ℝ))) *
+          Analysis.monom ij.val.1 ij.val.2 z.2 := by
       funext z; rw [hfam, Analysis.D3_2_equiv_aux1]
     change ContDiffOn ℝ ∞ (fun z : ℝ × R2 ↦ Analysis.taylorTrunc M (h z.1) z.2) (Icc a₀ b₀ ×ˢ univ)
     rw [heq]
@@ -456,9 +457,9 @@ private theorem trow_O9_s_unq_4_aux_c2_coeffBall {a₀ b₀ : ℝ} (hab : a₀ <
     rw [hder]
     have hG : ∀ ij : Analysis.Idx M, |Gt ij| ≤ Abar a t := by
       intro ij
-      set w₀ : List (Fin 2) := List.replicate ij.1.1 (0 : Fin 2) ++
-          List.replicate ij.1.2 (1 : Fin 2) with hw₀
-      have hlen : w₀.length = (ij.1.1 : ℕ) + (ij.1.2 : ℕ) := by simp [hw₀]
+      set w₀ : List (Fin 2) := List.replicate ij.val.1 (0 : Fin 2) ++
+          List.replicate ij.val.2 (1 : Fin 2) with hw₀
+      have hlen : w₀.length = (ij.val.1 : ℕ) + (ij.val.2 : ℕ) := by simp [hw₀]
       have hproj : Gt ij = iteratedDerivWithin a (fun s ↦ iteratedPartialDeriv w₀ (h s) 0)
           (Icc a₀ b₀) t := by
         have h1 := Layer.timeRows_Xt_aux_clm (ContinuousLinearMap.proj ij : Analysis.Poly M →L[ℝ] ℝ)
@@ -467,7 +468,7 @@ private theorem trow_O9_s_unq_4_aux_c2_coeffBall {a₀ b₀ : ℝ} (hab : a₀ <
         rw [hGt, ← h1]
         rfl
       rw [hproj]
-      have hdeg : w₀.length ≤ M := by rw [hlen]; exact ij.2
+      have hdeg : w₀.length ≤ M := by rw [hlen]; exact ij.property
       exact (hh.2 w₀ hdeg a ha t ht).trans (hAA a ha _ hdeg t ht)
     exact trow_O9_s_unq_4_aux_c2_polyBall0 Gt (Abar a t) ℓ' (hAbar0 a t) hℓ hℓ1 hG w y hy
 
@@ -481,7 +482,7 @@ theorem trow_O7_aux_p_coeffRepr1 {a₀ b₀ : ℝ} (hab : a₀ < b₀) {h : ℝ 
     (hAA : ∀ a ≤ jm, ∀ m ≤ M, ∀ t ∈ Icc a₀ b₀, A a m t ≤ Abar a t) :
     Layer.EnvSmooth (Icc a₀ b₀) (fun t x ↦ Analysis.taylorTrunc M (h t) x - h t 0) ∧
     ∀ a ≤ jm, ∀ t ∈ Icc a₀ b₀, ∃ G : Analysis.Poly M,
-      (∀ ij : Analysis.Idx M, 1 ≤ (ij.1.1 : ℕ) + ij.1.2 → |G ij| ≤ Abar a t) ∧
+      (∀ ij : Analysis.Idx M, 1 ≤ (ij.val.1 : ℕ) + ij.val.2 → |G ij| ≤ Abar a t) ∧
       (fun x ↦ iteratedDerivWithin a (fun s ↦
         Analysis.taylorTrunc M (h s) x - h s 0) (Icc a₀ b₀) t) =
         fun x ↦ Analysis.Poly.eval G x - Analysis.Poly.eval G 0 := by
@@ -491,8 +492,8 @@ theorem trow_O7_aux_p_coeffRepr1 {a₀ b₀ : ℝ} (hab : a₀ < b₀) {h : ℝ 
       ContDiffOn ℝ ∞ (fun t ↦ Analysis.jet M (h t) ij) (Icc a₀ b₀) := by
     intro ij
     change ContDiffOn ℝ ∞ (fun t ↦
-        iteratedPartialDeriv (List.replicate ij.1.1 (0 : Fin 2) ++
-          List.replicate ij.1.2 (1 : Fin 2)) (h t) 0) (Icc a₀ b₀)
+        iteratedPartialDeriv (List.replicate ij.val.1 (0 : Fin 2) ++
+          List.replicate ij.val.2 (1 : Fin 2)) (h t) 0) (Icc a₀ b₀)
     exact Layer.nodeRows_smooth_aux_node hab hρ hj _
   have hXt : ContDiffOn ℝ ∞ (fun t ↦ Analysis.jet M (h t)) (Icc a₀ b₀) := contDiffOn_pi.2 hcoord
   have hfam : ∀ t x, Analysis.taylorTrunc M (h t) x =
@@ -507,8 +508,8 @@ theorem trow_O7_aux_p_coeffRepr1 {a₀ b₀ : ℝ} (hab : a₀ < b₀) {h : ℝ 
   have hevalLin : ∀ x : R2, ∃ Ev : Analysis.Poly M →L[ℝ] ℝ, ∀ G, Ev G = Analysis.Poly.eval G x := by
     intro x
     refine ⟨∑ ij : Analysis.Idx M,
-        (Analysis.monom ij.1.1 ij.1.2 x /
-          ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))) •
+        (Analysis.monom ij.val.1 ij.val.2 x /
+          ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ))) •
       (ContinuousLinearMap.proj ij : Analysis.Poly M →L[ℝ] ℝ), fun G ↦ ?_⟩
     rw [Analysis.D3_2_equiv_aux1]
     simp only [FunLike.coe_sum, Finset.sum_apply, FunLike.coe_smul, Pi.smul_apply,
@@ -569,11 +570,11 @@ theorem trow_O7_aux_p_coeffRepr1 {a₀ b₀ : ℝ} (hab : a₀ < b₀) {h : ℝ 
           fun s ↦ Analysis.Poly.eval (Analysis.jet M (h s)) x -
             Analysis.Poly.eval (Analysis.jet M (h s)) 0 from rfl] at hsub
       rw [hsub, hderx x, hderx 0]
-    have hG : ∀ ij : Analysis.Idx M, 1 ≤ (ij.1.1 : ℕ) + ij.1.2 → |Gt ij| ≤ Abar a t := by
+    have hG : ∀ ij : Analysis.Idx M, 1 ≤ (ij.val.1 : ℕ) + ij.val.2 → |Gt ij| ≤ Abar a t := by
       intro ij _
-      set w₀ : List (Fin 2) := List.replicate ij.1.1 (0 : Fin 2) ++
-          List.replicate ij.1.2 (1 : Fin 2) with hw₀
-      have hlen : w₀.length = (ij.1.1 : ℕ) + (ij.1.2 : ℕ) := by simp [hw₀]
+      set w₀ : List (Fin 2) := List.replicate ij.val.1 (0 : Fin 2) ++
+          List.replicate ij.val.2 (1 : Fin 2) with hw₀
+      have hlen : w₀.length = (ij.val.1 : ℕ) + (ij.val.2 : ℕ) := by simp [hw₀]
       have hproj : Gt ij = iteratedDerivWithin a (fun s ↦ iteratedPartialDeriv w₀ (h s) 0)
           (Icc a₀ b₀) t := by
         have h1 := Layer.timeRows_Xt_aux_clm (ContinuousLinearMap.proj ij : Analysis.Poly M →L[ℝ] ℝ)
@@ -582,7 +583,7 @@ theorem trow_O7_aux_p_coeffRepr1 {a₀ b₀ : ℝ} (hab : a₀ < b₀) {h : ℝ 
         rw [hGt, ← h1]
         rfl
       rw [hproj]
-      have hdeg : w₀.length ≤ M := by rw [hlen]; exact ij.2
+      have hdeg : w₀.length ≤ M := by rw [hlen]; exact ij.property
       exact (hh.2 w₀ hdeg a ha t ht).trans (hAA a ha _ hdeg t ht)
     exact ⟨Gt, hG, hder⟩
 
@@ -612,9 +613,9 @@ private theorem trow_O7_aux_polyHigh {M : ℕ} (G : Analysis.Poly M) (w : List (
     Layer.mixedPartial_sum_monom_idx]
   refine Finset.sum_eq_zero fun ij _ ↦ ?_
   have hcnt := PDE.count_zero_add_count_one (a :: w')
-  rcases Nat.lt_or_ge (ij.1.1 : ℕ) ((a :: w').count 0) with h1 | h1
+  rcases Nat.lt_or_ge (ij.val.1 : ℕ) ((a :: w').count 0) with h1 | h1
   · rw [Nat.descFactorial_eq_zero_iff_lt.mpr h1]; simp
-  · have h2 : (ij.1.2 : ℕ) < (a :: w').count 1 := by omega
+  · have h2 : (ij.val.2 : ℕ) < (a :: w').count 1 := by omega
     rw [Nat.descFactorial_eq_zero_iff_lt.mpr h2]; simp
 
 /-- A partial derivative of a finite sum `∑ c i F i` of smooth functions is at most `∑ b i` when

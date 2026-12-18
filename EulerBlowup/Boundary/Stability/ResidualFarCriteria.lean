@@ -310,7 +310,7 @@ theorem isComponentBounded_far_of_pointBounds {ν : ℝ} (hν : 2 ≤ ν) (i : F
     intro y hy
     have hr := hpos y hy
     by_cases hy2 : ‖y‖ < 1 / 2
-    · rw [(hz y hy2).fderiv_eq]; simp only [fderiv_fun_const, Pi.zero_apply, norm_zero]
+    · rw [(hz y hy2).fderiv_eq]; simp only [fderiv_fun_const, norm_zero]
       have : 0 ≤ min (‖y‖ ^ (2 : ℝ)) (‖y‖ ^ (-(2 / 3) : ℝ)) :=
         le_min (by positivity) (by positivity)
       positivity

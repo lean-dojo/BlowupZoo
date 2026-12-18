@@ -108,7 +108,7 @@ theorem IsHkFrozenOutput.exists_normalized_local_trajectory
   have hAc : Continuous (fun τ : Icc (0 : ℝ) n.duration ↦ data.vorticityScale τ) :=
     n.continuous_vorticityScale
   have htc : Continuous (fun τ : Icc (0 : ℝ) n.duration ↦ data.physicalTime τ) :=
-    continuous_subtype_val.comp n.continuous_physicalTime
+    continuous_subtypeVal.comp n.continuous_physicalTime
   have hrc : Continuous (fun τ : Icc (0 : ℝ) n.duration ↦ data.spatialRate τ) :=
     continuousOn_iff_continuous_domRestrict.mp n.rate_continuous
   have hspace : Continuous (fun p : ℝ × Icc (0 : ℝ) n.duration ↦

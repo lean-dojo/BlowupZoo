@@ -187,7 +187,7 @@ theorem zeta_len_tb (W : StageWindows) (L : StageAnalysis.StageLetters) (P : Des
     have hne : {m : ℕ | ∀ i ≤ m, Protocol.tIn pd.pr pd.th pd.schedule pd.H0 i ≤
         Protocol.Readout.tIn pd (j + 1)}.Nonempty := by
       by_contra h0
-      rw [Set.not_nonempty_iff_eq_empty.1 h0, csSup_empty, Nat.bot_eq_zero] at h
+      rw [Set.not_nonempty_iff_eq_empty.1 h0, sSup_empty, Nat.bot_eq_zero] at h
       omega
     have hbdd : BddAbove {m : ℕ | ∀ i ≤ m, Protocol.tIn pd.pr pd.th pd.schedule pd.H0 i ≤
         Protocol.Readout.tIn pd (j + 1)} := by

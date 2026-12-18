@@ -135,7 +135,7 @@ theorem exists_least_crossing_Icc {a b next : ℝ} {ρ : ℝ → ℝ}
   let level : Set I := {u | ρ u = next}
   have hclosed : IsClosed level := isClosed_eq hρ.domRestrict continuous_const
   let crossings := (fun u : I => (u : ℝ)) '' level
-  have hcompact : IsCompact crossings := hclosed.isCompact.image continuous_subtype_val
+  have hcompact : IsCompact crossings := hclosed.isCompact.image continuous_subtypeVal
   obtain ⟨v, hv, hcross⟩ := hexists
   have hnonempty : crossings.Nonempty := ⟨v, ⟨⟨v, hv⟩, hcross, rfl⟩⟩
   obtain ⟨t, ht⟩ := hcompact.exists_isLeast hnonempty

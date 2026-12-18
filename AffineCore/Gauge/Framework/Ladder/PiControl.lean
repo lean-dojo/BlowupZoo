@@ -244,7 +244,7 @@ instance PiControlAux.instNormedSpacePlaneToMat2 : NormedSpace ℝ (R2 →L[ℝ]
 
 /-- The outer product as a continuous bilinear map. -/
 def PiControlAux.outerCLM : R2 →L[ℝ] R2 →L[ℝ] Mat2 :=
-  ((ContinuousLinearMap.smulRightL ℝ R2 R2).comp (innerSL ℝ : R2 →L[ℝ] R2 →L[ℝ] ℝ)).flip
+  ((ContinuousLinearMap.smulRightL ℝ ℝ ℝ R2 R2).comp (innerSL ℝ : R2 →L[ℝ] R2 →L[ℝ] ℝ)).flip
 
 /-- `outerCLM u v = u ⊗ v`. -/
 private theorem PiControlAux.outerCLM_apply (u v : R2) :

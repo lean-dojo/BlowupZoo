@@ -77,7 +77,7 @@ theorem displacement_terminal (hTpos : 0 < T) (Y : U) :
     (affineTrial T hT Q Q₁) Y
   have hr : initialTrace T hT (r : TimeLp T U) = 0 := r.property
   change initialPrimitive T hT (constantFieldOperator T hT (T⁻¹ • Y) - (r : TimeLp T U)) _ = Y
-  rw [map_sub, ContinuousMap.sub_apply, initialPrimitive_constantFieldOperator,
+  rw [map_sub, sub_apply, initialPrimitive_constantFieldOperator,
     initialPrimitive_eq_terminal_sub, terminalPrimitive_terminal]
   change T • (T⁻¹ • Y) - (0 - initialTrace T hT (r : TimeLp T U)) = Y
   rw [hr, sub_self, sub_zero, smul_smul, mul_inv_cancel₀ hTpos.ne', one_smul]

@@ -10,6 +10,7 @@ module
 public import Euler.Torus.Fourier.PeriodicLerayHolderLift
 public import Euler.Torus.Fourier.SmoothPeriodicHolder
 public import Euler.Torus.Fourier.TruncationFourierCommutation
+public import Mathlib.Analysis.Calculus.TangentCone.Prod
 
 /-!
 # The projected momentum of the truncated velocity on a closed time slab: formula (5.58)
@@ -460,7 +461,7 @@ theorem closedSlabLerayMomentum_realFourierCutoff
   have hEq : gVt t + gA t + endpointPotentialGradient (pressure t) = gRV t := by
     ext z : 1
     obtain ⟨x, rfl⟩ := toUnitTorus_surjective z
-    simp only [ContinuousMap.add_apply, hgVt t ht, hgA t ht, endpointPotentialGradient_toUnitTorus, hgRV t ht]
+    simp only [add_apply, hgVt t ht, hgA t ht, endpointPotentialGradient_toUnitTorus, hgRV t ht]
     exact hMom t ht x
   have hVG : (fun x => gV t (toUnitTorus x)) = V t := funext (hgV t ht)
   have hV₁ : ContDiff ℝ 1 (fun x => gV t (toUnitTorus x)) := by

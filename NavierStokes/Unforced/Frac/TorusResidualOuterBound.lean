@@ -297,7 +297,6 @@ theorem iteratedFDeriv_eq_zero_outer {E : Type} [NormedAddCommGroup E] [NormedSp
       exact h0 w (le_of_lt hw)
     show iteratedFDeriv ℝ n f y = 0
     rw [(hev.iteratedFDeriv ℝ n).eq_of_nhds, iteratedFDeriv_fun_zero]
-    rfl
   have hmem : x ∈ closure (Metric.closedBall center (centralRadius / 2))ᶜ := by
     rw [closure_compl, interior_closedBall center hρ]
     simpa [Metric.mem_ball, not_lt] using hx

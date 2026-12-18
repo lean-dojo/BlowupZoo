@@ -531,6 +531,15 @@ theorem position_strictMono (g : ℕ → ℕ) : StrictMono (position g) :=
     rw [position_succ]
     omega
 
+/-- Along an equation `X = pad (position g) A`, the cut sum of `X` with the scales `a` is the cut
+sum of `A` with the scales `a` read at the positions. -/
+private theorem potentialSum_of_eq_pad {E V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    {g : ℕ → ℕ} {X A : ℕ → E → V} (hX : X = pad (position g) A) (a : ℕ → ℝ) (q : E → ℝ) :
+    SolenoidalDiagonal.potentialSum (fun J ↦ a (position g J)) q A =
+      SolenoidalDiagonal.potentialSum a q X := by
+  rw [hX]
+  exact (potentialSum_pad (position_strictMono g).injective a q A).symm
+
 /-! ## A flow whose schedule waits between two stages -/
 
 open NavierStokes.SelectedCandidateAssembly (initialPotential_axisZeroOn
@@ -682,45 +691,12 @@ theorem exists_gapped_candidate (hN : SelectedCarrierGeometry.geometricThreshold
   obtain ⟨-, hpos, hdouble, hmono, -, -, -, -⟩ := hs
   have hcand := NavierStokesR3.SelectedCandidate.of_localized_fields hF.properties hF.smooth
   -- The cut sums of the padded stages are the cut sums of the stages along the positions.
-  have hSA : SolenoidalDiagonal.potentialSum (fun J ↦ ((a (position g J) : ℕ) : ℝ))
-      (PhysicalWaveSum.physicalQ SelectedPrimary.h)
-      (SelectedCandidateAssembly.potentialStages B N0 hN) =
-      SolenoidalDiagonal.potentialSum (fun j ↦ ((a j : ℕ) : ℝ))
-        (PhysicalWaveSum.physicalQ SelectedPrimary.h)
-        (GermCandidateAssembly.potentialStages SelectedPrimary.certificate
-          SelectedPrimary.modulation SelectedPrimary.upper B
-          (SelectedCandidateAssembly.initialPotential B N0)
-          (fun j ↦ pad (position g) (SelectedCandidateAssembly.potentialStages B N0 hN)
-            (j + 1))) := by
-    rw [hA]
-    exact (potentialSum_pad hσ.injective (fun j ↦ ((a j : ℕ) : ℝ))
-      (PhysicalWaveSum.physicalQ SelectedPrimary.h)
-      (SelectedCandidateAssembly.potentialStages B N0 hN)).symm
-  have hSD : SolenoidalDiagonal.potentialSum (fun J ↦ ((a (position g J) : ℕ) : ℝ))
-      (PhysicalWaveSum.physicalQ SelectedPrimary.h)
-      (SelectedCandidateAssembly.directStages B N0 hN) =
-      SolenoidalDiagonal.potentialSum (fun j ↦ ((a j : ℕ) : ℝ))
-        (PhysicalWaveSum.physicalQ SelectedPrimary.h)
-        (LocalAngularDiagonal.rawSeries
-          (padData (position g) (SelectedCandidateAssembly.directData B N0 hN))) := by
-    rw [hD]
-    exact (potentialSum_pad hσ.injective (fun j ↦ ((a j : ℕ) : ℝ))
-      (PhysicalWaveSum.physicalQ SelectedPrimary.h)
-      (SelectedCandidateAssembly.directStages B N0 hN)).symm
-  have hSP : SolenoidalDiagonal.potentialSum (fun J ↦ ((a (position g J) : ℕ) : ℝ))
-      (PhysicalWaveSum.physicalQ SelectedPrimary.h)
-      (SelectedCandidateAssembly.pressureStages B N0 hN) =
-      SolenoidalDiagonal.potentialSum (fun j ↦ ((a j : ℕ) : ℝ))
-        (PhysicalWaveSum.physicalQ SelectedPrimary.h)
-        (MixedCandidateAssembly.pressureStages SelectedPrimary.certificate
-          SelectedPrimary.modulation SelectedPrimary.upper B
-          (SelectedCandidateAssembly.initialPressure B N0)
-          (fun j ↦ pad (position g) (SelectedCandidateAssembly.pressureStages B N0 hN)
-            (j + 1))) := by
-    rw [hP]
-    exact (potentialSum_pad hσ.injective (fun j ↦ ((a j : ℕ) : ℝ))
-      (PhysicalWaveSum.physicalQ SelectedPrimary.h)
-      (SelectedCandidateAssembly.pressureStages B N0 hN)).symm
+  have hSA := potentialSum_of_eq_pad hA (fun j ↦ ((a j : ℕ) : ℝ))
+    (PhysicalWaveSum.physicalQ SelectedPrimary.h)
+  have hSD := potentialSum_of_eq_pad hD (fun j ↦ ((a j : ℕ) : ℝ))
+    (PhysicalWaveSum.physicalQ SelectedPrimary.h)
+  have hSP := potentialSum_of_eq_pad hP (fun j ↦ ((a j : ℕ) : ℝ))
+    (PhysicalWaveSum.physicalQ SelectedPrimary.h)
   have hcand' : NavierStokesR3.ProblemStatement.CandidateProperties 1
       (R3CompactCandidate.velocity
         (SolenoidalDiagonal.potentialSum (fun J ↦ ((a (position g J) : ℕ) : ℝ))

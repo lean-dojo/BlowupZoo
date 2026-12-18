@@ -584,7 +584,7 @@ theorem NativeBounds.mode {D : Type} {ι : Type*} [NormedAddCommGroup D] [Normed
     ring
   · rw [((mode_zero_germ (Φ l n) 1 hs).iteratedFDeriv ℝ j).eq_of_nhds,
       iteratedFDeriv_fun_zero]
-    simp only [Pi.zero_apply, norm_zero]
+    simp only [norm_zero]
     positivity
 
 /-- A family of component vectors has native bounds when each component does. -/

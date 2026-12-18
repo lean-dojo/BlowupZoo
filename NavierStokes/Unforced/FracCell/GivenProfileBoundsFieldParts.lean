@@ -265,7 +265,7 @@ private theorem term_locSlope (g : ℝ × Space → ℝ) (W : Space → Space) (
     (LipschitzWith.const _).locallyLipschitz
   have h5 := locallyLipschitz_bilin_apply (ContinuousLinearMap.compL ℝ Space (ℝ × Space) ℝ) h3 hinr
   have h6 := locallyLipschitz_bilin_apply (ContinuousLinearMap.lsmul ℝ ℝ) h1 h2
-  have h7 := locallyLipschitz_bilin_apply (ContinuousLinearMap.smulRightL ℝ Space Space) h5 h4
+  have h7 := locallyLipschitz_bilin_apply (ContinuousLinearMap.smulRightL ℝ ℝ ℝ Space Space) h5 h4
   simpa [ContinuousLinearMap.lsmul_apply,
     ContinuousLinearMap.compL_apply] using h6.add h7
 
@@ -805,7 +805,7 @@ private theorem farBall_sum {ι : Type*} {E : Type*} [NormedAddCommGroup E] [Nor
     exact farBall_add (h1 β hβ) (h2 β hβ)
 
 private theorem srl_apply (u : Space →L[ℝ] ℝ) (v : Space) :
-    ContinuousLinearMap.smulRightL ℝ Space Space u v = u.smulRight v := rfl
+    ContinuousLinearMap.smulRightL ℝ ℝ ℝ Space Space u v = u.smulRight v := rfl
 
 private theorem farBall_smul {g : Space → ℝ} {W : Space → Space} {a b C1 C2 R1 R2 : ℝ}
     (hg : FarBall g a C1 R1) (hW : FarBall W b C2 R2) :
@@ -862,7 +862,7 @@ private theorem farBall_smul {g : Space → ℝ} {W : Space → Space} {a b C1 C
     have t1 := slopeOn_bilin (ContinuousLinearMap.lsmul ℝ ℝ) (fun u v => by
         rw [ContinuousLinearMap.lsmul_apply, norm_smul]) (by positivity) (by positivity) lg hW2
         (fun z hz => (hg1 z hz).1) (fun z hz => (hW1 z hz).2) (by positivity) (by positivity)
-    have t2 := slopeOn_bilin (ContinuousLinearMap.smulRightL ℝ Space Space) (fun u v => by
+    have t2 := slopeOn_bilin (ContinuousLinearMap.smulRightL ℝ ℝ ℝ Space Space) (fun u v => by
         rw [srl_apply, ContinuousLinearMap.norm_smulRight_apply])
         (by positivity) (by positivity) hg2 lW
         (fun z hz => (hg1 z hz).2) (fun z hz => (hW1 z hz).1) (by positivity) (by positivity)

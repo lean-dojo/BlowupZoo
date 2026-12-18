@@ -205,8 +205,8 @@ theorem norm_radialGrad_le (γ : ℝ) (x : ℝ^n) : ‖radialGrad γ x‖ ≤ (1
 /-- `x ↦ x ⊗ x` is continuous. -/
 theorem continuous_outer : Continuous fun x : ℝ^n ↦ outer x := by
   have h : Continuous fun x : ℝ^n ↦
-      ContinuousLinearMap.smulRightL ℝ (ℝ^n) (ℝ^n) (innerSL ℝ x) x :=
-    ((ContinuousLinearMap.smulRightL ℝ (ℝ^n) (ℝ^n)).continuous.comp
+      ContinuousLinearMap.smulRightL ℝ ℝ ℝ (ℝ^n) (ℝ^n) (innerSL ℝ x) x :=
+    ((ContinuousLinearMap.smulRightL ℝ ℝ ℝ (ℝ^n) (ℝ^n)).continuous.comp
       (innerSL ℝ (E := ℝ^n)).continuous).clm_apply continuous_id
   simpa [outer, InnerProductSpace.rankOne_def] using h
 

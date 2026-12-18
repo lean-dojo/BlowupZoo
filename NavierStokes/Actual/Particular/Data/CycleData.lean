@@ -557,7 +557,7 @@ private theorem conjugatePair_sum_smooth {U : Set D} (s : Finset ℤ) (f : ℤ �
   have he : (∑ j ∈ s, ErrorHarmonics.conjugatePair j (f j)) m =
       fun x ↦ ∑ j ∈ s, ErrorHarmonics.conjugatePair j (f j) m x := by
     funext x
-    rw [AddMonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply, Finset.sum_apply]
+    rw [AddMonoidAlgebra.coeff_sum, _root_.sum_apply, Finset.sum_apply]
   rw [he]
   exact ContDiffOn.sum fun j hj ↦ LocalSignedRequest.smooth_conjugatePair (hf j hj) j m
 

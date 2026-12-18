@@ -551,6 +551,48 @@ private theorem holdTrajectory_exists_cont_aux {ψ₀ : ℝ} {d : Dressing} (hd 
   · simp only [Fin.reduceFinMk, Matrix.cons_val]
     exact (continuous_const.add h3.continuous).mul continuous_const
 
+/-- The bound on `Θ` in the hold, a step of `holdTrajectory_exists_apriori_aux`: with `V = V(S)`
+along the solution, `|Θ - Θ(S)| ≤ 1.0015 |V(S)| (t - S) / ψ₀ ^ 2`. -/
+private theorem holdTrajectory_exists_theta_aux {ψ₀ S c : ℝ} {d : Dressing} {xS : St}
+    {f : ℝ → St} (hψ : 0 < ψ₀)
+    (heps : ∀ s, |d.ε₁ s| ≤ 0.0015 ∧ |d.ε₂ s| ≤ 0.0015 ∧ |d.ε₃ s| ≤ 0.0015) (hSc : S ≤ c)
+    (hf0 : f S = xS) (hΘc : ContinuousOn (fun s ↦ (f s).Θ) (Icc S c))
+    (hΘd : ∀ t ∈ Ioo S c, HasDerivAt (fun s ↦ (f s).Θ)
+      ((1 + d.ε₂ t) * ((f t).V / feedDen ψ₀ (f t).C)) t)
+    (step3 : ∀ t ∈ Icc S c, (f t).V = xS.V) :
+    ∀ t ∈ Icc S c, |(f t).Θ - xS.Θ| ≤ 1.0015 * |xS.V| / ψ₀ ^ 2 * (t - S) := by
+  have hfS : ∀ i, f S i = xS i := fun i ↦ by rw [hf0]
+  have hrate : ∀ s ∈ Ioo S c, |(1 + d.ε₂ s) * ((f s).V / feedDen ψ₀ (f s).C)| ≤
+      1.0015 * |xS.V| / ψ₀ ^ 2 := by
+    intro s hs
+    rw [step3 s ⟨hs.1.le, hs.2.le⟩, abs_mul]
+    have ha : |1 + d.ε₂ s| ≤ 1.0015 :=
+      (abs_add_le _ _).trans (by rw [abs_one]; linarith [(heps s).2.1])
+    have hm : ψ₀ ^ 2 ≤ feedDen ψ₀ (f s).C := by unfold feedDen; nlinarith
+    have hb : |xS.V / feedDen ψ₀ (f s).C| ≤ |xS.V| / ψ₀ ^ 2 := by
+      rw [abs_div, abs_of_pos (lt_of_lt_of_le (pow_pos hψ 2) hm)]
+      exact div_le_div_of_nonneg_left (abs_nonneg _) (pow_pos hψ 2) hm
+    calc _ ≤ 1.0015 * (|xS.V| / ψ₀ ^ 2) := mul_le_mul ha hb (abs_nonneg _) (by norm_num)
+      _ = _ := by ring
+  have hm1 : MonotoneOn (fun s ↦ xS.Θ + 1.0015 * |xS.V| / ψ₀ ^ 2 * (s - S) - (f s).Θ) (Icc S c) :=
+    monotoneOn_of_hasDerivAt_nonneg ((continuousOn_const.add (continuousOn_const.mul
+        (continuousOn_id.sub continuousOn_const))).sub hΘc)
+      (fun s hs ↦ (((hasDerivAt_id s).sub_const S).const_mul (1.0015 * |xS.V| / ψ₀ ^ 2)
+        |>.const_add xS.Θ).sub (hΘd s hs))
+      (fun s hs ↦ by have := (abs_le.mp (hrate s hs)).2; simp only [mul_one]; linarith)
+  have hm2 : MonotoneOn (fun s ↦ (f s).Θ + 1.0015 * |xS.V| / ψ₀ ^ 2 * (s - S) - xS.Θ) (Icc S c) :=
+    monotoneOn_of_hasDerivAt_nonneg ((hΘc.add (continuousOn_const.mul
+        (continuousOn_id.sub continuousOn_const))).sub continuousOn_const)
+      (fun s hs ↦ ((hΘd s hs).add (((hasDerivAt_id s).sub_const S).const_mul
+        (1.0015 * |xS.V| / ψ₀ ^ 2))).sub_const xS.Θ)
+      (fun s hs ↦ by have := (abs_le.mp (hrate s hs)).1; simp only [mul_one]; linarith)
+  intro t ht
+  have h1 := hm1 (left_mem_Icc.mpr hSc) ht ht.1
+  have h2 := hm2 (left_mem_Icc.mpr hSc) ht ht.1
+  have h0 : (f S).Θ = xS.Θ := hfS 2
+  simp only [sub_self, mul_zero, add_zero, h0] at h1 h2
+  rw [abs_le]; constructor <;> linarith
+
 /-- A priori bounds in the hold, for the Big bounds on the dressing and a start with `C > 0` and
 `Φ ≥ 1`. Along a solution on `[S, c] ⊆ [S, S + T]`, `C` stays at least the smaller of `C(S)` and
 `1`, `Φ(S) ≤ Φ ≤ Φ(S) + 1.0015 T / ψ₀` and `V = V(S)`. Also
@@ -696,37 +738,7 @@ private theorem holdTrajectory_exists_apriori_aux {ψ₀ T S c : ℝ} {d : Dress
     have h0 : (f S).V = xS.V := hfS 3
     simp only at h1 h2
     linarith
-  have step4 : ∀ t ∈ Icc S c, |(f t).Θ - xS.Θ| ≤ 1.0015 * |xS.V| / ψ₀ ^ 2 * (t - S) := by
-    have hrate : ∀ s ∈ Ioo S c, |(1 + d.ε₂ s) * ((f s).V / feedDen ψ₀ (f s).C)| ≤
-        1.0015 * |xS.V| / ψ₀ ^ 2 := by
-      intro s hs
-      rw [step3 s ⟨hs.1.le, hs.2.le⟩, abs_mul]
-      have ha : |1 + d.ε₂ s| ≤ 1.0015 :=
-        (abs_add_le _ _).trans (by rw [abs_one]; linarith [(heps s).2.1])
-      have hm : ψ₀ ^ 2 ≤ feedDen ψ₀ (f s).C := by unfold feedDen; nlinarith
-      have hb : |xS.V / feedDen ψ₀ (f s).C| ≤ |xS.V| / ψ₀ ^ 2 := by
-        rw [abs_div, abs_of_pos (lt_of_lt_of_le (pow_pos hψ 2) hm)]
-        exact div_le_div_of_nonneg_left (abs_nonneg _) (pow_pos hψ 2) hm
-      calc _ ≤ 1.0015 * (|xS.V| / ψ₀ ^ 2) := mul_le_mul ha hb (abs_nonneg _) (by norm_num)
-        _ = _ := by ring
-    have hm1 : MonotoneOn (fun s ↦ xS.Θ + 1.0015 * |xS.V| / ψ₀ ^ 2 * (s - S) - (f s).Θ) (Icc S c) :=
-      monotoneOn_of_hasDerivAt_nonneg ((continuousOn_const.add (continuousOn_const.mul
-          (continuousOn_id.sub continuousOn_const))).sub hΘc)
-        (fun s hs ↦ (((hasDerivAt_id s).sub_const S).const_mul (1.0015 * |xS.V| / ψ₀ ^ 2)
-          |>.const_add xS.Θ).sub (hΘd s hs))
-        (fun s hs ↦ by have := (abs_le.mp (hrate s hs)).2; simp only [mul_one]; linarith)
-    have hm2 : MonotoneOn (fun s ↦ (f s).Θ + 1.0015 * |xS.V| / ψ₀ ^ 2 * (s - S) - xS.Θ) (Icc S c) :=
-      monotoneOn_of_hasDerivAt_nonneg ((hΘc.add (continuousOn_const.mul
-          (continuousOn_id.sub continuousOn_const))).sub continuousOn_const)
-        (fun s hs ↦ ((hΘd s hs).add (((hasDerivAt_id s).sub_const S).const_mul
-          (1.0015 * |xS.V| / ψ₀ ^ 2))).sub_const xS.Θ)
-        (fun s hs ↦ by have := (abs_le.mp (hrate s hs)).1; simp only [mul_one]; linarith)
-    intro t ht
-    have h1 := hm1 (left_mem_Icc.mpr hSc) ht ht.1
-    have h2 := hm2 (left_mem_Icc.mpr hSc) ht ht.1
-    have h0 : (f S).Θ = xS.Θ := hfS 2
-    simp only [sub_self, mul_zero, add_zero, h0] at h1 h2
-    rw [abs_le]; constructor <;> linarith
+  have step4 := holdTrajectory_exists_theta_aux hψ heps hSc hf0 hΘc hΘd step3
   set ΦT := xS.Φ + 1.0015 * T / ψ₀ with hΦT
   have hΦT0 : 0 ≤ ΦT := by positivity
   set A := xS.C + ΦT + 1 with hA

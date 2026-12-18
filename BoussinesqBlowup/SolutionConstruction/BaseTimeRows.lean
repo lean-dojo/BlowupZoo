@@ -1039,7 +1039,7 @@ theorem base_time_rows (Pr : Profiles) : ∃ CB : ℕ → ℝ, (∀ q, 1 ≤ CB 
       rw [h0]
       unfold iteratedDerivWithin
       rw [iteratedFDerivWithin_fun_zero]
-      simp only [Pi.zero_apply, zero_apply, abs_zero]
+      simp only [zero_apply, abs_zero]
       positivity
   have hfu : ContDiffOn ℝ ∞ (fun s ↦ -(1 / T.base.N0 ^ 2) * T.Om0 s) (Icc 0 τ₁) :=
     contDiffOn_const.mul hOm

@@ -22,6 +22,7 @@ public import DeGregorio.LinearStability.Weight.Regularity
 public import DeGregorio.LinearStability.Weight.Traces
 public import DeGregorio.LinearStability.Weight.VorticityTraces
 public import PDE.Spaces.Sobolev.Inequalities.Morrey.FiniteExponent.OneDimensional.WeightedWeakBound
+import Mathlib.Topology.Order.ExtendFrom
 import CAS.IntegrationTactic -- shake: keep (cas interval-integral frontend)
 
 

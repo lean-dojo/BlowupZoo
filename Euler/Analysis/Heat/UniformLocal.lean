@@ -41,7 +41,7 @@ open scoped Topology
 @[expose] def timeWindow {S : ℝ} (a T : ℝ) (ha : 0 ≤ a) (haT : a + T ≤ S) :
     C(Icc (0 : ℝ) T, Icc (0 : ℝ) S) where
   toFun t := ⟨a + t.val, by linarith [t.property.1], by linarith [t.property.2]⟩
-  continuous_toFun := (continuous_const.add continuous_subtype_val).subtype_mk _
+  continuous_toFun := (continuous_const.add continuous_subtypeVal).subtype_mk _
 
 /-- The mass of the parabolic kernel bound is monotone in nonnegative time. -/
 private theorem parabolic_mass_mono (ν s t : ℝ) (hst : s ≤ t) :

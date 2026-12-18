@@ -99,7 +99,7 @@ theorem compLpL_toLp (A : Coef →L[ℂ] Coef) (ψ : 𝓢(Space, Coef)) :
     ContinuousLinearMap.compLpL 2 volume A (ψ.toLp 2) = (postcompCLM (𝕜 := ℂ) A ψ).toLp 2 := by
   apply Lp.ext
   filter_upwards [ContinuousLinearMap.coeFn_compLpL (p := 2) (μ := volume) A (ψ.toLp 2),
-    ψ.coeFn_toLp 2 volume, (postcompCLM (𝕜 := ℂ) A ψ).coeFn_toLp 2 volume] with x hx1 hx2 hx3
+    ψ.coeFn_toLp (p := 2) two_ne_zero volume, (postcompCLM (𝕜 := ℂ) A ψ).coeFn_toLp (p := 2) two_ne_zero volume] with x hx1 hx2 hx3
   rw [hx1, hx3, hx2, postcompCLM_apply]
 
 theorem freqTr_postcomp (A : Coef →L[ℂ] Coef) (ψ : 𝓢(Space, Coef)) :

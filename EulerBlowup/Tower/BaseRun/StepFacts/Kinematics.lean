@@ -992,7 +992,7 @@ theorem base_stepFacts_ring_s_pot_4_aux_floor
   have hR0 : 0 ≤ R := by cas
   have h1R0 : 0 ≤ 1 + R := by linarith
   have hX4 : X ^ 4 ≤ Real.exp (8 * Tman) * Real.exp (8 * L) := by
-    rw [hX, ← Real.exp_nat_mul, ← Real.exp_add]
+    rw [hX, ← exp_natCast_mul, ← Real.exp_add]
     exact Real.exp_le_exp.2 (by push_cast; nlinarith [hL, hT])
   have hpow : (1 + R) ^ 4 ≤ D₀ ^ 4 * Real.exp (8 * Tman) * Real.exp (8 * L) := by
     calc (1 + R) ^ 4 ≤ (D₀ * X) ^ 4 := pow_le_pow_left₀ h1R0 h1R 4
@@ -1278,7 +1278,7 @@ theorem base_stepFacts_ring_s_asm_1_aux_v0grad {g : RingGeom} (b : Tower.RingBas
       change -((Ring3D.rr g.r₀ z)⁻¹) • perpGrad Ψ z = 0
       simp [perpGrad, hpd]
     have hev : vOfPsi g Ψ =ᶠ[𝓝 y] fun _ ↦ 0 := Filter.eventuallyEq_of_mem (hO.mem_nhds hy) hv0
-    rw [hev.fderiv_eq]; simp only [fderiv_fun_const, Pi.zero_apply,
+    rw [hev.fderiv_eq]; simp only [fderiv_fun_const,
         norm_zero, ge_iff_le]; positivity
   have hts : tsupport F0 ⊆ Metric.closedBall (0 : R2) b.ell0 :=
     closure_minimal (fun z hz ↦ by

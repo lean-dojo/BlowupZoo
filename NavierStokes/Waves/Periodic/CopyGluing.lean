@@ -211,7 +211,7 @@ theorem uniformClass_of_local_germs {s : StripData D} {w : L → ℕ → D → �
   rcases hcover l n x hx with ⟨i, hi, hg⟩ | hg
   · rw [(hg.iteratedFDeriv ℝ j).self_of_nhds]
     exact hb l n i x hx hi j hjm
-  · simp only [(hg.iteratedFDeriv ℝ j).self_of_nhds, iteratedFDeriv_fun_zero, Pi.zero_apply,
+  · simp only [(hg.iteratedFDeriv ℝ j).self_of_nhds, iteratedFDeriv_fun_zero,
       norm_zero]
     exact majorant_nonneg s (w l) α hC p n x (hw l n x hx)
 

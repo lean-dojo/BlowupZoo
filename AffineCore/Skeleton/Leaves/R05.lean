@@ -1108,10 +1108,10 @@ theorem StageHeads.stageLeaves {R : LeafData → StageBoxLists} {d : LeafData} {
       signs := ?_ }
   · exact Boxes.recover_of_families _
       (fun i ↦ fun c hc x hx hx0 hass t ht ↦ by
-        have := h.recoverG_lower i.1 i.2 c hc x hx hx0 hass t ht
+        have := h.recoverG_lower i.val i.isLt c hc x hx hx0 hass t ht
         simpa [StageBoxLists.gBoxes, Boxes.ofList] using this)
       (fun i ↦ fun c hc x hx hx0 hass t ht ↦ by
-        have := h.recoverG_upper i.1 i.2 c hc x hx hx0 hass t ht
+        have := h.recoverG_upper i.val i.isLt c hc x hx hx0 hass t ht
         simpa [StageBoxLists.gBoxes, Boxes.ofList] using this)
       (h.recoverG_compact)
   · intro hrec hsol
@@ -1121,11 +1121,11 @@ theorem StageHeads.stageLeaves {R : LeafData → StageBoxLists} {d : LeafData} {
   · intro hrec hsol hhit
     exact Boxes.recover_of_families _
       (fun i ↦ fun c hc x hx hx0 hass t ht ↦ by
-        have := h.recoverB_lower i.1 i.2 (fun t ht ↦ (recG t).1 (hrec t ht)) hsol hhit
+        have := h.recoverB_lower i.val i.isLt (fun t ht ↦ (recG t).1 (hrec t ht)) hsol hhit
           c hc x hx hx0 hass t ht
         simpa [StageBoxLists.bBoxes, Boxes.ofList] using this)
       (fun i ↦ fun c hc x hx hx0 hass t ht ↦ by
-        have := h.recoverB_upper i.1 i.2 (fun t ht ↦ (recG t).1 (hrec t ht)) hsol hhit
+        have := h.recoverB_upper i.val i.isLt (fun t ht ↦ (recG t).1 (hrec t ht)) hsol hhit
           c hc x hx hx0 hass t ht
         simpa [StageBoxLists.bBoxes, Boxes.ofList] using this)
       (h.recoverB_compact (fun t ht ↦ (recG t).1 (hrec t ht)) hsol hhit)
@@ -1140,11 +1140,11 @@ theorem StageHeads.stageLeaves {R : LeafData → StageBoxLists} {d : LeafData} {
       fun t ht ↦ (Boxes.toRunData_recovered _ _).1 (hrecB t ht)
     exact Boxes.recover_of_families _
       (fun i ↦ fun c hc x hx hx0 hass t ht ↦ by
-        have := h.recoverS_lower i.1 i.2 hrec' hsol hhit heq hsolB hrecB' l hl c hc x
+        have := h.recoverS_lower i.val i.isLt hrec' hsol hhit heq hsolB hrecB' l hl c hc x
             hx hx0 hass t ht
         simpa [StageBoxLists.sBoxes, Boxes.ofList] using this)
       (fun i ↦ fun c hc x hx hx0 hass t ht ↦ by
-        have := h.recoverS_upper i.1 i.2 hrec' hsol hhit heq hsolB hrecB' l hl c hc x
+        have := h.recoverS_upper i.val i.isLt hrec' hsol hhit heq hsolB hrecB' l hl c hc x
             hx hx0 hass t ht
         simpa [StageBoxLists.sBoxes, Boxes.ofList] using this)
       (h.recoverS_compact hrec' hsol hhit heq hsolB hrecB' l hl)

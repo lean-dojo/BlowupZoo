@@ -167,8 +167,8 @@ theorem src_rows_smooth_ring_aux_sum2 {F : ℕ → Layer.Pres2} {t : ℝ}
 /-- The phase of a ring recipe is smooth at every time. -/
 theorem src_rows_smooth_ring_aux_X (R : NodeRecipeKin κ M B) (t : ℝ) : ContDiff ℝ ∞ (R.X t) := by
   have h : R.X t = fun x ↦ ∑ ij : Analysis.Idx M,
-      (R.Xt t ij / ((Nat.factorial (ij.1.1 : ℕ) : ℝ) * (Nat.factorial (ij.1.2 : ℕ) : ℝ))) *
-        Analysis.monom ij.1.1 ij.1.2 x := by
+      (R.Xt t ij / ((Nat.factorial (ij.val.1 : ℕ) : ℝ) * (Nat.factorial (ij.val.2 : ℕ) : ℝ))) *
+        Analysis.monom ij.val.1 ij.val.2 x := by
     funext x
     simp only [NodeRecipeKin.X, Analysis.Poly.eval, Analysis.monom]
     exact Finset.sum_congr rfl fun ij _ ↦ by ring

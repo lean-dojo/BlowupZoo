@@ -272,7 +272,8 @@ theorem extendedHeldMapsToHolds_of (h1 : ExtendedBorderedInvertibleHolds)
     (h8 : FreeEquivariantHolds) (h9 : RowNormHolds) : ExtendedHeldMapsToHolds := by
   intro k d hd q hq x hx
   have hc := hd.certificate
-  simp only [heldSet, Set.mem_ofPred_eq] at hx
+  unfold heldSet at hx
+  simp only [Set.mem_ofPred_eq] at hx
   obtain ⟨hxi, hxs, hxg⟩ := hx
   have hP := hc.period_pos q hq
   have hadm : IsAdmissibleWeight d.weightFn d.weight :=
@@ -306,7 +307,8 @@ theorem extendedHeldMapsToHolds_of (h1 : ExtendedBorderedInvertibleHolds)
   obtain ⟨f, κ⟩ := z
   have hf : f ∈ invariantHH d.symmetries := hz
   clear hz hspec
-  simp only [heldSet, Set.mem_ofPred_eq]
+  unfold heldSet
+  simp only [Set.mem_ofPred_eq]
   have hdat := h6 d hc q hq
   have hDF := hdat.1
   have hdat1 := hdat.2.1

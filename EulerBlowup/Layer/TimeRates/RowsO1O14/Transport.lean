@@ -72,11 +72,11 @@ private theorem trow_O1_aux_taylorE (M : ℕ) (hM : 1 ≤ M) (g : R2 → ℝ) (P
       ((M : ℝ) + 1) ^ (M + 2) * 2 ^ M) * ℓ' ^ (max (2 - w.length) 0) := by positivity
   rcases Nat.lt_or_ge (M + 2) w.length with hbig | hsmall
   · rw [hvan w (by omega) x, abs_zero]; exact hK0
-  have hGb : ∀ ij : Analysis.Idx M, 1 ≤ (ij.1.1 : ℕ) + ij.1.2 → |G ij| ≤ Pb ^ (M + 1) * E := by
+  have hGb : ∀ ij : Analysis.Idx M, 1 ≤ (ij.val.1 : ℕ) + ij.val.2 → |G ij| ≤ Pb ^ (M + 1) * E := by
     intro ij _
-    have hk : (ij.1.1 : ℕ) + ij.1.2 ≤ M := ij.2
+    have hk : (ij.val.1 : ℕ) + ij.val.2 ≤ M := ij.property
     have h1 := Analysis.abs_iteratedPartialDeriv_le_of_cnormOn (by positivity) (hb _ hk)
-      (List.replicate ij.1.1 0 ++ List.replicate ij.1.2 1) (by simp) 0
+      (List.replicate ij.val.1 0 ++ List.replicate ij.val.2 1) (by simp) 0
       (Metric.mem_ball_self hr)
     refine le_trans (le_of_eq rfl)
         (h1.trans (mul_le_mul_of_nonneg_right (pow_le_pow_right₀ hP1 (by omega)) hE))

@@ -138,7 +138,8 @@ theorem meanMomentumOperator_inner (u v : TimeLp T solenoidalSpace) :
       ⟪timeMultiplier T hT (solenoidalFrame T F) u, fixedMeanDerivative T hT F F₁ v⟫_ℝ-
       ⟪timeMultiplier T hT (solenoidalFrame T F₁) u, fixedMeanPrimitive T hT F F₁ v⟫_ℝ+
       L*⟪A (fixedMeanTrace T hT F F₁ u), fixedMeanTrace T hT F F₁ v⟫_ℝ := by
-  simp only [meanMomentumOperator, add_apply, sub_apply, smul_apply, comp_apply,
+  unfold meanMomentumOperator
+  simp only [add_apply, sub_apply, smul_apply, comp_apply,
     inner_add_left, inner_sub_left, real_inner_smul_left, adjoint_inner_left]
 
 /-- **The mean form (3.21) without the Hessian and without `M(0)`.** If `F' = F₁`,

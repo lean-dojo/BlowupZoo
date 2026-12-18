@@ -8,6 +8,7 @@ This file has been modified from its original form in fluid_lean
 -/
 module
 
+import Mathlib.Analysis.Calculus.TangentCone.Prod
 import BoussinesqBlowup.Kit.Bootstrap
 import BoussinesqBlowup.SolutionConstruction.TimeRegularity.FanErrors.StructGauge
 
@@ -528,7 +529,7 @@ private theorem fanBridge_layer_cut_aux_cut_shift (a b : ℝ) (hab : a < b)
         exact mem_nhdsWithin_of_mem_nhds (this.mono fun w hw ↦ by grind)
       rw [hev.iteratedFDerivWithin_eq
           (by show Gc z = 0; simp only [hGcdef, ite_eq_right (not_le.mpr hlt)]),
-        iteratedFDerivWithin_fun_zero, Pi.zero_apply]
+        iteratedFDerivWithin_fun_zero]
     have hmem : (a, y) ∈ Iic b ×ˢ (univ : Set R2) :=
       mk_mem_prod (show a ≤ b from hab.le) (mem_univ _)
     have hcw : ContinuousWithinAt (iteratedFDerivWithin ℝ k Gc (Iic b ×ˢ univ))
@@ -563,7 +564,7 @@ private theorem fanBridge_layer_cut_aux_cut_shift (a b : ℝ) (hab : a < b)
     intro k x
     have hxa1 : (a, x) ∈ Iic a ×ˢ (univ : Set R2) := mk_mem_prod self_mem_Iic (mem_univ _)
     have hxa2 : (a, x) ∈ Icc a b ×ˢ (univ : Set R2) := mk_mem_prod ⟨le_rfl, hab.le⟩ (mem_univ _)
-    rw [iteratedFDerivWithin_congr hF0 hxa1, iteratedFDerivWithin_fun_zero, Pi.zero_apply,
+    rw [iteratedFDerivWithin_congr hF0 hxa1, iteratedFDerivWithin_fun_zero,
       iteratedFDerivWithin_congr hFeq hxa2]
     symm
     refine fanBridge_layer_cut_aux_flat_comp (n := (⊤ : ℕ∞)) ((hGc.mono hsub2) _ (hΨmaps hxa2))

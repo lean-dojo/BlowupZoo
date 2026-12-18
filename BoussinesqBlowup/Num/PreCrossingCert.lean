@@ -320,14 +320,14 @@ private theorem supHi_infLo_sound_aux_supMono (p : IPoly) (a b : ℤ) :
   | nil =>
     intro acc w hacc
     obtain ⟨w0, rfl, hw⟩ := hacc
-    exact ⟨w0, supHiLeaves.eq_2 p a b [] (some w0) (fun c c' cs h ↦ by simp at h), hw⟩
+    exact ⟨w0, supHiLeaves.eq_3 p a b [] (some w0) (fun c c' cs h ↦ by simp at h), hw⟩
   | cons c tl ih =>
     intro acc w hacc
     obtain ⟨w0, rfl, hw⟩ := hacc
     cases tl with
-    | nil => exact ⟨w0, supHiLeaves.eq_2 p a b [c] (some w0) (fun c0 c' cs h ↦ by simp at h), hw⟩
+    | nil => exact ⟨w0, supHiLeaves.eq_3 p a b [c] (some w0) (fun c0 c' cs h ↦ by simp at h), hw⟩
     | cons c' rest =>
-      rw [supHiLeaves.eq_1]
+      rw [supHiLeaves.eq_2]
       by_cases hle : max a c ≤ min b c'
       · simp only [ite_eq_left hle]
         refine ih _ _ ⟨_, rfl, ?_⟩
@@ -346,21 +346,29 @@ private theorem supHi_infLo_sound_aux_supLeaf (p : IPoly) (a b c1 c2 : ℤ) (pos
   induction pre with
   | nil =>
     intro acc
-    rw [List.nil_append, supHiLeaves.eq_1]
-    simp only [ite_eq_left hle]
-    refine supHi_infLo_sound_aux_supMono p a b _ _ _ ⟨_, rfl, ?_⟩
+    rw [List.nil_append]
     cases acc with
-    | none => dsimp only; exact le_rfl
-    | some w0 => dsimp only; exact le_max_right _ _
+    | none =>
+      rw [supHiLeaves.eq_1]
+      simp only [ite_eq_left hle]
+      exact supHi_infLo_sound_aux_supMono p a b _ _ _ ⟨_, rfl, le_rfl⟩
+    | some w0 =>
+      rw [supHiLeaves.eq_2]
+      simp only [ite_eq_left hle]
+      exact supHi_infLo_sound_aux_supMono p a b _ _ _ ⟨_, rfl, le_max_right _ _⟩
   | cons d pre' ih =>
     intro acc
     cases pre' with
     | nil =>
-      rw [List.cons_append, List.nil_append, supHiLeaves.eq_1]
-      exact ih _
+      rw [List.cons_append, List.nil_append]
+      cases acc with
+      | none => rw [supHiLeaves.eq_1]; exact ih _
+      | some w0 => rw [supHiLeaves.eq_2]; exact ih _
     | cons e pre'' =>
-      rw [List.cons_append, List.cons_append, supHiLeaves.eq_1]
-      exact ih _
+      rw [List.cons_append, List.cons_append]
+      cases acc with
+      | none => rw [supHiLeaves.eq_1]; exact ih _
+      | some w0 => rw [supHiLeaves.eq_2]; exact ih _
 
 /-- Folding `supHiLeaves` over pieces never lowers an accumulator. -/
 private theorem supHi_infLo_sound_aux_supFold (i : ℕ) (a b : ℤ) :
@@ -385,14 +393,14 @@ private theorem supHi_infLo_sound_aux_infMono (p : IPoly) (a b : ℤ) :
   | nil =>
     intro acc w hacc
     obtain ⟨w0, rfl, hw⟩ := hacc
-    exact ⟨w0, infLoLeaves.eq_2 p a b [] (some w0) (fun c c' cs h ↦ by simp at h), hw⟩
+    exact ⟨w0, infLoLeaves.eq_3 p a b [] (some w0) (fun c c' cs h ↦ by simp at h), hw⟩
   | cons c tl ih =>
     intro acc w hacc
     obtain ⟨w0, rfl, hw⟩ := hacc
     cases tl with
-    | nil => exact ⟨w0, infLoLeaves.eq_2 p a b [c] (some w0) (fun c0 c' cs h ↦ by simp at h), hw⟩
+    | nil => exact ⟨w0, infLoLeaves.eq_3 p a b [c] (some w0) (fun c0 c' cs h ↦ by simp at h), hw⟩
     | cons c' rest =>
-      rw [infLoLeaves.eq_1]
+      rw [infLoLeaves.eq_2]
       by_cases hle : max a c ≤ min b c'
       · simp only [ite_eq_left hle]
         refine ih _ _ ⟨_, rfl, ?_⟩
@@ -411,21 +419,29 @@ private theorem supHi_infLo_sound_aux_infLeaf (p : IPoly) (a b c1 c2 : ℤ) (pos
   induction pre with
   | nil =>
     intro acc
-    rw [List.nil_append, infLoLeaves.eq_1]
-    simp only [ite_eq_left hle]
-    refine supHi_infLo_sound_aux_infMono p a b _ _ _ ⟨_, rfl, ?_⟩
+    rw [List.nil_append]
     cases acc with
-    | none => dsimp only; exact le_rfl
-    | some w0 => dsimp only; exact min_le_right _ _
+    | none =>
+      rw [infLoLeaves.eq_1]
+      simp only [ite_eq_left hle]
+      exact supHi_infLo_sound_aux_infMono p a b _ _ _ ⟨_, rfl, le_rfl⟩
+    | some w0 =>
+      rw [infLoLeaves.eq_2]
+      simp only [ite_eq_left hle]
+      exact supHi_infLo_sound_aux_infMono p a b _ _ _ ⟨_, rfl, min_le_right _ _⟩
   | cons d pre' ih =>
     intro acc
     cases pre' with
     | nil =>
-      rw [List.cons_append, List.nil_append, infLoLeaves.eq_1]
-      exact ih _
+      rw [List.cons_append, List.nil_append]
+      cases acc with
+      | none => rw [infLoLeaves.eq_1]; exact ih _
+      | some w0 => rw [infLoLeaves.eq_2]; exact ih _
     | cons e pre'' =>
-      rw [List.cons_append, List.cons_append, infLoLeaves.eq_1]
-      exact ih _
+      rw [List.cons_append, List.cons_append]
+      cases acc with
+      | none => rw [infLoLeaves.eq_1]; exact ih _
+      | some w0 => rw [infLoLeaves.eq_2]; exact ih _
 
 /-- Folding `infLoLeaves` over pieces never raises an accumulator. -/
 private theorem supHi_infLo_sound_aux_infFold (i : ℕ) (a b : ℤ) :

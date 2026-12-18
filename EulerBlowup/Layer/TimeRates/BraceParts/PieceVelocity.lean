@@ -8,6 +8,7 @@ This file has been modified from its original form in fluid_lean
 -/
 module
 
+import Mathlib.Analysis.Calculus.TangentCone.Prod
 import BoussinesqBlowup.Analysis.CNorm.SumProd
 import EulerBlowup.Layer.Recipe.NodeColumn.Skeleton
 import EulerBlowup.Layer.TimeRates.ModelVelocity.PhaseRows

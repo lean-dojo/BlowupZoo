@@ -162,24 +162,24 @@ theorem small_bound {A : Space → (Space →L[ℝ] Space)} (hAm : AEStronglyMea
     _ ≤ _ := by rw [e1]; exact mul_le_mul_of_nonneg_left e3 (Real.sqrt_nonneg _)
 
 theorem frame_meas {a₀ ψ : Space → Space} (ha : AEStronglyMeasurable a₀ volume) (hψ : Continuous ψ) :
-    AEStronglyMeasurable (fun y => ContinuousLinearMap.smulRightL ℝ Space Space (innerSL ℝ (a₀ y)) (ψ y)) volume :=
+    AEStronglyMeasurable (fun y => ContinuousLinearMap.smulRightL ℝ ℝ ℝ Space Space (innerSL ℝ (a₀ y)) (ψ y)) volume :=
   Continuous.comp_aestronglyMeasurable₂
-    (g := fun (x v : Space) => ContinuousLinearMap.smulRightL ℝ Space Space (innerSL ℝ x) v)
-    (((ContinuousLinearMap.smulRightL ℝ Space Space).continuous.comp
+    (g := fun (x v : Space) => ContinuousLinearMap.smulRightL ℝ ℝ ℝ Space Space (innerSL ℝ x) v)
+    (((ContinuousLinearMap.smulRightL ℝ ℝ ℝ Space Space).continuous.comp
       ((innerSL ℝ).continuous.comp continuous_fst)).clm_apply continuous_snd) ha hψ.aestronglyMeasurable
 
 theorem frame_apply (x v w : Space) :
-    ContinuousLinearMap.smulRightL ℝ Space Space (innerSL ℝ x) v w = inner ℝ x w • v := rfl
+    ContinuousLinearMap.smulRightL ℝ ℝ ℝ Space Space (innerSL ℝ x) v w = inner ℝ x w • v := rfl
 
 theorem frame_entry (B : Space →L[ℝ] Space) (x v : Space) :
-    entryInner B (ContinuousLinearMap.smulRightL ℝ Space Space (innerSL ℝ x) v) = inner ℝ (B x) v := by
+    entryInner B (ContinuousLinearMap.smulRightL ℝ ℝ ℝ Space Space (innerSL ℝ x) v) = inner ℝ (B x) v := by
   simp only [entryInner, frame_apply]
   rw [clm_expand B x, sum_inner]
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [real_inner_smul_left, real_inner_smul_right, inner_unit]
 
 theorem frame_sq (x v : Space) :
-    entrySq (ContinuousLinearMap.smulRightL ℝ Space Space (innerSL ℝ x) v) ≤ 3 * (‖x‖ ^ 2 * ‖v‖ ^ 2) := by
+    entrySq (ContinuousLinearMap.smulRightL ℝ ℝ ℝ Space Space (innerSL ℝ x) v) ≤ 3 * (‖x‖ ^ 2 * ‖v‖ ^ 2) := by
   simp only [entrySq, frame_apply, inner_unit, norm_smul, Real.norm_eq_abs, Fin.sum_univ_three]
   have h : ∀ i : Fin 3, (|x i| * ‖v‖) ^ 2 ≤ ‖x‖ ^ 2 * ‖v‖ ^ 2 := by
     intro i
@@ -219,7 +219,7 @@ theorem apply_pairing_limit {A : ℕ → Space → (Space →L[ℝ] Space)} {A�
     hM hz (hbi n)
   have hw := fun n => small_bound (hAm n) (hAi n) ha₀m hψc hM0 hM hz (ha₀i r)
   set E₀ : Space → (Space →L[ℝ] Space) :=
-    fun y => ContinuousLinearMap.smulRightL ℝ Space Space (innerSL ℝ (a₀ y)) (ψ y) with hE₀
+    fun y => ContinuousLinearMap.smulRightL ℝ ℝ ℝ Space Space (innerSL ℝ (a₀ y)) (ψ y) with hE₀
   have hE₀m : AEStronglyMeasurable E₀ volume := frame_meas ha₀m hψc
   have hE₀i : Integrable (fun y => entrySq (E₀ y)) volume := by
     have hind : Integrable ((Metric.ball (0 : Space) r).indicator (fun y => ‖a₀ y‖ ^ 2)) volume :=

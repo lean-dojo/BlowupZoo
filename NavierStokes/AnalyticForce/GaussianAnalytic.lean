@@ -132,8 +132,8 @@ theorem analyticOnNhd_kernelExponent (K : Set V) [CompactSpace K] (c : ℝ) :
       ((2 * c) • innerOn K x + kernelExponent K c 0) := by
     funext x
     ext v
-    simp only [kernelExponent, innerOn, ContinuousMap.coe_mk, ContinuousMap.add_apply,
-      ContinuousMap.smul_apply, ContinuousMap.one_apply, LinearMap.coe_toContinuousLinearMap',
+    simp only [kernelExponent, innerOn, ContinuousMap.coe_mk, add_apply,
+      smul_apply, one_apply, LinearMap.coe_toContinuousLinearMap',
       LinearMap.coe_mk, AddHom.coe_mk, smul_eq_mul, zero_sub, norm_neg, norm_sub_sq_real]
     ring
   rw [h]
@@ -149,8 +149,8 @@ theorem integrable_comap_subtype {K : Set V} [CompactSpace K] {g : K → F}
     (hg : Continuous g) : Integrable g (Measure.comap Subtype.val volume) := by
   have hK : IsCompact K := isCompact_iff_compactSpace.mpr inferInstance
   have : IsFiniteMeasureOnCompacts (Measure.comap (Subtype.val : K → V) volume) :=
-    IsFiniteMeasureOnCompacts.comap' _ continuous_subtype_val
-      (MeasurableEmbedding.subtype_coe hK.measurableSet)
+    IsFiniteMeasureOnCompacts.comap' _ continuous_subtypeVal
+      (MeasurableEmbedding.subtypeVal hK.measurableSet)
   exact hg.integrable_of_hasCompactSupport (.of_compactSpace _)
 
 variable [NormedSpace ℝ F]
@@ -163,11 +163,11 @@ def smulIntegral (K : Set V) [CompactSpace K] {h : V → F} (hc : Continuous h) 
   LinearMap.mkContinuous
     { toFun := fun φ ↦ ∫ v : K, φ v • h v ∂(Measure.comap Subtype.val volume)
       map_add' := fun φ ψ ↦ by
-        simp only [ContinuousMap.add_apply, add_smul]
+        simp only [add_apply, add_smul]
         exact integral_add (integrable_comap_subtype (by fun_prop))
           (integrable_comap_subtype (by fun_prop))
       map_smul' := fun r φ ↦ by
-        simp only [ContinuousMap.smul_apply, smul_assoc, RingHom.id_apply]
+        simp only [smul_apply, smul_assoc, RingHom.id_apply]
         exact integral_smul r _ }
     -- the norm of the map is at most the integral of `‖h‖` over `K`
     (∫ v : K, ‖h v‖ ∂(Measure.comap Subtype.val volume)) fun φ ↦ by

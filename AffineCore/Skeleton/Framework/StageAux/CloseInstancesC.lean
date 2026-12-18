@@ -237,6 +237,136 @@ theorem stageLen_at (d : LeafData) (hst : GenStanding d)
     have h := hT.stage_len_new
     rwa [hC] at h
 
+/-- With positive rates `Γ`, `Λ` and `N₁ ≠ 0`, the inputs of stage `n + 1` are regular. -/
+private theorem regularInputs_of_rates (d : LeafData) (hst : GenStanding d) (n : ℕ)
+    (hΓ : 0 < (Protocol.readout d.W d.P d.N1 d.k).Gam d.P d.N1 d.k (n + 2))
+    (hΛ : 0 < SkeletonReadout.Lam d.P d.N1 d.k (n + 2)) (hN1 : d.N1 ≠ 0) :
+    (Protocol.Readout.stageSetup
+      (Protocol.protocolData d.W.CS d.P d.N1 d.k) (n + 1)).RegularInputs
+    (Protocol.protocolData d.W.CS d.P d.N1 d.k).pr
+    (Protocol.protocolData d.W.CS d.P d.N1 d.k).th := by
+  have hGam := StageAnalysis.HoldTimelineStatement.inputs_Gam d.W d.P d.N1 d.k n
+  have hLam := StageAnalysis.HoldTimelineStatement.inputs_Lam d.W d.P d.N1 d.k n
+  refine ReadoutAlong.regularInputs_protocolData d.W hst.hP d.N1 d.k (n + 1)
+      (StageAnalysis.HoldTimelineStatement.N_ne_zero d.P hN1) ?_ ?_ ?_
+  · change 0 ≤ (Protocol.Readout.inputs (Protocol.protocolData d.W.CS d.P d.N1 d.k) (n + 1)).Gam
+    rw [hGam]
+    exact hΓ.le
+  · change 0 ≤ (Protocol.Readout.inputs (Protocol.protocolData d.W.CS d.P d.N1 d.k) (n + 1)).Lam
+    rw [hLam]
+    exact hΛ.le
+  · change 0 ≤
+        (Protocol.Readout.inputs (Protocol.protocolData d.W.CS d.P d.N1 d.k) (n + 1)).blendLen /
+        (Protocol.Readout.inputs (Protocol.protocolData d.W.CS d.P d.N1 d.k) (n + 1)).Gam
+    rw [hGam]
+    exact div_nonneg zero_le_one hΓ.le
+
+/-- With a positive steering rate and a positive tilt sine, the kick range of stage `n + 1` is
+nonnegative. -/
+private theorem lamMax_nonneg_of_rates (d : LeafData) (hst : GenStanding d) (n : ℕ)
+    (hΛ : 0 < SkeletonReadout.Lam d.P d.N1 d.k (n + 2))
+    (hsin : 0 < Real.sin ((Protocol.readout d.W d.P d.N1 d.k).sTilt d.P d.N1 d.k (n + 2))) :
+    0 ≤
+    (Protocol.Readout.stageSetup
+      (Protocol.protocolData d.W.CS d.P d.N1 d.k) (n + 1)).inp.lamMax := by
+  change 0 ≤ (Protocol.Readout.inputs (Protocol.protocolData d.W.CS d.P d.N1 d.k) (n + 1)).lamMax
+  rw [StageAnalysis.HoldTimelineStatement.inputs_lamMax]
+  change 0 ≤ steerRange d.P (n + 2) (logGain d.P d.N1 d.k (n + 2))
+      ((Protocol.readout d.W d.P d.N1 d.k).sigma (n + 2 - 2))
+    ((Protocol.readout d.W d.P d.N1 d.k).sigma (n + 2 - 1))
+  unfold steerRange
+  rw [ite_eq_right (by omega)]
+  have := hst.hP.cLam_pos
+  exact (mul_pos (mul_pos this hΛ) hsin).le
+
+/-- Once `N_{n+2} > 1`, the growth amplitude of stage `n + 1` starts below its target. -/
+private theorem growthAmp_tin_lt_target (d : LeafData) (n : ℕ) (hNm : 1 < N d.P d.N1 (n + 2)) :
+    (Protocol.Readout.stageSetup (Protocol.protocolData d.W.CS d.P d.N1 d.k) (n + 1)).growthAmp
+    (Protocol.protocolData d.W.CS d.P d.N1 d.k).pr (Protocol.protocolData d.W.CS d.P d.N1 d.k).th
+    (Protocol.Readout.stageSetup (Protocol.protocolData d.W.CS d.P d.N1 d.k) (n + 1)).tin <
+      (Protocol.Readout.stageSetup
+        (Protocol.protocolData d.W.CS d.P d.N1 d.k) (n + 1)).inp.target := by
+  rw [StageAnalysis.HoldTimelineStatement.growthAmp_tin]
+  change -thetaSeed d.P d.N1 d.k (n + 2) < N d.P d.N1 (n + 2) ^ (beta - 1)
+  unfold thetaSeed
+  rw [neg_neg]
+  refine Real.rpow_lt_rpow_of_exponent_lt hNm ?_
+  unfold seedSlack beta
+  linarith
+
+/-- On `[tIn, tA]` of stage `n + 2`, the family amplitude at the selected kick is the growth
+amplitude of the stage setup `n + 1`. -/
+private theorem selectedAt_Pamp_eq (d : LeafData) (n : ℕ)
+    (H : (Protocol.Readout.stageSetup
+        (Protocol.protocolData d.W.CS d.P d.N1 d.k) (n + 1)).RegularInputs
+      (Protocol.protocolData d.W.CS d.P d.N1 d.k).pr
+      (Protocol.protocolData d.W.CS d.P d.N1 d.k).th)
+    (hnd : Protocol.StageSetup.NoDefault (Protocol.protocolData d.W.CS d.P d.N1 d.k).pr
+      (Protocol.protocolData d.W.CS d.P d.N1 d.k).th
+      (Protocol.Readout.stageSetup (Protocol.protocolData d.W.CS d.P d.N1 d.k) (n + 1)))
+    (hmax : 0 ≤
+      (Protocol.Readout.stageSetup
+        (Protocol.protocolData d.W.CS d.P d.N1 d.k) (n + 1)).inp.lamMax)
+    (haB : (Protocol.readout d.W d.P d.N1 d.k).tA (n + 2) ≤
+      (Protocol.readout d.W d.P d.N1 d.k).tB (n + 2)) :
+    ∀ t ∈ Icc ((Protocol.readout d.W d.P d.N1 d.k).tIn (n + 2))
+    ((Protocol.readout d.W d.P d.N1 d.k).tA (n + 2)),
+    (Protocol.familyReadout d.W d.P d.N1 d.k (n + 2)
+      ((Protocol.readout d.W d.P d.N1 d.k).lam (n + 2))).Pamp (n + 2) t =
+      (Protocol.Readout.stageSetup (Protocol.protocolData d.W.CS d.P d.N1 d.k) (n + 1)).growthAmp
+        (Protocol.protocolData d.W.CS d.P d.N1 d.k).pr
+        (Protocol.protocolData d.W.CS d.P d.N1 d.k).th t := by
+  have hlamS := RunGlue.selected_lam_mem (pr := (Protocol.protocolData d.W.CS d.P d.N1 d.k).pr)
+      (th := (Protocol.protocolData d.W.CS d.P d.N1 d.k).th)
+      (Protocol.Readout.stageSetup (Protocol.protocolData d.W.CS d.P d.N1 d.k) (n + 1)) hmax
+  have hta_tb : (Protocol.Readout.stageSetup (Protocol.protocolData d.W.CS d.P d.N1 d.k) (n + 1)).ta
+      (Protocol.protocolData d.W.CS d.P d.N1 d.k).pr
+      (Protocol.protocolData d.W.CS d.P d.N1 d.k).th ≤
+      (Protocol.Readout.stageSetup (Protocol.protocolData d.W.CS d.P d.N1 d.k) (n + 1)).tb
+        (Protocol.protocolData d.W.CS d.P d.N1 d.k).pr
+        (Protocol.protocolData d.W.CS d.P d.N1 d.k).th := by
+    have h := haB
+    rw [Bridge.readout_tA_succ, Bridge.readout_tB_succ] at h
+    exact h
+  have hfam := StepHiSlot.family_eq_virtualGrowth H hnd hlamS hta_tb
+  have htB : (Protocol.readout d.W d.P d.N1 d.k).tB (n + 1) =
+      Protocol.Readout.tIn (Protocol.protocolData d.W.CS d.P d.N1 d.k) (n + 1) := by
+    rw [Bridge.readout_tB_succ]
+    rfl
+  have htBIn : (Protocol.readout d.W d.P d.N1 d.k).tB (n + 1) =
+      (Protocol.readout d.W d.P d.N1 d.k).tIn (n + 2) :=
+    Bridge.readout_tB_eq_tIn_succ d.W d.P d.N1 d.k n
+  have htB2 : (Protocol.readout d.W d.P d.N1 d.k).tB (n + 2) =
+      Protocol.Readout.tB (Protocol.protocolData d.W.CS d.P d.N1 d.k) (n + 1) :=
+    Bridge.readout_tB_succ d.W d.P d.N1 d.k (n + 1)
+  have hl : (Protocol.readout d.W d.P d.N1 d.k).lam (n + 2) =
+      (Protocol.Readout.stageSetup (Protocol.protocolData d.W.CS d.P d.N1 d.k) (n + 1)).lam
+        (Protocol.protocolData d.W.CS d.P d.N1 d.k).pr
+        (Protocol.protocolData d.W.CS d.P d.N1 d.k).th :=
+        Bridge.readout_lam_succ d.W d.P d.N1 d.k (n + 1)
+  intro t ht
+  have hw : Protocol.Readout.tIn (Protocol.protocolData d.W.CS d.P d.N1 d.k) (n + 1) ≤ t ∧
+      t ≤ Protocol.Readout.tB (Protocol.protocolData d.W.CS d.P d.N1 d.k) (n + 1) := by
+    refine ⟨?_, ?_⟩
+    · rw [← htB, htBIn]; exact ht.1
+    · rw [← htB2]; exact ht.2.trans haB
+  have hT :
+      (Protocol.familyReadout d.W d.P d.N1 d.k (n + 2)
+        ((Protocol.readout d.W d.P d.N1 d.k).lam (n + 2))).Theta (n + 2) t = _ :=
+    Bridge.familyReadout_Theta_eq d.W d.P d.N1 d.k _ hw (Fin.last (n + 1))
+  unfold SkeletonReadout.Pamp
+  rw [hT, hl]
+  have ht' :
+      t ∈
+      Icc (Protocol.Readout.stageSetup (Protocol.protocolData d.W.CS d.P d.N1 d.k) (n + 1)).tin
+      ((Protocol.Readout.stageSetup (Protocol.protocolData d.W.CS d.P d.N1 d.k) (n + 1)).ta
+        (Protocol.protocolData d.W.CS d.P d.N1 d.k).pr
+        (Protocol.protocolData d.W.CS d.P d.N1 d.k).th) := by
+    rw [Bridge.readout_tIn_succ, Bridge.readout_tA_succ] at ht
+    exact ht
+  rw [hfam ht']
+  rfl
+
 /-- `SelectedAt d m` from `LiveAt`, `LowerAt`, `FamilyAtLam` and the stage length bound. -/
 theorem selectedAt_of (d : LeafData) (hst : GenStanding d) {m : ℕ} (hm : 2 ≤ m) (hmj : m ≤ d.j + 1)
     (lv : CloseInstancesB.LiveAt d m) (lo : CloseInstances.LowerAt d m)
@@ -251,34 +381,11 @@ theorem selectedAt_of (d : LeafData) (hst : GenStanding d) {m : ℕ} (hm : 2 ≤
     have h := lv.noDefault
     rwa [show n + 2 - 1 = n + 1 from rfl] at h
   have hH := lv.hyp
-  obtain ⟨hΓ, hΛ, -, hsin, -, hN1, -⟩ :=
+  obtain ⟨hΓ, hΛ, -, hsin, -, hN1, hNm⟩ :=
     StageAnalysis.HoldTimelineStatement.rates_pos d.W d.L d.P d.eps d.epsS d.N1 d.k
     (Protocol.readout d.W d.P d.N1 d.k) hst.hsmall hst.hschedF (n + 2) (by omega) hH
-  have hNm : 1 < N d.P d.N1 (n + 2) := by
-    obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, -, -, hS15⟩ :=
-      hst.hschedF (n + 2) (OldStrainErrorsCore.clockLaw d.W d.L d.P d.eps d.epsS
-        d.N1 d.k _ (n + 2) hH)
-    exact (hS15 (n + 2) (by omega) le_rfl).1
   have hGam := StageAnalysis.HoldTimelineStatement.inputs_Gam d.W d.P d.N1 d.k n
-  have hLam := StageAnalysis.HoldTimelineStatement.inputs_Lam d.W d.P d.N1 d.k n
-  have H :
-      (Protocol.Readout.stageSetup
-        (Protocol.protocolData d.W.CS d.P d.N1 d.k) (n + 1)).RegularInputs
-      (Protocol.protocolData d.W.CS d.P d.N1 d.k).pr
-      (Protocol.protocolData d.W.CS d.P d.N1 d.k).th := by
-    refine ReadoutAlong.regularInputs_protocolData d.W hst.hP d.N1 d.k (n + 1)
-        (StageAnalysis.HoldTimelineStatement.N_ne_zero d.P hN1) ?_ ?_ ?_
-    · change 0 ≤ (Protocol.Readout.inputs (Protocol.protocolData d.W.CS d.P d.N1 d.k) (n + 1)).Gam
-      rw [hGam]
-      exact hΓ.le
-    · change 0 ≤ (Protocol.Readout.inputs (Protocol.protocolData d.W.CS d.P d.N1 d.k) (n + 1)).Lam
-      rw [hLam]
-      exact hΛ.le
-    · change 0 ≤
-          (Protocol.Readout.inputs (Protocol.protocolData d.W.CS d.P d.N1 d.k) (n + 1)).blendLen /
-          (Protocol.Readout.inputs (Protocol.protocolData d.W.CS d.P d.N1 d.k) (n + 1)).Gam
-      rw [hGam]
-      exact div_nonneg zero_le_one hΓ.le
+  have H := regularInputs_of_rates d hst n hΓ hΛ hN1
   have htB : (Protocol.readout d.W d.P d.N1 d.k).tB (n + 1) =
       Protocol.Readout.tIn (Protocol.protocolData d.W.CS d.P d.N1 d.k) (n + 1) := by
     rw [Bridge.readout_tB_succ]
@@ -313,19 +420,7 @@ theorem selectedAt_of (d : LeafData) (hst : GenStanding d) {m : ℕ} (hm : 2 ≤
         (Protocol.protocolData d.W.CS d.P d.N1 d.k).pr
         (Protocol.protocolData d.W.CS d.P d.N1 d.k).th :=
         Bridge.readout_lam_succ d.W d.P d.N1 d.k (n + 1)
-  have hmax :
-      0 ≤
-      (Protocol.Readout.stageSetup
-        (Protocol.protocolData d.W.CS d.P d.N1 d.k) (n + 1)).inp.lamMax := by
-    change 0 ≤ (Protocol.Readout.inputs (Protocol.protocolData d.W.CS d.P d.N1 d.k) (n + 1)).lamMax
-    rw [StageAnalysis.HoldTimelineStatement.inputs_lamMax]
-    change 0 ≤ steerRange d.P (n + 2) (logGain d.P d.N1 d.k (n + 2))
-        ((Protocol.readout d.W d.P d.N1 d.k).sigma (n + 2 - 2))
-      ((Protocol.readout d.W d.P d.N1 d.k).sigma (n + 2 - 1))
-    unfold steerRange
-    rw [ite_eq_right (by omega)]
-    have := hst.hP.cLam_pos
-    exact (mul_pos (mul_pos this hΛ) hsin).le
+  have hmax := lamMax_nonneg_of_rates d hst n hΛ hsin
   have hlamS := RunGlue.selected_lam_mem (pr := (Protocol.protocolData d.W.CS d.P d.N1 d.k).pr)
       (th := (Protocol.protocolData d.W.CS d.P d.N1 d.k).th)
       (Protocol.Readout.stageSetup (Protocol.protocolData d.W.CS d.P d.N1 d.k) (n + 1)) hmax
@@ -383,13 +478,6 @@ theorem selectedAt_of (d : LeafData) (hst : GenStanding d) {m : ℕ} (hm : 2 ≤
     rw [Bridge.protocolData_tin, ← Bridge.readout_tIn_one d.W d.P d.N1 d.k,
         ← Bridge.readout_tIn_succ d.W d.P d.N1 d.k (n + 1)]
     exact HoldGeneric.tIn_one_le_of_times hH.1.times (n + 1) le_rfl
-  have hland :
-      ((Protocol.readout d.W d.P d.N1 d.k).zeta (n + 1)
-        ((Protocol.readout d.W d.P d.N1 d.k).tIn (n + 2))) 0 = 0 :=
-    hH.1.land_zeta1
-  have hΩ : (Protocol.readout d.W d.P d.N1 d.k).Omega (n + 1)
-      ((Protocol.readout d.W d.P d.N1 d.k).tIn (n + 2)) = 0 :=
-    hH.1.land_Omega
   have hidxH :
       ∀ t ∈ Icc ((Protocol.readout d.W d.P d.N1 d.k).tB (n + 1))
       ((Protocol.readout d.W d.P d.N1 d.k).tA (n + 2)),
@@ -397,7 +485,8 @@ theorem selectedAt_of (d : LeafData) (hst : GenStanding d) {m : ℕ} (hm : 2 ≤
     intro t ht
     have h := lv.hidx0 t ⟨by rw [← htBIn]; exact ht.1, lt_of_le_of_lt ht.2 (hAOne.trans hOneB)⟩
     rwa [show n + 2 - 1 = n + 1 from rfl] at h
-  have hhold := HoldGeneric.hold_pointwise d.W d.P d.N1 d.k n H hnd h0 hidxH hland hΩ hsign
+  have hhold := HoldGeneric.hold_pointwise d.W d.P d.N1 d.k n H hnd h0 hidxH hH.1.land_zeta1
+    hH.1.land_Omega hsign
   have hcontrol :
       ∀ t ∈ Icc ((Protocol.readout d.W d.P d.N1 d.k).tIn (n + 2))
       ((Protocol.readout d.W d.P d.N1 d.k).tA (n + 2)),
@@ -422,60 +511,9 @@ theorem selectedAt_of (d : LeafData) (hst : GenStanding d) {m : ℕ} (hm : 2 ≤
       show n + 2 - 1 = n + 1 from rfl,
         StageAnalysis.HoldTimelineStatement.feedback_agree _ _ _ _ hfal (by omega) (by omega) htw]
     exact (hhold t ⟨by rw [htBIn]; exact ht.1, ht.2⟩).1
-  have hseed :
-      (Protocol.Readout.stageSetup (Protocol.protocolData d.W.CS d.P d.N1 d.k) (n + 1)).growthAmp
-      (Protocol.protocolData d.W.CS d.P d.N1 d.k).pr (Protocol.protocolData d.W.CS d.P d.N1 d.k).th
-      (Protocol.Readout.stageSetup (Protocol.protocolData d.W.CS d.P d.N1 d.k) (n + 1)).tin <
-        (Protocol.Readout.stageSetup
-          (Protocol.protocolData d.W.CS d.P d.N1 d.k) (n + 1)).inp.target := by
-    rw [StageAnalysis.HoldTimelineStatement.growthAmp_tin]
-    change -thetaSeed d.P d.N1 d.k (n + 2) < N d.P d.N1 (n + 2) ^ (beta - 1)
-    unfold thetaSeed
-    rw [neg_neg]
-    refine Real.rpow_lt_rpow_of_exponent_lt hNm ?_
-    unfold seedSlack beta
-    linarith
+  have hseed := growthAmp_tin_lt_target d n hNm
   obtain ⟨hta_mem, hhit, hbelow⟩ := RunGlue.growthAmp_hits H hnd hseed
-  have hta_tb : (Protocol.Readout.stageSetup (Protocol.protocolData d.W.CS d.P d.N1 d.k) (n + 1)).ta
-      (Protocol.protocolData d.W.CS d.P d.N1 d.k).pr
-      (Protocol.protocolData d.W.CS d.P d.N1 d.k).th ≤
-      (Protocol.Readout.stageSetup (Protocol.protocolData d.W.CS d.P d.N1 d.k) (n + 1)).tb
-        (Protocol.protocolData d.W.CS d.P d.N1 d.k).pr
-        (Protocol.protocolData d.W.CS d.P d.N1 d.k).th := by
-    have h := haB
-    rw [Bridge.readout_tA_succ, Bridge.readout_tB_succ] at h
-    exact h
-  have hfam := StepHiSlot.family_eq_virtualGrowth H hnd hlamS hta_tb
-  have hPamp :
-      ∀ t ∈ Icc ((Protocol.readout d.W d.P d.N1 d.k).tIn (n + 2))
-      ((Protocol.readout d.W d.P d.N1 d.k).tA (n + 2)),
-      (Protocol.familyReadout d.W d.P d.N1 d.k (n + 2)
-        ((Protocol.readout d.W d.P d.N1 d.k).lam (n + 2))).Pamp (n + 2) t =
-        (Protocol.Readout.stageSetup (Protocol.protocolData d.W.CS d.P d.N1 d.k) (n + 1)).growthAmp
-          (Protocol.protocolData d.W.CS d.P d.N1 d.k).pr
-          (Protocol.protocolData d.W.CS d.P d.N1 d.k).th t := by
-    intro t ht
-    have hw : Protocol.Readout.tIn (Protocol.protocolData d.W.CS d.P d.N1 d.k) (n + 1) ≤ t ∧
-        t ≤ Protocol.Readout.tB (Protocol.protocolData d.W.CS d.P d.N1 d.k) (n + 1) := by
-      refine ⟨?_, ?_⟩
-      · rw [← htB, htBIn]; exact ht.1
-      · rw [← htB2]; exact ht.2.trans haB
-    have hT :
-        (Protocol.familyReadout d.W d.P d.N1 d.k (n + 2)
-          ((Protocol.readout d.W d.P d.N1 d.k).lam (n + 2))).Theta (n + 2) t = _ :=
-      Bridge.familyReadout_Theta_eq d.W d.P d.N1 d.k _ hw (Fin.last (n + 1))
-    unfold SkeletonReadout.Pamp
-    rw [hT, hl]
-    have ht' :
-        t ∈
-        Icc (Protocol.Readout.stageSetup (Protocol.protocolData d.W.CS d.P d.N1 d.k) (n + 1)).tin
-        ((Protocol.Readout.stageSetup (Protocol.protocolData d.W.CS d.P d.N1 d.k) (n + 1)).ta
-          (Protocol.protocolData d.W.CS d.P d.N1 d.k).pr
-          (Protocol.protocolData d.W.CS d.P d.N1 d.k).th) := by
-      rw [Bridge.readout_tIn_succ, Bridge.readout_tA_succ] at ht
-      exact ht
-    rw [hfam ht']
-    rfl
+  have hPamp := selectedAt_Pamp_eq d n H hnd hmax haB
   have htarget :
       (Protocol.Readout.stageSetup (Protocol.protocolData d.W.CS d.P d.N1 d.k) (n + 1)).inp.target =
       N d.P d.N1 (n + 2) ^ (-1 + beta) := by

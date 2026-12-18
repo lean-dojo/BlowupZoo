@@ -11,6 +11,7 @@ module
 import PDE.FDeriv.PartialDeriv.Support.Iterated
 
 public import BoussinesqBlowup.Kit.Bootstrap
+import Mathlib.Analysis.Calculus.TangentCone.Prod
 import Mathlib.Algebra.Order.Floor.Extended
 import Mathlib.Algebra.Order.Floor.Semifield
 import Mathlib.Algebra.Order.Interval.Basic
@@ -120,7 +121,6 @@ private theorem paramLinearOp_contDiffOn_aux_dts_vanish (a b ρ : ℝ) (H : ℝ 
   intro t ht x hx
   rw [derivWithin_congr (f := fun _ : ℝ ↦ (0 : ℝ)) (fun s hs ↦ hHρ s hs x hx) (hHρ t ht x hx),
       derivWithin_fun_const]
-  rfl
 
 /-- Every time derivative of a jointly smooth family vanishing where `ρ ≤ |x|` is jointly smooth and
 vanishes there too. -/

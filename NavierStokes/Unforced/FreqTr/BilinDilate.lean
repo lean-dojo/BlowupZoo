@@ -128,16 +128,16 @@ theorem freqTrInvR_scaleOp (h3 : FieldOpRealized) {a : ℝ} (ha : 0 < a) :
   have h1 : scaleOp a (f.toLp 2) = g.toLp 2 := by
     apply Lp.ext
     refine (scaleOp_ae h3 ha.ne' _).trans ?_
-    refine (comp_smul_ae (f.coeFn_toLp 2 volume) ha.ne').trans ?_
-    exact (g.coeFn_toLp 2 volume).symm
+    refine (comp_smul_ae (f.coeFn_toLp (p := 2) two_ne_zero volume) ha.ne').trans ?_
+    exact (g.coeFn_toLp (p := 2) two_ne_zero volume).symm
   rw [h1]
   change 𝓕⁻ (g.toLp 2) = ((a ^ 3)⁻¹ : ℝ) • scaleOp a⁻¹ (𝓕⁻ (f.toLp 2))
   rw [SchwartzMap.toLp_fourierInv_eq, SchwartzMap.toLp_fourierInv_eq]
   apply Lp.ext
-  refine ((𝓕⁻ g).coeFn_toLp 2 volume).trans ?_
+  refine ((𝓕⁻ g).coeFn_toLp (p := 2) two_ne_zero volume).trans ?_
   refine Filter.EventuallyEq.trans ?_ (Lp.coeFn_smul _ _).symm
   have h2 := scaleOp_ae h3 (inv_ne_zero ha.ne') ((𝓕⁻ f).toLp 2)
-  have h3' := comp_smul_ae ((𝓕⁻ f).coeFn_toLp 2 volume) (inv_ne_zero ha.ne')
+  have h3' := comp_smul_ae ((𝓕⁻ f).coeFn_toLp (p := 2) two_ne_zero volume) (inv_ne_zero ha.ne')
   filter_upwards [h2, h3'] with x hx hx'
   rw [Pi.smul_apply, hx, hx', SchwartzMap.fourierInv_coe, SchwartzMap.fourierInv_coe]
   exact freqTrInv_comp_smul_aux f a ha x

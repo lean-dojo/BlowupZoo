@@ -1092,6 +1092,56 @@ private theorem lemma42ring_frozen_bound_ident_aux (rg : RingGeom) (xc : R2) (hx
     have : iteratedPartialDeriv [0] X 0 = pd 0 X 0 := rfl
     rw [this]; field_simp
 
+/-- The main term of the frozen packet bound: trading the factor `2 ^ j` for `2 ^ imax` and
+regrouping. -/
+private theorem cnormV_wS_wC_ring_main_le {j imax : ℕ} {G Q P ℓ' lam : ℝ} (hG : 0 ≤ G)
+    (hQ : 0 ≤ Q) (hP : 0 ≤ P) (hℓ : 0 ≤ ℓ') (hlam : 0 ≤ lam) (h2j : (2 : ℝ) ^ j ≤ 2 ^ imax) :
+    2 ^ j * G * (Q * P * ℓ') * lam ^ j ≤ (2 ^ imax * Q) * P * (G * lam ^ j) * ℓ' := by
+  have h0 : 0 ≤ G * (Q * P * ℓ') * lam ^ j := by positivity
+  calc 2 ^ j * G * (Q * P * ℓ') * lam ^ j = 2 ^ j * (G * (Q * P * ℓ') * lam ^ j) := by ring
+    _ ≤ 2 ^ imax * (G * (Q * P * ℓ') * lam ^ j) := mul_le_mul_of_nonneg_right h2j h0
+    _ = _ := by ring
+
+/-- The remainder term of the frozen packet bound, with `n = N l`: it is nonnegative, and at most
+`2 ^ (imax + 1) (imax + 1) ^ 2 (2 ^ imax Ar) C₁ (γ + CX) ^ (e₁ + 1) (G0 / n λ ^ j) (λ / n)`. -/
+private theorem cnormV_wS_wC_ring_rem_le {j K imax e₁ : ℕ} {γ CX Ar C₁ G0 n lam : ℝ}
+    (hγ : 1 ≤ γ) (hCX : 0 < CX) (hAr0 : 0 ≤ Ar) (hC₁ : 0 ≤ C₁) (hG0 : 0 ≤ G0) (hn : 0 < n)
+    (hlam0 : 0 ≤ lam) (hjK : j + 2 * K + 1 ≤ imax) :
+    0 ≤ 2 ^ j * (2 * γ + CX) * ((j + 1) * (|n| *
+      (2 ^ j * Ar * (K * (C₁ * (γ + CX) ^ e₁ * (G0 / n ^ 2 * (lam / n) * lam ^ j)))))) ∧
+    2 ^ j * (2 * γ + CX) * ((j + 1) * (|n| *
+      (2 ^ j * Ar * (K * (C₁ * (γ + CX) ^ e₁ * (G0 / n ^ 2 * (lam / n) * lam ^ j)))))) ≤
+      (2 ^ (imax + 1) * (imax + 1) ^ 2 * (2 ^ imax * Ar) * C₁) * (γ + CX) ^ (e₁ + 1) *
+        (G0 / n * lam ^ j) * (lam / n) := by
+  have hb1 : 1 ≤ γ + CX := by linarith only [hγ, hCX]
+  have h2γ : 0 ≤ 2 * γ + CX := by linarith only [hγ, hCX]
+  refine ⟨by positivity, ?_⟩
+  have hjI : (j : ℝ) + 1 ≤ imax + 1 := by exact_mod_cast (by omega : j + 1 ≤ imax + 1)
+  have hKI : (K : ℝ) ≤ imax + 1 := by exact_mod_cast (by omega : K ≤ imax + 1)
+  have h2j : (2 : ℝ) ^ j ≤ 2 ^ imax := pow_le_pow_right₀ (by norm_num) (by omega)
+  rw [abs_of_pos hn]
+  have e1 : 2 ^ j * (2 * γ + CX) * ((j + 1) * (n *
+      (2 ^ j * Ar * (K * (C₁ * (γ + CX) ^ e₁ * (G0 / n ^ 2 * (lam / n) * lam ^ j)))))) =
+      (2 ^ j * (j + 1) * K) * (2 ^ j * Ar) * ((2 * γ + CX) * (γ + CX) ^ e₁) *
+        (C₁ * (G0 / n * lam ^ j) * (lam / n)) := by
+    field_simp
+  have e2 : (2 ^ (imax + 1) * (imax + 1) ^ 2 * (2 ^ imax * Ar) * C₁) * (γ + CX) ^ (e₁ + 1) *
+      (G0 / n * lam ^ j) * (lam / n) =
+      (2 ^ imax * (imax + 1) * (imax + 1)) * (2 ^ imax * Ar) * ((2 * (γ + CX)) * (γ + CX) ^ e₁) *
+        (C₁ * (G0 / n * lam ^ j) * (lam / n)) := by ring
+  rw [e1, e2]
+  have hA : (2 : ℝ) ^ j * (j + 1) * K ≤ 2 ^ imax * (imax + 1) * (imax + 1) :=
+    mul_le_mul (mul_le_mul h2j hjI (by positivity) (by positivity)) hKI (by positivity)
+      (by positivity)
+  have hA2 : (2 : ℝ) ^ j * Ar ≤ 2 ^ imax * Ar := mul_le_mul_of_nonneg_right h2j hAr0
+  have hB : (2 * γ + CX) * (γ + CX) ^ e₁ ≤ (2 * (γ + CX)) * (γ + CX) ^ e₁ :=
+    mul_le_mul_of_nonneg_right (by linarith only [hCX]) (by positivity)
+  have hCc : 0 ≤ C₁ * (G0 / n * lam ^ j) * (lam / n) := by positivity
+  have hB0' : 0 ≤ (2 * γ + CX) * (γ + CX) ^ e₁ := by positivity
+  exact mul_le_mul (mul_le_mul (mul_le_mul hA hA2 (by positivity) (by positivity)) hB
+      hB0' (by positivity))
+    le_rfl hCc (by positivity)
+
 /-- The frozen packet bound on the ring: the packet velocity coefficients minus their frozen value,
 `wSRing` and `wCRing`, have `C^j` norm at most `C (γ + CX) ^ e G0 / (N l) (ℓ' + λ / (N l)) λ ^ j`.
 -/
@@ -1130,17 +1180,13 @@ theorem exists_cnormV_wS_wC_ring_le : ∀ (rg : RingGeom) (imax : ℕ), ∃ C : 
     nlinarith only [hE.lam_ell, hℓ1, hlampos, hℓ]
   have hlam0 : 0 ≤ lam := by linarith only [hlam1]
   have hq0 : 0 ≤ lam / (N * l) := div_nonneg hlam0 hNl.le
-  have hjI : (j : ℝ) + 1 ≤ imax + 1 := by exact_mod_cast (by omega : j + 1 ≤ imax + 1)
-  have hKI : (K : ℝ) ≤ imax + 1 := by exact_mod_cast (by omega : K ≤ imax + 1)
   have h2j : (2 : ℝ) ^ j ≤ 2 ^ imax := pow_le_pow_right₀ (by norm_num) (by omega)
   obtain ⟨hXs, hXb, hdev, hgs9⟩ := phaseRegimeRing_bounds rg X M γ CX ℓ' h
   obtain ⟨qt, hqs, hqV, hqB⟩ := hqt X γ CX ℓ' hℓ hγ hCX hXs hXb hgs9
   obtain ⟨ρ, hρs, hρV, hρD⟩ := exists_smooth_inv_radN rg xc hxc
   have hρB : ∀ w : List (Fin 2), w.length ≤ imax → ∀ y ∈ Metric.ball (0 : R2) (3 / 4 * rg.R₀),
-      |iteratedPartialDeriv w ρ y| ≤ Ar := by
-    intro w hw y hy
-    rw [hρD w y hy]
-    exact hAr xc hxc w hw y (Metric.ball_subset_ball (by linarith only [hR]) hy)
+      |iteratedPartialDeriv w ρ y| ≤ Ar := fun w hw y hy ↦ by
+    rw [hρD w y hy]; exact hAr xc hxc w hw y (Metric.ball_subset_ball (by linarith only [hR]) hy)
   have hM := fun (s : ℝ) (hs : |s| = 1) (i : Fin 2) ↦
     lemma42ring_frozen_bound_M_aux rg imax Qt et hQt X γ CX ℓ' hℓ hγ hCX hXs hXb hdev
       hgs9 qt hqs hqV hqB
@@ -1157,15 +1203,13 @@ theorem exists_cnormV_wS_wC_ring_le : ∀ (rg : RingGeom) (imax : ℕ), ∃ C : 
     contDiff_ARing_re_im rg xc hxc X M γ CX ℓ' h N hN l hl g hE.smooth hE.supp K
   have hsplit_re : ∀ y, (ARing rg xc N (Layer.phiL l X) g K y).re =
       (aRing rg xc N (Layer.phiL l X) g 0 y).re +
-        ∑ k ∈ Finset.Ico 1 (K + 1), (aRing rg xc N (Layer.phiL l X) g k y).re := by
-    intro y
-    have := congrFun hAKre_sum y
-    rw [this, Finset.range_eq_Ico, Finset.sum_eq_sum_Ico_succ_bot (Nat.succ_pos K)]
+        ∑ k ∈ Finset.Ico 1 (K + 1), (aRing rg xc N (Layer.phiL l X) g k y).re := fun y ↦ by
+    rw [congrFun hAKre_sum y, Finset.range_eq_Ico,
+      Finset.sum_eq_sum_Ico_succ_bot (Nat.succ_pos K)]
   have hsplit_im : ∀ y, (ARing rg xc N (Layer.phiL l X) g K y).im =
-      ∑ k ∈ Finset.Ico 1 (K + 1), (aRing rg xc N (Layer.phiL l X) g k y).im := by
-    intro y
-    have := congrFun hAKim_sum y
-    rw [this, Finset.range_eq_Ico, Finset.sum_eq_sum_Ico_succ_bot (Nat.succ_pos K), hI0 y, zero_add]
+      ∑ k ∈ Finset.Ico 1 (K + 1), (aRing rg xc N (Layer.phiL l X) g k y).im := fun y ↦ by
+    rw [congrFun hAKim_sum y, Finset.range_eq_Ico,
+      Finset.sum_eq_sum_Ico_succ_bot (Nat.succ_pos K), hI0 y, zero_add]
   have hρrep : ∀ F : R2 → ℝ, tsupport F ⊆ tsupport g → ∀ y, (rg.radN xc y)⁻¹ * F y = ρ y * F y := by
     intro F hF y
     by_cases hFy : F y = 0
@@ -1193,47 +1237,33 @@ theorem exists_cnormV_wS_wC_ring_le : ∀ (rg : RingGeom) (imax : ℕ), ∃ C : 
   have hRim := fun (s : ℝ) (hs : |s| = 1) (i : Fin 2) ↦
     Layer.cnorm_mul_pd_phase_le X γ CX ℓ' hγ hCX hXs hXb hρimS hρimT hRB0
       hρimB (N * l) s hs i
-  have habs : |N * l| = N * l := abs_of_pos hNl
-  have hs1 : |(1 : ℝ)| = 1 := abs_one
-  have hsm1 : |(-1 : ℝ)| = 1 := by norm_num
-  have hpd : ∀ (i : Fin 2) (f : R2 → ℝ) (x : R2), pd i f x = iteratedPartialDeriv [i] f x :=
-    fun _ _ _ ↦ rfl
+  obtain ⟨hs1, hsm1⟩ : |(1 : ℝ)| = 1 ∧ |(-1 : ℝ)| = 1 := ⟨abs_one, by norm_num⟩
   have hdT : ∀ (k : Fin 2) (F : R2 → ℝ), tsupport F ⊆ tsupport g →
       tsupport (iteratedPartialDeriv [k] F) ⊆ tsupport g :=
     fun k F hF ↦ (tsupport_iteratedPartialDeriv_subset [k] _).trans hF
+  have hpg : ∀ (F : R2 → ℝ) (y : R2), perpGrad F y 0 = (-1) * iteratedPartialDeriv [1] F y ∧
+      perpGrad F y 1 = 1 * iteratedPartialDeriv [0] F y := fun F y ↦ by
+    constructor <;> simp [perpGrad, e] <;> rfl
   have eQS0 : (fun x ↦ vPerpSRing rg xc N l X g K x 0) = fun x ↦
       ρ x * ((-1 : ℝ) * iteratedPartialDeriv [1] (fun y ↦
         (ARing rg xc N (Layer.phiL l X) g K y).im) x) := by
-    funext x; unfold vPerpSRing perpGrad; simp only [Fin.isValue, hpd, e, neg_smul, smul_add,
-        smul_neg, PiLp.add_apply, PiLp.neg_apply, PiLp.smul_apply, PiLp.single_eq_same, smul_eq_mul,
-        mul_one, ne_eq, zero_ne_one, not_false_eq_true, PiLp.single_eq_of_ne, mul_zero, add_zero,
-        neg_mul, one_mul, mul_neg, neg_inj, mul_eq_mul_right_iff]
-    exact or_iff_not_imp_right.2 fun hz ↦ mul_right_cancel₀ hz (hρrep _ (hdT 1 _ hAKimT) x)
+    funext x; unfold vPerpSRing; rw [PiLp.smul_apply, smul_eq_mul, (hpg _ x).1]
+    linear_combination (-1 : ℝ) * hρrep _ (hdT 1 _ hAKimT) x
   have eQS1 : (fun x ↦ vPerpSRing rg xc N l X g K x 1) = fun x ↦
       ρ x * ((1 : ℝ) * iteratedPartialDeriv [0] (fun y ↦
         (ARing rg xc N (Layer.phiL l X) g K y).im) x) := by
-    funext x; unfold vPerpSRing perpGrad; simp only [Fin.isValue, hpd, e, neg_smul, smul_add,
-        smul_neg, PiLp.add_apply, PiLp.neg_apply, PiLp.smul_apply, ne_eq, one_ne_zero,
-        not_false_eq_true, PiLp.single_eq_of_ne, smul_eq_mul, mul_zero, neg_zero,
-        PiLp.single_eq_same, mul_one, zero_add, one_mul, mul_eq_mul_right_iff]
-    exact or_iff_not_imp_right.2 fun hz ↦ mul_right_cancel₀ hz (hρrep _ (hdT 0 _ hAKimT) x)
+    funext x; unfold vPerpSRing; rw [PiLp.smul_apply, smul_eq_mul, (hpg _ x).2]
+    linear_combination hρrep _ (hdT 0 _ hAKimT) x
   have eQC0 : (fun x ↦ vPerpCRing rg xc N l X g K x 0) = fun x ↦
       ρ x * ((1 : ℝ) * iteratedPartialDeriv [1] (fun y ↦
         (ARing rg xc N (Layer.phiL l X) g K y).re) x) := by
-    funext x; unfold vPerpCRing perpGrad; simp only [Fin.isValue, hpd, e, neg_smul, smul_add,
-        smul_neg, neg_add_rev, neg_neg, PiLp.add_apply, PiLp.neg_apply, PiLp.smul_apply, ne_eq,
-        zero_ne_one, not_false_eq_true, PiLp.single_eq_of_ne, smul_eq_mul, mul_zero, neg_zero,
-        PiLp.single_eq_same, mul_one, zero_add, one_mul, mul_eq_mul_right_iff]
-    exact or_iff_not_imp_right.2 fun hz ↦ mul_right_cancel₀ hz (hρrep _ (hdT 1 _ hAKreT) x)
+    funext x; unfold vPerpCRing; rw [PiLp.neg_apply, PiLp.smul_apply, smul_eq_mul, (hpg _ x).1]
+    linear_combination hρrep _ (hdT 1 _ hAKreT) x
   have eQC1 : (fun x ↦ vPerpCRing rg xc N l X g K x 1) = fun x ↦
       ρ x * ((-1 : ℝ) * iteratedPartialDeriv [0] (fun y ↦
         (ARing rg xc N (Layer.phiL l X) g K y).re) x) := by
-    funext x; unfold vPerpCRing perpGrad; simp only [Fin.isValue, hpd, e, neg_smul, smul_add,
-        smul_neg, neg_add_rev, neg_neg, PiLp.add_apply, PiLp.neg_apply, PiLp.smul_apply,
-        PiLp.single_eq_same, smul_eq_mul, mul_one, ne_eq, one_ne_zero, not_false_eq_true,
-        PiLp.single_eq_of_ne, mul_zero, add_zero, neg_mul, one_mul, mul_neg, neg_inj,
-        mul_eq_mul_right_iff]
-    exact or_iff_not_imp_right.2 fun hz ↦ mul_right_cancel₀ hz (hρrep _ (hdT 0 _ hAKreT) x)
+    funext x; unfold vPerpCRing; rw [PiLp.neg_apply, PiLp.smul_apply, smul_eq_mul, (hpg _ x).2]
+    linear_combination (-1 : ℝ) * hρrep _ (hdT 0 _ hAKreT) x
   have hQS0s : ContDiff ℝ (⊤ : ℕ∞) (fun x ↦ vPerpSRing rg xc N l X g K x 0) := by
     rw [eQS0]; exact hρs.mul (contDiff_const.mul (contDiff_top_iteratedPartialDeriv hAKim [1]))
   have hQS1s : ContDiff ℝ (⊤ : ℕ∞) (fun x ↦ vPerpSRing rg xc N l X g K x 1) := by
@@ -1243,31 +1273,16 @@ theorem exists_cnormV_wS_wC_ring_le : ∀ (rg : RingGeom) (imax : ℕ), ∃ C : 
   have hQC1s : ContDiff ℝ (⊤ : ℕ∞) (fun x ↦ vPerpCRing rg xc N l X g K x 1) := by
     rw [eQC1]; exact hρs.mul (contDiff_const.mul (contDiff_top_iteratedPartialDeriv hAKre [0]))
   have hBQ0 : 0 ≤ C₂ * (γ + CX) ^ e₂ * (G0 / (N * l) * (lam / (N * l)) * lam ^ j) := by positivity
-  have hQS0 : Analysis.cnorm j (fun x ↦ vPerpSRing rg xc N l X g K x 0) ≤
-      ENNReal.ofReal (C₂ * (γ + CX) ^ e₂ * (G0 / (N * l) * (lam / (N * l)) * lam ^ j)) := by
-    have := hsbQS; unfold Layer.cnormV at this; exact le_trans (le_max_left _ _) this
-  have hQS1 : Analysis.cnorm j (fun x ↦ vPerpSRing rg xc N l X g K x 1) ≤
-      ENNReal.ofReal (C₂ * (γ + CX) ^ e₂ * (G0 / (N * l) * (lam / (N * l)) * lam ^ j)) := by
-    have := hsbQS; unfold Layer.cnormV at this; exact le_trans (le_max_right _ _) this
-  have hQC0 : Analysis.cnorm j (fun x ↦ vPerpCRing rg xc N l X g K x 0) ≤
-      ENNReal.ofReal (C₂ * (γ + CX) ^ e₂ * (G0 / (N * l) * (lam / (N * l)) * lam ^ j)) := by
-    have := hsbQC; unfold Layer.cnormV at this; exact le_trans (le_max_left _ _) this
-  have hQC1 : Analysis.cnorm j (fun x ↦ vPerpCRing rg xc N l X g K x 1) ≤
-      ENNReal.ofReal (C₂ * (γ + CX) ^ e₂ * (G0 / (N * l) * (lam / (N * l)) * lam ^ j)) := by
-    have := hsbQC; unfold Layer.cnormV at this; exact le_trans (le_max_right _ _) this
-  have hpg0 : ∀ y, (perpGrad X y) 0 = (-1) * iteratedPartialDeriv [1] X y := by
-    intro y; unfold perpGrad; simp [e, hpd]
-  have hpg1 : ∀ y, (perpGrad X y) 1 = 1 * iteratedPartialDeriv [0] X y := by
-    intro y; unfold perpGrad; simp [e, hpd]
+  obtain ⟨hQS0, hQS1⟩ := max_le_iff.1 hsbQS
+  obtain ⟨hQC0, hQC1⟩ := max_le_iff.1 hsbQC
   have eWS0 : (fun y ↦ wSRing rg xc N l X g K y 0) = fun y ↦
       g y / (N * l) * (qt y * ((-1) * iteratedPartialDeriv [1] X y) -
         (-1) * iteratedPartialDeriv [1] X 0 * (Layer.gradSq X 0)⁻¹) +
       ((N * l * (ρ y * ∑ k ∈ Finset.Ico 1 (K + 1), (aRing rg xc N (Layer.phiL l X) g k y).re)) *
           ((-1) * iteratedPartialDeriv [1] X y) + vPerpSRing rg xc N l X g K y 0) := by
-    funext y
-    unfold wSRing vSRing vParSRing
+    funext y; unfold wSRing vSRing vParSRing
     simp only [PiLp.sub_apply, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul]
-    rw [hpg0, hsplit_re y, hF0 y]
+    rw [(hpg X y).1, hsplit_re y, hF0 y]
     linear_combination hI1 y ((-1) * iteratedPartialDeriv [1] X y) +
       (N * l * ((-1) * iteratedPartialDeriv [1] X y)) * hρrep _ hreT y
   have eWS1 : (fun y ↦ wSRing rg xc N l X g K y 1) = fun y ↦
@@ -1275,74 +1290,27 @@ theorem exists_cnormV_wS_wC_ring_le : ∀ (rg : RingGeom) (imax : ℕ), ∃ C : 
         1 * iteratedPartialDeriv [0] X 0 * (Layer.gradSq X 0)⁻¹) +
       ((N * l * (ρ y * ∑ k ∈ Finset.Ico 1 (K + 1), (aRing rg xc N (Layer.phiL l X) g k y).re)) *
           (1 * iteratedPartialDeriv [0] X y) + vPerpSRing rg xc N l X g K y 1) := by
-    funext y
-    unfold wSRing vSRing vParSRing
+    funext y; unfold wSRing vSRing vParSRing
     simp only [PiLp.sub_apply, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul]
-    rw [hpg1, hsplit_re y, hF1 y]
+    rw [(hpg X y).2, hsplit_re y, hF1 y]
     linear_combination hI1 y (1 * iteratedPartialDeriv [0] X y) +
       (N * l * (1 * iteratedPartialDeriv [0] X y)) * hρrep _ hreT y
   have eWC0 : (fun y ↦ wCRing rg xc N l X g K y 0) = fun y ↦
       (N * l * (ρ y * ∑ k ∈ Finset.Ico 1 (K + 1), (aRing rg xc N (Layer.phiL l X) g k y).im)) *
           ((-1) * iteratedPartialDeriv [1] X y) + vPerpCRing rg xc N l X g K y 0 := by
-    funext y
-    unfold wCRing vCRing vParCRing
-    simp only [PiLp.add_apply, PiLp.smul_apply, smul_eq_mul]
-    rw [hpg0, hsplit_im y]
+    funext y; unfold wCRing vCRing vParCRing
+    simp only [PiLp.add_apply, PiLp.smul_apply, smul_eq_mul]; rw [(hpg X y).1, hsplit_im y]
     linear_combination (N * l * ((-1) * iteratedPartialDeriv [1] X y)) * hρrep _ himT y
   have eWC1 : (fun y ↦ wCRing rg xc N l X g K y 1) = fun y ↦
       (N * l * (ρ y * ∑ k ∈ Finset.Ico 1 (K + 1), (aRing rg xc N (Layer.phiL l X) g k y).im)) *
           (1 * iteratedPartialDeriv [0] X y) + vPerpCRing rg xc N l X g K y 1 := by
-    funext y
-    unfold wCRing vCRing vParCRing
-    simp only [PiLp.add_apply, PiLp.smul_apply, smul_eq_mul]
-    rw [hpg1, hsplit_im y]
+    funext y; unfold wCRing vCRing vParCRing
+    simp only [PiLp.add_apply, PiLp.smul_apply, smul_eq_mul]; rw [(hpg X y).2, hsplit_im y]
     linear_combination (N * l * (1 * iteratedPartialDeriv [0] X y)) * hρrep _ himT y
   have hZ0 : 0 ≤ G0 / (N * l) * lam ^ j := by positivity
-  have ha : 2 ^ j * (G0 / (N * l)) * ((2 ^ (imax + 1) * Qt + 2000) * (γ + CX) ^ (et + 3) * ℓ') *
-      lam ^ j ≤
-      (2 ^ imax * (2 ^ (imax + 1) * Qt + 2000)) * (γ + CX) ^ (et + 3) *
-        (G0 / (N * l) * lam ^ j) * ℓ' := by
-    have h0 : 0 ≤ (G0 / (N * l)) * ((2 ^ (imax + 1) * Qt + 2000) * (γ + CX) ^ (et + 3) * ℓ') *
-        lam ^ j := by
-      positivity
-    have := mul_le_mul_of_nonneg_right h2j h0
-    calc 2 ^ j * (G0 / (N * l)) *
-          ((2 ^ (imax + 1) * Qt + 2000) * (γ + CX) ^ (et + 3) * ℓ') * lam ^ j
-        = 2 ^ j * ((G0 / (N * l)) *
-          ((2 ^ (imax + 1) * Qt + 2000) * (γ + CX) ^ (et + 3) * ℓ') * lam ^ j) := by
-          ring
-      _ ≤ 2 ^ imax * ((G0 / (N * l)) *
-          ((2 ^ (imax + 1) * Qt + 2000) * (γ + CX) ^ (et + 3) * ℓ') * lam ^ j) :=
-          this
-      _ = _ := by ring
-  have hb : 2 ^ j * (2 * γ + CX) * ((j + 1) * (|N * l| *
-      (2 ^ j * Ar * (K * (C₁ * (γ + CX) ^ e₁ * (G0 / (N * l) ^ 2 * (lam / (N * l)) * lam ^ j)))))) ≤
-      (2 ^ (imax + 1) * (imax + 1) ^ 2 * (2 ^ imax * Ar) * C₁) * (γ + CX) ^ (e₁ + 1) *
-        (G0 / (N * l) * lam ^ j) *
-        (lam / (N * l)) := by
-    rw [habs]
-    have e1 : 2 ^ j * (2 * γ + CX) * ((j + 1) * (N * l *
-        (2 ^ j * Ar *
-          (K * (C₁ * (γ + CX) ^ e₁ * (G0 / (N * l) ^ 2 * (lam / (N * l)) * lam ^ j)))))) =
-        (2 ^ j * (j + 1) * K) * (2 ^ j * Ar) * ((2 * γ + CX) * (γ + CX) ^ e₁) *
-          (C₁ * (G0 / (N * l) * lam ^ j) * (lam / (N * l))) := by
-      field_simp
-    have e2 : (2 ^ (imax + 1) * (imax + 1) ^ 2 * (2 ^ imax * Ar) * C₁) * (γ + CX) ^ (e₁ + 1) *
-        (G0 / (N * l) * lam ^ j) * (lam / (N * l)) =
-        (2 ^ imax * (imax + 1) * (imax + 1)) * (2 ^ imax * Ar) * ((2 * (γ + CX)) * (γ + CX) ^ e₁) *
-          (C₁ * (G0 / (N * l) * lam ^ j) * (lam / (N * l))) := by ring
-    rw [e1, e2]
-    have hA : (2 : ℝ) ^ j * (j + 1) * K ≤ 2 ^ imax * (imax + 1) * (imax + 1) :=
-      mul_le_mul (mul_le_mul h2j hjI (by positivity) (by positivity)) hKI (by positivity)
-        (by positivity)
-    have hA2 : (2 : ℝ) ^ j * Ar ≤ 2 ^ imax * Ar := mul_le_mul_of_nonneg_right h2j hAr0
-    have hB : (2 * γ + CX) * (γ + CX) ^ e₁ ≤ (2 * (γ + CX)) * (γ + CX) ^ e₁ :=
-      mul_le_mul_of_nonneg_right (by linarith only [hCX]) (by positivity)
-    have hCc : 0 ≤ C₁ * (G0 / (N * l) * lam ^ j) * (lam / (N * l)) := by positivity
-    have hB0' : 0 ≤ (2 * γ + CX) * (γ + CX) ^ e₁ := by positivity
-    exact mul_le_mul (mul_le_mul (mul_le_mul hA hA2 (by positivity) (by positivity)) hB
-        hB0' (by positivity))
-      le_rfl hCc (by positivity)
+  have ha := cnormV_wS_wC_ring_main_le (Q := 2 ^ (imax + 1) * Qt + 2000) (P := (γ + CX) ^ (et + 3))
+    (div_nonneg hG0 hNl.le) (by positivity) (by positivity) hℓ.le hlam0 h2j
+  obtain ⟨hRb0, hb⟩ := cnormV_wS_wC_ring_rem_le (e₁ := e₁) hγ hCX hAr0 hC₁ hG0 hNl hlam0 hjK
   have hc : C₂ * (γ + CX) ^ e₂ * (G0 / (N * l) * (lam / (N * l)) * lam ^ j) ≤
       C₂ * (γ + CX) ^ e₂ * (G0 / (N * l) * lam ^ j) * (lam / (N * l)) := by linarith
   have hPM : (γ + CX) ^ (et + 3) ≤ (γ + CX) ^ ((et + 3) + (e₁ + 1) + e₂) :=
@@ -1357,20 +1325,9 @@ theorem exists_cnormV_wS_wC_ring_le : ∀ (rg : RingGeom) (imax : ℕ), ∃ C : 
     (by positivity : (0 : ℝ) ≤ 2 ^ (imax + 1) * (imax + 1) ^ 2 * (2 ^ imax * Ar) * C₁)
       hC₂ hZ0 hℓ.le hq0
     hPM hPR hP2 (by positivity) ha hb hc
-  have ha' : (0 : ℝ) ≤ (2 ^ imax * (2 ^ (imax + 1) * Qt + 2000)) * (γ + CX) ^ (et + 3) *
-      (G0 / (N * l) * lam ^ j) * ℓ' := by positivity
-  have hfinC :=
-    Layer.three_bounds_add_le
-        (by positivity : (0 : ℝ) ≤ 2 ^ imax * (2 ^ (imax + 1) * Qt + 2000))
-    (by positivity : (0 : ℝ) ≤ 2 ^ (imax + 1) * (imax + 1) ^ 2 * (2 ^ imax * Ar) * C₁)
-      hC₂ hZ0 hℓ.le hq0
-    hPM hPR hP2 (by positivity) ha' hb hc
-  rw [zero_add] at hfinC
-  have hRb0 : 0 ≤ 2 ^ j * (2 * γ + CX) * ((j + 1) * (|N * l| *
-      (2 ^ j * Ar *
-        (K * (C₁ * (γ + CX) ^ e₁ * (G0 / (N * l) ^ 2 * (lam / (N * l)) * lam ^ j)))))) := by
-    have : 0 ≤ 2 * γ + CX := by linarith only [hγ, hCX]
-    positivity
+  have ha0 : 0 ≤ 2 ^ j * (G0 / (N * l)) *
+      ((2 ^ (imax + 1) * Qt + 2000) * (γ + CX) ^ (et + 3) * ℓ') * lam ^ j := by positivity
+  have hfinC := (le_add_of_nonneg_left ha0).trans ((add_assoc _ _ _).symm.trans_le hfinS)
   have hS0 := Layer.cnorm_add_add_le (hM (-1) hsm1 1).1 (hRre (-1) hsm1 1).1 hQS0s
     (hM (-1) hsm1 1).2 hRb0 (hRre (-1) hsm1 1).2 hBQ0 hQS0
   have hS1 := Layer.cnorm_add_add_le (hM 1 hs1 0).1 (hRre 1 hs1 0).1 hQS1s
@@ -1384,10 +1341,8 @@ theorem exists_cnormV_wS_wC_ring_le : ∀ (rg : RingGeom) (imax : ℕ), ∃ C : 
   refine ⟨max_le (hS0.trans (ENNReal.ofReal_le_ofReal ?_))
       (hS1.trans (ENNReal.ofReal_le_ofReal ?_)),
     max_le (hC0.trans (ENNReal.ofReal_le_ofReal ?_)) (hC1.trans (ENNReal.ofReal_le_ofReal ?_))⟩
-  · exact hfinS.trans (le_of_eq (by ring))
-  · exact hfinS.trans (le_of_eq (by ring))
-  · exact hfinC.trans (le_of_eq (by ring))
-  · exact hfinC.trans (le_of_eq (by ring))
+  all_goals first
+    | exact hfinS.trans (le_of_eq (by ring)) | exact hfinC.trans (le_of_eq (by ring))
 
 end Layer
 end Ring

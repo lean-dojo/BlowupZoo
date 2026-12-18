@@ -947,6 +947,42 @@ theorem SplitHistory.abs_remainder_xi_mul_farWeight_le {S : SplitHistory} {χ : 
     _ = outerScale j * (|(S.remainder t).xi x| * farWeight j x) := by ring
     _ ≤ energyThreshold := h
 
+/-- `|c y + u| ≤ (|c| + C) (1 + r)` for `0 < y ≤ r` and `|u| ≤ C y q` with `q ≤ 1`: the transport
+field `c_l x + V` grows at most linearly. -/
+private theorem abs_mul_add_le_of_abs_le {c u y r Cu q : ℝ} (hy : 0 < y) (hyr : y ≤ r)
+    (hCu : 0 ≤ Cu) (hq : q ≤ 1) (hu : |u| ≤ Cu * y * q) : |c * y + u| ≤ (|c| + Cu) * (1 + r) := by
+  have h1 : |u| ≤ Cu * r := by
+    refine hu.trans ?_
+    calc Cu * y * q ≤ Cu * y * 1 := mul_le_mul_of_nonneg_left hq (by positivity)
+      _ ≤ Cu * r := by rw [mul_one]; exact mul_le_mul_of_nonneg_left hyr hCu
+  calc |c * y + u| ≤ |c| * r + Cu * r := by
+        refine (abs_add_le _ _).trans (add_le_add ?_ h1)
+        rw [abs_mul, abs_of_pos hy]
+        exact mul_le_mul_of_nonneg_left hyr (abs_nonneg _)
+    _ ≤ (|c| + Cu) * (1 + r) := by linarith [abs_nonneg c]
+
+/-- `ρ |g| ≤ K p` for `ρ ≤ ⟨r⟩^{1/2}`, `|g| ≤ K ⟨r⟩^{-2/3}` and `⟨r⟩^{1/2} ⟨r⟩^{-2/3} ≤ p`, with
+`⟨r⟩ = 1 + r`. -/
+private theorem mul_abs_le_of_le_rpow {ρ g r K p : ℝ} (hρ0 : 0 ≤ ρ)
+    (hρ1 : ρ ≤ (1 + r) ^ (1 / 2 : ℝ)) (hK : 0 ≤ K) (hd : |g| ≤ K * (1 + r) ^ (-(2 / 3) : ℝ))
+    (hp : (1 + r) ^ (1 / 2 : ℝ) * (1 + r) ^ (-(2 / 3) : ℝ) ≤ p) : ρ * |g| ≤ K * p :=
+  calc ρ * |g| ≤ (1 + r) ^ (1 / 2 : ℝ) * (K * (1 + r) ^ (-(2 / 3) : ℝ)) :=
+        mul_le_mul hρ1 hd (abs_nonneg _) (hρ0.trans hρ1)
+    _ = K * ((1 + r) ^ (1 / 2 : ℝ) * (1 + r) ^ (-(2 / 3) : ℝ)) := by ring
+    _ ≤ K * p := mul_le_mul_of_nonneg_left hp hK
+
+/-- `ρ |g + e| ≤ K + B` for `ρ ≤ ⟨r⟩^{1/2}`, `|g| ≤ K ⟨r⟩^{-2/3}`, `⟨r⟩^{1/2} ⟨r⟩^{-2/3} ≤ 1` and
+`ρ |e| ≤ B`: the weighted temperature gradient `∇θ̄₀ + (η₁, ξ₁)`. -/
+private theorem mul_abs_add_le_of_le_rpow {ρ g e r K B : ℝ} (hρ0 : 0 ≤ ρ)
+    (hρ1 : ρ ≤ (1 + r) ^ (1 / 2 : ℝ)) (hK : 0 ≤ K) (hd : |g| ≤ K * (1 + r) ^ (-(2 / 3) : ℝ))
+    (hr : (1 + r) ^ (1 / 2 : ℝ) * (1 + r) ^ (-(2 / 3) : ℝ) ≤ 1) (he : ρ * |e| ≤ B) :
+    ρ * |g + e| ≤ K + B := by
+  have e1 := mul_abs_le_of_le_rpow hρ0 hρ1 hK hd hr
+  rw [mul_one] at e1
+  calc ρ * |g + e| ≤ ρ * |g| + ρ * |e| := by
+        rw [← mul_add]; exact mul_le_mul_of_nonneg_left (abs_add_le _ _) hρ0
+    _ ≤ K + B := add_le_add e1 he
+
 /-- **The forcing bound (6.100)-(6.101)**: from `P.Spec`, the support of the modes and the
 weighted bound of the vorticity of `Ŵ₂`, there are `C_G` (depending on the profile, the cutoff,
 `C_V` and the modes only) and `ν₁' ≥ ν₁` such that for `ν ≥ ν₁'`, `δ ≤ ν₁'⁻¹`, every bootstrap
@@ -1035,11 +1071,8 @@ theorem exists_abs_outerForcing_le (hP : P.Spec) {sd : ℝ} {b : SpaceTimeBudget
   have hnorm := (hAd.solution.normalization t ht').2.2.1
   have hcl := hS.cl_eq ht
   have hcω : |S.cω t| ≤ Cω := by
-    rw [hnorm, hcl]
-    have : |P.spatialRate / 2 + rescaledStrain (S.scale t) (fun q ↦ S.sol.streamFunction q t)|
-        ≤ |P.spatialRate| / 2 + CF * (M + MP) := by
-      refine (abs_add_le _ _).trans (add_le_add (by rw [abs_div, abs_two]) hstrain)
-    exact this
+    rw [hnorm, hcl, hCω]
+    exact (abs_add_le _ _).trans (add_le_add (by rw [abs_div, abs_two]) hstrain)
   -- the truncated temperature
   obtain ⟨hTc, hT1, hT2⟩ := hTb ν hν1 x hx1
   set θ₀ := (truncatedProfile P χ ν).2 with hθ₀
@@ -1086,80 +1119,29 @@ theorem exists_abs_outerForcing_le (hP : P.Spec) {sd : ℝ} {b : SpaceTimeBudget
   have hρθ0 : farWeight j x * |(∂[(0 : Fin 2)] (fun y ↦ S.sol.temperature y t)) x| ≤
       K + 3 * E / growScale 1 := by
     rw [hθx]
-    calc farWeight j x * |(∂[(0 : Fin 2)] θ₀) x + (S.remainder t).eta x|
-        ≤ farWeight j x * |(∂[(0 : Fin 2)] θ₀) x| + farWeight j x * |(S.remainder t).eta x| := by
-          rw [← mul_add]; exact mul_le_mul_of_nonneg_left (abs_add_le _ _) hρ0
-      _ ≤ K + 3 * E / growScale 1 := by
-          have e1 : farWeight j x * |(∂[(0 : Fin 2)] θ₀) x| ≤ K := by
-            calc farWeight j x * |(∂[(0 : Fin 2)] θ₀) x| ≤
-                  (1 + r) ^ (1 / 2 : ℝ) * (K * (1 + r) ^ (-(2 / 3) : ℝ)) :=
-                  mul_le_mul hρ1 (hd1 0) (abs_nonneg _) (by positivity)
-              _ = K * ((1 + r) ^ (1 / 2 : ℝ) * (1 + r) ^ (-(2 / 3) : ℝ)) := by ring
-              _ ≤ K * 1 := mul_le_mul_of_nonneg_left hr23 hK
-              _ = K := mul_one K
-          have e2 : farWeight j x * |(S.remainder t).eta x| ≤ 3 * E / growScale 1 := by
-            calc farWeight j x * |(S.remainder t).eta x| ≤
-                  3 * growWeight 1 x * |(S.remainder t).eta x| :=
-                  mul_le_mul_of_nonneg_right hρ2 (abs_nonneg _)
-              _ = 3 * (|(S.remainder t).eta x| * growWeight 1 x) := by ring
-              _ ≤ 3 * (E / growScale 1) := by linarith
-              _ = 3 * E / growScale 1 := by ring
-          linarith
+    refine mul_abs_add_le_of_le_rpow hρ0 hρ1 hK (hd1 0) hr23 ?_
+    calc farWeight j x * |(S.remainder t).eta x| ≤
+          3 * growWeight 1 x * |(S.remainder t).eta x| :=
+          mul_le_mul_of_nonneg_right hρ2 (abs_nonneg _)
+      _ = 3 * (|(S.remainder t).eta x| * growWeight 1 x) := by ring
+      _ ≤ 3 * (E / growScale 1) := by linarith
+      _ = 3 * E / growScale 1 := by ring
   have hρθ1 : farWeight j x * |(∂[(1 : Fin 2)] (fun y ↦ S.sol.temperature y t)) x| ≤
       K + E / growScale 2 := by
     rw [hθy]
-    calc farWeight j x * |(∂[(1 : Fin 2)] θ₀) x + (S.remainder t).xi x|
-        ≤ farWeight j x * |(∂[(1 : Fin 2)] θ₀) x| + farWeight j x * |(S.remainder t).xi x| := by
-          rw [← mul_add]; exact mul_le_mul_of_nonneg_left (abs_add_le _ _) hρ0
-      _ ≤ K + E / growScale 2 := by
-          have e1 : farWeight j x * |(∂[(1 : Fin 2)] θ₀) x| ≤ K := by
-            calc farWeight j x * |(∂[(1 : Fin 2)] θ₀) x| ≤
-                  (1 + r) ^ (1 / 2 : ℝ) * (K * (1 + r) ^ (-(2 / 3) : ℝ)) :=
-                  mul_le_mul hρ1 (hd1 1) (abs_nonneg _) (by positivity)
-              _ = K * ((1 + r) ^ (1 / 2 : ℝ) * (1 + r) ^ (-(2 / 3) : ℝ)) := by ring
-              _ ≤ K * 1 := mul_le_mul_of_nonneg_left hr23 hK
-              _ = K := mul_one K
-          have e2 : farWeight j x * |(S.remainder t).xi x| ≤ E / growScale 2 := by
-            rw [mul_comm]; exact hξ
-          linarith
+    exact mul_abs_add_le_of_le_rpow hρ0 hρ1 hK (hd1 1) hr23 (by rw [mul_comm]; exact hξ)
   -- the three terms `2 c_ω ∂ᵧθ̄₀`, `V·∇∂ᵧθ̄₀` and `∂ᵧu_tot·∇θ_tot` of `G`, with `|V| ≲ ⟨x⟩`
   have hV0 : |S.cl t * x 0 + S.velocity t x 0| ≤ (|P.spatialRate| + Cu) * (1 + r) := by
-    rw [hcl]
-    have h1 : |S.velocity t x 0| ≤ Cu * r := by
-      refine hu0.trans ?_
-      rw [abs_of_pos hx0]
-      calc Cu * x 0 * (1 + r) ^ (-(1 / 32) : ℝ) ≤ Cu * x 0 * 1 :=
-            mul_le_mul_of_nonneg_left hrp (by positivity)
-        _ ≤ Cu * r := by rw [mul_one]; exact mul_le_mul_of_nonneg_left hx0r hCu
-    calc |P.spatialRate * x 0 + S.velocity t x 0| ≤ |P.spatialRate| * r + Cu * r := by
-          refine (abs_add_le _ _).trans (add_le_add ?_ h1)
-          rw [abs_mul, abs_of_pos hx0]
-          exact mul_le_mul_of_nonneg_left hx0r (abs_nonneg _)
-      _ ≤ (|P.spatialRate| + Cu) * (1 + r) := by linarith [abs_nonneg P.spatialRate]
+    rw [hcl]; exact abs_mul_add_le_of_abs_le hx0 hx0r hCu hrp (by rwa [abs_of_pos hx0] at hu0)
   have hV1 : |S.cl t * x 1 + S.velocity t x 1| ≤ (|P.spatialRate| + Cu) * (1 + r) := by
-    rw [hcl]
-    have h1 : |S.velocity t x 1| ≤ Cu * r := by
-      refine hu1.trans ?_
-      calc Cu * x 1 * (1 + r) ^ (-(1 / 32) : ℝ) ≤ Cu * x 1 * 1 :=
-            mul_le_mul_of_nonneg_left hrp (by positivity)
-        _ ≤ Cu * r := by rw [mul_one]; exact mul_le_mul_of_nonneg_left hx1r hCu
-    calc |P.spatialRate * x 1 + S.velocity t x 1| ≤ |P.spatialRate| * r + Cu * r := by
-          refine (abs_add_le _ _).trans (add_le_add ?_ h1)
-          rw [abs_mul, abs_of_pos hx1]
-          exact mul_le_mul_of_nonneg_left hx1r (abs_nonneg _)
-      _ ≤ (|P.spatialRate| + Cu) * (1 + r) := by linarith [abs_nonneg P.spatialRate]
+    rw [hcl]; exact abs_mul_add_le_of_abs_le hx1 hx1r hCu hrp hu1
   set q := (1 + r) ^ (-(1 / 32) : ℝ) with hq
   have T1 : farWeight j x * |2 * S.cω t * (∂[(1 : Fin 2)] θ₀) x| ≤ 2 * Cω * K * q := by
     rw [abs_mul, abs_mul, abs_two]
+    have e := mul_abs_le_of_le_rpow hρ0 hρ1 hK (hd1 1) hr16
     calc farWeight j x * (2 * |S.cω t| * |(∂[(1 : Fin 2)] θ₀) x|) =
           2 * |S.cω t| * (farWeight j x * |(∂[(1 : Fin 2)] θ₀) x|) := by ring
-      _ ≤ 2 * Cω * (K * q) := by
-          refine mul_le_mul (by linarith) ?_ (by positivity) (by positivity)
-          calc farWeight j x * |(∂[(1 : Fin 2)] θ₀) x| ≤
-                (1 + r) ^ (1 / 2 : ℝ) * (K * (1 + r) ^ (-(2 / 3) : ℝ)) :=
-                mul_le_mul hρ1 (hd1 1) (abs_nonneg _) (by positivity)
-            _ = K * ((1 + r) ^ (1 / 2 : ℝ) * (1 + r) ^ (-(2 / 3) : ℝ)) := by ring
-            _ ≤ K * q := mul_le_mul_of_nonneg_left hr16 hK
+      _ ≤ 2 * Cω * (K * q) := mul_le_mul (by linarith) e (by positivity) (by positivity)
       _ = 2 * Cω * K * q := by ring
   have hVD : ∀ (v : ℝ) (i : Fin 2), |v| ≤ (|P.spatialRate| + Cu) * (1 + r) →
       farWeight j x * |v * (∂[i] (∂[(1 : Fin 2)] θ₀)) x| ≤ (|P.spatialRate| + Cu) * K * q := by

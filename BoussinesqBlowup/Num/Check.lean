@@ -486,6 +486,228 @@ theorem leafOK_sound_aux_shift (q : IPoly) (c t : ℝ) :
     HasDerivAt (fun s ↦ q.evalR (s - c)) (q.deriv.evalR (t - c)) t :=
   HasDerivAt.comp_sub_const t c (IPoly.deriv_hasDerivAt q (t - c))
 
+/-- The facts about the midpoint `m = c + (t1 + t2) / 2 / 2^60` of a leaf that the mean value steps
+of `leafOK_sound_aux_face` use. -/
+private theorem leafOK_sound_aux_face_mid (c : ℝ) (t1 t2 : ℤ) (u : ℝ)
+    (hu : FixedInterval.mem (u - c) ⟨t1, t2⟩) :
+    (⟨-(-((-(t2 - t1)) / 2)), -((-(t2 - t1)) / 2)⟩ : FixedInterval).lo =
+      -(⟨-(-((-(t2 - t1)) / 2)), -((-(t2 - t1)) / 2)⟩ : FixedInterval).hi ∧
+    c + ((t1 : ℝ) + (t2 : ℝ)) / 2 / 2 ^ 60 ∈
+      Set.Icc (c + (t1 : ℝ) / 2 ^ 60) (c + (t2 : ℝ) / 2 ^ 60) ∧
+    u ∈ Set.Icc (c + (t1 : ℝ) / 2 ^ 60) (c + (t2 : ℝ) / 2 ^ 60) ∧
+    FixedInterval.mem (u - (c + ((t1 : ℝ) + (t2 : ℝ)) / 2 / 2 ^ 60))
+      ⟨-(-((-(t2 - t1)) / 2)), -((-(t2 - t1)) / 2)⟩ ∧
+    FixedInterval.mem (c + ((t1 : ℝ) + (t2 : ℝ)) / 2 / 2 ^ 60 - c) ⟨t1, t2⟩ ∧
+    FixedInterval.mem (c + ((t1 : ℝ) + (t2 : ℝ)) / 2 / 2 ^ 60 - c)
+      ⟨(t1 + t2) / 2, -((-(t1 + t2)) / 2)⟩ ∧
+    FixedInterval.mem (c + ((t1 : ℝ) + (t2 : ℝ)) / 2 / 2 ^ 60 - c -
+      (c + ((t1 : ℝ) + (t2 : ℝ)) / 2 / 2 ^ 60 - c))
+      ⟨-(-((-(t2 - t1)) / 2)), -((-(t2 - t1)) / 2)⟩ := by
+  obtain ⟨hτmM, hτmT, huR⟩ := leafOK_sound_aux_mid t1 t2 hu
+  have h0R := (leafOK_sound_aux_mid t1 t2 hτmT).2.2
+  have hmC : c + ((t1 : ℝ) + (t2 : ℝ)) / 2 / 2 ^ 60 - c = ((t1 : ℝ) + (t2 : ℝ)) / 2 / 2 ^ 60 := by
+    ring
+  have hmT : FixedInterval.mem (c + ((t1 : ℝ) + (t2 : ℝ)) / 2 / 2 ^ 60 - c) ⟨t1, t2⟩ := by
+    rw [hmC]; exact hτmT
+  refine ⟨rfl, (leafOK_sound_aux_icc c t1 t2 _).1 hmT, (leafOK_sound_aux_icc c t1 t2 u).1 hu,
+    ?_, hmT, ?_, ?_⟩
+  · have e : u - (c + ((t1 : ℝ) + (t2 : ℝ)) / 2 / 2 ^ 60)
+        = u - c - ((t1 : ℝ) + (t2 : ℝ)) / 2 / 2 ^ 60 := by ring
+    rw [e]; exact huR
+  · rw [hmC]; exact hτmM
+  · rw [sub_self] at h0R ⊢
+    exact h0R
+
+/-- The mean value step of `leafOK_sound_aux_face` on an upper wall `q`: the margin between the
+wall slope and a field `Φ` with derivative `w` in `Fd` on the leaf and value in `Fv` at the
+midpoint lies in the interval `A + B * R` of the leaf check. -/
+private theorem leafOK_sound_aux_face_hi (q : IPoly) (c : ℝ) (t1 t2 : ℤ) (u : ℝ)
+    (Φ w : ℝ → ℝ) (Fd Fv : FixedInterval) (hu : FixedInterval.mem (u - c) ⟨t1, t2⟩)
+    (hw : ∀ ζ, FixedInterval.mem (ζ - c) ⟨t1, t2⟩ →
+      HasDerivAt Φ (w ζ) ζ ∧ FixedInterval.mem (w ζ) Fd)
+    (hΦm : FixedInterval.mem (Φ (c + ((t1 : ℝ) + (t2 : ℝ)) / 2 / 2 ^ 60)) Fv) :
+    FixedInterval.mem (q.deriv.evalR (u - c) - Φ u)
+      (FixedInterval.add (FixedInterval.sub (q.encl ⟨t1, t2⟩ ⟨(t1 + t2) / 2, -((-(t1 + t2)) / 2)⟩
+          ⟨-(-((-(t2 - t1)) / 2)), -((-(t2 - t1)) / 2)⟩).e1 Fv)
+        (FixedInterval.mul (FixedInterval.sub (q.encl ⟨t1, t2⟩
+          ⟨(t1 + t2) / 2, -((-(t1 + t2)) / 2)⟩ ⟨-(-((-(t2 - t1)) / 2)), -((-(t2 - t1)) / 2)⟩).r2 Fd)
+          ⟨-(-((-(t2 - t1)) / 2)), -((-(t2 - t1)) / 2)⟩)) := by
+  obtain ⟨hR, hm_icc, hu_icc, huR', hmT, hmM, hmR⟩ := leafOK_sound_aux_face_mid c t1 t2 u hu
+  obtain ⟨g, hgd⟩ : ∃ g : ℝ → ℝ, g = fun t ↦ q.deriv.evalR (t - c) - Φ t := ⟨_, rfl⟩
+  obtain ⟨g', hg'd⟩ : ∃ g' : ℝ → ℝ, g' = fun t ↦ q.deriv.deriv.evalR (t - c) - w t := ⟨_, rfl⟩
+  have hg : ∀ ζ ∈ Set.Icc (c + (t1 : ℝ) / 2 ^ 60) (c + (t2 : ℝ) / 2 ^ 60),
+      HasDerivAt g (g' ζ) ζ := by
+    intro ζ hζ'
+    have hζ := (leafOK_sound_aux_icc c t1 t2 ζ).2 hζ'
+    rw [hgd, hg'd]
+    exact (leafOK_sound_aux_shift q.deriv c ζ).fun_sub (hw ζ hζ).1
+  have hA : FixedInterval.mem (g (c + ((t1 : ℝ) + (t2 : ℝ)) / 2 / 2 ^ 60))
+      (FixedInterval.sub (q.encl ⟨t1, t2⟩ ⟨(t1 + t2) / 2, -((-(t1 + t2)) / 2)⟩
+        ⟨-(-((-(t2 - t1)) / 2)), -((-(t2 - t1)) / 2)⟩).e1 Fv) := by
+    rw [hgd]
+    exact FixedInterval.mem_sub (IPoly.encl_sound q hmT hmT hmM hR hmR).2.1 hΦm
+  have hB : ∀ ζ ∈ Set.Icc (c + (t1 : ℝ) / 2 ^ 60) (c + (t2 : ℝ) / 2 ^ 60),
+      FixedInterval.mem (g' ζ) (FixedInterval.sub
+        (q.encl ⟨t1, t2⟩ ⟨(t1 + t2) / 2, -((-(t1 + t2)) / 2)⟩
+          ⟨-(-((-(t2 - t1)) / 2)), -((-(t2 - t1)) / 2)⟩).r2 Fd) := by
+    intro ζ hζ'
+    have hζ := (leafOK_sound_aux_icc c t1 t2 ζ).2 hζ'
+    obtain ⟨hτmM, hτmT, hζR⟩ := leafOK_sound_aux_mid t1 t2 hζ
+    rw [hg'd]
+    exact FixedInterval.mem_sub (IPoly.encl_sound q hζ hτmT hτmM hR hζR).2.2.2.2 (hw ζ hζ).2
+  obtain ⟨cc, hcc, ecc⟩ := mv_enclosure_slope_aux hg hm_icc hu_icc
+  have hmem := FixedInterval.mem_add hA (FixedInterval.mem_mul (hB cc hcc) huR')
+  rw [← ecc, hgd] at hmem
+  exact hmem
+
+/-- The mean value step of `leafOK_sound_aux_face` on a lower wall `q`, as
+`leafOK_sound_aux_face_hi`. -/
+private theorem leafOK_sound_aux_face_lo (q : IPoly) (c : ℝ) (t1 t2 : ℤ) (u : ℝ)
+    (Φ w : ℝ → ℝ) (Fd Fv : FixedInterval) (hu : FixedInterval.mem (u - c) ⟨t1, t2⟩)
+    (hw : ∀ ζ, FixedInterval.mem (ζ - c) ⟨t1, t2⟩ →
+      HasDerivAt Φ (w ζ) ζ ∧ FixedInterval.mem (w ζ) Fd)
+    (hΦm : FixedInterval.mem (Φ (c + ((t1 : ℝ) + (t2 : ℝ)) / 2 / 2 ^ 60)) Fv) :
+    FixedInterval.mem (Φ u - q.deriv.evalR (u - c))
+      (FixedInterval.add (FixedInterval.sub Fv (q.encl ⟨t1, t2⟩
+          ⟨(t1 + t2) / 2, -((-(t1 + t2)) / 2)⟩ ⟨-(-((-(t2 - t1)) / 2)), -((-(t2 - t1)) / 2)⟩).e1)
+        (FixedInterval.mul (FixedInterval.sub Fd (q.encl ⟨t1, t2⟩
+          ⟨(t1 + t2) / 2, -((-(t1 + t2)) / 2)⟩ ⟨-(-((-(t2 - t1)) / 2)), -((-(t2 - t1)) / 2)⟩).r2)
+          ⟨-(-((-(t2 - t1)) / 2)), -((-(t2 - t1)) / 2)⟩)) := by
+  obtain ⟨hR, hm_icc, hu_icc, huR', hmT, hmM, hmR⟩ := leafOK_sound_aux_face_mid c t1 t2 u hu
+  obtain ⟨g, hgd⟩ : ∃ g : ℝ → ℝ, g = fun t ↦ Φ t - q.deriv.evalR (t - c) := ⟨_, rfl⟩
+  obtain ⟨g', hg'd⟩ : ∃ g' : ℝ → ℝ, g' = fun t ↦ w t - q.deriv.deriv.evalR (t - c) := ⟨_, rfl⟩
+  have hg : ∀ ζ ∈ Set.Icc (c + (t1 : ℝ) / 2 ^ 60) (c + (t2 : ℝ) / 2 ^ 60),
+      HasDerivAt g (g' ζ) ζ := by
+    intro ζ hζ'
+    have hζ := (leafOK_sound_aux_icc c t1 t2 ζ).2 hζ'
+    rw [hgd, hg'd]
+    exact (hw ζ hζ).1.fun_sub (leafOK_sound_aux_shift q.deriv c ζ)
+  have hA : FixedInterval.mem (g (c + ((t1 : ℝ) + (t2 : ℝ)) / 2 / 2 ^ 60))
+      (FixedInterval.sub Fv (q.encl ⟨t1, t2⟩ ⟨(t1 + t2) / 2, -((-(t1 + t2)) / 2)⟩
+        ⟨-(-((-(t2 - t1)) / 2)), -((-(t2 - t1)) / 2)⟩).e1) := by
+    rw [hgd]
+    exact FixedInterval.mem_sub hΦm (IPoly.encl_sound q hmT hmT hmM hR hmR).2.1
+  have hB : ∀ ζ ∈ Set.Icc (c + (t1 : ℝ) / 2 ^ 60) (c + (t2 : ℝ) / 2 ^ 60),
+      FixedInterval.mem (g' ζ) (FixedInterval.sub Fd
+        (q.encl ⟨t1, t2⟩ ⟨(t1 + t2) / 2, -((-(t1 + t2)) / 2)⟩
+          ⟨-(-((-(t2 - t1)) / 2)), -((-(t2 - t1)) / 2)⟩).r2) := by
+    intro ζ hζ'
+    have hζ := (leafOK_sound_aux_icc c t1 t2 ζ).2 hζ'
+    obtain ⟨hτmM, hτmT, hζR⟩ := leafOK_sound_aux_mid t1 t2 hζ
+    rw [hg'd]
+    exact FixedInterval.mem_sub (hw ζ hζ).2 (IPoly.encl_sound q hζ hτmT hτmM hR hζR).2.2.2.2
+  obtain ⟨cc, hcc, ecc⟩ := mv_enclosure_slope_aux hg hm_icc hu_icc
+  have hmem := FixedInterval.mem_add hA (FixedInterval.mem_mul (hB cc hcc) huR')
+  rw [← ecc, hgd] at hmem
+  exact hmem
+
+/-- The step of `leafOK_sound_aux_face` that encloses the path along the face: on the leaf, every
+coordinate `f k` of the state, parameters and auxiliary functions lies in `(σD k).1`, and its
+derivative `d k` lies in `(σD k).2`. -/
+private theorem leafOK_sound_aux_face_path (F : FieldData) (S : FieldSem F)
+    (P : Array FixedInterval) (pc : PieceCert) (t1 t2 : ℤ)
+    (p : Fin F.nParam → ℝ) (hp : S.pOK p)
+    (hP : ∀ k : Fin F.nParam, FixedInterval.mem (p k) (P.getD k ⟨0,0⟩))
+    (i : Fin F.nState) (onHi : Bool) (auxU : Array (FixedInterval × FixedInterval))
+    (hU : F.aux (FixedInterval.add ⟨pc.u0, pc.u0⟩ ⟨t1, t2⟩) P = some auxU)
+    (loE hiE : Array PEncl) (zenc : PEncl)
+    (hHI : ∀ k, k < F.nState → hiE.getD k zenc = (pc.hi.getD k []).encl ⟨t1, t2⟩
+      ⟨(t1 + t2) / 2, -((-(t1 + t2)) / 2)⟩ ⟨-(-((-(t2 - t1)) / 2)), -((-(t2 - t1)) / 2)⟩)
+    (hLO : ∀ k, k < F.nState → loE.getD k zenc = (pc.lo.getD k []).encl ⟨t1, t2⟩
+      ⟨(t1 + t2) / 2, -((-(t1 + t2)) / 2)⟩ ⟨-(-((-(t2 - t1)) / 2)), -((-(t2 - t1)) / 2)⟩)
+    (σD : ℕ → FixedInterval × FixedInterval)
+    (hσD : σD = fun k ↦
+      if k < F.nState then
+        (if k = (i : ℕ) then
+          (if onHi then
+              ((hiE.getD k zenc).r0, (hiE.getD k zenc).r1) else
+               ((loE.getD k zenc).r0, (loE.getD k zenc).r1))
+         else (FixedInterval.hull (loE.getD k zenc).r0 (hiE.getD k zenc).r0,
+               FixedInterval.hull (loE.getD k zenc).r1 (hiE.getD k zenc).r1))
+      else if k - F.nState < F.nParam then (P.getD (k - F.nState) ⟨0, 0⟩, ⟨0, 0⟩)
+      else if k - F.nState - F.nParam <
+              F.nAux then auxU.getD (k - F.nState - F.nParam) (⟨0, 0⟩, ⟨0, 0⟩)
+      else (⟨0, 0⟩, ⟨0, 0⟩))
+    (θ : Fin F.nState → ℝ) (hθ0 : ∀ k, 0 ≤ θ k) (hθ1 : ∀ k, θ k ≤ 1)
+    (ξ ξ' : Fin F.nState → ℝ → ℝ)
+    (hξ : ξ = fun (k : Fin F.nState) t ↦ pc.loR k t + θ k * (pc.hiR k t - pc.loR k t))
+    (hξ' : ξ' = fun (k : Fin F.nState) t ↦ pc.loR' k t + θ k * (pc.hiR' k t - pc.loR' k t))
+    (hξd : ∀ k t, HasDerivAt (ξ k) (ξ' k t) t)
+    (hξi : ∀ t, ξ i t = if onHi then pc.hiR i t else pc.loR i t)
+    (hξ'i : ∀ t, ξ' i t = if onHi then pc.hiR' i t else pc.loR' i t)
+    (f d : ℕ → ℝ → ℝ) (hf : f = fun k t ↦ S.env t (fun j ↦ ξ j t) p k)
+    (hd : d = fun k t ↦
+      if hk : k < F.nState then ξ' ⟨k, hk⟩ t
+      else if k - F.nState < F.nParam then 0
+      else if hk'' : k - F.nState - F.nParam < F.nAux then S.auxR' t p ⟨k -
+        F.nState - F.nParam, hk''⟩
+      else 0) :
+    ∀ ζ, FixedInterval.mem (ζ - (pc.u0 : ℝ) / 2 ^ 60) ⟨t1, t2⟩ →
+      ∀ k, FixedInterval.mem (f k ζ) (σD k).1 ∧ HasDerivAt (f k) (d k ζ) ζ ∧
+      FixedInterval.mem (d k ζ) (σD k).2 := by
+  have hR : (⟨-(-((-(t2 - t1)) / 2)), -((-(t2 - t1)) / 2)⟩ : FixedInterval).lo
+      = -(⟨-(-((-(t2 - t1)) / 2)), -((-(t2 - t1)) / 2)⟩ : FixedInterval).hi := rfl
+  intro ζ hζ k
+  obtain ⟨hτmM, hτmT, hζR⟩ := leafOK_sound_aux_mid t1 t2 hζ
+  rw [hσD]; dsimp only
+  by_cases hk : k < F.nState
+  · simp only [ite_eq_left hk]
+    have hfk : f k = ξ ⟨k, hk⟩ := by
+      funext t; rw [hf]; simp [FieldSem.env, hk]
+    have hdk : d k ζ = ξ' ⟨k, hk⟩ ζ := by rw [hd]; simp [hk]
+    rw [hfk, hdk, hHI k hk, hLO k hk]
+    obtain ⟨-, -, hlo0, hlo1, -⟩ := IPoly.encl_sound (pc.lo.getD k []) hζ hτmT hτmM hR hζR
+    obtain ⟨-, -, hhi0, hhi1, -⟩ := IPoly.encl_sound (pc.hi.getD k []) hζ hτmT hτmM hR hζR
+    by_cases hki : k = (i : ℕ)
+    · simp only [ite_eq_left hki]
+      subst hki
+      have hkI : (⟨(i : ℕ), hk⟩ : Fin F.nState) = i := Fin.ext rfl
+      rw [hkI]
+      refine ⟨?_, hξd i ζ, ?_⟩
+      · rw [hξi]; cases onHi
+        · simp only [Bool.false_eq_true, ite_false]; exact hlo0
+        · simp only [ite_true]; exact hhi0
+      · rw [hξ'i]; cases onHi
+        · simp only [Bool.false_eq_true, ite_false]; exact hlo1
+        · simp only [ite_true]; exact hhi1
+    · simp only [ite_eq_right hki]
+      refine ⟨?_, hξd ⟨k, hk⟩ ζ, ?_⟩
+      · rw [hξ]; dsimp only
+        obtain ⟨b1, b2⟩ := leafOK_sound_aux_between (a := pc.loR k ζ)
+            (b := pc.hiR k ζ) (hθ0 ⟨k, hk⟩) (hθ1 ⟨k, hk⟩)
+        exact FixedInterval.mem_hull_of_between hlo0 hhi0 b1 b2
+      · rw [hξ']; dsimp only
+        obtain ⟨b1, b2⟩ := leafOK_sound_aux_between (a := pc.loR' k ζ)
+            (b := pc.hiR' k ζ) (hθ0 ⟨k, hk⟩) (hθ1 ⟨k, hk⟩)
+        exact FixedInterval.mem_hull_of_between hlo1 hhi1 b1 b2
+  · simp only [ite_eq_right hk]
+    by_cases hk' : k - F.nState < F.nParam
+    · simp only [ite_eq_left hk']
+      have hfk : f k = fun _ ↦ p ⟨k - F.nState, hk'⟩ := by
+        funext t; rw [hf]; simp [FieldSem.env, hk, hk']
+      have hdk : d k ζ = 0 := by rw [hd]; simp [hk, hk']
+      rw [hfk, hdk]
+      exact ⟨hP ⟨k - F.nState, hk'⟩, hasDerivAt_const ζ _, FixedInterval.mem_zero⟩
+    · simp only [ite_eq_right hk']
+      by_cases hk'' : k - F.nState - F.nParam < F.nAux
+      · simp only [ite_eq_left hk'']
+        have hfk : f k = fun t ↦ S.auxR t p ⟨k - F.nState - F.nParam, hk''⟩ := by
+          funext t; rw [hf]; simp [FieldSem.env, hk, hk', hk'']
+        have hdk : d k ζ = S.auxR' ζ p ⟨k - F.nState - F.nParam, hk''⟩ := by
+          rw [hd]; simp [hk, hk', hk'']
+        rw [hfk, hdk]
+        have hζU : FixedInterval.mem ζ (FixedInterval.add ⟨pc.u0, pc.u0⟩ ⟨t1, t2⟩) := by
+          have h := FixedInterval.mem_add (FixedInterval.mem_exact pc.u0) hζ
+          simpa using h
+        have ha := S.aux_sound p P hp hP _ auxU hU ζ hζU ⟨k - F.nState - F.nParam, hk''⟩
+        exact ⟨ha.1, S.aux_hasDeriv p hp _ ζ, ha.2⟩
+      · simp only [ite_eq_right hk'']
+        have hfk : f k = fun _ ↦ 0 := by
+          funext t; rw [hf]; simp [FieldSem.env, hk, hk', hk'']
+        have hdk : d k ζ = 0 := by rw [hd]; simp [hk, hk', hk'']
+        rw [hfk, hdk]
+        exact ⟨FixedInterval.mem_zero, hasDerivAt_const ζ _, FixedInterval.mem_zero⟩
+
 /-- The main step of the soundness of the leaf check, for one face. With unknown `i` on its upper
 wall (`onHi`) or lower wall, it builds the path through the state along which every other unknown
 keeps its relative position between its walls, and shows that the margin between wall slope and
@@ -584,69 +806,8 @@ theorem leafOK_sound_aux_face (F : FieldData) (S : FieldSem F) (P : Array FixedI
       else if hk'' : k - F.nState - F.nParam < F.nAux then S.auxR' t p ⟨k -
         F.nState - F.nParam, hk''⟩
       else 0 := ⟨_, rfl⟩
-  have hfD : ∀ ζ, FixedInterval.mem (ζ - (pc.u0 : ℝ) / 2 ^ 60) ⟨t1, t2⟩ →
-      ∀ k, FixedInterval.mem (f k ζ) (σD k).1 ∧ HasDerivAt (f k) (d k ζ) ζ ∧
-      FixedInterval.mem (d k ζ) (σD k).2 := by
-    intro ζ hζ k
-    have hζR := (leafOK_sound_aux_mid t1 t2 hζ).2.2
-    rw [hσD]; dsimp only
-    by_cases hk : k < F.nState
-    · simp only [ite_eq_left hk]
-      have hfk : f k = ξ ⟨k, hk⟩ := by
-        funext t; rw [hf]; simp [FieldSem.env, hk]
-      have hdk : d k ζ = ξ' ⟨k, hk⟩ ζ := by rw [hd]; simp [hk]
-      rw [hfk, hdk, hHI k hk, hLO k hk]
-      obtain ⟨-, -, hlo0, hlo1, -⟩ := IPoly.encl_sound (pc.lo.getD k []) hζ hτmT hτmM hR hζR
-      obtain ⟨-, -, hhi0, hhi1, -⟩ := IPoly.encl_sound (pc.hi.getD k []) hζ hτmT hτmM hR hζR
-      by_cases hki : k = (i : ℕ)
-      · simp only [ite_eq_left hki]
-        subst hki
-        have hkI : (⟨(i : ℕ), hk⟩ : Fin F.nState) = i := Fin.ext rfl
-        rw [hkI]
-        refine ⟨?_, hξd i ζ, ?_⟩
-        · rw [hξi]; cases onHi
-          · simp only [Bool.false_eq_true, ite_false]; exact hlo0
-          · simp only [ite_true]; exact hhi0
-        · rw [hξ'i]; cases onHi
-          · simp only [Bool.false_eq_true, ite_false]; exact hlo1
-          · simp only [ite_true]; exact hhi1
-      · simp only [ite_eq_right hki]
-        refine ⟨?_, hξd ⟨k, hk⟩ ζ, ?_⟩
-        · rw [hξ]; dsimp only
-          obtain ⟨b1, b2⟩ := leafOK_sound_aux_between (a := pc.loR k ζ)
-              (b := pc.hiR k ζ) (hθ0 ⟨k, hk⟩) (hθ1 ⟨k, hk⟩)
-          exact FixedInterval.mem_hull_of_between hlo0 hhi0 b1 b2
-        · rw [hξ']; dsimp only
-          obtain ⟨b1, b2⟩ := leafOK_sound_aux_between (a := pc.loR' k ζ)
-              (b := pc.hiR' k ζ) (hθ0 ⟨k, hk⟩) (hθ1 ⟨k, hk⟩)
-          exact FixedInterval.mem_hull_of_between hlo1 hhi1 b1 b2
-    · simp only [ite_eq_right hk]
-      by_cases hk' : k - F.nState < F.nParam
-      · simp only [ite_eq_left hk']
-        have hfk : f k = fun _ ↦ p ⟨k - F.nState, hk'⟩ := by
-          funext t; rw [hf]; simp [FieldSem.env, hk, hk']
-        have hdk : d k ζ = 0 := by rw [hd]; simp [hk, hk']
-        rw [hfk, hdk]
-        exact ⟨hP ⟨k - F.nState, hk'⟩, hasDerivAt_const ζ _, FixedInterval.mem_zero⟩
-      · simp only [ite_eq_right hk']
-        by_cases hk'' : k - F.nState - F.nParam < F.nAux
-        · simp only [ite_eq_left hk'']
-          have hfk : f k = fun t ↦ S.auxR t p ⟨k - F.nState - F.nParam, hk''⟩ := by
-            funext t; rw [hf]; simp [FieldSem.env, hk, hk', hk'']
-          have hdk : d k ζ = S.auxR' ζ p ⟨k - F.nState - F.nParam, hk''⟩ := by
-            rw [hd]; simp [hk, hk', hk'']
-          rw [hfk, hdk]
-          have hζU : FixedInterval.mem ζ (FixedInterval.add ⟨pc.u0, pc.u0⟩ ⟨t1, t2⟩) := by
-            have h := FixedInterval.mem_add (FixedInterval.mem_exact pc.u0) hζ
-            simpa using h
-          have ha := S.aux_sound p P hp hP _ auxU hU ζ hζU ⟨k - F.nState - F.nParam, hk''⟩
-          exact ⟨ha.1, S.aux_hasDeriv p hp _ ζ, ha.2⟩
-        · simp only [ite_eq_right hk'']
-          have hfk : f k = fun _ ↦ 0 := by
-            funext t; rw [hf]; simp [FieldSem.env, hk, hk', hk'']
-          have hdk : d k ζ = 0 := by rw [hd]; simp [hk, hk', hk'']
-          rw [hfk, hdk]
-          exact ⟨FixedInterval.mem_zero, hasDerivAt_const ζ _, FixedInterval.mem_zero⟩
+  have hfD := leafOK_sound_aux_face_path F S P pc t1 t2 p hp hP i onHi auxU hU loE hiE zenc hHI
+    hLO σD hσD θ hθ0 hθ1 ξ ξ' hξ hξ' hξd hξi hξ'i f d hf hd
   have hmC : (pc.u0 : ℝ) / 2 ^ 60 + ((t1 : ℝ) + (t2 : ℝ)) / 2 / 2 ^ 60 - (pc.u0 : ℝ) / 2 ^ 60
       = ((t1 : ℝ) + (t2 : ℝ)) / 2 / 2 ^ 60 := by ring
   have hmT : FixedInterval.mem ((pc.u0 : ℝ) / 2 ^ 60 + ((t1 : ℝ) + (t2 : ℝ)) / 2 / 2 ^ 60 -
@@ -723,93 +884,21 @@ theorem leafOK_sound_aux_face (F : FieldData) (S : FieldSem F) (P : Array FixedI
   have hΦm := evalI_sound (F.rhs i) hfM hI
   have hfu : (fun k ↦ f k u) = S.env u x p := by
     rw [hf]; dsimp only; rw [hξx]
-  have hm_icc := (leafOK_sound_aux_icc ((pc.u0 : ℝ) / 2 ^ 60) t1 t2 _).1 hmT
-  have hu_icc := (leafOK_sound_aux_icc ((pc.u0 : ℝ) / 2 ^ 60) t1 t2 u).1 hu
-  have huR' : FixedInterval.mem (u - ((pc.u0 : ℝ) / 2 ^ 60 + ((t1 : ℝ) + (t2 : ℝ)) / 2 / 2 ^ 60))
-      ⟨-(-((-(t2 - t1)) / 2)), -((-(t2 - t1)) / 2)⟩ := by
-    have e : u - ((pc.u0 : ℝ) / 2 ^ 60 + ((t1 : ℝ) + (t2 : ℝ)) / 2 / 2 ^ 60)
-        = u - (pc.u0 : ℝ) / 2 ^ 60 - ((t1 : ℝ) + (t2 : ℝ)) / 2 / 2 ^ 60 := by ring
-    rw [e]; exact huR
   cases onHi with
   | true =>
     refine ⟨fun _ ↦ ?_, fun h ↦ absurd h (by simp)⟩
-    rw [hHI i i.2]
-    obtain ⟨g, hgd⟩ : ∃ g : ℝ → ℝ, g = fun t ↦ pc.hiR' i t - evalR (F.rhs i) (fun k ↦ f k t) :=
-      ⟨_, rfl⟩
-    obtain ⟨g', hg'd⟩ : ∃ g' : ℝ → ℝ,
-        g' = fun t ↦ (pc.hi.getD i []).deriv.deriv.evalR (t - (pc.u0 : ℝ) / 2 ^ 60) - w t :=
-          ⟨_, rfl⟩
-    have hg : ∀ ζ ∈ Set.Icc ((pc.u0 : ℝ) / 2 ^ 60 + (t1 : ℝ) / 2 ^ 60) ((pc.u0 : ℝ) / 2 ^
-        60 + (t2 : ℝ) / 2 ^ 60),
-        HasDerivAt g (g' ζ) ζ := by
-      intro ζ hζ'
-      have hζ := (leafOK_sound_aux_icc ((pc.u0 : ℝ) / 2 ^ 60) t1 t2 ζ).2 hζ'
-      rw [hgd, hg'd]
-      exact (leafOK_sound_aux_shift (pc.hi.getD i []).deriv ((pc.u0 : ℝ) / 2 ^ 60) ζ).fun_sub
-          (hw ζ hζ).1
-    have hA : FixedInterval.mem (g ((pc.u0 : ℝ) / 2 ^ 60 + ((t1 : ℝ) + (t2 : ℝ)) / 2 / 2 ^ 60))
-        (FixedInterval.sub ((pc.hi.getD i []).encl ⟨t1, t2⟩ ⟨(t1 + t2) / 2, -((-(t1 + t2)) / 2)⟩
-          ⟨-(-((-(t2 - t1)) / 2)), -((-(t2 - t1)) / 2)⟩).e1 Fv) := by
-      rw [hgd]
-      exact FixedInterval.mem_sub (IPoly.encl_sound (pc.hi.getD i []) hmT hmT hmM hR hmR).2.1 hΦm
-    have hB : ∀ ζ ∈ Set.Icc ((pc.u0 : ℝ) / 2 ^ 60 + (t1 : ℝ) / 2 ^ 60) ((pc.u0 : ℝ) / 2 ^
-        60 + (t2 : ℝ) / 2 ^ 60),
-        FixedInterval.mem (g' ζ) (FixedInterval.sub
-          ((pc.hi.getD i []).encl ⟨t1, t2⟩ ⟨(t1 + t2) / 2, -((-(t1 + t2)) / 2)⟩
-          ⟨-(-((-(t2 - t1)) / 2)), -((-(t2 - t1)) / 2)⟩).r2 Fd) := by
-      intro ζ hζ'
-      have hζ := (leafOK_sound_aux_icc ((pc.u0 : ℝ) / 2 ^ 60) t1 t2 ζ).2 hζ'
-      have hζR := (leafOK_sound_aux_mid t1 t2 hζ).2.2
-      rw [hg'd]
-      exact FixedInterval.mem_sub (IPoly.encl_sound (pc.hi.getD i []) hζ hτmT hτmM hR hζR).2.2.2.2
-          (hw ζ hζ).2
-    obtain ⟨cc, hcc, ecc⟩ := mv_enclosure_slope_aux hg hm_icc hu_icc
-    have hmem := FixedInterval.mem_add hA (FixedInterval.mem_mul (hB cc hcc) huR')
-    rw [← ecc, hgd] at hmem
-    dsimp only at hmem
+    rw [hHI i i.isLt]
     change FixedInterval.mem (pc.hiR' i u - evalR (F.rhs i) (S.env u x p)) _
     rw [← hfu]
-    exact hmem
+    exact leafOK_sound_aux_face_hi (pc.hi.getD i []) _ t1 t2 u
+      (fun t ↦ evalR (F.rhs i) (fun k ↦ f k t)) w Fd Fv hu hw hΦm
   | false =>
     refine ⟨fun h ↦ absurd h (by simp), fun _ ↦ ?_⟩
-    rw [hLO i i.2]
-    obtain ⟨g, hgd⟩ : ∃ g : ℝ → ℝ, g = fun t ↦ evalR (F.rhs i) (fun k ↦ f k t) - pc.loR' i t :=
-      ⟨_, rfl⟩
-    obtain ⟨g', hg'd⟩ : ∃ g' : ℝ → ℝ,
-        g' = fun t ↦ w t - (pc.lo.getD i []).deriv.deriv.evalR (t - (pc.u0 : ℝ) / 2 ^ 60) :=
-          ⟨_, rfl⟩
-    have hg : ∀ ζ ∈ Set.Icc ((pc.u0 : ℝ) / 2 ^ 60 + (t1 : ℝ) / 2 ^ 60) ((pc.u0 : ℝ) / 2 ^
-        60 + (t2 : ℝ) / 2 ^ 60),
-        HasDerivAt g (g' ζ) ζ := by
-      intro ζ hζ'
-      have hζ := (leafOK_sound_aux_icc ((pc.u0 : ℝ) / 2 ^ 60) t1 t2 ζ).2 hζ'
-      rw [hgd, hg'd]
-      exact (hw ζ hζ).1.fun_sub
-          (leafOK_sound_aux_shift (pc.lo.getD i []).deriv ((pc.u0 : ℝ) / 2 ^ 60) ζ)
-    have hA : FixedInterval.mem (g ((pc.u0 : ℝ) / 2 ^ 60 + ((t1 : ℝ) + (t2 : ℝ)) / 2 / 2 ^ 60))
-        (FixedInterval.sub Fv ((pc.lo.getD i []).encl ⟨t1, t2⟩ ⟨(t1 + t2) / 2, -((-(t1 + t2)) / 2)⟩
-          ⟨-(-((-(t2 - t1)) / 2)), -((-(t2 - t1)) / 2)⟩).e1) := by
-      rw [hgd]
-      exact FixedInterval.mem_sub hΦm (IPoly.encl_sound (pc.lo.getD i []) hmT hmT hmM hR hmR).2.1
-    have hB : ∀ ζ ∈ Set.Icc ((pc.u0 : ℝ) / 2 ^ 60 + (t1 : ℝ) / 2 ^ 60) ((pc.u0 : ℝ) / 2 ^
-        60 + (t2 : ℝ) / 2 ^ 60),
-        FixedInterval.mem (g' ζ)
-          (FixedInterval.sub Fd ((pc.lo.getD i []).encl ⟨t1, t2⟩
-            ⟨(t1 + t2) / 2, -((-(t1 + t2)) / 2)⟩
-          ⟨-(-((-(t2 - t1)) / 2)), -((-(t2 - t1)) / 2)⟩).r2) := by
-      intro ζ hζ'
-      have hζ := (leafOK_sound_aux_icc ((pc.u0 : ℝ) / 2 ^ 60) t1 t2 ζ).2 hζ'
-      have hζR := (leafOK_sound_aux_mid t1 t2 hζ).2.2
-      rw [hg'd]
-      exact FixedInterval.mem_sub (hw ζ hζ).2
-          (IPoly.encl_sound (pc.lo.getD i []) hζ hτmT hτmM hR hζR).2.2.2.2
-    obtain ⟨cc, hcc, ecc⟩ := mv_enclosure_slope_aux hg hm_icc hu_icc
-    have hmem := FixedInterval.mem_add hA (FixedInterval.mem_mul (hB cc hcc) huR')
-    rw [← ecc, hgd] at hmem
-    dsimp only at hmem
+    rw [hLO i i.isLt]
     change FixedInterval.mem (evalR (F.rhs i) (S.env u x p) - pc.loR' i u) _
     rw [← hfu]
-    exact hmem
+    exact leafOK_sound_aux_face_lo (pc.lo.getD i []) _ t1 t2 u
+      (fun t ↦ evalR (F.rhs i) (fun k ↦ f k t)) w Fd Fv hu hw hΦm
 
 /-- The constant coefficient of a polynomial, its value at local time `0`. -/
 @[expose] def IPoly.c0 : IPoly → ℤ

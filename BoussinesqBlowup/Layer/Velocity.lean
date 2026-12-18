@@ -428,6 +428,24 @@ private theorem abs_mul_add_mul_le_of_abs_le (dq P qv dP dG B c : ℝ) (hB : 0 �
   have t2 := mul_le_mul hqv hdP (abs_nonneg _) (by norm_num)
   linarith
 
+/-- The numerical step of the first-order case of
+`abs_iteratedPartialDeriv_frozen_deviation_le`. -/
+private theorem frozen_deviation_aux_first_order_le {γ CX ℓ' : ℝ} (hγ : 1 ≤ γ) (hCX : 0 < CX)
+    (hℓ : 0 < ℓ') : (324 * (2 * γ + CX) ^ 2 + 9) * (CX * ℓ') ≤ 1305 * ((γ + CX) ^ 3 * ℓ') := by
+  have hb1 : 1 ≤ γ + CX := by linarith only [hγ, hCX]
+  have hB1 : 2 * γ + CX ≤ 2 * (γ + CX) := by linarith only [hCX]
+  have hB1nn : 0 ≤ 2 * γ + CX := by linarith only [hγ, hCX]
+  have hsq : (2 * γ + CX) ^ 2 ≤ (2 * (γ + CX)) ^ 2 := pow_le_pow_left₀ hB1nn hB1 2
+  have hnn1 : 0 ≤ CX * ℓ' := by positivity
+  have p1 := mul_le_mul_of_nonneg_right hsq hnn1
+  have hCXle : CX ≤ γ + CX := by linarith only [hγ]
+  have hnn2 : 0 ≤ (γ + CX) ^ 2 * ℓ' := by positivity
+  have p2 := mul_le_mul_of_nonneg_right hCXle hnn2
+  have p3 : CX * ℓ' ≤ (γ + CX) ^ 3 * ℓ' := by
+    have : CX ≤ (γ + CX) ^ 3 := hCXle.trans (le_self_pow₀ hb1 (by norm_num))
+    exact mul_le_mul_of_nonneg_right this hℓ.le
+  nlinarith only [p1, p2, p3]
+
 /-- The derivatives of `qt · s ∂ᵢX - s ∂ᵢX(0)/|∇X(0)|²`, the deviation of `∂ᵢX/|∇X|²` from its value
 at the origin, are at most a constant times `(γ + CX) ^ (et + 3) ℓ'² λ ^ k` on the ball of radius
 `3ℓ'/2`. -/
@@ -584,17 +602,7 @@ private theorem abs_iteratedPartialDeriv_frozen_deviation_le (imax : ℕ) (Qt : 
         hqt9 hPb hdPb hdgsb hdqt
       refine halg.trans ?_
       simp only [List.length_cons, List.length_nil, zero_add, pow_one]
-      have h3 : (324 * (2 * γ + CX) ^ 2 + 9) * (CX * ℓ') ≤ 1305 * ((γ + CX) ^ 3 * ℓ') := by
-        have hsq : (2 * γ + CX) ^ 2 ≤ (2 * (γ + CX)) ^ 2 := pow_le_pow_left₀ hB1nn hB1 2
-        have hnn1 : 0 ≤ CX * ℓ' := by positivity
-        have p1 := mul_le_mul_of_nonneg_right hsq hnn1
-        have hCXle : CX ≤ γ + CX := by linarith only [hγ]
-        have hnn2 : 0 ≤ (γ + CX) ^ 2 * ℓ' := by positivity
-        have p2 := mul_le_mul_of_nonneg_right hCXle hnn2
-        have p3 : CX * ℓ' ≤ (γ + CX) ^ 3 * ℓ' := by
-          have : CX ≤ (γ + CX) ^ 3 := hCXle.trans (le_self_pow₀ hb1 (by norm_num))
-          exact mul_le_mul_of_nonneg_right this hℓ.le
-        nlinarith only [p1, p2, p3]
+      have h3 := frozen_deviation_aux_first_order_le hγ hCX hℓ
       have h4 : 1305 * ((γ + CX) ^ 3 * ℓ') ≤
           (2 ^ (imax + 1) * Qt + 2000) * (γ + CX) ^ (et + 3) * ℓ' ^ 2 * lam := by
         have hll1 : (γ + CX) ^ 3 * ℓ' ≤ (γ + CX) ^ 3 * ℓ' ^ 2 * lam := by
@@ -985,6 +993,63 @@ theorem three_bounds_add_le {a b c CM CR C2 P PM PR P2 Z ℓ2 q : ℝ}
   have h5 : 0 ≤ (CR + C2) * P * Z * ℓ2 := by positivity
   nlinarith only [ha, hb, hc, h1, h2, h3, h4, h5]
 
+/-- The main-term step of `exists_cnormV_wS_vC_le`: `2 ^ j ≤ 2 ^ imax` in the bound of the frozen
+deviation. -/
+private theorem cnormV_wS_vC_aux_main_le {imax j et : ℕ} {Qt γ CX ℓ' G0 L lam : ℝ}
+    (hj : j ≤ imax) (hQt : 0 ≤ Qt) (hγ : 1 ≤ γ) (hCX : 0 < CX) (hG0 : 0 ≤ G0) (hL : 0 < L)
+    (hlam0 : 0 ≤ lam) :
+    2 ^ j * (G0 / L) * ((2 ^ (imax + 1) * Qt + 2000) * (γ + CX) ^ (et + 3) * ℓ' ^ 2) *
+      lam ^ j ≤
+      (2 ^ imax * (2 ^ (imax + 1) * Qt + 2000)) * (γ + CX) ^ (et + 3) *
+        (G0 / L * lam ^ j) * ℓ' ^ 2 := by
+  have hb1 : 1 ≤ γ + CX := by linarith only [hγ, hCX]
+  have h2j : (2 : ℝ) ^ j ≤ 2 ^ imax := pow_le_pow_right₀ (by norm_num) hj
+  have h0 : 0 ≤ (G0 / L) * ((2 ^ (imax + 1) * Qt + 2000) * (γ + CX) ^ (et + 3) * ℓ' ^ 2) *
+      lam ^ j := by
+    positivity
+  have := mul_le_mul_of_nonneg_right h2j h0
+  calc 2 ^ j * (G0 / L) *
+        ((2 ^ (imax + 1) * Qt + 2000) * (γ + CX) ^ (et + 3) * ℓ' ^ 2) * lam ^ j
+      = 2 ^ j * ((G0 / L) *
+        ((2 ^ (imax + 1) * Qt + 2000) * (γ + CX) ^ (et + 3) * ℓ' ^ 2) * lam ^ j) := by
+        linarith
+    _ ≤ 2 ^ imax * ((G0 / L) *
+        ((2 ^ (imax + 1) * Qt + 2000) * (γ + CX) ^ (et + 3) * ℓ' ^ 2) * lam ^ j) :=
+        this
+    _ = _ := by ring
+
+/-- The tail step of `exists_cnormV_wS_vC_le`: the bound on the terms `k ≥ 1` of the amplitude
+series, multiplied by the phase gradient, has the gain `λ/L`. -/
+private theorem cnormV_wS_vC_aux_tail_le {imax j K e₁ : ℕ} {γ CX C₁ G0 L lam : ℝ}
+    (hjK : j + 2 * K + 2 ≤ imax) (hγ : 1 ≤ γ) (hCX : 0 < CX) (hC₁ : 0 ≤ C₁) (hG0 : 0 ≤ G0)
+    (hL : 0 < L) (hlam0 : 0 ≤ lam) :
+    2 ^ j * (2 * γ + CX) * ((j + 1) * (|(-L)| *
+      (K * (C₁ * (γ + CX) ^ e₁ * (G0 / L ^ 2 * (lam / L) * lam ^ j))))) ≤
+      (2 ^ (imax + 1) * (imax + 1) ^ 2 * C₁) * (γ + CX) ^ (e₁ + 1) * (G0 / L * lam ^ j) *
+        (lam / L) := by
+  have hb1 : 1 ≤ γ + CX := by linarith only [hγ, hCX]
+  have hjI : (j : ℝ) + 1 ≤ imax + 1 := by exact_mod_cast (by omega : j + 1 ≤ imax + 1)
+  have hKI : (K : ℝ) ≤ imax + 1 := by exact_mod_cast (by omega : K ≤ imax + 1)
+  have h2j : (2 : ℝ) ^ j ≤ 2 ^ imax := pow_le_pow_right₀ (by norm_num) (by omega)
+  rw [abs_neg, abs_of_pos hL]
+  have e1 : 2 ^ j * (2 * γ + CX) * ((j + 1) * (L *
+      (K * (C₁ * (γ + CX) ^ e₁ * (G0 / L ^ 2 * (lam / L) * lam ^ j))))) =
+      (2 ^ j * (j + 1) * K) * ((2 * γ + CX) * (γ + CX) ^ e₁) *
+        (C₁ * (G0 / L * lam ^ j) * (lam / L)) := by
+    field_simp
+  have e2 : (2 ^ (imax + 1) * (imax + 1) ^ 2 * C₁) * (γ + CX) ^ (e₁ + 1) *
+      (G0 / L * lam ^ j) * (lam / L) =
+      (2 ^ imax * (imax + 1) * (imax + 1)) * ((2 * (γ + CX)) * (γ + CX) ^ e₁) *
+        (C₁ * (G0 / L * lam ^ j) * (lam / L)) := by ring
+  rw [e1, e2]
+  have hA : (2 : ℝ) ^ j * (j + 1) * K ≤ 2 ^ imax * (imax + 1) * (imax + 1) :=
+    mul_le_mul (mul_le_mul h2j hjI (by positivity) (by positivity)) hKI (by positivity)
+      (by positivity)
+  have hB : (2 * γ + CX) * (γ + CX) ^ e₁ ≤ (2 * (γ + CX)) * (γ + CX) ^ e₁ :=
+    mul_le_mul_of_nonneg_right (by linarith only [hCX]) (by positivity)
+  have hCc : 0 ≤ C₁ * (G0 / L * lam ^ j) * (lam / L) := by positivity
+  exact mul_le_mul (mul_le_mul hA hB (by positivity) (by positivity)) le_rfl hCc (by positivity)
+
 /-- The local velocity is close to the frozen plane wave velocity: `wS` and `vC` are at most
 `C (γ + CX) ^ e G0/(N l) (ℓ'² + λ/(N l)) λ ^ j` in `C^j` for `j + 2K + 2 ≤ imax`. Compared with
 `exists_cnormV_vParts_le` the gain is `ℓ'² + λ/(N l)`. -/
@@ -1016,9 +1081,6 @@ theorem exists_cnormV_wS_vC_le : ∀ imax : ℕ, ∃ C : ℝ, 0 ≤ C ∧ ∃ e 
   have hlam1 := hE.one_le_lam
   have hlam0 : 0 ≤ lam := by linarith only [hlam1]
   have hq0 : 0 ≤ lam / (N * l) := div_nonneg hlam0 hNl.le
-  have hjI : (j : ℝ) + 1 ≤ imax + 1 := by exact_mod_cast (by omega : j + 1 ≤ imax + 1)
-  have hKI : (K : ℝ) ≤ imax + 1 := by exact_mod_cast (by omega : K ≤ imax + 1)
-  have h2j : (2 : ℝ) ^ j ≤ 2 ^ imax := pow_le_pow_right₀ (by norm_num) (by omega)
   obtain ⟨qt, hqs, hqV, hqB⟩ := hqt X M γ CX ℓ' h
   have hM := fun (s : ℝ) (hs : |s| = 1) (i : Fin 2) ↦
     abs_iteratedPartialDeriv_frozen_main_term_le imax Qt et hQt X M γ CX ℓ' h qt hqs hqV hqB N hN l
@@ -1049,7 +1111,6 @@ theorem exists_cnormV_wS_vC_le : ∀ imax : ℕ, ∃ C : ℝ, 0 ≤ C ∧ ∃ e 
   have hRim := fun (s : ℝ) (hs : |s| = 1) (i : Fin 2) ↦
     cnorm_mul_pd_phase_le_of_phaseHyp X M γ CX ℓ' h himS (himT.trans hE.supp) hBT0
       (fun w hw x ↦ (htail w hw x).2) (-(N * l)) s hs i
-  have habs : |(-(N * l))| = N * l := by rw [abs_neg, abs_of_pos hNl]
   have hs1 : |(1 : ℝ)| = 1 := abs_one
   have hsm1 : |(-1 : ℝ)| = 1 := by norm_num
   have hpd : ∀ (i : Fin 2) (f : R2 → ℝ) (x : R2), pd i f x = iteratedPartialDeriv [i] f x :=
@@ -1128,46 +1189,9 @@ theorem exists_cnormV_wS_vC_le : ∀ imax : ℕ, ∃ C : ℝ, 0 ≤ C ∧ ∃ e 
     rw [hpg1, hsplit_im y]
     ring
   have hZ0 : 0 ≤ G0 / (N * l) * lam ^ j := by positivity
-  have ha : 2 ^ j * (G0 / (N * l)) * ((2 ^ (imax + 1) * Qt + 2000) * (γ + CX) ^ (et + 3) * ℓ' ^ 2) *
-      lam ^ j ≤
-      (2 ^ imax * (2 ^ (imax + 1) * Qt + 2000)) * (γ + CX) ^ (et + 3) *
-        (G0 / (N * l) * lam ^ j) * ℓ' ^ 2 := by
-    have h0 : 0 ≤ (G0 / (N * l)) * ((2 ^ (imax + 1) * Qt + 2000) * (γ + CX) ^ (et + 3) * ℓ' ^ 2) *
-        lam ^ j := by
-      positivity
-    have := mul_le_mul_of_nonneg_right h2j h0
-    calc 2 ^ j * (G0 / (N * l)) *
-          ((2 ^ (imax + 1) * Qt + 2000) * (γ + CX) ^ (et + 3) * ℓ' ^ 2) * lam ^ j
-        = 2 ^ j * ((G0 / (N * l)) *
-          ((2 ^ (imax + 1) * Qt + 2000) * (γ + CX) ^ (et + 3) * ℓ' ^ 2) * lam ^ j) := by
-          linarith
-      _ ≤ 2 ^ imax * ((G0 / (N * l)) *
-          ((2 ^ (imax + 1) * Qt + 2000) * (γ + CX) ^ (et + 3) * ℓ' ^ 2) * lam ^ j) :=
-          this
-      _ = _ := by ring
-  have hb : 2 ^ j * (2 * γ + CX) * ((j + 1) * (|(-(N * l))| *
-      (K * (C₁ * (γ + CX) ^ e₁ * (G0 / (N * l) ^ 2 * (lam / (N * l)) * lam ^ j))))) ≤
-      (2 ^ (imax + 1) * (imax + 1) ^ 2 * C₁) * (γ + CX) ^ (e₁ + 1) * (G0 / (N * l) * lam ^ j) *
-        (lam / (N * l)) := by
-    rw [habs]
-    have e1 : 2 ^ j * (2 * γ + CX) * ((j + 1) * (N * l *
-        (K * (C₁ * (γ + CX) ^ e₁ * (G0 / (N * l) ^ 2 * (lam / (N * l)) * lam ^ j))))) =
-        (2 ^ j * (j + 1) * K) * ((2 * γ + CX) * (γ + CX) ^ e₁) *
-          (C₁ * (G0 / (N * l) * lam ^ j) * (lam / (N * l))) := by
-      field_simp
-    have e2 : (2 ^ (imax + 1) * (imax + 1) ^ 2 * C₁) * (γ + CX) ^ (e₁ + 1) *
-        (G0 / (N * l) * lam ^ j) *
-        (lam / (N * l)) =
-        (2 ^ imax * (imax + 1) * (imax + 1)) * ((2 * (γ + CX)) * (γ + CX) ^ e₁) *
-          (C₁ * (G0 / (N * l) * lam ^ j) * (lam / (N * l))) := by ring
-    rw [e1, e2]
-    have hA : (2 : ℝ) ^ j * (j + 1) * K ≤ 2 ^ imax * (imax + 1) * (imax + 1) :=
-      mul_le_mul (mul_le_mul h2j hjI (by positivity) (by positivity)) hKI (by positivity)
-        (by positivity)
-    have hB : (2 * γ + CX) * (γ + CX) ^ e₁ ≤ (2 * (γ + CX)) * (γ + CX) ^ e₁ :=
-      mul_le_mul_of_nonneg_right (by linarith only [hCX]) (by positivity)
-    have hCc : 0 ≤ C₁ * (G0 / (N * l) * lam ^ j) * (lam / (N * l)) := by positivity
-    exact mul_le_mul (mul_le_mul hA hB (by positivity) (by positivity)) le_rfl hCc (by positivity)
+  have ha := cnormV_wS_vC_aux_main_le (et := et) (ℓ' := ℓ') (by omega : j ≤ imax) hQt hγ hCX hG0
+    hNl hlam0
+  have hb := cnormV_wS_vC_aux_tail_le (K := K) (e₁ := e₁) hjK hγ hCX hC₁ hG0 hNl hlam0
   have hc : C₂ * (γ + CX) ^ e₂ * (G0 / (N * l) * (lam / (N * l)) * lam ^ j) ≤
       C₂ * (γ + CX) ^ e₂ * (G0 / (N * l) * lam ^ j) * (lam / (N * l)) := by linarith
   have hPM : (γ + CX) ^ (et + 3) ≤ (γ + CX) ^ ((et + 3) + (e₁ + 1) + e₂) :=

@@ -211,7 +211,7 @@ private theorem six_of_weak (g : Space → Space) (c : Fin 3 → Space → Space
     (fun n => (hwc n).continuous.aestronglyMeasurable) g hg2.aestronglyMeasurable hae
   have hle : eLpNorm g 6 volume ≤ B :=
     hlim.trans ((Filter.liminf_le_liminf (Eventually.of_forall hbound)).trans (le_of_eq (liminf_const B)))
-  exact memLp_iff.2 (lt_of_le_of_lt hle (ENNReal.mul_lt_top ENNReal.coe_lt_top ENNReal.ofReal_lt_top))
+  exact (memLp_iff_eLpNorm_of_ne_zero (by norm_num)).2 (lt_of_le_of_lt hle (ENNReal.mul_lt_top ENNReal.coe_lt_top ENNReal.ofReal_lt_top))
 
 end QuadraticSquareInternal
 

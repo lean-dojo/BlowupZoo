@@ -97,7 +97,7 @@ namespace Internal.Regular
 
 theorem frameTerm_continuous (a b : Fin 3) :
     Continuous (fun θ => (innerSL ℝ (frameUnit θ b)).smulRight (frameUnit θ a)) :=
-  (ContinuousLinearMap.smulRightL ℝ Space Space).continuous₂.comp
+  (ContinuousLinearMap.smulRightL ℝ ℝ ℝ Space Space).continuous₂.comp
     (((innerSL ℝ).continuous.comp (continuous_frameUnit b)).prodMk (continuous_frameUnit a))
 
 theorem cellPoly_continuous (K : CellBox) (P : CellPoly) : Continuous (P.eval K) := by

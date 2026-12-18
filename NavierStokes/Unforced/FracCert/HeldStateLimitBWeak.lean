@@ -152,7 +152,7 @@ theorem weighted_lsc {f : ℕ → Space → Space} {f₀ : Space → Space} (hf 
 
 
 def colOp (c : Fin 3 → Space → Space) (y : Space) : Space →L[ℝ] Space :=
-  ∑ i : Fin 3, ContinuousLinearMap.smulRightL ℝ Space Space (innerSL ℝ (unitVector i)) (c i y)
+  ∑ i : Fin 3, ContinuousLinearMap.smulRightL ℝ ℝ ℝ Space Space (innerSL ℝ (unitVector i)) (c i y)
 
 theorem colOp_apply (c : Fin 3 → Space → Space) (y : Space) (j : Fin 3) :
     colOp c y (unitVector j) = c j y := by
@@ -161,10 +161,10 @@ theorem colOp_apply (c : Fin 3 → Space → Space) (y : Space) (j : Fin 3) :
 theorem colOp_meas {c : Fin 3 → Space → Space} (hc : ∀ i, AEStronglyMeasurable (c i) volume) :
     AEStronglyMeasurable (colOp c) volume := by
   have e : colOp c = fun y => ∑ i : Fin 3,
-      ContinuousLinearMap.smulRightL ℝ Space Space (innerSL ℝ (unitVector i)) (c i y) := rfl
+      ContinuousLinearMap.smulRightL ℝ ℝ ℝ Space Space (innerSL ℝ (unitVector i)) (c i y) := rfl
   rw [e]
   refine (Finset.aestronglyMeasurable_sum Finset.univ fun i _ =>
-    (ContinuousLinearMap.smulRightL ℝ Space Space (innerSL ℝ (unitVector i))).continuous.comp_aestronglyMeasurable (hc i)).congr
+    (ContinuousLinearMap.smulRightL ℝ ℝ ℝ Space Space (innerSL ℝ (unitVector i))).continuous.comp_aestronglyMeasurable (hc i)).congr
     (ae_of_all _ fun y => ?_)
   simp [Finset.sum_apply]
 

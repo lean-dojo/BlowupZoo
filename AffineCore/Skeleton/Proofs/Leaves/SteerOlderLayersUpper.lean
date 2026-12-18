@@ -678,6 +678,196 @@ private theorem stC_caps_letters (d : LeafData) (hst : GenStanding d) :
     rw [div_mul_eq_mul_div, one_mul, div_le_iff₀ (by positivity)]
     nlinarith
 
+/-- In standing, any time up to the end `t_b` of the steer is within twice the horizon of the stage
+  start. -/
+private theorem stC_elapsed_le (d : LeafData) (hst : GenStanding d) {t : ℝ}
+    (ht : t ≤ (Readout.stageSetup d.pd d.j).tb d.pd.pr d.pd.th) :
+    t - (Readout.stageSetup d.pd d.j).tin ≤ 2 * (Readout.stageSetup d.pd d.j).inp.horizon := by
+  have hfit := v9t_sched_windows_fit d hst
+  have hta : (Readout.stageSetup d.pd d.j).ta d.pd.pr d.pd.th ≤
+      (Readout.stageSetup d.pd d.j).thor :=
+    (ODE.hitTime_mem hst.initBS.b_tin_le_thor).2
+  have htb : (Readout.stageSetup d.pd d.j).tb d.pd.pr d.pd.th =
+      (Readout.stageSetup d.pd d.j).ta d.pd.pr d.pd.th +
+      (Readout.stageSetup d.pd d.j).inp.blendLen / (Readout.stageSetup d.pd d.j).inp.Gam +
+      (Readout.stageSetup d.pd d.j).inp.steerLen / (Readout.stageSetup d.pd d.j).inp.Gam := rfl
+  have hthor : (Readout.stageSetup d.pd d.j).thor =
+      (Readout.stageSetup d.pd d.j).tin + (Readout.stageSetup d.pd d.j).inp.horizon := rfl
+  linarith only [htb, hthor, hta, ht, hfit.1, hfit.2]
+
+/-- The carried old-layer readings of a steering curve `x` at time `t ≤ t_b` stay between their two
+  steer bounds, given the drift facts at `t` of the readout `R` of a curve `y` with `y t = x t`. -/
+private theorem carriedS_bounds_of_readout (n : ℕ) (hn0 : 13 ≤ n) (d : LeafData)
+    (hst : GenStanding d) (hn : n < ((recordOf d).steer d.pd d.j).length)
+    {x y : ℝ → StageState (d.j + 1)} {t : ℝ} {R : SkeletonReadout}
+    (hRdef : R = readoutOfCurve (frameOf d.P d.pd) (Readout.stageSetup d.pd d.j).P y)
+    (htb : t ≤ (Readout.stageSetup d.pd d.j).tb d.pd.pr d.pd.th) (hyt : y t = x t)
+    (hΩA : ∀ j : ℕ, 1 ≤ j → j + 1 ≤ d.j →
+      (1 / 3 - d.L.kOmegaLand * d.epsS) * d.S.sigma j ≤ R.Omega j t ∧
+      R.Omega j t ≤ (1 + d.W.vbar + d.L.kOmegaLand * d.epsS) * d.S.sigma j +
+        d.L.kOmRate * d.S.sigma j ^ 2 * d.S.sTilt d.P d.N1 d.k (j + 1) * (t - d.S.tB (j + 1)) ∧
+      1 - d.L.kAmpHold * d.epsS ≤ R.Aamp d.P d.N1 j t / d.S.sigma j ^ 2 ∧
+      R.Aamp d.P d.N1 j t / d.S.sigma j ^ 2 ≤ 1 + d.L.kAmpHold * d.epsS)
+    (hϑ : ∀ j : ℕ, 2 ≤ j → j ≤ d.j →
+      (2 / 3 - d.L.kVarthetaFloor * d.epsS) * d.S.sTilt d.P d.N1 d.k j ≤ R.vartheta j t ∧
+      R.vartheta j t ≤ d.S.vartheta j (d.S.tIn (d.j + 1)))
+    (hϑ1 : R.vartheta 1 t = d.P.sStar) :
+    (((recordOf d).steer d.pd d.j).get ⟨n, hn⟩).lo' ≤
+        (((recordOf d).steer d.pd d.j).get ⟨n, hn⟩).f (x t) ∧
+      (((recordOf d).steer d.pd d.j).get ⟨n, hn⟩).f (x t) ≤
+        (((recordOf d).steer d.pd d.j).get ⟨n, hn⟩).hi' := by
+  subst hRdef
+  have hj := hst.one_le
+  have hletters := stC_letters d hst
+  have htt0 := stC_elapsed_le d hst htb
+  have hs_pos : ∀ i : ℕ, i ≤ d.j → 0 < tiltScaleAt d.pd i := hst.boxFacts.scales.tilt
+  have hσ_pos : ∀ i : ℕ, i + 1 ≤ d.j → 0 < sigAt d.pd i := hst.boxFacts.scales.sig
+  have hsEq := stC_sTilt_eq d
+  have hσEq := stC_sigma_eq d
+  have hs0 := stC_tiltScale_zero d
+  have htIn : d.S.tIn (d.j + 1) = (Readout.stageSetup d.pd d.j).tin := by rfl
+  have hvth_anchor : ∀ q, 2 ≤ q → q ≤ d.j + 1 - 1 →
+      d.S.vartheta q (d.S.tIn (d.j + 1)) ≤ (1 + d.C.varthetaUpTol) * d.S.sTilt d.P d.N1 d.k q :=
+    fun q h2 hq ↦ (InitGrowth.vartheta_at_tIn hst.hH q h2 hq).2
+  have hsw := hst.hsmall
+  have hW := hst.hW
+  have hεs := hst.hεs
+  have hkVF := hst.hL.kVarthetaFloor_pos
+  have hkOI := hst.hL.kOmegaIncr_pos
+  have hCdef := hst.hCdef
+  have helapsed := fun a ha hab ↦ v9t_sched_elapsed_two d hst a ha hab
+  have v9t_sTilt := fun q h2 hq ↦ v9t_sched_sTilt d hst q h2 hq
+  obtain ⟨W, L, P, eps, epsS, dev, N1, k, C, cG, cB, cS, K, k1, jj⟩ := d
+  obtain ⟨m, rfl⟩ : ∃ m, jj = m + 1 := ⟨jj - 1, by simp at hj; omega⟩
+  dsimp only [LeafData.pd, LeafData.S] at hletters htt0 hs_pos hσ_pos hsEq hσEq hs0 htIn
+  dsimp only [LeafData.pd, LeafData.S] at hvth_anchor hCdef helapsed v9t_sTilt hΩA hϑ hϑ1 ⊢
+  dsimp only at x y hyt
+  have hmem : (steerList cS (protocolData W.CS P N1 k) (m + 1)).get ⟨n, hn⟩ ∈
+      carriedSegments cS.carried (protocolData W.CS P N1 k) (m + 1) :=
+    stC_get_mem_carried cS _ (m + 1) n hn0 hn
+  obtain ⟨_, e2, _, _, e5, e6, e7, e8, -, -, -, -, -, -⟩ := hletters
+  have hloΩ : ∀ i : Fin (m + 1 - 1), cS.carried.omOldLoR * sigAt (protocolData W.CS P N1 k) i ≤
+      (x t).Omega ⟨i.val, by omega⟩ := by
+    intro i
+    have h := (hΩA (i.val + 1) (by omega) (by omega)).1
+    rw [c3_R_Omega_succ (frameOf P (protocolData W.CS P N1 k))
+        (Readout.stageSetup (protocolData W.CS P N1 k) (m + 1)).P y ⟨i.val, by omega⟩ t,
+        hyt, hσEq] at h
+    rw [e5]
+    have hm : (L.kOmegaLand + L.kOmegaIncr) * epsS ≤
+        max L.kWitness (L.kOmegaLand + L.kOmegaIncr) * epsS :=
+      mul_le_mul_of_nonneg_right (le_max_right _ _) hεs.le
+    have hσ := (hσ_pos i (by omega)).le
+    have hcw : W.cW ≤ 1 / 3 - L.kOmegaLand * epsS := by
+      nlinarith only [hsw.omega_window.1, hm, hkOI, hεs]
+    exact (mul_le_mul_of_nonneg_right hcw hσ).trans h
+  have hloA : ∀ i : Fin (m + 1 - 1),
+      1 - cS.carried.aOldTolR ≤
+        Readings.Aamp (Readout.stageSetup (protocolData W.CS P N1 k) (m + 1)).P (x t)
+        ⟨i.val, by omega⟩ / sigAt (protocolData W.CS P N1 k) i ^ 2 := by
+    intro i
+    have h := (hΩA (i.val + 1) (by omega) (by omega)).2.2.1
+    rw [c3_R_Aamp_succ W P N1 k (m + 1) y ⟨i.val, by omega⟩ t, hyt, hσEq] at h
+    rw [e2]
+    linarith only [h, hsw.ampHold_eps]
+  have hloV : ∀ i : Fin (m + 1), cS.carried.vthOldLoR * tiltScaleAt (protocolData W.CS P N1 k) i ≤
+      varthetaIdx (Readout.stageSetup (protocolData W.CS P N1 k) (m + 1)).P (x t) i.castSucc := by
+    intro i
+    rw [e7]
+    have hcast : (i.castSucc : Fin (m + 1 + 1)) = ⟨i.val, by omega⟩ := rfl
+    rw [hcast, ← hyt, ← c3_R_vartheta_succ (frameOf P (protocolData W.CS P N1 k))
+        (Readout.stageSetup (protocolData W.CS P N1 k) (m + 1)).P y ⟨i.val, by omega⟩ t]
+    rcases Nat.eq_zero_or_pos i.val with hi0 | hi0
+    · simp only [hi0, zero_add]
+      rw [hϑ1, show tiltScaleAt (protocolData W.CS P N1 k) 0 = P.sStar from hs0]
+      have hcv : W.cvth ≤ 1 := by
+        have h := hsw.vartheta_window.1
+        have : 0 ≤ max L.kVarthetaFloor L.kVarthetaLand * epsS :=
+          mul_nonneg (hkVF.le.trans (le_max_left _ _)) hεs.le
+        linarith only [h, this]
+      exact (mul_le_mul_of_nonneg_right hcv hst.hP.sStar_pos.le).trans_eq (one_mul _)
+    · have h := (hϑ (i.val + 1) (by omega) (by omega)).1
+      rw [hsEq] at h
+      have hm : L.kVarthetaFloor * epsS ≤ max L.kVarthetaFloor L.kVarthetaLand * epsS :=
+        mul_le_mul_of_nonneg_right (le_max_left _ _) hεs.le
+      have hcv : W.cvth ≤ 2 / 3 - L.kVarthetaFloor * epsS := by
+        linarith only [hsw.vartheta_window.1, hm]
+      exact (mul_le_mul_of_nonneg_right hcv (hs_pos i (by omega)).le).trans h
+  have hwinΩ : ∀ i : Fin (m + 1 - 1), (x t).Omega ⟨i.val, by omega⟩ ≤
+      cS.carried.omOldHiR * sigAt (protocolData W.CS P N1 k) i := by
+    intro i
+    have h := (hΩA (i.val + 1) (by omega) (by omega)).2.1
+    rw [c3_R_Omega_succ (frameOf P (protocolData W.CS P N1 k))
+        (Readout.stageSetup (protocolData W.CS P N1 k) (m + 1)).P y ⟨i.val, by omega⟩ t,
+      hyt, hσEq, hsEq, Bridge.readout_tB_eq_tIn_succ] at h
+    rw [e6]
+    have hel := helapsed (i.val + 3) (by omega) (by omega)
+    rw [show i.val + 3 - 2 = i.val + 1 from by omega, hσEq] at hel
+    have hσ := hσ_pos i (by omega)
+    have hs := (v9t_sTilt (i.val + 2) (by omega) (by omega))
+    rw [hsEq] at hs
+    have htt : t - (Protocol.readout W P N1 k).tIn (i.val + 1 + 2) ≤
+        W.CT / sigAt (protocolData W.CS P N1 k) i := by
+      have h1 := htt0
+      rw [show i.val + 1 + 2 = i.val + 3 from by omega]
+      rw [← htIn] at h1
+      linarith only [h1, hel]
+    have hincr : L.kOmRate * sigAt (protocolData W.CS P N1 k) i ^ 2 *
+        tiltScaleAt (protocolData W.CS P N1 k) (i.val + 1) *
+        (t - (Protocol.readout W P N1 k).tIn (i.val + 1 + 2)) ≤
+          L.kOmegaIncr * epsS * sigAt (protocolData W.CS P N1 k) i := by
+      have h2 := (le_div_iff₀' hσ).1 htt
+      have h4 := mul_le_mul hst.hDom.kOmegaIncr_dom2 hs.2.1 hs.1.le hkOI.le
+      have h5 : 0 ≤ L.kOmRate * sigAt (protocolData W.CS P N1 k) i *
+          tiltScaleAt (protocolData W.CS P N1 k) (i.val + 1) := by
+        have := hst.hL.kOmRate_pos; have := hs.1; positivity
+      linarith [mul_le_mul_of_nonneg_left h2 h5, mul_le_mul_of_nonneg_right h4 hσ.le]
+    have hCW : (1 + W.vbar + L.kOmegaLand * epsS) * sigAt (protocolData W.CS P N1 k) i +
+        L.kOmegaIncr * epsS * sigAt (protocolData W.CS P N1 k) i ≤
+        W.CW * sigAt (protocolData W.CS P N1 k) i := by
+      have := mul_le_mul_of_nonneg_right hsw.omega_window.2 hσ.le
+      linarith only [this]
+    linarith only [h, hincr, hCW]
+  have hwinA : ∀ i : Fin (m + 1 - 1),
+      Readings.Aamp (Readout.stageSetup (protocolData W.CS P N1 k) (m + 1)).P (x t)
+        ⟨i.val, by omega⟩ / sigAt (protocolData W.CS P N1 k) i ^ 2 ≤
+        1 + cS.carried.aOldTolR := by
+    intro i
+    have h := (hΩA (i.val + 1) (by omega) (by omega)).2.2.2
+    rw [c3_R_Aamp_succ W P N1 k (m + 1) y ⟨i.val, by omega⟩ t, hyt, hσEq] at h
+    rw [e2]
+    linarith only [h, hsw.ampHold_eps]
+  have hwinV : ∀ i : Fin (m + 1),
+      varthetaIdx (Readout.stageSetup (protocolData W.CS P N1 k) (m + 1)).P (x t) i.castSucc ≤
+      cS.carried.vthOldHiR * tiltScaleAt (protocolData W.CS P N1 k) i := by
+    intro i
+    rw [e8]
+    have hcast : (i.castSucc : Fin (m + 1 + 1)) = ⟨i.val, by omega⟩ := rfl
+    rw [hcast, ← hyt, ← c3_R_vartheta_succ (frameOf P (protocolData W.CS P N1 k))
+        (Readout.stageSetup (protocolData W.CS P N1 k) (m + 1)).P y ⟨i.val, by omega⟩ t]
+    rcases Nat.eq_zero_or_pos i.val with hi0 | hi0
+    · simp only [hi0, zero_add]
+      rw [hϑ1, show tiltScaleAt (protocolData W.CS P N1 k) 0 = P.sStar from hs0]
+      have hCv : 1 ≤ W.Cvth := hW.Cvth_gt.le
+      exact (one_mul P.sStar).symm.trans_le (mul_le_mul_of_nonneg_right hCv hst.hP.sStar_pos.le)
+    · have h := (hϑ (i.val + 1) (by omega) (by omega)).2
+      have ha := hvth_anchor (i.val + 1) (by omega) (by omega)
+      rw [hsEq, hCdef] at ha
+      change (Protocol.readout W P N1 k).vartheta (i.val + 1)
+          ((Protocol.readout W P N1 k).tIn (m + 1 + 1)) ≤
+        (1 + L.kVarthetaHi * epsS) * tiltScaleAt (protocolData W.CS P N1 k) i at ha
+      have hw := mul_le_mul_of_nonneg_right hsw.vartheta_window.2 (hs_pos i (by omega)).le
+      exact h.trans (ha.trans hw)
+  change ((steerList cS (protocolData W.CS P N1 k) (m + 1)).get ⟨n, hn⟩).lo' ≤
+      ((steerList cS (protocolData W.CS P N1 k) (m + 1)).get ⟨n, hn⟩).f (x t) ∧
+    ((steerList cS (protocolData W.CS P N1 k) (m + 1)).get ⟨n, hn⟩).f (x t) ≤
+      ((steerList cS (protocolData W.CS P N1 k) (m + 1)).get ⟨n, hn⟩).hi'
+  rcases stC_mem_carried_cases cS.carried (protocolData W.CS P N1 k) (m + 1) hmem with ⟨i, hi⟩ |
+      ⟨i, hi⟩ | ⟨i, hi⟩ <;> rw [hi]
+  · exact ⟨hloΩ i, hwinΩ i⟩
+  · exact ⟨hloA i, hwinA i⟩
+  · exact ⟨hloV i, hwinV i⟩
+
 /-- On a steering curve inside the assumed steer boxes, every carried old-layer reading stays
 between its two steer bounds. -/
 theorem carriedS_bounds_of_steerAssumed (hrec : OlderLayersDriftAlongStatement) (n : ℕ)
@@ -707,10 +897,8 @@ theorem carriedS_bounds_of_steerAssumed (hrec : OlderLayersDriftAlongStatement) 
         (((recordOf d).steer pd d.j).get ⟨n, hn⟩).f (x t) ≤
           (((recordOf d).steer pd d.j).get ⟨n, hn⟩).hi' := by
   have hj := hst.one_le
-  have hletters := stC_letters d hst
   have hcaps := stC_caps_letters d hst
   have hhor := stC_horizon_eq d hst
-  have hfit := v9t_sched_windows_fit d hst
   have hhyp := c3_hypH_of d hst
   have hidx := RecoverGParent.idx_at_tIn d hst
   have htin := @PsidotWindow.H0_tin_le_tIn d hst
@@ -724,8 +912,6 @@ theorem carriedS_bounds_of_steerAssumed (hrec : OlderLayersDriftAlongStatement) 
   have hσ_pos : ∀ i : ℕ, i + 1 ≤ d.j → 0 < sigAt d.pd i := hst.boxFacts.scales.sig
   have hvEq := fun (hn : 1 ≤ d.j) ↦ stC_varpi_eq d hn
   have hsEq := stC_sTilt_eq d
-  have hσEq := stC_sigma_eq d
-  have hs0 := stC_tiltScale_zero d
   have hGam : 0 < (Readout.stageSetup d.pd d.j).inp.Gam := by
     have := hst.sched.Gam_pos; unfold LeafData.S at this; rwa [ReadoutDict.readout_Gam_succ] at this
   have hLam : 0 < (Readout.stageSetup d.pd d.j).inp.Lam := by
@@ -736,17 +922,10 @@ theorem carriedS_bounds_of_steerAssumed (hrec : OlderLayersDriftAlongStatement) 
     ReadoutDict.inputs_blendLen d.W d.P d.N1 d.k d.j
   have htIn : d.S.tIn (d.j + 1) = (Readout.stageSetup d.pd d.j).tin := by rfl
   have hframe := StageAnalysis.OldStrainDriftStatement.c3_frame_eqs d.W d.P d.N1 d.k
-  have hvth_anchor : ∀ q, 2 ≤ q → q ≤ d.j + 1 - 1 →
-      d.S.vartheta q (d.S.tIn (d.j + 1)) ≤ (1 + d.C.varthetaUpTol) * d.S.sTilt d.P d.N1 d.k q :=
-    fun q h2 hq ↦ (InitGrowth.vartheta_at_tIn hst.hH q h2 hq).2
   have hsw := hst.hsmall
   have hW := hst.hW
   have hε := hst.hε
-  have hεle : d.eps ≤ 1 / 4 := hst.hεle.trans ((min_le_left _ _).trans (min_le_left _ _))
   have hεs := hst.hεs
-  have hkVF := hst.hL.kVarthetaFloor_pos
-  have hkOI := hst.hL.kOmegaIncr_pos
-  have hCdef := hst.hCdef
   have hreg := c3_regularInputs_of d.W hst.hP hst.hN1.le d.k d.j hGam hLam
       (by rw [hbl]; exact zero_le_one)
   have hta_mem : (Readout.stageSetup d.pd d.j).ta d.pd.pr d.pd.th ∈
@@ -756,14 +935,11 @@ theorem carriedS_bounds_of_steerAssumed (hrec : OlderLayersDriftAlongStatement) 
   have hcSeq := hst.hcSeq
   have hcBeq := hst.hcBeq
   have hcGeq := hst.hcGeq
-  have helapsed := fun a ha hab ↦ v9t_sched_elapsed_two d hst a ha hab
-  have v9t_sTilt := fun q h2 hq ↦ v9t_sched_sTilt d hst q h2 hq
   obtain ⟨W, L, P, eps, epsS, dev, N1, k, C, cG, cB, cS, K, k1, jj⟩ := d
   obtain ⟨m, rfl⟩ : ∃ m, jj = m + 1 := ⟨jj - 1, by simp at hj; omega⟩
-  dsimp only [LeafData.pd, LeafData.S] at hletters hcaps hhor hfit hhyp hidx htin hvarpi hstail
-                                          hs_pos hσ_pos hvEq hsEq hσEq hs0 hGam hLam hlamMax hbl
-                                          htIn hvth_anchor hreg hta_mem hta1 hcSeq hcBeq hcGeq
-                                          helapsed v9t_sTilt hCdef ⊢
+  dsimp only [LeafData.pd, LeafData.S] at hcaps hhor hhyp hidx htin hvarpi hstail hs_pos hσ_pos
+                                          hvEq hsEq hGam hLam hlamMax hbl htIn hreg hta_mem hta1
+                                          hcSeq hcBeq hcGeq ⊢
   intro hn hG _ _ hEq hsolPre hB l hl c hc x hx hx0 hIn t ht
   have ht1 : (Readout.stageSetup (protocolData W.CS P N1 k) (m + 1)).tin ≤
       (Readout.stageSetup (protocolData W.CS P N1 k) (m + 1)).t1 (protocolData W.CS P N1 k).pr
@@ -778,27 +954,12 @@ theorem carriedS_bounds_of_steerAssumed (hrec : OlderLayersDriftAlongStatement) 
   have hrec' := hrec W L P eps epsS N1 k hst.hW hst.hL hst.hDom hst.hP hst.hPW hst.hε
       hst.hεle hst.hεs
     hst.hsmall hst.hk hst.hschedF (m + 1)
-  have hmem : (steerList cS (protocolData W.CS P N1 k) (m + 1)).get ⟨n, hn⟩ ∈
-      carriedSegments cS.carried (protocolData W.CS P N1 k) (m + 1) :=
-    stC_get_mem_carried cS _ (m + 1) n hn0 hn
   have hty0 : y ((Protocol.readout W P N1 k).tIn (m + 1 + 1)) =
       (Readout.stageSetup (protocolData W.CS P N1 k) (m + 1)).x0 := by rw [htIn]; exact hy0
   have hhzn : c - (Protocol.readout W P N1 k).tIn (m + 1 + 1) ≤
       2 * (W.CS / (Protocol.readout W P N1 k).sigma (m + 1 + 1 - 2)) := by
     rw [htIn, show m + 1 + 1 - 2 = m + 1 - 1 from by omega, ← hhor]
-    have htb : (Readout.stageSetup (protocolData W.CS P N1 k) (m + 1)).tb
-        (protocolData W.CS P N1 k).pr (protocolData W.CS P N1 k).th =
-        (Readout.stageSetup (protocolData W.CS P N1 k) (m + 1)).ta (protocolData W.CS P N1 k).pr
-        (protocolData W.CS P N1 k).th +
-        (Readout.stageSetup (protocolData W.CS P N1 k) (m + 1)).inp.blendLen /
-        (Readout.stageSetup (protocolData W.CS P N1 k) (m + 1)).inp.Gam +
-        (Readout.stageSetup (protocolData W.CS P N1 k) (m + 1)).inp.steerLen /
-        (Readout.stageSetup (protocolData W.CS P N1 k) (m + 1)).inp.Gam := rfl
-    have hthor : (Readout.stageSetup (protocolData W.CS P N1 k) (m + 1)).thor =
-        (Readout.stageSetup (protocolData W.CS P N1 k) (m + 1)).tin +
-        (Readout.stageSetup (protocolData W.CS P N1 k) (m + 1)).inp.horizon := rfl
-    have h2 := hta_mem.2
-    linarith only [htb, hthor, h2, hc.2, hfit.1, hfit.2]
+    exact stC_elapsed_le _ hst hc.2
   have hbox : ∀ s ∈ Icc ((Protocol.readout W P N1 k).tIn (m + 1 + 1)) c,
       C3BoxItems W P eps N1 k (readoutOfCurve (frameOf P (protocolData W.CS P N1 k))
         (Readout.stageSetup (protocolData W.CS P N1 k) (m + 1)).P y) (m + 1) s := by
@@ -853,169 +1014,9 @@ theorem carriedS_bounds_of_steerAssumed (hrec : OlderLayersDriftAlongStatement) 
     (by rw [htIn]; exact ht1.trans hc.1) hhzn hbox t ⟨by rw [htIn]; exact ht1.trans ht.1, ht.2⟩
   have hyt : y t = x t := hyx ⟨ht.1, ht.2⟩
   obtain ⟨hΩA, _, hϑ, hϑ1⟩ := hR
-  obtain ⟨_, e2, _, _, e5, e6, e7, e8, -, -, -, -, -, -⟩ := hletters
-  have hloΩ : ∀ i : Fin (m + 1 - 1), cS.carried.omOldLoR * sigAt (protocolData W.CS P N1 k) i ≤
-      (x t).Omega ⟨i.val, by omega⟩ := by
-    intro i
-    have h := (hΩA (i.val + 1) (by omega) (by omega)).2.2.1
-    rw [c3_R_Omega_succ (frameOf P (protocolData W.CS P N1 k))
-        (Readout.stageSetup (protocolData W.CS P N1 k) (m + 1)).P y ⟨i.val, by omega⟩ t,
-        hyt, hσEq] at h
-    rw [e5]
-    have hm : (L.kOmegaLand + L.kOmegaIncr) * epsS ≤
-        max L.kWitness (L.kOmegaLand + L.kOmegaIncr) * epsS :=
-      mul_le_mul_of_nonneg_right (le_max_right _ _) hεs.le
-    have hσ := (hσ_pos i (by omega)).le
-    have hcw : W.cW ≤ 1 / 3 - L.kOmegaLand * epsS := by
-      nlinarith only [hsw.omega_window.1, hm, hkOI, hεs]
-    exact (mul_le_mul_of_nonneg_right hcw hσ).trans h
-  have hloA : ∀ i : Fin (m + 1 - 1),
-      1 - cS.carried.aOldTolR ≤
-        Readings.Aamp (Readout.stageSetup (protocolData W.CS P N1 k) (m + 1)).P (x t)
-        ⟨i.val, by omega⟩ / sigAt (protocolData W.CS P N1 k) i ^ 2 := by
-    intro i
-    have h := (hΩA (i.val + 1) (by omega) (by omega)).2.2.2.2.1
-    rw [c3_R_Aamp_succ W P N1 k (m + 1) y ⟨i.val, by omega⟩ t, hyt, hσEq] at h
-    rw [e2]
-    linarith only [h, hsw.ampHold_eps]
-  have hloV : ∀ i : Fin (m + 1), cS.carried.vthOldLoR * tiltScaleAt (protocolData W.CS P N1 k) i ≤
-      varthetaIdx (Readout.stageSetup (protocolData W.CS P N1 k) (m + 1)).P (x t) i.castSucc := by
-    intro i
-    rw [e7]
-    have hcast : (i.castSucc : Fin (m + 1 + 1)) = ⟨i.val, by omega⟩ := rfl
-    rw [hcast, ← hyt, ← c3_R_vartheta_succ (frameOf P (protocolData W.CS P N1 k))
-        (Readout.stageSetup (protocolData W.CS P N1 k) (m + 1)).P y ⟨i.val, by omega⟩ t]
-    rcases Nat.eq_zero_or_pos i.val with hi0 | hi0
-    · simp only [hi0, zero_add]
-      rw [hϑ1, show tiltScaleAt (protocolData W.CS P N1 k) 0 = P.sStar from hs0]
-      have hcv : W.cvth ≤ 1 := by
-        have h := hsw.vartheta_window.1
-        have : 0 ≤ max L.kVarthetaFloor L.kVarthetaLand * epsS :=
-          mul_nonneg (hkVF.le.trans (le_max_left _ _)) hεs.le
-        linarith only [h, this]
-      exact (mul_le_mul_of_nonneg_right hcv hst.hP.sStar_pos.le).trans_eq (one_mul _)
-    · have h := (hϑ (i.val + 1) (by omega) (by omega)).1
-      rw [hsEq] at h
-      have hm : L.kVarthetaFloor * epsS ≤ max L.kVarthetaFloor L.kVarthetaLand * epsS :=
-        mul_le_mul_of_nonneg_right (le_max_left _ _) hεs.le
-      have hcv : W.cvth ≤ 2 / 3 - L.kVarthetaFloor * epsS := by
-        linarith only [hsw.vartheta_window.1, hm]
-      exact (mul_le_mul_of_nonneg_right hcv (hs_pos i (by omega)).le).trans h
-  have hwinΩ : ∀ i : Fin (m + 1 - 1), (x t).Omega ⟨i.val, by omega⟩ ≤
-      cS.carried.omOldHiR * sigAt (protocolData W.CS P N1 k) i := by
-    intro i
-    have h := (hΩA (i.val + 1) (by omega) (by omega)).2.2.2.1
-    rw [c3_R_Omega_succ (frameOf P (protocolData W.CS P N1 k))
-        (Readout.stageSetup (protocolData W.CS P N1 k) (m + 1)).P y ⟨i.val, by omega⟩ t,
-      hyt, hσEq, hsEq, Bridge.readout_tB_eq_tIn_succ] at h
-    rw [e6]
-    have hel := helapsed (i.val + 3) (by omega) (by omega)
-    rw [show i.val + 3 - 2 = i.val + 1 from by omega, hσEq] at hel
-    have hσ := hσ_pos i (by omega)
-    have hs := (v9t_sTilt (i.val + 2) (by omega) (by omega))
-    rw [hsEq] at hs
-    have htt : t - (Protocol.readout W P N1 k).tIn (i.val + 1 + 2) ≤
-        W.CT / sigAt (protocolData W.CS P N1 k) i := by
-      have h1 : t - (Readout.stageSetup (protocolData W.CS P N1 k) (m + 1)).tin ≤
-          2 * (Readout.stageSetup (protocolData W.CS P N1 k) (m + 1)).inp.horizon := by
-        have htb : (Readout.stageSetup (protocolData W.CS P N1 k) (m + 1)).tb
-            (protocolData W.CS P N1 k).pr (protocolData W.CS P N1 k).th =
-            (Readout.stageSetup (protocolData W.CS P N1 k) (m + 1)).ta (protocolData W.CS P N1 k).pr
-              (protocolData W.CS P N1 k).th +
-              (Readout.stageSetup (protocolData W.CS P N1 k) (m + 1)).inp.blendLen /
-                (Readout.stageSetup (protocolData W.CS P N1 k) (m + 1)).inp.Gam +
-              (Readout.stageSetup (protocolData W.CS P N1 k) (m + 1)).inp.steerLen /
-                (Readout.stageSetup (protocolData W.CS P N1 k) (m + 1)).inp.Gam := rfl
-        have hthor : (Readout.stageSetup (protocolData W.CS P N1 k) (m + 1)).thor =
-            (Readout.stageSetup (protocolData W.CS P N1 k) (m + 1)).tin +
-              (Readout.stageSetup (protocolData W.CS P N1 k) (m + 1)).inp.horizon := rfl
-        linarith only [htb, hthor, hta_mem.2, hc.2, ht.2, hfit.1, hfit.2]
-      rw [show i.val + 1 + 2 = i.val + 3 from by omega]
-      rw [← htIn] at h1
-      linarith only [h1, hel]
-    have hincr : L.kOmRate * sigAt (protocolData W.CS P N1 k) i ^ 2 *
-        tiltScaleAt (protocolData W.CS P N1 k) (i.val + 1) *
-        (t - (Protocol.readout W P N1 k).tIn (i.val + 1 + 2)) ≤
-          L.kOmegaIncr * epsS * sigAt (protocolData W.CS P N1 k) i := by
-      have hkR := hst.hL.kOmRate_pos
-      have hCT : 0 ≤ W.CT := by unfold StageWindows.CT; linarith only [hW.CS_gt]
-      have h2 : sigAt (protocolData W.CS P N1 k) i *
-          (t - (Protocol.readout W P N1 k).tIn (i.val + 1 + 2)) ≤ W.CT := by
-        rcases le_or_gt 0 (t - (Protocol.readout W P N1 k).tIn (i.val + 1 + 2)) with _ | hneg
-        · calc sigAt (protocolData W.CS P N1 k) i * (t -
-              (Protocol.readout W P N1 k).tIn (i.val + 1 + 2))
-              ≤ sigAt (protocolData W.CS P N1 k) i * (W.CT / sigAt (protocolData W.CS P N1 k) i) :=
-                mul_le_mul_of_nonneg_left htt hσ.le
-            _ = W.CT := by rw [← mul_div_assoc]; exact mul_div_cancel_left₀ _ hσ.ne'
-        · have : sigAt (protocolData W.CS P N1 k) i *
-              (t - (Protocol.readout W P N1 k).tIn (i.val + 1 + 2)) ≤ 0 :=
-            mul_nonpos_of_nonneg_of_nonpos hσ.le hneg.le
-          linarith only [this, hCT]
-      have h3 : L.kOmRate * sigAt (protocolData W.CS P N1 k) i ^ 2 *
-          tiltScaleAt (protocolData W.CS P N1 k) (i.val + 1) *
-          (t - (Protocol.readout W P N1 k).tIn (i.val + 1 + 2)) =
-          (L.kOmRate * sigAt (protocolData W.CS P N1 k) i *
-            tiltScaleAt (protocolData W.CS P N1 k) (i.val + 1)) *
-            (sigAt (protocolData W.CS P N1 k) i *
-              (t - (Protocol.readout W P N1 k).tIn (i.val + 1 + 2))) := by ring
-      rw [h3]
-      calc (L.kOmRate * sigAt (protocolData W.CS P N1 k) i *
-            tiltScaleAt (protocolData W.CS P N1 k) (i.val + 1)) *
-            (sigAt (protocolData W.CS P N1 k) i *
-              (t - (Protocol.readout W P N1 k).tIn (i.val + 1 + 2)))
-          ≤ (L.kOmRate * sigAt (protocolData W.CS P N1 k) i *
-            tiltScaleAt (protocolData W.CS P N1 k) (i.val + 1)) * W.CT :=
-            mul_le_mul_of_nonneg_left h2 (by have := hs.1; positivity)
-        _ = (L.kOmRate * W.CT) * tiltScaleAt (protocolData W.CS P N1 k) (i.val + 1) *
-            sigAt (protocolData W.CS P N1 k) i := by ring
-        _ ≤ L.kOmegaIncr * epsS * sigAt (protocolData W.CS P N1 k) i := by
-            apply mul_le_mul_of_nonneg_right _ hσ.le
-            exact mul_le_mul hst.hDom.kOmegaIncr_dom2 hs.2.1 hs.1.le hkOI.le
-    have hCW : (1 + W.vbar + L.kOmegaLand * epsS) * sigAt (protocolData W.CS P N1 k) i +
-        L.kOmegaIncr * epsS * sigAt (protocolData W.CS P N1 k) i ≤
-        W.CW * sigAt (protocolData W.CS P N1 k) i := by
-      have := mul_le_mul_of_nonneg_right hsw.omega_window.2 hσ.le
-      linarith only [this]
-    linarith only [h, hincr, hCW]
-  have hwinA : ∀ i : Fin (m + 1 - 1),
-      Readings.Aamp (Readout.stageSetup (protocolData W.CS P N1 k) (m + 1)).P (x t)
-        ⟨i.val, by omega⟩ / sigAt (protocolData W.CS P N1 k) i ^ 2 ≤
-        1 + cS.carried.aOldTolR := by
-    intro i
-    have h := (hΩA (i.val + 1) (by omega) (by omega)).2.2.2.2.2.1
-    rw [c3_R_Aamp_succ W P N1 k (m + 1) y ⟨i.val, by omega⟩ t, hyt, hσEq] at h
-    rw [e2]
-    linarith only [h, hsw.ampHold_eps]
-  have hwinV : ∀ i : Fin (m + 1),
-      varthetaIdx (Readout.stageSetup (protocolData W.CS P N1 k) (m + 1)).P (x t) i.castSucc ≤
-      cS.carried.vthOldHiR * tiltScaleAt (protocolData W.CS P N1 k) i := by
-    intro i
-    rw [e8]
-    have hcast : (i.castSucc : Fin (m + 1 + 1)) = ⟨i.val, by omega⟩ := rfl
-    rw [hcast, ← hyt, ← c3_R_vartheta_succ (frameOf P (protocolData W.CS P N1 k))
-        (Readout.stageSetup (protocolData W.CS P N1 k) (m + 1)).P y ⟨i.val, by omega⟩ t]
-    rcases Nat.eq_zero_or_pos i.val with hi0 | hi0
-    · simp only [hi0, zero_add]
-      rw [hϑ1, show tiltScaleAt (protocolData W.CS P N1 k) 0 = P.sStar from hs0]
-      have hCv : 1 ≤ W.Cvth := hW.Cvth_gt.le
-      exact (one_mul P.sStar).symm.trans_le (mul_le_mul_of_nonneg_right hCv hst.hP.sStar_pos.le)
-    · have h := (hϑ (i.val + 1) (by omega) (by omega)).2
-      have ha := hvth_anchor (i.val + 1) (by omega) (by omega)
-      rw [hsEq, hCdef] at ha
-      change (Protocol.readout W P N1 k).vartheta (i.val + 1)
-          ((Protocol.readout W P N1 k).tIn (m + 1 + 1)) ≤
-        (1 + L.kVarthetaHi * epsS) * tiltScaleAt (protocolData W.CS P N1 k) i at ha
-      have hw := mul_le_mul_of_nonneg_right hsw.vartheta_window.2 (hs_pos i (by omega)).le
-      exact h.trans (ha.trans hw)
-  change ((steerList cS (protocolData W.CS P N1 k) (m + 1)).get ⟨n, hn⟩).lo' ≤
-      ((steerList cS (protocolData W.CS P N1 k) (m + 1)).get ⟨n, hn⟩).f (x t) ∧
-    ((steerList cS (protocolData W.CS P N1 k) (m + 1)).get ⟨n, hn⟩).f (x t) ≤
-      ((steerList cS (protocolData W.CS P N1 k) (m + 1)).get ⟨n, hn⟩).hi'
-  rcases stC_mem_carried_cases cS.carried (protocolData W.CS P N1 k) (m + 1) hmem with ⟨i, hi⟩ |
-      ⟨i, hi⟩ | ⟨i, hi⟩ <;> rw [hi]
-  · exact ⟨hloΩ i, hwinΩ i⟩
-  · exact ⟨hloA i, hwinA i⟩
-  · exact ⟨hloV i, hwinV i⟩
+  exact carriedS_bounds_of_readout n hn0 _ hst hn rfl (ht.2.trans hc.2) hyt
+    (fun j h1 h2 ↦ ⟨(hΩA j h1 h2).2.2.1, (hΩA j h1 h2).2.2.2.1, (hΩA j h1 h2).2.2.2.2.1,
+      (hΩA j h1 h2).2.2.2.2.2.1⟩) hϑ hϑ1
 
 end SteerOlderLayersUpperStatement
 

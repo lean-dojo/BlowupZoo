@@ -55,7 +55,7 @@ private theorem weightedFourierEmbedding_ae_eq (ψ : ComplexTest) :
     weightedFourierEmbedding ψ =ᵐ[volume] fun ξ : ℝ^3 ↦
       (((1 + ‖ξ‖ ^ 2) ^ 2 : ℝ) : ℂ) * (FourierTransform.fourierCLE ℂ ComplexTest ψ) ξ := by
   exact (SchwartzMap.coeFn_toLp (weightedSchwartz
-    (FourierTransform.fourierCLE ℂ ComplexTest ψ)) 2 volume).trans
+    (FourierTransform.fourierCLE ℂ ComplexTest ψ)) (p := 2) two_ne_zero volume).trans
       (Filter.Eventually.of_forall (weightedSchwartz_apply _))
 
 /-- The weighted Fourier embedding is injective. -/
@@ -64,7 +64,7 @@ theorem weightedFourierEmbedding_injective : Function.Injective weightedFourierE
   apply (FourierTransform.fourierCLE ℂ ComplexTest).injective
   have hw : weightedSchwartz (FourierTransform.fourierCLE ℂ ComplexTest ψ) =
       weightedSchwartz (FourierTransform.fourierCLE ℂ ComplexTest φ) :=
-    SchwartzMap.injective_toLp 2 volume h
+    SchwartzMap.injective_toLp (p := 2) two_ne_zero volume h
   ext ξ
   -- The Sobolev weight never vanishes, so it preserves pointwise equality.
   have hξ := congrArg (fun f : ComplexTest ↦ f ξ) hw
@@ -87,8 +87,8 @@ theorem integrable_fourierHNormSq (k : ℕ) (ψ : ComplexTest) :
   have hw : (fun ξ : ℝ^3 ↦ (((1 + ‖ξ‖ ^ 2) ^ k : ℝ) : ℂ)).HasTemperateGrowth := by fun_prop
   -- Polynomial multiplication preserves Schwartz decay; the two factors are in L².
   have hi := ((SchwartzMap.smulLeftCLM ℂ
-    (fun ξ : ℝ^3 ↦ (((1 + ‖ξ‖ ^ 2) ^ k : ℝ) : ℂ)) φ).memLp 2 volume).norm.integrable_mul
-      (φ.memLp 2 volume).norm
+    (fun ξ : ℝ^3 ↦ (((1 + ‖ξ‖ ^ 2) ^ k : ℝ) : ℂ)) φ).memLp 2 two_ne_zero volume).norm.integrable_mul
+      (φ.memLp 2 two_ne_zero volume).norm
   change Integrable (fun ξ ↦ ‖SchwartzMap.smulLeftCLM ℂ
     (fun η : ℝ^3 ↦ (((1 + ‖η‖ ^ 2) ^ k : ℝ) : ℂ)) φ ξ‖ * ‖φ ξ‖) volume at hi
   have hpos (ξ : ℝ^3) : 0 ≤ (1 + ‖ξ‖ ^ 2) ^ k := by positivity
@@ -109,7 +109,7 @@ private theorem norm_weightedFourierEmbedding_eq_sqrt (ψ : ComplexTest) :
   change ‖(weightedSchwartz (FourierTransform.fourierCLE ℂ ComplexTest ψ)).toLp 2 volume‖ = _
   rw [SchwartzMap.norm_toLp, MemLp.eLpNorm_eq_integral_rpow_norm
     (by norm_num : (2 : ℝ≥0∞) ≠ 0) (by norm_num : (2 : ℝ≥0∞) ≠ ⊤)
-    ((weightedSchwartz (FourierTransform.fourierCLE ℂ ComplexTest ψ)).memLp 2 volume)]
+    ((weightedSchwartz (FourierTransform.fourierCLE ℂ ComplexTest ψ)).memLp 2 two_ne_zero volume)]
   simp only [ENNReal.toReal_ofNat, Real.rpow_two, norm_weightedSchwartz_apply_sq]
   have hi : 0 ≤ ∫ ξ : ℝ^3, (1 + ‖ξ‖ ^ 2) ^ 4 *
       ‖(FourierTransform.fourierCLE ℂ ComplexTest ψ) ξ‖ ^ 2 :=

@@ -133,8 +133,8 @@ private theorem polyAt_continuous (P : MvPolynomial (Fin 2) ℂ) : Continuous (p
 private theorem polyDiff_continuous (P : MvPolynomial (Fin 2) ℂ) : Continuous (polyDiff P) := by
   have h0 := polyAt_continuous (MvPolynomial.pderiv 0 P)
   have h1 := polyAt_continuous (MvPolynomial.pderiv 1 P)
-  exact ((ContinuousLinearMap.smulRightL ℝ (ℝ × ℝ) ℂ (ContinuousLinearMap.fst ℝ ℝ ℝ)).continuous.comp h0).add
-    ((ContinuousLinearMap.smulRightL ℝ (ℝ × ℝ) ℂ (ContinuousLinearMap.snd ℝ ℝ ℝ)).continuous.comp h1)
+  exact ((ContinuousLinearMap.smulRightL ℝ ℝ ℝ (ℝ × ℝ) ℂ (ContinuousLinearMap.fst ℝ ℝ ℝ)).continuous.comp h0).add
+    ((ContinuousLinearMap.smulRightL ℝ ℝ ℝ (ℝ × ℝ) ℂ (ContinuousLinearMap.snd ℝ ℝ ℝ)).continuous.comp h1)
 
 private theorem deriv_along_t {P Q : MvPolynomial (Fin 2) ℂ} {x0 : ℝ}
     (h : ∀ t, polyAt P (t, x0) = polyAt Q (t, x0)) (t : ℝ) :

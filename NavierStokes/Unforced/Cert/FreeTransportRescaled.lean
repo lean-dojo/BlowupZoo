@@ -512,7 +512,7 @@ theorem integral_inner_ssp_of_isSspOf {g h : X} (hl : IsSspOf g h) {G : Space �
   refine congrArg RCLike.re ?_
   rw [L2.inner_def, L2.inner_def, ← integral_neg]
   refine integral_congr_ae ?_
-  filter_upwards [hl, (𝓕 Φ).coeFn_toLp 2, (𝓕 Ψ).coeFn_toLp 2] with ξ a b c
+  filter_upwards [hl, (𝓕 Φ).coeFn_toLp (p := 2) two_ne_zero, (𝓕 Ψ).coeFn_toLp (p := 2) two_ne_zero] with ξ a b c
   rw [a, b, c, hFΨ, ← Complex.coe_smul, ← Complex.coe_smul, inner_smul_right, inner_smul_left,
     Complex.conj_ofReal]
   push_cast

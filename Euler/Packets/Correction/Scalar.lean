@@ -108,7 +108,7 @@ theorem radius_decay (C T D ρ0 k X : ℝ) (hk : 0 < k)
 /-- The decreasing radius `ρ₀ - 2C(D/k + Δ)t`. -/
 @[expose] def radius (T C D ρ0 k X : ℝ) : C(Icc (0 : ℝ) T, ℝ) :=
   ⟨fun t ↦ ρ0-2*C*(D/k+delta X)*t.val,
-    continuous_const.sub (continuous_const.mul continuous_subtype_val)⟩
+    continuous_const.sub (continuous_const.mul continuous_subtypeVal)⟩
 
 /-- Under the decay guard the radius stays between `ρ₀/2` and `ρ₀`. -/
 theorem radius_bounds (T C D ρ0 k X : ℝ) (hC : 0 ≤ C) (hD : 0 ≤ D) (hk : 0 < k)

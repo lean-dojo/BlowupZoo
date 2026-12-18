@@ -213,7 +213,6 @@ theorem iteratedFDeriv_eq_zero_of_far {E : Type*} [NormedAddCommGroup E] [Normed
     by_contra h
     exact absurd (hf v h) (not_le.mpr hv)
   rw [(h.iteratedFDeriv ℝ n).eq_of_nhds, iteratedFDeriv_fun_zero]
-  rfl
 
 theorem remainder_far {f : Space → Space} {x z : Space} {B0 B1 B2 : ℝ} (hz : 1 ≤ ‖z‖)
     (h0 : ∀ y, ‖f y‖ ≤ B0) (h1 : ‖fderiv ℝ f x‖ ≤ B1) (h2 : ‖iteratedFDeriv ℝ 2 f x‖ ≤ B2) :

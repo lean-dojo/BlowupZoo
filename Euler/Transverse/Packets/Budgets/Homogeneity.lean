@@ -156,7 +156,7 @@ theorem forwardInitial_eq_smul : (forwardInitial τ hτ hτT B H).value =
   change B.coordinatePath (H.initial τ hτ hτT.le) ⟨τ,hτ.le,le_rfl⟩ =
     a • B.coordinatePath (G.initial τ hτ hτT.le) ⟨τ,hτ.le,le_rfl⟩
   rw [B.coordinatePath_eq_smul (G.initial τ hτ hτT.le) (H.initial τ hτ hτT.le) a
-    (initial_forcing_eq_smul τ hτ hτT G H a h),ContinuousMap.smul_apply]
+    (initial_forcing_eq_smul τ hτ hτT G H a h),smul_apply]
 
 /-- Scaling the data by `a` scales the history-interval velocity by `a`. -/
 theorem pastVelocity_eq_smul : pastVelocity τ hτ hτT B H = a • pastVelocity τ hτ hτT B G :=
@@ -171,7 +171,7 @@ theorem pastDerivative_eq_smul : pastDerivative τ hτ hτT B H = a • pastDeri
   apply ContinuousMap.ext
   intro t
   have ht := DFunLike.congr_fun hd t
-  dsimp only [pastDerivative, ContinuousMap.smul_apply]
+  dsimp only [pastDerivative, smul_apply]
   convert! ht using 2
 
 /-- Scaling the data by `a` scales the forward-interval velocity by `a`. -/
@@ -195,26 +195,26 @@ theorem futureDerivative_eq_smul : futureDerivative τ hτ hτT B H = a •
 theorem velocityPath_eq_smul : velocityPath τ hτ hτT B H = a • velocityPath τ hτ hτT B G := by
   apply ContinuousMap.ext
   intro t
-  rw [ContinuousMap.smul_apply]
+  rw [smul_apply]
   by_cases ht : (t : ℝ) ≤ τ
   · let th : Icc (0 : ℝ) τ := ⟨t,t.property.1,ht⟩
     rw [velocityPath_left τ hτ hτT B H th,velocityPath_left τ hτ hτT B G th,
-      pastVelocity_eq_smul τ hτ hτT B G H a h,ContinuousMap.smul_apply]
+      pastVelocity_eq_smul τ hτ hτT B G H a h,smul_apply]
   · let tr : Icc τ D.T := ⟨t,(not_le.mp ht).le,t.property.2⟩
     rw [velocityPath_right τ hτ hτT B H tr,velocityPath_right τ hτ hτT B G tr,
-      futureVelocity_eq_smul τ hτ hτT B G H a h,ContinuousMap.smul_apply]
+      futureVelocity_eq_smul τ hτ hτT B G H a h,smul_apply]
 
 /-- Forcing `a • f` gives the joined derivative path scaled by `a`. -/
 theorem derivativePath_eq_smul : derivativePath τ hτ hτT B H = a • derivativePath τ hτ hτT B G := by
   apply ContinuousMap.ext
   intro t
-  rw [ContinuousMap.smul_apply]
+  rw [smul_apply]
   by_cases ht : (t : ℝ) ≤ τ
   · let th : Icc (0 : ℝ) τ := ⟨t,t.property.1,ht⟩
     rw [derivativePath_left τ hτ hτT B H th,derivativePath_left τ hτ hτT B G th,
-      pastDerivative_eq_smul τ hτ hτT B G H a h,ContinuousMap.smul_apply]
+      pastDerivative_eq_smul τ hτ hτT B G H a h,smul_apply]
   · let tr : Icc τ D.T := ⟨t,(not_le.mp ht).le,t.property.2⟩
     rw [derivativePath_right τ hτ hτT B H tr,derivativePath_right τ hτ hτT B G tr,
-      futureDerivative_eq_smul τ hτ hτT B G H a h,ContinuousMap.smul_apply]
+      futureDerivative_eq_smul τ hτ hτT B G H a h,smul_apply]
 
 end Euler.TransversePacketJoin

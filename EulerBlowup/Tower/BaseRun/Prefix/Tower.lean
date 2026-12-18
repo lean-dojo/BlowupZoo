@@ -1207,7 +1207,7 @@ private theorem prefixSmoothFacts_ring_s_tr_3_aux_phase (g : RingGeom) (Pr : Pro
       rw [e1, Layer.poly_eval_sub_taylorTrunc_one]
       apply Finset.sum_eq_zero
       intro ij _
-      by_cases hij : (ij.1.1 : ℕ) + ij.1.2 ≤ 1
+      by_cases hij : (ij.val.1 : ℕ) + ij.val.2 ≤ 1
       · rw [ite_eq_left hij, zero_mul]
       · have hG :
             (prefixKin Pr b p (prefixP1 b p Λ₁ hnorm) (prefixP1_M_pos b p Λ₁ hnorm)).Xt t
@@ -1215,10 +1215,11 @@ private theorem prefixSmoothFacts_ring_s_tr_3_aux_phase (g : RingGeom) (Pr : Pro
           have hc : (prefixKin Pr b p (prefixP1 b p Λ₁ hnorm) (prefixP1_M_pos b p Λ₁ hnorm)).Xt t
               ij =
               (Analysis.jet (prefixP1 b p Λ₁ hnorm).M
-                (Analysis.linForm (prefixBg Pr b p).toBackground.seedDir)).coeff ij.1.1 ij.1.2 := by
+                (Analysis.linForm (prefixBg Pr b
+                    p).toBackground.seedDir)).coeff ij.val.1 ij.val.2 := by
             change Layer.phaseDatum (prefixBg Pr b p).toBackground (prefixP1 b p Λ₁ hnorm).M ij = _
             unfold Layer.phaseDatum Analysis.Poly.coeff
-            rw [dite_eq_left ij.2]
+            rw [dite_eq_left ij.property]
           rw [hc, Analysis.jet_linForm]
           rw [ite_eq_right (by omega), ite_eq_right (by omega)]
         rw [ite_eq_right hij, hG, zero_div, zero_mul]

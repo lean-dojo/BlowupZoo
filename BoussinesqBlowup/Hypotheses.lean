@@ -323,9 +323,9 @@ theorem R2.sum_apply {ι : Type*} (s : Finset ι) (f : ι → R2) (m : Fin 2) :
 theorem iteratedFDeriv_iterPartial (f : R2 → ℝ) (hf : ContDiff ℝ ∞ f) (x : R2) :
     (∀ w : List (Fin 2), |iteratedPartialDeriv w f x| ≤ ‖iteratedFDeriv ℝ w.length f x‖) ∧
     ∀ n : ℕ, ‖iteratedFDeriv ℝ n f x‖ ≤
-      2 ^ n * ⨆ w : {w : List (Fin 2) // w.length = n}, |iteratedPartialDeriv w.1 f x| := by
+      2 ^ n * ⨆ w : {w : List (Fin 2) // w.length = n}, |iteratedPartialDeriv w.val f x| := by
   have hbdd : ∀ n : ℕ, BddAbove (Set.range fun w : {w : List (Fin 2) // w.length = n} ↦
-      |iteratedPartialDeriv w.1 f x|) := by
+      |iteratedPartialDeriv w.val f x|) := by
     intro n
     have : Fintype {w : List (Fin 2) // w.length = n} :=
       inferInstanceAs (Fintype (List.Vector (Fin 2) n))
@@ -333,7 +333,7 @@ theorem iteratedFDeriv_iterPartial (f : R2 → ℝ) (hf : ContDiff ℝ ∞ f) (x
   refine ⟨fun w ↦ ?_, fun n ↦ ?_⟩
   · simpa only [Real.norm_eq_abs] using
       norm_iteratedPartialDeriv_le_norm_iteratedFDeriv w (contDiff_infty.mp hf w.length).contDiffAt
-  · set S := ⨆ w : {w : List (Fin 2) // w.length = n}, |iteratedPartialDeriv w.1 f x| with hS
+  · set S := ⨆ w : {w : List (Fin 2) // w.length = n}, |iteratedPartialDeriv w.val f x| with hS
     have hS0 : 0 ≤ S := by
       have : Nonempty {w : List (Fin 2) // w.length = n} :=
         ⟨⟨List.replicate n 0, List.length_replicate⟩⟩

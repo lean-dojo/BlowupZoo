@@ -105,7 +105,7 @@ def homogeneousSystem (A : Coefficient a b E) : TangentODE.IntervalSystem E := {
   lipschitz := fun t _ ↦ (extend hab A t).lipschitzWith.weaken (A.norm_coe_le_norm _)
   continuous := by
     have he : Continuous (fun t : Icc a b ↦ extend hab A t) :=
-      (continuous_extend hab A).comp continuous_subtype_val
+      (continuous_extend hab A).comp continuous_subtypeVal
     exact (he.comp continuous_fst).clm_apply continuous_snd }
 
 /-- The Volterra operator is the Picard step of the homogeneous system. -/
@@ -239,7 +239,8 @@ theorem solution_initial (A : Coefficient a b E) (x₀ : E) (f : Curve a b E) :
   have h := congrArg (fun u : Curve a b E ↦ u ⟨a, le_rfl, hab⟩)
     (solution_integralEquation hab A x₀ f)
   dsimp [constantCurve] at h
-  simp only [integrator_apply, intervalIntegral.integral_same, add_zero] at h
+  simp only [add_apply, ContinuousMap.const_apply, integrator_apply,
+    intervalIntegral.integral_same, add_zero] at h
   exact h
 
 /-- The constant extension of the solution to all of `ℝ`. -/
@@ -265,7 +266,7 @@ theorem solutionExtension_hasDerivAt (A : Coefficient a b E) (x₀ : E)
   rw [extend_coe] at hd
   rw [solutionExtension_coe]
   unfold solutionExtension
-  simpa only [g, ContinuousMap.add_apply, applyCoefficient,
+  simpa only [g, add_apply, applyCoefficient,
     ContinuousLinearMap.applyContinuous_apply] using hd
 
 /-- The solution satisfies the differential equation within `[a, b]`, including the endpoints. -/
@@ -275,7 +276,7 @@ theorem solution_hasDerivWithinAt (A : Coefficient a b E) (x₀ : E)
       (A t (solution hab A x₀ f t) + f t) (Icc a b) t := by
   have hd := (solutionExtension_hasDerivAt hab A x₀ f t).hasDerivWithinAt (s := Icc a b)
   rw [solutionExtension_coe] at hd
-  apply hd.congr_of_eventuallyEq_of_mem _ t.2
+  apply hd.congr_of_eventuallyEq_of_mem _ t.property
   filter_upwards [self_mem_nhdsWithin] with s hs
   simpa only [extend, projIcc_of_mem hab hs] using (solutionExtension_coe hab A x₀ f ⟨s, hs⟩).symm
 

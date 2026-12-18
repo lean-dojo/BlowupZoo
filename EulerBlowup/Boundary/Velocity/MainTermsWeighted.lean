@@ -551,6 +551,68 @@ theorem exists_sourceNorm_mainSource_sub_le_of_height :
 
 /-! ### The Hölder form of (6.42) -/
 
+/-- The Hölder bound of the factor `ω (r^{3/2} - 1)` in `exists_abs_mainSource_sub_holder_le`. -/
+private theorem abs_mul_radiusFactor_sub_holder_le {α c S M L C₀ : ℝ} {ω : ℝ^2 → ℝ}
+    (hα : 0 < α) (hα1 : α ≤ 1) (hc : 0 < c) (hS1 : 1 ≤ S) (hC₀ : 0 ≤ C₀) (hM0 : 0 ≤ M)
+    (hL0 : 0 ≤ L) (hL : ∀ y z : ℝ^2, 0 ≤ y 1 → 0 ≤ z 1 → |ω y - ω z| ≤ L * ‖y - z‖ ^ α)
+    (hωb : ∀ y : ℝ^2, 0 ≤ y 1 → |ω y| ≤ C₀ * M)
+    (hwS : ∀ y : ℝ^2, 0 ≤ y 1 → ω y ≠ 0 →
+      ‖y‖ < S ∧ |radius c y * integratingFactor c y - 1| ≤ 2 * c * S)
+    {y z : ℝ^2} (hy : 0 ≤ y 1) (hz : 0 ≤ z 1) :
+    |ω y * (radius c y * integratingFactor c y - 1) -
+        ω z * (radius c z * integratingFactor c z - 1)| ≤
+      (2 * c * S * L + 4 * C₀ * c * S * M) * ‖y - z‖ ^ α := by
+  set w := fun y : ℝ^2 ↦ radius c y * integratingFactor c y with hw
+  have ht0 : 0 ≤ ‖y - z‖ ^ α := by positivity
+  have hLyz := hL y z hy hz
+  by_cases hωy : ω y = 0
+  · by_cases hωz : ω z = 0
+    · rw [hωy, hωz]; simp only [zero_mul, sub_self, abs_zero]; positivity
+    · have h2 := (hwS z hz hωz).2
+      calc |ω y * (w y - 1) - ω z * (w z - 1)| = |ω y - ω z| * |w z - 1| := by
+            rw [hωy, zero_mul, zero_sub, abs_neg, zero_sub, abs_neg, abs_mul]
+        _ ≤ L * ‖y - z‖ ^ α * (2 * c * S) :=
+            mul_le_mul hLyz h2 (abs_nonneg _) (by positivity)
+        _ ≤ (2 * c * S * L + 4 * C₀ * c * S * M) * ‖y - z‖ ^ α := by
+            have : 0 ≤ 4 * C₀ * c * S * M * ‖y - z‖ ^ α := by positivity
+            nlinarith
+  · by_cases hωz : ω z = 0
+    · have h2 := (hwS y hy hωy).2
+      calc |ω y * (w y - 1) - ω z * (w z - 1)| = |ω y - ω z| * |w y - 1| := by
+            rw [hωz, zero_mul, sub_zero, sub_zero, abs_mul]
+        _ ≤ L * ‖y - z‖ ^ α * (2 * c * S) :=
+            mul_le_mul hLyz h2 (abs_nonneg _) (by positivity)
+        _ ≤ (2 * c * S * L + 4 * C₀ * c * S * M) * ‖y - z‖ ^ α := by
+            have : 0 ≤ 4 * C₀ * c * S * M * ‖y - z‖ ^ α := by positivity
+            nlinarith
+    · obtain ⟨hyS, h2⟩ := hwS y hy hωy
+      have hzS := (hwS z hz hωz).1
+      have ht2 : ‖y - z‖ ≤ 2 * S := by
+        have := norm_sub_le y z
+        linarith
+      have hint := le_two_mul_rpow (norm_nonneg (y - z)) ht2 hS1 hα hα1
+      have hwl := abs_radius_mul_integratingFactor_sub_le hc.le hy hz
+      have hsplit : |ω y * (w y - 1) - ω z * (w z - 1)| ≤
+          |ω y - ω z| * |w y - 1| + |ω z| * |w y - w z| := by
+        rw [show ω y * (w y - 1) - ω z * (w z - 1) =
+          (ω y - ω z) * (w y - 1) + ω z * (w y - w z) by ring]
+        refine (abs_add_le _ _).trans ?_
+        rw [abs_mul (ω y - ω z), abs_mul (ω z)]
+      have hb1 : |ω y - ω z| * |w y - 1| ≤ 2 * c * S * L * ‖y - z‖ ^ α :=
+        calc |ω y - ω z| * |w y - 1| ≤ L * ‖y - z‖ ^ α * (2 * c * S) :=
+              mul_le_mul hLyz h2 (abs_nonneg _) (by positivity)
+          _ = 2 * c * S * L * ‖y - z‖ ^ α := by ring
+      have hb2 : |ω z| * |w y - w z| ≤ 4 * C₀ * c * S * M * ‖y - z‖ ^ α :=
+        calc |ω z| * |w y - w z| ≤ C₀ * M * (2 * c * (2 * S * ‖y - z‖ ^ α)) := by
+              refine mul_le_mul (hωb z hz) (hwl.trans ?_) (abs_nonneg _) (by positivity)
+              gcongr
+          _ = 4 * C₀ * c * S * M * ‖y - z‖ ^ α := by ring
+      calc |ω y * (w y - 1) - ω z * (w z - 1)|
+          ≤ |ω y - ω z| * |w y - 1| + |ω z| * |w y - w z| := hsplit
+        _ ≤ 2 * c * S * L * ‖y - z‖ ^ α + 4 * C₀ * c * S * M * ‖y - z‖ ^ α :=
+            add_le_add hb1 hb2
+        _ = (2 * c * S * L + 4 * C₀ * c * S * M) * ‖y - z‖ ^ α := by ring
+
 /-- **Part I, (6.42), the Hölder form.** There are `ν < 1/32` and `C` such that, whenever `φ` is
 the rescaled stream function of `ω` with support size `S`, `C_l (1 + S) < ν`, `‖w₂ ω‖_{X₁} ≤ M`,
 `|ω(y)| ≤ M |y|` on the open upper half-plane and `|ω(y) - ω(z)| ≤ L |y - z|^α` on the closed upper
@@ -696,57 +758,8 @@ theorem exists_abs_mainSource_sub_holder_le {α : ℝ} (hα : 0 < α) (hα1 : α
       _ = 2 * C₀ * c * S * M := by ring
   have hPhol : ∀ y z : ℝ^2, 0 ≤ y 1 → 0 ≤ z 1 →
       |ω y * (w y - 1) - ω z * (w z - 1)| ≤
-        (2 * c * S * L + 4 * C₀ * c * S * M) * ‖y - z‖ ^ α := by
-    intro y z hy hz
-    have ht0 : 0 ≤ ‖y - z‖ ^ α := by positivity
-    have hLyz := hL y z hy hz
-    by_cases hωy : ω y = 0
-    · by_cases hωz : ω z = 0
-      · rw [hωy, hωz]; simp only [zero_mul, sub_self, abs_zero]; positivity
-      · have h2 := (hwS z hz hωz).2
-        calc |ω y * (w y - 1) - ω z * (w z - 1)| = |ω y - ω z| * |w z - 1| := by
-              rw [hωy, zero_mul, zero_sub, abs_neg, zero_sub, abs_neg, abs_mul]
-          _ ≤ L * ‖y - z‖ ^ α * (2 * c * S) :=
-              mul_le_mul hLyz h2 (abs_nonneg _) (by positivity)
-          _ ≤ (2 * c * S * L + 4 * C₀ * c * S * M) * ‖y - z‖ ^ α := by
-              have : 0 ≤ 4 * C₀ * c * S * M * ‖y - z‖ ^ α := by positivity
-              nlinarith
-    · by_cases hωz : ω z = 0
-      · have h2 := (hwS y hy hωy).2
-        calc |ω y * (w y - 1) - ω z * (w z - 1)| = |ω y - ω z| * |w y - 1| := by
-              rw [hωz, zero_mul, sub_zero, sub_zero, abs_mul]
-          _ ≤ L * ‖y - z‖ ^ α * (2 * c * S) :=
-              mul_le_mul hLyz h2 (abs_nonneg _) (by positivity)
-          _ ≤ (2 * c * S * L + 4 * C₀ * c * S * M) * ‖y - z‖ ^ α := by
-              have : 0 ≤ 4 * C₀ * c * S * M * ‖y - z‖ ^ α := by positivity
-              nlinarith
-      · obtain ⟨hyS, h2⟩ := hwS y hy hωy
-        have hzS := (hwS z hz hωz).1
-        have ht2 : ‖y - z‖ ≤ 2 * S := by
-          have := norm_sub_le y z
-          linarith
-        have hint := le_two_mul_rpow (norm_nonneg (y - z)) ht2 hS1 hα hα1
-        have hwl := abs_radius_mul_integratingFactor_sub_le hc.le hy hz
-        have hsplit : |ω y * (w y - 1) - ω z * (w z - 1)| ≤
-            |ω y - ω z| * |w y - 1| + |ω z| * |w y - w z| := by
-          rw [show ω y * (w y - 1) - ω z * (w z - 1) =
-            (ω y - ω z) * (w y - 1) + ω z * (w y - w z) by ring]
-          refine (abs_add_le _ _).trans ?_
-          rw [abs_mul (ω y - ω z), abs_mul (ω z)]
-        have hb1 : |ω y - ω z| * |w y - 1| ≤ 2 * c * S * L * ‖y - z‖ ^ α :=
-          calc |ω y - ω z| * |w y - 1| ≤ L * ‖y - z‖ ^ α * (2 * c * S) :=
-                mul_le_mul hLyz h2 (abs_nonneg _) (by positivity)
-            _ = 2 * c * S * L * ‖y - z‖ ^ α := by ring
-        have hb2 : |ω z| * |w y - w z| ≤ 4 * C₀ * c * S * M * ‖y - z‖ ^ α :=
-          calc |ω z| * |w y - w z| ≤ C₀ * M * (2 * c * (2 * S * ‖y - z‖ ^ α)) := by
-                refine mul_le_mul (hωb z hz) (hwl.trans ?_) (abs_nonneg _) (by positivity)
-                gcongr
-            _ = 4 * C₀ * c * S * M * ‖y - z‖ ^ α := by ring
-        calc |ω y * (w y - 1) - ω z * (w z - 1)|
-            ≤ |ω y - ω z| * |w y - 1| + |ω z| * |w y - w z| := hsplit
-          _ ≤ 2 * c * S * L * ‖y - z‖ ^ α + 4 * C₀ * c * S * M * ‖y - z‖ ^ α :=
-              add_le_add hb1 hb2
-          _ = (2 * c * S * L + 4 * C₀ * c * S * M) * ‖y - z‖ ^ α := by ring
+        (2 * c * S * L + 4 * C₀ * c * S * M) * ‖y - z‖ ^ α := fun y z hy hz ↦
+    abs_mul_radiusFactor_sub_holder_le hα hα1 hc hS1 hC₀ hM0 hL0 hL hωb hwS hy hz
   -- assembling
   have hD : ∀ y : ℝ^2, 0 ≤ y 1 → mainSource c ω φ y - ω y = ω y * (w y - 1) - Z y :=
     fun y hy ↦ mainSource_sub_eq hS hSR hy

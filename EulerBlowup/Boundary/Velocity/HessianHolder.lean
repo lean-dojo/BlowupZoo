@@ -115,7 +115,7 @@ private theorem cutoff_facts (hχ : ContDiff ℝ 1 χ₀) (hρ₀ : 0 < ρ₀)
       exact hx.le)
   obtain ⟨K, hK⟩ := hc.exists_bound_of_continuous hχ.continuous
   obtain ⟨L, hL⟩ := hχ.lipschitzWith_of_hasCompactSupport hc (by norm_num)
-  refine ⟨max K 0, L, le_max_right _ _, L.2, fun x ↦ ?_, fun x z ↦ ?_⟩
+  refine ⟨max K 0, L, le_max_right _ _, L.val_nonneg, fun x ↦ ?_, fun x z ↦ ?_⟩
   · have := hK x
     rw [Real.norm_eq_abs] at this
     exact this.trans (le_max_left _ _)
@@ -505,6 +505,141 @@ private theorem sqrt_mul_le_six {c t : ℝ} (hc : 0 ≤ c) (hc36 : c ≤ 36) :
   rw [show (6 : ℝ) = √36 by rw [show (36 : ℝ) = 6 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]]
   exact Real.sqrt_le_sqrt hc36
 
+/-- The case of close points near the origin in `exists_abs_correctedHessian_sub_le`. -/
+private theorem weighted_sub_le_close_near {H : ℝ^2 → ℝ} {P Pn Pf M : ℝ} (hP : 0 ≤ P)
+    (hPn : 0 ≤ Pn) (hPf : 0 ≤ Pf) (hM : 0 ≤ M) {x z : ℝ^2} (hx : 0 < x 1) (hz : 0 < z 1)
+    (hr1 : ‖x‖ ≤ 1) (hcl : 32 * ‖x - z‖ ≤ ‖x‖)
+    (hinc : |H x - H z| ≤ Pn * M * ‖x‖ ^ 2 * √‖x - z‖)
+    (hp2 : ∀ y : ℝ^2, 0 < y 1 → ‖y‖ ≤ 2 → |H y| ≤ P * M * ‖y‖ ^ (5 / 2 : ℝ)) :
+    |holderWeight 0 x * H x - holderWeight 0 z * H z| ≤
+      (2 * Pn + 2 * Pf + 830 * P) * M * √‖x - z‖ := by
+  have hne {y : ℝ^2} (hy : 0 < y 1) : y ≠ 0 := fun h0 ↦ by rw [h0] at hy; simp at hy
+  have hPM : 0 ≤ P * M := mul_nonneg hP hM
+  set r := ‖x‖ with hr
+  set t := ‖x - z‖
+  have hr0 : 0 < r := norm_pos_iff.mpr (hne hx)
+  have ht0 : 0 ≤ t := norm_nonneg _
+  have hψx := holderWeight_zero_nonneg x
+  have hsplit : holderWeight 0 x * H x - holderWeight 0 z * H z =
+      holderWeight 0 x * (H x - H z) + (holderWeight 0 x - holderWeight 0 z) * H z := by ring
+  have hzx : ‖z‖ ≤ r + t := by
+    have := norm_sub_norm_le z x
+    rw [← norm_neg (z - x), neg_sub] at this
+    linarith
+  have hψ := abs_holderWeight_zero_sub_le (hne hx) (by linarith)
+  have h73 : r ^ (-(7 / 6) : ℝ) ≤ r ^ (-3 : ℝ) :=
+    Real.rpow_le_rpow_of_exponent_ge hr0 hr1 (by norm_num)
+  have hr3 : r ^ (-3 : ℝ) = 1 / r ^ 3 := by
+    rw [Real.rpow_neg hr0.le, show (3 : ℝ) = ((3 : ℕ) : ℝ) by norm_num, Real.rpow_natCast,
+      one_div]
+  have hz2 : ‖z‖ ≤ 2 := by linarith
+  have hHz := hp2 z hz hz2
+  have hz52 : ‖z‖ ^ (5 / 2 : ℝ) ≤ 2 * (r ^ 2 * √r) := by
+    have h1 : ‖z‖ ^ (5 / 2 : ℝ) ≤ (33 / 32 * r) ^ (5 / 2 : ℝ) :=
+      Real.rpow_le_rpow (norm_nonneg _) (by linarith) (by norm_num)
+    have h2 : (33 / 32 : ℝ) ^ (5 / 2 : ℝ) ≤ 2 := by
+      calc (33 / 32 : ℝ) ^ (5 / 2 : ℝ) ≤ (33 / 32 : ℝ) ^ (3 : ℝ) :=
+            Real.rpow_le_rpow_of_exponent_le (by norm_num) (by norm_num)
+        _ ≤ 2 := by norm_num
+    rw [Real.mul_rpow (by norm_num) hr0.le, rpow_five_halves hr0,
+      ← Real.sqrt_eq_rpow] at h1
+    calc ‖z‖ ^ (5 / 2 : ℝ) ≤ (33 / 32 : ℝ) ^ (5 / 2 : ℝ) * (r ^ 2 * √r) := h1
+      _ ≤ 2 * (r ^ 2 * √r) := mul_le_mul_of_nonneg_right h2 (by positivity)
+  have hsqr : √r * √r = r := Real.mul_self_sqrt hr0.le
+  have htr : √t ≤ √r := Real.sqrt_le_sqrt (by linarith)
+  have hT1 : holderWeight 0 x * |H x - H z| ≤ 2 * Pn * M * √t := by
+    have hψr := holderWeight_zero_le_of_le_one (hne hx) hr1
+    calc holderWeight 0 x * |H x - H z| ≤ holderWeight 0 x * (Pn * M * r ^ 2 * √t) := by
+          gcongr
+      _ = (holderWeight 0 x * r ^ 2) * (Pn * M * √t) := by ring
+      _ ≤ 2 * (Pn * M * √t) := by gcongr
+      _ = 2 * Pn * M * √t := by ring
+  have hT2 : |holderWeight 0 x - holderWeight 0 z| * |H z| ≤ 800 * P * M * √t := by
+    have hψ' : |holderWeight 0 x - holderWeight 0 z| ≤ 400 * t / r ^ 3 := by
+      refine hψ.trans ?_
+      rw [hr3] at h73 ⊢
+      calc 200 * t * (1 / r ^ 3 + r ^ (-(7 / 6) : ℝ))
+          ≤ 200 * t * (1 / r ^ 3 + 1 / r ^ 3) := by gcongr
+        _ = 400 * t / r ^ 3 := by ring
+    have hHz' : |H z| ≤ P * M * (2 * (r ^ 2 * √r)) :=
+      hHz.trans (mul_le_mul_of_nonneg_left hz52 hPM)
+    have htt : t ≤ √t * √r := by
+      calc t = √t * √t := (Real.mul_self_sqrt ht0).symm
+        _ ≤ √t * √r := by gcongr
+    calc |holderWeight 0 x - holderWeight 0 z| * |H z|
+        ≤ 400 * t / r ^ 3 * (P * M * (2 * (r ^ 2 * √r))) :=
+          mul_le_mul hψ' hHz' (abs_nonneg _) (by positivity)
+      _ = 800 * P * M * (t * √r / r) := by field_simp; ring
+      _ ≤ 800 * P * M * (√t * √r * √r / r) := by gcongr
+      _ = 800 * P * M * √t := by
+          rw [mul_assoc (√t) (√r) (√r), hsqr, mul_div_assoc, div_self hr0.ne', mul_one]
+  rw [hsplit]
+  calc |holderWeight 0 x * (H x - H z) + (holderWeight 0 x - holderWeight 0 z) * H z|
+      ≤ holderWeight 0 x * |H x - H z| + |holderWeight 0 x - holderWeight 0 z| * |H z| := by
+        refine (abs_add_le _ _).trans ?_
+        rw [abs_mul, abs_mul, abs_of_nonneg hψx]
+    _ ≤ 2 * Pn * M * √t + 800 * P * M * √t := add_le_add hT1 hT2
+    _ ≤ (2 * Pn + 2 * Pf + 830 * P) * M * √t := by
+        have : 0 ≤ (2 * Pf + 30 * P) * M * √t := by positivity
+        have e : (2 * Pn + 2 * Pf + 830 * P) * M * √t = 2 * Pn * M * √t +
+            800 * P * M * √t + (2 * Pf + 30 * P) * M * √t := by ring
+        linarith
+
+/-- The case of close points away from the origin in `exists_abs_correctedHessian_sub_le`. -/
+private theorem weighted_sub_le_close_far {H : ℝ^2 → ℝ} {P Pn Pf M : ℝ} (hP : 0 ≤ P)
+    (hPn : 0 ≤ Pn) (hPf : 0 ≤ Pf) (hM : 0 ≤ M) {x z : ℝ^2} (hx : 0 < x 1) (hz : 0 < z 1)
+    (hr1 : 1 ≤ ‖x‖) (hxz : ‖x‖ ≤ ‖z‖) (hcl : 32 * ‖x - z‖ ≤ ‖x‖ ^ (-(1 / 3) : ℝ))
+    (hinc : |H x - H z| ≤ Pf * M * ‖x‖ ^ (1 / 6 : ℝ) * √‖x - z‖)
+    (hp1 : ∀ y : ℝ^2, 0 < y 1 → 1 ≤ ‖y‖ → |H y| ≤ P * M) :
+    |holderWeight 0 x * H x - holderWeight 0 z * H z| ≤
+      (2 * Pn + 2 * Pf + 830 * P) * M * √‖x - z‖ := by
+  have hne {y : ℝ^2} (hy : 0 < y 1) : y ≠ 0 := fun h0 ↦ by rw [h0] at hy; simp at hy
+  have hPM : 0 ≤ P * M := mul_nonneg hP hM
+  set r := ‖x‖ with hr
+  set t := ‖x - z‖
+  have hr0 : 0 < r := norm_pos_iff.mpr (hne hx)
+  have ht0 : 0 ≤ t := norm_nonneg _
+  have hψx := holderWeight_zero_nonneg x
+  have hsplit : holderWeight 0 x * H x - holderWeight 0 z * H z =
+      holderWeight 0 x * (H x - H z) + (holderWeight 0 x - holderWeight 0 z) * H z := by ring
+  have hz1 : 1 ≤ ‖z‖ := hr1.trans hxz
+  have hr13 : r ^ (-(1 / 3) : ℝ) ≤ 1 := Real.rpow_le_one_of_one_le_of_nonpos hr1 (by norm_num)
+  have ht1 : t ≤ 1 := by linarith
+  have hψ := abs_holderWeight_zero_sub_le (hne hx) (by linarith)
+  have hr3 : r ^ (-3 : ℝ) ≤ 1 := Real.rpow_le_one_of_one_le_of_nonpos hr1 (by norm_num)
+  have hr76 : r ^ (-(7 / 6) : ℝ) ≤ 1 :=
+    Real.rpow_le_one_of_one_le_of_nonpos hr1 (by norm_num)
+  have hHz := hp1 z hz hz1
+  have htt : t ≤ √t := by
+    rw [Real.sqrt_eq_rpow]; exact le_rpow_half ht0 ht1
+  have hT1 : holderWeight 0 x * |H x - H z| ≤ 2 * Pf * M * √t := by
+    have hψr := holderWeight_zero_le_of_one_le (hne hx) hr1
+    calc holderWeight 0 x * |H x - H z|
+        ≤ holderWeight 0 x * (Pf * M * r ^ (1 / 6 : ℝ) * √t) := by gcongr
+      _ = (holderWeight 0 x * r ^ (1 / 6 : ℝ)) * (Pf * M * √t) := by ring
+      _ ≤ 2 * (Pf * M * √t) := by gcongr
+      _ = 2 * Pf * M * √t := by ring
+  have hT2 : |holderWeight 0 x - holderWeight 0 z| * |H z| ≤ 400 * P * M * √t := by
+    have hψ' : |holderWeight 0 x - holderWeight 0 z| ≤ 400 * t := by
+      refine hψ.trans ?_
+      calc 200 * t * (r ^ (-3 : ℝ) + r ^ (-(7 / 6) : ℝ)) ≤ 200 * t * (1 + 1) := by gcongr
+        _ = 400 * t := by ring
+    calc |holderWeight 0 x - holderWeight 0 z| * |H z| ≤ 400 * t * (P * M) :=
+          mul_le_mul hψ' hHz (abs_nonneg _) (by positivity)
+      _ ≤ 400 * √t * (P * M) := by gcongr
+      _ = 400 * P * M * √t := by ring
+  rw [hsplit]
+  calc |holderWeight 0 x * (H x - H z) + (holderWeight 0 x - holderWeight 0 z) * H z|
+      ≤ holderWeight 0 x * |H x - H z| + |holderWeight 0 x - holderWeight 0 z| * |H z| := by
+        refine (abs_add_le _ _).trans ?_
+        rw [abs_mul, abs_mul, abs_of_nonneg hψx]
+    _ ≤ 2 * Pf * M * √t + 400 * P * M * √t := add_le_add hT1 hT2
+    _ ≤ (2 * Pn + 2 * Pf + 830 * P) * M * √t := by
+        have : 0 ≤ (2 * Pn + 430 * P) * M * √t := by positivity
+        have e : (2 * Pn + 2 * Pf + 830 * P) * M * √t = 2 * Pf * M * √t +
+            400 * P * M * √t + (2 * Pn + 430 * P) * M * √t := by ring
+        linarith
+
 /-- **Part I, Lemma 6.12 (pointwise and two-point form).** For a `C¹` cutoff `χ₀` equal to `1`
 on `B(0, ρ₀)` and vanishing outside `B(0, ρ₁)` there is a constant `C` such that for every `X₁`
 source `Ω` with `‖Ω‖_{X₁} ≤ M` the weighted corrected Hessian
@@ -575,66 +710,9 @@ theorem exists_abs_correctedHessian_sub_le (hχ : ContDiff ℝ 1 χ₀) (hρ₀ 
     rcases le_total r 1 with hr1 | hr1
     · rcases le_total (32 * t) r with hcl | hcl
       · -- close, near the origin
-        have hinc := hnear h k l x z hx hz hr1 hcl
-        rw [← Real.sqrt_eq_rpow] at hinc
-        have hψ := abs_holderWeight_zero_sub_le (hne hx) (by linarith)
-        have h73 : r ^ (-(7 / 6) : ℝ) ≤ r ^ (-3 : ℝ) :=
-          Real.rpow_le_rpow_of_exponent_ge hr0 hr1 (by norm_num)
-        have hr3 : r ^ (-3 : ℝ) = 1 / r ^ 3 := by
-          rw [Real.rpow_neg hr0.le, show (3 : ℝ) = ((3 : ℕ) : ℝ) by norm_num, Real.rpow_natCast,
-            one_div]
-        have hz2 : ‖z‖ ≤ 2 := by linarith
-        have hHz := hp2 z hz hz2
-        have hz52 : ‖z‖ ^ (5 / 2 : ℝ) ≤ 2 * (r ^ 2 * √r) := by
-          have h1 : ‖z‖ ^ (5 / 2 : ℝ) ≤ (33 / 32 * r) ^ (5 / 2 : ℝ) :=
-            Real.rpow_le_rpow (norm_nonneg _) (by linarith) (by norm_num)
-          have h2 : (33 / 32 : ℝ) ^ (5 / 2 : ℝ) ≤ 2 := by
-            calc (33 / 32 : ℝ) ^ (5 / 2 : ℝ) ≤ (33 / 32 : ℝ) ^ (3 : ℝ) :=
-                  Real.rpow_le_rpow_of_exponent_le (by norm_num) (by norm_num)
-              _ ≤ 2 := by norm_num
-          rw [Real.mul_rpow (by norm_num) hr0.le, rpow_five_halves hr0,
-            ← Real.sqrt_eq_rpow] at h1
-          calc ‖z‖ ^ (5 / 2 : ℝ) ≤ (33 / 32 : ℝ) ^ (5 / 2 : ℝ) * (r ^ 2 * √r) := h1
-            _ ≤ 2 * (r ^ 2 * √r) := mul_le_mul_of_nonneg_right h2 (by positivity)
-        have hsqr : √r * √r = r := Real.mul_self_sqrt hr0.le
-        have htr : √t ≤ √r := Real.sqrt_le_sqrt (by linarith)
-        have hT1 : holderWeight 0 x * |H x - H z| ≤ 2 * Pn * M * √t := by
-          have hψr := holderWeight_zero_le_of_le_one (hne hx) hr1
-          calc holderWeight 0 x * |H x - H z| ≤ holderWeight 0 x * (Pn * M * r ^ 2 * √t) := by
-                gcongr
-            _ = (holderWeight 0 x * r ^ 2) * (Pn * M * √t) := by ring
-            _ ≤ 2 * (Pn * M * √t) := by gcongr
-            _ = 2 * Pn * M * √t := by ring
-        have hT2 : |holderWeight 0 x - holderWeight 0 z| * |H z| ≤ 800 * P * M * √t := by
-          have hψ' : |holderWeight 0 x - holderWeight 0 z| ≤ 400 * t / r ^ 3 := by
-            refine hψ.trans ?_
-            rw [hr3] at h73 ⊢
-            calc 200 * t * (1 / r ^ 3 + r ^ (-(7 / 6) : ℝ))
-                ≤ 200 * t * (1 / r ^ 3 + 1 / r ^ 3) := by gcongr
-              _ = 400 * t / r ^ 3 := by ring
-          have hHz' : |H z| ≤ P * M * (2 * (r ^ 2 * √r)) :=
-            hHz.trans (mul_le_mul_of_nonneg_left hz52 hPM)
-          have htt : t ≤ √t * √r := by
-            calc t = √t * √t := (Real.mul_self_sqrt ht0).symm
-              _ ≤ √t * √r := by gcongr
-          calc |holderWeight 0 x - holderWeight 0 z| * |H z|
-              ≤ 400 * t / r ^ 3 * (P * M * (2 * (r ^ 2 * √r))) :=
-                mul_le_mul hψ' hHz' (abs_nonneg _) (by positivity)
-            _ = 800 * P * M * (t * √r / r) := by field_simp; ring
-            _ ≤ 800 * P * M * (√t * √r * √r / r) := by gcongr
-            _ = 800 * P * M * √t := by
-                rw [mul_assoc (√t) (√r) (√r), hsqr, mul_div_assoc, div_self hr0.ne', mul_one]
-        rw [hsplit]
-        calc |holderWeight 0 x * (H x - H z) + (holderWeight 0 x - holderWeight 0 z) * H z|
-            ≤ holderWeight 0 x * |H x - H z| + |holderWeight 0 x - holderWeight 0 z| * |H z| := by
-              refine (abs_add_le _ _).trans ?_
-              rw [abs_mul, abs_mul, abs_of_nonneg hψx]
-          _ ≤ 2 * Pn * M * √t + 800 * P * M * √t := add_le_add hT1 hT2
-          _ ≤ (2 * Pn + 2 * Pf + 830 * P) * M * √t := by
-              have : 0 ≤ (2 * Pf + 30 * P) * M * √t := by positivity
-              have e : (2 * Pn + 2 * Pf + 830 * P) * M * √t = 2 * Pn * M * √t +
-                  800 * P * M * √t + (2 * Pf + 30 * P) * M * √t := by ring
-              linarith
+        refine weighted_sub_le_close_near hP hPn hPf hM hx hz hr1 hcl ?_ hp2
+        rw [Real.sqrt_eq_rpow]
+        exact hnear h k l x z hx hz hr1 hcl
       · -- far apart, near the origin
         have hx' : holderWeight 0 x * |H x| ≤ 12 * (P * M) * √t := by
           calc holderWeight 0 x * |H x| ≤ 2 * (P * M) * √r := w1 x hx hr1
@@ -670,44 +748,9 @@ theorem exists_abs_correctedHessian_sub_le (hχ : ContDiff ℝ 1 χ₀) (hρ₀ 
         rw [Real.rpow_neg hr0.le, h13, inv_eq_one_div]
       rcases le_total (32 * t) (r ^ (-(1 / 3) : ℝ)) with hcl | hcl
       · -- close, away from the origin
-        have hinc := hfar h k l x z hx hz hr1 hcl
-        rw [← Real.sqrt_eq_rpow] at hinc
-        have hr13 : r ^ (-(1 / 3) : ℝ) ≤ 1 := Real.rpow_le_one_of_one_le_of_nonpos hr1 (by norm_num)
-        have ht1 : t ≤ 1 := by linarith
-        have hψ := abs_holderWeight_zero_sub_le (hne hx) (by linarith)
-        have hr3 : r ^ (-3 : ℝ) ≤ 1 := Real.rpow_le_one_of_one_le_of_nonpos hr1 (by norm_num)
-        have hr76 : r ^ (-(7 / 6) : ℝ) ≤ 1 :=
-          Real.rpow_le_one_of_one_le_of_nonpos hr1 (by norm_num)
-        have hHz := hp1 z hz hz1
-        have htt : t ≤ √t := by
-          rw [Real.sqrt_eq_rpow]; exact le_rpow_half ht0 ht1
-        have hT1 : holderWeight 0 x * |H x - H z| ≤ 2 * Pf * M * √t := by
-          have hψr := holderWeight_zero_le_of_one_le (hne hx) hr1
-          calc holderWeight 0 x * |H x - H z|
-              ≤ holderWeight 0 x * (Pf * M * r ^ (1 / 6 : ℝ) * √t) := by gcongr
-            _ = (holderWeight 0 x * r ^ (1 / 6 : ℝ)) * (Pf * M * √t) := by ring
-            _ ≤ 2 * (Pf * M * √t) := by gcongr
-            _ = 2 * Pf * M * √t := by ring
-        have hT2 : |holderWeight 0 x - holderWeight 0 z| * |H z| ≤ 400 * P * M * √t := by
-          have hψ' : |holderWeight 0 x - holderWeight 0 z| ≤ 400 * t := by
-            refine hψ.trans ?_
-            calc 200 * t * (r ^ (-3 : ℝ) + r ^ (-(7 / 6) : ℝ)) ≤ 200 * t * (1 + 1) := by gcongr
-              _ = 400 * t := by ring
-          calc |holderWeight 0 x - holderWeight 0 z| * |H z| ≤ 400 * t * (P * M) :=
-                mul_le_mul hψ' hHz (abs_nonneg _) (by positivity)
-            _ ≤ 400 * √t * (P * M) := by gcongr
-            _ = 400 * P * M * √t := by ring
-        rw [hsplit]
-        calc |holderWeight 0 x * (H x - H z) + (holderWeight 0 x - holderWeight 0 z) * H z|
-            ≤ holderWeight 0 x * |H x - H z| + |holderWeight 0 x - holderWeight 0 z| * |H z| := by
-              refine (abs_add_le _ _).trans ?_
-              rw [abs_mul, abs_mul, abs_of_nonneg hψx]
-          _ ≤ 2 * Pf * M * √t + 400 * P * M * √t := add_le_add hT1 hT2
-          _ ≤ (2 * Pn + 2 * Pf + 830 * P) * M * √t := by
-              have : 0 ≤ (2 * Pn + 430 * P) * M * √t := by positivity
-              have e : (2 * Pn + 2 * Pf + 830 * P) * M * √t = 2 * Pf * M * √t +
-                  400 * P * M * √t + (2 * Pn + 430 * P) * M * √t := by ring
-              linarith
+        refine weighted_sub_le_close_far hP hPn hPf hM hx hz hr1 hxz hcl ?_ hp1
+        rw [Real.sqrt_eq_rpow]
+        exact hfar h k l x z hx hz hr1 hcl
       · -- far apart, away from the origin
         have hone : 1 ≤ r ^ (1 / 6 : ℝ) * √(32 * t) := by
           rw [hneg] at hcl

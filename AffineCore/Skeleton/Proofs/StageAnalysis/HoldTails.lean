@@ -499,6 +499,87 @@ private theorem b_algebra {A zhi kB kφ c εs s s' L σp Γ K : ℝ}
         add_le_add (mul_le_mul_of_nonneg_right hK1 hsL) (mul_le_mul_of_nonneg_right hK2 hs)
     _ = K * (s' / L + s) := by ring
 
+/-- The first covector component of a layer is `‖ζ‖ sin φ` when a family readout agrees with `S`
+in `ζ` and `φ` and the second component is positive. -/
+private theorem polar_of_family {W : StageWindows} {P : DesignParams} {N1 : ℝ} {k : ℕ → ℕ}
+    {S : SkeletonReadout} {m i : ℕ} {lam t : ℝ}
+    (hz : (Protocol.familyReadout W P N1 k m lam).zeta i t = S.zeta i t)
+    (hφ : (Protocol.familyReadout W P N1 k m lam).phi i t = S.phi i t) (h2 : 0 < (S.zeta i t) 1) :
+    (S.zeta i t) 0 = ‖S.zeta i t‖ * Real.sin (S.phi i t) := by
+  have h2' : 0 < ((Protocol.familyReadout W P N1 k m lam).zeta i t) 1 := by rw [hz]; exact h2
+  have hchart := Skeleton.StageAux.ReadoutAlong.familyReadout_zeta_chart W P N1 k m lam i t h2'
+  rw [hz, hφ] at hchart
+  have := congrArg (fun v : R2 ↦ v 0) hchart
+  simp only [PiLp.smul_apply, smul_eq_mul, (Mat2.unitAt_coord _).1] at this
+  exact this
+
+/-- A function continuous on `[a, b]` is interval integrable on every `[c, d] ⊆ [a, b]`. -/
+private theorem intervalIntegrable_of_Icc {f : ℝ → ℝ} {a b c d : ℝ}
+    (hf : ContinuousOn f (Icc a b)) (hac : a ≤ c) (hcd : c ≤ d) (hdb : d ≤ b) :
+    IntervalIntegrable f volume c d :=
+  ((hf.mono (Icc_subset_Icc hac hdb)).mono (by rw [uIcc_of_le hcd])).intervalIntegrable
+
+/-- `(1 + k ε) sin s / z ≤ (1 + k / 2) / z * s` for `0 ≤ k`, `0 ≤ ε ≤ 1 / 2`, `0 ≤ s`, `0 < z`. -/
+private theorem sin_arith {k ε s z : ℝ} (hk : 0 ≤ k) (hε0 : 0 ≤ ε) (hε : ε ≤ 1 / 2) (hs : 0 ≤ s)
+    (hz : 0 < z) : (1 + k * ε) * Real.sin s / z ≤ (1 + k / 2) / z * s := by
+  rw [div_mul_eq_mul_div, div_le_div_iff_of_pos_right hz]
+  have h1 : Real.sin s ≤ s := Real.sin_le hs
+  have h3 : k * ε ≤ k * (1 / 2) := mul_le_mul_of_nonneg_left hε hk
+  calc (1 + k * ε) * Real.sin s
+      ≤ (1 + k * ε) * s := mul_le_mul_of_nonneg_left h1 (by positivity)
+    _ ≤ (1 + k / 2) * s := mul_le_mul_of_nonneg_right (by linarith) hs
+
+/-- A stage length bound `x ≤ (1 + k ε)(1 + 2 / L + L⁻²)` gives `x ≤ 4 + 2 k` for `0 ≤ k`,
+`ε ≤ 1 / 2` and `2 ≤ L`. -/
+private theorem len_arith {x k ε L : ℝ} (hk : 0 ≤ k) (hε : ε ≤ 1 / 2) (hL2 : 2 ≤ L)
+    (h : x ≤ (1 + k * ε) * (1 + 2 / L + (L ^ 2)⁻¹)) : x ≤ 4 + 2 * k := by
+  have hLpos : 0 < L := by linarith
+  have hL1 : 2 / L ≤ 1 := by rw [div_le_one hLpos]; exact hL2
+  have hL1' : (L ^ 2)⁻¹ ≤ 1 := by
+    rw [inv_eq_one_div, div_le_one (by positivity)]
+    have := mul_le_mul hL2 hL2 (by norm_num) hLpos.le
+    linarith only [this]
+  have h4 : 1 + 2 / L + (L ^ 2)⁻¹ ≤ 4 := by linarith only [hL1, hL1']
+  have h5 : 1 + k * ε ≤ 1 + k / 2 := by
+    have := mul_le_mul_of_nonneg_left hε hk
+    linarith only [this]
+  calc x ≤ (1 + k * ε) * (1 + 2 / L + (L ^ 2)⁻¹) := h
+    _ ≤ (1 + k / 2) * 4 := mul_le_mul h5 h4 (by positivity) (by positivity)
+    _ = 4 + 2 * k := by ring
+
+/-- The tail domination `2 (X + Y + T (A + B)) ≤ K` with nonnegative parts gives `T A ≤ K`,
+`T B ≤ K` and `2 (X + Y) ≤ K`. -/
+private theorem tail_consts {X Y T A B K : ℝ} (hX : 0 ≤ X) (hY : 0 ≤ Y) (hT : 0 ≤ T) (hA : 0 ≤ A)
+    (hB : 0 ≤ B) (hdom : 2 * (X + Y + T * (A + B)) ≤ K) :
+    T * A ≤ K ∧ T * B ≤ K ∧ 2 * (X + Y) ≤ K := by
+  have hTA := mul_nonneg hT hA
+  have hTB := mul_nonneg hT hB
+  have e : T * (A + B) = T * A + T * B := by ring
+  refine ⟨?_, ?_, ?_⟩ <;> linarith only [hdom, hTA, hTB, hX, hY, e]
+
+/-- At a stage `n + 1 ≥ 2` with tilt in `(0, εs]` and `εs ≤ 1 / 2`, `L σ_{n-1} ≤ 2 Γ_{n+1}`. -/
+private theorem gam_lower {P : DesignParams} {N1 εs : ℝ} {k : ℕ → ℕ} {S : SkeletonReadout}
+    {n : ℕ} (hn : 1 ≤ n) (hσn : 0 < S.sigma n) (hs_pos : 0 < S.sTilt P N1 k (n + 1))
+    (hs_le : S.sTilt P N1 k (n + 1) ≤ εs) (hεhalf : εs ≤ 1 / 2) :
+    logGain P N1 k (n + 1) * S.sigma (n - 1) ≤ 2 * S.Gam P N1 k (n + 1) := by
+  have hn1 : n + 1 - 1 = n := by omega
+  have hΓdef : S.Gam P N1 k (n + 1) = S.sigma (n + 1 - 1) * Real.sin (S.sTilt P N1 k (n + 1)) :=
+    rfl
+  have hsdef : S.sTilt P N1 k (n + 1) =
+      logGain P N1 k (n + 1) * S.sigma (n + 1 - 2) / S.sigma (n + 1 - 1) := by
+    change (if n + 1 ≤ 1 then P.sStar else
+      logGain P N1 k (n + 1) * S.sigma (n + 1 - 2) / S.sigma (n + 1 - 1)) = _
+    rw [ite_eq_right (by omega)]
+  have hn2 : n + 1 - 2 = n - 1 := by omega
+  rw [hn1] at hΓdef hsdef
+  rw [hn2] at hsdef
+  rw [hΓdef]
+  have hss : S.sTilt P N1 k (n + 1) * S.sigma n = logGain P N1 k (n + 1) * S.sigma (n - 1) := by
+    rw [hsdef]; field_simp
+  have hhalf := ODE.half_le_sin hs_pos.le ((hs_le.trans hεhalf).trans (by norm_num))
+  have := mul_le_mul_of_nonneg_left hhalf hσn.le
+  linarith only [this, hss]
+
 set_option linter.unreachableTactic false in
 set_option linter.unusedTactic false in
 
@@ -598,16 +679,8 @@ private theorem core {W : StageWindows} {L : StageLetters} {P : DesignParams}
   have hpolar : ∀ i, 1 ≤ i → i ≤ n + 1 → ∀ t ∈ S.Wwin (n + 1),
       (S.zeta i t) 0 = ‖S.zeta i t‖ * Real.sin (S.phi i t) := by
     intro i hi hin t ht
-    obtain ⟨-, hj⟩ := hfal t ht
-    obtain ⟨-, -, hz, hφ, -⟩ := hj i hi hin
-    have h2 : 0 < ((Protocol.familyReadout W P N1 k (n + 1) (S.lam (n + 1))).zeta i t) 1 := by
-      rw [hz]; exact hz2lo.trans_le (hcw.le.trans (hchart i hi hin t ht))
-    have hchart := Skeleton.StageAux.ReadoutAlong.familyReadout_zeta_chart W P N1 k (n + 1)
-      (S.lam (n + 1)) i t h2
-    rw [hz, hφ] at hchart
-    have := congrArg (fun v : R2 ↦ v 0) hchart
-    simp only [PiLp.smul_apply, smul_eq_mul, (Mat2.unitAt_coord _).1] at this
-    exact this
+    obtain ⟨-, -, hz, hφ, -⟩ := (hfal t ht).2 i hi hin
+    exact polar_of_family hz hφ (hz2lo.trans_le (hcw.le.trans (hchart i hi hin t ht)))
   obtain ⟨hreg, hψ⟩ := regular hP hn hND hN1 hΓ hLpos hlam hfal hlen
   have htIB : S.tIn (n + 1) ≤ S.tB (n + 1) := by linarith
   have hcont : ∀ j, 1 ≤ j → j ≤ n →
@@ -620,9 +693,7 @@ private theorem core {W : StageWindows} {L : StageLetters} {P : DesignParams}
       (fun t ht ↦ norm_pos_iff.1 (hlen j hj (by omega) t ht)) (hσ (j - 1) (by omega)).ne'
   refine assemble hm hH (hσ (n + 1 - 2) (by omega)) fun j hj hjm ↦ ?_
   have hjn : j ≤ n := by omega
-  have hint : IntervalIntegrable (fun t ↦ |S.ahat P N1 k j t| + |S.bhat j t|) volume
-      (S.tIn (n + 1)) (S.tB (n + 1)) :=
-    ((hcont j hj hjn).mono (by rw [uIcc_of_le htIB])).intervalIntegrable
+  have hint := intervalIntegrable_of_Icc (hcont j hj hjn) le_rfl htIB le_rfl
   have hpt : ∀ t ∈ S.Wwin (n + 1), ∀ Φ : ℝ, |S.phi j t| ≤ Φ →
       0 ≤ |S.ahat P N1 k j t| + |S.bhat j t| ∧
         |S.ahat P N1 k j t| + |S.bhat j t| ≤
@@ -633,16 +704,7 @@ private theorem core {W : StageWindows} {L : StageLetters} {P : DesignParams}
     obtain ⟨hG0, hG1⟩ := hsharp j hj (by omega) t ht
     exact pointwise (hσ (j - 1) (by omega)) hzlo (hzwlo.trans hz1)
       (hz2.trans hzwhi) hG0 hG1 (hpolar j hj (by omega) t ht) hΦ
-  have hsin : (1 + L.kCalGsharp * εs) * Real.sin (S.sTilt P N1 k j) / W.zetaLo ≤
-      (1 + L.kCalGsharp / 2) / W.zetaLo * S.sTilt P N1 k j := by
-    rw [div_mul_eq_mul_div, div_le_div_iff_of_pos_right hzlo]
-    have h1 : Real.sin (S.sTilt P N1 k j) ≤ S.sTilt P N1 k j :=
-      Real.sin_le (hs_nonneg j hj (by omega))
-    have h3 : L.kCalGsharp * εs ≤ L.kCalGsharp * (1 / 2) := mul_le_mul_of_nonneg_left hεhalf hkCG
-    calc (1 + L.kCalGsharp * εs) * Real.sin (S.sTilt P N1 k j)
-        ≤ (1 + L.kCalGsharp * εs) * S.sTilt P N1 k j := mul_le_mul_of_nonneg_left h1 (by positivity)
-      _ ≤ (1 + L.kCalGsharp / 2) * S.sTilt P N1 k j :=
-          mul_le_mul_of_nonneg_right (by linarith) (hs_nonneg j hj (by omega))
+  have hsin := sin_arith hkCG hεs.le hεhalf (hs_nonneg j hj (by omega)) hzlo
   have hAnn : 0 ≤ (1 + L.kCalGsharp / 2) / W.zetaLo := by positivity
   have hBnn : 0 ≤ 3 * W.zetaHi * W.Cvth := by positivity
   have hXnn : 0 ≤ 5 * (1 + L.kCalGsharp / 2) / W.zetaLo := by positivity
@@ -650,6 +712,7 @@ private theorem core {W : StageWindows} {L : StageLetters} {P : DesignParams}
       (L.kBlendPrev / 2 + 3 * (P.cLam * P.H2 + 1) * (1 + L.kPhiSteer / 2)) := by
     positivity
   have hTnn : 0 ≤ 4 + 2 * L.kStageLen := by positivity
+  obtain ⟨hKA, hKB, hdomX⟩ := tail_consts hXnn hYnn hTnn hAnn hBnn hdom
   refine ⟨hint, fun hjm' ↦ ?_, fun hj2 ↦ ?_⟩
   · have hjn' : n = j := by omega
     subst hjn'
@@ -657,12 +720,8 @@ private theorem core {W : StageWindows} {L : StageLetters} {P : DesignParams}
       Icc_subset_Icc htA.le htB'.le
     have hsub2 : Icc (S.tOne (n + 1)) (S.tB (n + 1)) ⊆ Icc (S.tIn (n + 1)) (S.tB (n + 1)) :=
       Icc_subset_Icc (htA.le.trans htO.le) le_rfl
-    have hi1 : IntervalIntegrable (fun t ↦ |S.ahat P N1 k n t| + |S.bhat n t|) volume
-        (S.tA (n + 1)) (S.tOne (n + 1)) :=
-      (((hcont n hj le_rfl).mono hsub1).mono (by rw [uIcc_of_le htO.le])).intervalIntegrable
-    have hi2 : IntervalIntegrable (fun t ↦ |S.ahat P N1 k n t| + |S.bhat n t|) volume
-        (S.tOne (n + 1)) (S.tB (n + 1)) :=
-      (((hcont n hj le_rfl).mono hsub2).mono (by rw [uIcc_of_le htB'.le])).intervalIntegrable
+    have hi1 := intervalIntegrable_of_Icc (hcont n hj le_rfl) htA.le htO.le htB'.le
+    have hi2 := intervalIntegrable_of_Icc (hcont n hj le_rfl) (htA.le.trans htO.le) htB'.le le_rfl
     obtain ⟨-, hblend, hsteer⟩ := hcl (S.lam (n + 1)) hlam
     have hn1 : n + 1 - 1 = n := by omega
     have hφ1 : ∀ t ∈ Icc (S.tA (n + 1)) (S.tOne (n + 1)),
@@ -699,72 +758,18 @@ private theorem core {W : StageWindows} {L : StageLetters} {P : DesignParams}
     obtain ⟨hw1, hw2⟩ := windows W P N1 k hn
     rw [hw1, hw2] at hsplit
     refine ⟨hi1.trans hi2, hsplit.trans ?_⟩
-    have hΓdef : S.Gam P N1 k (n + 1) = S.sigma (n + 1 - 1) * Real.sin (S.sTilt P N1 k (n + 1)) :=
-      rfl
-    have hsdef : S.sTilt P N1 k (n + 1) =
-        logGain P N1 k (n + 1) * S.sigma (n + 1 - 2) / S.sigma (n + 1 - 1) := by
-      change (if n + 1 ≤ 1 then P.sStar else
-        logGain P N1 k (n + 1) * S.sigma (n + 1 - 2) / S.sigma (n + 1 - 1)) = _
-      rw [ite_eq_right (by omega)]
-    have hn2 : n + 1 - 2 = n - 1 := by omega
-    rw [hn1] at hΓdef hsdef
-    rw [hn2] at hsdef
-    have hσn := hσ n (by omega)
     have hσp := hσ (n - 1) (by omega)
-    have hΓlo : logGain P N1 k (n + 1) * S.sigma (n - 1) ≤ 2 * S.Gam P N1 k (n + 1) := by
-      rw [hΓdef]
-      have hss : S.sTilt P N1 k (n + 1) * S.sigma n = logGain P N1 k (n + 1) * S.sigma (n - 1) := by
-        rw [hsdef]; field_simp
-      have hhalf := ODE.half_le_sin hs_pos.le ((hs_le.trans hεhalf).trans (by norm_num))
-      have := mul_le_mul_of_nonneg_left hhalf hσn.le
-      linarith only [this, hss]
+    have hΓlo := gam_lower hj (hσ n (by omega)) hs_pos hs_le hεhalf
     have hdomb : 2 * (5 * ((1 + L.kCalGsharp / 2) / W.zetaLo) +
         W.zetaHi * (L.kBlendPrev / 2 + 3 * (P.cLam * P.H2 + 1) * (1 + L.kPhiSteer / 2))) ≤
-        L.kTail := by
-      have h1 : 5 * ((1 + L.kCalGsharp / 2) / W.zetaLo) =
-          5 * (1 + L.kCalGsharp / 2) / W.zetaLo := by ring
-      have h2 := mul_nonneg hTnn (add_nonneg hAnn hBnn)
-      rw [h1]
-      linarith only [hdom, h2]
+        L.kTail := Eq.trans_le (by ring) hdomX
     exact b_algebra hAnn hzhi hkBP hkPS hcH hεhalf
       (hs_nonneg (n + 1) (by omega) le_rfl) (hs_nonneg n hj (by omega)) hL2 hσp hΓ hΓlo hdomb
   · have hφ : ∀ t ∈ S.Wwin (n + 1), |S.phi j t| ≤ 3 * W.Cvth * S.sTilt P N1 k (j + 1) :=
       fun t ht ↦ ((hii.1 j hj (by omega)).1 t ht).2
     have hσ2 := hσ (n + 1 - 2) (by omega)
-    have hlen' : (S.tB (n + 1) - S.tIn (n + 1)) * S.sigma (n + 1 - 2) ≤ 4 + 2 * L.kStageLen := by
-      have hLdef : SkeletonReadout.L P N1 k (n + 1) = logGain P N1 k (n + 1) := rfl
-      have h := (le_div_iff₀ hσ2).1 hstage.1
-      rw [hLdef] at h
-      have hL1 : 2 / logGain P N1 k (n + 1) ≤ 1 := by
-        rw [div_le_one hLpos]; exact hL2
-      have hL1' : (logGain P N1 k (n + 1) ^ 2)⁻¹ ≤ 1 := by
-        rw [inv_eq_one_div, div_le_one (by positivity)]
-        have := mul_le_mul hL2 hL2 (by norm_num) hLpos.le
-        linarith only [this]
-      have h4 : 1 + 2 / logGain P N1 k (n + 1) + (logGain P N1 k (n + 1) ^ 2)⁻¹ ≤ 4 := by
-        linarith only [hL1, hL1']
-      have h5 : 1 + L.kStageLen * εs ≤ 1 + L.kStageLen / 2 := by
-        have := mul_le_mul_of_nonneg_left hεhalf hkSL
-        linarith only [this]
-      calc (S.tB (n + 1) - S.tIn (n + 1)) * S.sigma (n + 1 - 2)
-          ≤ (1 + L.kStageLen * εs) *
-              (1 + 2 / logGain P N1 k (n + 1) + (logGain P N1 k (n + 1) ^ 2)⁻¹) := h
-        _ ≤ (1 + L.kStageLen / 2) * 4 := mul_le_mul h5 h4 (by positivity) (by positivity)
-        _ = 4 + 2 * L.kStageLen := by ring
-    have hTA := mul_nonneg hTnn hAnn
-    have hTB := mul_nonneg hTnn hBnn
-    have hdom' : 2 * (5 * (1 + L.kCalGsharp / 2) / W.zetaLo +
-        W.zetaHi * (L.kBlendPrev / 2 + 3 * (P.cLam * P.H2 + 1) * (1 + L.kPhiSteer / 2)) +
-        ((4 + 2 * L.kStageLen) * ((1 + L.kCalGsharp / 2) / W.zetaLo) +
-          (4 + 2 * L.kStageLen) * (3 * W.zetaHi * W.Cvth))) ≤ L.kTail := by
-      have : (4 + 2 * L.kStageLen) * ((1 + L.kCalGsharp / 2) / W.zetaLo + 3 * W.zetaHi * W.Cvth)
-          = (4 + 2 * L.kStageLen) * ((1 + L.kCalGsharp / 2) / W.zetaLo) +
-            (4 + 2 * L.kStageLen) * (3 * W.zetaHi * W.Cvth) := by ring
-      rw [← this]; exact hdom
-    have hKA : (4 + 2 * L.kStageLen) * ((1 + L.kCalGsharp / 2) / W.zetaLo) ≤ L.kTail := by
-      linarith only [hdom', hTA, hTB, hXnn, hYnn]
-    have hKB : (4 + 2 * L.kStageLen) * (3 * W.zetaHi * W.Cvth) ≤ L.kTail := by
-      linarith only [hdom', hTA, hTB, hXnn, hYnn]
+    have hlen' : (S.tB (n + 1) - S.tIn (n + 1)) * S.sigma (n + 1 - 2) ≤ 4 + 2 * L.kStageLen :=
+      len_arith hkSL hεhalf hL2 ((le_div_iff₀ hσ2).1 hstage.1)
     refine clause_c htIB (fun t ht ↦ ?_) hσ2.le hlen' hAnn hBnn
       (hs_nonneg j hj (by omega)) (hs_nonneg (j + 1) (by omega) (by omega))
       (hσ (j - 1) (by omega)).le hKA hKB

@@ -98,7 +98,7 @@ open Breakdown.CellCert.CellEnergy (angularComb frameTurn)
 
 theorem phase_eq (m : ℕ) (n : ℤ) (θ : ℝ) :
     Complex.exp (-((azimuth m n * θ : ℝ) : ℂ) * Complex.I) =
-      fourier (-(n * (m : ℤ))) (θ : AddCircle (π - -π)) := by
+      AddCircle.fourier (-(n * (m : ℤ))) (θ : AddCircle (π - -π)) := by
   rw [fourier_coe_apply]
   congr 1
   unfold azimuth
@@ -115,7 +115,7 @@ theorem coeff_sq_sum_real {m : ℕ} (hm : 1 ≤ m) (S : Finset ℤ) (h : ℝ →
   have hab : -π < π := by linarith [Real.pi_pos]
   have hsum := hasSum_sq_fourierCoeffOn hab hL2
   have hc : ∀ n : ℤ, (1 / (2 * π) : ℂ) * ∫ θ in Ioo (-π) π,
-      Complex.exp (-((azimuth m n * θ : ℝ) : ℂ) * Complex.I) * h θ = fourierCoeffOn hab h (n * m) := by
+      Complex.exp (-((azimuth m n * θ : ℝ) : ℂ) * Complex.I) * h θ = AddCircle.fourierCoeffOn hab h (n * m) := by
     intro n
     rw [fourierCoeffOn_eq_integral _ _ hab, Complex.real_smul,
       intervalIntegral.integral_of_le hab.le, integral_Ioc_eq_integral_Ioo]
@@ -130,7 +130,7 @@ theorem coeff_sq_sum_real {m : ℕ} (hm : 1 ≤ m) (S : Finset ℤ) (h : ℝ →
     exact mul_right_cancel₀ hm' hxy
   calc ∑ n ∈ S, ‖(1 / (2 * π) : ℂ) * ∫ θ in Ioo (-π) π,
         Complex.exp (-((azimuth m n * θ : ℝ) : ℂ) * Complex.I) * h θ‖ ^ 2
-        = ∑ j ∈ S.image (fun n : ℤ => n * (m : ℤ)), ‖fourierCoeffOn hab h j‖ ^ 2 := by
+        = ∑ j ∈ S.image (fun n : ℤ => n * (m : ℤ)), ‖AddCircle.fourierCoeffOn hab h j‖ ^ 2 := by
           rw [Finset.sum_image hinj]
           exact Finset.sum_congr rfl fun n _ => by rw [hc]
     _ ≤ (π - -π)⁻¹ • ∫ x in (-π)..π, ‖h x‖ ^ 2 := sum_le_hasSum _ (fun _ _ => by positivity) hsum

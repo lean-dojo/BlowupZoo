@@ -34,6 +34,138 @@ namespace Layer
 open PDE
 variable {κ : ℝ} {M : ℕ} {B : Background}
 
+/-- The coefficients of `FtTh_frozen`, written out: on each harmonic `ll ≤ L` of piece `j`, the
+background gradient `G` against the local velocity minus the frozen plane wave velocity. -/
+private theorem ftTh_frozen_g_apply (R : RecipeKin κ M B) (N : ℝ) (Z : ℕ → Pres2) (j ll : ℕ)
+    (s : Fin 2) (t : ℝ) (x : R2) :
+    (Def46.FtTh_frozen R N Z j).g ll s t x =
+      (if ll ≤ max (Z j).om.L (Z j).om.L then
+        B.G t 0 *
+            ((if ll ≤ (Z j).om.L then (uMpres M R.X N (Z j).om 0).g ll s t x else 0) +
+          (if ll ≤ (Z j).om.L then -((uFrPres (R.xi N) (Z j).om 0).g ll s t x) else 0)) else 0) +
+      (if ll ≤ max (Z j).om.L (Z j).om.L then
+        B.G t 1 *
+            ((if ll ≤ (Z j).om.L then (uMpres M R.X N (Z j).om 1).g ll s t x else 0) +
+          (if ll ≤ (Z j).om.L then -((uFrPres (R.xi N) (Z j).om 1).g ll s t x) else 0)) else 0) :=
+  rfl
+
+/-- The coefficients of the frozen plane wave velocity: slot `s` of harmonic `l` is the slot `s`
+coefficient times `(l ξ)^⊥_i / |l ξ|²`. -/
+private theorem uFrPres_g_apply (ξ : ℝ → R2) (P : Analysis.Pres) (l : ℕ) (s : Fin 2) (t : ℝ)
+    (i : Fin 2) (x : R2) :
+    (uFrPres ξ P i).g l s t x = P.g l s t x * (perp ((l : ℝ) • ξ t) i / ‖(l : ℝ) • ξ t‖ ^ 2) := by
+  change (∑ q : Fin 2, requad q (P.g l q t x * perp ((l : ℝ) • ξ t) i /
+    ‖(l : ℝ) • ξ t‖ ^ 2) 0 s) = _
+  rw [Fin.sum_univ_two]
+  obtain rfl | rfl : s = 0 ∨ s = 1 := by fin_cases s <;> simp
+  · simp only [requad, Fin.isValue, ↓reduceIte, one_ne_zero]; ring
+  · simp only [requad, Fin.isValue, ↓reduceIte, one_ne_zero]; ring
+
+/-- A component of a vector field is bounded in `C^m` by the vector norm `cnormV m`. -/
+private theorem cnorm_apply_le_of_cnormV_le {m : ℕ} (v : R2 → R2) (k : Fin 2) {b : ℝ≥0∞}
+    (hv : cnormV m v ≤ b) : Analysis.cnorm m (fun x ↦ v x k) ≤ b := by
+  obtain rfl | rfl : k = 0 ∨ k = 1 := by fin_cases k <;> simp
+  · exact (le_max_left _ _).trans hv
+  · exact (le_max_right _ _).trans hv
+
+/-- The components of the parts `wS` and `vC` of the local velocity of a packet are smooth. -/
+private theorem contDiff_wS_vC_apply (X : R2 → ℝ) (M : ℕ) (γ CX ℓ' : ℝ)
+    (hP : PhaseHyp X M γ CX ℓ') (N : ℝ) (hN : 1 ≤ N) (l : ℕ) (hl : 1 ≤ l) (g : R2 → ℝ)
+    (hg : ContDiff ℝ ∞ g) (hsupp : tsupport g ⊆ Metric.ball (0 : R2) ℓ') (k : Fin 2) :
+    ContDiff ℝ ∞ (fun x ↦ wS N l X g M x k) ∧ ContDiff ℝ ∞ (fun x ↦ vC N l X g M x k) := by
+  have hV := (uMpacket_eq_vParts X M γ CX ℓ' hP N hN l hl g hg hsupp).1 k
+  have e1 : (fun x ↦ wS N l X g M x k) = fun x ↦
+      (vParS N l X g M x k + vPerpS N l X g M x k) -
+        g x * (perp ((l : ℝ) • (N • gradV X 0)) k / ‖(l : ℝ) • (N • gradV X 0)‖ ^ 2) := by
+    funext x; rw [wS_apply]; simp only [vS, PiLp.add_apply]
+  have e2 : (fun x ↦ vC N l X g M x k) = fun x ↦
+      vParC N l X g M x k + vPerpC N l X g M x k := rfl
+  rw [e1, e2]
+  exact ⟨(hV.1.add hV.2.2.1).sub (hg.mul contDiff_const), hV.2.1.add hV.2.2.2⟩
+
+/-- The local velocity of a presentation minus its frozen plane wave velocity, component `i` of
+harmonic `l`: slot `0` is `wS(g₀) - vC(g₁)` and slot `1` is `vC(g₀) + wS(g₁)`, where `g_q` is the
+slot `q` coefficient, given the sine and cosine parts of the two packets. -/
+private theorem uMpres_sub_uFrPres_apply (R : RecipeKin κ M B) (hM : 1 ≤ M) (P : Analysis.Pres)
+    (N : ℝ) (l : ℕ) (t : ℝ) (i : Fin 2) (x : R2)
+    (hVel : ∀ q k : Fin 2, ∀ x : R2,
+      (uMpacket M N (phiL l (R.X t)) (P.g l q t) k x).1 =
+          vParS N l (R.X t) (P.g l q t) M x k + vPerpS N l (R.X t) (P.g l q t) M x k ∧
+      (uMpacket M N (phiL l (R.X t)) (P.g l q t) k x).2 =
+          vParC N l (R.X t) (P.g l q t) M x k + vPerpC N l (R.X t) (P.g l q t) M x k) :
+    (uMpres M R.X N P i).g l 0 t x -
+        P.g l 0 t x * (perp ((l : ℝ) • R.xi N t) i / ‖(l : ℝ) • R.xi N t‖ ^ 2) =
+      wS N l (R.X t) (P.g l 0 t) M x i + -(vC N l (R.X t) (P.g l 1 t) M x i) ∧
+    (uMpres M R.X N P i).g l 1 t x -
+        P.g l 1 t x * (perp ((l : ℝ) • R.xi N t) i / ‖(l : ℝ) • R.xi N t‖ ^ 2) =
+      vC N l (R.X t) (P.g l 0 t) M x i + wS N l (R.X t) (P.g l 1 t) M x i := by
+  rw [xi_eq_smul_gradV R hM N t, wS_apply, wS_apply]
+  simp only [vC, vS, PiLp.add_apply]
+  change (∑ q : Fin 2, requad q (uMpacket M N (fun y ↦ (l : ℝ) * R.X t y) (P.g l q t) i x).1
+      (uMpacket M N (fun y ↦ (l : ℝ) * R.X t y) (P.g l q t) i x).2 0) - _ = _ ∧
+    (∑ q : Fin 2, requad q (uMpacket M N (fun y ↦ (l : ℝ) * R.X t y) (P.g l q t) i x).1
+      (uMpacket M N (fun y ↦ (l : ℝ) * R.X t y) (P.g l q t) i x).2 1) - _ = _
+  rw [Fin.sum_univ_two, Fin.sum_univ_two]
+  simp only [requad, Fin.isValue, ↓reduceIte, one_ne_zero]
+  rw [show (fun y ↦ (l : ℝ) * R.X t y) = phiL l (R.X t) from rfl,
+    (hVel 0 i x).1, (hVel 0 i x).2, (hVel 1 i x).1, (hVel 1 i x).2]
+  constructor <;> ring
+
+/-- The mixed factor of the frozen row: `(γ* ℓ)² + N ^ (2β) / (N l) ≤ 2 g² N ^ (-4β)` when
+`γ* ≤ g`, `1 ≤ g`, `1 ≤ l` and `1 ≤ N`. -/
+private theorem frozen_mix_le (p : LayerParams) {l : ℕ} {lam g : ℝ} (hNpos : 0 < p.N)
+    (hN1' : 1 ≤ p.N) (hl1 : 0 < l) (hγ0 : 0 ≤ p.gammaStar) (hγg : p.gammaStar ≤ g) (hg1 : 1 ≤ g)
+    (hlam : lam = p.N ^ (2 * p.β)) :
+    (p.gammaStar * p.ell) ^ 2 + lam / (p.N * l) ≤ 2 * g ^ 2 * p.N ^ (-(4 * p.β)) := by
+  have hN4g : 0 ≤ p.N ^ (-(4 * p.β)) := Real.rpow_nonneg hNpos.le _
+  have hlam0 : 0 < lam := by rw [hlam]; exact Real.rpow_pos_of_pos hNpos _
+  have hell2 : p.ell ^ 2 = p.N ^ (-(4 * p.β)) := by
+    unfold LayerParams.ell
+    rw [← Real.rpow_natCast, ← Real.rpow_mul hNpos.le]; congr 1; push_cast; ring
+  have hl1' : (1 : ℝ) ≤ l := by exact_mod_cast hl1
+  have h1 : lam / (p.N * l) ≤ lam / p.N := by
+    apply div_le_div_of_nonneg_left hlam0.le hNpos; nlinarith
+  have h2 : lam / p.N = p.N ^ (2 * p.β - 1) := by
+    rw [hlam, Real.rpow_sub hNpos, Real.rpow_one]
+  have h3 : p.N ^ (2 * p.β - 1) ≤ p.N ^ (-(4 * p.β)) :=
+    Real.rpow_le_rpow_of_exponent_le hN1' (by linarith [p.β_le])
+  have h4 : (p.gammaStar * p.ell) ^ 2 ≤ g ^ 2 * p.N ^ (-(4 * p.β)) := by
+    rw [mul_pow, hell2]
+    exact mul_le_mul_of_nonneg_right (pow_le_pow_left₀ hγ0 hγg _) hN4g
+  have h5 : p.N ^ (-(4 * p.β)) ≤ g ^ 2 * p.N ^ (-(4 * p.β)) :=
+    le_mul_of_one_le_left hN4g (one_le_pow₀ hg1)
+  linarith
+
+/-- The arithmetic that closes `cnorm_ftTh_frozen_le`. The bound `4 P² Bw` of the two terms is at
+most `C L ^ C e lp N4` with `C = max A₀ a₀`, once `P`, the phase factor `ge`, the amplitude `gl`
+and the mixed factor `mx` are bounded by powers of the gauge `g` and `g ^ k ≤ L ^ (|Cg| k)`. -/
+private theorem ftTh_frozen_arith {m ef : ℕ} {Cf P ge gl mx lam lp g L e N4 C₀ Cg A₀ a₀ Bw : ℝ}
+    (hCf : 0 ≤ Cf) (hg1 : 1 ≤ g) (hge : 0 ≤ ge) (hgl : 0 ≤ gl) (hmx : 0 ≤ mx)
+    (henv0 : 0 ≤ e) (hlp : 0 ≤ lp) (hN4 : 0 ≤ N4) (hlog1 : 1 ≤ L)
+    (hBw : Bw = Cf * ge * (gl * mx * lam ^ m)) (hlamPow : lam ^ m = lp)
+    (hA₀ : A₀ = 8 * Cf * 2 ^ ef * |C₀|) (ha₀ : a₀ = |C₀| + |Cg| * ((ef : ℝ) + 5))
+    (hP2 : P ^ 2 ≤ g ^ 2) (hF2 : ge ≤ 2 ^ ef * g ^ ef) (hG0le : gl ≤ g * |C₀| * L ^ |C₀| * e)
+    (hmix : mx ≤ 2 * g ^ 2 * N4) (hgp : g ^ (ef + 5) ≤ L ^ (|Cg| * ((ef + 5 : ℕ) : ℝ))) :
+    P ^ 2 * (Bw + Bw) + P ^ 2 * (Bw + Bw) ≤ max A₀ a₀ * L ^ max A₀ a₀ * e * lp * N4 := by
+  have hg0 : 0 ≤ g := by linarith
+  have hlog0 : 0 ≤ L := by linarith
+  have step1 : P ^ 2 * (Bw + Bw) + P ^ 2 * (Bw + Bw) ≤
+      A₀ * g ^ (ef + 5) * L ^ |C₀| * (e * lp * N4) := by
+    have eq : P ^ 2 * (Bw + Bw) + P ^ 2 * (Bw + Bw) =
+        (4 * Cf) * P ^ 2 * ge * gl * mx * lam ^ m := by rw [hBw]; ring
+    rw [eq, hlamPow]
+    calc (4 * Cf) * P ^ 2 * ge * gl * mx * lp
+        ≤ (4 * Cf) * g ^ 2 * (2 ^ ef * g ^ ef) * (g * |C₀| * L ^ |C₀| * e) *
+            (2 * g ^ 2 * N4) * lp := by
+          apply mul_le_mul_of_nonneg_right _ hlp
+          apply mul_le_mul _ hmix hmx (by positivity)
+          apply mul_le_mul _ hG0le hgl (by positivity)
+          apply mul_le_mul _ hF2 hge (by positivity)
+          exact mul_le_mul_of_nonneg_left hP2 (by positivity)
+      _ = A₀ * g ^ (ef + 5) * L ^ |C₀| * (e * lp * N4) := by rw [hA₀]; ring
+  refine step1.trans ((mul_pow_mul_rpow_le_max (a₀ := a₀) hlog1 (by rw [hA₀]; positivity) hg0
+    (by positivity) hgp (by rw [ha₀]; push_cast; ring)).trans_eq (by ring))
+
 /-- Frozen wave row of the temperature error. Above a threshold, under the envelope bounds of the
 first `j` pieces, the coefficients of `FtTh_frozen`, the difference between the local velocity of
 piece `j` and its frozen plane wave velocity against the background temperature gradient, are at
@@ -98,35 +230,13 @@ theorem cnorm_ftTh_frozen_le (Pr : Profiles) (β Cg : ℝ) :
   set cc : Fin 2 → ℝ := fun i ↦ perp ((l : ℝ) • R.xi p.N t) i / ‖(l : ℝ) • R.xi p.N t‖ ^ 2 with hcc
   have hF : ∀ (i : Fin 2) (x : R2),
       (uFrPres (R.xi p.N) (pieceFam Pr p R Nprev j j).om i).g l s t x =
-      (pieceFam Pr p R Nprev j j).om.g l s t x * cc i := by
-    intro i x
-    change (∑ q : Fin 2, requad q ((pieceFam Pr p R Nprev j j).om.g l q t x *
-        perp ((l : ℝ) • R.xi p.N t) i /
-      ‖(l : ℝ) • R.xi p.N t‖ ^ 2) 0 s) = _
-    rw [Fin.sum_univ_two, hcc]
-    obtain rfl | rfl : s = 0 ∨ s = 1 := by fin_cases s <;> simp
-    · simp only [requad, Fin.isValue, ↓reduceIte, one_ne_zero]; ring
-    · simp only [requad, Fin.isValue, ↓reduceIte, one_ne_zero]; ring
+      (pieceFam Pr p R Nprev j j).om.g l s t x * cc i := fun i x ↦ uFrPres_g_apply _ _ l s t i x
   have hU0 : ∀ (i : Fin 2), (uMpres p.M R.X p.N (pieceFam Pr p R Nprev j j).om i).g 0 s t =
       fun _ ↦ 0 :=
     fun i ↦ piece_smooth_auxUM0 p.M R.X p.N _ i s t
   have hZ0 : (pieceFam Pr p R Nprev j j).om.g 0 s t = fun _ ↦ 0 := by
     rw [hZj]; exact (piece_bands Pr p R Nprev j hj).2.2.2.2.2.1 s t
-  have hshape : ∀ (ll : ℕ) (x : R2),
-      (Def46.FtTh_frozen R p.N (pieceFam Pr p R Nprev j) j).g ll s t x =
-      (if ll ≤ max (pieceFam Pr p R Nprev j j).om.L (pieceFam Pr p R Nprev j j).om.L then
-        B.G t 0 *
-            ((if ll ≤ (pieceFam Pr p R Nprev j j).om.L then
-              (uMpres p.M R.X p.N (pieceFam Pr p R Nprev j j).om 0).g ll s t x else 0) +
-          (if ll ≤ (pieceFam Pr p R Nprev j j).om.L then
-            -((uFrPres (R.xi p.N) (pieceFam Pr p R Nprev j j).om 0).g ll s t x) else 0)) else 0) +
-      (if ll ≤ max (pieceFam Pr p R Nprev j j).om.L (pieceFam Pr p R Nprev j j).om.L then
-        B.G t 1 *
-            ((if ll ≤ (pieceFam Pr p R Nprev j j).om.L then
-              (uMpres p.M R.X p.N (pieceFam Pr p R Nprev j j).om 1).g ll s t x else 0) +
-          (if ll ≤ (pieceFam Pr p R Nprev j j).om.L then
-            -((uFrPres (R.xi p.N) (pieceFam Pr p R Nprev j j).om 1).g ll s t x) else 0)) else 0) :=
-    fun ll x ↦ rfl
+  have hshape := fun ll x ↦ ftTh_frozen_g_apply R p.N (pieceFam Pr p R Nprev j) j ll s t x
   rcases Nat.eq_zero_or_pos l with rfl | hl1
   · have e : (Def46.FtTh_frozen R p.N (pieceFam Pr p R Nprev j) j).g 0 s t = fun _ ↦ 0 := by
       funext x
@@ -181,82 +291,23 @@ theorem cnorm_ftTh_frozen_le (Pr : Profiles) (β Cg : ℝ) :
     p.N hN1' l hl1 ((pieceFam Pr p R Nprev j j).om.g l q t) (hEnv q).smooth (hEnv q).supp
   have hgs : ∀ q : Fin 2, ContDiff ℝ ∞ ((pieceFam Pr p R Nprev j j).om.g l q t) :=
     fun q ↦ (hEnv q).smooth
-  have hXi : (l : ℝ) • R.xi p.N t = (l : ℝ) • (p.N • gradV (R.X t) 0) := by
-    rw [xi_eq_smul_gradV R hM1]
-  have pick : ∀ (v : R2 → R2) (k : Fin 2) {b : ℝ≥0∞}, cnormV m v ≤ b →
-      Analysis.cnorm m (fun x ↦ v x k) ≤ b := by
-    intro v k b hv
-    obtain rfl | rfl : k = 0 ∨ k = 1 := by fin_cases k <;> simp
-    · exact (le_max_left _ _).trans hv
-    · exact (le_max_right _ _).trans hv
-  have hwSs : ∀ (q k : Fin 2),
-      ContDiff ℝ ∞ (fun x ↦ wS p.N l (R.X t) ((pieceFam Pr p R Nprev j j).om.g l q t) p.M x k) := by
-    intro q k
-    have e1 : (fun x ↦ wS p.N l (R.X t) ((pieceFam Pr p R Nprev j j).om.g l q t) p.M x k) = fun x ↦
-        (vParS p.N l (R.X t) ((pieceFam Pr p R Nprev j j).om.g l q t) p.M x k +
-          vPerpS p.N l (R.X t) ((pieceFam Pr p R Nprev j j).om.g l q t) p.M x k) -
-        (pieceFam Pr p R Nprev j j).om.g l q t x *
-          (perp ((l : ℝ) • (p.N • gradV (R.X t) 0)) k / ‖(l : ℝ) •
-            (p.N • gradV (R.X t) 0)‖ ^ 2) := by
-      funext x; rw [wS_apply]; simp only [vS, PiLp.add_apply]
-    rw [e1]
-    exact (((hVel q).1 k).1.add ((hVel q).1 k).2.2.1).sub ((hgs q).mul contDiff_const)
-  have hvCs : ∀ (q k : Fin 2),
-      ContDiff ℝ ∞ (fun x ↦ vC p.N l (R.X t) ((pieceFam Pr p R Nprev j j).om.g l q t) p.M x k) := by
-    intro q k
-    have e1 : (fun x ↦ vC p.N l (R.X t) ((pieceFam Pr p R Nprev j j).om.g l q t) p.M x k) = fun x ↦
-        vParC p.N l (R.X t) ((pieceFam Pr p R Nprev j j).om.g l q t) p.M x k +
-          vPerpC p.N l (R.X t) ((pieceFam Pr p R Nprev j j).om.g l q t) p.M x k := by rfl
-    rw [e1]
-    exact ((hVel q).1 k).2.1.add ((hVel q).1 k).2.2.2
-  have hWeq : ∀ i : Fin 2, (s = 0 → W i = fun x ↦
-        wS p.N l (R.X t) ((pieceFam Pr p R Nprev j j).om.g l 0 t) p.M x i +
-          -(vC p.N l (R.X t) ((pieceFam Pr p R Nprev j j).om.g l 1 t) p.M x i)) ∧
-      (s = 1 → W i = fun x ↦
-        vC p.N l (R.X t) ((pieceFam Pr p R Nprev j j).om.g l 0 t) p.M x i +
-          wS p.N l (R.X t) ((pieceFam Pr p R Nprev j j).om.g l 1 t) p.M x i) := by
-    intro i
-    constructor
-    · rintro rfl
-      funext x
-      rw [wS_apply, hW, hU, hcc, hXi]
-      simp only [vC, vS, PiLp.add_apply]
-      change (∑ q : Fin 2, requad q
-          (uMpacket p.M p.N (fun y ↦ (l : ℝ) * R.X t y)
-            ((pieceFam Pr p R Nprev j j).om.g l q t) i x).1
-        (uMpacket p.M p.N (fun y ↦ (l : ℝ) * R.X t y)
-          ((pieceFam Pr p R Nprev j j).om.g l q t) i x).2 0) - _ = _
-      rw [Fin.sum_univ_two]
-      simp only [requad, Fin.isValue, ↓reduceIte, one_ne_zero]
-      rw [show (fun y ↦ (l : ℝ) * R.X t y) = phiL l (R.X t) from rfl,
-          ((hVel 0).2 i x).1, ((hVel 1).2 i x).2]
-      ring
-    · rintro rfl
-      funext x
-      rw [wS_apply, hW, hU, hcc, hXi]
-      simp only [vC, vS, PiLp.add_apply]
-      change (∑ q : Fin 2, requad q
-          (uMpacket p.M p.N (fun y ↦ (l : ℝ) * R.X t y)
-            ((pieceFam Pr p R Nprev j j).om.g l q t) i x).1
-        (uMpacket p.M p.N (fun y ↦ (l : ℝ) * R.X t y)
-          ((pieceFam Pr p R Nprev j j).om.g l q t) i x).2 1) - _ = _
-      rw [Fin.sum_univ_two]
-      simp only [requad, Fin.isValue, ↓reduceIte, one_ne_zero]
-      rw [show (fun y ↦ (l : ℝ) * R.X t y) = phiL l (R.X t) from rfl,
-          ((hVel 0).2 i x).2, ((hVel 1).2 i x).1]
-      ring
+  have hwv := fun q k ↦ contDiff_wS_vC_apply (R.X t) p.M p.gammaStar K.CX (p.gammaStar * p.ell)
+    hP p.N hN1' l hl1 _ (hgs q) (hEnv q).supp k
   have hWb : ∀ i : Fin 2, ContDiff ℝ ∞ (W i) ∧ Analysis.cnorm m (W i) ≤
       ENNReal.ofReal (Bw + Bw) := by
     intro i
+    have hWx := fun x ↦ uMpres_sub_uFrPres_apply R hM1 (pieceFam Pr p R Nprev j j).om p.N l t i x
+      fun q ↦ (hVel q).2
     obtain rfl | rfl : s = 0 ∨ s = 1 := by fin_cases s <;> simp
-    · rw [(hWeq i).1 rfl]
-      exact ⟨(hwSs 0 i).add (hvCs 1 i).neg,
-          cnorm_add_le_ofReal (hwSs 0 i) (hvCs 1 i).neg hBw0 hBw0
-        (pick _ i (hwb 0).1) (cnorm_neg_le hBw0 (pick _ i (hwb 1).2))⟩
-    · rw [(hWeq i).2 rfl]
-      exact ⟨(hvCs 0 i).add (hwSs 1 i),
-          cnorm_add_le_ofReal (hvCs 0 i) (hwSs 1 i) hBw0 hBw0
-        (pick _ i (hwb 0).2) (pick _ i (hwb 1).1)⟩
+    · rw [show W i = _ from funext fun x ↦ (hWx x).1]
+      exact ⟨(hwv 0 i).1.add (hwv 1 i).2.neg,
+          cnorm_add_le_ofReal (hwv 0 i).1 (hwv 1 i).2.neg hBw0 hBw0
+        (cnorm_apply_le_of_cnormV_le _ i (hwb 0).1)
+        (cnorm_neg_le hBw0 (cnorm_apply_le_of_cnormV_le _ i (hwb 1).2))⟩
+    · rw [show W i = _ from funext fun x ↦ (hWx x).2]
+      exact ⟨(hwv 0 i).2.add (hwv 1 i).1,
+          cnorm_add_le_ofReal (hwv 0 i).2 (hwv 1 i).1 hBw0 hBw0
+        (cnorm_apply_le_of_cnormV_le _ i (hwb 0).2) (cnorm_apply_le_of_cnormV_le _ i (hwb 1).1)⟩
   rw [e]
   have hterm : ∀ i : Fin 2, Analysis.cnorm m (fun x ↦ B.G t i * W i x) ≤
       ENNReal.ofReal (K.P ^ 2 * (Bw + Bw)) := fun i ↦
@@ -271,118 +322,15 @@ theorem cnorm_ftTh_frozen_le (Pr : Profiles) (β Cg : ℝ) :
     have := (hA t ht).1
     have : 0 < p.thetaSeed := by unfold LayerParams.thetaSeed; exact Real.rpow_pos_of_pos hNpos _
     positivity
-  have hν0 : 0 ≤ B.nu κ p.N := by unfold Background.nu; positivity
-  have hνN : B.nu κ p.N / p.N ≤ p.gauge Cg := by
-    have eν : B.nu κ p.N / p.N = Real.sqrt (κ / B.Aflat) := by unfold Background.nu; field_simp
-    rw [eν]
-    obtain ⟨hk0, hk1, -⟩ := hG.kappa
-    have hA1 := hG.Aflat.1
-    have h1 : κ / B.Aflat ≤ p.gauge Cg := (div_le_self hk0.le hA1).trans hk1
-    calc Real.sqrt (κ / B.Aflat) ≤ Real.sqrt (p.gauge Cg) := Real.sqrt_le_sqrt h1
-      _ ≤ p.gauge Cg := (Real.sqrt_le_left hg0).mpr (le_self_pow₀ hg1 two_ne_zero)
   have hG0le : G0 / (p.N * l) ≤ p.gauge Cg * |C₀| * Real.log p.N ^ |C₀| * envScale p R j t := by
-    have hC : C₀ * Real.log p.N ^ C₀ ≤ |C₀| * Real.log p.N ^ |C₀| := by
-      rcases le_or_gt 0 C₀ with hc | hc
-      · rw [abs_of_nonneg hc]
-      · have h1 : C₀ * Real.log p.N ^ C₀ ≤ 0 :=
-          mul_nonpos_of_nonpos_of_nonneg hc.le (Real.rpow_nonneg hlog0 _)
-        have h2 : 0 ≤ |C₀| * Real.log p.N ^ |C₀| := by positivity
-        linarith
-    have h1 : G0 ≤ B.nu κ p.N * l * (|C₀| * Real.log p.N ^ |C₀| * envScale p R j t) := by
-      rw [hG0]
-      refine max_le (by positivity) ?_
-      exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right hC henv0) (by positivity)
-    calc G0 / (p.N * l) ≤ B.nu κ p.N * l *
-          (|C₀| * Real.log p.N ^ |C₀| * envScale p R j t) / (p.N * l) :=
-          div_le_div_of_nonneg_right h1 (by positivity)
-      _ = (B.nu κ p.N / p.N) * (|C₀| * Real.log p.N ^ |C₀| * envScale p R j t) := by
-          field_simp
-      _ ≤ p.gauge Cg * (|C₀| * Real.log p.N ^ |C₀| * envScale p R j t) :=
-          mul_le_mul_of_nonneg_right hνN (by positivity)
-      _ = _ := by ring
-  have hγg : p.gammaStar ≤ p.gauge Cg := hG.gammaStar
-  have hCXg : K.CX ≤ p.gauge Cg := hG.CX
-  have hPg : K.P ≤ p.gauge Cg := hG.P
+    rw [hG0]; exact envAmp_div_le hG hl1 C₀ henv0
   have hF2 : (p.gammaStar + K.CX) ^ ef ≤ 2 ^ ef * p.gauge Cg ^ ef := by
-    rw [← mul_pow]; exact pow_le_pow_left₀ (by positivity) (by linarith) _
-  have hP2 : K.P ^ 2 ≤ p.gauge Cg ^ 2 := pow_le_pow_left₀ hP0 hPg _
-  have hell2 : p.ell ^ 2 = p.N ^ (-(4 * p.β)) := by
-    unfold LayerParams.ell
-    rw [← Real.rpow_natCast, ← Real.rpow_mul hNpos.le]; congr 1; push_cast; ring
-  have hmix : (p.gammaStar * p.ell) ^ 2 + lam / (p.N * l) ≤
-      2 * p.gauge Cg ^ 2 * p.N ^ (-(4 * p.β)) := by
-    have hl1' : (1 : ℝ) ≤ l := by exact_mod_cast hl1
-    have h1 : lam / (p.N * l) ≤ lam / p.N := by
-      apply div_le_div_of_nonneg_left hlam0.le hNpos; nlinarith
-    have h2 : lam / p.N = p.N ^ (2 * p.β - 1) := by
-      rw [hlam, Real.rpow_sub hNpos, Real.rpow_one]
-    have h3 : p.N ^ (2 * p.β - 1) ≤ p.N ^ (-(4 * p.β)) :=
-      Real.rpow_le_rpow_of_exponent_le hN1' (by linarith [p.β_le])
-    have h4 : (p.gammaStar * p.ell) ^ 2 ≤ p.gauge Cg ^ 2 * p.N ^ (-(4 * p.β)) := by
-      rw [mul_pow, hell2]
-      exact mul_le_mul_of_nonneg_right (pow_le_pow_left₀ hγ0 hγg _) hN4g
-    have h5 : p.N ^ (-(4 * p.β)) ≤ p.gauge Cg ^ 2 * p.N ^ (-(4 * p.β)) :=
-      le_mul_of_one_le_left hN4g (one_le_pow₀ hg1)
-    linarith
+    rw [← mul_pow]; exact pow_le_pow_left₀ (by positivity) (by linarith [hG.gammaStar, hG.CX]) _
   have hlamPow : lam ^ m = lamPow p m := by
     rw [hlam, lamPow, ← Real.rpow_natCast, ← Real.rpow_mul hNpos.le]
-  have hX0 : 0 ≤ envScale p R j t * lamPow p m * p.N ^ (-(4 * p.β)) := by
-    have : 0 ≤ lamPow p m := Real.rpow_nonneg hNpos.le _
-    positivity
-  have hlp : 0 ≤ lamPow p m := Real.rpow_nonneg hNpos.le _
-  have step1 : K.P ^ 2 * (Bw + Bw) + K.P ^ 2 * (Bw + Bw) ≤
-      A₀ * p.gauge Cg ^ (ef + 5) * Real.log p.N ^ |C₀| *
-        (envScale p R j t * lamPow p m * p.N ^ (-(4 * p.β))) := by
-    have eq : K.P ^ 2 * (Bw + Bw) + K.P ^ 2 * (Bw + Bw) =
-        (4 * Cf) * K.P ^ 2 * (p.gammaStar + K.CX) ^ ef * (G0 / (p.N * l)) *
-          ((p.gammaStar * p.ell) ^ 2 + lam / (p.N * l)) * lam ^ m := by
-      rw [hBw]
-      generalize (p.gammaStar + K.CX) ^ ef = ge
-      generalize G0 / (p.N * l) = gl
-      generalize (p.gammaStar * p.ell) ^ 2 + lam / (p.N * l) = mx
-      ring
-    rw [eq, hlamPow]
-    calc (4 * Cf) * K.P ^ 2 * (p.gammaStar + K.CX) ^ ef * (G0 / (p.N * l)) *
-          ((p.gammaStar * p.ell) ^ 2 + lam / (p.N * l)) * lamPow p m
-        ≤ (4 * Cf) * p.gauge Cg ^ 2 * (2 ^ ef * p.gauge Cg ^ ef) *
-          (p.gauge Cg * |C₀| * Real.log p.N ^ |C₀| * envScale p R j t) *
-            (2 * p.gauge Cg ^ 2 * p.N ^ (-(4 * p.β))) * lamPow p m := by
-          apply mul_le_mul_of_nonneg_right _ hlp
-          apply mul_le_mul _ hmix (by positivity) (by positivity)
-          apply mul_le_mul _ hG0le (by positivity) (by positivity)
-          apply mul_le_mul _ hF2 (by positivity) (by positivity)
-          exact mul_le_mul_of_nonneg_left hP2 (by positivity)
-      _ = A₀ * p.gauge Cg ^ (ef + 5) * Real.log p.N ^ |C₀| *
-          (envScale p R j t * lamPow p m * p.N ^ (-(4 * p.β))) := by
-          rw [hA₀]
-          generalize p.gauge Cg = g
-          generalize Real.log p.N ^ |C₀| = LC
-          generalize p.N ^ (-(4 * p.β)) = N4
-          generalize envScale p R j t = ev
-          generalize lamPow p m = lp
-          ring
-  refine step1.trans ?_
-  have hgp := hgpow (ef + 5)
-  have hLa : p.gauge Cg ^ (ef + 5) * Real.log p.N ^ |C₀| ≤ Real.log p.N ^ a₀ := by
-    calc p.gauge Cg ^ (ef + 5) * Real.log p.N ^ |C₀| ≤ Real.log p.N ^ (|Cg| * ((ef + 5 : ℕ) : ℝ)) *
-          Real.log p.N ^ |C₀| :=
-          mul_le_mul_of_nonneg_right hgp (Real.rpow_nonneg hlog0 _)
-      _ = Real.log p.N ^ a₀ := by
-          rw [← Real.rpow_add (by linarith), ha₀]; congr 1; push_cast; ring
-  have hA0C : A₀ ≤ max A₀ a₀ := le_max_left _ _
-  have haC : Real.log p.N ^ a₀ ≤ Real.log p.N ^ (max A₀ a₀) :=
-    Real.rpow_le_rpow_of_exponent_le hlog1 (le_max_right _ _)
-  have hA00 : 0 ≤ A₀ := by rw [hA₀]; positivity
-  calc A₀ * p.gauge Cg ^ (ef + 5) * Real.log p.N ^ |C₀| * (envScale p R j t *
-      lamPow p m * p.N ^ (-(4 * p.β)))
-      = A₀ * (p.gauge Cg ^ (ef + 5) * Real.log p.N ^ |C₀|) *
-        (envScale p R j t * lamPow p m * p.N ^ (-(4 * p.β))) := by
-        linarith
-    _ ≤ (max A₀ a₀) * Real.log p.N ^ (max A₀ a₀) *
-        (envScale p R j t * lamPow p m * p.N ^ (-(4 * p.β))) := by
-        apply mul_le_mul_of_nonneg_right _ hX0
-        exact mul_le_mul hA0C (hLa.trans haC) (by positivity) (le_trans hA00 hA0C)
-    _ = _ := by ring
+  exact ftTh_frozen_arith hCf hg1 (by positivity) (by positivity) (by positivity) henv0
+    (Real.rpow_nonneg hNpos.le _) hN4g hlog1 hBw hlamPow hA₀ ha₀ (pow_le_pow_left₀ hP0 hG.P _) hF2
+    hG0le (frozen_mix_le p hNpos hN1' hl1 hγ0 hG.gammaStar hg1 hlam) (hgpow (ef + 5))
 
 /-- In a finite sum of presentations each summand has at most as many harmonics as the sum. -/
 private theorem pres2_L_le_sum_L (F : ℕ → Pres2) :
@@ -638,6 +586,53 @@ theorem sumTo_envHyp (Pr : Profiles) (β Cg : ℝ) :
     rw [heq] at key
     exact key
 
+/-- A coefficient `D.coef l s t` of a presentation, which is `D.g l s t` on the harmonics `l ≤ L`
+and zero above, inherits smoothness and a `C^m` bound from `D.g l s t`. -/
+private theorem pres_coef_cnorm_le {D : Analysis.Pres} {l m : ℕ} {s : Fin 2} {t T : ℝ}
+    (h : ContDiff ℝ ∞ (D.g l s t) ∧ Analysis.cnorm m (D.g l s t) ≤ ENNReal.ofReal T) :
+    ContDiff ℝ ∞ (fun x ↦ D.coef l s t x) ∧
+      Analysis.cnorm m (fun x ↦ D.coef l s t x) ≤ ENNReal.ofReal T := by
+  by_cases hL : l ≤ D.L
+  · have : (fun x ↦ D.coef l s t x) = D.g l s t := by funext x; simp [Analysis.Pres.coef, hL]
+    rw [this]; exact h
+  · have : (fun x ↦ D.coef l s t x) = fun _ ↦ 0 := by funext x; simp [Analysis.Pres.coef, hL]
+    rw [this]; exact ⟨contDiff_const, cnorm_zero_fun_le m _⟩
+
+/-- One term of the quadratic row: `Bq G (2 ^ j + 1) ^ 3 / N lam ^ (m + 1)` is at most
+`(2 Cq 2 ^ eq (2 ^ j + 1) ^ 3 j) g ^ (eq + 1) Cp ² (ej lp (P1 lam))` when the product of the two
+envelope sizes is `G ≤ ν j Cp ² e1 ej`, `ν / N ≤ g`, `e1 ≤ 2 P1`, `Bq ≤ Cq 2 ^ eq g ^ eq` and
+`lam ^ (m + 1) = lp lam`. -/
+private theorem quad_term_le {m j eq : ℕ} {Bq Cq G nu N lam lp g Cp e1 ej P1 : ℝ} (hNpos : 0 < N)
+    (hCq : 0 ≤ Cq) (hg0 : 0 ≤ g) (hej : 0 ≤ ej) (hlp : 0 ≤ lp) (hlam : 0 ≤ lam)
+    (he1 : 0 ≤ e1) (hG0 : 0 ≤ G) (hGle : G ≤ nu * (j * Cp ^ 2 * e1 * ej)) (hνN : nu / N ≤ g)
+    (henv1 : e1 ≤ 2 * P1) (hBqle : Bq ≤ Cq * (2 ^ eq * g ^ eq)) (hlamm : lam ^ (m + 1) = lp * lam) :
+    Bq * (G * (((2 : ℕ) ^ j : ℕ) + 1 : ℝ) ^ 3 / N * lam ^ (m + 1)) ≤
+      (Cq * 2 ^ eq * ((2 : ℝ) ^ j + 1) ^ 3 * j * 2) * g ^ (eq + 1) * Cp ^ 2 *
+        (ej * lp * (P1 * lam)) := by
+  have h1 : G * (((2 : ℕ) ^ j : ℕ) + 1 : ℝ) ^ 3 / N ≤
+      (nu / N) * (j * Cp ^ 2 * e1 * ej) * ((2 : ℝ) ^ j + 1) ^ 3 := by
+    push_cast
+    rw [div_eq_mul_inv, div_eq_mul_inv]
+    have : 0 ≤ ((2 : ℝ) ^ j + 1) ^ 3 * N⁻¹ := by positivity
+    calc G * ((2 : ℝ) ^ j + 1) ^ 3 * N⁻¹ = G * (((2 : ℝ) ^ j + 1) ^ 3 * N⁻¹) := by ring
+      _ ≤ (nu * (j * Cp ^ 2 * e1 * ej)) * (((2 : ℝ) ^ j + 1) ^ 3 * N⁻¹) :=
+          mul_le_mul_of_nonneg_right hGle this
+      _ = _ := by ring
+  have h2 : (nu / N) * (j * Cp ^ 2 * e1 * ej) * ((2 : ℝ) ^ j + 1) ^ 3 ≤
+      g * (j * Cp ^ 2 * (2 * P1) * ej) * ((2 : ℝ) ^ j + 1) ^ 3 := by
+    apply mul_le_mul_of_nonneg_right _ (by positivity)
+    apply mul_le_mul hνN _ (by positivity) hg0
+    apply mul_le_mul_of_nonneg_right _ hej
+    exact mul_le_mul_of_nonneg_left henv1 (by positivity)
+  rw [hlamm]
+  calc Bq * (G * (((2 : ℕ) ^ j : ℕ) + 1 : ℝ) ^ 3 / N * (lp * lam))
+      = Bq * (G * (((2 : ℕ) ^ j : ℕ) + 1 : ℝ) ^ 3 / N) * (lp * lam) := by ring
+    _ ≤ (Cq * (2 ^ eq * g ^ eq)) * (g * (j * Cp ^ 2 * (2 * P1) * ej) * ((2 : ℝ) ^ j + 1) ^ 3) *
+        (lp * lam) := by
+        apply mul_le_mul_of_nonneg_right _ (by positivity)
+        exact mul_le_mul hBqle (h1.trans h2) (by positivity) (by positivity)
+    _ = _ := by ring
+
 /-- Quadratic row of the temperature error. Above a threshold, under the envelope bounds of the
 first `j` pieces, the coefficients of `FtTh_quad`, the oscillating harmonics of the self interaction
 of the layer, are at most `C (log N) ^ C envScale_j N ^ (2βm) N ^ (-1 + 3β)` in `C^m`. -/
@@ -719,9 +714,7 @@ theorem cnorm_ftTh_quad_le (Pr : Profiles) (β Cg : ℝ) :
     refine max_le (by have := henv0 j hj; positivity) ?_
     have h1 : C₀ * Real.log p.N ^ C₀ * envScale p R j t ≤ Cp * envScale p R j t :=
       mul_le_mul_of_nonneg_right (by rw [hCp]; exact le_max_right _ _) (henv0 j hj)
-    calc B.nu κ p.N * l' * (C₀ * Real.log p.N ^ C₀ * envScale p R j t)
-        ≤ B.nu κ p.N * l' * (Cp * envScale p R j t) := mul_le_mul_of_nonneg_left h1 (by positivity)
-      _ = _ := by ring
+    exact (mul_le_mul_of_nonneg_left h1 (by positivity)).trans_eq (by ring)
   have hEQa : ∀ l' : ℕ, 1 ≤ l' → l' ≤ (Def46.sumTo (pieceFam Pr p R Nprev j) j).th.L → ∀ q : Fin 2,
       EnvHyp ((Def46.sumTo (pieceFam Pr p R Nprev j) j).th.g l' q t) (p.gammaStar * p.ell) G2a
         (p.N ^ (2 * p.β)) (p.N * l') (m + 2 * Mβ + 2) := by
@@ -770,18 +763,8 @@ theorem cnorm_ftTh_quad_le (Pr : Profiles) (β Cg : ℝ) :
   have hTb0 : 0 ≤ Tb := by rw [hTb]; positivity
   have hDa : ContDiff ℝ ∞ (D1.g l s t) ∧ Analysis.cnorm m (D1.g l s t) ≤ ENNReal.ofReal Ta := hPa
   have hDb : ContDiff ℝ ∞ (D2.g l s t) ∧ Analysis.cnorm m (D2.g l s t) ≤ ENNReal.ofReal Tb := hPb
-  have hcoef : ∀ (D : Analysis.Pres) (T : ℝ), 0 ≤ T →
-      (ContDiff ℝ ∞ (D.g l s t) ∧ Analysis.cnorm m (D.g l s t) ≤ ENNReal.ofReal T) →
-      ContDiff ℝ ∞ (fun x ↦ D.coef l s t x) ∧ Analysis.cnorm m (fun x ↦ D.coef l s t x) ≤
-        ENNReal.ofReal T := by
-    intro D T _ h
-    by_cases hL : l ≤ D.L
-    · have : (fun x ↦ D.coef l s t x) = D.g l s t := by funext x; simp [Analysis.Pres.coef, hL]
-      rw [this]; exact h
-    · have : (fun x ↦ D.coef l s t x) = fun _ ↦ 0 := by funext x; simp [Analysis.Pres.coef, hL]
-      rw [this]; exact ⟨contDiff_const, cnorm_zero_fun_le m _⟩
-  obtain ⟨hc1s, hc1b⟩ := hcoef D1 Ta hTa0 hDa
-  obtain ⟨hc2s, hc2b⟩ := hcoef D2 Tb hTb0 hDb
+  obtain ⟨hc1s, hc1b⟩ := pres_coef_cnorm_le hDa
+  obtain ⟨hc2s, hc2b⟩ := pres_coef_cnorm_le hDb
   rcases Nat.eq_zero_or_pos l with rfl | hl1
   · have e : (Def46.FtTh_quad R p.N (pieceFam Pr p R Nprev j) j).g 0 s t = fun _ ↦ 0 := by rfl
     rw [e]; exact cnorm_zero_fun_le m _
@@ -797,32 +780,13 @@ theorem cnorm_ftTh_quad_le (Pr : Profiles) (β Cg : ℝ) :
       (ENNReal.ofReal_le_ofReal ?_)
   have henvj := henv0 j hj
   have henv1 : envScale p R 1 t ≤ 2 * p.N ^ (-1 + p.β) := by
-    have h := (hA t ht).2
-    unfold envScale; unfold LayerParams.thetaPark at h
-    norm_num
-    exact h
+    have h := (hA t ht).2; unfold envScale; unfold LayerParams.thetaPark at h; norm_num; exact h
   have henv10 := henv0 1 le_rfl
   have hCple : Cp ≤ |C₀| * Real.log p.N ^ |C₀| := by
-    rw [hCp]
-    refine max_le (by positivity) ?_
-    rcases le_or_gt 0 C₀ with hc | hc
-    · rw [abs_of_nonneg hc]
-    · have h1 : C₀ * Real.log p.N ^ C₀ ≤
-          0 := mul_nonpos_of_nonpos_of_nonneg hc.le (Real.rpow_nonneg hlog0 _)
-      have h2 : 0 ≤ |C₀| * Real.log p.N ^ |C₀| := by positivity
-      linarith
+    rw [hCp]; exact max_le (by positivity) (mul_rpow_le_abs_mul_rpow_abs hlog0 C₀)
   have hG2ble : G2b ≤ Cp * envScale p R j t := by
-    rw [hG2b]
-    refine max_le (by positivity) ?_
+    rw [hG2b]; refine max_le (by positivity) ?_
     exact mul_le_mul_of_nonneg_right (by rw [hCp]; exact le_max_right _ _) henvj
-  have hνN : B.nu κ p.N / p.N ≤ p.gauge Cg := by
-    have eν : B.nu κ p.N / p.N = Real.sqrt (κ / B.Aflat) := by unfold Background.nu; field_simp
-    rw [eν]
-    obtain ⟨hk0, hk1, -⟩ := hG.kappa
-    have hA1 := hG.Aflat.1
-    have h1 : κ / B.Aflat ≤ p.gauge Cg := (div_le_self hk0.le hA1).trans hk1
-    calc Real.sqrt (κ / B.Aflat) ≤ Real.sqrt (p.gauge Cg) := Real.sqrt_le_sqrt h1
-      _ ≤ p.gauge Cg := (Real.sqrt_le_left hg0).mpr (le_self_pow₀ hg1 two_ne_zero)
   have hjm1 : (((j - 1 : ℕ)) : ℝ) ≤ j := by exact_mod_cast Nat.sub_le j 1
   have hprodA : G1a * G2a ≤ B.nu κ p.N * (j * Cp ^ 2 * envScale p R 1 t * envScale p R j t) := by
     rw [hG1a, hG2a]; apply le_of_eq; ring
@@ -840,45 +804,11 @@ theorem cnorm_ftTh_quad_le (Pr : Profiles) (β Cg : ℝ) :
   have hBqle : Bq ≤ Cq * (2 ^ eq * p.gauge Cg ^ eq) := by
     rw [hBq]; exact mul_le_mul_of_nonneg_left hF2 hCq
   have hlp : 0 ≤ lamPow p m := Real.rpow_nonneg hNpos.le _
-  have hT : ∀ (Ga Gb : ℝ), 0 ≤ Ga * Gb →
-      Ga * Gb ≤ B.nu κ p.N * (j * Cp ^ 2 * envScale p R 1 t * envScale p R j t) →
-      Bq * (Ga * Gb * (((2 : ℕ) ^ j : ℕ) + 1 : ℝ) ^ 3 / p.N * (p.N ^ (2 * p.β)) ^ (m + 1)) ≤
-        (Cq * 2 ^ eq * ((2 : ℝ) ^ j + 1) ^ 3 * j * 2) * p.gauge Cg ^ (eq + 1) * Cp ^ 2 *
-          (envScale p R j t * lamPow p m * (p.N ^ (-1 + p.β) * p.N ^ (2 * p.β))) := by
-    intro Ga Gb hG0 hGle
-    have h1 : Ga * Gb * (((2 : ℕ) ^ j : ℕ) + 1 : ℝ) ^ 3 / p.N ≤
-        (B.nu κ p.N / p.N) * (j * Cp ^ 2 * envScale p R 1 t * envScale p R j t) *
-          ((2 : ℝ) ^ j + 1) ^ 3 := by
-      push_cast
-      rw [div_eq_mul_inv, div_eq_mul_inv]
-      have : 0 ≤ ((2 : ℝ) ^ j + 1) ^ 3 * p.N⁻¹ := by positivity
-      calc Ga * Gb * ((2 : ℝ) ^ j + 1) ^ 3 * p.N⁻¹ =
-            (Ga * Gb) * (((2 : ℝ) ^ j + 1) ^ 3 * p.N⁻¹) := by ring
-        _ ≤ (B.nu κ p.N * (j * Cp ^ 2 * envScale p R 1 t * envScale p R j t)) *
-            (((2 : ℝ) ^ j + 1) ^ 3 * p.N⁻¹) :=
-            mul_le_mul_of_nonneg_right hGle this
-        _ = _ := by ring
-    have h2 : (B.nu κ p.N / p.N) * (j * Cp ^ 2 * envScale p R 1 t * envScale p R j t) *
-        ((2 : ℝ) ^ j + 1) ^ 3 ≤
-        p.gauge Cg * (j * Cp ^ 2 * (2 * p.N ^ (-1 + p.β)) * envScale p R j t) *
-          ((2 : ℝ) ^ j + 1) ^ 3 := by
-      apply mul_le_mul_of_nonneg_right _ (by positivity)
-      apply mul_le_mul hνN _ (by positivity) hg0
-      apply mul_le_mul_of_nonneg_right _ henvj
-      exact mul_le_mul_of_nonneg_left henv1 (by positivity)
-    rw [hlamm]
-    calc Bq * (Ga * Gb * (((2 : ℕ) ^ j : ℕ) + 1 : ℝ) ^ 3 / p.N * (lamPow p m * p.N ^ (2 * p.β)))
-        = Bq * (Ga * Gb * (((2 : ℕ) ^ j : ℕ) + 1 : ℝ) ^ 3 / p.N) *
-          (lamPow p m * p.N ^ (2 * p.β)) := by ring
-      _ ≤ (Cq * (2 ^ eq * p.gauge Cg ^ eq)) *
-          (p.gauge Cg * (j * Cp ^ 2 * (2 * p.N ^ (-1 + p.β)) * envScale p R j t) *
-            ((2 : ℝ) ^ j + 1) ^ 3) *
-          (lamPow p m * p.N ^ (2 * p.β)) := by
-          apply mul_le_mul_of_nonneg_right _ (by positivity)
-          exact mul_le_mul hBqle (h1.trans h2) (by positivity) (by positivity)
-      _ = _ := by ring
-  have hTa' := hT G1a G2a (by positivity) hprodA
-  have hTb' := hT G1b G2b (by positivity) hprodB
+  have hlam0 : 0 ≤ p.N ^ (2 * p.β) := Real.rpow_nonneg hNpos.le _
+  have hTa' := quad_term_le hNpos hCq hg0 henvj hlp hlam0 henv10 (by positivity) hprodA
+    hG.nu_div_le_gauge henv1 hBqle hlamm
+  have hTb' := quad_term_le hNpos hCq hg0 henvj hlp hlam0 henv10 (by positivity) hprodB
+    hG.nu_div_le_gauge henv1 hBqle hlamm
   rw [hTa, hTb]
   refine (add_le_add hTa' hTb').trans ?_
   have hNexp : p.N ^ (-1 + p.β) * p.N ^ (2 * p.β) = p.N ^ (-1 + 3 * p.β) := by
@@ -889,40 +819,22 @@ theorem cnorm_ftTh_quad_le (Pr : Profiles) (β Cg : ℝ) :
       _ = C₀ ^ 2 * Real.log p.N ^ (2 * |C₀|) := by
           rw [mul_pow, sq_abs, ← Real.rpow_natCast (Real.log p.N ^ |C₀|) 2, ← Real.rpow_mul hlog0]
           congr 1; congr 1; push_cast; ring
-  have hgp := hgpow (eq + 1)
   have hX0 : 0 ≤ envScale p R j t * lamPow p m * p.N ^ (-1 + 3 * p.β) := by positivity
-  have hA00 : 0 ≤ A₀ := by rw [hA₀]; positivity
-  have hLa : p.gauge Cg ^ (eq + 1) * (C₀ ^ 2 * Real.log p.N ^ (2 * |C₀|)) ≤
-      C₀ ^ 2 * Real.log p.N ^ a₀ := by
-    calc p.gauge Cg ^ (eq + 1) * (C₀ ^ 2 * Real.log p.N ^ (2 * |C₀|))
-        ≤ Real.log p.N ^ (|Cg| * ((eq + 1 : ℕ) : ℝ)) * (C₀ ^ 2 * Real.log p.N ^ (2 * |C₀|)) :=
-          mul_le_mul_of_nonneg_right hgp (by positivity)
-      _ = C₀ ^ 2 * (Real.log p.N ^ (|Cg| * ((eq + 1 : ℕ) : ℝ)) * Real.log p.N ^ (2 * |C₀|)) := by
-        ring
-      _ = C₀ ^ 2 * Real.log p.N ^ a₀ := by
-          rw [← Real.rpow_add (by linarith), ha₀]; congr 1; congr 1; push_cast; ring
-  have haC : Real.log p.N ^ a₀ ≤ Real.log p.N ^ (max A₀ a₀) :=
-    Real.rpow_le_rpow_of_exponent_le hlog1 (le_max_right _ _)
-  have hA0C : A₀ ≤ max A₀ a₀ := le_max_left _ _
-  set Q0 : ℝ := Cq * 2 ^ eq * ((2 : ℝ) ^ j + 1) ^ 3 * j * 2 with hQ0
-  have hQA : Q0 * C₀ ^ 2 * 2 = A₀ := by rw [hQ0, hA₀]; ring
-  calc Q0 * p.gauge Cg ^ (eq + 1) * Cp ^ 2 *
+  have hstep : (Cq * 2 ^ eq * ((2 : ℝ) ^ j + 1) ^ 3 * j * 2) * p.gauge Cg ^ (eq + 1) * Cp ^ 2 *
         (envScale p R j t * lamPow p m * p.N ^ (-1 + 3 * p.β)) +
-        Q0 * p.gauge Cg ^ (eq + 1) * Cp ^ 2 * (envScale p R j t * lamPow p m * p.N ^ (-1 + 3 * p.β))
-      = (Q0 * 2) * (p.gauge Cg ^ (eq + 1) * Cp ^ 2) *
-        (envScale p R j t * lamPow p m * p.N ^ (-1 + 3 * p.β)) := by ring
-    _ ≤ (Q0 * 2) * (C₀ ^ 2 * Real.log p.N ^ a₀) *
+        (Cq * 2 ^ eq * ((2 : ℝ) ^ j + 1) ^ 3 * j * 2) * p.gauge Cg ^ (eq + 1) * Cp ^ 2 *
+        (envScale p R j t * lamPow p m * p.N ^ (-1 + 3 * p.β)) ≤
+      A₀ * p.gauge Cg ^ (eq + 1) * Real.log p.N ^ (2 * |C₀|) *
         (envScale p R j t * lamPow p m * p.N ^ (-1 + 3 * p.β)) := by
-        apply mul_le_mul_of_nonneg_right _ hX0
-        apply mul_le_mul_of_nonneg_left _ (by rw [hQ0]; positivity)
-        exact (mul_le_mul_of_nonneg_left hCp2 (by positivity)).trans hLa
-    _ = A₀ * Real.log p.N ^ a₀ * (envScale p R j t * lamPow p m * p.N ^ (-1 + 3 * p.β)) := by
-      rw [← hQA]; ring
-    _ ≤ (max A₀ a₀) * Real.log p.N ^ (max A₀ a₀) *
-        (envScale p R j t * lamPow p m * p.N ^ (-1 + 3 * p.β)) := by
-        apply mul_le_mul_of_nonneg_right _ hX0
-        exact mul_le_mul hA0C haC (Real.rpow_nonneg hlog0 _) (le_trans hA00 hA0C)
-    _ = _ := by ring
+    calc _ = (Cq * 2 ^ eq * ((2 : ℝ) ^ j + 1) ^ 3 * j * 2 * 2) * p.gauge Cg ^ (eq + 1) * Cp ^ 2 *
+          (envScale p R j t * lamPow p m * p.N ^ (-1 + 3 * p.β)) := by ring
+      _ ≤ (Cq * 2 ^ eq * ((2 : ℝ) ^ j + 1) ^ 3 * j * 2 * 2) * p.gauge Cg ^ (eq + 1) *
+          (C₀ ^ 2 * Real.log p.N ^ (2 * |C₀|)) *
+          (envScale p R j t * lamPow p m * p.N ^ (-1 + 3 * p.β)) := by gcongr
+      _ = _ := by rw [hA₀]; ring
+  have hA00 : 0 ≤ A₀ := by rw [hA₀]; positivity
+  exact hstep.trans ((mul_pow_mul_rpow_le_max (a₀ := a₀) hlog1 hA00 hg0 hX0 (hgpow (eq + 1))
+    (by rw [ha₀]; push_cast; ring)).trans_eq (by ring))
 
 /-- On the ball of radius 2 the derivatives of a polynomial of degree `M` with coefficients at most
 `A` are at most an explicit constant times `A`. -/
@@ -936,8 +848,8 @@ theorem abs_deriv_poly_le {M : ℕ} (G : Analysis.Poly M) (A : ℝ) (hA : 0 ≤ 
   rcases Nat.lt_or_ge M w.length with hbig | hsmall
   · rw [hvan w hbig]; simp only [abs_zero]; positivity
   have hrepr : Analysis.Poly.eval G = fun y ↦ ∑ ij : Analysis.Idx M,
-      (G ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))) *
-        Analysis.monom ij.1.1 ij.1.2 y := by
+      (G ij / ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ))) *
+        Analysis.monom ij.val.1 ij.val.2 y := by
     funext y; unfold Analysis.Poly.eval Analysis.monom
     exact Finset.sum_congr rfl fun _ _ ↦ by ring
   rw [Analysis.iterPartial_eq_mixedPartial (hs.of_le (by exact_mod_cast le_top)) w le_rfl, hrepr,
@@ -947,31 +859,32 @@ theorem abs_deriv_poly_le {M : ℕ} (G : Analysis.Poly M) (A : ℝ) (hA : 0 ≤ 
   set q := w.count 1
   refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
   have hterm : ∀ ij : Analysis.Idx M,
-      |G ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ)) *
-      (((ij.1.1 : ℕ).descFactorial p : ℝ) * ((ij.1.2 : ℕ).descFactorial q : ℝ)) *
-      Analysis.monom (ij.1.1 - p) (ij.1.2 - q) x| ≤ K := by
+      |G ij / ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ)) *
+      (((ij.val.1 : ℕ).descFactorial p : ℝ) * ((ij.val.2 : ℕ).descFactorial q : ℝ)) *
+      Analysis.monom (ij.val.1 - p) (ij.val.2 - q) x| ≤ K := by
     intro ij
-    have hiM : (ij.1.1 : ℕ) ≤ M := by have := ij.2; omega
-    have hjM : (ij.1.2 : ℕ) ≤ M := by have := ij.2; omega
-    have hfac : (1 : ℝ) ≤ (Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ) := by
-      have h1 : (1 : ℝ) ≤ Nat.factorial ij.1.1 := by exact_mod_cast Nat.factorial_pos _
-      have h2 : (1 : ℝ) ≤ Nat.factorial ij.1.2 := by exact_mod_cast Nat.factorial_pos _
+    have hiM : (ij.val.1 : ℕ) ≤ M := by have := ij.property; omega
+    have hjM : (ij.val.2 : ℕ) ≤ M := by have := ij.property; omega
+    have hfac : (1 : ℝ) ≤ (Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ) := by
+      have h1 : (1 : ℝ) ≤ Nat.factorial ij.val.1 := by exact_mod_cast Nat.factorial_pos _
+      have h2 : (1 : ℝ) ≤ Nat.factorial ij.val.2 := by exact_mod_cast Nat.factorial_pos _
       nlinarith
-    have hc : |G ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))| ≤ A := by
+    have hc : |G ij / ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ))| ≤ A := by
       rw [abs_div, abs_of_pos (lt_of_lt_of_le zero_lt_one hfac)]
       exact (div_le_self (abs_nonneg _) hfac).trans (hG ij)
-    have hd1 := descFactorial_le_succ_pow M ij.1.1 p hiM (by omega)
-    have hd2 := descFactorial_le_succ_pow M ij.1.2 q hjM (by omega)
-    have hdM : (ij.1.1 - p) + (ij.1.2 - q) ≤ M := by omega
-    have hmon : |Analysis.monom (ij.1.1 - p) (ij.1.2 - q) x| ≤ 2 ^ M := by
+    have hd1 := descFactorial_le_succ_pow M ij.val.1 p hiM (by omega)
+    have hd2 := descFactorial_le_succ_pow M ij.val.2 q hjM (by omega)
+    have hdM : (ij.val.1 - p) + (ij.val.2 - q) ≤ M := by omega
+    have hmon : |Analysis.monom (ij.val.1 - p) (ij.val.2 - q) x| ≤ 2 ^ M := by
       refine (abs_monom_le_norm_pow _ _ x).trans ?_
-      calc ‖x‖ ^ ((ij.1.1 - p) + (ij.1.2 - q)) ≤ (2 : ℝ) ^ ((ij.1.1 - p) + (ij.1.2 - q)) :=
+      calc ‖x‖ ^ ((ij.val.1 - p) + (ij.val.2 - q)) ≤ (2 : ℝ) ^ ((ij.val.1 - p) + (ij.val.2 - q)) :=
             pow_le_pow_left₀ (norm_nonneg _) hx _
         _ ≤ 2 ^ M := pow_le_pow_right₀ (by norm_num) hdM
     rw [abs_mul, abs_mul, abs_mul, Nat.abs_cast, Nat.abs_cast]
-    calc |G ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))| *
-          ((((ij.1.1 : ℕ).descFactorial p : ℕ) : ℝ) * (((ij.1.2 : ℕ).descFactorial q : ℕ) : ℝ)) *
-          |Analysis.monom (ij.1.1 - p) (ij.1.2 - q) x|
+    calc |G ij / ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ))| *
+          ((((ij.val.1 : ℕ).descFactorial p : ℕ) : ℝ) *
+            (((ij.val.2 : ℕ).descFactorial q : ℕ) : ℝ)) *
+          |Analysis.monom (ij.val.1 - p) (ij.val.2 - q) x|
         ≤ A * (((M : ℝ) + 1) ^ (M + 2) * ((M : ℝ) + 1) ^ (M + 2)) * 2 ^ M := by gcongr
       _ = K := by rw [hK]; ring
   have hcard : (Fintype.card (Analysis.Idx M) : ℝ) ≤ ((M : ℝ) + 1) ^ 2 := by
@@ -980,9 +893,10 @@ theorem abs_deriv_poly_le {M : ℕ} (G : Analysis.Poly M) (A : ℝ) (hA : 0 ≤ 
             Fintype.card_subtype_le _
         _ = (M + 1) ^ 2 := by simp [pow_two]
     exact_mod_cast h1
-  calc ∑ ij : Analysis.Idx M, |G ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ)) *
-      (((ij.1.1 : ℕ).descFactorial p : ℝ) * ((ij.1.2 : ℕ).descFactorial q : ℝ)) *
-      Analysis.monom (ij.1.1 - p) (ij.1.2 - q) x|
+  calc ∑ ij : Analysis.Idx M,
+      |G ij / ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ)) *
+      (((ij.val.1 : ℕ).descFactorial p : ℝ) * ((ij.val.2 : ℕ).descFactorial q : ℝ)) *
+      Analysis.monom (ij.val.1 - p) (ij.val.2 - q) x|
       ≤ ∑ _ : Analysis.Idx M, K := Finset.sum_le_sum fun ij _ ↦ hterm ij
     _ = Fintype.card (Analysis.Idx M) * K := by simp
     _ ≤ ((M : ℝ) + 1) ^ 2 * K := by gcongr
@@ -1015,11 +929,11 @@ private theorem cnorm_ftOm_taylor_le_auxOm {B : Background} (hwf : B.WellFormed)
   have hOmf : B.Om t = fun x ↦
       pd 0 (fun y ↦ B.U t y 1) x + (-1 : ℝ) * pd 1 (fun y ↦ B.U t y 0) x := by
     funext x; rw [hwf.Om_eq t ht x]; simp [curl2]; ring
-  change |Analysis.mixedPartial ij.1.1 ij.1.2 (B.Om t) 0| ≤ 2 * P ^ (M + 2)
-  have hab : (ij.1.1 : ℕ) + ij.1.2 ≤ M := ij.2
+  change |Analysis.mixedPartial ij.val.1 ij.val.2 (B.Om t) 0| ≤ 2 * P ^ (M + 2)
+  have hab : (ij.val.1 : ℕ) + ij.val.2 ≤ M := ij.property
   unfold Analysis.mixedPartial
-  set w := List.replicate (ij.1.1 : ℕ) (0 : Fin 2) ++ List.replicate (ij.1.2 : ℕ) 1 with hw
-  have hwl : w.length = (ij.1.1 : ℕ) + ij.1.2 := by simp [hw]
+  set w := List.replicate (ij.val.1 : ℕ) (0 : Fin 2) ++ List.replicate (ij.val.2 : ℕ) 1 with hw
+  have hwl : w.length = (ij.val.1 : ℕ) + ij.val.2 := by simp [hw]
   have hp0 : ContDiff ℝ (⊤ : ℕ∞) (pd 0 (fun y ↦ B.U t y 1)) :=
     contDiff_top_iteratedPartialDeriv (hUs 1) [0]
   have hp1 : ContDiff ℝ (⊤ : ℕ∞) (pd 1 (fun y ↦ B.U t y 0)) :=
@@ -1044,6 +958,51 @@ private theorem cnorm_ftOm_taylor_le_auxOm {B : Background} (hwf : B.WellFormed)
     _ ≤ P ^ (M + 2) + P ^ (M + 2) := by
         rw [abs_mul, abs_neg, abs_one, one_mul]; exact add_le_add (hb 1 0) (hb 0 1)
     _ = 2 * P ^ (M + 2) := by ring
+
+/-- The coefficients of `FtOm_taylor`, written out: on each harmonic `l ≤ L` of piece `j`, the
+gradient of the Taylor polynomial of the background vorticity against the local velocity. -/
+private theorem ftOm_taylor_g_apply (R : RecipeKin κ M B) (N : ℝ) (Z : ℕ → Pres2) (j l : ℕ)
+    (s : Fin 2) (t : ℝ) (x : R2) :
+    (Def46.FtOm_taylor R N Z j).g l s t x =
+      (if l ≤ (Z j).om.L then (pd 0 (B.PMOm M t) x) * (uMpres M R.X N (Z j).om 0).g l s t x
+        else 0) +
+      (if l ≤ (Z j).om.L then (pd 1 (B.PMOm M t) x) * (uMpres M R.X N (Z j).om 1).g l s t x
+        else 0) :=
+  rfl
+
+/-- The arithmetic that closes `cnorm_ftOm_taylor_le`. Twice the product bound
+`2 ^ m Kc ((m + 1) Bsum)` is at most `nl C L ^ C e lp N1` with `C = max A₀ a₀`, once the Taylor
+constant `Kc`, the phase factor `ge` and the amplitude `gl` are bounded by powers of the gauge `g`
+and `g ^ k ≤ L ^ (|Cg| k)`. -/
+private theorem ftOm_taylor_arith {m Mβ e4 : ℕ}
+    {C4 KT Kc Bsum ge gl lam lp g L e nl N1 C₀ Cg A₀ a₀ : ℝ}
+    (hC4 : 0 ≤ C4) (hKT0 : 0 ≤ KT) (hg0 : 0 ≤ g) (hge : 0 ≤ ge) (hgl : 0 ≤ gl)
+    (henv0 : 0 ≤ e) (hlp : 0 ≤ lp) (hnl : 0 ≤ nl) (hN1 : 0 ≤ N1) (hlog1 : 1 ≤ L)
+    (hBsum : Bsum = C4 * ge * (gl * lam ^ m)) (hlamPow : lam ^ m = lp)
+    (hA₀ : A₀ = 2 ^ (m + 1) * ((m : ℝ) + 1) * KT * C4 * 2 ^ e4 * |C₀|)
+    (ha₀ : a₀ = |C₀| + |Cg| * ((Mβ : ℝ) + e4 + 2))
+    (hF1 : Kc ≤ KT * g ^ (Mβ + 2)) (hF2 : ge ≤ 2 ^ e4 * g ^ e4)
+    (hG0le : gl ≤ nl * (|C₀| * L ^ |C₀| * e * N1))
+    (hgp : g ^ (Mβ + e4 + 2) ≤ L ^ (|Cg| * ((Mβ + e4 + 2 : ℕ) : ℝ))) :
+    2 ^ m * Kc * (((m : ℝ) + 1) * Bsum) + 2 ^ m * Kc * (((m : ℝ) + 1) * Bsum) ≤
+      nl * (max A₀ a₀ * L ^ max A₀ a₀ * e * lp * N1) := by
+  have hlog0 : 0 ≤ L := by linarith
+  have step1 : 2 ^ m * Kc * (((m : ℝ) + 1) * Bsum) + 2 ^ m * Kc * (((m : ℝ) + 1) * Bsum) ≤
+      A₀ * g ^ (Mβ + e4 + 2) * L ^ |C₀| * (nl * (e * lp * N1)) := by
+    have eq : 2 ^ m * Kc * (((m : ℝ) + 1) * Bsum) + 2 ^ m * Kc * (((m : ℝ) + 1) * Bsum) =
+        (2 ^ (m + 1) * ((m : ℝ) + 1) * C4) * Kc * ge * gl * lam ^ m := by rw [hBsum]; ring
+    rw [eq, hlamPow]
+    have ha0 : 0 ≤ 2 ^ (m + 1) * ((m : ℝ) + 1) * C4 := by positivity
+    calc (2 ^ (m + 1) * ((m : ℝ) + 1) * C4) * Kc * ge * gl * lp
+        ≤ (2 ^ (m + 1) * ((m : ℝ) + 1) * C4) * (KT * g ^ (Mβ + 2)) * (2 ^ e4 * g ^ e4) *
+            (nl * (|C₀| * L ^ |C₀| * e * N1)) * lp := by
+          apply mul_le_mul_of_nonneg_right _ hlp
+          apply mul_le_mul _ hG0le hgl (by positivity)
+          apply mul_le_mul _ hF2 hge (by positivity)
+          exact mul_le_mul_of_nonneg_left hF1 ha0
+      _ = A₀ * g ^ (Mβ + e4 + 2) * L ^ |C₀| * (nl * (e * lp * N1)) := by rw [hA₀]; ring
+  refine step1.trans ((mul_pow_mul_rpow_le_max (a₀ := a₀) hlog1 (by rw [hA₀]; positivity) hg0
+    (by positivity) hgp (by rw [ha₀]; push_cast; ring)).trans_eq (by ring))
 
 /-- Taylor row of the vorticity error. Above a threshold, under the envelope bounds of the first `j`
 pieces, the coefficients of `FtOm_taylor`, the local velocity of piece `j` against the Taylor
@@ -1103,25 +1062,13 @@ theorem cnorm_ftOm_taylor_le (Pr : Profiles) (β Cg : ℝ) :
   rcases Nat.eq_zero_or_pos l with rfl | hl1
   · have e : (Def46.FtOm_taylor R p.N (pieceFam Pr p R Nprev j) j).g 0 s t = fun _ ↦ 0 := by
       funext x
-      change (if 0 ≤ (pieceFam Pr p R Nprev j j).om.L then
-          (pd 0 (B.PMOm p.M t) x) * (uMpres p.M R.X p.N (pieceFam Pr p R Nprev j j).om 0).g 0
-              s t x else 0) +
-        (if 0 ≤ (pieceFam Pr p R Nprev j j).om.L then
-          (pd 1 (B.PMOm p.M t) x) * (uMpres p.M R.X p.N (pieceFam Pr p R Nprev j j).om 1).g 0 s
-              t x else 0) = 0
-      rw [hU0 0, hU0 1]; simp
+      rw [ftOm_taylor_g_apply, hU0 0, hU0 1]; simp
     rw [e]; exact cnorm_zero_fun_le m _
   by_cases hlL : l ≤ (pieceFam Pr p R Nprev j j).om.L
   swap
   · have e : (Def46.FtOm_taylor R p.N (pieceFam Pr p R Nprev j) j).g l s t = fun _ ↦ 0 := by
       funext x
-      change (if l ≤ (pieceFam Pr p R Nprev j j).om.L then
-          (pd 0 (B.PMOm p.M t) x) * (uMpres p.M R.X p.N (pieceFam Pr p R Nprev j j).om 0).g l
-              s t x else 0) +
-        (if l ≤ (pieceFam Pr p R Nprev j j).om.L then
-          (pd 1 (B.PMOm p.M t) x) * (uMpres p.M R.X p.N (pieceFam Pr p R Nprev j j).om 1).g l s
-              t x else 0) = 0
-      rw [ite_eq_right hlL, ite_eq_right hlL, add_zero]
+      rw [ftOm_taylor_g_apply, ite_eq_right hlL, ite_eq_right hlL, add_zero]
     rw [e]; exact cnorm_zero_fun_le m _
   set U : Fin 2 → R2 → ℝ :=
     fun i ↦ (uMpres p.M R.X p.N (pieceFam Pr p R Nprev j j).om i).g l s t with hU
@@ -1129,13 +1076,7 @@ theorem cnorm_ftOm_taylor_le (Pr : Profiles) (β Cg : ℝ) :
   have e : (Def46.FtOm_taylor R p.N (pieceFam Pr p R Nprev j) j).g l s t = fun x ↦
       U 0 x * T 0 x + U 1 x * T 1 x := by
     funext x
-    change (if l ≤ (pieceFam Pr p R Nprev j j).om.L then
-        (pd 0 (B.PMOm p.M t) x) * (uMpres p.M R.X p.N (pieceFam Pr p R Nprev j j).om 0).g l
-            s t x else 0) +
-      (if l ≤ (pieceFam Pr p R Nprev j j).om.L then
-        (pd 1 (B.PMOm p.M t) x) * (uMpres p.M R.X p.N (pieceFam Pr p R Nprev j j).om 1).g l s
-            t x else 0) = _
-    rw [ite_eq_left hlL, ite_eq_left hlL]
+    rw [ftOm_taylor_g_apply, ite_eq_left hlL, ite_eq_left hlL]
     simp only [hU, hT]
     ring
   set G0 : ℝ := max 0 (B.nu κ p.N * l * (C₀ * Real.log p.N ^ C₀ * envScale p R j t)) with hG0
@@ -1223,13 +1164,7 @@ theorem cnorm_ftOm_taylor_le (Pr : Profiles) (β Cg : ℝ) :
   have hν0 : 0 ≤ B.nu κ p.N := by unfold Background.nu; positivity
   have hG0le : G0 / (p.N * l) ≤
       B.nu κ p.N * l * (|C₀| * Real.log p.N ^ |C₀| * envScale p R j t * p.N ^ (-(1 : ℝ))) := by
-    have hC : C₀ * Real.log p.N ^ C₀ ≤ |C₀| * Real.log p.N ^ |C₀| := by
-      rcases le_or_gt 0 C₀ with hc | hc
-      · rw [abs_of_nonneg hc]
-      · have h1 : C₀ * Real.log p.N ^ C₀ ≤ 0 :=
-          mul_nonpos_of_nonpos_of_nonneg hc.le (Real.rpow_nonneg hlog0 _)
-        have h2 : 0 ≤ |C₀| * Real.log p.N ^ |C₀| := by positivity
-        linarith
+    have hC := mul_rpow_le_abs_mul_rpow_abs hlog0 C₀
     have h1 : G0 ≤ B.nu κ p.N * l * (|C₀| * Real.log p.N ^ |C₀| * envScale p R j t) := by
       rw [hG0]
       refine max_le (by positivity) ?_
@@ -1260,64 +1195,9 @@ theorem cnorm_ftOm_taylor_le (Pr : Profiles) (β Cg : ℝ) :
       _ ≤ KT * p.gauge Cg ^ (Mβ + 2) := mul_le_mul_of_nonneg_left h1 hKT0
   have hlamPow : lam ^ m = lamPow p m := by
     rw [hlam, lamPow, ← Real.rpow_natCast, ← Real.rpow_mul hNpos.le]
-  have hX0 : 0 ≤ B.nu κ p.N * l * (envScale p R j t * lamPow p m * p.N ^ (-(1 : ℝ))) := by
-    have : 0 ≤ lamPow p m := Real.rpow_nonneg hNpos.le _
-    positivity
-  have step1 : 2 ^ m * Kc * (((m : ℝ) + 1) * Bsum) + 2 ^ m * Kc * (((m : ℝ) + 1) * Bsum) ≤
-      A₀ * p.gauge Cg ^ (Mβ + e4 + 2) * Real.log p.N ^ |C₀| *
-        (B.nu κ p.N * l * (envScale p R j t * lamPow p m * p.N ^ (-(1 : ℝ)))) := by
-    have eq : 2 ^ m * Kc * (((m : ℝ) + 1) * Bsum) + 2 ^ m * Kc * (((m : ℝ) + 1) * Bsum) =
-        (2 ^ (m + 1) * ((m : ℝ) + 1) * C4) * Kc * (p.gammaStar + K.CX) ^ e4 *
-          (G0 / (p.N * l)) * lam ^ m := by
-      rw [hBsum]
-      generalize (p.gammaStar + K.CX) ^ e4 = ge
-      generalize G0 / (p.N * l) = gl
-      ring
-    rw [eq, hlamPow]
-    have ha0 : 0 ≤ 2 ^ (m + 1) * ((m : ℝ) + 1) * C4 := by positivity
-    have hlp : 0 ≤ lamPow p m := Real.rpow_nonneg hNpos.le _
-    calc (2 ^ (m + 1) * ((m : ℝ) + 1) * C4) * Kc * (p.gammaStar + K.CX) ^ e4 *
-          (G0 / (p.N * l)) * lamPow p m
-        ≤ (2 ^ (m + 1) * ((m : ℝ) + 1) * C4) * (KT * p.gauge Cg ^ (Mβ + 2)) *
-            (2 ^ e4 * p.gauge Cg ^ e4) *
-            (B.nu κ p.N * l * (|C₀| * Real.log p.N ^ |C₀| * envScale p R j t * p.N ^ (-(1 : ℝ)))) *
-              lamPow p m := by
-          apply mul_le_mul_of_nonneg_right _ hlp
-          apply mul_le_mul _ hG0le (by positivity) (by positivity)
-          apply mul_le_mul _ hF2 (by positivity) (by positivity)
-          exact mul_le_mul_of_nonneg_left hF1 ha0
-      _ = A₀ * p.gauge Cg ^ (Mβ + e4 + 2) * Real.log p.N ^ |C₀| *
-            (B.nu κ p.N * l * (envScale p R j t * lamPow p m * p.N ^ (-(1 : ℝ)))) := by
-          rw [hA₀]
-          generalize p.gauge Cg = g
-          generalize Real.log p.N ^ |C₀| = LC
-          generalize p.N ^ (-(1 : ℝ)) = N4
-          generalize envScale p R j t = ev
-          generalize lamPow p m = lp
-          generalize B.nu κ p.N = nu
-          ring
-  refine step1.trans ?_
-  have hgp := hgpow (Mβ + e4 + 2)
-  have hLa : p.gauge Cg ^ (Mβ + e4 + 2) * Real.log p.N ^ |C₀| ≤ Real.log p.N ^ a₀ := by
-    calc p.gauge Cg ^ (Mβ + e4 + 2) * Real.log p.N ^ |C₀| ≤
-          Real.log p.N ^ (|Cg| * ((Mβ + e4 + 2 : ℕ) : ℝ)) * Real.log p.N ^ |C₀| :=
-          mul_le_mul_of_nonneg_right hgp (Real.rpow_nonneg hlog0 _)
-      _ = Real.log p.N ^ a₀ := by
-          rw [← Real.rpow_add (by linarith), ha₀]; congr 1; push_cast; ring
-  have hA0C : A₀ ≤ max A₀ a₀ := le_max_left _ _
-  have haC : Real.log p.N ^ a₀ ≤ Real.log p.N ^ (max A₀ a₀) :=
-    Real.rpow_le_rpow_of_exponent_le hlog1 (le_max_right _ _)
-  have hA00 : 0 ≤ A₀ := by rw [hA₀]; positivity
-  calc A₀ * p.gauge Cg ^ (Mβ + e4 + 2) * Real.log p.N ^ |C₀| * (B.nu κ p.N * l *
-      (envScale p R j t * lamPow p m * p.N ^ (-(1 : ℝ))))
-      = A₀ * (p.gauge Cg ^ (Mβ + e4 + 2) * Real.log p.N ^ |C₀|) *
-        (B.nu κ p.N * l * (envScale p R j t * lamPow p m * p.N ^ (-(1 : ℝ)))) := by
-        linarith
-    _ ≤ (max A₀ a₀) * Real.log p.N ^ (max A₀ a₀) *
-        (B.nu κ p.N * l * (envScale p R j t * lamPow p m * p.N ^ (-(1 : ℝ)))) := by
-        apply mul_le_mul_of_nonneg_right _ hX0
-        exact mul_le_mul hA0C (hLa.trans haC) (by positivity) (le_trans hA00 hA0C)
-    _ = _ := by ring
+  exact ftOm_taylor_arith hC4 hKT0 (by linarith) (by positivity) (by positivity) henv0
+    (Real.rpow_nonneg hNpos.le _) (by positivity) (Real.rpow_nonneg hNpos.le _) hlog1 hBsum
+    hlamPow hA₀ ha₀ hF1 hF2 hG0le (hgpow (Mβ + e4 + 2))
 
 end Layer
 end BoussinesqBlowup

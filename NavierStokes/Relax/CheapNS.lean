@@ -577,7 +577,7 @@ theorem amp_mul_pow (ρ : ℝ) (k : ℕ) (t M : ℝ) :
     amp ρ k t * M ^ 2 ^ k =
       ρ * 2 ^ (k + 4) * (M / (16 * ρ * Real.exp (ρ ^ 2 * t))) ^ 2 ^ k := by
   have h : Real.exp (-(2 ^ k * (ρ ^ 2 * t))) = (Real.exp (ρ ^ 2 * t) ^ 2 ^ k)⁻¹ := by
-    rw [Real.exp_neg, ← Real.exp_nat_mul, Nat.cast_pow, Nat.cast_ofNat]
+    rw [Real.exp_neg, ← Real.exp_natCast_mul, Nat.cast_pow, Nat.cast_ofNat]
   rw [amp, h, div_pow, mul_pow (16 * ρ)]
   ring
 
@@ -968,7 +968,7 @@ theorem IsSuperSolution.iSup_shell_eq_top (hw : IsSuperSolution μ T u₀ w) (h�
           ENNReal.ofReal_pow hM0]
     _ ≤ ENNReal.ofReal ((2 : ℝ) ^ (a * k)) *
           (ENNReal.ofReal (amp ρ k t) * (∫⁻ ξ in S, u₀ ξ ∂μ) ^ 2 ^ k) :=
-        mul_le_mul' le_rfl (mul_le_mul' le_rfl (ENNReal.pow_le_pow_left hM2.le))
+        mul_le_mul' le_rfl (mul_le_mul' le_rfl (pow_le_pow_left hM2.le _))
     _ ≤ ENNReal.ofReal ((2 : ℝ) ^ (a * k)) * ∫⁻ ξ in shell E (ρ * 2 ^ k), w t ξ ∂μ :=
         mul_le_mul' le_rfl (hw.le_lintegral_shell hρ hS hSρ hSm k hkt)
 
@@ -1004,7 +1004,7 @@ theorem IsSuperSolution.lintegral_eq_top (hw : IsSuperSolution μ T u₀ w) (hρ
     _ = ENNReal.ofReal (amp ρ k t) * ENNReal.ofReal (16 * ρ * Real.exp (ρ ^ 2 * t)) ^ 2 ^ k := by
         rw [ENNReal.ofReal_mul (amp_pos hρ k t).le, ENNReal.ofReal_pow hθ.le]
     _ ≤ ENNReal.ofReal (amp ρ k t) * (∫⁻ ξ in S, u₀ ξ ∂μ) ^ 2 ^ k :=
-        mul_le_mul' le_rfl (ENNReal.pow_le_pow_left hm)
+        mul_le_mul' le_rfl (pow_le_pow_left hm _)
     _ ≤ ∫⁻ ξ in shell E (ρ * 2 ^ k), w t ξ ∂μ := hw.le_lintegral_shell hρ hS hSρ hSm k hkt
     _ ≤ ∫⁻ ξ, w t ξ ∂μ := setLIntegral_le_lintegral _ _
 

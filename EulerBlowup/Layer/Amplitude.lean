@@ -571,16 +571,17 @@ abbrev NodeRecipeKin.ampKin {κ : ℝ} {M : ℕ} {g : RingGeom} {B : NodeBackgro
 private theorem HabRing.toK {κ : ℝ} {M : ℕ} {g : RingGeom} {B : NodeBackground g}
     {R : NodeRecipeKin κ M B} {ψ0 ρnext tv T th : ℝ} (h : HabRing R ψ0 ρnext tv T th) :
       Layer.HabK (R.ampKin h.mu_cont) ψ0 ρnext tv T th :=
-  ⟨h.1, h.2, h.3, h.4, h.5, h.6, h.8, h.9, h.10, h.11, h.12, h.13, h.14, h.15, h.16, h.17,
-    h.18, h.19, h.20,
-    h.21, h.22, h.23, h.24, h.25⟩
+  ⟨h.times, h.burnin_le, h.psi0_range, h.sigma_pos, h.rho_ge, h.smallness, h.cont, h.a_pos,
+      h.a_le, h.growth_pos, h.h1_a, h.h1_b, h.h1_sup, h.h1_inf, h.h1', h.h2_sign,
+    h.h2_size, h.h2_dur, h.h3_b,
+    h.h3_a, h.h4_b, h.h4_ab, h.h4_a, h.h4_feed⟩
 
 /-- `HabSelDip` gives the planar hypotheses `Layer.HabDipK` for the conjugated amplitude system. -/
 private theorem HabSelDip.toK {κ : ℝ} {M : ℕ} {g : RingGeom} {B : NodeBackground g}
     {R : NodeRecipeKin κ M B}
     {tv T δ : ℝ} (h : HabSelDip R tv T δ) (hμ : ContinuousOn B.mu (Icc B.tIn B.τ)) :
     Layer.HabDipK (R.ampKin hμ) tv T δ :=
-  ⟨h.1, h.2, h.3⟩
+  ⟨h.delta_range, h.dip, h.parks⟩
 
 /-- While both conjugated coefficients are nonnegative, every entry of the conjugated propagator is
 nonnegative. -/

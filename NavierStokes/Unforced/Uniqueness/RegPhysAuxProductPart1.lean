@@ -127,7 +127,7 @@ theorem memLp_polyWeight_iff {E : Type*} [NormedAddCommGroup E] {u : Space → E
   · rintro ⟨hm, hn⟩
     have hm' : AEStronglyMeasurable u (polyWeight k) :=
       hm.mono_ac (withDensity_absolutelyContinuous _ _)
-    refine memLp_iff.2 ?_
+    refine (memLp_iff_eLpNorm_of_ne_zero one_ne_zero).2 ?_
     rw [eLpNorm_one_eq_lintegral_eNorm hm', hI]
     exact hn
 

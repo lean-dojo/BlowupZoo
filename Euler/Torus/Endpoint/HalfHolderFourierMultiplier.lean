@@ -338,11 +338,11 @@ noncomputable def continuousFourierCoefficient (k : Frequency) : C(Labels, F) â†
     { toFun := fun g => mFourierCoeff g k
       map_add' := by
         intro g h
-        simp only [mFourierCoeff, ContinuousMap.add_apply, smul_add]
+        simp only [mFourierCoeff, add_apply, smul_add]
         exact integral_add (integrable_character_smul g (-k)) (integrable_character_smul h (-k))
       map_smul' := by
         intro c g
-        simp only [mFourierCoeff, ContinuousMap.smul_apply, RingHom.id_apply]
+        simp only [mFourierCoeff, smul_apply, RingHom.id_apply]
         simp_rw [smul_comm (mFourier (-k) _ ) c]
         exact integral_smul c _ }
   refine L.mkContinuous 1 fun g => ?_

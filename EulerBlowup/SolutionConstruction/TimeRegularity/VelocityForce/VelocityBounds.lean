@@ -452,7 +452,7 @@ private theorem vel_bounded_ring_sum_aux (NStar Cr Cg : ℝ → ℝ) (Kexp : ℕ
     summable_geometric_of_lt_one (Real.exp_pos _).le (Real.exp_lt_one_iff.2 (by norm_num))
   have hcmp : ∀ m : ℕ, Real.exp (-(2 : ℝ) ^ m) ≤ Real.exp (-1) ^ m := by
     intro m
-    rw [← Real.exp_nat_mul, Real.exp_le_exp]
+    rw [← exp_natCast_mul, Real.exp_le_exp]
     have : (m : ℝ) < 2 ^ m := by exact_mod_cast Nat.lt_two_pow_self
     linarith
   exact Summable.of_nonneg_of_le (fun m ↦ (hterm m).1) (fun m ↦ (hterm m).2.trans (hcmp m)) hgeo
@@ -882,7 +882,7 @@ private theorem nodeSpeed_le_ring_s_asm_6_aux_layerSum (N : ℕ → ℝ) (β : �
     have hN : 0 < N (i + 1) := by linarith [hone (i + 1)]
     have hl := hlin i
     have hb := hβ (i + 1) (by omega)
-    rw [Real.rpow_def_of_pos hN, hr, ← Real.exp_nat_mul, Real.exp_le_exp]
+    rw [Real.rpow_def_of_pos hN, hr, ← exp_natCast_mul, Real.exp_le_exp]
     push_cast
     nlinarith
   have hgeo : HasSum (fun i : ℕ ↦ r ^ i) (1 - r)⁻¹ := hasSum_geometric_of_lt_one hr0 hr1

@@ -76,6 +76,32 @@ variable {Q : VorticityStreamFields} {v : ℝ → ℝ^2 → ℝ^2} {Tp : ℝ≥0
   (h : IsWallNormalizationSetting Q v Tp J) {C₀ : ℝ} (hC₀ : 0 < C₀)
 include h hC₀
 
+omit h hC₀ in
+/-- **The factor of the Kato bound is uniform in the scales**: the factor
+`ω (K (1 + (B/ω) log(2 + M/(ω √L)) + B/ω))` decreases in the scales inside the brackets, so
+`e₀ ≤ ω ≤ e₁` and `C e₀ ≤ L` bound it by its value with `e₀`, `e₁` and `C e₀`. -/
+private theorem kato_factor_le {ω L e₀ e₁ C K B MH : ℝ} (he₀ : 0 < e₀) (hC : 0 < C) (hK0 : 0 ≤ K)
+    (hB0 : 0 ≤ B) (hMH0 : 0 ≤ MH) (hω1 : e₀ ≤ ω) (hω2 : ω ≤ e₁) (hl : C * e₀ ≤ L) :
+    ω * (K * (1 + B / ω * Real.log (2 + MH / (ω * √L)) + B / ω)) ≤
+      e₁ * (K * (1 + B / e₀ * Real.log (2 + MH / (e₀ * √(C * e₀))) + B / e₀)) := by
+  have hω0 : 0 < ω := he₀.trans_le hω1
+  have hBd : B / ω ≤ B / e₀ := div_le_div_of_nonneg_left hB0 he₀ hω1
+  have hden : e₀ * √(C * e₀) ≤ ω * √L :=
+    mul_le_mul hω1 (Real.sqrt_le_sqrt hl) (Real.sqrt_nonneg _) hω0.le
+  have hden0 : 0 < e₀ * √(C * e₀) := mul_pos he₀ (Real.sqrt_pos.2 (by positivity))
+  have hMd : MH / (ω * √L) ≤ MH / (e₀ * √(C * e₀)) := div_le_div_of_nonneg_left hMH0 hden0 hden
+  have hMHq : 0 ≤ MH / (ω * √L) := by positivity
+  have hlog : Real.log (2 + MH / (ω * √L)) ≤ Real.log (2 + MH / (e₀ * √(C * e₀))) :=
+    Real.log_le_log (by positivity) (by linarith)
+  have hlog0 : 0 ≤ Real.log (2 + MH / (ω * √L)) := Real.log_nonneg (by linarith)
+  have hin : 1 + B / ω * Real.log (2 + MH / (ω * √L)) + B / ω ≤
+      1 + B / e₀ * Real.log (2 + MH / (e₀ * √(C * e₀))) + B / e₀ := by
+    have := mul_le_mul hBd hlog hlog0 (by positivity)
+    linarith
+  have hin0 : 0 ≤ 1 + B / ω * Real.log (2 + MH / (ω * √L)) + B / ω := by positivity
+  exact mul_le_mul hω2 (mul_le_mul_of_nonneg_left hin hK0) (mul_nonneg hK0 hin0)
+    (hω0.le.trans hω2)
+
 /-- **The rescaled solution is global** when the bootstrap conclusions hold on its life span:
 the dilation rate is `c̄_l`, the vorticity rate is within `100 E_*` of `c̄_ω`, the supports obey
 Assumption 1, the solution is within `200 E_*` of the truncated profile, and the vorticity
@@ -250,40 +276,10 @@ theorem eq_top_of_forall_near {P : FrozenProfile} (hP : P.Spec) {χ : ℝ → �
     intro x hx
     obtain ⟨hω1, hω2, hl⟩ := hscales hσ
     have hL := hsolr.scale_pos σ (hmem hσ)
-    have hω0 : 0 < D.vorticityScale σ := he₀pos.trans_le hω1
     have hk := hK h hC₀ (hmem hσ) hMH0
       (fun y hy hyr ↦ (hsolr.eq_zero_of_scale_mul_lt (hmem hσ) (hsmall σ hσ) hy hyr).2)
       (hbound hσ) (hglob hσ) x hx
-    refine hk.trans ?_
-    have hBd : B / D.vorticityScale σ ≤ B / e₀ := div_le_div_of_nonneg_left hB0 he₀pos hω1
-    have hsq : √(C₀ * e₀) ≤ √(D.spatialScale σ) := Real.sqrt_le_sqrt hl
-    have hden : e₀ * √(C₀ * e₀) ≤ D.vorticityScale σ * √(D.spatialScale σ) :=
-      mul_le_mul hω1 hsq (Real.sqrt_nonneg _) hω0.le
-    have hden0 : 0 < e₀ * √(C₀ * e₀) := mul_pos he₀pos (Real.sqrt_pos.2 (by positivity))
-    have hMd : MH / (D.vorticityScale σ * √(D.spatialScale σ)) ≤ MH / (e₀ * √(C₀ * e₀)) :=
-      div_le_div_of_nonneg_left hMH0 hden0 hden
-    have hlog : Real.log (2 + MH / (D.vorticityScale σ * √(D.spatialScale σ))) ≤
-        Real.log (2 + MH / (e₀ * √(C₀ * e₀))) :=
-      Real.log_le_log (by positivity) (by linarith)
-    have hMHq : 0 ≤ MH / (D.vorticityScale σ * √(D.spatialScale σ)) := by positivity
-    have hlog0 : 0 ≤ Real.log (2 + MH / (D.vorticityScale σ * √(D.spatialScale σ))) :=
-      Real.log_nonneg (by linarith)
-    have hin : 1 + B / D.vorticityScale σ *
-          Real.log (2 + MH / (D.vorticityScale σ * √(D.spatialScale σ))) +
-        B / D.vorticityScale σ ≤
-        1 + B / e₀ * Real.log (2 + MH / (e₀ * √(C₀ * e₀))) + B / e₀ := by
-      have := mul_le_mul hBd hlog hlog0 (by positivity)
-      linarith
-    have hin0 : 0 ≤ 1 + B / D.vorticityScale σ *
-        Real.log (2 + MH / (D.vorticityScale σ * √(D.spatialScale σ))) + B / D.vorticityScale σ :=
-      by positivity
-    calc D.vorticityScale σ * (K * (1 + B / D.vorticityScale σ *
-            Real.log (2 + MH / (D.vorticityScale σ * √(D.spatialScale σ))) +
-          B / D.vorticityScale σ))
-        ≤ e₁ * (K * (1 + B / e₀ * Real.log (2 + MH / (e₀ * √(C₀ * e₀))) + B / e₀)) :=
-          mul_le_mul hω2 (mul_le_mul_of_nonneg_left hin hK0) (mul_nonneg hK0 hin0)
-            (Real.exp_pos _).le
-      _ = Mv := rfl
+    exact hk.trans (kato_factor_le he₀pos hC₀ hK0 hB0 hMH0 hω1 hω2 hl)
   -- the temperature gradient
   have htemp {σ : ℝ} (hσ : σ ∈ lifeSpan T) : ∀ x ∈ upperHalfPlane,
       ‖fderiv ℝ (fun y ↦ sol.temperature y σ) x‖ ≤ 2 * (200 * E + Lθ) := by

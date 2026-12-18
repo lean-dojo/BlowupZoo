@@ -122,7 +122,7 @@ private theorem physicalVelocity_zero (t : Icc (0 : ℝ) T) : D.physicalVelocity
     map_zero (pathLpOperator T D.time_pos.le)
   change D.frame P t (D.velocityPath P (pathLp T D.time_pos.le 0) t) = 0
   rw [hz]
-  simp only [map_zero,ContinuousMap.zero_apply]
+  simp only [map_zero,zero_apply]
 
 variable (f : C(Icc (0 : ℝ) T, CylinderL2 P E)) (hf : ∀ t, average P (f t) = 0)
 
@@ -144,7 +144,7 @@ theorem velocityPath_mean_zero (t : Icc (0 : ℝ) T) :
     rw [averagedPath_zero P f hf]
     exact map_zero (pathLpOperator T D.time_pos.le)
   have h := D.velocityPath_average P (pathLp T D.time_pos.le f) t
-  rw [hz,map_zero,ContinuousMap.zero_apply] at h
+  rw [hz,map_zero,zero_apply] at h
   exact h.symm
 
 include hf in

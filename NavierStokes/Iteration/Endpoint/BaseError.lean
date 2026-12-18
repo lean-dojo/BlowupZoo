@@ -114,7 +114,7 @@ private theorem error_jets_zero_outside_box (upper : ℝ) (B m : ℕ)
     iteratedFDeriv ℝ m (AnnularSlowBase.error H v upper B) z = 0 := by
   rw [(Filter.EventuallyEq.iteratedFDeriv ℝ
     (error_germ_zero_outside_box H v upper B hupper ht hX) m).self_of_nhds,
-    iteratedFDeriv_fun_zero, Pi.zero_apply]
+    iteratedFDeriv_fun_zero]
 
 /-- An arbitrary physical approach with compact carrier and `q → 0` is
 allowed. Its similarity radius need not be bounded. The scale sequence in

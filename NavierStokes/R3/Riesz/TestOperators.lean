@@ -158,7 +158,7 @@ theorem lpNorm_six_rieszTest_le (i j : Fin 3) (ψ : ComplexTest) :
   have hpart (k : Fin 3) : comparisonLpNorm 2 (∂[k] (rieszTest i j ψ)) ≤
       comparisonLpNorm 2 (∂[k] (fun y ↦ ψ y)) := by
     have hψ : MemLp (∂[k] (fun y ↦ ψ y)) 2 volume :=
-      (partialTest k ψ).memLp 2 volume
+      (partialTest k ψ).memLp 2 two_ne_zero volume
     have h : (∫ x : ℝ^3, ‖∂[k] (rieszTest i j ψ) x‖ ^ 2) ≤
         ∫ x : ℝ^3, ‖∂[k] (fun y ↦ ψ y) x‖ ^ 2 := by
       rw [partial_rieszTest_eq]
@@ -171,7 +171,7 @@ theorem lpNorm_six_rieszTest_le (i j : Fin 3) (ψ : ComplexTest) :
   have hD : comparisonLpNorm 2 (fderiv ℝ (rieszTest i j ψ)) ≤
       3 * comparisonLpNorm 2 (fderiv ℝ (fun y ↦ ψ y)) := by
     have hDψ : MemLp (fderiv ℝ (fun y ↦ ψ y)) 2 volume :=
-      (SchwartzMap.fderivCLM ℂ ℝ^3 ℂ ψ).memLp 2 volume
+      (SchwartzMap.fderivCLM ℂ ℝ^3 ℂ ψ).memLp 2 two_ne_zero volume
     calc
       comparisonLpNorm 2 (fderiv ℝ (rieszTest i j ψ)) ≤
           comparisonLpNorm 2 (fun x : ℝ^3 ↦ ∑ k : Fin 3,

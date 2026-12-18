@@ -141,7 +141,7 @@ noncomputable def matrixOperator : Matrix (Fin 6) (Fin 6) ℂ →L[ℂ] (Vec →
 /-- The matrix of `matrixOperator A` is `A`. -/
 @[simp] private theorem matrixOperator_toMatrix (A : Matrix (Fin 6) (Fin 6) ℂ) :
     LinearMap.toMatrix' (matrixOperator A).toLinearMap = A :=
-  LinearMap.toMatrix'_toLin' A
+  Matrix.toMatrix'_mulVecLin A
 
 /-- Packaging the radial matrix coefficient in the compact path space. -/
 noncomputable def matrixPath (R : ℝ) (A : Coeff) : ℂ → SymmetricCoefficientPath R :=
@@ -273,8 +273,8 @@ private theorem matrix_slice_continuous {R T : ℝ} (hRT : R < T) {U : Set ℂ} 
     Continuous (fun r : Icc (-R) R ↦ A r z) := by
   have hs : ContDiffOn ℝ ∞ (fun p : ℝ × ℂ ↦ A p.1 p.2) (radialDomain T ×ˢ U) :=
     contDiffOn_pi.mpr fun i ↦ contDiffOn_pi.mpr (hA i)
-  exact hs.continuousOn.comp_continuous (continuous_subtype_val.prodMk continuous_const)
-    (fun r ↦ ⟨symmetricInterval_subset_radialDomain hRT r.2, hz⟩)
+  exact hs.continuousOn.comp_continuous (continuous_subtypeVal.prodMk continuous_const)
+    (fun r ↦ ⟨symmetricInterval_subset_radialDomain hRT r.property, hz⟩)
 
 /-- Each parameter slice of smooth forcing data is continuous in the radius. -/
 private theorem forcing_slice_continuous {R T : ℝ} (hRT : R < T) {U : Set ℂ} {f : Field}
@@ -282,8 +282,8 @@ private theorem forcing_slice_continuous {R T : ℝ} (hRT : R < T) {U : Set ℂ}
     {z : ℂ} (hz : z ∈ U) : Continuous (fun r : Icc (-R) R ↦ f r z) := by
   have hs : ContDiffOn ℝ ∞ (fun p : ℝ × ℂ ↦ f p.1 p.2) (radialDomain T ×ˢ U) :=
     contDiffOn_pi.mpr hf
-  exact hs.continuousOn.comp_continuous (continuous_subtype_val.prodMk continuous_const)
-    (fun r ↦ ⟨symmetricInterval_subset_radialDomain hRT r.2, hz⟩)
+  exact hs.continuousOn.comp_continuous (continuous_subtypeVal.prodMk continuous_const)
+    (fun r ↦ ⟨symmetricInterval_subset_radialDomain hRT r.property, hz⟩)
 
 /-- The canonical solution for raw matrix coefficients. -/
 noncomputable def assembledSolution {R : ℝ} (hR : 0 ≤ R) (A₀ A₁ : Coeff) (f : Field) : Field :=

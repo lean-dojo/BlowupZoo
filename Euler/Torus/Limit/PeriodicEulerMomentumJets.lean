@@ -628,7 +628,7 @@ private theorem periodicProjectedMomentumJets_smooth (m : ℕ) (u v : smoothPeri
     (periodicVelocityJetInclusion (m + 2) (smoothPeriodicVelocityJetRangeEquiv (m + 2) v)) = _
   rw [extendJetBilinear_apply]
   simp only [boundedPeriodicMomentumOnSmoothJets, LinearMap.mkContinuous₂_apply, LinearMap.comp_apply,
-    LinearMap.compl₂_apply, LinearMap.compr₂_apply, LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply,
+    LinearMap.compl₂_apply, LinearMap.compr₂_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.symm_apply_apply,
     periodicVelocityJets]
 
 /-- On smooth periodic inputs, the bounded momentum map returns the actual

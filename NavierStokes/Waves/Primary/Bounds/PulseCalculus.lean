@@ -169,8 +169,8 @@ theorem joint_jet_bound
     JointODE.rescale_contDiffOn A hA hmap
   have hfr : ContDiffOn ℝ ∞ (JointODE.rescale 0 f) (O ×ˢ T) :=
     JointODE.rescale_contDiffOn f hf hmap
-  have hinside (σ : Icc (0 : ℝ) 1) : σ.1 * t ∈ Icc 0 L := by
-    simpa only [JointODE.affineTime, sub_zero, zero_add] using JointODE.affineTime_mem ht σ.2
+  have hinside (σ : Icc (0 : ℝ) 1) : σ.val * t ∈ Icc 0 L := by
+    simpa only [JointODE.affineTime, sub_zero, zero_add] using JointODE.affineTime_mem ht σ.property
   have hweight : ∀ σ, HasDerivAt (fun r ↦ P (r * t))
       ((t * rate (σ * t)) * P (σ * t)) σ := by
     intro σ
@@ -194,7 +194,7 @@ theorem joint_jet_bound
       (k : ℕ) (hk : k ≤ N) (σ : Icc (0 : ℝ) 1) :
       ‖iteratedFDeriv ℝ k (fun q ↦ JointODE.rescale 0 g (q, σ)) (p, t)‖ ≤
         c (σ * t) * K' * S ^ (m + 1) := by
-    have hσ : |(σ : ℝ)| ≤ 1 := by rw [abs_of_nonneg σ.2.1]; exact σ.2.2
+    have hσ : |(σ : ℝ)| ≤ 1 := by rw [abs_of_nonneg σ.property.1]; exact σ.property.2
     have hc0 := hc (σ * t)
     have hh := rescale_jet_bound (hU.prod hV) hg hσ
       (show timeLinear (σ : ℝ) (p, t) ∈ U ×ˢ V from ⟨hp, hI (hinside σ)⟩)
@@ -505,7 +505,7 @@ variable {D : PhaseJetBounds.Domain ι E} {D' : PhaseJetBounds.Domain ι F}
 /-- Envelope jets are native jets on the domain whose growth is its scale. -/
 theorem EnvelopeJets.iff_nativeJets :
     EnvelopeJets D w f ↔ NativeJets (JetDomain.ofDomain D) w f :=
-  ⟨fun h ↦ ⟨h.1, h.2, h.3⟩, fun h ↦ ⟨h.1, h.2, h.3⟩⟩
+  ⟨fun h ↦ ⟨h.nonneg, h.smooth, h.bound⟩, fun h ↦ ⟨h.nonneg, h.smooth, h.bound⟩⟩
 
 /-- Envelope jets are stable under composition with polynomial-jet maps on matching scales. -/
 theorem EnvelopeJets.comp {f : ι → F → G} {w : ι → F → ℝ}
@@ -568,7 +568,8 @@ theorem homogeneous_family_envelope_jets
     (A i) (hA.smooth i) (P i) (rate i) (hP i) (hdP i) e he (fun _ ↦ 0) contDiffOn_const hz.1
     ⟨hz.2.1.le, hz.2.2.le⟩ (henergy i z.1 hz.1) m N hAj
     (fun k _ v _ ↦ by
-      rw [iteratedFDeriv_fun_zero, Pi.zero_apply, norm_zero]
+      rw [iteratedFDeriv_fun_zero]
+      simp only [norm_zero]
       exact mul_nonneg (mul_nonneg (by linarith)
         (pow_nonneg (zero_le_one.trans (D.one_le_scale i)) _)) (hP i v).le) j hj
   rw [one_mul] at hh
@@ -609,7 +610,7 @@ private theorem pathFamily_polynomial (D : PhaseJetBounds.Domain ι Q)
   have hprod : (∏ j, ‖v j‖) ≤ 1 := Finset.prod_le_one₀ (fun _ _ ↦ norm_nonneg _)
     (fun j _ ↦ hv j)
   exact ((iteratedFDeriv ℝ k (fun q ↦ F i (q, t)) p).le_opNorm v).trans
-    ((mul_le_mul (hm i p t ⟨hp, hI i t.2⟩ k hk) hprod
+    ((mul_le_mul (hm i p t ⟨hp, hI i t.property⟩ k hk) hprod
       (Finset.prod_nonneg (fun _ _ ↦ norm_nonneg _)) hC0).trans_eq (mul_one _))
 
 /-- The parameter-dependent integral of a family with polynomial jets again has

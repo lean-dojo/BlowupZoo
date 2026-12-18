@@ -146,6 +146,271 @@ private theorem parent_covector_transport_kappa_aux (IE ΛD ΛΩ e1 e2 : ℝ) (h
   have hm4 : IE * IE ≤ 1e-3 * IE := by nlinarith
   nlinarith
 
+/-- A nonnegative continuous function integrates to less over a subinterval of `[t₀, τ']`. -/
+private theorem integral_le_of_subinterval_aux (t₀ τ' : ℝ) (hτ : t₀ ≤ τ') (f : ℝ → ℝ)
+    (hf : ContinuousOn f (Icc t₀ τ')) (hf0 : ∀ u ∈ Icc t₀ τ', 0 ≤ f u) :
+    ∀ a ∈ Icc t₀ τ', ∀ b ∈ Icc t₀ τ', a ≤ b → (∫ u in a..b, f u) ≤ ∫ u in t₀..τ', f u := by
+  intro a ha b hb hab
+  exact intervalIntegral.integral_mono_interval ha.1 hab hb.2
+    ((MeasureTheory.ae_restrict_mem measurableSet_Ioc).mono (fun u hu ↦ hf0 u ⟨hu.1.le, hu.2⟩))
+    (hf.intervalIntegrable_of_Icc hτ)
+
+/-- In a strain setting, `τ ↦ Φ' τ u c` is continuous on the window for every `u` and `c`. -/
+private theorem flow_apply_continuousOn_aux (B : ℝ → (R2 →L[ℝ] R2))
+    (Φ' : ℝ → ℝ → (R2 →L[ℝ] R2)) (ξ : ℝ → R2) (t₀ τ' : ℝ)
+    (hsetξ : Tower.StrainSetting B Φ' ξ t₀ τ') :
+    ∀ u ∈ Icc t₀ τ', ∀ c : R2, ContinuousOn (fun τ ↦ Φ' τ u c) (Icc t₀ τ') := by
+  intro u hu c τ hτ
+  exact ((hsetξ.flow.eqn u hu τ hτ).clm_apply
+    (hasDerivWithinAt_const τ (Icc t₀ τ') c)).continuousWithinAt
+
+/-- The strain of `B` along a unit vector `v` is at most `‖B‖`. -/
+private theorem symPart_perp_abs_le_opNorm_aux (B : R2 →L[ℝ] R2) (v : R2) (hv : ‖v‖ = 1) :
+    |Tower.symPart B v (Layer.perp v)| ≤ ‖B‖ := by
+  have hp : ‖Layer.perp v‖ = 1 := by rw [Tower.frame2D_facts_aux_norm_perp, hv]
+  unfold Tower.symPart
+  have e1 : |inner ℝ (B v) (Layer.perp v)| ≤ ‖B‖ := by
+    calc |inner ℝ (B v) (Layer.perp v)| ≤ ‖B v‖ * ‖Layer.perp v‖ := abs_real_inner_le_norm _ _
+      _ ≤ ‖B‖ * ‖v‖ * ‖Layer.perp v‖ := mul_le_mul_of_nonneg_right (B.le_opNorm v) (norm_nonneg _)
+      _ = ‖B‖ := by rw [hv, hp, mul_one, mul_one]
+  have e2 : |inner ℝ v (B (Layer.perp v))| ≤ ‖B‖ := by
+    calc |inner ℝ v (B (Layer.perp v))| ≤ ‖v‖ * ‖B (Layer.perp v)‖ := abs_real_inner_le_norm _ _
+      _ ≤ ‖v‖ * (‖B‖ * ‖Layer.perp v‖) :=
+        mul_le_mul_of_nonneg_left (B.le_opNorm _) (norm_nonneg _)
+      _ = ‖B‖ := by rw [hv, hp, one_mul, mul_one]
+  rw [abs_div, abs_two]
+  have := abs_add_le (inner ℝ (B v) (Layer.perp v)) (inner ℝ v (B (Layer.perp v)))
+  linarith
+
+/-- If `N` is the shear `Ω v ⊗ v^⊥` up to an error of norm at most `E` and `‖v‖ = 1`, the strain of
+`D - N` along `v` is at most `‖D‖ + |Ω| / 2 + E`. -/
+private theorem symPart_sub_shear_abs_le_aux (D N : R2 →L[ℝ] R2) (Ω E : ℝ) (v : R2)
+    (hv : ‖v‖ = 1)
+    (hE : ‖N - Ω • ContinuousLinearMap.smulRight (innerSL ℝ v) (Layer.perp v)‖ ≤ E) :
+    |Tower.symPart (D - N) v (Layer.perp v)| ≤ ‖D‖ + (1 / 2) * |Ω| + E := by
+  set P := ContinuousLinearMap.smulRight (innerSL ℝ v) (Layer.perp v)
+  have hdec : D - N = D + ((-Ω) • P + (-(N - Ω • P))) := by
+    rw [neg_smul]
+    abel
+  rw [hdec, Tower.strain_rate_sym_add_aux, Tower.strain_rate_sym_add_aux,
+    Tower.strain_rate_sym_smul_aux]
+  have h1 := symPart_perp_abs_le_opNorm_aux D v hv
+  have h2 := Tower.strain_rate_sym_term_aux v v hv hv
+  have h3 := symPart_perp_abs_le_opNorm_aux (-(N - Ω • P)) v hv
+  rw [norm_neg] at h3
+  have h4 : |(-Ω) * Tower.symPart P v (Layer.perp v)| ≤ (1 / 2) * |Ω| := by
+    rw [abs_mul, abs_neg]
+    exact (mul_le_mul_of_nonneg_left h2 (abs_nonneg _)).trans_eq (by ring)
+  have h5 := abs_add_le (Tower.symPart D v (Layer.perp v))
+    ((-Ω) * Tower.symPart P v (Layer.perp v) + Tower.symPart (-(N - Ω • P)) v (Layer.perp v))
+  have h6 := abs_add_le ((-Ω) * Tower.symPart P v (Layer.perp v))
+    (Tower.symPart (-(N - Ω • P)) v (Layer.perp v))
+  linarith
+
+/-- The integrated shear `K` between `τ ≤ u` in the window is at most `2 cM cW ∫ b` when the strain
+of `B` along `ξ` is at most `b ≥ 0`, and `ξ` grows by at most `cW` and shrinks by at most `cM`. -/
+private theorem strainK_abs_le_aux (t₀ τ' : ℝ) (hτ : t₀ ≤ τ') (B : ℝ → (R2 →L[ℝ] R2))
+    (ξ : ℝ → R2) (b : ℝ → ℝ) (cW cM : ℝ) (hE1pos : 0 < cW) (hE2pos : 0 < cM)
+    (hB : ContinuousOn B (Icc t₀ τ')) (hξc : ContinuousOn ξ (Icc t₀ τ'))
+    (hxi : ∀ u ∈ Icc t₀ τ', ξ u ≠ 0)
+    (hwin : ∀ s ∈ Icc t₀ τ', ∀ u ∈ Icc t₀ τ', ‖ξ u‖ ≤ cW * ‖ξ s‖)
+    (hmono : ∀ s ∈ Icc t₀ τ', ∀ u ∈ Icc t₀ τ', s ≤ u → ‖ξ s‖ ≤ cM * ‖ξ u‖)
+    (hbndc : ContinuousOn b (Icc t₀ τ')) (hbnd0 : ∀ σ ∈ Icc t₀ τ', 0 ≤ b σ)
+    (hSD' : ∀ σ ∈ Icc t₀ τ', |Tower.symPart (B σ) (Tower.unitVec (ξ σ))
+      (Layer.perp (Tower.unitVec (ξ σ)))| ≤ b σ) :
+    ∀ τ ∈ Icc t₀ τ', ∀ u ∈ Icc t₀ τ', τ ≤ u →
+      |Tower.strainK B ξ τ u| ≤ 2 * (cM * cW) * ∫ σ in t₀..τ', b σ := by
+  set J : Set ℝ := Icc t₀ τ'
+  intro τ hτJ u hu hτu
+  have hsub : Icc τ u ⊆ J := Icc_subset_Icc hτJ.1 hu.2
+  have hFc := Tower.continuousOn_strainK_integrand B ξ J hB hξc hxi
+  have hFi : IntervalIntegrable
+      (fun σ ↦ Tower.symPart (B σ) (Tower.unitVec (ξ σ))
+        (Layer.perp (Tower.unitVec (ξ σ))) / ‖ξ σ‖ ^ 2)
+      MeasureTheory.volume τ u := (hFc.mono hsub).intervalIntegrable_of_Icc hτu
+  have hbi : IntervalIntegrable (fun σ ↦ 2 * (cM * cW) * b σ) MeasureTheory.volume τ u :=
+    ((continuousOn_const.mul hbndc).mono hsub).intervalIntegrable_of_Icc hτu
+  have hpt : ∀ σ ∈ Icc τ u,
+      2 * ‖ξ τ‖ * ‖ξ u‖ * |Tower.symPart (B σ) (Tower.unitVec (ξ σ))
+        (Layer.perp (Tower.unitVec (ξ σ))) / ‖ξ σ‖ ^ 2| ≤ 2 * (cM * cW) * b σ := by
+    intro σ hσ
+    have hσJ : σ ∈ J := hsub hσ
+    have hξσ : 0 < ‖ξ σ‖ := norm_pos_iff.mpr (hxi σ hσJ)
+    have hw1 : ‖ξ τ‖ ≤ cM * ‖ξ σ‖ := hmono τ hτJ σ hσJ hσ.1
+    have hw2 : ‖ξ u‖ ≤ cW * ‖ξ σ‖ := hwin σ hσJ u hu
+    have hwt : ‖ξ τ‖ * ‖ξ u‖ / ‖ξ σ‖ ^ 2 ≤ cM * cW := by
+      rw [div_le_iff₀ (by positivity)]
+      calc ‖ξ τ‖ * ‖ξ u‖ ≤ (cM * ‖ξ σ‖) * (cW * ‖ξ σ‖) :=
+            mul_le_mul hw1 hw2 (norm_nonneg _) (by positivity)
+        _ = cM * cW * ‖ξ σ‖ ^ 2 := by ring
+    rw [abs_div, abs_of_pos (by positivity : (0 : ℝ) < ‖ξ σ‖ ^ 2)]
+    calc 2 * ‖ξ τ‖ * ‖ξ u‖ * (|Tower.symPart (B σ) (Tower.unitVec (ξ σ))
+        (Layer.perp (Tower.unitVec (ξ σ)))| / ‖ξ σ‖ ^ 2)
+        = 2 * (‖ξ τ‖ * ‖ξ u‖ / ‖ξ σ‖ ^ 2) * |Tower.symPart (B σ) (Tower.unitVec (ξ σ))
+          (Layer.perp (Tower.unitVec (ξ σ)))| := by
+          ring
+      _ ≤ 2 * (cM * cW) * b σ := by
+          apply mul_le_mul (mul_le_mul_of_nonneg_left hwt (by norm_num))
+              (hSD' σ hσJ) (abs_nonneg _)
+          positivity
+  unfold Tower.strainK
+  calc |(-2) * ‖ξ τ‖ * ‖ξ u‖ *
+        ∫ σ in τ..u, Tower.symPart (B σ) (Tower.unitVec (ξ σ))
+          (Layer.perp (Tower.unitVec (ξ σ))) / ‖ξ σ‖ ^ 2|
+      = 2 * ‖ξ τ‖ * ‖ξ u‖ *
+        |∫ σ in τ..u, Tower.symPart (B σ) (Tower.unitVec (ξ σ))
+          (Layer.perp (Tower.unitVec (ξ σ))) /
+          ‖ξ σ‖ ^ 2| := by
+        norm_num
+    _ ≤ 2 * ‖ξ τ‖ * ‖ξ u‖ *
+        ∫ σ in τ..u, |Tower.symPart (B σ) (Tower.unitVec (ξ σ))
+          (Layer.perp (Tower.unitVec (ξ σ))) / ‖ξ σ‖ ^ 2| :=
+        mul_le_mul_of_nonneg_left (intervalIntegral.abs_integral_le_integral_abs hτu)
+          (by positivity)
+    _ = ∫ σ in τ..u, 2 * ‖ξ τ‖ * ‖ξ u‖ *
+        |Tower.symPart (B σ) (Tower.unitVec (ξ σ)) (Layer.perp (Tower.unitVec (ξ σ))) /
+            ‖ξ σ‖ ^ 2| := by
+        norm_num
+    _ ≤ ∫ σ in τ..u, 2 * (cM * cW) * b σ :=
+        intervalIntegral.integral_mono_on hτu (hFi.abs.const_mul _) hbi hpt
+    _ = 2 * (cM * cW) * ∫ σ in τ..u, b σ := by norm_num
+    _ ≤ 2 * (cM * cW) * ∫ σ in t₀..τ', b σ :=
+        mul_le_mul_of_nonneg_left
+          (integral_le_of_subinterval_aux t₀ τ' hτ b hbndc hbnd0 τ hτJ u hu hτu) (by positivity)
+
+/-- In the strain setting the flow from `u` back to `τ ≤ u` maps `ξ̂^⊥ (u)` to `G⁻¹ ξ̂^⊥ (τ)` and
+`ξ̂ (u)` to `G ξ̂ (τ) + K ξ̂^⊥ (τ)`, with `G = stretchG ξ τ u` and `K = strainK B ξ τ u`. -/
+private theorem flow_apply_unitVec_frame_back_aux (B : ℝ → (R2 →L[ℝ] R2))
+    (Φ' : ℝ → ℝ → (R2 →L[ℝ] R2)) (ξ : ℝ → R2) (t₀ τ' : ℝ)
+    (hsetξ : Tower.StrainSetting B Φ' ξ t₀ τ') :
+    ∀ τ ∈ Icc t₀ τ', ∀ u ∈ Icc t₀ τ', τ ≤ u →
+      Φ' τ u (Layer.perp (Tower.unitVec (ξ u))) =
+        (Tower.stretchG ξ τ u)⁻¹ • Layer.perp (Tower.unitVec (ξ τ)) ∧
+      Φ' τ u (Tower.unitVec (ξ u)) = Tower.stretchG ξ τ u • Tower.unitVec (ξ τ) +
+        Tower.strainK B ξ τ u • Layer.perp (Tower.unitVec (ξ τ)) := by
+  intro τ hτJ u hu hτu
+  obtain ⟨hi, hii⟩ := Tower.flow_apply_unitVec_frame B Φ' ξ t₀ τ' hsetξ τ hτJ u hu hτu
+  have hG : 0 < Tower.stretchG ξ τ u := by
+    unfold Tower.stretchG
+    exact div_pos (norm_pos_iff.mpr (hsetξ.ne u hu)) (norm_pos_iff.mpr (hsetξ.ne τ hτJ))
+  have hG0 : Tower.stretchG ξ τ u ≠ 0 := hG.ne'
+  have hinv := Layer.linPropagator_inv B t₀ τ' hsetξ.cont Φ' hsetξ.flow u hu τ hτJ
+  have e1 : Φ' τ u (Φ' u τ (Layer.perp (Tower.unitVec (ξ τ)))) =
+      Layer.perp (Tower.unitVec (ξ τ)) := by
+    rw [← ContinuousLinearMap.comp_apply, hinv, ContinuousLinearMap.id_apply]
+  have e2 : Φ' τ u (Φ' u τ (Tower.unitVec (ξ τ))) = Tower.unitVec (ξ τ) := by
+    rw [← ContinuousLinearMap.comp_apply, hinv, ContinuousLinearMap.id_apply]
+  rw [hi, map_smul] at e1
+  have hTp : Φ' τ u (Layer.perp (Tower.unitVec (ξ u))) =
+      (Tower.stretchG ξ τ u)⁻¹ • Layer.perp (Tower.unitVec (ξ τ)) := by
+    calc Φ' τ u (Layer.perp (Tower.unitVec (ξ u)))
+        = (Tower.stretchG ξ τ u)⁻¹ •
+          (Tower.stretchG ξ τ u • Φ' τ u (Layer.perp (Tower.unitVec (ξ u)))) := by
+          rw [smul_smul, inv_mul_cancel₀ hG0, one_smul]
+      _ = (Tower.stretchG ξ τ u)⁻¹ • Layer.perp (Tower.unitVec (ξ τ)) := by rw [e1]
+  rw [hii, map_sub, map_smul, map_smul, hTp] at e2
+  have e3 : (Tower.stretchG ξ τ u)⁻¹ • Φ' τ u (Tower.unitVec (ξ u)) =
+      Tower.unitVec (ξ τ) + Tower.strainK B ξ τ u •
+        ((Tower.stretchG ξ τ u)⁻¹ • Layer.perp (Tower.unitVec (ξ τ))) :=
+    sub_eq_iff_eq_add.mp e2
+  refine ⟨hTp, ?_⟩
+  have h4 : Φ' τ u (Tower.unitVec (ξ u)) =
+      Tower.stretchG ξ τ u • ((Tower.stretchG ξ τ u)⁻¹ • Φ' τ u (Tower.unitVec (ξ u))) := by
+    rw [smul_smul, mul_inv_cancel₀ hG0, one_smul]
+  rw [h4, e3, smul_add, smul_smul, smul_smul,
+    show Tower.stretchG ξ τ u * Tower.strainK B ξ τ u * (Tower.stretchG ξ τ u)⁻¹ =
+      Tower.strainK B ξ τ u from by field_simp]
+
+/-- A covector `ζ` dual-transported by `D` from `ξ (t₀)`, with `ξ` dual-transported by `D - Nf`,
+satisfies `⟪c, ζ u⟫ = ⟪ξ u, c⟫ - ∫_{t₀}^u ⟪Nf τ (Φ' τ u c), ζ τ⟫`. -/
+private theorem dual_transport_inner_aux (t₀ τ' : ℝ) (D Nf : ℝ → (R2 →L[ℝ] R2))
+    (Φ' : ℝ → ℝ → (R2 →L[ℝ] R2)) (ξ ζ : ℝ → R2) (hDu : ContinuousOn Nf (Icc t₀ τ'))
+    (hsetξ : Tower.StrainSetting (fun u ↦ D u - Nf u) Φ' ξ t₀ τ')
+    (hζdual : Tower.IsDualTransported D (Icc t₀ τ') ζ) (hζ0 : ζ t₀ = ξ t₀) :
+    ∀ u ∈ Icc t₀ τ', ∀ c : R2,
+      inner ℝ c (ζ u) = inner ℝ (ξ u) c - ∫ τ in t₀..u, inner ℝ (Nf τ (Φ' τ u c)) (ζ τ) := by
+  set J : Set ℝ := Icc t₀ τ'
+  intro u hu c
+  have ht₀J : t₀ ∈ J := left_mem_Icc.mpr (hu.1.trans hu.2)
+  have hζc : ContinuousOn ζ J := fun u hu ↦ (hζdual u hu).continuousWithinAt
+  have hderiv : ∀ τ ∈ J, HasDerivWithinAt (fun τ ↦ inner ℝ (Φ' τ u c) (ζ τ))
+      (-(inner ℝ (Nf τ (Φ' τ u c)) (ζ τ))) J τ := by
+    intro τ hτ
+    have h1 : HasDerivWithinAt (fun τ ↦ Φ' τ u c) ((D τ - Nf τ) (Φ' τ u c)) J τ := by
+      have := (hsetξ.flow.eqn u hu τ hτ).clm_apply (hasDerivWithinAt_const τ J c)
+      simpa using this
+    have h2 := h1.inner ℝ (hζdual τ hτ)
+    refine h2.congr_deriv ?_
+    rw [inner_neg_right, ContinuousLinearMap.adjoint_inner_right]
+    change -(inner ℝ (D τ ((Φ' τ u) c)) (ζ τ)) + inner ℝ ((D τ - Nf τ) ((Φ' τ u) c)) (ζ τ) =
+      -(inner ℝ (Nf τ ((Φ' τ u) c)) (ζ τ))
+    rw [sub_apply, inner_sub_left]
+    ring
+  have hsub : Icc t₀ u ⊆ J := Icc_subset_Icc le_rfl hu.2
+  have hcont_h : ContinuousOn (fun τ ↦ inner ℝ (Φ' τ u c) (ζ τ)) (Icc t₀ u) :=
+    fun τ hτ ↦ ((hderiv τ (hsub hτ)).continuousWithinAt).mono hsub
+  have hIc : ContinuousOn (fun τ ↦ inner ℝ (Nf τ (Φ' τ u c)) (ζ τ)) J :=
+    (hDu.clm_apply (flow_apply_continuousOn_aux _ Φ' ξ t₀ τ' hsetξ u hu c)).inner hζc
+  have hint : IntervalIntegrable (fun τ ↦ -(inner ℝ (Nf τ (Φ' τ u c)) (ζ τ)))
+      MeasureTheory.volume t₀ u := (hIc.neg.mono hsub).intervalIntegrable_of_Icc hu.1
+  have hftc := intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le hu.1 hcont_h
+    (fun τ hτ ↦ (hderiv τ (hsub (Ioo_subset_Icc_self hτ))).hasDerivAt
+      (Icc_mem_nhds hτ.1 (lt_of_lt_of_le hτ.2 hu.2))) hint
+  rw [intervalIntegral.integral_neg] at hftc
+  have hu0 : inner ℝ (Φ' u u c) (ζ u) = inner ℝ c (ζ u) := by
+    rw [hsetξ.flow.init u hu, ContinuousLinearMap.id_apply]
+  have ht0 : inner ℝ (Φ' t₀ u c) (ζ t₀) = inner ℝ (ξ u) c := by
+    rw [hζ0, real_inner_comm, Tower.inner_flow_eq _ Φ' ξ t₀ τ' hsetξ u hu t₀ ht₀J c]
+  rw [hu0, ht0] at hftc
+  linarith
+
+/-- `|⟪A v, z⟫| ≤ a Z` for a unit vector `v`, `‖A‖ ≤ a` and `‖z‖ ≤ Z`. -/
+private theorem abs_inner_apply_unit_le_aux (A : R2 →L[ℝ] R2) (v z : R2) (a Z : ℝ)
+    (hv : ‖v‖ = 1) (hA : ‖A‖ ≤ a) (hz : ‖z‖ ≤ Z) (ha : 0 ≤ a) : |inner ℝ (A v) z| ≤ a * Z := by
+  calc |inner ℝ (A v) z| ≤ ‖A v‖ * ‖z‖ := abs_real_inner_le_norm _ _
+    _ ≤ (‖A‖ * ‖v‖) * ‖z‖ := mul_le_mul_of_nonneg_right (A.le_opNorm _) (norm_nonneg _)
+    _ ≤ a * Z := by
+        rw [hv, mul_one]
+        exact mul_le_mul hA hz (norm_nonneg _) ha
+
+/-- `|G (Ω p + q) + K r| ≤ cW (|Ω| A + B) + Kst B` when `0 < G ≤ cW`, `|K| ≤ Kst`, `|p| ≤ A`,
+`|q| ≤ B` and `|r| ≤ B`. -/
+private theorem abs_frame_combo_le_aux (G K Ω p q r cW Kst A B : ℝ) (hG : 0 < G) (hGle : G ≤ cW)
+    (hK : |K| ≤ Kst) (hp : |p| ≤ A) (hq : |q| ≤ B) (hr : |r| ≤ B) :
+    |G * (Ω * p + q) + K * r| ≤ cW * (|Ω| * A + B) + Kst * B := by
+  have hsum : |Ω * p + q| ≤ |Ω| * A + B := by
+    calc |Ω * p + q| ≤ |Ω * p| + |q| := abs_add_le _ _
+      _ ≤ |Ω| * A + B := by
+          rw [abs_mul]
+          exact add_le_add (mul_le_mul_of_nonneg_left hp (abs_nonneg _)) hq
+  calc |G * (Ω * p + q) + K * r| ≤ |G * (Ω * p + q)| + |K * r| := abs_add_le _ _
+    _ = G * |Ω * p + q| + |K| * |r| := by rw [abs_mul, abs_mul, abs_of_pos hG]
+    _ ≤ cW * (|Ω| * A + B) + Kst * B :=
+        add_le_add (mul_le_mul hGle hsum (abs_nonneg _) (hG.le.trans hGle))
+          (mul_le_mul hK hr (abs_nonneg _) ((abs_nonneg K).trans hK))
+
+/-- Splitting `ζ - ξ` along the frame `ξ̂, ξ̂^⊥`: `‖ζ - ξ‖ ≤ |⟪ξ̂, ζ⟫ - ‖ξ‖| + |⟪ξ̂^⊥, ζ⟫|`. -/
+private theorem norm_sub_le_frame_aux (ξ ζ : R2) (hξ : ξ ≠ 0) :
+    ‖ζ - ξ‖ ≤ |inner ℝ (Tower.unitVec ξ) ζ - ‖ξ‖| +
+      |inner ℝ (Layer.perp (Tower.unitVec ξ)) ζ| := by
+  have hunit := Tower.frame2D_facts_aux_unit_norm _ hξ
+  have hexp := Tower.frame2D_facts_aux_expand (Tower.unitVec ξ) ζ hunit
+  have hξu : ξ = ‖ξ‖ • Tower.unitVec ξ := by
+    unfold Tower.unitVec
+    rw [smul_smul, mul_one_div_cancel (norm_pos_iff.mpr hξ).ne', one_smul]
+  have step : ζ - ξ = (inner ℝ (Tower.unitVec ξ) ζ • Tower.unitVec ξ +
+      inner ℝ (Layer.perp (Tower.unitVec ξ)) ζ • Layer.perp (Tower.unitVec ξ)) -
+        ‖ξ‖ • Tower.unitVec ξ := by
+    conv_rhs => rw [← hξu, ← hexp]
+  have e1 : ζ - ξ = (inner ℝ (Tower.unitVec ξ) ζ - ‖ξ‖) • Tower.unitVec ξ +
+      inner ℝ (Layer.perp (Tower.unitVec ξ)) ζ • Layer.perp (Tower.unitVec ξ) := by
+    rw [step, sub_smul]
+    abel
+  rw [e1]
+  refine (norm_add_le _ _).trans_eq ?_
+  rw [norm_smul, norm_smul, Real.norm_eq_abs, Real.norm_eq_abs,
+    Tower.frame2D_facts_aux_norm_perp, hunit, mul_one, mul_one]
+
 /-- The covector `ζ` transported by `D` from `ξ (t₀)` stays within `0.0022 Z` of the parent's wave
 vector `ξ` whenever `‖ζ‖ ≤ Z`, provided the parent's own gradient is a single shear up to an error
 `Eown` with small integral and the parent's wave vector changes length little. -/
@@ -181,9 +446,7 @@ theorem parent_covector_transport_dev_aux (t₀ τ' : ℝ) (hτ : t₀ ≤ τ') 
   have hE2pos : 0 < cM := by linarith [hcM.1]
   have hζc : ContinuousOn ζ J := fun u hu ↦ (hζdual u hu).continuousWithinAt
   have hξc : ContinuousOn ξ J := fun u hu ↦ (hsetξ.dual u hu).continuousWithinAt
-  have hΦ'c : ∀ u ∈ J, ∀ c : R2, ContinuousOn (fun τ ↦ Φ' τ u c) J := by
-    intro u hu c τ hτ
-    exact ((hsetξ.flow.eqn u hu τ hτ).clm_apply (hasDerivWithinAt_const τ J c)).continuousWithinAt
+  have hΦ'c := flow_apply_continuousOn_aux D' Φ' ξ t₀ τ' hsetξ
   set IE := ∫ u in t₀..τ', Eown u
   set ΛD := ∫ u in t₀..τ', ‖D u‖ with hΛD
   set ΛΩ := ∫ u in t₀..τ', |Ω u| with hΛΩ
@@ -200,12 +463,7 @@ theorem parent_covector_transport_dev_aux (t₀ τ' : ℝ) (hτ : t₀ ≤ τ') 
   have hΛΩ0 : 0 ≤ ΛΩ := intervalIntegral.integral_nonneg hτ (fun u _ ↦ abs_nonneg _)
   have hsplit : (∫ u in t₀..τ', (‖D u‖ + |Ω u|)) = ΛD + ΛΩ := by cas
   have hEint' : IE * (2 + 3 * (ΛD + ΛΩ)) ≤ 2e-3 := by rw [← hsplit]; exact hEint
-  have hsubint : ∀ (f : ℝ → ℝ), ContinuousOn f J → (∀ u ∈ J, 0 ≤ f u) →
-      ∀ a ∈ J, ∀ b ∈ J, a ≤ b → (∫ u in a..b, f u) ≤ ∫ u in t₀..τ', f u := by
-    intro f hf hf0 a ha b hb hab
-    exact intervalIntegral.integral_mono_interval ha.1 hab hb.2
-      ((MeasureTheory.ae_restrict_mem measurableSet_Ioc).mono (fun u hu ↦ hf0 u ⟨hu.1.le, hu.2⟩))
-      (hf.intervalIntegrable_of_Icc hτ)
+  have hsubint := integral_le_of_subinterval_aux t₀ τ' hτ
   have hPapply : ∀ u (x : R2), Pf u x =
       inner ℝ (Tower.unitVec (ξ u)) x • Layer.perp (Tower.unitVec (ξ u)) := by
     intro u x
@@ -223,59 +481,9 @@ theorem parent_covector_transport_dev_aux (t₀ τ' : ℝ) (hτ : t₀ ≤ τ') 
     change Nf u = (Ω u) • Pf u + (Nf u - (Ω u) • Pf u)
     abel
   have hEfle : ∀ u ∈ J, ‖Ef u‖ ≤ Eown u := fun u hu ↦ hE u hu
-  have hsym_le : ∀ (B : R2 →L[ℝ] R2) (v : R2), ‖v‖ = 1 →
-      |Tower.symPart B v (Layer.perp v)| ≤ ‖B‖ := by
-    intro B v hv
-    have hp : ‖Layer.perp v‖ = 1 := by rw [Tower.frame2D_facts_aux_norm_perp, hv]
-    unfold Tower.symPart
-    have e1 : |inner ℝ (B v) (Layer.perp v)| ≤ ‖B‖ := by
-      calc |inner ℝ (B v) (Layer.perp v)| ≤ ‖B v‖ * ‖Layer.perp v‖ := abs_real_inner_le_norm _ _
-        _ ≤ ‖B‖ * ‖v‖ * ‖Layer.perp v‖ := mul_le_mul_of_nonneg_right (B.le_opNorm v) (norm_nonneg _)
-        _ = ‖B‖ := by rw [hv, hp, mul_one, mul_one]
-    have e2 : |inner ℝ v (B (Layer.perp v))| ≤ ‖B‖ := by
-      calc |inner ℝ v (B (Layer.perp v))| ≤ ‖v‖ * ‖B (Layer.perp v)‖ := abs_real_inner_le_norm _ _
-        _ ≤ ‖v‖ * (‖B‖ * ‖Layer.perp v‖) :=
-          mul_le_mul_of_nonneg_left (B.le_opNorm _) (norm_nonneg _)
-        _ = ‖B‖ := by rw [hv, hp, one_mul, mul_one]
-    rw [abs_div, abs_two]
-    have := abs_add_le (inner ℝ (B v) (Layer.perp v)) (inner ℝ v (B (Layer.perp v)))
-    linarith
   have hSD' : ∀ σ ∈ J, |Tower.symPart (D' σ) (Tower.unitVec (ξ σ))
-      (Layer.perp (Tower.unitVec (ξ σ)))| ≤
-      ‖D σ‖ + (1 / 2) * |Ω σ| + Eown σ := by
-    intro σ hσ
-    have hdec : D' σ = D σ + ((-(Ω σ)) • Pf σ + (-(Ef σ))) := by
-      rw [show D' σ = D σ - Nf σ from rfl, hNf_dec σ]
-      refine ContinuousLinearMap.ext (fun x ↦ ?_)
-      simp only [sub_apply, add_apply, neg_apply,
-        smul_apply, neg_smul]
-      abel
-    rw [hdec, Tower.strain_rate_sym_add_aux, Tower.strain_rate_sym_add_aux,
-        Tower.strain_rate_sym_smul_aux]
-    have h1 := hsym_le (D σ) _ (hunit σ hσ)
-    have h2 := Tower.strain_rate_sym_term_aux (Tower.unitVec (ξ σ)) (Tower.unitVec (ξ σ))
-        (hunit σ hσ) (hunit σ hσ)
-    have h3 := hsym_le (-(Ef σ)) _ (hunit σ hσ)
-    rw [norm_neg] at h3
-    have h4 := hEfle σ hσ
-    calc |Tower.symPart (D σ) (Tower.unitVec (ξ σ)) (Layer.perp (Tower.unitVec (ξ σ))) +
-          ((-(Ω σ)) * Tower.symPart (Pf σ) (Tower.unitVec (ξ σ))
-            (Layer.perp (Tower.unitVec (ξ σ))) +
-            Tower.symPart (-(Ef σ)) (Tower.unitVec (ξ σ)) (Layer.perp (Tower.unitVec (ξ σ))))|
-        ≤ |Tower.symPart (D σ) (Tower.unitVec (ξ σ)) (Layer.perp (Tower.unitVec (ξ σ)))| +
-          (|(-(Ω σ)) * Tower.symPart (Pf σ) (Tower.unitVec (ξ σ))
-            (Layer.perp (Tower.unitVec (ξ σ)))| +
-            |Tower.symPart (-(Ef σ)) (Tower.unitVec (ξ σ)) (Layer.perp (Tower.unitVec (ξ σ)))|) :=
-          le_trans (abs_add_le _ _) (add_le_add le_rfl (abs_add_le _ _))
-      _ ≤ ‖D σ‖ + ((1 / 2) * |Ω σ| + Eown σ) := by
-          apply add_le_add h1 (add_le_add _ (le_trans h3 h4))
-          rw [abs_mul, abs_neg]
-          calc |Ω σ| * |Tower.symPart (Pf σ) (Tower.unitVec (ξ σ))
-                (Layer.perp (Tower.unitVec (ξ σ)))| ≤
-                |Ω σ| * (1 / 2) :=
-                mul_le_mul_of_nonneg_left h2 (abs_nonneg _)
-            _ = (1 / 2) * |Ω σ| := by ring
-      _ = ‖D σ‖ + (1 / 2) * |Ω σ| + Eown σ := by ring
+      (Layer.perp (Tower.unitVec (ξ σ)))| ≤ ‖D σ‖ + (1 / 2) * |Ω σ| + Eown σ :=
+    fun σ hσ ↦ symPart_sub_shear_abs_le_aux (D σ) (Nf σ) (Ω σ) (Eown σ) _ (hunit σ hσ) (hE σ hσ)
   have hbndc : ContinuousOn (fun σ ↦ ‖D σ‖ + (1 / 2) * |Ω σ| + Eown σ) J :=
     (hDn.add (continuousOn_const.mul hΩa)).add hEc
   have hbnd0 : ∀ σ ∈ J, 0 ≤ ‖D σ‖ + (1 / 2) * |Ω σ| + Eown σ := by
@@ -285,151 +493,16 @@ theorem parent_covector_transport_dev_aux (t₀ τ' : ℝ) (hτ : t₀ ≤ τ') 
   have hKbound : ∀ τ ∈ J, ∀ u ∈ J, τ ≤ u →
       |Tower.strainK D' ξ τ u| ≤ 2 * (cM * cW) * (ΛD + (1 / 2) * ΛΩ + IE) := by
     intro τ hτJ u hu hτu
-    have hsub : Icc τ u ⊆ J := Icc_subset_Icc hτJ.1 hu.2
-    have hFc := Tower.continuousOn_strainK_integrand D' ξ J hsetξ.cont hξc hxi
-    have hFi : IntervalIntegrable
-        (fun σ ↦ Tower.symPart (D' σ) (Tower.unitVec (ξ σ))
-          (Layer.perp (Tower.unitVec (ξ σ))) / ‖ξ σ‖ ^ 2)
-        MeasureTheory.volume τ u := by
-      apply (hFc.mono _).intervalIntegrable
-      rw [uIcc_of_le hτu]
-      exact hsub
-    have hbi : IntervalIntegrable
-        (fun σ ↦ 2 * (cM * cW) * (‖D σ‖ + (1 / 2) * |Ω σ| + Eown σ))
-        MeasureTheory.volume τ u := by
-      apply ((continuousOn_const.mul hbndc).mono _).intervalIntegrable
-      rw [uIcc_of_le hτu]
-      exact hsub
-    have hpt : ∀ σ ∈ Icc τ u,
-        2 * ‖ξ τ‖ * ‖ξ u‖ * |Tower.symPart (D' σ) (Tower.unitVec (ξ σ))
-          (Layer.perp (Tower.unitVec (ξ σ))) / ‖ξ σ‖ ^ 2| ≤
-          2 * (cM * cW) * (‖D σ‖ + (1 / 2) * |Ω σ| + Eown σ) := by
-      intro σ hσ
-      have hσJ : σ ∈ J := hsub hσ
-      have hξσ := hξpos σ hσJ
-      have hw1 : ‖ξ τ‖ ≤ cM * ‖ξ σ‖ := hmono τ hτJ σ hσJ hσ.1
-      have hw2 : ‖ξ u‖ ≤ cW * ‖ξ σ‖ := hwin σ hσJ u hu
-      have hwt : ‖ξ τ‖ * ‖ξ u‖ / ‖ξ σ‖ ^ 2 ≤ cM * cW := by
-        rw [div_le_iff₀ (by positivity)]
-        calc ‖ξ τ‖ * ‖ξ u‖ ≤ (cM * ‖ξ σ‖) * (cW * ‖ξ σ‖) :=
-              mul_le_mul hw1 hw2 (norm_nonneg _) (by positivity)
-          _ = cM * cW * ‖ξ σ‖ ^ 2 := by ring
-      rw [abs_div, abs_of_pos (by positivity : (0 : ℝ) < ‖ξ σ‖ ^ 2)]
-      calc 2 * ‖ξ τ‖ * ‖ξ u‖ * (|Tower.symPart (D' σ) (Tower.unitVec (ξ σ))
-          (Layer.perp (Tower.unitVec (ξ σ)))| / ‖ξ σ‖ ^ 2)
-          = 2 * (‖ξ τ‖ * ‖ξ u‖ / ‖ξ σ‖ ^ 2) * |Tower.symPart (D' σ) (Tower.unitVec (ξ σ))
-            (Layer.perp (Tower.unitVec (ξ σ)))| := by
-            ring
-        _ ≤ 2 * (cM * cW) * (‖D σ‖ + (1 / 2) * |Ω σ| + Eown σ) := by
-            apply mul_le_mul (mul_le_mul_of_nonneg_left hwt (by norm_num))
-                (hSD' σ hσJ) (abs_nonneg _)
-            positivity
-    unfold Tower.strainK
-    calc |(-2) * ‖ξ τ‖ * ‖ξ u‖ *
-          ∫ σ in τ..u, Tower.symPart (D' σ) (Tower.unitVec (ξ σ))
-            (Layer.perp (Tower.unitVec (ξ σ))) / ‖ξ σ‖ ^ 2|
-        = 2 * ‖ξ τ‖ * ‖ξ u‖ *
-          |∫ σ in τ..u, Tower.symPart (D' σ) (Tower.unitVec (ξ σ))
-            (Layer.perp (Tower.unitVec (ξ σ))) /
-            ‖ξ σ‖ ^ 2| := by
-          norm_num
-      _ ≤ 2 * ‖ξ τ‖ * ‖ξ u‖ *
-          ∫ σ in τ..u, |Tower.symPart (D' σ) (Tower.unitVec (ξ σ))
-            (Layer.perp (Tower.unitVec (ξ σ))) / ‖ξ σ‖ ^ 2| :=
-          mul_le_mul_of_nonneg_left (intervalIntegral.abs_integral_le_integral_abs hτu)
-            (by positivity)
-      _ = ∫ σ in τ..u, 2 * ‖ξ τ‖ * ‖ξ u‖ *
-          |Tower.symPart (D' σ) (Tower.unitVec (ξ σ)) (Layer.perp (Tower.unitVec (ξ σ))) /
-              ‖ξ σ‖ ^ 2| := by
-          norm_num
-      _ ≤ ∫ σ in τ..u, 2 * (cM * cW) * (‖D σ‖ + (1 / 2) * |Ω σ| + Eown σ) :=
-          intervalIntegral.integral_mono_on hτu (hFi.abs.const_mul _) hbi hpt
-      _ = 2 * (cM * cW) * ∫ σ in τ..u, (‖D σ‖ + (1 / 2) * |Ω σ| + Eown σ) := by norm_num
-      _ ≤ 2 * (cM * cW) * (ΛD + (1 / 2) * ΛΩ + IE) := by
-          apply mul_le_mul_of_nonneg_left _ (by positivity)
-          calc (∫ σ in τ..u, (‖D σ‖ + (1 / 2) * |Ω σ| + Eown σ))
-              ≤ ∫ σ in t₀..τ', (‖D σ‖ + (1 / 2) * |Ω σ| + Eown σ) :=
-                hsubint _ hbndc hbnd0 τ hτJ u hu hτu
-            _ = ΛD + (1 / 2) * ΛΩ + IE := by
-                rw [intervalIntegral.integral_add (hDi.add (hΩi.const_mul _)) hEi,
-                  intervalIntegral.integral_add hDi (hΩi.const_mul _),
-                    intervalIntegral.integral_const_mul]
+    have hbint : (∫ σ in t₀..τ', (‖D σ‖ + (1 / 2) * |Ω σ| + Eown σ)) = ΛD + (1 / 2) * ΛΩ + IE := by
+      rw [intervalIntegral.integral_add (hDi.add (hΩi.const_mul _)) hEi,
+        intervalIntegral.integral_add hDi (hΩi.const_mul _), intervalIntegral.integral_const_mul]
+    have h := strainK_abs_le_aux t₀ τ' hτ D' ξ _ cW cM hE1pos hE2pos hsetξ.cont hξc hxi hwin
+      hmono hbndc hbnd0 hSD' τ hτJ u hu hτu
+    rwa [hbint] at h
   set Kst := 2 * (cM * cW) * (ΛD + (1 / 2) * ΛΩ + IE)
   have hKst0 : 0 ≤ Kst := by positivity
-  have hframe : ∀ τ ∈ J, ∀ u ∈ J, τ ≤ u →
-      Φ' τ u (Layer.perp (Tower.unitVec (ξ u))) =
-        (Tower.stretchG ξ τ u)⁻¹ • Layer.perp (Tower.unitVec (ξ τ)) ∧
-      Φ' τ u (Tower.unitVec (ξ u)) = Tower.stretchG ξ τ u • Tower.unitVec (ξ τ) +
-        Tower.strainK D' ξ τ u •
-        Layer.perp (Tower.unitVec (ξ τ)) := by
-    intro τ hτJ u hu hτu
-    obtain ⟨hi, hii⟩ := Tower.flow_apply_unitVec_frame D' Φ' ξ t₀ τ' hsetξ τ hτJ u hu hτu
-    have hG : 0 < Tower.stretchG ξ τ u := by
-      unfold Tower.stretchG
-      exact div_pos (hξpos u hu) (hξpos τ hτJ)
-    have hG0 : Tower.stretchG ξ τ u ≠ 0 := hG.ne'
-    have hinv := Layer.linPropagator_inv D' t₀ τ' hsetξ.cont Φ' hsetξ.flow u hu τ hτJ
-    have e1 : Φ' τ u (Φ' u τ (Layer.perp (Tower.unitVec (ξ τ)))) =
-        Layer.perp (Tower.unitVec (ξ τ)) := by
-      rw [← ContinuousLinearMap.comp_apply, hinv, ContinuousLinearMap.id_apply]
-    have e2 : Φ' τ u (Φ' u τ (Tower.unitVec (ξ τ))) = Tower.unitVec (ξ τ) := by
-      rw [← ContinuousLinearMap.comp_apply, hinv, ContinuousLinearMap.id_apply]
-    rw [hi, map_smul] at e1
-    have hTp : Φ' τ u (Layer.perp (Tower.unitVec (ξ u))) =
-        (Tower.stretchG ξ τ u)⁻¹ • Layer.perp (Tower.unitVec (ξ τ)) := by
-      calc Φ' τ u (Layer.perp (Tower.unitVec (ξ u)))
-          = (Tower.stretchG ξ τ u)⁻¹ •
-            (Tower.stretchG ξ τ u • Φ' τ u (Layer.perp (Tower.unitVec (ξ u)))) := by
-            rw [smul_smul, inv_mul_cancel₀ hG0, one_smul]
-        _ = (Tower.stretchG ξ τ u)⁻¹ • Layer.perp (Tower.unitVec (ξ τ)) := by rw [e1]
-    rw [hii, map_sub, map_smul, map_smul, hTp] at e2
-    have e3 : (Tower.stretchG ξ τ u)⁻¹ • Φ' τ u (Tower.unitVec (ξ u)) =
-        Tower.unitVec (ξ τ) + Tower.strainK D' ξ τ u •
-          ((Tower.stretchG ξ τ u)⁻¹ • Layer.perp (Tower.unitVec (ξ τ))) :=
-      sub_eq_iff_eq_add.mp e2
-    refine ⟨hTp, ?_⟩
-    have h4 : Φ' τ u (Tower.unitVec (ξ u)) =
-        Tower.stretchG ξ τ u • ((Tower.stretchG ξ τ u)⁻¹ • Φ' τ u (Tower.unitVec (ξ u))) := by
-      rw [smul_smul, mul_inv_cancel₀ hG0, one_smul]
-    rw [h4, e3, smul_add, smul_smul, smul_smul,
-      show Tower.stretchG ξ τ u * Tower.strainK D' ξ τ u * (Tower.stretchG ξ τ u)⁻¹ =
-        Tower.strainK D' ξ τ u from by field_simp]
-  have htransport : ∀ u ∈ J, ∀ c : R2,
-      inner ℝ c (ζ u) = inner ℝ (ξ u) c - ∫ τ in t₀..u, inner ℝ (Nf τ (Φ' τ u c)) (ζ τ) := by
-    intro u hu c
-    have hderiv : ∀ τ ∈ J, HasDerivWithinAt (fun τ ↦ inner ℝ (Φ' τ u c) (ζ τ))
-        (-(inner ℝ (Nf τ (Φ' τ u c)) (ζ τ))) J τ := by
-      intro τ hτ
-      have h1 : HasDerivWithinAt (fun τ ↦ Φ' τ u c) (D' τ (Φ' τ u c)) J τ := by
-        have := (hsetξ.flow.eqn u hu τ hτ).clm_apply (hasDerivWithinAt_const τ J c)
-        simpa using this
-      have h2 := h1.inner ℝ (hζdual τ hτ)
-      refine h2.congr_deriv ?_
-      rw [inner_neg_right, ContinuousLinearMap.adjoint_inner_right]
-      change -(inner ℝ (D τ ((Φ' τ u) c)) (ζ τ)) + inner ℝ ((D τ - Nf τ) ((Φ' τ u) c)) (ζ τ) =
-        -(inner ℝ (Nf τ ((Φ' τ u) c)) (ζ τ))
-      rw [sub_apply, inner_sub_left]
-      ring
-    have hsub : Icc t₀ u ⊆ J := Icc_subset_Icc le_rfl hu.2
-    have hcont_h : ContinuousOn (fun τ ↦ inner ℝ (Φ' τ u c) (ζ τ)) (Icc t₀ u) :=
-      fun τ hτ ↦ ((hderiv τ (hsub hτ)).continuousWithinAt).mono hsub
-    have hIc : ContinuousOn (fun τ ↦ inner ℝ (Nf τ (Φ' τ u c)) (ζ τ)) J :=
-      (hDu.clm_apply (hΦ'c u hu c)).inner hζc
-    have hint : IntervalIntegrable (fun τ ↦ -(inner ℝ (Nf τ (Φ' τ u c)) (ζ τ)))
-        MeasureTheory.volume t₀ u := by
-      apply (hIc.neg.mono _).intervalIntegrable
-      rw [uIcc_of_le hu.1]
-      exact hsub
-    have hftc := intervalIntegral.integral_eq_sub_of_hasDerivAt_of_le hu.1 hcont_h
-      (fun τ hτ ↦ (hderiv τ (hsub (Ioo_subset_Icc_self hτ))).hasDerivAt
-        (Icc_mem_nhds hτ.1 (lt_of_lt_of_le hτ.2 hu.2))) hint
-    rw [intervalIntegral.integral_neg] at hftc
-    have hu0 : inner ℝ (Φ' u u c) (ζ u) = inner ℝ c (ζ u) := by
-      rw [hsetξ.flow.init u hu, ContinuousLinearMap.id_apply]
-    have ht0 : inner ℝ (Φ' t₀ u c) (ζ t₀) = inner ℝ (ξ u) c := by
-      rw [hζ0, real_inner_comm, Tower.inner_flow_eq D' Φ' ξ t₀ τ' hsetξ u hu t₀ ht₀J c]
-    rw [hu0, ht0] at hftc
-    linarith
+  have hframe := flow_apply_unitVec_frame_back_aux D' Φ' ξ t₀ τ' hsetξ
+  have htransport := dual_transport_inner_aux t₀ τ' D Nf Φ' ξ ζ hDu hsetξ hζdual hζ0
   have hIi : ∀ u ∈ J, ∀ c : R2, IntervalIntegrable (fun τ ↦ inner ℝ (Nf τ (Φ' τ u c)) (ζ τ))
       MeasureTheory.volume t₀ u := by
     intro u hu c
@@ -440,8 +513,7 @@ theorem parent_covector_transport_dev_aux (t₀ τ' : ℝ) (hτ : t₀ ≤ τ') 
     rw [htransport u hu]
     have h0 : inner ℝ (ξ u) (Layer.perp (Tower.unitVec (ξ u))) = 0 := by
       rw [Tower.frame2D_facts_aux_perp_unitVec, real_inner_smul_right,
-          Tower.frame2D_facts_aux_inner_self_perp,
-        mul_zero]
+        Tower.frame2D_facts_aux_inner_self_perp, mul_zero]
     rw [h0, zero_sub, abs_neg]
     have hpt : ∀ τ ∈ Icc t₀ u,
         |inner ℝ (Nf τ (Φ' τ u (Layer.perp (Tower.unitVec (ξ u))))) (ζ τ)| ≤ cM * Z * Eown τ := by
@@ -455,21 +527,15 @@ theorem parent_covector_transport_dev_aux (t₀ τ' : ℝ) (hτ : t₀ ≤ τ') 
         rw [inv_div, abs_of_pos (div_pos (hξpos τ hτJ) (hξpos u hu)), div_le_iff₀ (hξpos u hu)]
         exact hmono τ hτJ u hu hτ.2
       rw [abs_mul]
-      have hin : |inner ℝ (Ef τ (Layer.perp (Tower.unitVec (ξ τ)))) (ζ τ)| ≤ Eown τ * Z := by
-        calc |inner ℝ (Ef τ (Layer.perp (Tower.unitVec (ξ τ)))) (ζ τ)|
-            ≤ ‖Ef τ (Layer.perp (Tower.unitVec (ξ τ)))‖ * ‖ζ τ‖ := abs_real_inner_le_norm _ _
-          _ ≤ (‖Ef τ‖ * ‖Layer.perp (Tower.unitVec (ξ τ))‖) * ‖ζ τ‖ :=
-              mul_le_mul_of_nonneg_right (ContinuousLinearMap.le_opNorm _ _) (norm_nonneg _)
-          _ ≤ Eown τ * Z := by
-              rw [Tower.frame2D_facts_aux_norm_perp, hunit τ hτJ, mul_one]
-              exact mul_le_mul (hEfle τ hτJ) (hZ τ hτJ) (norm_nonneg _) (hEown0 τ hτJ)
+      have hin := abs_inner_apply_unit_le_aux (Ef τ) _ (ζ τ) _ Z
+        (by rw [Tower.frame2D_facts_aux_norm_perp, hunit τ hτJ]) (hEfle τ hτJ) (hZ τ hτJ)
+        (hEown0 τ hτJ)
       calc |(Tower.stretchG ξ τ u)⁻¹| * |inner ℝ (Ef τ (Layer.perp (Tower.unitVec (ξ τ)))) (ζ τ)|
           ≤ cM * (Eown τ * Z) := mul_le_mul hGinv hin (abs_nonneg _) hE2pos.le
         _ = cM * Z * Eown τ := by ring
-    have hbi : IntervalIntegrable (fun τ ↦ cM * Z * Eown τ) MeasureTheory.volume t₀ u := by
-      apply ((continuousOn_const.mul hEc).mono _).intervalIntegrable
-      rw [uIcc_of_le hu.1]
-      exact Icc_subset_Icc le_rfl hu.2
+    have hbi : IntervalIntegrable (fun τ ↦ cM * Z * Eown τ) MeasureTheory.volume t₀ u :=
+      ((continuousOn_const.mul hEc).mono (Icc_subset_Icc le_rfl hu.2)).intervalIntegrable_of_Icc
+        hu.1
     calc |∫ τ in t₀..u, inner ℝ (Nf τ (Φ' τ u (Layer.perp (Tower.unitVec (ξ u))))) (ζ τ)|
         ≤ ∫ τ in t₀..u, |inner ℝ (Nf τ (Φ' τ u (Layer.perp (Tower.unitVec (ξ u))))) (ζ τ)| :=
           intervalIntegral.abs_integral_le_integral_abs hu.1
@@ -504,68 +570,22 @@ theorem parent_covector_transport_dev_aux (t₀ τ' : ℝ) (hτ : t₀ ≤ τ') 
         unfold Tower.stretchG
         rw [div_le_iff₀ (hξpos τ hτJ)]
         exact hwin τ hτJ u hu
-      have hKle := hKbound τ hτJ u hu hτ.2
-      have hδτ := hδ τ hτJ
-      have hin1 : |inner ℝ (Ef τ (Tower.unitVec (ξ τ))) (ζ τ)| ≤ Eown τ * Z := by
-        calc |inner ℝ (Ef τ (Tower.unitVec (ξ τ))) (ζ τ)|
-            ≤ ‖Ef τ (Tower.unitVec (ξ τ))‖ * ‖ζ τ‖ := abs_real_inner_le_norm _ _
-          _ ≤ (‖Ef τ‖ * ‖Tower.unitVec (ξ τ)‖) * ‖ζ τ‖ :=
-              mul_le_mul_of_nonneg_right (ContinuousLinearMap.le_opNorm _ _) (norm_nonneg _)
-          _ ≤ Eown τ * Z := by
-              rw [hunit τ hτJ, mul_one]
-              exact mul_le_mul (hEfle τ hτJ) (hZ τ hτJ) (norm_nonneg _) (hEown0 τ hτJ)
-      have hin2 : |inner ℝ (Ef τ (Layer.perp (Tower.unitVec (ξ τ)))) (ζ τ)| ≤ Eown τ * Z := by
-        calc |inner ℝ (Ef τ (Layer.perp (Tower.unitVec (ξ τ)))) (ζ τ)|
-            ≤ ‖Ef τ (Layer.perp (Tower.unitVec (ξ τ)))‖ * ‖ζ τ‖ := abs_real_inner_le_norm _ _
-          _ ≤ (‖Ef τ‖ * ‖Layer.perp (Tower.unitVec (ξ τ))‖) * ‖ζ τ‖ :=
-              mul_le_mul_of_nonneg_right (ContinuousLinearMap.le_opNorm _ _) (norm_nonneg _)
-          _ ≤ Eown τ * Z := by
-              rw [Tower.frame2D_facts_aux_norm_perp, hunit τ hτJ, mul_one]
-              exact mul_le_mul (hEfle τ hτJ) (hZ τ hτJ) (norm_nonneg _) (hEown0 τ hτJ)
-      have hsum : |Ω τ * inner ℝ (Layer.perp (Tower.unitVec (ξ τ))) (ζ τ) +
-          inner ℝ (Ef τ (Tower.unitVec (ξ τ))) (ζ τ)| ≤
-          |Ω τ| * (cM * Z * IE) + Eown τ * Z := by
-        calc |Ω τ * inner ℝ (Layer.perp (Tower.unitVec (ξ τ))) (ζ τ) +
-              inner ℝ (Ef τ (Tower.unitVec (ξ τ))) (ζ τ)|
-            ≤ |Ω τ * inner ℝ (Layer.perp (Tower.unitVec (ξ τ))) (ζ τ)| +
-              |inner ℝ (Ef τ (Tower.unitVec (ξ τ))) (ζ τ)| :=
-              abs_add_le _ _
-          _ ≤ |Ω τ| * (cM * Z * IE) + Eown τ * Z := by
-              rw [abs_mul]
-              exact add_le_add (mul_le_mul_of_nonneg_left hδτ (abs_nonneg _)) hin1
-      calc |Tower.stretchG ξ τ u * (Ω τ * inner ℝ (Layer.perp (Tower.unitVec (ξ τ))) (ζ τ) +
-              inner ℝ (Ef τ (Tower.unitVec (ξ τ))) (ζ τ)) +
-              Tower.strainK D' ξ τ u * inner ℝ (Ef τ (Layer.perp (Tower.unitVec (ξ τ)))) (ζ τ)|
-          ≤ |Tower.stretchG ξ τ u * (Ω τ * inner ℝ (Layer.perp (Tower.unitVec (ξ τ))) (ζ τ) +
-              inner ℝ (Ef τ (Tower.unitVec (ξ τ))) (ζ τ))| +
-              |Tower.strainK D' ξ τ u * inner ℝ (Ef τ (Layer.perp (Tower.unitVec (ξ τ)))) (ζ τ)| :=
-                abs_add_le _ _
-        _ = Tower.stretchG ξ τ u * |Ω τ * inner ℝ (Layer.perp (Tower.unitVec (ξ τ))) (ζ τ) +
-              inner ℝ (Ef τ (Tower.unitVec (ξ τ))) (ζ τ)| +
-              |Tower.strainK D' ξ τ u| *
-                  |inner ℝ (Ef τ (Layer.perp (Tower.unitVec (ξ τ)))) (ζ τ)| := by
-            rw [abs_mul, abs_mul, abs_of_pos hG]
-        _ ≤ cW * (|Ω τ| * (cM * Z * IE) + Eown τ * Z) + Kst * (Eown τ * Z) := by
-            apply add_le_add
-            · exact mul_le_mul hGle hsum (abs_nonneg _) hE1pos.le
-            · exact mul_le_mul hKle hin2 (abs_nonneg _) hKst0
-        _ = Z * IE * (cW * cM) * |Ω τ| + Z * (cW + Kst) * Eown τ := by linarith
-    have hbc : ContinuousOn (fun τ ↦ Z * IE * (cW * cM) * |Ω τ| +
-        Z * (cW + Kst) * Eown τ) J :=
-      (continuousOn_const.mul hΩa).add (continuousOn_const.mul hEc)
+      have hin1 := abs_inner_apply_unit_le_aux (Ef τ) _ (ζ τ) _ Z (hunit τ hτJ) (hEfle τ hτJ)
+        (hZ τ hτJ) (hEown0 τ hτJ)
+      have hin2 := abs_inner_apply_unit_le_aux (Ef τ) _ (ζ τ) _ Z
+        (by rw [Tower.frame2D_facts_aux_norm_perp, hunit τ hτJ]) (hEfle τ hτJ) (hZ τ hτJ)
+        (hEown0 τ hτJ)
+      exact (abs_frame_combo_le_aux _ _ _ _ _ _ cW Kst _ _ hG hGle (hKbound τ hτJ u hu hτ.2)
+        (hδ τ hτJ) hin1 hin2).trans_eq (by ring)
+    have hsubu : Icc t₀ u ⊆ J := Icc_subset_Icc le_rfl hu.2
     have hbi : IntervalIntegrable (fun τ ↦ Z * IE * (cW * cM) * |Ω τ| +
-        Z * (cW + Kst) * Eown τ) MeasureTheory.volume t₀ u := by
-      apply (hbc.mono _).intervalIntegrable
-      rw [uIcc_of_le hu.1]
-      exact Icc_subset_Icc le_rfl hu.2
-    have hΩiu : IntervalIntegrable (fun τ ↦ |Ω τ|) MeasureTheory.volume t₀ u := by
-      apply (hΩa.mono _).intervalIntegrable
-      rw [uIcc_of_le hu.1]
-      exact Icc_subset_Icc le_rfl hu.2
-    have hEiu : IntervalIntegrable Eown MeasureTheory.volume t₀ u := by
-      apply (hEc.mono _).intervalIntegrable
-      rw [uIcc_of_le hu.1]
-      exact Icc_subset_Icc le_rfl hu.2
+        Z * (cW + Kst) * Eown τ) MeasureTheory.volume t₀ u :=
+      (((continuousOn_const.mul hΩa).add (continuousOn_const.mul hEc)).mono
+        hsubu).intervalIntegrable_of_Icc hu.1
+    have hΩiu : IntervalIntegrable (fun τ ↦ |Ω τ|) MeasureTheory.volume t₀ u :=
+      (hΩa.mono hsubu).intervalIntegrable_of_Icc hu.1
+    have hEiu : IntervalIntegrable Eown MeasureTheory.volume t₀ u :=
+      (hEc.mono hsubu).intervalIntegrable_of_Icc hu.1
     calc |∫ τ in t₀..u, inner ℝ (Nf τ (Φ' τ u (Tower.unitVec (ξ u)))) (ζ τ)|
         ≤ ∫ τ in t₀..u, |inner ℝ (Nf τ (Φ' τ u (Tower.unitVec (ξ u)))) (ζ τ)| :=
           intervalIntegral.abs_integral_le_integral_abs hu.1
@@ -576,42 +596,15 @@ theorem parent_covector_transport_dev_aux (t₀ τ' : ℝ) (hτ : t₀ ≤ τ') 
             Z * (cW + Kst) * ∫ τ in t₀..u, Eown τ := by cas
       _ ≤ Z * IE * (cW * cM) * ΛΩ + Z * (cW + Kst) * IE := by
           apply add_le_add
-          · have hh := hsubint (fun u ↦ |Ω u|) hΩa (fun u _ ↦ abs_nonneg _) t₀ ht₀J u hu hu.1
-            have hnn : 0 ≤ Z * IE * (cW * cM) := by positivity
-            exact mul_le_mul_of_nonneg_left hh hnn
-          · have hh := hsubint Eown hEc hEown0 t₀ ht₀J u hu hu.1
-            have hnn : 0 ≤ Z * (cW + Kst) := by positivity
-            exact mul_le_mul_of_nonneg_left hh hnn
+          · exact mul_le_mul_of_nonneg_left (hsubint (fun u ↦ |Ω u|) hΩa
+              (fun u _ ↦ abs_nonneg _) t₀ ht₀J u hu hu.1) (by positivity)
+          · exact mul_le_mul_of_nonneg_left (hsubint Eown hEc hEown0 t₀ ht₀J u hu hu.1)
+              (by positivity)
       _ = Z * IE * (cW * cM * ΛΩ + cW + Kst) := by ring
   set κ' := IE * (cW * cM * ΛΩ + cW + Kst + cM) with hκ'
-  have hdev : ∀ u ∈ J, ‖ζ u - ξ u‖ ≤ κ' * Z := by
-    intro u hu
-    have hexp := Tower.frame2D_facts_aux_expand (Tower.unitVec (ξ u)) (ζ u) (hunit u hu)
-    have hξu : ξ u = ‖ξ u‖ • Tower.unitVec (ξ u) := by
-      unfold Tower.unitVec
-      rw [smul_smul, mul_one_div_cancel (hξpos u hu).ne', one_smul]
-    have step : ζ u - ξ u = (inner ℝ (Tower.unitVec (ξ u)) (ζ u) • Tower.unitVec (ξ u) +
-        inner ℝ (Layer.perp (Tower.unitVec (ξ u))) (ζ u) • Layer.perp (Tower.unitVec (ξ u))) -
-          ‖ξ u‖ • Tower.unitVec (ξ u) := by
-      conv_rhs => rw [← hξu, ← hexp]
-    have e1 : ζ u - ξ u = (inner ℝ (Tower.unitVec (ξ u)) (ζ u) - ‖ξ u‖) • Tower.unitVec (ξ u) +
-        inner ℝ (Layer.perp (Tower.unitVec (ξ u))) (ζ u) • Layer.perp (Tower.unitVec (ξ u)) := by
-      rw [step, sub_smul]
-      abel
-    rw [e1]
-    calc ‖(inner ℝ (Tower.unitVec (ξ u)) (ζ u) - ‖ξ u‖) • Tower.unitVec (ξ u) +
-          inner ℝ (Layer.perp (Tower.unitVec (ξ u))) (ζ u) • Layer.perp (Tower.unitVec (ξ u))‖
-        ≤ ‖(inner ℝ (Tower.unitVec (ξ u)) (ζ u) - ‖ξ u‖) • Tower.unitVec (ξ u)‖ +
-          ‖inner ℝ (Layer.perp (Tower.unitVec (ξ u))) (ζ u) • Layer.perp (Tower.unitVec (ξ u))‖ :=
-            norm_add_le _ _
-      _ = |inner ℝ (Tower.unitVec (ξ u)) (ζ u) - ‖ξ u‖| +
-          |inner ℝ (Layer.perp (Tower.unitVec (ξ u))) (ζ u)| := by
-          rw [norm_smul, norm_smul, Real.norm_eq_abs, Real.norm_eq_abs,
-              Tower.frame2D_facts_aux_norm_perp,
-            hunit u hu, mul_one, mul_one]
-      _ ≤ Z * IE * (cW * cM * ΛΩ + cW + Kst) +
-          cM * Z * IE := add_le_add (hα u hu) (hδ u hu)
-      _ = κ' * Z := by rw [hκ']; ring
+  have hdev : ∀ u ∈ J, ‖ζ u - ξ u‖ ≤ κ' * Z := fun u hu ↦
+    ((norm_sub_le_frame_aux _ _ (hxi u hu)).trans (add_le_add (hα u hu) (hδ u hu))).trans_eq
+      (by rw [hκ']; ring)
   have hκ : κ' ≤ 0.0022 :=
     parent_covector_transport_kappa_aux IE ΛD ΛΩ (cW) (cM) hIE0 hΛD0 hΛΩ0
       hcW.1 hE1 hE2 hEint'

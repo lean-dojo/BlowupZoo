@@ -153,7 +153,7 @@ theorem _root_.Boussinesq.BoundaryBlowup.FrozenProfile.Spec.exists_near_bounds
       calc ‖x - p₀‖ ≤ ‖x‖ + ‖p₀‖ := norm_sub_le _ _
         _ ≤ 3 / 2 + 1 := by gcongr; simp [hp₀]
         _ ≤ 3 := by norm_num
-    have hK0 : (0 : ℝ) ≤ K := K.2
+    have hK0 : (0 : ℝ) ≤ K := K.val_nonneg
     calc ‖iteratedFDeriv ℝ 4 P.temperature x‖
         ≤ ‖iteratedFDeriv ℝ 4 P.temperature p₀‖ +
           ‖iteratedFDeriv ℝ 4 P.temperature x - iteratedFDeriv ℝ 4 P.temperature p₀‖ :=

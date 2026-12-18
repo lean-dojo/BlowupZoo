@@ -119,9 +119,9 @@ theorem norm_heatFactor_le (τ : ℝ) (ξ : Space) : ‖Freq.heatFactor τ ξ‖
   have : 0 ≤ 4 * π ^ 2 * max τ 0 * ‖ξ‖ ^ 2 := by positivity
   linarith
 
-theorem memLp_heat (τ : ℝ) (T : 𝓢(Space, PDE.Analysis.Coef)) (p : ℝ≥0∞) :
+theorem memLp_heat (τ : ℝ) (T : 𝓢(Space, PDE.Analysis.Coef)) (p : ℝ≥0∞) (hp : p ≠ 0) :
     MemLp (fun ξ => Freq.heatFactor τ ξ • T ξ) p volume := by
-  refine (T.memLp p volume).of_le
+  refine (T.memLp p hp volume).of_le
     ((Freq.continuous_heatFactor τ).smul T.continuous).aestronglyMeasurable
     (Filter.Eventually.of_forall fun ξ => ?_)
   rw [norm_smul]
@@ -147,11 +147,11 @@ theorem toPhys_heat (h4 : FreqTrInvL1L2) (τ : ℝ) (T : 𝓢(Space, PDE.Analysi
     (hf : (f : Space → PDE.Analysis.Coef) =ᵐ[volume] fun ξ => Freq.heatFactor τ ξ • T ξ) :
     (toPhys f : Space → Space) =ᵐ[volume]
       fun y => realVec (∫ ξ, expChar y ξ • (Freq.heatFactor τ ξ • T ξ)) := by
-  have h2 := memLp_heat τ T 2
+  have h2 := memLp_heat τ T 2 two_ne_zero
   have hf' : f = toLpOrZero 2 (fun ξ => Freq.heatFactor τ ξ • T ξ) := by
     apply Lp.ext
     exact hf.trans (Freq.toLpOrZero_ae h2).symm
-  have h4' := h4 _ (memLp_heat τ T 1) h2
+  have h4' := h4 _ (memLp_heat τ T 1 one_ne_zero) h2
   rw [← hf'] at h4'
   have e : toPhys f = realPart (freqTrL2.symm f) := rfl
   rw [e]

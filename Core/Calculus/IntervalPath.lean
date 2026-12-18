@@ -121,7 +121,7 @@ theorem hasDerivAt_integralFrom (hab : a ≤ b) (f : C(Icc a b, E)) (t : ℝ) :
   LinearMap.mkContinuous {
     toFun f := ⟨fun t ↦ integralFrom hab f t,
       (continuous_iff_continuousAt.mpr
-        (fun t ↦ (hasDerivAt_integralFrom hab f t).continuousAt)).comp continuous_subtype_val⟩
+        (fun t ↦ (hasDerivAt_integralFrom hab f t).continuousAt)).comp continuous_subtypeVal⟩
     map_add' f g := by
       ext t
       exact (Core.IntervalPath.integralOperator hab a t).map_add f g
@@ -134,8 +134,8 @@ theorem hasDerivAt_integralFrom (hab : a ≤ b) (f : C(Icc a b, E)) (t : ℝ) :
       change ‖Core.IntervalPath.integralOperator hab a t f‖ ≤ _
       refine (Core.IntervalPath.norm_integralOperator_le hab a t f).trans ?_
       apply mul_le_mul_of_nonneg_right _ (norm_nonneg f)
-      rw [abs_of_nonneg (sub_nonneg.mpr t.2.1)]
-      exact sub_le_sub_right t.2.2 a)
+      rw [abs_of_nonneg (sub_nonneg.mpr t.property.1)]
+      exact sub_le_sub_right t.property.2 a)
 
 /-- `integralCLM hab f` at `t` is `integralFrom hab f t`. -/
 @[simp] theorem integralCLM_apply (hab : a ≤ b) (f : C(Icc a b, E)) (t : Icc a b) :

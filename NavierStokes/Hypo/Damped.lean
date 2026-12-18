@@ -169,7 +169,7 @@ private local instance : NormedSpace ℝ ℝ^3 := inferInstance
 def clockMap (κ S T : ℝ) (hτ : eulerTime κ T ≤ S) : C(Icc (0 : ℝ) T, Icc (0 : ℝ) S) where
   toFun t := ⟨eulerTime κ t, Euler.eulerTime_nonneg κ t.property.1,
     ((Euler.strictMono_eulerTime κ).monotone t.property.2).trans hτ⟩
-  continuous_toFun := ((Euler.continuous_eulerTime κ).comp continuous_subtype_val).subtype_mk _
+  continuous_toFun := ((Euler.continuous_eulerTime κ).comp continuous_subtypeVal).subtype_mk _
 
 /-- A scalar multiple with a continuous factor preserves continuity of jet paths. -/
 theorem continuous_jetLp_scaleField_path {K : Type*} [TopologicalSpace K] (c : K → ℝ)

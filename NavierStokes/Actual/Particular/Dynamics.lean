@@ -602,7 +602,7 @@ private theorem update_smooth {x : CycleState (Label B N0)} (Hc : PreservesCarri
     change ContDiffOn ℝ ∞ ((∑ j ∈ modes N,
       ErrorHarmonics.conjugatePair j
         (fun z ↦ (currentWave x l j).amplitude n (angleShuffle (z, 0)) i)) m) _
-    rw [AddMonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply]
+    rw [AddMonoidAlgebra.coeff_sum, _root_.sum_apply]
     convert! ContDiffOn.sum (fun j h ↦ LocalSignedRequest.smooth_conjugatePair
       ((contDiffOn_pi.mp (common_smooth Hc j (hj j h) (Hs j h) l (S j h) n).1 i).comp
         hsection.contDiffOn hmap) j m) using 1
@@ -611,7 +611,7 @@ private theorem update_smooth {x : CycleState (Label B N0)} (Hc : PreservesCarri
   · intro m
     change ContDiffOn ℝ ∞ ((∑ j ∈ modes N, ErrorHarmonics.conjugatePair j
       (fun z ↦ (currentWave x l j).pressure n (angleShuffle (z, 0)))) m) _
-    rw [AddMonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply]
+    rw [AddMonoidAlgebra.coeff_sum, _root_.sum_apply]
     convert! ContDiffOn.sum (fun j h ↦ LocalSignedRequest.smooth_conjugatePair
       ((common_smooth Hc j (hj j h) (Hs j h) l (S j h) n).2.comp
         hsection.contDiffOn hmap) j m) using 1

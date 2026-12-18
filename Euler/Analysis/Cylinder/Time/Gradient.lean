@@ -52,7 +52,7 @@ def tangentCoordinate (i : Fin 4) : LiftTangent →L[ℝ] ℝ :=
 
 /-- The linear map on tangent vectors with prescribed values on the standard directions. -/
 def fromCoordinates : (Fin 4 → ℝ^3) →L[ℝ] (LiftTangent →L[ℝ] ℝ^3) :=
-  ∑ i : Fin 4, (ContinuousLinearMap.smulRightL ℝ LiftTangent ℝ^3 (tangentCoordinate i)).comp
+  ∑ i : Fin 4, (ContinuousLinearMap.smulRightL ℝ ℝ ℝ LiftTangent ℝ^3 (tangentCoordinate i)).comp
     (ContinuousLinearMap.proj i)
 
 /-- Formula for `fromCoordinates` in Euclidean coordinates. -/

@@ -60,8 +60,8 @@ private theorem truncate_heatKernel {q : ℕ} (ν : ℝ) (hν : 0 < ν) (r : ℝ
   let v : ℝ≥0 := ⟨2 * ν * r, by positivity⟩
   have hv : 0 < v := by change (0 : ℝ) < 2 * ν * r; positivity
   have he : v = (2 * ν * r).toNNReal := by
-    apply Subtype.ext
-    simp only [Real.toNNReal_of_nonneg (by positivity : 0 ≤ 2 * ν * r)]
+    apply NNReal.eq
+    rw [Real.coe_toNNReal _ (by positivity : 0 ≤ 2 * ν * r)]
     rfl
   exact (truncate_heatGain period v hv u).trans (congrArg (fun v ↦ heatOperator period q v u) he)
 

@@ -66,7 +66,7 @@ theorem fourier_directional_norm {G : Type*} [NormedAddCommGroup G] [InnerProduc
 /-- The pointwise norm `x ↦ ‖f(x)‖` of a Schwartz function as an element of real `L²`. -/
 noncomputable def normLp (d : ℕ) (f : 𝓢(ℝ^d, F)) :
     Lp ℝ 2 (volume : Measure (ℝ^d)) :=
-  (f.memLp 2 volume).norm.toLp (fun x ↦ ‖f x‖)
+  (f.memLp 2 two_ne_zero volume).norm.toLp (fun x ↦ ‖f x‖)
 
 /-- The pointwise norm has the same `L²` norm as the function. -/
 private theorem norm_normLp (d : ℕ) (f : 𝓢(ℝ^d, F)) :
@@ -77,7 +77,7 @@ private theorem norm_normLp (d : ℕ) (f : 𝓢(ℝ^d, F)) :
 /-- The `L²` class of the pointwise norm is a.e. equal to `x ↦ ‖f(x)‖`. -/
 private theorem coe_normLp (d : ℕ) (f : 𝓢(ℝ^d, F)) :
     (normLp d f : ℝ^d → ℝ) =ᵐ[volume] (fun x ↦ ‖f x‖) :=
-  (f.memLp 2 volume).norm.coeFn_toLp
+  (f.memLp 2 two_ne_zero volume).norm.coeFn_toLp
 
 /-- If `‖f(x)‖ ≤ C ∑ᵢ ‖gᵢ(x)‖` for every `x`, then `‖f‖_{L²} ≤ C ∑ᵢ ‖gᵢ‖_{L²}`. -/
 theorem normLp_le_sum {ι : Type*} [Fintype ι] (d : ℕ) (f : 𝓢(ℝ^d, F))
@@ -88,7 +88,8 @@ theorem normLp_le_sum {ι : Type*} [Fintype ι] (d : ℕ) (f : 𝓢(ℝ^d, F))
     Filter.eventually_all.2 (fun i ↦ coe_normLp d (g i))
   have hb : ‖f.toLp 2‖ ≤ C * ‖∑ i, normLp d (g i)‖ := by
     apply Lp.norm_le_mul_norm_of_ae_le_mul
-    filter_upwards [f.coeFn_toLp 2, Lp.coeFn_finsetSum Finset.univ (fun i ↦ normLp d (g i)), hs]
+    filter_upwards [f.coeFn_toLp (p := 2) two_ne_zero volume,
+      Lp.coeFn_finsetSum Finset.univ (fun i ↦ normLp d (g i)), hs]
       with x hf hsum hx
     rw [hf, hsum]
     simp only [Finset.sum_apply, hx, Real.norm_eq_abs,

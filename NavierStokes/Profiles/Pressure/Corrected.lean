@@ -119,7 +119,7 @@ private theorem window_square_bounds (d : TailData) {t : ℝ}
   have hratio : baseE d.core.lam (referenceAmplitude d) t ^ 2 =
       baseE d.core.lam (referenceAmplitude d) d.releaseStart ^ 2 *
         Real.exp ((1 + 2 * d.core.lam) * (d.releaseStart - t)) := by
-    simp only [baseE, mul_pow, ← Real.exp_nat_mul]
+    simp only [baseE, mul_pow, ← Real.exp_natCast_mul]
     rw [mul_assoc, ← Real.exp_add]
     congr 2
     ring

@@ -200,7 +200,7 @@ theorem homogeneous_curl_pairing (u : homogeneousSpace) (g : Test) :
       -⟪curlTensor (u : GradientTensor), testValue (laplacianTest g)⟫_ℝ := by
   refine homogeneousGradient_dense.induction_on u ?_ ?_
   · exact isClosed_eq (continuous_id.inner continuous_const)
-      (((curlTensor.continuous.comp continuous_subtype_val).inner continuous_const).neg)
+      (((curlTensor.continuous.comp continuous_subtypeVal).inner continuous_const).neg)
   · intro f
     exact test_gradient_curl_pairing f g
 

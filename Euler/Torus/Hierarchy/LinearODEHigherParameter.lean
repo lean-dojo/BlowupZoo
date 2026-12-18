@@ -101,7 +101,7 @@ private noncomputable def slabPrimitive {T : ℝ} (hT : 0 ≤ T) :
     { toFun := fun x =>
         ⟨fun t => ∫ u in 0..(t : ℝ), extendSlabPath hT x u,
           (intervalIntegral.continuous_primitive
-            (continuous_extendSlabPath hT x).intervalIntegrable 0).comp continuous_subtype_val⟩
+            (continuous_extendSlabPath hT x).intervalIntegrable 0).comp continuous_subtypeVal⟩
       map_add' := fun x y => by
         ext t
         exact intervalIntegral.integral_add
@@ -143,10 +143,10 @@ private noncomputable def slabActionLinear {T : ℝ} :
     { toFun := slabAction
       map_add' := fun A B => by
         ext x t
-        simp only [add_apply, slabAction_apply, ContinuousMap.add_apply]
+        simp only [add_apply, slabAction_apply, add_apply]
       map_smul' := fun c A => by
         ext x t
-        simp only [smul_apply, slabAction_apply, ContinuousMap.smul_apply, RingHom.id_apply] }
+        simp only [smul_apply, slabAction_apply, smul_apply, RingHom.id_apply] }
   have hL (A : SlabPath T (E →L[ℝ] E)) : ‖L A‖ ≤ 1 * ‖A‖ := by
     change ‖slabAction A‖ ≤ 1 * ‖A‖
     rw [one_mul]
@@ -213,7 +213,7 @@ private theorem slabVolterraEquation_bijective {T : ℝ} (hT : 0 ≤ T)
         (extendSlabPath hT A t (extendSlabPath hT z t)) (Icc 0 T) t := by
       change HasDerivWithinAt (fun u => z (projIcc 0 T hT u))
         (extendSlabPath hT A t (extendSlabPath hT z t)) (Icc 0 T) t
-      simpa only [extendSlabPath, ContinuousMap.zero_apply, sub_zero] using
+      simpa only [extendSlabPath, zero_apply, sub_zero] using
         hasDerivWithinAt_from_slabVolterra hT hz t ht
     have h₀ : extendSlabPath hT z 0 = 0 := by
       have hz0 := congrArg (fun w : SlabPath T E => w (projIcc 0 T hT 0)) hz

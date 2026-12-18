@@ -121,8 +121,8 @@ theorem exists_smooth (A : SmoothL2Field ℝ^3) (hA : A.toLp ∈ solenoidalSpace
       (show Differentiable ℝ u from fun t ↦ (hu t).differentiableAt).continuous
   let a : C(Icc (0 : ℝ) T, L2) :=
     ⟨fun t ↦ S.advection (u t) (u t),
-      (S.advection.continuous.comp (huc.comp continuous_subtype_val)).clm_apply
-        (huc.comp continuous_subtype_val)⟩
+      (S.advection.continuous.comp (huc.comp continuous_subtypeVal)).clm_apply
+        (huc.comp continuous_subtypeVal)⟩
   let z : C(Icc (0 : ℝ) T, L2) := -integral T hT a
   let v : Icc (0 : ℝ) T → SmoothL2Field ℝ^3 := fun t ↦ addField A (S.field (z t))
   have hv : ∀ t, (v t).toLp = u t := by

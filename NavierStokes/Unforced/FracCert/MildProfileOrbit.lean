@@ -141,7 +141,7 @@ theorem vpair_negTrace {ρ : Space → Space} (hρ : IsNiceField ρ) (x : X) :
     vpair x (negSsp ρ) = inner ℝ x (embedX ρ) := by
   obtain ⟨-, hρd, hLn, -, -⟩ := niceFieldProps (5 / 4) (by norm_num) (by norm_num) ρ hρ
   obtain ⟨S, hS⟩ := Freq.Internal.NicePairing.rapid_of_nice hLn
-  have hG : MemLp (negSsp ρ) (6 / 5) volume := by rw [← hS]; exact S.memLp _ _
+  have hG : MemLp (negSsp ρ) (6 / 5) volume := by rw [← hS]; exact S.memLp _ (by norm_num) _
   have hspec : VelocitySpec velocity := Freq.velocity_spec velocity_holds
   let P := (innerSL ℝ : Space →L[ℝ] Space →L[ℝ] ℝ).lpPairing (volume : Measure Space) 6 (6 / 5)
   have hPe : ∀ y : X, vpair y (negSsp ρ) = P (velocity y) (hG.toLp _) := by

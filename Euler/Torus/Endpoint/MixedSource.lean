@@ -112,7 +112,7 @@ theorem exists_endpointMixedSource {T M : ℝ} (hT : 0 ≤ T) (hM : 0 ≤ M)
         endpointHalfHolderToL2 (F t)) := by
   -- extend `F` to all times by freezing it outside `[0, T]`
   let clamp := fun t => (projIcc 0 T hT t : ℝ)
-  have hclamp : Continuous clamp := continuous_subtype_val.comp continuous_projIcc
+  have hclamp : Continuous clamp := continuous_subtypeVal.comp continuous_projIcc
   have hclampEq {t : ℝ} (ht : t ∈ Icc 0 T) : clamp t = t :=
     congrArg Subtype.val (projIcc_of_mem hT ht)
   let Fc := F ∘ clamp

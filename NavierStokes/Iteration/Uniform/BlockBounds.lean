@@ -214,14 +214,14 @@ private theorem assembledBlock_uniform
       fun l n x _ ↦ ?_
     change _ = (∑ j ∈ ParticularWaveAssembly.modes N,
       (ParticularWaveAssembly.modeBlock j (k l) (Φ l) (kp l) (v l j) (p l j)).velocity n i) m x
-    rw [AddMonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply, Finset.sum_apply]
+    rw [AddMonoidAlgebra.coeff_sum, _root_.sum_apply, Finset.sum_apply]
   · refine (UniformClass.sum (ParticularWaveAssembly.modes N)
       (fun j l n x ↦
         (ParticularWaveAssembly.modeBlock j (k l) (Φ l) (kp l) (v l j) (p l j)).pressure n m x)
       hw (fun j hj ↦ pair_uniform (hp j hj) j m)).congr fun l n x _ ↦ ?_
     change _ = (∑ j ∈ ParticularWaveAssembly.modes N,
       (ParticularWaveAssembly.modeBlock j (k l) (Φ l) (kp l) (v l j) (p l j)).pressure n) m x
-    rw [AddMonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply, Finset.sum_apply]
+    rw [AddMonoidAlgebra.coeff_sum, _root_.sum_apply, Finset.sum_apply]
 
 end FiniteAssembly
 

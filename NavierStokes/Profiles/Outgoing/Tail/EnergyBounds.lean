@@ -143,7 +143,7 @@ private theorem release_exp_bound (d : TailData) {t : ℝ} (ht : 0 ≤ t) :
     have hsup : Real.exp (-2 * d.longHold) = d.h ^ 8 := by
       rw [show -2 * d.longHold = (8 : ℕ) * Real.log d.h by
         simp only [TailData.longHold, one_div, Real.log_inv]; ring,
-        Real.exp_nat_mul, Real.exp_log d.h_pos]
+        Real.exp_natCast_mul, Real.exp_log d.h_pos]
     rw [Real.exp_add, Real.exp_add, hsup] at hp
     have he : Real.exp (2 * (d.h * d.secondRampStart)) ≤ Real.exp 8 :=
       Real.exp_le_exp.mpr (by linarith)

@@ -62,7 +62,7 @@ theorem coveringMap_sectionPoint (q : LiftDomain P) : coveringMap P (sectionPoin
 
 /-- The section is measurable. -/
 theorem sectionPoint_measurable : Measurable (sectionPoint P) :=
-  measurable_fst.prodMk ((measurable_subtype_coe.comp
+  measurable_fst.prodMk ((measurable_subtypeVal.comp
     (AddCircle.measurableEquivIoc P 0).measurable).comp measurable_snd)
 
 /-- Descent of a function on the cover through the section. -/

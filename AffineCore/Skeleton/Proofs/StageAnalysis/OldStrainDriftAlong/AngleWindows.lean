@@ -650,6 +650,81 @@ private theorem c3k_sum_sigma_sq_cap (Q : FullCtx) (hn : 2 ≤ Q.n) :
         mul_nonneg (by linarith : (0 : ℝ) ≤ Q.W.Cvth) hM0]
   exact hsum.trans hcore
 
+/-- The first part of the `epsA` drift budget: with `D ≤ 5 CW Cϑ X s`, `X τ ≤ CS`, `s ≤ εs` and
+`10 CW Cϑ ≤ kE23`, the term `(1 + 2ε) Y² D τ` is at most `kE23 CS εs Y²`. -/
+private theorem epsA_budget_D {Y X τ s D ε εs CW Cv CS kE : ℝ} (hY : 0 < Y) (hτ0 : 0 ≤ τ)
+    (hε0 : 0 ≤ ε) (hε4 : ε ≤ 1 / 4) (hs0 : 0 < s) (hsε : s ≤ εs) (hCW : 1 < CW) (hCv : 1 < Cv)
+    (hCS : 1 < CS) (hkE : 10 * CW * Cv ≤ kE) (hDb : D ≤ 5 * (CW * Cv) * (X * s))
+    (hXτ : X * τ ≤ CS) :
+    (1 + 2 * ε) * Y ^ 2 * D * τ ≤ kE * CS * εs * Y ^ 2 := by
+  have hεs0 : 0 ≤ εs := hs0.le.trans hsε
+  have h1' : (1 + 2 * ε) * Y ^ 2 * D * τ ≤
+      (1 + 2 * ε) * Y ^ 2 * (5 * (CW * Cv) * (X * s)) * τ :=
+    mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hDb (by positivity)) hτ0
+  have h2' : (1 + 2 * ε) * Y ^ 2 * (5 * (CW * Cv) * (X * s)) * τ =
+      (1 + 2 * ε) * 5 * (CW * Cv) * Y ^ 2 * s * (X * τ) := by ring
+  rw [h2'] at h1'
+  have h3' : (1 + 2 * ε) * 5 * (CW * Cv) * Y ^ 2 * s * (X * τ) ≤
+      (1 + 2 * ε) * 5 * (CW * Cv) * Y ^ 2 * s * CS :=
+    mul_le_mul_of_nonneg_left hXτ (by positivity)
+  have hes : (1 + 2 * ε) * s ≤ (3 / 2) * εs := by nlinarith only [hε0, hε4, hs0, hsε]
+  have h4' : (1 + 2 * ε) * 5 * (CW * Cv) * Y ^ 2 * s * CS ≤
+      (3 / 2) * εs * (5 * (CW * Cv) * Y ^ 2 * CS) := by
+    have := mul_le_mul_of_nonneg_right hes (by positivity : (0 : ℝ) ≤ 5 * (CW * Cv) * Y ^ 2 * CS)
+    linarith only [this, show (1 + 2 * ε) * 5 * (CW * Cv) * Y ^ 2 * s * CS =
+      (1 + 2 * ε) * s * (5 * (CW * Cv) * Y ^ 2 * CS) from by ring]
+  have h5' : (3 / 2) * 5 * (CW * Cv) ≤ kE := by nlinarith only [hkE, hCW, hCv]
+  have h6' := mul_le_mul_of_nonneg_right h5' (by positivity : (0 : ℝ) ≤ Y ^ 2 * εs * CS)
+  linarith only [h1', h3', h4', h6',
+    show (3 / 2) * εs * (5 * (CW * Cv) * Y ^ 2 * CS) =
+      (3 / 2) * 5 * (CW * Cv) * (Y ^ 2 * εs * CS) from by ring,
+    show kE * CS * εs * Y ^ 2 = kE * (Y ^ 2 * εs * CS) from by ring]
+
+/-- The second part of the `epsA` drift budget: with `A0 ≤ εs X² s`, `E ≤ (1 + 2ε) 5 Cϑ s X²`,
+`X ≤ εs Y`, `X τ ≤ CS`, `s ≤ εs` and `1/2 + 15/2 Cϑ ≤ kCalG`, the term
+`(A0 + E) 2 (CWall + ε) Y τ` is at most `8 kCalG CWall CS εs Y²`. -/
+private theorem epsA_budget_E {Y X τ s E A0 ε εs Cv CWall CS kG : ℝ} (hY : 0 < Y) (hXp : 0 < X)
+    (hτ0 : 0 ≤ τ) (hε0 : 0 ≤ ε) (hε4 : ε ≤ 1 / 4) (hεs0 : 0 ≤ εs) (hε200 : 200 * εs ≤ 1)
+    (hs0 : 0 < s) (hsε : s ≤ εs) (hsep : X ≤ εs * Y) (hCv : 1 < Cv) (hCWall : 1 ≤ CWall)
+    (hCS : 1 < CS) (hkG : 1 / 2 + 15 / 2 * Cv ≤ kG) (hA0 : A0 ≤ εs * (X ^ 2 * s))
+    (hEb : E ≤ (1 + 2 * ε) * (5 * Cv * (s * X ^ 2))) (hXτ : X * τ ≤ CS) :
+    (A0 + E) * (2 * (CWall + ε) * Y) * τ ≤ 8 * kG * CWall * CS * εs * Y ^ 2 := by
+  have hAE : A0 + E ≤ 8 * Cv * (s * X ^ 2) := by
+    have hsx : 0 ≤ s * X ^ 2 := mul_nonneg hs0.le (sq_nonneg X)
+    have hE' : (1 + 2 * ε) * (5 * Cv * (s * X ^ 2)) ≤ (15 / 2) * Cv * (s * X ^ 2) := by
+      have : 0 ≤ Cv * (s * X ^ 2) := mul_nonneg (by linarith) hsx
+      nlinarith only [hε4, this]
+    have hA' : εs * (X ^ 2 * s) ≤ (1 / 2) * Cv * (s * X ^ 2) := by
+      have e : X ^ 2 * s = s * X ^ 2 := by ring
+      rw [e]; nlinarith only [hε200, hεs0, hsx, hCv]
+    linarith only [hA0, hEb, hE', hA']
+  have h1' : (A0 + E) * (2 * (CWall + ε) * Y) * τ ≤
+      (8 * Cv * (s * X ^ 2)) * (2 * (CWall + ε) * Y) * τ :=
+    mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hAE (by positivity)) hτ0
+  have h2' : (8 * Cv * (s * X ^ 2)) * (2 * (CWall + ε) * Y) * τ =
+      16 * Cv * (CWall + ε) * Y * s * X * (X * τ) := by ring
+  rw [h2'] at h1'
+  have h3' : 16 * Cv * (CWall + ε) * Y * s * X * (X * τ) ≤
+      16 * Cv * (CWall + ε) * Y * s * X * CS :=
+    mul_le_mul_of_nonneg_left hXτ (by positivity)
+  have hsX : s * X ≤ εs * (εs * Y) := mul_le_mul hsε hsep hXp.le hεs0
+  have h4' : 16 * Cv * (CWall + ε) * Y * s * X * CS ≤
+      16 * Cv * (CWall + ε) * Y * CS * (εs * (εs * Y)) := by
+    have := mul_le_mul_of_nonneg_left hsX
+      (by positivity : (0 : ℝ) ≤ 16 * Cv * (CWall + ε) * Y * CS)
+    linarith only [this, show 16 * Cv * (CWall + ε) * Y * s * X * CS =
+      16 * Cv * (CWall + ε) * Y * CS * (s * X) from by ring]
+  have h5' : 16 * Cv * (CWall + ε) * εs ≤ 8 * kG * CWall := by
+    have ha : 0 ≤ Cv * (CWall - 1) := mul_nonneg (by linarith) (by linarith)
+    have hb : 0 ≤ Cv * CWall * εs := by positivity
+    have hc : 0 ≤ Cv * εs := by positivity
+    nlinarith only [hε200, hε4, hε0, hkG, hCWall, hCv, ha, hb, hc, hεs0]
+  have h6' := mul_le_mul_of_nonneg_right h5' (by positivity : (0 : ℝ) ≤ Y * Y * CS)
+  linarith only [h1', h3', h4', h6', show 16 * Cv * (CWall + ε) * Y * CS * (εs * (εs * Y)) =
+      16 * Cv * (CWall + ε) * εs * (Y * Y * CS) * εs from by ring,
+    show 8 * kG * CWall * CS * εs * Y ^ 2 = 8 * kG * CWall * (Y * Y * CS) * εs from by ring,
+    mul_le_mul_of_nonneg_right h6' hεs0]
+
 /-- The `epsA` clause of part (d): along the curve the gradient ratio of the layer below stays
 within `kEpsA εs` of `1`. At planting it lies in `[1 - kClock εs, 1]` by (H). Over a stage of length
 `CS / σ_{n-1}` it drifts relative to `σ_n²` by a multiple of `εs` made of `kE23`, `kCalG`, `CWall`
@@ -791,73 +866,11 @@ theorem c3k_parent_epsA (Q : FullCtx) {t : ℝ} (ht : t ∈ Icc (Q.c3S.tIn (Q.n 
           · simp
         rw [hEeq]
         exact mul_le_mul_of_nonneg_left h (by linarith)
-      have hT1 : (1 + 2 * Q.eps) * Y ^ 2 * D * τ ≤ Q.L.kE23 * Q.W.CS * Q.epsS * Y ^ 2 := by
-        have h1' : (1 + 2 * Q.eps) * Y ^ 2 * D * τ ≤
-            (1 + 2 * Q.eps) * Y ^ 2 * (5 * (Q.W.CW * Q.W.Cvth) * (X * s)) * τ :=
-          mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hDb (by positivity)) hτ0
-        have h2' : (1 + 2 * Q.eps) * Y ^ 2 * (5 * (Q.W.CW * Q.W.Cvth) * (X * s)) * τ =
-            (1 + 2 * Q.eps) * 5 * (Q.W.CW * Q.W.Cvth) * Y ^ 2 * s * (X * τ) := by ring
-        rw [h2'] at h1'
-        have h3' : (1 + 2 * Q.eps) * 5 * (Q.W.CW * Q.W.Cvth) * Y ^ 2 * s * (X * τ) ≤
-            (1 + 2 * Q.eps) * 5 * (Q.W.CW * Q.W.Cvth) * Y ^ 2 * s * Q.W.CS :=
-          mul_le_mul_of_nonneg_left hXτ (by positivity)
-        have hes : (1 + 2 * Q.eps) * s ≤ (3 / 2) * Q.epsS := by nlinarith only [hε0, hε4, hs0, hsε]
-        have h4' : (1 + 2 * Q.eps) * 5 * (Q.W.CW * Q.W.Cvth) * Y ^ 2 * s * Q.W.CS ≤
-            (3 / 2) * Q.epsS * (5 * (Q.W.CW * Q.W.Cvth) * Y ^ 2 * Q.W.CS) := by
-          have :=
-            mul_le_mul_of_nonneg_right hes
-                (by positivity : (0 : ℝ) ≤ 5 * (Q.W.CW * Q.W.Cvth) * Y ^ 2 * Q.W.CS)
-          linarith only [this, show (1 + 2 * Q.eps) * 5 * (Q.W.CW * Q.W.Cvth) * Y ^ 2 * s * Q.W.CS =
-            (1 + 2 * Q.eps) * s * (5 * (Q.W.CW * Q.W.Cvth) * Y ^ 2 * Q.W.CS) from by ring]
-        have h5' : (3 / 2) * 5 * (Q.W.CW * Q.W.Cvth) ≤ Q.L.kE23 := by nlinarith only [hkE, hCW, hCv]
-        have h6' :=
-          mul_le_mul_of_nonneg_right h5' (by positivity : (0 : ℝ) ≤ Y ^ 2 * Q.epsS * Q.W.CS)
-        linarith only [h1', h3', h4', h6',
-            show (3 / 2) * Q.epsS * (5 * (Q.W.CW * Q.W.Cvth) * Y ^ 2 * Q.W.CS) =
-          (3 / 2) * 5 * (Q.W.CW * Q.W.Cvth) * (Y ^ 2 * Q.epsS * Q.W.CS) from by ring,
-          show Q.L.kE23 * Q.W.CS * Q.epsS * Y ^ 2 =
-            Q.L.kE23 * (Y ^ 2 * Q.epsS * Q.W.CS) from by ring]
+      have hT1 : (1 + 2 * Q.eps) * Y ^ 2 * D * τ ≤ Q.L.kE23 * Q.W.CS * Q.epsS * Y ^ 2 :=
+        epsA_budget_D hY hτ0 hε0 hε4 hs0 hsε hCW hCv hCS hkE hDb hXτ
       have hT2 : (Q.P.A0 + E) * (2 * (Q.W.CWall + Q.eps) * Y) * τ ≤
-          8 * Q.L.kCalG * Q.W.CWall * Q.W.CS * Q.epsS * Y ^ 2 := by
-        have hAE : Q.P.A0 + E ≤ 8 * Q.W.Cvth * (s * X ^ 2) := by
-          have hsx : 0 ≤ s * X ^ 2 := mul_nonneg hs0.le (sq_nonneg X)
-          have hE' : (1 + 2 * Q.eps) * (5 * Q.W.Cvth * (s * X ^ 2)) ≤
-              (15 / 2) * Q.W.Cvth * (s * X ^ 2) := by
-            have : 0 ≤ Q.W.Cvth * (s * X ^ 2) := mul_nonneg (by linarith) hsx
-            nlinarith only [hε4, this]
-          have hA' : Q.epsS * (X ^ 2 * s) ≤ (1 / 2) * Q.W.Cvth * (s * X ^ 2) := by
-            have e : X ^ 2 * s = s * X ^ 2 := by ring
-            rw [e]; nlinarith only [hε200, hεs0, hsx, hCv]
-          linarith only [hA0, hEb, hE', hA']
-        have h1' : (Q.P.A0 + E) * (2 * (Q.W.CWall + Q.eps) * Y) * τ ≤
-            (8 * Q.W.Cvth * (s * X ^ 2)) * (2 * (Q.W.CWall + Q.eps) * Y) * τ :=
-          mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hAE (by positivity)) hτ0
-        have h2' : (8 * Q.W.Cvth * (s * X ^ 2)) * (2 * (Q.W.CWall + Q.eps) * Y) * τ =
-            16 * Q.W.Cvth * (Q.W.CWall + Q.eps) * Y * s * X * (X * τ) := by ring
-        rw [h2'] at h1'
-        have h3' : 16 * Q.W.Cvth * (Q.W.CWall + Q.eps) * Y * s * X * (X * τ) ≤
-            16 * Q.W.Cvth * (Q.W.CWall + Q.eps) * Y * s * X * Q.W.CS :=
-          mul_le_mul_of_nonneg_left hXτ (by positivity)
-        have hsX : s * X ≤ Q.epsS * (Q.epsS * Y) := mul_le_mul hsε hsep hXp.le hεs0
-        have h4' : 16 * Q.W.Cvth * (Q.W.CWall + Q.eps) * Y * s * X * Q.W.CS ≤
-            16 * Q.W.Cvth * (Q.W.CWall + Q.eps) * Y * Q.W.CS * (Q.epsS * (Q.epsS * Y)) := by
-          have :=
-            mul_le_mul_of_nonneg_left hsX
-                (by positivity : (0 : ℝ) ≤ 16 * Q.W.Cvth * (Q.W.CWall + Q.eps) * Y * Q.W.CS)
-          linarith only [this, show 16 * Q.W.Cvth * (Q.W.CWall + Q.eps) * Y * s * X * Q.W.CS =
-            16 * Q.W.Cvth * (Q.W.CWall + Q.eps) * Y * Q.W.CS * (s * X) from by ring]
-        have h5' : 16 * Q.W.Cvth * (Q.W.CWall + Q.eps) * Q.epsS ≤ 8 * Q.L.kCalG * Q.W.CWall := by
-          have ha : 0 ≤ Q.W.Cvth * (Q.W.CWall - 1) := mul_nonneg (by linarith) (by linarith)
-          have hb : 0 ≤ Q.W.Cvth * Q.W.CWall * Q.epsS := by positivity
-          have hc : 0 ≤ Q.W.Cvth * Q.epsS := by positivity
-          nlinarith only [hε200, hε4, hε0, hkG, hCWall, hCv, ha, hb, hc, hεs0]
-        have h6' := mul_le_mul_of_nonneg_right h5' (by positivity : (0 : ℝ) ≤ Y * Y * Q.W.CS)
-        linarith only [h1', h3', h4', h6', show 16 * Q.W.Cvth * (Q.W.CWall + Q.eps) * Y * Q.W.CS *
-            (Q.epsS * (Q.epsS * Y)) =
-          16 * Q.W.Cvth * (Q.W.CWall + Q.eps) * Q.epsS * (Y * Y * Q.W.CS) * Q.epsS from by ring,
-          show 8 * Q.L.kCalG * Q.W.CWall * Q.W.CS * Q.epsS * Y ^ 2 =
-            8 * Q.L.kCalG * Q.W.CWall * (Y * Y * Q.W.CS) * Q.epsS from by ring,
-          mul_le_mul_of_nonneg_right h6' hεs0]
+          8 * Q.L.kCalG * Q.W.CWall * Q.W.CS * Q.epsS * Y ^ 2 :=
+        epsA_budget_E hY hXp hτ0 hε0 hε4 hεs0 hε200 hs0 hsε hsep hCv hCWall hCS hkG hA0 hEb hXτ
       have hsplit :
           ((1 + 2 * Q.eps) * Y ^ 2 * D + (Q.P.A0 + E) * (2 * (Q.W.CWall + Q.eps) * Y)) * τ =
           (1 + 2 * Q.eps) * Y ^ 2 * D * τ +

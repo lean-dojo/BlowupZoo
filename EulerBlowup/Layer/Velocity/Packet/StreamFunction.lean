@@ -334,8 +334,8 @@ private theorem lemma42ring_opL_psiK_den_aux (rg : RingGeom) (X : R2 → ℝ) (M
   obtain ⟨G, hG⟩ := h.hx.poly
   have hXG : X = Analysis.Poly.eval G := funext hG
   have hrepr : Analysis.Poly.eval G = fun x ↦ ∑ ij : Analysis.Idx M,
-      (G ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))) *
-        Analysis.monom ij.1.1 ij.1.2 x := by
+      (G ij / ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ))) *
+        Analysis.monom ij.val.1 ij.val.2 x := by
     funext x; unfold Analysis.Poly.eval Analysis.monom
     exact Finset.sum_congr rfl fun _ _ ↦ by ring
   have hXs : ContDiff ℝ ∞ X := by

@@ -320,8 +320,6 @@ theorem us0_window_of_letters {d : LeafData} (hst : PreStanding d)
   have hj := hst.one_le
   have hεs := hst.hεs
   have hεh := hst.hsmall.epss_le_half
-  have hv0 := hst.hcG.vthTopLoR_nonneg
-  have hv1 := hst.hcG.b1_vthTopLoR_le_one
   have hsA : (Readout.stageSetup d.pd d.j).inp.sAngle = d.S.sTilt d.P d.N1 d.k (d.j + 1) := by
     change (Readout.inputs d.pd d.j).sAngle =
         (Protocol.readout d.W d.P d.N1 d.k).sTilt d.P d.N1 d.k (d.j + 1)
@@ -332,8 +330,6 @@ theorem us0_window_of_letters {d : LeafData} (hst : PreStanding d)
   have hs0 : 0 < (Readout.stageSetup d.pd d.j).inp.sAngle := by rw [hsA]; exact hst.sched.sTilt_pos
   have hsε : (Readout.stageSetup d.pd d.j).inp.sAngle ≤ d.epsS := by
     rw [hsA]; exact (sTilt_le_epsS hst).1
-  have hsπ : (Readout.stageSetup d.pd d.j).inp.sAngle ≤ Real.pi / 2 := by
-    have := Real.pi_gt_three; linarith
   have hsin0 : 0 < Real.sin (Readout.stageSetup d.pd d.j).inp.sAngle :=
     Real.sin_pos_of_pos_of_lt_pi hs0 (by have := Real.pi_gt_three; linarith)
   obtain ⟨n, hn⟩ : ∃ n, d.j = n + 1 := ⟨d.j - 1, by omega⟩
@@ -342,78 +338,12 @@ theorem us0_window_of_letters {d : LeafData} (hst : PreStanding d)
     change (Readout.inputs d.pd (n + 1)).Nlay = _
     unfold LeafData.pd; rw [ReadoutDict.inputs_Nlay]
   have hNpos : 0 < N d.P d.N1 (d.j + 1) := lt_trans zero_lt_one (one_lt_N_of_pre hst _ (by omega))
-  have hjordan : (Readout.stageSetup d.pd d.j).inp.sAngle ≤
-      Real.pi / 2 * Real.sin (Readout.stageSetup d.pd d.j).inp.sAngle := by
-    have := Real.mul_le_sin hs0.le hsπ
-    have hπ : 0 < Real.pi := Real.pi_pos
-    rw [div_mul_eq_mul_div, div_le_iff₀ hπ] at this
-    nlinarith
-  have hA := massA_le hst haOld
-  rw [← hsA] at hA
-  have hcoef0 : 0 ≤ d.epsS * (3 + 2 * d.cG.box.aOldR) :=
-    mul_nonneg hεs.le (by linarith only [haOld])
-  have hAη : |(Readout.stageSetup d.pd d.j).P.A0| +
-      HitsFromBoxes.oldMass d.cG.box (Frozen.ofStage d.cG.cap d.pd d.j) ≤
-      Real.pi / 2 * (d.epsS * (3 + 2 * d.cG.box.aOldR)) *
-        (d.S.sigma d.j ^ 2 * Real.sin (Readout.stageSetup d.pd d.j).inp.sAngle) := by
-    refine le_trans hA ?_
-    have h3 := mul_le_mul_of_nonneg_left hjordan (mul_nonneg hcoef0 (sq_nonneg (d.S.sigma d.j)))
-    have e : Real.pi / 2 * (d.epsS * (3 + 2 * d.cG.box.aOldR)) *
-        (d.S.sigma d.j ^ 2 * Real.sin (Readout.stageSetup d.pd d.j).inp.sAngle) =
-        d.epsS * (3 + 2 * d.cG.box.aOldR) * d.S.sigma d.j ^ 2 *
-          (Real.pi / 2 * Real.sin (Readout.stageSetup d.pd d.j).inp.sAngle) := by ring
-    rw [e]
-    have e2 : d.epsS * (3 + 2 * d.cG.box.aOldR) *
-        (d.S.sigma d.j ^ 2 * (Readout.stageSetup d.pd d.j).inp.sAngle) =
-        d.epsS * (3 + 2 * d.cG.box.aOldR) * d.S.sigma d.j ^ 2 *
-          (Readout.stageSetup d.pd d.j).inp.sAngle := by ring
-    rw [e2]; exact h3
+  obtain ⟨hAη, hnum, hfloorN⟩ := acoef_floor_facts_of_pre hst hidx hTol hz2 hOld haOld hp1
   have hA0' : 0 ≤ |(Readout.stageSetup d.pd d.j).P.A0| +
       HitsFromBoxes.oldMass d.cG.box (Frozen.ofStage d.cG.cap d.pd d.j) := by
     refine add_nonneg (abs_nonneg _) ?_
     unfold HitsFromBoxes.oldMass
     exact Finset.sum_nonneg fun k _ ↦ by positivity
-  have h1p : 0 ≤ 1 - d.cG.box.aPrevR := by linarith
-  have hsinv : Real.sin (Readout.stageSetup d.pd d.j).inp.sAngle - (1 - d.cG.box.vthTopLoR) *
-      (Readout.stageSetup d.pd d.j).inp.sAngle ≤
-      Real.sin (d.cG.box.vthTopLoR * (Readout.stageSetup d.pd d.j).inp.sAngle) := by
-    have h := Real.abs_sin_sub_sin_le (Readout.stageSetup d.pd d.j).inp.sAngle
-        (d.cG.box.vthTopLoR * (Readout.stageSetup d.pd d.j).inp.sAngle)
-    have h' : |(Readout.stageSetup d.pd d.j).inp.sAngle - d.cG.box.vthTopLoR *
-        (Readout.stageSetup d.pd d.j).inp.sAngle| =
-        (1 - d.cG.box.vthTopLoR) * (Readout.stageSetup d.pd d.j).inp.sAngle := by
-      rw [abs_of_nonneg (by nlinarith)]; ring
-    rw [h'] at h
-    have h2 := (abs_le.1 h).2
-    linarith only [h2]
-  have hnum : ((1 - d.cG.box.aPrevR) * (1 - (1 - d.cG.box.vthTopLoR) * (Real.pi / 2)) -
-      Real.pi / 2 * (d.epsS * (3 + 2 * d.cG.box.aOldR))) * (d.S.sigma d.j ^ 2 *
-        Real.sin (Readout.stageSetup d.pd d.j).inp.sAngle) ≤
-      (1 - d.cG.box.aPrevR) * d.S.sigma d.j ^ 2 *
-        Real.sin (d.cG.box.vthTopLoR * (Readout.stageSetup d.pd d.j).inp.sAngle) -
-        (|(Readout.stageSetup d.pd d.j).P.A0| +
-          HitsFromBoxes.oldMass d.cG.box (Frozen.ofStage d.cG.cap d.pd d.j)) := by
-    have hlow : (1 - d.cG.box.aPrevR) * d.S.sigma d.j ^ 2 *
-        (Real.sin (Readout.stageSetup d.pd d.j).inp.sAngle - (1 - d.cG.box.vthTopLoR) *
-          (Real.pi / 2 * Real.sin (Readout.stageSetup d.pd d.j).inp.sAngle)) ≤
-        (1 - d.cG.box.aPrevR) * d.S.sigma d.j ^ 2 *
-          Real.sin (d.cG.box.vthTopLoR * (Readout.stageSetup d.pd d.j).inp.sAngle) := by
-      apply mul_le_mul_of_nonneg_left _ (mul_nonneg h1p (sq_nonneg _))
-      have : (1 - d.cG.box.vthTopLoR) * (Readout.stageSetup d.pd d.j).inp.sAngle ≤
-          (1 - d.cG.box.vthTopLoR) *
-            (Real.pi / 2 * Real.sin (Readout.stageSetup d.pd d.j).inp.sAngle) :=
-        mul_le_mul_of_nonneg_left hjordan (by linarith only [hv1])
-      linarith only [this, hsinv]
-    have e : ((1 - d.cG.box.aPrevR) * (1 - (1 - d.cG.box.vthTopLoR) * (Real.pi / 2)) -
-        Real.pi / 2 * (d.epsS * (3 + 2 * d.cG.box.aOldR))) * (d.S.sigma d.j ^ 2 *
-          Real.sin (Readout.stageSetup d.pd d.j).inp.sAngle) =
-        (1 - d.cG.box.aPrevR) * d.S.sigma d.j ^ 2 *
-          (Real.sin (Readout.stageSetup d.pd d.j).inp.sAngle - (1 - d.cG.box.vthTopLoR) *
-            (Real.pi / 2 * Real.sin (Readout.stageSetup d.pd d.j).inp.sAngle)) -
-        Real.pi / 2 * (d.epsS * (3 + 2 * d.cG.box.aOldR)) *
-          (d.S.sigma d.j ^ 2 * Real.sin (Readout.stageSetup d.pd d.j).inp.sAngle) := by ring
-    rw [e]
-    linarith only [hlow, hAη]
   have hXpos : 0 < d.S.sigma d.j ^ 2 * Real.sin (Readout.stageSetup d.pd d.j).inp.sAngle :=
     mul_pos (pow_pos hσ 2) hsin0
   have hc₁ : 0 < (1 - d.cG.box.aPrevR) * (1 - (1 - d.cG.box.vthTopLoR) * (Real.pi / 2)) -
@@ -428,42 +358,6 @@ theorem us0_window_of_letters {d : LeafData} (hst : PreStanding d)
       (|(Readout.stageSetup d.pd d.j).P.A0| +
         HitsFromBoxes.oldMass d.cG.box (Frozen.ofStage d.cG.cap d.pd d.j)) :=
     lt_of_lt_of_le (mul_pos hc₁ hXpos) hnum
-  have hfloorN :
-      ((1 - d.cG.box.aPrevR) * d.S.sigma d.j ^ 2 *
-        Real.sin (d.cG.box.vthTopLoR * (Readout.stageSetup d.pd d.j).inp.sAngle) -
-      (|(Readout.stageSetup d.pd d.j).P.A0| +
-        HitsFromBoxes.oldMass d.cG.box (Frozen.ofStage d.cG.cap d.pd d.j))) /
-        (Readout.stageSetup d.pd d.j).P.Nlay (Fin.last d.j) ≤
-      Readings.acoef d.P.eta (Readout.stageSetup d.pd d.j).P (Readout.tIn d.pd d.j)
-        (Readout.stageSetup d.pd d.j).x0 (Fin.last d.j) := by
-    have hH := hst.hH
-    have hidx' := hidx
-    unfold HitsFromBoxes.oldMass
-    simp_rw [frozen_sig_eq]
-    rw [hn] at hH hidx' ⊢
-    have hang0 : 0 ≤ (Readout.stageSetup d.pd (n + 1)).inp.sAngle := by rw [← hn]; exact hs0.le
-    have hang1 : (Readout.stageSetup d.pd (n + 1)).inp.sAngle ≤ Real.pi / 2 := by
-      rw [← hn]; exact hsπ
-    have hOld' : ∀ i : ℕ, 1 ≤ i → i + 1 ≤ n + 1 →
-        (Protocol.readout d.W d.P d.N1 d.k).Aamp d.P d.N1 i
-          ((Protocol.readout d.W d.P d.N1 d.k).tIn (n + 2)) ≤
-          (1 + d.cG.box.aOldR) * (Protocol.readout d.W d.P d.N1 d.k).sigma i ^ 2 := by
-      intro i hi hij; have := hOld i hi (by omega); rw [hn] at this; exact this
-    have ha := acoef_top_x0_ge d.W d.P d.N1 d.k d.C d.cG n hst.hP hst.hN1.le hH hidx' hTol hz2.le
-        hv0 hv1 hang0 hang1 hOld'
-    unfold LeafData.pd at ha ⊢
-    have e1 : (∑ x : Fin (n + 1 + 1),
-        (if x.val + 2 ≤ n + 1 then (1 + d.cG.box.aOldR) * d.S.sigma (x.val + 1) ^ 2 else 0)) =
-        ∑ i : Fin (n + 2), (if i.val + 2 ≤
-          n +
-          1 then
-          (1 + d.cG.box.aOldR) * (Protocol.readout d.W d.P d.N1 d.k).sigma
-           (i.val + 1) ^ 2 else 0) := rfl
-    have e2 : d.S.sigma (n + 1) = (Protocol.readout d.W d.P d.N1 d.k).sigma (n + 1) := rfl
-    rw [e1, e2]
-    refine le_trans (le_of_eq ?_) ha
-    congr 1
-    ring
   have hNl : 0 < (Readout.stageSetup d.pd d.j).P.Nlay (Fin.last d.j) := by rw [hNeq]; exact hNpos
   have haLo := div_pos hnum0 hNl
   have hlow := ustar0_ge_of_pre hst hidx hz2 hOld haLo hfloorN
@@ -503,7 +397,8 @@ theorem us0_window_of_letters {d : LeafData} (hst : PreStanding d)
             (d.S.sigma d.j ^ 2 * Real.sin (Readout.stageSetup d.pd d.j).inp.sAngle)) :=
           mul_le_mul_of_nonneg_left hXA' hsq0
       _ = ((1 - δ / 4) ^ 2 * (1 + Real.pi / 2 * (d.epsS * (3 + 2 * d.cG.box.aOldR)))) *
-          (N d.P d.N1 (d.j + 1) ^ 2 * Real.sin (Readout.stageSetup d.pd d.j).inp.sAngle) := by grind
+          (N d.P d.N1 (d.j + 1) ^ 2 * Real.sin (Readout.stageSetup d.pd d.j).inp.sAngle) := by
+        field_simp
       _ ≤ 1 * (N d.P d.N1 (d.j + 1) ^ 2 * Real.sin (Readout.stageSetup d.pd d.j).inp.sAngle) :=
           mul_le_mul_of_nonneg_right hlo (by positivity)
       _ = _ := one_mul _

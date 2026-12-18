@@ -87,7 +87,7 @@ theorem IsHkFrozenOutput.continuous_normalized_velocity_deriv
   have hc := (n.continuous_vorticityScale.comp continuous_snd).mul
     (h.coefficient_continuous.comp
       (((n.continuous_spatialScale.comp continuous_snd).mul continuous_fst).prodMk
-        (continuous_subtype_val.comp (n.continuous_physicalTime.comp continuous_snd))))
+        (continuous_subtypeVal.comp (n.continuous_physicalTime.comp continuous_snd))))
   apply hc.congr
   intro p
   exact (h.normalized_hasDerivAt_velocity n p.2.property p.1).deriv.symm

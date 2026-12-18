@@ -422,7 +422,7 @@ theorem endpointJointRealFourierCoefficient_projection {T : ℝ} (hT : 0 < T)
       angularTimeLeray T (realFourierFrequency k) (endpointJointRealFourierCoefficient T k c v) := by
   apply ext_inner_left ℝ
   intro w
-  have hsym := (angularTimeLeray_isSymmetricProjection hT (realFourierFrequency k)).2
+  have hsym := (angularTimeLeray_isSymmetricProjection hT (realFourierFrequency k)).isSymmetric
   have hsymm : ⟪w, angularTimeLeray T (realFourierFrequency k)
       (endpointJointRealFourierCoefficient T k c v)⟫_ℝ =
       ⟪angularTimeLeray T (realFourierFrequency k) w,

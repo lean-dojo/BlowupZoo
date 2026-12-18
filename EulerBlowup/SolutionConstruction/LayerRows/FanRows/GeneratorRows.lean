@@ -8,6 +8,7 @@ This file has been modified from its original form in fluid_lean
 -/
 module
 
+import Mathlib.Analysis.Calculus.TangentCone.Prod
 import BoussinesqBlowup.Kit.ParamLinearOp
 import BoussinesqBlowup.SolutionConstruction.TimeRegularity.FanOrderZero
 import BoussinesqBlowup.TowerEstimates.OlderLayers.Rates

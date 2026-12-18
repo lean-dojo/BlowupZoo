@@ -776,8 +776,9 @@ private theorem phaseRegime_along_s_pr_2_aux_datum
     · refine (pi_norm_le_iff_of_nonneg (Real.sqrt_nonneg _)).2 fun ij ↦ ?_
       have hc : Layer.phaseDatum (T'.nbg (k + 1) s).toBackground (T'.pl.P (k + 1)).M ij =
           (Analysis.jet (T'.pl.P (k + 1)).M
-            (Analysis.linForm (T'.nbg (k + 1) s).toBackground.seedDir)).coeff ij.1.1 ij.1.2 := by
-        unfold Layer.phaseDatum Analysis.Poly.coeff; rw [dite_eq_left ij.2]
+            (Analysis.linForm (T'.nbg (k + 1)
+                s).toBackground.seedDir)).coeff ij.val.1 ij.val.2 := by
+        unfold Layer.phaseDatum Analysis.Poly.coeff; rw [dite_eq_left ij.property]
       rw [hc, Analysis.jet_linForm]
       simp only [hM1, and_false, ite_false, norm_zero]
       exact Real.sqrt_nonneg _
@@ -868,15 +869,15 @@ private theorem phaseRegime_along_s_pr_2_aux_phaseHyp_datum
     phaseRegime_along_s_pr_2_aux_datum K hK χ₀ hχ η NStar Cr Cd Cn Cε En Nrow Kc b T k βnext hD pn c
       T' t₁ hrun s hs R
   obtain ⟨-, hlo, hhi⟩ := hxi hM1
-  have hcoef : ∀ ij : Analysis.Idx (T'.pl.P (k + 1)).M, (ij.1.1 : ℕ) + ij.1.2 ≠ 1 →
+  have hcoef : ∀ ij : Analysis.Idx (T'.pl.P (k + 1)).M, (ij.val.1 : ℕ) + ij.val.2 ≠ 1 →
       R.Xt (T.pl.t k) ij = 0 := by
     intro ij hij
     rw [hdat]
     have hc : Layer.phaseDatum (T'.nbg (k + 1) s).toBackground (T'.pl.P (k + 1)).M ij =
         (Analysis.jet (T'.pl.P (k + 1)).M
           (Analysis.linForm (T'.nbg (k + 1) s).toBackground.seedDir)).coeff
-          ij.1.1 ij.1.2 := by
-      unfold Layer.phaseDatum Analysis.Poly.coeff; rw [dite_eq_left ij.2]
+          ij.val.1 ij.val.2 := by
+      unfold Layer.phaseDatum Analysis.Poly.coeff; rw [dite_eq_left ij.property]
     rw [hc, Analysis.jet_linForm]
     split_ifs with h1 h2
     · exfalso; omega

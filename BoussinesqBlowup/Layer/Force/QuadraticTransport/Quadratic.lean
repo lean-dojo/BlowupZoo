@@ -430,6 +430,33 @@ private theorem quad_vorticity_arith (N G b Cq Cs sq E1 lgN β Cg c₁ c₂ : �
   rw [show -(3 / 4 : ℝ) - 16 * β = -(7 / 4 : ℝ) - 16 * β + 1 by ring, Real.rpow_add_one hN0.ne']
   convert h using 1 <;> ring
 
+/-- The quadratic vorticity term `FgOm_quad` of piece `j` is supported in the ball of radius
+`γ* ℓ`: every factor of `quadOm` vanishes outside the transported seed. -/
+private theorem tsupport_FgOm_quad_subset (Pr : Profiles) (p : LayerParams)
+    (R : RecipeKin κ p.M B) (K : S4Const) (Nprev : ℝ) (hS : S4Hyp R p K)
+    (j : ℕ) (t : ℝ) (ht : t ∈ Icc B.tIn B.τ) :
+    tsupport (Def46.FgOm_quad R p.N (pieceFam Pr p R Nprev j) j t) ⊆
+      Metric.ball (0 : R2) (p.gammaStar * p.ell) := by
+  set Z := pieceFam Pr p R Nprev j
+  obtain ⟨-, hseed⟩ := layer_tsupport_subset_seedSupp Pr p R K Nprev hS t ht
+  have hKc : IsClosed (seedSupp Pr p R t) :=
+    (isClosed_tsupport _).preimage (R.Phi B.tIn t).continuous
+  have hZv := pieceFam_eq_zero_off_seedSupp Pr p R K Nprev hS j t ht
+  have hUMj : ∀ m, ∀ (l : ℕ) (sl : Fin 2), ∀ x ∉ seedSupp Pr p R t,
+      (uMpres p.M R.X p.N (Z j).om m).g l sl t x = 0 :=
+    fun m ↦ uMpres_eq_zero_off hKc p.M (hZv j).2 m
+  have hUMs : ∀ m, ∀ (l : ℕ) (sl : Fin 2), ∀ x ∉ seedSupp Pr p R t,
+      (uMpres p.M R.X p.N (Def46.sumTo Z (j - 1)).om m).g l sl t x = 0 :=
+    fun m ↦ uMpres_eq_zero_off hKc p.M (pres2_sum_eq_zero_off (F := fun i ↦ Z (i + 1))
+      (fun i ↦ hZv (i + 1)) (j - 1)).2 m
+  have hQv : ∀ (l : ℕ) (sl : Fin 2), ∀ x ∉ seedSupp Pr p R t,
+      (Def46.quadOm R p.N Z j).g l sl t x = 0 := by
+    unfold Def46.quadOm
+    exact pres_add_eq_zero_off (pres_dot_eq_zero_off hUMj) (pres_dot_eq_zero_off hUMs)
+  refine (closure_minimal (fun x hx ↦ ?_) hKc).trans hseed
+  by_contra hxK
+  exact hx (hQv 0 1 x hxK)
+
 /-- Core of Lemma 4.8(c). Above a threshold, the quadratic vorticity term `FgOm_quad` of piece
 `1 ≤ j ≤ M` is smooth, supported in the ball of radius `γ* ℓ`, and of size a gauge power times
 `(κ/Aflat) N ^ (-3/4 - 16β)` in `C^m₀`. -/
@@ -586,26 +613,7 @@ theorem quad_vorticity_smooth_bound (Pr : Profiles) (β Cg : ℝ) :
     unfold Analysis.Pres.coef
     rw [ite_eq_left (Nat.zero_le _), ite_eq_left (Nat.zero_le _)]
     simp only [hUM, hD₁, hD₂]
-  obtain ⟨-, hseed⟩ := layer_tsupport_subset_seedSupp Pr p R K Nprev hS t ht
-  have hKc : IsClosed (seedSupp Pr p R t) :=
-    (isClosed_tsupport _).preimage (R.Phi B.tIn t).continuous
-  have hZv := pieceFam_eq_zero_off_seedSupp Pr p R K Nprev hS j t ht
-  have hUMj : ∀ m, ∀ (l : ℕ) (sl : Fin 2), ∀ x ∉ seedSupp Pr p R t,
-      (uMpres p.M R.X p.N (Z j).om m).g l sl t x = 0 :=
-    fun m ↦ uMpres_eq_zero_off hKc p.M (hZv j).2 m
-  have hUMs : ∀ m, ∀ (l : ℕ) (sl : Fin 2), ∀ x ∉ seedSupp Pr p R t,
-      (uMpres p.M R.X p.N (Def46.sumTo Z (j - 1)).om m).g l sl t x = 0 :=
-    fun m ↦ uMpres_eq_zero_off hKc p.M (pres2_sum_eq_zero_off (F := fun i ↦ Z (i + 1))
-      (fun i ↦ hZv (i + 1)) (j - 1)).2 m
-  have hQv : ∀ (l : ℕ) (sl : Fin 2), ∀ x ∉ seedSupp Pr p R t,
-      (Def46.quadOm R p.N Z j).g l sl t x = 0 := by
-    unfold Def46.quadOm
-    exact pres_add_eq_zero_off (pres_dot_eq_zero_off hUMj) (pres_dot_eq_zero_off hUMs)
-  have hTsupp : tsupport (Def46.FgOm_quad R p.N Z j t) ⊆
-      Metric.ball (0 : R2) (p.gammaStar * p.ell) := by
-    refine (closure_minimal (fun x hx ↦ ?_) hKc).trans hseed
-    by_contra hxK
-    exact hx (hQv 0 1 x hxK)
+  have hTsupp := tsupport_FgOm_quad_subset Pr p R K Nprev hS j t ht
   have hsmF : ContDiff ℝ ∞ (Def46.FgOm_quad R p.N Z j t) := by rw [hF]; exact hb1.1.add hb2.1
   refine ⟨hsmF, hTsupp, ?_⟩
   rw [hF, hm0]

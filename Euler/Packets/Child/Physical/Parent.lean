@@ -307,6 +307,6 @@ theorem childInverse_joint_continuous (Y : Icc (0 : ℝ) A.T → ℝ^3 → ℝ^3
     Continuous (Function.uncurry (A.childInverse G k m Y)) :=
   (flowData A.T G.time_nonneg
     (physicalCoefficient k m A.T G.A A.ell)).backward_joint_continuous.comp
-    ((continuous_subtype_val.comp continuous_fst).prodMk hY)
+    ((continuous_subtypeVal.comp continuous_fst).prodMk hY)
 
 end Euler.ParentPacketFrames.Parent

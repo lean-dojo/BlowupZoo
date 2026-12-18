@@ -314,6 +314,171 @@ theorem abs_horizontalVelocityRemainder_le {c s A : ℝ} {ω ω' φ ψ : ℝ^2 �
 
 variable {P : FrozenProfile} {D : FiniteRankData} {B : Budgets D}
 
+/-- The weighted class of a source `f` that agrees with `ω₂` on the closed upper half-plane, from
+the bounds of `ω₂`: `‖x‖²/(1 + ‖x‖²) f` has source norm at most `M = max(C_V, 0)`, `|f| ≤ M |x|`
+and `x₁ f` has source norm at most `C₁ M`. -/
+private theorem weightedClass_of_eqOn {ω₂ f : ℝ^2 → ℝ} {CV C₁ : ℝ}
+    (h₂ : ∀ y : ℝ^2, 0 ≤ y 1 → f y = ω₂ y)
+    (hV₁ : sourceNorm (fun x ↦ ‖x‖ ^ 2 / (1 + ‖x‖ ^ 2) * ω₂ x) ≤ ENNReal.ofReal CV)
+    (hV₂ : ∀ y : ℝ^2, 0 < y 1 → |ω₂ y| ≤ CV * ‖y‖)
+    (hU : (∀ y : ℝ^2, 0 < y 1 → |ω₂ y| ≤ max CV 0 * ‖y‖) →
+      sourceNorm (fun x ↦ x 1 * ω₂ x) ≤ ENNReal.ofReal (C₁ * max CV 0)) :
+    sourceNorm (fun x ↦ ‖x‖ ^ 2 / (1 + ‖x‖ ^ 2) * f x) ≤ ENNReal.ofReal (max CV 0) ∧
+      (∀ y : ℝ^2, 0 < y 1 → |f y| ≤ max CV 0 * ‖y‖) ∧
+      sourceNorm (fun x ↦ x 1 * f x) ≤ ENNReal.ofReal (C₁ * max CV 0) := by
+  have hlinM : ∀ y : ℝ^2, 0 < y 1 → |ω₂ y| ≤ max CV 0 * ‖y‖ := fun y hy ↦
+    (hV₂ y hy).trans (mul_le_mul_of_nonneg_right (le_max_left _ _) (norm_nonneg _))
+  have hw : EqOn (fun x ↦ ‖x‖ ^ 2 / (1 + ‖x‖ ^ 2) * ω₂ x)
+      (fun x ↦ ‖x‖ ^ 2 / (1 + ‖x‖ ^ 2) * f x) quadrant := fun y hy ↦ by
+    simp only [h₂ y hy.2.le]
+  have hq : EqOn (fun x ↦ x 1 * ω₂ x) (fun x ↦ x 1 * f x) quadrant := fun y hy ↦ by
+    simp only [h₂ y hy.2.le]
+  refine ⟨?_, fun y hy ↦ ?_, ?_⟩
+  · rw [← sourceNorm_congr hw]
+    exact hV₁.trans (ENNReal.ofReal_le_ofReal (le_max_left _ _))
+  · rw [h₂ y hy.le]
+    exact hlinM y hy
+  · rw [← sourceNorm_congr hq]
+    exact hU hlinM
+
+/-- The scale and the error constant: `c (1 + S) < A δ` with `c > 0` and `S ≥ 1` gives `c ≤ A δ`
+and `C_w c (S M + C₁ M) ≤ C_w A (M + C₁ M) δ`. -/
+private theorem scale_le_and_error_le {c S A δ Cw C₁ M : ℝ} (hc : 0 < c) (hS1 : 1 ≤ S)
+    (hcS : c * (1 + S) < A * δ) (hCw : 0 ≤ Cw) (hC₁ : 0 ≤ C₁) (hM : 0 ≤ M) :
+    c ≤ A * δ ∧ Cw * c * (S * M + C₁ * M) ≤ Cw * A * (M + C₁ * M) * δ := by
+  have hcS' : c * S ≤ A * δ := by
+    have : c * S ≤ c * (1 + S) := mul_le_mul_of_nonneg_left (by linarith) hc.le
+    linarith
+  have hc1 : c ≤ A * δ := by
+    have : c ≤ c * S := le_mul_of_one_le_right hc.le hS1
+    linarith
+  refine ⟨hc1, ?_⟩
+  calc Cw * c * (S * M + C₁ * M) = Cw * ((c * S) * M + c * (C₁ * M)) := by ring
+    _ ≤ Cw * ((A * δ) * M + (A * δ) * (C₁ * M)) := by
+        have : 0 ≤ C₁ * M := by positivity
+        gcongr
+    _ = Cw * A * (M + C₁ * M) * δ := by ring
+
+/-- The strain coefficient times the scale: from `|-m - σ| ≤ K_s δ` and `|σ| ≤ K'`,
+`|c m| ≤ A (K_s + K') δ` for `0 < c ≤ A δ` and `δ ≤ 1`. -/
+private theorem abs_mul_le_of_strain {c m σ Ks K' A δ : ℝ} (hc : 0 < c) (hc1 : c ≤ A * δ)
+    (hKs : 0 ≤ Ks) (hδ1 : δ ≤ 1) (hs : |-m - σ| ≤ Ks * δ) (hσ : |σ| ≤ K') :
+    |c * m| ≤ A * (Ks + K') * δ := by
+  have : Ks * δ ≤ Ks := mul_le_of_le_one_right hKs hδ1
+  have hm : |m| ≤ Ks + K' := by
+    obtain ⟨a1, a2⟩ := abs_le.1 hs
+    obtain ⟨b1, b2⟩ := abs_le.1 hσ
+    rw [abs_le]; constructor <;> linarith
+  rw [abs_mul, abs_of_pos hc]
+  calc c * |m| ≤ (A * δ) * (Ks + K') :=
+        mul_le_mul hc1 hm (abs_nonneg _) (by linarith [abs_nonneg m])
+    _ = A * (Ks + K') * δ := by ring
+
+/-- The value and gradient bounds `|ω| ≤ 2K₄` and `‖Dω‖ ≤ 2K₄` on the closed upper half-plane
+from the bounds `K₄` of the derivatives of order at most two there. -/
+private theorem abs_and_norm_fderiv_le_of_iteratedFDeriv {ω : ℝ^2 → ℝ} {K₄ : ℝ}
+    (hb : ∀ k ≤ 2, ∀ x : ℝ^2, 0 ≤ x 1 → ‖iteratedFDeriv ℝ k ω x‖ ≤ K₄) :
+    (∀ y : ℝ^2, 0 ≤ y 1 → |ω y| ≤ 2 * K₄) ∧ ∀ y : ℝ^2, 0 ≤ y 1 → ‖fderiv ℝ ω y‖ ≤ 2 * K₄ := by
+  refine ⟨fun y hy ↦ ?_, fun y hy ↦ ?_⟩
+  · have := hb 0 (by norm_num) y hy
+    rw [norm_iteratedFDeriv_zero, Real.norm_eq_abs] at this
+    linarith [abs_nonneg (ω y)]
+  · have := hb 1 (by norm_num) y hy
+    rw [norm_iteratedFDeriv_one] at this
+    linarith [norm_nonneg (fderiv ℝ ω y)]
+
+/-- The Taylor bounds of a jet stream `ψ` near the origin from a bound `K` of its second and third
+derivatives on the open upper half-plane: `|streamStrain ψ| ≤ K`, and for every `M₃ ≥ K` the
+Hessian is within `2 M₃ |y|` of its value at the origin and the gradient within `4 M₃ |y|²` of
+its linear part, for `|y| < 1`. -/
+private theorem jetStream_hessian_bounds {ψ : ℝ^2 → ℝ} (hψj : IsJetStream ψ) {K : ℝ}
+    (hK : 0 ≤ K) (hSch : ∀ y : ℝ^2, 0 < y 1 → (∀ k l : Fin 2, |(∂[l] (∂[k] ψ)) y| ≤ K) ∧
+      ∀ j k l : Fin 2, |(∂[j] (∂[l] (∂[k] ψ))) y| ≤ K) {M₃ : ℝ} (hM₃ : K ≤ M₃) :
+    |streamStrain ψ| ≤ K ∧
+      (∀ y : ℝ^2, 0 < y 1 → ‖y‖ < 1 → ∀ k l : Fin 2,
+        |(∂[l] (∂[k] ψ)) y - (if k = l then 0 else mixedDerivAtOrigin ψ)| ≤ 2 * M₃ * ‖y‖) ∧
+      ∀ y : ℝ^2, 0 < y 1 → ‖y‖ < 1 → ∀ k : Fin 2,
+        |(∂[k] ψ) y - mixedDerivAtOrigin ψ * (if k = 0 then y 1 else y 0)| ≤
+          4 * M₃ * ‖y‖ ^ 2 := by
+  have h3S : ∀ w : ℝ^2, 0 < w 1 → ‖w‖ < 1 → ∀ j k l : Fin 2,
+      |(∂[j] (∂[l] (∂[k] ψ))) w| ≤ K := fun w hw1 _ j k l ↦ (hSch w hw1).2 j k l
+  refine ⟨?_, fun w hw1 hw k l ↦ ((hψj.abs_partialDeriv_sub_le hK h3S hw1 hw).1 k l).trans
+      (mul_le_mul_of_nonneg_right (by linarith) (norm_nonneg w)),
+    fun w hw1 hw k ↦ ((hψj.abs_partialDeriv_sub_le hK h3S hw1 hw).2 k).trans
+      (mul_le_mul_of_nonneg_right (by linarith) (sq_nonneg _))⟩
+  rw [streamStrain, abs_neg]
+  have hlim := tendsto_originLimit (hψj.exists_tendsto [0, 1] (by norm_num))
+  have := neBot_upperHalfPlane
+  exact le_of_tendsto hlim.abs (eventually_nhdsWithin_of_forall fun z hz ↦ (hSch z hz).1 1 0)
+
+/-- The error constant of the expansions: `C (MD + c (X + MD)) ≤ C (MD0 + A (X + MD0)) δ` when
+`0 ≤ MD ≤ MD0 δ`, `0 ≤ c ≤ A δ`, `δ ≤ 1` and `C, MD0, X ≥ 0`. -/
+private theorem error_constant_le {C MD MD0 c A δ X : ℝ} (hC : 0 ≤ C) (hMD : 0 ≤ MD)
+    (hMDb : MD ≤ MD0 * δ) (hMD0 : 0 ≤ MD0) (hδ1 : δ ≤ 1) (hc : 0 ≤ c) (hc1 : c ≤ A * δ)
+    (hX : 0 ≤ X) : C * (MD + c * (X + MD)) ≤ C * (MD0 + A * (X + MD0)) * δ := by
+  have h1 : c * (X + MD) ≤ A * δ * (X + MD0) := by
+    have : X + MD ≤ X + MD0 := by
+      have : MD0 * δ ≤ MD0 := mul_le_of_le_one_right hMD0 hδ1
+      linarith
+    exact mul_le_mul hc1 this (by linarith) (by linarith)
+  calc C * (MD + c * (X + MD)) ≤ C * (MD0 * δ + A * δ * (X + MD0)) := by gcongr
+    _ = C * (MD0 + A * (X + MD0)) * δ := by ring
+
+/-- The Hölder increments of the second derivatives of a jet stream near the origin from a bound
+`K` of its third derivatives on the open upper half-plane:
+`|∂ₗ∂ₖψ(x) - ∂ₗ∂ₖψ(z)| ≤ 2K |x|^{1/2} |x - z|^{1/2}` for `|x| < 1` and `32 |x - z| ≤ |x|`. -/
+private theorem abs_hessian_sub_le_of_third {ψ : ℝ^2 → ℝ} (hψj : IsJetStream ψ) {K : ℝ}
+    (hK : 0 ≤ K) (h3 : ∀ y : ℝ^2, 0 < y 1 → ∀ j k l : Fin 2, |(∂[j] (∂[l] (∂[k] ψ))) y| ≤ K) :
+    ∀ x z : ℝ^2, 0 < x 1 → 0 < z 1 → ‖x‖ < 1 → 32 * ‖x - z‖ ≤ ‖x‖ → ∀ k l : Fin 2,
+      |(∂[l] (∂[k] ψ)) x - (∂[l] (∂[k] ψ)) z| ≤
+        (2 * K) * ‖x‖ ^ (1 / 2 : ℝ) * ‖x - z‖ ^ (1 / 2 : ℝ) := by
+  intro x z hx1 hz1 hx hxz k l
+  have hzx : ‖z‖ < 2 := by
+    have := norm_le_norm_add_norm_sub' z x
+    rw [norm_sub_rev] at this
+    linarith
+  have hd : ∀ y : ℝ^2, 0 < y 1 → ‖y‖ < 2 → DifferentiableAt ℝ (∂[l] (∂[k] ψ)) y :=
+    fun y hy1 _ ↦ hψj.differentiableAt [l, k] (by norm_num) hy1
+  have h := PDE.Analysis.abs_sub_le_mul_norm_sub_of_partialDeriv_le hd
+    (K := 2 * K) (fun y hy1 _ ↦ by
+      linarith [h3 y hy1 0 k l, h3 y hy1 1 k l]) hx1 (by linarith) hz1 hzx
+  refine h.trans ?_
+  have ht0 := norm_nonneg (x - z)
+  have htx : ‖x - z‖ ≤ ‖x‖ := by linarith
+  have e : ‖x - z‖ = ‖x - z‖ ^ (1 / 2 : ℝ) * ‖x - z‖ ^ (1 / 2 : ℝ) := by
+    rw [← Real.rpow_add' ht0 (by norm_num)]; norm_num
+  have h3 : ‖x - z‖ ^ (1 / 2 : ℝ) ≤ ‖x‖ ^ (1 / 2 : ℝ) := Real.rpow_le_rpow ht0 htx (by norm_num)
+  calc 2 * K * ‖x - z‖ = 2 * K * (‖x - z‖ ^ (1 / 2 : ℝ) * ‖x - z‖ ^ (1 / 2 : ℝ)) := by rw [← e]
+    _ ≤ 2 * K * (‖x‖ ^ (1 / 2 : ℝ) * ‖x - z‖ ^ (1 / 2 : ℝ)) := by gcongr
+    _ = _ := by ring
+
+/-- The mode stream at a time of a supported history: `ψ₂` is a half-plane stream of `ω̂₂`, which
+is odd in `x₀` and vanishes on the closed upper half-plane beyond the radius `2L + 1`, and `ψ₂` is
+a jet stream. -/
+private theorem modeStream_facts (C : Certificates P D B) {χ : ℝ → ℝ} {ν ν₂ δ t : ℝ}
+    {S : SplitHistory} (hS : S.IsSupportedHistory P D χ ν ν₂ δ) (ht : t ∈ Icc 0 S.horizon) :
+    IsHalfPlaneStream (S.finiteRankPart P D χ ν t).omega (S.modeStream t) ∧
+      IsTangentiallyOdd (S.finiteRankPart P D χ ν t).omega ∧
+      (∀ x : ℝ^2, 0 ≤ x 1 → 2 * max B.spaceTime.support 0 + 1 < ‖x‖ →
+        (S.finiteRankPart P D χ ν t).omega x = 0) ∧ IsJetStream (S.modeStream t) := by
+  have hcoef := hS.split.continuousOn_coefficient_Icc ht
+  have hW₂ : S.perturbation P χ ν t - S.remainder t = S.finiteRankPart P D χ ν t := by
+    rw [hS.split.eq_sub t ht, sub_sub_cancel]
+  have hψF : IsHalfPlaneStream (S.finiteRankPart P D χ ν t).omega (S.modeStream t) := by
+    have := hS.split.modeStream t ht
+    rw [hW₂] at this
+    exact this
+  have hreg3 : ContDiff ℝ 3 (S.finiteRankPart P D χ ν t).omega :=
+    C.contDiff_duhamelSum_component ht.1 hcoef 0
+  have hodd : IsTangentiallyOdd (S.finiteRankPart P D χ ν t).omega :=
+    FiniteRankData.isTangentiallyOdd_duhamelSum_omega ht.1 fun m τ hτ ↦
+      (C.spaceTime.odd m τ hτ).1
+  have hR : (0 : ℝ) < 2 * max B.spaceTime.support 0 + 1 := by positivity
+  have hsupp : ∀ x : ℝ^2, 0 ≤ x 1 → 2 * max B.spaceTime.support 0 + 1 < ‖x‖ →
+      (S.finiteRankPart P D χ ν t).omega x = 0 :=
+    fun x hx hxL ↦ C.duhamelSum_component_eq_zero_of_lt_norm ht.1 0 hx hxL
+  exact ⟨hψF, hodd, hsupp, hψF.isJetStream_of_eq_zero hreg3 hodd hR hsupp⟩
+
 /-- **The second-order expansion of the velocities of the finite-rank part near the origin**,
 Part I, Section 6.4.9: from `P.Spec`, the certificate bundle and the vorticity budgets of the modes
 there are `K ≥ 0` and `ν₁ ≥ 1` such that for `ν ≥ ν₁`, `δ ≤ ν₁⁻¹` and every time of the bootstrap
@@ -443,65 +608,25 @@ theorem exists_finiteRankVelocity_expansion (hP : P.Spec) (C : Certificates P D 
     PDE.Analysis.evenReflection (S.remainder t).omega y with hfdef
   set φ₂ : ℝ^2 → ℝ := fun y ↦ S.stream t y - S.remainderStream t y with hφ₂def
   -- the weighted class of `f`
-  have hw : EqOn (fun x ↦ ‖x‖ ^ 2 / (1 + ‖x‖ ^ 2) * ω₂ x)
-      (fun x ↦ ‖x‖ ^ 2 / (1 + ‖x‖ ^ 2) * f x) quadrant := fun y hy ↦ by
-    simp only [hfdef, h₂ y hy.2.le]
-  have hn : sourceNorm (fun x ↦ ‖x‖ ^ 2 / (1 + ‖x‖ ^ 2) * f x) ≤ ENNReal.ofReal M := by
-    rw [← sourceNorm_congr hw]
-    exact hV₁.trans (ENNReal.ofReal_le_ofReal (le_max_left _ _))
-  have hlin : ∀ y : ℝ^2, 0 < y 1 → |f y| ≤ M * ‖y‖ := fun y hy ↦ by
-    simp only [hfdef]
-    rw [h₂ y hy.le]
-    exact (hV₂ y hy).trans (mul_le_mul_of_nonneg_right (le_max_left _ _) (norm_nonneg _))
-  have hlinM : ∀ y : ℝ^2, 0 < y 1 → |ω₂ y| ≤ M * ‖y‖ := fun y hy ↦
-    (hV₂ y hy).trans (mul_le_mul_of_nonneg_right (le_max_left _ _) (norm_nonneg _))
-  have hheight : sourceNorm (fun x ↦ x 1 * f x) ≤ ENNReal.ofReal (C₁ * M) := by
-    have hq : EqOn (fun x ↦ x 1 * ω₂ x) (fun x ↦ x 1 * f x) quadrant := fun y hy ↦ by
-      simp only [hfdef, h₂ y hy.2.le]
-    rw [← sourceNorm_congr hq]
-    exact (hU χ ν ν₂ δ S hS t ht.mem M hlinM).1
+  obtain ⟨hn, hlin, hheight⟩ := weightedClass_of_eqOn (f := f) h₂ hV₁ hV₂
+    fun h ↦ (hU χ ν ν₂ δ S hS t ht.mem M h).1
   have hcS : c * (1 + S') < A * δ := hcS'
   have hdiff := hJ hIS₂ (hcS.trans_le (hδA.trans ((min_le_left _ _).trans (min_le_left _ _))))
     hn hlin (by positivity) hheight
   set MD := Cw * c * (S' * M + C₁ * M) with hMDdef
   have hc : 0 < c := hIS₂.scale_pos
   have hS1 : 1 ≤ S' := hIS₂.one_le
-  have hcS'' : c * S' ≤ A * δ := by
-    have : c * S' ≤ c * (1 + S') := mul_le_mul_of_nonneg_left (by linarith) hc.le
-    linarith
-  have hc1 : c ≤ A * δ := by
-    have : c ≤ c * S' := le_mul_of_one_le_right hc.le hS1
-    linarith
+  obtain ⟨hc1, hMDb⟩ := scale_le_and_error_le hc hS1 hcS hCw hC₁ hM0
   have hMDnn : 0 ≤ MD := by positivity
-  have hMDb : MD ≤ MD0 * δ := by
-    calc MD = Cw * ((c * S') * M + c * (C₁ * M)) := by rw [hMDdef]; ring
-      _ ≤ Cw * ((A * δ) * M + (A * δ) * (C₁ * M)) := by
-          have : 0 ≤ C₁ * M := by positivity
-          gcongr
-      _ = MD0 * δ := by rw [hMD0]; ring
   -- the error source
   have hsrc : IsSource (fun z ↦ mainSource c f φ₂ z - f z) MD :=
     ⟨hMDnn, ((continuous_mainSource hIS₂).sub hIS₂.continuous).continuousOn,
       fun y hy ↦ by simp only [mainSource_coordinateReflection hIS₂ hy, hIS₂.odd y hy]; ring,
       hdiff⟩
   -- the streams
-  have hcoef := hS.split.continuousOn_coefficient_Icc ht.mem
-  have hW₂ : S.perturbation P χ ν t - S.remainder t = S.finiteRankPart P D χ ν t := by
-    rw [hS.split.eq_sub t ht.mem, sub_sub_cancel]
-  have hψF : IsHalfPlaneStream ω₂ (S.modeStream t) := by
-    have := hS.split.modeStream t ht.mem
-    rw [hW₂] at this
-    exact this
+  obtain ⟨hψF, hodd, hsupp, hψj⟩ := modeStream_facts C hS ht.mem
   have hψf : IsHalfPlaneStream f (S.modeStream t) :=
     hψF.congr_vorticity fun x hx ↦ h₂ x (le_of_lt hx)
-  have hreg3 : ContDiff ℝ 3 ω₂ := C.contDiff_duhamelSum_component ht.mem.1 hcoef 0
-  have hodd : IsTangentiallyOdd ω₂ :=
-    FiniteRankData.isTangentiallyOdd_duhamelSum_omega ht.mem.1 fun m τ hτ ↦
-      (C.spaceTime.odd m τ hτ).1
-  have hR : (0 : ℝ) < 2 * L + 1 := by positivity
-  have hsupp : ∀ x : ℝ^2, 0 ≤ x 1 → 2 * L + 1 < ‖x‖ → ω₂ x = 0 :=
-    fun x hx hxL ↦ C.duhamelSum_component_eq_zero_of_lt_norm ht.mem.1 0 hx hxL
-  have hψj : IsJetStream (S.modeStream t) := hψF.isJetStream_of_eq_zero hreg3 hodd hR hsupp
   -- the second and third derivatives of `ψ₂`
   have hmode : ∀ s ∈ Ico 0 t, ∀ k, |S.nonlinearCoefficient P χ ν k s| < nonlinearModeBound k := by
     intro s hs k
@@ -512,115 +637,45 @@ theorem exists_finiteRankVelocity_expansion (hP : P.Spec) (C : Certificates P D 
   obtain ⟨hC4, hbd4, -⟩ := hreg4 ν hν δ hδ S hS t ht.mem ht.energy_lt hmode 0
   have hb2 : ∀ k ≤ 2, ∀ x : ℝ^2, 0 ≤ x 1 → ‖iteratedFDeriv ℝ k ω₂ x‖ ≤ K₄ :=
     fun k hk x hx ↦ hbd4 k (by omega) x hx
-  have hSch := hSb hψF (hC4.of_le (by norm_num)) hodd hsupp
-    (fun z hz ↦ by
-      have := hb2 0 (by norm_num) z hz
-      rw [norm_iteratedFDeriv_zero, Real.norm_eq_abs] at this
-      linarith)
-    (fun z hz ↦ by
-      have := hb2 1 (by norm_num) z hz
-      rw [norm_iteratedFDeriv_one] at this
-      linarith)
+  obtain ⟨hω0, hω1⟩ := abs_and_norm_fderiv_le_of_iteratedFDeriv hb2
+  have hSch := hSb hψF (hC4.of_le (by norm_num)) hodd hsupp hω0 hω1
     (fun z w hz hw ↦ norm_fderiv_sub_le_of_iteratedFDeriv_le (hC4.of_le (by norm_num)) hb2 hz hw)
   -- the expansion
   have hcE : c * (1 + S') < νE :=
     hcS.trans_le (hδA.trans ((min_le_left _ _).trans (min_le_right _ _)))
   have hCSN : 0 ≤ CS * N := by positivity
   have hEK : CE * (MD + c * (CS * N + CS * N + MD)) ≤ K * δ := by
-    have h1 : c * (CS * N + CS * N + MD) ≤ A * δ * (2 * (CS * N) + MD0) := by
-      have : CS * N + CS * N + MD ≤ 2 * (CS * N) + MD0 := by
-        have : MD0 * δ ≤ MD0 := mul_le_of_le_one_right hMD00 hδ1
-        linarith
-      exact mul_le_mul hc1 this (by positivity) (by positivity)
-    calc CE * (MD + c * (CS * N + CS * N + MD)) ≤
-          CE * (MD0 * δ + A * δ * (2 * (CS * N) + MD0)) := by gcongr
-      _ = K * δ := by rw [hKdef]; ring
-  have hKt : K * δ ≤ Kt * δ :=
-    mul_le_mul_of_nonneg_right (by linarith [mul_nonneg hA0.le (add_nonneg hKs hCSN)])
-      hδ0.le
-  have hKIt : KI * δ ≤ Kt * δ :=
-    mul_le_mul_of_nonneg_right (by linarith [mul_nonneg hA0.le (add_nonneg hKs hCSN)])
-      hδ0.le
-  have h3S : ∀ w : ℝ^2, 0 < w 1 → ‖w‖ < 1 → ∀ j k l : Fin 2,
-      |(∂[j] (∂[l] (∂[k] (S.modeStream t)))) w| ≤ CS * N :=
-    fun w hw1 _ j k l ↦ (hSch w hw1).2 j k l
+    rw [hKdef, show CS * N + CS * N = 2 * (CS * N) by ring]
+    exact error_constant_le hCE hMDnn hMDb hMD00 hδ1 hc.le hc1 (by positivity)
+  obtain ⟨hKt, hKIt, hKst, hAt⟩ : K * δ ≤ Kt * δ ∧ KI * δ ≤ Kt * δ ∧ Ks * δ ≤ Kt * δ ∧
+      A * (Ks + CS * N) * δ ≤ Kt * δ := by
+    have := mul_nonneg hA0.le (add_nonneg hKs hCSN)
+    refine ⟨?_, ?_, ?_, ?_⟩ <;> exact mul_le_mul_of_nonneg_right (by linarith) hδ0.le
+  obtain ⟨hψs, hT2, hT1⟩ := jetStream_hessian_bounds hψj hCSN hSch le_rfl
   have hexp := fun (z : ℝ^2) (hz1 : 0 < z 1) (hz : ‖z‖ < 1 / 2) ↦
     (hE hIS₂ hcE hM0 hn hlin hsrc hψf hCSN hCSN (fun w hw1 _ k l ↦ (hSch w hw1).1 k l)
-      (fun w hw1 hw ↦ (hψj.abs_partialDeriv_sub_le hCSN h3S hw1 hw).1)
-      (fun w hw1 hw ↦ (hψj.abs_partialDeriv_sub_le hCSN h3S hw1 hw).2)).2 z hz1 hz
+      hT2 hT1).2 z hz1 hz
   -- the strain coefficients
   have hφ₂ : IsRescaledStream c f φ₂ := hIS₂.stream
-  have hrs : rescaledStrain c φ₂ = -(∂[(0 : Fin 2)] (∂[(1 : Fin 2)] φ₂)) 0 :=
-    partialDeriv_rescaledVelocity_zero_zero hφ₂
   have hs : |-(∂[(0 : Fin 2)] (∂[(1 : Fin 2)] φ₂)) 0 - streamStrain (S.modeStream t)| ≤
       Ks * δ := by
-    rw [← hrs]
+    rw [← partialDeriv_rescaledVelocity_zero_zero hφ₂]
     exact hstrain ν hν' δ hδ' S hS t ht.mem ht.energy_lt hmode
-  have hψs : |streamStrain (S.modeStream t)| ≤ CS * N := by
-    rw [streamStrain, abs_neg]
-    have hlim := tendsto_originLimit (hψj.exists_tendsto [0, 1] (by norm_num))
-    have := neBot_upperHalfPlane
-    exact le_of_tendsto hlim.abs (eventually_nhdsWithin_of_forall fun z hz ↦ (hSch z hz).1 1 0)
-  have hm : |(∂[(0 : Fin 2)] (∂[(1 : Fin 2)] φ₂)) 0| ≤ Ks + CS * N := by
-    have : Ks * δ ≤ Ks := mul_le_of_le_one_right hKs hδ1
-    obtain ⟨a1, a2⟩ := abs_le.1 hs
-    obtain ⟨b1, b2⟩ := abs_le.1 hψs
-    rw [abs_le]; constructor <;> linarith
-  have hcm : |c * (∂[(0 : Fin 2)] (∂[(1 : Fin 2)] φ₂)) 0| ≤ A * (Ks + CS * N) * δ := by
-    rw [abs_mul, abs_of_pos hc]
-    calc c * |(∂[(0 : Fin 2)] (∂[(1 : Fin 2)] φ₂)) 0| ≤ (A * δ) * (Ks + CS * N) :=
-          mul_le_mul hc1 hm (abs_nonneg _) (by positivity)
-      _ = A * (Ks + CS * N) * δ := by ring
-  have hAt : A * (Ks + CS * N) * δ ≤ Kt * δ :=
-    mul_le_mul_of_nonneg_right (by linarith) hδ0.le
-  have hKst : Ks * δ ≤ Kt * δ :=
-    mul_le_mul_of_nonneg_right (by linarith [mul_nonneg hA0.le (add_nonneg hKs hCSN)])
-      hδ0.le
+  have hcm : |c * (∂[(0 : Fin 2)] (∂[(1 : Fin 2)] φ₂)) 0| ≤ A * (Ks + CS * N) * δ :=
+    abs_mul_le_of_strain hc hc1 hKs hδ1 hs hψs
   refine ⟨hs.trans hKst, hcm.trans hAt, fun y hy1 hy ↦ ?_, fun x z hx1 hz1 hx hxz k ↦ ?_⟩
   swap
   · -- the increments
     have hcI : c * (1 + S') < νI :=
       hcS.trans_le (hδA.trans ((min_le_right _ _).trans (min_le_left _ _)))
-    have hH3 : ∀ x z : ℝ^2, 0 < x 1 → 0 < z 1 → ‖x‖ < 1 → 32 * ‖x - z‖ ≤ ‖x‖ → ∀ k l : Fin 2,
-        |(∂[l] (∂[k] (S.modeStream t))) x - (∂[l] (∂[k] (S.modeStream t))) z| ≤
-          (2 * (CS * N)) * ‖x‖ ^ (1 / 2 : ℝ) * ‖x - z‖ ^ (1 / 2 : ℝ) := by
-      intro x z hx1 hz1 hx hxz k l
-      have hzx : ‖z‖ < 2 := by
-        have := norm_le_norm_add_norm_sub' z x
-        rw [norm_sub_rev] at this
-        linarith
-      have hd : ∀ y : ℝ^2, 0 < y 1 → ‖y‖ < 2 →
-          DifferentiableAt ℝ (∂[l] (∂[k] (S.modeStream t))) y := fun y hy1 _ ↦
-        hψj.differentiableAt [l, k] (by norm_num) hy1
-      have h := PDE.Analysis.abs_sub_le_mul_norm_sub_of_partialDeriv_le hd
-        (K := 2 * (CS * N)) (fun y hy1 _ ↦ by
-          linarith [(hSch y hy1).2 0 k l, (hSch y hy1).2 1 k l]) hx1 (by linarith) hz1 hzx
-      refine h.trans ?_
-      have ht0 := norm_nonneg (x - z)
-      have htx : ‖x - z‖ ≤ ‖x‖ := by linarith
-      have e : ‖x - z‖ = ‖x - z‖ ^ (1 / 2 : ℝ) * ‖x - z‖ ^ (1 / 2 : ℝ) := by
-        rw [← Real.rpow_add' ht0 (by norm_num)]; norm_num
-      have h3 : ‖x - z‖ ^ (1 / 2 : ℝ) ≤ ‖x‖ ^ (1 / 2 : ℝ) := Real.rpow_le_rpow ht0 htx (by norm_num)
-      calc 2 * (CS * N) * ‖x - z‖ =
-            2 * (CS * N) * (‖x - z‖ ^ (1 / 2 : ℝ) * ‖x - z‖ ^ (1 / 2 : ℝ)) := by rw [← e]
-        _ ≤ 2 * (CS * N) * (‖x‖ ^ (1 / 2 : ℝ) * ‖x - z‖ ^ (1 / 2 : ℝ)) := by
-            gcongr
-        _ = _ := by ring
+    have hH3 := abs_hessian_sub_le_of_third hψj hCSN fun y hy1 ↦ (hSch y hy1).2
     have hinc := hInc hIS₂ hcI hM0 hn hlin hsrc hψf hCSN (by positivity : 0 ≤ 2 * (CS * N))
       (fun w hw1 _ k l ↦ (hSch w hw1).1 k l)
-      (fun w hw1 hw k l ↦ ((hψj.abs_partialDeriv_sub_le hCSN h3S hw1 hw).1 k l).trans
-        (mul_le_mul_of_nonneg_right (by linarith) (norm_nonneg w)))
-      (fun w hw1 hw k ↦ ((hψj.abs_partialDeriv_sub_le hCSN h3S hw1 hw).2 k).trans
-        (mul_le_mul_of_nonneg_right (by linarith) (sq_nonneg _))) hH3 x z hx1 hz1 hx hxz k
+      (jetStream_hessian_bounds hψj hCSN hSch (by linarith)).2.1
+      (jetStream_hessian_bounds hψj hCSN hSch (by linarith)).2.2 hH3 x z hx1 hz1 hx hxz k
     have hEI : CI * (MD + c * (CS * N + 2 * (CS * N) + MD)) ≤ KI * δ := by
-      have h1 : c * (CS * N + 2 * (CS * N) + MD) ≤ A * δ * (3 * (CS * N) + MD0) := by
-        have : CS * N + 2 * (CS * N) + MD ≤ 3 * (CS * N) + MD0 := by
-          have : MD0 * δ ≤ MD0 := mul_le_of_le_one_right hMD00 hδ1
-          linarith
-        exact mul_le_mul hc1 this (by positivity) (by positivity)
-      calc CI * (MD + c * (CS * N + 2 * (CS * N) + MD)) ≤
-            CI * (MD0 * δ + A * δ * (3 * (CS * N) + MD0)) := by gcongr
-        _ = KI * δ := by rw [hKIdef]; ring
+      rw [hKIdef, show CS * N + 2 * (CS * N) = 3 * (CS * N) by ring]
+      exact error_constant_le hCI hMDnn hMDb hMD00 hδ1 hc.le hc1 (by positivity)
     have hW0 : 0 ≤ ‖x‖ ^ (3 / 2 : ℝ) * ‖x - z‖ ^ (1 / 2 : ℝ) := by positivity
     have hfin : CI * (MD + c * (CS * N + 2 * (CS * N) + MD)) * ‖x‖ ^ (3 / 2 : ℝ) *
         ‖x - z‖ ^ (1 / 2 : ℝ) ≤ Kt * δ * ‖x‖ ^ (3 / 2 : ℝ) * ‖x - z‖ ^ (1 / 2 : ℝ) := by

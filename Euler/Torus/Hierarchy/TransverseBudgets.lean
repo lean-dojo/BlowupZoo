@@ -538,6 +538,27 @@ private theorem phaseJetBound_normalizedPressureSourceCoefficient
   exact ⟨hQs.smul hL, phaseJetBound_bilinear_product (lsmul ℝ ℝ) opNorm_lsmul_le hQs hL
     hBQ hBK hQjet (phaseJetBound_comp_left_contraction hKs L (norm_innerSL_le ℝ) hKjet)⟩
 
+/-- The two coefficients of the pressure equation (5.16) are smooth along a smooth strain field
+`M` and a smooth nowhere vanishing wave vector field `κ`, scaled by any `c ≠ 0`. -/
+private theorem contDiff_hierarchyRelayPressureCoefficients {M : Vec3 → Vec3 →L[ℝ] Vec3}
+    {κ : Vec3 → Vec3} {c : ℝ} (hc : c ≠ 0) (hM : ContDiff ℝ ∞ M) (hκ : ContDiff ℝ ∞ κ)
+    (hκ₀ : ∀ a, κ a ≠ 0) :
+    ContDiff ℝ ∞ (fun a => hierarchyRelayPressureAmplitudeCoefficient (M a) (c • κ a)) ∧
+      ContDiff ℝ ∞ (fun a => hierarchyRelayPressureSourceCoefficient (c • κ a)) := by
+  let L : Vec3 →L[ℝ] Vec3 →L[ℝ] ℝ := innerSL ℝ
+  have hq := hκ.const_smul c
+  have hq₀ (a : Vec3) : c • κ a ≠ 0 := smul_ne_zero hc (hκ₀ a)
+  have hB : ContDiff ℝ ∞ (fun a => hierarchyRelayPressureSourceCoefficient (c • κ a)) :=
+    ((hq.norm_sq ℝ).inv (fun a => pow_ne_zero _ (norm_ne_zero_iff.mpr (hq₀ a)))).smul
+      (L.contDiff.comp hq)
+  have heq : (fun a => hierarchyRelayPressureAmplitudeCoefficient (M a) (c • κ a)) =
+      fun a => (-2 : ℝ) • (hierarchyRelayPressureSourceCoefficient (c • κ a)).comp (M a) := by
+    funext a
+    simp only [hierarchyRelayPressureAmplitudeCoefficient,
+      hierarchyRelayPressureSourceCoefficient, smul_comp, smul_smul]
+  rw [heq]
+  exact ⟨(hB.clm_comp hM).const_smul _, hB⟩
+
 set_option maxHeartbeats 1800000 in
 /-- Derivative-order constants control the actual coframe, generator and
 pressure coefficient words. The measured oscillatory inverse budget
@@ -695,19 +716,10 @@ theorem exists_parentTransverseCoefficientBudgets_with_unit_duration (V : ℕ �
   -- the two coefficients of the pressure equation (5.16), smooth and with weighted bounds
   let cA (t : I) (a : Vec3) := hierarchyRelayPressureAmplitudeCoefficient (M t a) (freq⁻¹ • κ t a)
   let cB (t : I) (a : Vec3) := hierarchyRelayPressureSourceCoefficient (freq⁻¹ • κ t a)
-  have hCBs (t : I) : ContDiff ℝ ∞ (cB t) := by
-    let L : Vec3 →L[ℝ] Vec3 →L[ℝ] ℝ := innerSL ℝ
-    have hq := (hκs t).const_smul (freq⁻¹)
-    have hq₀ (a : Vec3) : freq⁻¹ • κ t a ≠ 0 := smul_ne_zero (inv_ne_zero hf.ne') (hκ₀ t a)
-    exact ((hq.norm_sq ℝ).inv (fun a => pow_ne_zero _ (norm_ne_zero_iff.mpr (hq₀ a)))).smul
-      (L.contDiff.comp hq)
-  have hCAs (t : I) : ContDiff ℝ ∞ (cA t) := by
-    have heq : cA t = fun a => (-2 : ℝ) • (cB t a).comp (M t a) := by
-      funext a
-      simp only [cA, cB, hierarchyRelayPressureAmplitudeCoefficient,
-        hierarchyRelayPressureSourceCoefficient, smul_comp, smul_smul]
-    rw [heq]
-    exact ((hCBs t).clm_comp (hMs t)).const_smul _
+  have hCAs (t : I) : ContDiff ℝ ∞ (cA t) := (contDiff_hierarchyRelayPressureCoefficients
+    (inv_ne_zero hf.ne') (hMs t) (hκs t) (hκ₀ t)).1
+  have hCBs (t : I) : ContDiff ℝ ∞ (cB t) := (contDiff_hierarchyRelayPressureCoefficients
+    (inv_ne_zero hf.ne') (hMs t) (hκs t) (hκ₀ t)).2
   have hCAB : HierarchyRelayWordBound ℓ h n (PA n * D ^ 7) (fun t p => cA t p.1) := by
     refine hierarchyRelayWordBound_of_scaledLabelJet hℓ (by positivity) hCAs fun t => ?_
     have hS : ContDiff ℝ ∞ (fun a : Vec3 => ℓ • a) := contDiff_id.const_smul ℓ

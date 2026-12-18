@@ -474,11 +474,28 @@ private theorem v1_eq_member (W : StageWindows) (P : DesignParams) (hP : P.Admis
   ring
 
 /-- Algebra of the no-kick normalised slope `v₁ / (1 + v₁ / Lam)`. -/
-private theorem alg_v_zero (A G Ωd Θd Λ : ℝ) (hG : G ≠ 0) (hΛ : Λ ≠ 0) (hΘd : Θd ≠ 0)
+private theorem alg_v_zero (A G Ωd Θd Λ : ℝ) (hG : G ≠ 0) (_hΛ : Λ ≠ 0) (hΘd : Θd ≠ 0)
     (hden : Θd + A * Ωd * (1 / Λ / G) ≠ 0) (hden2 : 1 + A / G * (Ωd / Θd) / Λ ≠ 0) :
     A / G * (Ωd / (Θd + A * Ωd * (1 / Λ / G))) =
       A / G * (Ωd / Θd) / (1 + A / G * (Ωd / Θd) / Λ) := by
   grind
+
+/-- If `Θ' = K Ω` on `(c, b)` and `Ω` is constant on `[c, b]`, then `Θ` is affine there:
+`Θ b = Θ c + K Ω(c) (b - c)`. -/
+private theorem Theta_affine_of_Omega_const {Θ Ω : ℝ → ℝ} {K c b : ℝ} (hcb : c ≤ b)
+    (hΘc : ContinuousOn Θ (Icc c b)) (hΘder : ∀ t ∈ Ioo c b, HasDerivAt Θ (K * Ω t) t)
+    (hΩconst : ∀ t ∈ Icc c b, Ω t = Ω c) :
+    Θ b = Θ c + K * Ω c * (b - c) := by
+  have key := ODE.eq_of_hasDerivAt_zero (f := fun t ↦ Θ t - K * Ω c * (t - c))
+    (hΘc.sub (by fun_prop)) (fun t ht ↦ by
+      have h1 := hΘder t ht
+      rw [hΩconst t (Ioo_subset_Icc_self ht)] at h1
+      have h2 := ((hasDerivAt_id t).sub_const c).const_mul (K * Ω c)
+      rw [mul_one] at h2
+      exact (h1.sub h2).congr_deriv (sub_self _)) b ⟨hcb, le_rfl⟩
+  have key' : Θ b - K * Ω c * (b - c) = Θ c - K * Ω c * (c - c) := key
+  rw [sub_self, mul_zero, sub_zero] at key'
+  linarith
 
 /-- With no kick the normalised slope at `tB` is `v₁ / (1 + v₁ / Lam)`. -/
 private theorem v_tB_zero_eq (W : StageWindows) (hW : W.Valid) (P : DesignParams)
@@ -576,86 +593,7 @@ private theorem v_tB_zero_eq (W : StageWindows) (hW : W.Valid) (P : DesignParams
   have hΩconst := Stage1Landing.Omega_const_of_b_zero (Ω := fun t ↦
       (((Readout.stageSetup (protocolData W.CS P N1 k) 0).family (protocolData W.CS P N1 k).pr
         (protocolData W.CS P N1 k).th 0) t).Omega 0) hΩc hΩder hb0
-  have hΘaff :
-      (((Readout.stageSetup (protocolData W.CS P N1 k) 0).family (protocolData W.CS P N1 k).pr
-        (protocolData W.CS P N1 k).th 0)
-      ((Readout.stageSetup (protocolData W.CS P N1 k) 0).tb (protocolData W.CS P N1 k).pr
-        (protocolData W.CS P N1 k).th)).Theta 0 =
-      (((Readout.stageSetup (protocolData W.CS P N1 k) 0).family (protocolData W.CS P N1 k).pr
-        (protocolData W.CS P N1 k).th 0)
-      (((Readout.stageSetup (protocolData W.CS P N1 k) 0).t1 (protocolData W.CS P N1 k).pr
-        (protocolData W.CS P N1 k).th) + 1 / (P.sigma0 * Real.sin P.sStar))).Theta 0 +
-      (Readout.stageSetup (protocolData W.CS P N1 k) 0).P.A0 * Real.sin P.sStar /
-        (Readout.stageSetup (protocolData W.CS P N1 k) 0).P.Nlay 0 *
-        (((Readout.stageSetup (protocolData W.CS P N1 k) 0).family (protocolData W.CS P N1 k).pr
-          (protocolData W.CS P N1 k).th 0)
-        (((Readout.stageSetup (protocolData W.CS P N1 k) 0).t1 (protocolData W.CS P N1 k).pr
-          (protocolData W.CS P N1 k).th) + 1 / (P.sigma0 * Real.sin P.sStar))).Omega 0 *
-        (((Readout.stageSetup (protocolData W.CS P N1 k) 0).tb (protocolData W.CS P N1 k).pr
-          (protocolData W.CS P N1 k).th) -
-        (((Readout.stageSetup (protocolData W.CS P N1 k) 0).t1 (protocolData W.CS P N1 k).pr
-          (protocolData W.CS P N1 k).th) + 1 / (P.sigma0 * Real.sin P.sStar))) := by
-    have key := ODE.eq_of_hasDerivAt_zero
-      (f := fun t ↦
-        (((Readout.stageSetup (protocolData W.CS P N1 k) 0).family (protocolData W.CS P N1 k).pr
-          (protocolData W.CS P N1 k).th 0) t).Theta 0 -
-        (Readout.stageSetup (protocolData W.CS P N1 k) 0).P.A0 * Real.sin P.sStar /
-        (Readout.stageSetup (protocolData W.CS P N1 k) 0).P.Nlay 0 *
-        (((Readout.stageSetup (protocolData W.CS P N1 k) 0).family (protocolData W.CS P N1 k).pr
-          (protocolData W.CS P N1 k).th 0)
-        (((Readout.stageSetup (protocolData W.CS P N1 k) 0).t1 (protocolData W.CS P N1 k).pr
-          (protocolData W.CS P N1 k).th) + 1 / (P.sigma0 * Real.sin P.sStar))).Omega 0 *
-        (t -
-          (((Readout.stageSetup (protocolData W.CS P N1 k) 0).t1 (protocolData W.CS P N1 k).pr
-            (protocolData W.CS P N1 k).th) + 1 / (P.sigma0 * Real.sin P.sStar))))
-      (hΘc.sub (by fun_prop)) (fun t ht ↦ by
-        have h1 := hΘder t ht
-        rw [hΩconst t (Ioo_subset_Icc_self ht)] at h1
-        have h2 :=
-          ((hasDerivAt_id t).sub_const
-              (((Readout.stageSetup (protocolData W.CS P N1 k) 0).t1 (protocolData W.CS P N1 k).pr
-                (protocolData W.CS P N1 k).th) + 1 / (P.sigma0 * Real.sin P.sStar))).const_mul
-            ((Readout.stageSetup (protocolData W.CS P N1 k) 0).P.A0 * Real.sin P.sStar /
-              (Readout.stageSetup (protocolData W.CS P N1 k) 0).P.Nlay 0 *
-              (((Readout.stageSetup (protocolData W.CS P N1 k) 0).family
-                (protocolData W.CS P N1 k).pr (protocolData W.CS P N1 k).th 0)
-              (((Readout.stageSetup (protocolData W.CS P N1 k) 0).t1 (protocolData W.CS P N1 k).pr
-                (protocolData W.CS P N1 k).th) + 1 / (P.sigma0 * Real.sin P.sStar))).Omega 0)
-        rw [mul_one] at h2
-        exact (h1.sub h2).congr_deriv (sub_self _))
-            ((Readout.stageSetup (protocolData W.CS P N1 k) 0).tb (protocolData W.CS P N1 k).pr
-              (protocolData W.CS P N1 k).th) ⟨hc.le, le_rfl⟩
-    have key' :
-        (((Readout.stageSetup (protocolData W.CS P N1 k) 0).family (protocolData W.CS P N1 k).pr
-          (protocolData W.CS P N1 k).th 0)
-        ((Readout.stageSetup (protocolData W.CS P N1 k) 0).tb (protocolData W.CS P N1 k).pr
-          (protocolData W.CS P N1 k).th)).Theta 0 -
-        (Readout.stageSetup (protocolData W.CS P N1 k) 0).P.A0 * Real.sin P.sStar /
-        (Readout.stageSetup (protocolData W.CS P N1 k) 0).P.Nlay 0 *
-        (((Readout.stageSetup (protocolData W.CS P N1 k) 0).family (protocolData W.CS P N1 k).pr
-          (protocolData W.CS P N1 k).th 0)
-        (((Readout.stageSetup (protocolData W.CS P N1 k) 0).t1 (protocolData W.CS P N1 k).pr
-          (protocolData W.CS P N1 k).th) + 1 / (P.sigma0 * Real.sin P.sStar))).Omega 0 *
-        (((Readout.stageSetup (protocolData W.CS P N1 k) 0).tb (protocolData W.CS P N1 k).pr
-          (protocolData W.CS P N1 k).th) -
-        (((Readout.stageSetup (protocolData W.CS P N1 k) 0).t1 (protocolData W.CS P N1 k).pr
-          (protocolData W.CS P N1 k).th) + 1 / (P.sigma0 * Real.sin P.sStar))) =
-        (((Readout.stageSetup (protocolData W.CS P N1 k) 0).family (protocolData W.CS P N1 k).pr
-          (protocolData W.CS P N1 k).th 0)
-          (((Readout.stageSetup (protocolData W.CS P N1 k) 0).t1 (protocolData W.CS P N1 k).pr
-            (protocolData W.CS P N1 k).th) + 1 / (P.sigma0 * Real.sin P.sStar))).Theta 0 -
-          (Readout.stageSetup (protocolData W.CS P N1 k) 0).P.A0 * Real.sin P.sStar /
-          (Readout.stageSetup (protocolData W.CS P N1 k) 0).P.Nlay 0 *
-          (((Readout.stageSetup (protocolData W.CS P N1 k) 0).family (protocolData W.CS P N1 k).pr
-            (protocolData W.CS P N1 k).th 0)
-          (((Readout.stageSetup (protocolData W.CS P N1 k) 0).t1 (protocolData W.CS P N1 k).pr
-            (protocolData W.CS P N1 k).th) + 1 / (P.sigma0 * Real.sin P.sStar))).Omega 0 *
-          ((((Readout.stageSetup (protocolData W.CS P N1 k) 0).t1 (protocolData W.CS P N1 k).pr
-            (protocolData W.CS P N1 k).th) + 1 / (P.sigma0 * Real.sin P.sStar)) -
-          (((Readout.stageSetup (protocolData W.CS P N1 k) 0).t1 (protocolData W.CS P N1 k).pr
-            (protocolData W.CS P N1 k).th) + 1 / (P.sigma0 * Real.sin P.sStar))) := key
-    rw [sub_self, mul_zero, sub_zero] at key'
-    linarith
+  have hΘaff := Theta_affine_of_Omega_const hc.le hΘc hΘder hΩconst
   have hv1 := v1_eq_member W P hP N1 hN1 k D hC H hidx0 hidx1 0 hl0
   rw [(family_at_tB W P hP N1 k D hC 0).2.2, Stage1Rows.sigma0_div_eq W P hP N1 hN1 k, hv1,
     Stage1Readout.Lam_one, hΩconst

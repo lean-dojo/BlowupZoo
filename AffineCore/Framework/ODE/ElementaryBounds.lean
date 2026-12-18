@@ -97,7 +97,7 @@ theorem pow_le_exp_div {c x : ℝ} {n : ℕ} (hc : 0 < c) (hx0 : 0 ≤ x) (hx : 
   · have h1 : x ≤ Real.exp (x / (n * c)) := le_exp_div_of_sq_le hc hn hx
     have h2 : x ^ n ≤ Real.exp (x / (n * c)) ^ n := pow_le_pow_left₀ hx0 h1 n
     have h3 : Real.exp (x / (n * c)) ^ n = Real.exp (x / c) := by
-      rw [← Real.exp_nat_mul]
+      rw [← exp_natCast_mul]
       congr 1
       field_simp
     rwa [h3] at h2

@@ -39,7 +39,7 @@ theorem time_rates_force_good_RX_aux_rows {B : Background} {M j : ℕ} {Xt : ℝ
     (hXtC : ContDiffOn ℝ ∞ Xt (Icc B.tIn B.τ))
     (hXsp : ∀ j' ≤ j + 1, ∀ t ∈ Icc B.tIn B.τ, ∀ ij : Analysis.Idx M,
       |iteratedDerivWithin j' Xt (Icc B.tIn B.τ) t ij| ≤
-      rowG cX j' * (L + P ^ 2) ^ j' * P ^ ((ij.1.1 : ℕ) + (ij.1.2 : ℕ) - 1) * MX)
+      rowG cX j' * (L + P ^ 2) ^ j' * P ^ ((ij.val.1 : ℕ) + (ij.val.2 : ℕ) - 1) * MX)
     (hvj : ∀ (m : Fin 2) (a b : ℕ),
       ContDiffOn ℝ ∞ (fun s ↦ Analysis.vjet (B.U s) m a b) (Icc B.tIn B.τ))
     (hvjb : ∀ (m : Fin 2) (a b : ℕ), a + b ≤ M → ∀ n ≤ j, ∀ t ∈ Icc B.tIn B.τ,
@@ -50,14 +50,15 @@ theorem time_rates_force_good_RX_aux_rows {B : Background} {M j : ℕ} {Xt : ℝ
           Analysis.vjet (B.U s) k.1 k.2.1.2 ((k.2.1.1 : ℕ) - k.2.1.2) /
           ((Nat.factorial (k.2.1.2 : ℕ) : ℝ) *
             (Nat.factorial ((k.2.1.1 : ℕ) - k.2.1.2) : ℝ)) else 0) *
-          (Xt s k.2.2 / ((Nat.factorial (k.2.2.1.1 : ℕ) : ℝ) *
-            (Nat.factorial (k.2.2.1.2 : ℕ) : ℝ))) *
-          (if k.1 = 0 then ((k.2.2.1.1 : ℕ) : ℝ) else ((k.2.2.1.2 : ℕ) : ℝ))) ≠ 0 →
-      (if k.1 = 0 then (k.2.1.2 : ℕ) + ((k.2.2.1.1 : ℕ) - 1) else (k.2.1.2 : ℕ) + (k.2.2.1.1 : ℕ)) +
+          (Xt s k.2.2 / ((Nat.factorial (k.2.2.val.1 : ℕ) : ℝ) *
+            (Nat.factorial (k.2.2.val.2 : ℕ) : ℝ))) *
+          (if k.1 = 0 then ((k.2.2.val.1 : ℕ) : ℝ) else ((k.2.2.val.2 : ℕ) : ℝ))) ≠ 0 →
+      (if k.1 = 0 then (k.2.1.2 : ℕ) + ((k.2.2.val.1 : ℕ) - 1) else (k.2.1.2 : ℕ) + (k.2.2.val.1 :
+          ℕ)) +
         (if k.1 =
           0 then
           ((k.2.1.1 : ℕ) - k.2.1.2) +
-           (k.2.2.1.2 : ℕ) else ((k.2.1.1 : ℕ) - k.2.1.2) + ((k.2.2.1.2 : ℕ) - 1)) ≤
+           (k.2.2.val.2 : ℕ) else ((k.2.1.1 : ℕ) - k.2.1.2) + ((k.2.2.val.2 : ℕ) - 1)) ≤
           2 * M - 1)
     (RX : ℝ → R2 → ℝ) (hRXdef : ∀ s x, RX s x = advect (B.PMU M s) (Analysis.Poly.eval (Xt s)) x -
       Analysis.taylorTrunc M (advect (B.PMU M s) (Analysis.Poly.eval (Xt s))) x) :
@@ -96,7 +97,7 @@ theorem time_rates_force_good_RX_aux_rows {B : Background} {M j : ℕ} {Xt : ℝ
     refine (hXsp n (by omega) t ht idx).trans ?_
     have hr0 : 0 ≤ rowG cX n := by unfold rowG; exact pow_nonneg (by linarith) _
     exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left
-      (pow_le_pow_right₀ hP1 (by have := idx.2; omega)) (by positivity)) hMX0
+      (pow_le_pow_right₀ hP1 (by have := idx.property; omega)) (by positivity)) hMX0
   obtain ⟨f1, hf1⟩ : ∃ f : (Fin 2 × (Fin (M + 1) × Fin (M + 1)) × Analysis.Idx M) → ℝ → ℝ, f =
       fun k s ↦
       (if ((k.2.1.2 : ℕ) ≤ (k.2.1.1 : ℕ)) then
@@ -105,22 +106,23 @@ theorem time_rates_force_good_RX_aux_rows {B : Background} {M j : ℕ} {Xt : ℝ
           0) := ⟨_, rfl⟩
   obtain ⟨f2, hf2⟩ : ∃ f : (Fin 2 × (Fin (M + 1) × Fin (M + 1)) × Analysis.Idx M) → ℝ → ℝ, f =
       fun k s ↦
-      Xt s k.2.2 / ((Nat.factorial (k.2.2.1.1 : ℕ) : ℝ) * (Nat.factorial (k.2.2.1.2 : ℕ) : ℝ)) :=
+      Xt s k.2.2 / ((Nat.factorial (k.2.2.val.1 : ℕ) : ℝ) * (Nat.factorial (k.2.2.val.2 : ℕ) :
+          ℝ)) :=
         ⟨_, rfl⟩
   obtain ⟨f3, hf3⟩ : ∃ f : (Fin 2 × (Fin (M + 1) × Fin (M + 1)) × Analysis.Idx M) → ℝ, f =
       fun k : (Fin 2 × (Fin (M + 1) × Fin (M + 1)) × Analysis.Idx M) ↦
       (if k.1 = (0 : Fin 2) then
-        (((k.2.2.1.1 : Fin (M + 1)) : ℕ) : ℝ) else (((k.2.2.1.2 : Fin (M + 1)) : ℕ) : ℝ)) :=
+        (((k.2.2.val.1 : Fin (M + 1)) : ℕ) : ℝ) else (((k.2.2.val.2 : Fin (M + 1)) : ℕ) : ℝ)) :=
         ⟨_, rfl⟩
   obtain ⟨Pf, hPf⟩ : ∃ f : (Fin 2 × (Fin (M + 1) × Fin (M + 1)) × Analysis.Idx M) → ℕ, f =
       fun k : (Fin 2 × (Fin (M + 1) × Fin (M + 1)) × Analysis.Idx M) ↦
       (if k.1 = (0 : Fin 2) then
-        (k.2.1.2 : ℕ) + ((k.2.2.1.1 : ℕ) - 1) else (k.2.1.2 : ℕ) + (k.2.2.1.1 : ℕ)) := ⟨_, rfl⟩
+        (k.2.1.2 : ℕ) + ((k.2.2.val.1 : ℕ) - 1) else (k.2.1.2 : ℕ) + (k.2.2.val.1 : ℕ)) := ⟨_, rfl⟩
   obtain ⟨Qf, hQf⟩ : ∃ f : (Fin 2 × (Fin (M + 1) × Fin (M + 1)) × Analysis.Idx M) → ℕ, f =
       fun k : (Fin 2 × (Fin (M + 1) × Fin (M + 1)) × Analysis.Idx M) ↦
       (if k.1 = (0 : Fin 2) then
         ((k.2.1.1 : ℕ) - k.2.1.2) +
-         (k.2.2.1.2 : ℕ) else ((k.2.1.1 : ℕ) - k.2.1.2) + ((k.2.2.1.2 : ℕ) - 1)) :=
+         (k.2.2.val.2 : ℕ) else ((k.2.1.1 : ℕ) - k.2.1.2) + ((k.2.2.val.2 : ℕ) - 1)) :=
     ⟨_, rfl⟩
   obtain ⟨C', hC'⟩ : ∃ f : (Fin 2 × (Fin (M + 1) × Fin (M + 1)) × Analysis.Idx M) → ℝ → ℝ, f =
       fun k s ↦
@@ -202,8 +204,8 @@ theorem time_rates_force_good_RX_aux_rows {B : Background} {M j : ℕ} {Xt : ℝ
     rw [hf2]
     simp only [div_eq_mul_inv]
     rw [iteratedDerivWithin_mul_const ht hU (((hGc _) t ht).of_le (hle n)), abs_mul]
-    have h2 : |((Nat.factorial (k.2.2.1.1 : ℕ) : ℝ) *
-        (Nat.factorial (k.2.2.1.2 : ℕ) : ℝ))⁻¹| ≤ 1 := by
+    have h2 : |((Nat.factorial (k.2.2.val.1 : ℕ) : ℝ) *
+        (Nat.factorial (k.2.2.val.2 : ℕ) : ℝ))⁻¹| ≤ 1 := by
       rw [abs_inv, abs_of_pos (lt_of_lt_of_le one_pos (hfac _ _))]
       exact inv_le_one_of_one_le₀ (hfac _ _)
     have hr0 : 0 ≤ rowG cX n := by unfold rowG; exact pow_nonneg (by linarith) _
@@ -214,10 +216,10 @@ theorem time_rates_force_good_RX_aux_rows {B : Background} {M j : ℕ} {Xt : ℝ
     intro k; simp only [hf3]
     split_ifs
     · rw [Nat.abs_cast]
-      have : ((k.2.2.1.1 : ℕ) : ℝ) ≤ M := by exact_mod_cast (by omega : (k.2.2.1.1 : ℕ) ≤ M)
+      have : ((k.2.2.val.1 : ℕ) : ℝ) ≤ M := by exact_mod_cast (by omega : (k.2.2.val.1 : ℕ) ≤ M)
       linarith
     · rw [Nat.abs_cast]
-      have : ((k.2.2.1.2 : ℕ) : ℝ) ≤ M := by exact_mod_cast (by omega : (k.2.2.1.2 : ℕ) ≤ M)
+      have : ((k.2.2.val.2 : ℕ) : ℝ) ≤ M := by exact_mod_cast (by omega : (k.2.2.val.2 : ℕ) ≤ M)
       linarith
   have hrG2 : ∀ n, 2 ^ n * rowG cX n ≤ rowG (2 * cX) n := by
     intro n
@@ -300,8 +302,9 @@ theorem time_rates_force_good_RX_aux_rows {B : Background} {M j : ℕ} {Xt : ℝ
           Analysis.vjet (B.U s) k.1 k.2.1.2 ((k.2.1.1 : ℕ) - k.2.1.2) /
         ((Nat.factorial (k.2.1.2 : ℕ) : ℝ) *
           (Nat.factorial ((k.2.1.1 : ℕ) - k.2.1.2) : ℝ)) else 0) *
-        (Xt s k.2.2 / ((Nat.factorial (k.2.2.1.1 : ℕ) : ℝ) * (Nat.factorial (k.2.2.1.2 : ℕ) : ℝ))) *
-        (if k.1 = 0 then ((k.2.2.1.1 : ℕ) : ℝ) else ((k.2.2.1.2 : ℕ) : ℝ))) ≠ 0 := by grind
+        (Xt s k.2.2 / ((Nat.factorial (k.2.2.val.1 : ℕ) : ℝ) * (Nat.factorial (k.2.2.val.2 : ℕ) :
+            ℝ))) *
+        (if k.1 = 0 then ((k.2.2.val.1 : ℕ) : ℝ) else ((k.2.2.val.2 : ℕ) : ℝ))) ≠ 0 := by grind
     have hle' := hdeg s hs k hne'
     have hle2 : Pf k + Qf k ≤ 2 * M - 1 := by rw [hPf, hQf]; exact hle'
     refine ⟨?_, by omega, by omega⟩

@@ -286,7 +286,7 @@ theorem hat_secondDiff {f : Space → Space} (hf : MemLp f 2 volume) (z : Space)
     rw [hξ, ContinuousLinearMap.map_smul, hev]
   · intro m hm
     obtain ⟨G, hG, -⟩ := band_field hm
-    have hφ : MemLp (Freq.niceField m) 2 volume := hG ▸ G.memLp 2
+    have hφ : MemLp (Freq.niceField m) 2 volume := hG ▸ G.memLp 2 two_ne_zero
     rw [← bandPair _ (memLp_secondDiff hf z) m hm, pair_secondDiff hf hφ z, niceField_secondDiff hm z,
       bandPair f hf _ (band_cos hm z)]
     congr 1
@@ -542,7 +542,7 @@ theorem lowPower_memLp {ε : ℝ} (h0 : 0 < ε) (h1 : ε < 1) {ζ : Space → Sp
     (((measurable_kern ε).comp measurable_snd).smul (measurable_secondDiff hg)).stronglyMeasurable
   have hAE : AEStronglyMeasurable (lowPowerAt ε (hm.mk ζ)) volume :=
     ((hF.integral_prod_right' (ν := volume)).aestronglyMeasurable.const_smul (lowPowerNormalizer ε)⁻¹)
-  refine memLp_iff.2 ?_
+  refine (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).2 ?_
   rw [eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top (by norm_num) (by norm_num) hAE]
   have hc : ‖(lowPowerNormalizer ε)⁻¹‖ₑ ^ 2 ≠ ⊤ := ENNReal.pow_ne_top eNorm_ne_top
   calc ∫⁻ x, ‖lowPowerAt ε (hm.mk ζ) x‖ₑ ^ (ENNReal.toReal 2)
@@ -777,7 +777,7 @@ theorem symbol_of {ε : ℝ} (h0 : 0 < ε) (h1 : ε < 1) {g : Space → Space} (
     simp [freqPow, norm_neg]
   intro m hm
   obtain ⟨G, hG, -⟩ := band_field hm
-  have hφ2 : MemLp (Freq.niceField m) 2 volume := hG ▸ G.memLp 2
+  have hφ2 : MemLp (Freq.niceField m) 2 volume := hG ▸ G.memLp 2 two_ne_zero
   have hφc : Continuous (Freq.niceField m) := hG ▸ G.continuous
   have hmeas : Measurable (fun p : Space × Space => kern ε p.2 • secondDiff g p.2 p.1) :=
     ((measurable_kern ε).comp measurable_snd).smul (measurable_secondDiff hg)

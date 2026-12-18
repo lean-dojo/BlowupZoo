@@ -45,6 +45,41 @@ namespace AffineCore.Skeleton.StageAux.RecoverGParent
 open BoxesGrowth GrowthRates RecoverGParentCore Protocol Protocol.StageSetup
   Protocol.StageSetup.Boxes Leaves
 
+/-- The assumed upper bound `acoefHiAssumed` of the newest coefficient is nonnegative. -/
+private theorem top_items_of_acoefHi_nonneg (d : LeafData) (hst : GenStanding d)
+    (htb : OldAmpConsts d) (htop : TopBudget d) :
+    0 ≤ HitsFromBoxes.acoefHiAssumed d.cG.box (Readout.stageSetup d.pd d.j).P
+      (Frozen.ofStage d.cG.cap d.pd d.j) := by
+  have hNtop : 0 < (Readout.stageSetup d.pd d.j).P.Nlay (Fin.last d.j) :=
+    zero_lt_one.trans_le (one_le_Nlay_of d hst (Fin.last d.j))
+  have hspos : 0 < (Frozen.ofStage d.cG.cap d.pd d.j).s (Fin.last d.j) :=
+    (BoxesGrowth.frozen_pos_of_standing hst d.cG.cap).s_pos _
+  have hhi : d.cG.box.vthTopHiA * (Frozen.ofStage d.cG.cap d.pd d.j).s (Fin.last d.j) ≤
+      Real.pi / 2 := htop.quarter
+  have hvA : 0 ≤ d.cG.box.vthTopHiA := by
+    have h1 := hst.hcG.strict.vthTopHi
+    have h2 := hst.hcG.b1_vthTopHiR_one_le
+    linarith
+  have hsin0 : 0 ≤ Real.sin (d.cG.box.vthTopHiA *
+      (Frozen.ofStage d.cG.cap d.pd d.j).s (Fin.last d.j)) :=
+    Real.sin_nonneg_of_nonneg_of_le_pi (mul_nonneg hvA hspos.le)
+      (hhi.trans (by linarith [Real.pi_pos]))
+  unfold HitsFromBoxes.acoefHiAssumed
+  refine div_nonneg ?_ (mul_nonneg hNtop.le htop.chiLoA_pos.le)
+  have h1 : 0 ≤ (1 + d.cG.box.aPrevA) *
+      (Frozen.ofStage d.cG.cap d.pd d.j).sig (prevIdx d.j) ^ 2 *
+      Real.sin (d.cG.box.vthTopHiA * (Frozen.ofStage d.cG.cap d.pd d.j).s (Fin.last d.j)) := by
+    have : 0 ≤ 1 + d.cG.box.aPrevA := by linarith [htop.aPrevA_nonneg]
+    positivity
+  have h2 : 0 ≤ HitsFromBoxes.oldMassA d.cG.box (Frozen.ofStage d.cG.cap d.pd d.j) := by
+    unfold HitsFromBoxes.oldMassA
+    refine Finset.sum_nonneg fun k _ ↦ ?_
+    split_ifs
+    · have : 0 ≤ 1 + d.cG.box.aOldA := by linarith [htb.aOldA_nonneg]
+      positivity
+    · exact le_rfl
+  positivity
+
 /-- Recovery of the amplitude boxes of the newest layer: along a growth run `|Theta|` and `|Omega|`
 stay below their frozen caps. -/
 theorem top_items_of (d : LeafData) (hst : GenStanding d) (htb : OldAmpConsts d)
@@ -136,31 +171,7 @@ theorem top_items_of (d : LeafData) (hst : GenStanding d) (htb : OldAmpConsts d)
     mul_nonneg hst.hcG.b1_vthTopLoA_nonneg hspos.le
   have hhi : d.cG.box.vthTopHiA * (Frozen.ofStage d.cG.cap d.pd d.j).s (Fin.last d.j) ≤
       Real.pi / 2 := htop.quarter
-  have hvA : 0 ≤ d.cG.box.vthTopHiA := by
-    have h1 := hst.hcG.strict.vthTopHi
-    have h2 := hst.hcG.b1_vthTopHiR_one_le
-    linarith
-  have hsin0 : 0 ≤ Real.sin (d.cG.box.vthTopHiA *
-      (Frozen.ofStage d.cG.cap d.pd d.j).s (Fin.last d.j)) :=
-    Real.sin_nonneg_of_nonneg_of_le_pi (mul_nonneg hvA hspos.le)
-      (hhi.trans (by linarith [Real.pi_pos]))
-  have hAcoef_nn : 0 ≤ HitsFromBoxes.acoefHiAssumed d.cG.box (Readout.stageSetup d.pd d.j).P
-      (Frozen.ofStage d.cG.cap d.pd d.j) := by
-    unfold HitsFromBoxes.acoefHiAssumed
-    refine div_nonneg ?_ (mul_nonneg hNtop.le htop.chiLoA_pos.le)
-    have h1 : 0 ≤ (1 + d.cG.box.aPrevA) *
-        (Frozen.ofStage d.cG.cap d.pd d.j).sig (prevIdx d.j) ^ 2 *
-        Real.sin (d.cG.box.vthTopHiA * (Frozen.ofStage d.cG.cap d.pd d.j).s (Fin.last d.j)) := by
-      have : 0 ≤ 1 + d.cG.box.aPrevA := by linarith [htop.aPrevA_nonneg]
-      positivity
-    have h2 : 0 ≤ HitsFromBoxes.oldMassA d.cG.box (Frozen.ofStage d.cG.cap d.pd d.j) := by
-      unfold HitsFromBoxes.oldMassA
-      refine Finset.sum_nonneg fun k _ ↦ ?_
-      split_ifs
-      · have : 0 ≤ 1 + d.cG.box.aOldA := by linarith [htb.aOldA_nonneg]
-        positivity
-      · exact le_rfl
-    positivity
+  have hAcoef_nn := top_items_of_acoefHi_nonneg d hst htb htop
   have hbridge := sharp_le_topRateBox d htb.A0_nonneg (by linarith [htop.aPrevA_nonneg])
     (mul_nonneg hNtop.le htop.chiLoA_pos.le) hmu
   have hRate_nn : 0 ≤ GrowthAdequate.topRateBox d.cG d.pd d.j :=

@@ -396,7 +396,7 @@ theorem exists_holder_of_contDiff {g : ℝ^2 → ℝ} (hg : ContDiff ℝ 1 g) {R
     (r := 1 / 2) (by norm_num)
   set K : ℝ≥0 := (2 * Real.toNNReal (max B 0)) ^ ((1 - (1 / 2 : ℝ≥0) : ℝ≥0) : ℝ) *
     Real.toNNReal (max Λ 0) ^ ((1 / 2 : ℝ≥0) : ℝ) with hK
-  refine ⟨K, K.2, fun y z hy hz ↦ ?_⟩
+  refine ⟨K, K.val_nonneg, fun y z hy hz ↦ ?_⟩
   have h := hhol.dist_le hy hz
   rw [Real.dist_eq, dist_eq_norm] at h
   simpa using h
@@ -486,7 +486,7 @@ theorem exists_duhamelSum_component_eq_sum {P : FrozenProfile} {D : FiniteRankDa
   have hprop : ∀ g ∈ V, Pr g := by
     intro g hg
     induction hg using Submodule.span_induction with
-    | mem g hg => obtain ⟨⟨m, τ⟩, rfl⟩ := hg; exact hmode m τ τ.2
+    | mem g hg => obtain ⟨⟨m, τ⟩, rfl⟩ := hg; exact hmode m τ τ.property
     | zero => exact h0
     | add f g _ _ hf hg => exact hadd f g hf hg
     | smul r g _ hg => exact hsmul r g hg
@@ -640,7 +640,7 @@ theorem exists_duhamelSum_omega_le {P : FrozenProfile} {D : FiniteRankData} {B :
     refine (Finset.abs_sum_le_sum_abs _ _).trans (Finset.sum_le_sum fun u _ ↦ ?_)
     rw [abs_mul]
     calc |c i u| * |G u| ≤ |c i u| * (A * ‖(u : ℝ^2)‖) :=
-          mul_le_mul_of_nonneg_left (hGH u u.2) (abs_nonneg _)
+          mul_le_mul_of_nonneg_left (hGH u u.property) (abs_nonneg _)
       _ = A * (|c i u| * ‖(u : ℝ^2)‖) := by ring
   refine ⟨?_, fun y z hy hz ↦ ?_⟩
   -- the `X₁` norm of `x₁ ω̂₂(t)`, then the Hölder bound
@@ -700,6 +700,87 @@ private theorem mem_closure_offAxis {x : ℝ^2} (hx : 0 ≤ x 1) :
       mul_one, add_zero]
     exact ⟨by linarith, trivial⟩
 
+/-- **The point values of `Ŵ₂(t)_j` off the axis**: for coefficients `|a_m| ≤ A_m` on `[0, t]`,
+`|Ŵ₂(t)_j(u)|` is at most `∑_m A_m (b_m(u) + b_m(σu))`, with the zeroth-order budgets `b_m` of the
+modes at `u` and at its reflection `σu` in the quadrant. -/
+private theorem abs_duhamelSum_component_le_offAxis {P : FrozenProfile} {D : FiniteRankData}
+    {B : Budgets D} (C : Certificates P D B) (j : Fin 3) {a : D.Mode → ℝ → ℝ} {t : ℝ}
+    {A : D.Mode → ℝ} (ht : 0 ≤ t) (hA : ∀ m, ∀ s ∈ Icc 0 t, |a m s| ≤ A m) {u : ℝ^2}
+    (hu : 0 < u 1 ∧ u 0 ≠ 0) :
+    |(D.duhamelSum a t).component j u| ≤ ∑ m, A m * (B.spaceTime.derivative m j 0 u +
+      B.spaceTime.derivative m j 0 (PDE.Common.coordinateReflection 0 u)) := by
+  have hST := C.spaceTime
+  have hA0 : ∀ m, 0 ≤ A m := fun m ↦ (abs_nonneg _).trans (hA m 0 ⟨le_rfl, ht⟩)
+  have hbd0 : ∀ m, 0 ≤ B.spaceTime.derivative m j 0 u +
+      B.spaceTime.derivative m j 0 (PDE.Common.coordinateReflection 0 u) := fun m ↦
+    add_nonneg (hST.derivative_nonneg m j 0 u) (hST.derivative_nonneg m j 0 _)
+  have h := FiniteRankData.ofReal_abs_duhamelSum_le ht hA j u
+  have h2 : ∑ m, ENNReal.ofReal (A m) *
+      ∫⁻ τ in Ioi 0, ENNReal.ofReal |(D.solution m τ).component j u| ≤
+        ENNReal.ofReal (∑ m, A m * (B.spaceTime.derivative m j 0 u +
+          B.spaceTime.derivative m j 0 (PDE.Common.coordinateReflection 0 u))) := by
+    rw [ENNReal.ofReal_sum_of_nonneg fun m _ ↦ mul_nonneg (hA0 m) (hbd0 m)]
+    refine Finset.sum_le_sum fun m _ ↦ ?_
+    rw [ENNReal.ofReal_mul (hA0 m)]
+    refine mul_le_mul' le_rfl ?_
+    have hle : ∀ w ∈ quadrant, ∫⁻ τ in Ioi 0, ENNReal.ofReal |(D.solution m τ).component j w| ≤
+        ENNReal.ofReal (B.spaceTime.derivative m j 0 w) := fun w hw ↦
+      (lintegral_mono fun τ ↦ by
+        rw [show ((0 : Fin 3) : ℕ) = 0 from rfl, ← ofReal_norm, norm_iteratedFDeriv_zero,
+          Real.norm_eq_abs]).trans (hST.derivative_le m j 0 w hw)
+    have h0 := hST.derivative_nonneg m j 0 u
+    have h1 := hST.derivative_nonneg m j 0 (PDE.Common.coordinateReflection 0 u)
+    rcases lt_or_gt_of_ne hu.2 with hneg | hpos
+    · -- reflect into the quadrant
+      have hσ : PDE.Common.coordinateReflection 0 u ∈ quadrant := by
+        refine ⟨?_, ?_⟩
+        · rw [PDE.Common.coordinateReflection_apply_same]; linarith
+        · rw [PDE.Common.coordinateReflection_apply_of_ne (0 : Fin 2) 1 (by decide)]
+          exact hu.1
+      have e : ∫⁻ τ in Ioi 0, ENNReal.ofReal |(D.solution m τ).component j u| =
+          ∫⁻ τ in Ioi 0, ENNReal.ofReal
+            |(D.solution m τ).component j (PDE.Common.coordinateReflection 0 u)| :=
+        setLIntegral_congr_fun measurableSet_Ioi fun τ (hτ : 0 < τ) ↦ by
+          rw [abs_solution_component_reflection hST m hτ.le j hu.1.le]
+      rw [e]
+      exact (hle _ hσ).trans (ENNReal.ofReal_le_ofReal (by linarith))
+    · exact (hle u ⟨hpos, hu.1⟩).trans (ENNReal.ofReal_le_ofReal (by linarith))
+  exact (ENNReal.ofReal_le_ofReal_iff (Finset.sum_nonneg fun m _ ↦
+    mul_nonneg (hA0 m) (hbd0 m))).1 (h.trans h2)
+
+/-- **Bounds off the axis pass to the closed upper half-plane**: for a `C⁴` function, bounds of
+the derivatives through order four and a Lipschitz bound of the fourth derivative on
+`{y₁ > 0, y₀ ≠ 0}` hold on `{y₁ ≥ 0}`, by continuity. -/
+private theorem iteratedFDeriv_bounds_of_offAxis {G : ℝ^2 → ℝ} (hG : ContDiff ℝ 4 G) {Kt : ℝ}
+    (hU : (∀ k ≤ 4, ∀ x ∈ {y : ℝ^2 | 0 < y 1 ∧ y 0 ≠ 0}, ‖iteratedFDeriv ℝ k G x‖ ≤ Kt) ∧
+      ∀ x ∈ {y : ℝ^2 | 0 < y 1 ∧ y 0 ≠ 0}, ∀ y ∈ {y : ℝ^2 | 0 < y 1 ∧ y 0 ≠ 0},
+        ‖iteratedFDeriv ℝ 4 G x - iteratedFDeriv ℝ 4 G y‖ ≤ Kt * ‖x - y‖) :
+    (∀ k ≤ 4, ∀ x : ℝ^2, 0 ≤ x 1 → ‖iteratedFDeriv ℝ k G x‖ ≤ Kt) ∧
+      ∀ x : ℝ^2, 0 ≤ x 1 → ∀ y : ℝ^2, 0 ≤ y 1 →
+        ‖iteratedFDeriv ℝ 4 G x - iteratedFDeriv ℝ 4 G y‖ ≤ Kt * ‖x - y‖ := by
+  set U : Set (ℝ^2) := {y | 0 < y 1 ∧ y 0 ≠ 0}
+  refine ⟨fun k hk x hx ↦ ?_, fun x hx y hy ↦ ?_⟩
+  · have hcont : Continuous fun y ↦ ‖iteratedFDeriv ℝ k G y‖ :=
+      (hG.continuous_iteratedFDeriv (m := k) (by exact_mod_cast hk)).norm
+    have h : x ∈ {y | ‖iteratedFDeriv ℝ k G y‖ ≤ Kt} :=
+      closure_minimal (fun y hy ↦ hU.1 k hk y hy) (isClosed_le hcont continuous_const)
+        (mem_closure_offAxis hx)
+    change _ ≤ Kt
+    exact h
+  · have hcont : Continuous (iteratedFDeriv ℝ 4 G) :=
+      hG.continuous_iteratedFDeriv (m := 4) (by norm_num)
+    have hS : IsClosed {p : ℝ^2 × ℝ^2 |
+        ‖iteratedFDeriv ℝ 4 G p.1 - iteratedFDeriv ℝ 4 G p.2‖ ≤ Kt * ‖p.1 - p.2‖} :=
+      isClosed_le ((hcont.comp continuous_fst).sub (hcont.comp continuous_snd)).norm
+        (continuous_const.mul (continuous_fst.sub continuous_snd).norm)
+    have hsub := closure_minimal (s := U ×ˢ U) (fun p hp ↦ hU.2 p.1 hp.1 p.2 hp.2) hS
+    rw [closure_prod_eq] at hsub
+    have h : (x, y) ∈ {p : ℝ^2 × ℝ^2 |
+        ‖iteratedFDeriv ℝ 4 G p.1 - iteratedFDeriv ℝ 4 G p.2‖ ≤ Kt * ‖p.1 - p.2‖} :=
+      hsub ⟨mem_closure_offAxis hx, mem_closure_offAxis hy⟩
+    change _ ≤ Kt * ‖x - y‖
+    exact h
+
 /-- **Uniform bounds of the finite-rank part through order four**, Part I (6.92) with
 `Ŵ₂ ∈ C^{4,1}`: from the certificate bundle, for each component `j` there are `κ_m ≥ 0` such that
 for coefficients `a` continuous on `[0, t]` with `|a_m| ≤ A_m` there, `Ŵ₂(t)_j` is `C⁴` on the
@@ -733,7 +814,7 @@ theorem exists_duhamelSum_component_iteratedFDeriv_le {P : FrozenProfile} {D : F
     ∀ x : ℝ^2, 0 ≤ x 1 → ρ ≤ ‖x‖ → g x = 0 with hPr
   have hP0 : Pr 0 := ⟨contDiff_const, ⟨0, by
     have : iteratedFDeriv ℝ 4 (0 : ℝ^2 → ℝ) = fun _ ↦ 0 := by
-      rw [show (0 : ℝ^2 → ℝ) = fun _ ↦ (0 : ℝ) from rfl, iteratedFDeriv_fun_zero]; rfl
+      rw [show (0 : ℝ^2 → ℝ) = fun _ ↦ (0 : ℝ) from rfl, iteratedFDeriv_fun_zero]
     rw [this]; exact LipschitzWith.const 0⟩, fun x _ _ ↦ rfl⟩
   have hPadd : ∀ f g, Pr f → Pr g → Pr (f + g) := by
     intro f g hf hg
@@ -771,7 +852,7 @@ theorem exists_duhamelSum_component_iteratedFDeriv_le {P : FrozenProfile} {D : F
     (fun g ↦ ContDiff ℝ 4 g) contDiff_const (fun f g hf hg ↦ hf.add hg)
     (fun r f hf ↦ hf.const_smul r) fun m τ hτ ↦ (hPmode m τ hτ).1
   -- off the axis, for the bounds
-  set U : Set (ℝ^2) := {y | 0 < y 1 ∧ y 0 ≠ 0} with hUdef
+  set U : Set (ℝ^2) := {y | 0 < y 1 ∧ y 0 ≠ 0}
   have hUo : IsOpen U :=
     (isOpen_lt continuous_const (EuclideanSpace.proj (1 : Fin 2)).continuous).and
       (isOpen_ne_fun (EuclideanSpace.proj (0 : Fin 2)).continuous continuous_const)
@@ -787,7 +868,6 @@ theorem exists_duhamelSum_component_iteratedFDeriv_le {P : FrozenProfile} {D : F
       filter_upwards [hU.mem_nhds ⟨hx, hxρ⟩] with y hy
       exact (hvP i).2.2 y hy.1.le hy.2.le
     rw [(hev.iteratedFDeriv ℝ k).self_of_nhds, iteratedFDeriv_fun_zero]
-    rfl
   have hbd : ∀ i (k : Fin 5), ∃ b, 0 ≤ b ∧ ∀ x : ℝ^2, 0 < x 1 →
       ‖iteratedFDeriv ℝ (k : ℕ) (v i) x‖ ≤ b := by
     intro i k
@@ -805,7 +885,8 @@ theorem exists_duhamelSum_component_iteratedFDeriv_le {P : FrozenProfile} {D : F
       ‖iteratedFDeriv ℝ 4 (v i) x - iteratedFDeriv ℝ 4 (v i) y‖ ≤ K * ‖x - y‖ := by
     intro i
     obtain ⟨K, hK⟩ := (hvP i).2.1
-    exact ⟨K, K.2, fun x y ↦ by rw [← dist_eq_norm, ← dist_eq_norm]; exact hK.dist_le_mul x y⟩
+    exact ⟨K, K.val_nonneg, fun x y ↦ by
+      rw [← dist_eq_norm, ← dist_eq_norm]; exact hK.dist_le_mul x y⟩
   choose Kv hKv0 hKv using hlip
   set Bs : Fin n → ℝ := fun i ↦ ∑ k, Bv i k with hBs
   have hBs0 : ∀ i, 0 ≤ Bs i := fun i ↦ Finset.sum_nonneg fun k _ ↦ hBv0 i k
@@ -821,43 +902,10 @@ theorem exists_duhamelSum_component_iteratedFDeriv_le {P : FrozenProfile} {D : F
     Finset.sum_nonneg fun u _ ↦ mul_nonneg (abs_nonneg _) (hbd0 m u)
   refine ⟨fun m ↦ ∑ i, lam i m * (Bs i + Kv i), fun m ↦ Finset.sum_nonneg fun i _ ↦
     mul_nonneg (hlam0 i m) (add_nonneg (hBs0 i) (hKv0 i)), fun a t A ht hc hA ↦ ?_⟩
-  have hA0 : ∀ m, 0 ≤ A m := fun m ↦ (abs_nonneg _).trans (hA m 0 ⟨le_rfl, ht⟩)
   set G := (D.duhamelSum a t).component j with hGdef
   -- the point values
-  have hval : ∀ u ∈ U, |G u| ≤ ∑ m, A m * bd m u := by
-    intro u hu
-    have h := FiniteRankData.ofReal_abs_duhamelSum_le ht hA j u
-    have h2 : ∑ m, ENNReal.ofReal (A m) *
-        ∫⁻ τ in Ioi 0, ENNReal.ofReal |(D.solution m τ).component j u| ≤
-          ENNReal.ofReal (∑ m, A m * bd m u) := by
-      rw [ENNReal.ofReal_sum_of_nonneg fun m _ ↦ mul_nonneg (hA0 m) (hbd0 m u)]
-      refine Finset.sum_le_sum fun m _ ↦ ?_
-      rw [ENNReal.ofReal_mul (hA0 m)]
-      refine mul_le_mul' le_rfl ?_
-      have hle : ∀ w ∈ quadrant, ∫⁻ τ in Ioi 0, ENNReal.ofReal |(D.solution m τ).component j w| ≤
-          ENNReal.ofReal (B.spaceTime.derivative m j 0 w) := fun w hw ↦
-        (lintegral_mono fun τ ↦ by
-          rw [show ((0 : Fin 3) : ℕ) = 0 from rfl, ← ofReal_norm, norm_iteratedFDeriv_zero,
-            Real.norm_eq_abs]).trans (hST.derivative_le m j 0 w hw)
-      have h0 := hST.derivative_nonneg m j 0 u
-      have h1 := hST.derivative_nonneg m j 0 (PDE.Common.coordinateReflection 0 u)
-      rcases lt_or_gt_of_ne hu.2 with hneg | hpos
-      · -- reflect into the quadrant
-        have hσ : PDE.Common.coordinateReflection 0 u ∈ quadrant := by
-          refine ⟨?_, ?_⟩
-          · rw [PDE.Common.coordinateReflection_apply_same]; linarith
-          · rw [PDE.Common.coordinateReflection_apply_of_ne (0 : Fin 2) 1 (by decide)]
-            exact hu.1
-        have e : ∫⁻ τ in Ioi 0, ENNReal.ofReal |(D.solution m τ).component j u| =
-            ∫⁻ τ in Ioi 0, ENNReal.ofReal
-              |(D.solution m τ).component j (PDE.Common.coordinateReflection 0 u)| :=
-          setLIntegral_congr_fun measurableSet_Ioi fun τ (hτ : 0 < τ) ↦ by
-            rw [abs_solution_component_reflection hST m hτ.le j hu.1.le]
-        rw [e]
-        exact (hle _ hσ).trans (ENNReal.ofReal_le_ofReal (by linarith))
-      · exact (hle u ⟨hpos, hu.1⟩).trans (ENNReal.ofReal_le_ofReal (by linarith))
-    exact (ENNReal.ofReal_le_ofReal_iff (Finset.sum_nonneg fun m _ ↦
-      mul_nonneg (hA0 m) (hbd0 m u))).1 (h.trans h2)
+  have hval : ∀ u ∈ U, |G u| ≤ ∑ m, A m * bd m u := fun u hu ↦
+    abs_duhamelSum_component_le_offAxis C j ht hA hu
   -- the coefficients `βᵢ` of the formula, finite combinations of the point values
   set β : Fin n → ℝ := fun i ↦ (c i).sum fun u r ↦ r * G u with hβ
   have hβle : ∀ i, |β i| ≤ ∑ m, A m * lam i m := by
@@ -867,7 +915,7 @@ theorem exists_duhamelSum_component_iteratedFDeriv_le {P : FrozenProfile} {D : F
     refine (Finset.abs_sum_le_sum_abs _ _).trans (Finset.sum_le_sum fun u _ ↦ ?_)
     rw [abs_mul]
     calc |c i u| * |G u| ≤ |c i u| * ∑ m, A m * bd m u :=
-          mul_le_mul_of_nonneg_left (hval u u.2) (abs_nonneg _)
+          mul_le_mul_of_nonneg_left (hval u u.property) (abs_nonneg _)
       _ = ∑ m, A m * (|c i u| * bd m u) := by rw [Finset.mul_sum]; ring_nf
   -- the derivatives off the axis are those of the combination `∑ᵢ βᵢ vᵢ`
   have hcd : ∀ i, ContDiff ℝ 4 (fun y ↦ β i * v i y) := fun i ↦ contDiff_const.mul (hvP i).1
@@ -899,28 +947,8 @@ theorem exists_duhamelSum_component_iteratedFDeriv_le {P : FrozenProfile} {D : F
   -- it is enough to prove the bounds off the axis: the derivatives are continuous, so the bounds
   -- pass to the closure, the closed upper half-plane
   suffices hU : (∀ k ≤ 4, ∀ x ∈ U, ‖iteratedFDeriv ℝ k G x‖ ≤ Kt) ∧
-      ∀ x ∈ U, ∀ y ∈ U, ‖iteratedFDeriv ℝ 4 G x - iteratedFDeriv ℝ 4 G y‖ ≤ Kt * ‖x - y‖ by
-    refine ⟨hG, fun k hk x hx ↦ ?_, fun x hx y hy ↦ ?_⟩
-    · have hcont : Continuous fun y ↦ ‖iteratedFDeriv ℝ k G y‖ :=
-        (hG.continuous_iteratedFDeriv (m := k) (by exact_mod_cast hk)).norm
-      have h : x ∈ {y | ‖iteratedFDeriv ℝ k G y‖ ≤ Kt} :=
-        closure_minimal (fun y hy ↦ hU.1 k hk y hy) (isClosed_le hcont continuous_const)
-          (mem_closure_offAxis hx)
-      change _ ≤ Kt
-      exact h
-    · have hcont : Continuous (iteratedFDeriv ℝ 4 G) :=
-        hG.continuous_iteratedFDeriv (m := 4) (by norm_num)
-      have hS : IsClosed {p : ℝ^2 × ℝ^2 |
-          ‖iteratedFDeriv ℝ 4 G p.1 - iteratedFDeriv ℝ 4 G p.2‖ ≤ Kt * ‖p.1 - p.2‖} :=
-        isClosed_le ((hcont.comp continuous_fst).sub (hcont.comp continuous_snd)).norm
-          (continuous_const.mul (continuous_fst.sub continuous_snd).norm)
-      have hsub := closure_minimal (s := U ×ˢ U) (fun p hp ↦ hU.2 p.1 hp.1 p.2 hp.2) hS
-      rw [closure_prod_eq] at hsub
-      have h : (x, y) ∈ {p : ℝ^2 × ℝ^2 |
-          ‖iteratedFDeriv ℝ 4 G p.1 - iteratedFDeriv ℝ 4 G p.2‖ ≤ Kt * ‖p.1 - p.2‖} :=
-        hsub ⟨mem_closure_offAxis hx, mem_closure_offAxis hy⟩
-      change _ ≤ Kt * ‖x - y‖
-      exact h
+      ∀ x ∈ U, ∀ y ∈ U, ‖iteratedFDeriv ℝ 4 G x - iteratedFDeriv ℝ 4 G y‖ ≤ Kt * ‖x - y‖ from
+    ⟨hG, iteratedFDeriv_bounds_of_offAxis hG hU⟩
   -- the bounds off the axis, from the bounds of the functions `vᵢ` and of the coefficients `βᵢ`
   refine ⟨fun k hk x hx ↦ ?_, fun x hx y hy ↦ ?_⟩
   · rw [hder k hk x hx]

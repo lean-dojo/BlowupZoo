@@ -219,7 +219,7 @@ private theorem meanClass_of_interior_support (s : WeightedClasses.StripData D) 
       filter_upwards [s.isOpen_domain.mem_nhds hx, hK.isOpen_compl.mem_nhds hxK] with y hy hyK
       exact hzero y hy hyK
     rw [(he.iteratedFDeriv ℝ j).self_of_nhds, iteratedFDeriv_fun_zero]
-    simp only [Pi.zero_apply, norm_zero]
+    simp only [norm_zero]
     exact mul_nonneg (div_nonneg hC hδ.le) (s.zeta_nonneg x hx)
 
 end ClassTools

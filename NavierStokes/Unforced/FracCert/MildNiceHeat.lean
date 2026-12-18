@@ -135,7 +135,7 @@ theorem pairing_nice {ψ : Space → Space} (hψ : IsNiceField ψ) (x : X) :
   have hN := Freq.niceFieldProps (5 / 4) (by norm_num) (by norm_num)
   obtain ⟨-, hψd, hψn, -, -⟩ := hN ψ hψ
   obtain ⟨⟨S, hS⟩, -, -, -, -⟩ := hN _ hψn
-  have hG : MemLp (negSsp ψ) (6 / 5) volume := by rw [← hS]; exact S.memLp _ _
+  have hG : MemLp (negSsp ψ) (6 / 5) volume := by rw [← hS]; exact S.memLp _ (by norm_num) _
   have hE : PairingEmbed := pairingEmbed embedNormLinear_holds.1 embedNormLinear_holds.2
   let P := (innerSL ℝ : Space →L[ℝ] Space →L[ℝ] ℝ).lpPairing (volume : Measure Space) 6 (6 / 5)
   have heq : (fun y : X => inner ℝ y (embedX ψ)) = fun y => P (velocity y) (hG.toLp _) := by

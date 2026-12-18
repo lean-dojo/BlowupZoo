@@ -39,7 +39,7 @@ ball of radius `2 ℓ'` at most an explicit constant in `M` times `A ℓ' ^ max 
 `j ≤ M + 2`, and `‖DG(x) - DG(0)‖` is at most twice that constant times `A ℓ'` on the same ball. -/
 theorem phaseHyp_nonlin_of_polyJet (M : ℕ) (G : Analysis.Poly M) (A ℓ' : ℝ) (hA0 : 0 ≤ A)
     (hℓ : 0 < ℓ') (hℓ1 : ℓ' ≤ 1)
-    (hcoef : ∀ ij : Analysis.Idx M, 1 ≤ (ij.1.1 : ℕ) + ij.1.2 → |G ij| ≤ A) :
+    (hcoef : ∀ ij : Analysis.Idx M, 1 ≤ (ij.val.1 : ℕ) + ij.val.2 → |G ij| ≤ A) :
     (∀ j ≤ M + 2, Analysis.cnormOn (Metric.ball (0 : R2) (2 * ℓ')) j
         (fun x ↦ Analysis.Poly.eval G x - Analysis.taylorTrunc 1 (Analysis.Poly.eval G) x) ≤
           ENNReal.ofReal
@@ -51,18 +51,18 @@ theorem phaseHyp_nonlin_of_polyJet (M : ℕ) (G : Analysis.Poly M) (A ℓ' : ℝ
             A * ℓ') := by
   set K0 : ℝ := ((M : ℝ) + 1) ^ 2 * (((M : ℝ) + 1) ^ (M + 2) * ((M : ℝ) + 1) ^ (M + 2) * 2 ^ M)
     with hK0
-  set c : Analysis.Idx M → ℝ := fun ij ↦ if (ij.1.1 : ℕ) + ij.1.2 ≤ 1 then 0 else
-      G ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))
+  set c : Analysis.Idx M → ℝ := fun ij ↦ if (ij.val.1 : ℕ) + ij.val.2 ≤ 1 then 0 else
+      G ij / ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ))
   have hRf : (fun x ↦ Analysis.Poly.eval G x - Analysis.taylorTrunc 1 (Analysis.Poly.eval G) x) =
-      fun x ↦ ∑ ij : Analysis.Idx M, c ij * Analysis.monom ij.1.1 ij.1.2 x := by
+      fun x ↦ ∑ ij : Analysis.Idx M, c ij * Analysis.monom ij.val.1 ij.val.2 x := by
     funext x
     exact Layer.poly_eval_sub_taylorTrunc_one G x
   have hsmooth : ContDiff ℝ (⊤ : ℕ∞) (fun x ↦
-      ∑ ij : Analysis.Idx M, c ij * Analysis.monom ij.1.1 ij.1.2 x) :=
+      ∑ ij : Analysis.Idx M, c ij * Analysis.monom ij.val.1 ij.val.2 x) :=
     ContDiff.sum fun ij _ ↦ Analysis.const_mul_monom_contDiff _ _ _
   have hpt : ∀ (p q : ℕ), p + q ≤ M + 2 → ∀ x : R2, ‖x‖ ≤ 2 * ℓ' →
       |Analysis.mixedPartial p q (fun y ↦ ∑ ij : Analysis.Idx M,
-          c ij * Analysis.monom ij.1.1 ij.1.2 y) x| ≤
+          c ij * Analysis.monom ij.val.1 ij.val.2 y) x| ≤
         K0 * A * ℓ' ^ (max (2 - (p + q)) 0) := by
     intro p q hpq x hx
     have := abs_mixedPartial_beyond_linear_le G A ℓ' hA0 hℓ hℓ1 hcoef p q x hx
@@ -79,7 +79,7 @@ theorem phaseHyp_nonlin_of_polyJet (M : ℕ) (G : Analysis.Poly M) (A ℓ' : ℝ
       rw [dist_zero_right] at this
       exact this.le
     have hk : ContDiff ℝ (w.length : ℕ) (fun y ↦
-        ∑ ij : Analysis.Idx M, c ij * Analysis.monom ij.1.1 ij.1.2 y) :=
+        ∑ ij : Analysis.Idx M, c ij * Analysis.monom ij.val.1 ij.val.2 y) :=
       hsmooth.of_le (by exact_mod_cast le_top)
     rw [Analysis.iterPartial_eq_mixedPartial hk w le_rfl]
     have hcnt := PDE.count_zero_add_count_one w
@@ -99,22 +99,22 @@ theorem phaseHyp_nonlin_of_polyJet (M : ℕ) (G : Analysis.Poly M) (A ℓ' : ℝ
       exact Differentiable.fun_sum fun i _ ↦ Differentiable.fun_sum fun j _ ↦
         (Analysis.monom_differentiable _ _).const_mul _
     have hRf' : (fun y ↦ Analysis.Poly.eval G y - Analysis.taylorTrunc 1 (Analysis.Poly.eval G) y) =
-        fun y ↦ ∑ ij : Analysis.Idx M, c ij * Analysis.monom ij.1.1 ij.1.2 y := by omega
+        fun y ↦ ∑ ij : Analysis.Idx M, c ij * Analysis.monom ij.val.1 ij.val.2 y := by omega
     have hsub : fderiv ℝ (Analysis.Poly.eval G) x - fderiv ℝ (Analysis.Poly.eval G) 0 =
-        fderiv ℝ (fun y ↦ ∑ ij : Analysis.Idx M, c ij * Analysis.monom ij.1.1 ij.1.2 y) x := by
+        fderiv ℝ (fun y ↦ ∑ ij : Analysis.Idx M, c ij * Analysis.monom ij.val.1 ij.val.2 y) x := by
       rw [← hRf', fderiv_fun_sub (hD x) (hDT x), Layer.fderiv_taylorTrunc_one_poly G x]
     rw [hsub]
     refine (BoussinesqBlowup.norm_le_abs_apply_e_add _).trans ?_
     have h0 := hpt 1 0 (by omega) x hxn
     have h1 := hpt 0 1 (by omega) x hxn
     have e0 : fderiv ℝ (fun y ↦ ∑ ij : Analysis.Idx M,
-        c ij * Analysis.monom ij.1.1 ij.1.2 y) x (e 0) =
+        c ij * Analysis.monom ij.val.1 ij.val.2 y) x (e 0) =
         Analysis.mixedPartial 1 0 (fun y ↦
-          ∑ ij : Analysis.Idx M, c ij * Analysis.monom ij.1.1 ij.1.2 y) x := rfl
+          ∑ ij : Analysis.Idx M, c ij * Analysis.monom ij.val.1 ij.val.2 y) x := rfl
     have e1 : fderiv ℝ (fun y ↦ ∑ ij : Analysis.Idx M,
-        c ij * Analysis.monom ij.1.1 ij.1.2 y) x (e 1) =
+        c ij * Analysis.monom ij.val.1 ij.val.2 y) x (e 1) =
         Analysis.mixedPartial 0 1 (fun y ↦
-          ∑ ij : Analysis.Idx M, c ij * Analysis.monom ij.1.1 ij.1.2 y) x := rfl
+          ∑ ij : Analysis.Idx M, c ij * Analysis.monom ij.val.1 ij.val.2 y) x := rfl
     rw [e0, e1]
     have hmax : max (2 - (1 + 0)) 0 = 1 := by norm_num
     have hmax' : max (2 - (0 + 1)) 0 = 1 := by norm_num

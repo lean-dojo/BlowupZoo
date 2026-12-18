@@ -302,7 +302,8 @@ theorem integrable_convection {k : ℕ} {d : CertificateData k} (hd : IsCertific
 
 theorem bordered_fst {k : ℕ} (d : CertificateData k) (p : Fin k → ℝ) (f : HH) (κ : Fin k → ℝ) :
     (bordered d p (f, κ)).1 = f + convection d p (freeInv (d.period p) f) + actuatorH d κ := by
-  simp only [bordered, ContinuousLinearMap.prod_apply, add_apply,
+  unfold bordered
+  simp only [ContinuousLinearMap.prod_apply, add_apply,
     ContinuousLinearMap.comp_apply, ContinuousLinearMap.coe_fst', ContinuousLinearMap.coe_snd']
 
 theorem integrand_eq (g F1 F2 F3 φ : Space) (a : ℝ) :

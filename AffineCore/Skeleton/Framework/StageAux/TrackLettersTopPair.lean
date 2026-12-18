@@ -301,7 +301,7 @@ theorem topPair_le (d : LeafData) (hst : GenStanding d) :
   have hℓ : (d.cG.box.chiHiR * Real.exp d.cB.rhoTopDriftA) ^ 2 =
       (1 + 2 * (d.L.kGrowthDrift * d.epsS)) ^ 2 *
         Real.exp (4 * (d.L.blendInnerDrift d.W * d.epsS)) := by
-    rw [hchi, hρ, mul_pow, ← Real.exp_nat_mul]; ring_nf
+    rw [hchi, hρ, mul_pow, ← Real.exp_natCast_mul]; ring_nf
   have key : (1 + d.L.kLogCoef * d.epsS) ^ 2 * (d.cG.box.chiHiR * Real.exp d.cB.rhoTopDriftA) ^ 2 *
       sigAt d.pd (d.j - 1) ^ 2 * Real.sin (BlendReadings.phiTopHiBlend d.cG d.cB d.pd d.j) ≤
       (1 + d.L.kTopPair * d.epsS) ^ 2 * BlendEigenBand.numLoBlend d.cG d.cB d.pd d.j := by

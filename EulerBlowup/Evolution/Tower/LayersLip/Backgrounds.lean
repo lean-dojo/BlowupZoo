@@ -634,27 +634,27 @@ theorem tower_layers_lip_aux_bgDiffA (Mυ : ℝ) (Mx n : ℕ) (C0 : ℝ) (hC0 : 
       (hυ'b s hs0) hxcZok hxcWok
   have hLsb : Ls * (|υ s - υ' s| + ‖xcOf F Z s - xcOf F W s‖) ≤ Ls * (C + C') :=
     mul_le_mul_of_nonneg_left (by linarith) hLs0
-  have hsi : ∀ i : Fin n, s ∈ Icc (F.tIn i.val) t := fun i ↦ hIi i.val i.2 hs
+  have hsi : ∀ i : Fin n, s ∈ Icc (F.tIn i.val) t := fun i ↦ hIi i.val i.isLt hs
   have hGZs : ∀ i : Fin n, ContDiff ℝ ∞ ((fieldOf F Kop Pr κc ops Z υ i.val).Gam s) := fun i ↦
-    contDiffOn_univ.1 ((hfZ i.val i.2).1.smooth s (hsi i))
+    contDiffOn_univ.1 ((hfZ i.val i.isLt).1.smooth s (hsi i))
   have hGWs : ∀ i : Fin n, ContDiff ℝ ∞ ((fieldOf F Kop Pr κc ops W υ' i.val).Gam s) := fun i ↦
-    contDiffOn_univ.1 ((hfW i.val i.2).1.smooth s (hsi i))
+    contDiffOn_univ.1 ((hfW i.val i.isLt).1.smooth s (hsi i))
   have hOZs : ∀ i : Fin n, ContDiff ℝ ∞ ((fieldOf F Kop Pr κc ops Z υ i.val).om s) := fun i ↦
-    contDiffOn_univ.1 ((hfZ i.val i.2).2.1.smooth s (hsi i))
+    contDiffOn_univ.1 ((hfZ i.val i.isLt).2.1.smooth s (hsi i))
   have hOWs : ∀ i : Fin n, ContDiff ℝ ∞ ((fieldOf F Kop Pr κc ops W υ' i.val).om s) := fun i ↦
-    contDiffOn_univ.1 ((hfW i.val i.2).2.1.smooth s (hsi i))
+    contDiffOn_univ.1 ((hfW i.val i.isLt).2.1.smooth s (hsi i))
   have hGWb : ∀ i : Fin n, Analysis.cnorm (Mx + 1) ((fieldOf F Kop Pr κc ops W υ' i.val).Gam s) ≤
       ENNReal.ofReal C0 := fun i ↦
-    ((hfW i.val i.2).2.2.2 s (hsi i)).1
+    ((hfW i.val i.isLt).2.2.2 s (hsi i)).1
   have hOWb : ∀ i : Fin n, Analysis.cnorm (Mx + 1) ((fieldOf F Kop Pr κc ops W υ' i.val).om s) ≤
       ENNReal.ofReal C0 := fun i ↦
-    ((hfW i.val i.2).2.2.2 s (hsi i)).2.1
+    ((hfW i.val i.isLt).2.2.2 s (hsi i)).2.1
   have hdG : ∀ i : Fin n, Analysis.cnorm Mx (fun x ↦ (fieldOf F Kop Pr κc ops Z υ i.val).Gam s x -
       (fieldOf F Kop Pr κc ops W υ' i.val).Gam s x) ≤
-      ENNReal.ofReal D := fun i ↦ (hd i.val i.2 s (hsi i)).1
+      ENNReal.ofReal D := fun i ↦ (hd i.val i.isLt s (hsi i)).1
   have hdO : ∀ i : Fin n, Analysis.cnorm Mx (fun x ↦ (fieldOf F Kop Pr κc ops Z υ i.val).om s x -
       (fieldOf F Kop Pr κc ops W υ' i.val).om s x) ≤
-      ENNReal.ofReal D := fun i ↦ (hd i.val i.2 s (hsi i)).2.1
+      ENNReal.ofReal D := fun i ↦ (hd i.val i.isLt s (hsi i)).2.1
   have hcdiff : ∀ i : Fin n, ‖(xnZ - nodeN F Z i.val s) - (xnW - nodeN F W i.val s)‖ ≤
       2 * C := fun i ↦ by
     calc ‖(xnZ - nodeN F Z i.val s) - (xnW - nodeN F W i.val s)‖ =
@@ -943,24 +943,24 @@ theorem tower_layers_lip_aux_bgDiffB (Mυ : ℝ) (Mx n : ℕ) (C0 : ℝ) (hC0 : 
       (hυ'b s hs0) hxcZok hxcWok
   have hLsb : Ls * (|υ s - υ' s| + ‖xcOf F Z s - xcOf F W s‖) ≤ Ls * (C + C') :=
     mul_le_mul_of_nonneg_left (by linarith) hLs0
-  have hsi : ∀ i : Fin n, s ∈ Icc (F.tIn i.val) t := fun i ↦ hIi i.val i.2 hs
+  have hsi : ∀ i : Fin n, s ∈ Icc (F.tIn i.val) t := fun i ↦ hIi i.val i.isLt hs
   have hVZs : ∀ (i : Fin n) (q : Fin 2),
       ContDiffOn ℝ ∞ (fun y ↦ (fieldOf F Kop Pr κc ops Z υ i.val).v s (y - nodeN F Z i.val s) q)
       g.halfPlane :=
-    fun i q ↦ ((hfZ i.val i.2).2.2.1 q).smooth s (hsi i)
+    fun i q ↦ ((hfZ i.val i.isLt).2.2.1 q).smooth s (hsi i)
   have hVWs : ∀ (i : Fin n) (q : Fin 2),
       ContDiffOn ℝ ∞ (fun y ↦ (fieldOf F Kop Pr κc ops W υ' i.val).v s (y - nodeN F W i.val s) q)
       g.halfPlane :=
-    fun i q ↦ ((hfW i.val i.2).2.2.1 q).smooth s (hsi i)
+    fun i q ↦ ((hfW i.val i.isLt).2.2.1 q).smooth s (hsi i)
   have hVWb : ∀ (i : Fin n) (q : Fin 2), Analysis.cnormOn g.halfPlane (Mx + 1)
       (fun y ↦ (fieldOf F Kop Pr κc ops W υ' i.val).v s (y - nodeN F W i.val s) q) ≤
         ENNReal.ofReal C0 := fun i q ↦
-    ((hfW i.val i.2).2.2.2 s (hsi i)).2.2 q
+    ((hfW i.val i.isLt).2.2.2 s (hsi i)).2.2 q
   have hdV : ∀ (i : Fin n) (q : Fin 2),
       Analysis.cnormOn g.halfPlane Mx (fun y ↦
         (fieldOf F Kop Pr κc ops Z υ i.val).v s (y - nodeN F Z i.val s) q -
       (fieldOf F Kop Pr κc ops W υ' i.val).v s (y - nodeN F W i.val s) q) ≤
-        ENNReal.ofReal D := fun i q ↦ (hd i.val i.2 s (hsi i)).2.2 q
+        ENNReal.ofReal D := fun i q ↦ (hd i.val i.isLt s (hsi i)).2.2 q
   have hsumC : ∀ (b : ℝ), ∑ _i : Fin n, b = n * b := fun b ↦ by
     simp [Finset.sum_const, nsmul_eq_mul]
   set pZ : R2 := xnZ - xcOf F Z s with hpZ

@@ -290,8 +290,8 @@ private theorem contDiff_phiL_and_gradSq_ne_zero (X : R2 → ℝ) (M : ℕ) (γ 
   obtain ⟨G, hG⟩ := h.hx.poly
   have hXG : X = Analysis.Poly.eval G := funext hG
   have hrepr : Analysis.Poly.eval G = fun x ↦ ∑ ij : Analysis.Idx M,
-      (G ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))) *
-        Analysis.monom ij.1.1 ij.1.2 x := by
+      (G ij / ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ))) *
+        Analysis.monom ij.val.1 ij.val.2 x := by
     funext x; unfold Analysis.Poly.eval Analysis.monom
     exact Finset.sum_congr rfl fun _ _ ↦ by ring
   have hXs : ContDiff ℝ ∞ X := by
@@ -618,8 +618,8 @@ theorem contDiff_of_phaseHyp (X : R2 → ℝ) (M : ℕ) (γ CX ℓ' : ℝ) (h : 
   obtain ⟨G, hG⟩ := h.hx.poly
   have hXG : X = Analysis.Poly.eval G := funext hG
   have hrepr : Analysis.Poly.eval G = fun x ↦ ∑ ij : Analysis.Idx M,
-      (G ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))) *
-        Analysis.monom ij.1.1 ij.1.2 x := by
+      (G ij / ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ))) *
+        Analysis.monom ij.val.1 ij.val.2 x := by
     funext x; unfold Analysis.Poly.eval Analysis.monom
     exact Finset.sum_congr rfl fun _ _ ↦ by ring
   rw [hXG, hrepr]; exact ContDiff.sum fun ij _ ↦ Analysis.const_mul_monom_contDiff _ _ _

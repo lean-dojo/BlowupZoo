@@ -178,18 +178,18 @@ theorem exists_jet_comp_coeff_le :
     (∀ i j : Fin 2, |Am i j| ≤ M) → 0 ≤ M →
     ∀ i j : ℕ, i + j ≤ l →
       |(jet l (fun x ↦ Poly.eval H (linMap Am x))).coeff i j| ≤
-        C (i + j) * M ^ (i + j) * ⨆ ij' : Idx (i + j), if (ij'.1.1 : ℕ) + (ij'.1.2 : ℕ) = i + j
-          then |H.coeff ij'.1.1 ij'.1.2| else 0 := by
+        C (i + j) * M ^ (i + j) * ⨆ ij' : Idx (i + j), if (ij'.val.1 : ℕ) + (ij'.val.2 : ℕ) = i + j
+          then |H.coeff ij'.val.1 ij'.val.2| else 0 := by
   refine ⟨fun d ↦ ((d : ℝ) + 1) ^ 3 * 2 ^ d * (Nat.factorial d : ℝ), ?_⟩
   intro l l' H Am M hA hM i j hij
   dsimp only
-  set S : ℝ := ⨆ ij' : Idx (i + j), (if (ij'.1.1 : ℕ) + (ij'.1.2 : ℕ) = i + j
-    then |H.coeff ij'.1.1 ij'.1.2| else 0)
+  set S : ℝ := ⨆ ij' : Idx (i + j), (if (ij'.val.1 : ℕ) + (ij'.val.2 : ℕ) = i + j
+    then |H.coeff ij'.val.1 ij'.val.2| else 0)
   have hS0 : 0 ≤ S := Real.iSup_nonneg fun ij' ↦ by positivity
   have hH : ∀ i' j' : ℕ, i' + j' = i + j → |H.coeff i' j'| ≤ S := by
     intro i' j' h
-    have hle := le_ciSup (f := fun ij' : Idx (i + j) ↦ if (ij'.1.1 : ℕ) + (ij'.1.2 : ℕ) = i + j
-      then |H.coeff ij'.1.1 ij'.1.2| else 0) (Set.finite_range _).bddAbove
+    have hle := le_ciSup (f := fun ij' : Idx (i + j) ↦ if (ij'.val.1 : ℕ) + (ij'.val.2 : ℕ) = i + j
+      then |H.coeff ij'.val.1 ij'.val.2| else 0) (Set.finite_range _).bddAbove
       ⟨(⟨i', by omega⟩, ⟨j', by omega⟩), show i' + j' ≤ i + j by omega⟩
     simp only [h, ite_true] at hle
     exact hle

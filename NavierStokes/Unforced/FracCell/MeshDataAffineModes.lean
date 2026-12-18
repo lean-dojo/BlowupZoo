@@ -550,7 +550,7 @@ theorem pot_six {Q : Space → Space} {q : Space → ℝ} (hq : CellFormula.IsPo
     rw [hL, hR, integral_smul_const, integral_smul_const, key, neg_smul]
   have hb := Breakdown.SteadyCert.ModeHeightAxisInternal.six_bound_of_compact g c (fun y => ∑ j : Fin 3, ‖c j y‖ ^ 2) hg2 hgc hE (fun z => le_rfl) hw
   have hg6 : MemLp g 6 volume :=
-    memLp_iff.2 (lt_of_le_of_lt hb (ENNReal.mul_lt_top ENNReal.coe_lt_top ENNReal.ofReal_lt_top))
+    (memLp_iff_eLpNorm_of_ne_zero (by norm_num)).2 (lt_of_le_of_lt hb (ENNReal.mul_lt_top ENNReal.coe_lt_top ENNReal.ofReal_lt_top))
   refine hg6.of_le (hχm.mul hqm) (ae_of_all _ fun y => ?_)
   simp only [hg, norm_smul, e0, mul_one, le_refl]
 

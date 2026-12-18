@@ -151,7 +151,7 @@ theorem velocity_zero (v : Space → Space) (G : Space → (Space →L[ℝ] Spac
     filter_upwards [hae'] with x hx
     exact tendsto_nhds_unique hx hx0
   have hm : MemLp (fun _ : Space => v x0) 6 volume := hv.ae_eq hconst
-  rcases (memLp_const_iff (by norm_num) (by norm_num)).1 hm with h | h
+  rcases (memLp_const_iff (by norm_num)).1 hm with h | h
   · filter_upwards [hconst] with x hx
     exact hx.trans h
   · rw [measure_univ_of_isAddLeftInvariant] at h

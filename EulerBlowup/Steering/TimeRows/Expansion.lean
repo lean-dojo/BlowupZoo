@@ -510,6 +510,65 @@ theorem steer_timeRows_s_rd_1_aux_rowBG {I : Set ℝ} (hI : UniqueDiffOn ℝ I) 
   have h3 : 0 ≤ 2 ^ k * Analysis.cn k B := by have := Analysis.cn_nonneg k B; positivity
   exact mul_le_mul_of_nonneg_left h2 h3
 
+/-- The time data of a steering row at `t ∈ [0, T)`: the right derivative `a` of `ψ` is smooth on
+`[0, T)`, its derivatives of order at most `j'` at `t` are at most `Ψb`, and the derivatives of
+order `1` to `j'` of the components of `xc` at `t` are at most `Xb`. -/
+theorem steer_timeRows_s_rd_1_aux_timeData {g : RingGeom} {ψ : ℝ → ℝ} {xc : ℝ → R2}
+    {T : ℝ} {j : ℕ} {Ψb Xb : ℝ} (hD : SteerTimeDataKin g ψ xc T j Ψb Xb) {j' : ℕ} (hj' : j' ≤ j)
+    {t : ℝ} (ht : t ∈ Ico 0 T) :
+    ContDiffOn ℝ ∞ (derivWithin ψ (Ici 0)) (Ico 0 T) ∧
+      (∀ r ≤ j', |iteratedDerivWithin r (derivWithin ψ (Ici 0)) (Ico 0 T) t| ≤ Ψb) ∧
+      ∀ s, 1 ≤ s → s ≤ j' →
+        ∀ m : Fin 2, |iteratedDerivWithin s (fun σ ↦ xc σ m) (Ico 0 T) t| ≤ Xb := by
+  have hI : UniqueDiffOn ℝ (Ico (0 : ℝ) T) := uniqueDiffOn_Ico 0 T
+  have hxcI : ContDiffOn ℝ ∞ xc (Ico 0 T) := hD.xc_smooth
+  set a : ℝ → ℝ := derivWithin ψ (Ici 0) with hadef
+  have hset : ∀ τ ∈ Ico (0 : ℝ) T, (Ico 0 T : Set ℝ) =ᶠ[𝓝 τ] Ici 0 :=
+    fun τ hτ ↦ steer_timeRows_s_rd_1_aux_Ico_Ici hτ
+  refine ⟨(hD.psi_smooth.derivWithin (uniqueDiffOn_Ico 0 T) (by norm_cast)).congr
+      (fun τ hτ ↦ by
+        rw [hadef]; exact derivWithin_congr_set (steer_timeRows_s_rd_1_aux_Ico_Ici hτ).symm),
+    fun r hr ↦ ?_, fun s hs1 hs2 m ↦ ?_⟩
+  · rw [iteratedDerivWithin_congr_set (f := a) (hset t ht) r, hadef, ← iteratedDerivWithin_succ']
+    exact hD.psi_bound t ht (r + 1) (by omega) (by omega)
+  · rw [steer_timeRows_s_rd_1_aux_icomp hI hxcI m s t ht,
+        iteratedDerivWithin_congr_set (f := xc) (hset t ht) s]
+    have h1 : |(iteratedDerivWithin s xc (Ici 0) t) m| ≤ ‖iteratedDerivWithin s xc (Ici 0) t‖ := by
+      have := PiLp.norm_apply_le (iteratedDerivWithin s xc (Ici 0) t) m;
+          rwa [Real.norm_eq_abs] at this
+    exact h1.trans (hD.xc_bound t ht s hs1 (by omega))
+
+/-- For smooth `S₁`, `S₂` with `C^k` norms at most `b₁`, `b₂` and smooth compactly supported `B₁`,
+`B₂`, the `C^k` norm of `B₁ S₁ + (-1) (B₂ S₂)` is finite and its real value is at most
+`2^k ‖B₁‖_k b₁ + 2^k ‖B₂‖_k b₂`. -/
+private theorem steer_timeRows_s_rd_1_aux_diff_bound (k : ℕ) {B₁ B₂ S₁ S₂ : R2 → ℝ}
+    (hB₁ : ContDiff ℝ ∞ B₁) (hB₁c : HasCompactSupport B₁) (hB₂ : ContDiff ℝ ∞ B₂)
+    (hB₂c : HasCompactSupport B₂) (hS₁ : ContDiff ℝ ∞ S₁) (hS₂ : ContDiff ℝ ∞ S₂) {b₁ b₂ : ℝ}
+    (hb₁ : 0 ≤ b₁) (hb₂ : 0 ≤ b₂) (h₁ : Analysis.cnorm k S₁ ≤ ENNReal.ofReal b₁)
+    (h₂ : Analysis.cnorm k S₂ ≤ ENNReal.ofReal b₂) :
+    Analysis.cnorm k (fun y ↦ B₁ y * S₁ y + (-1) * (B₂ y * S₂ y)) ≠ ⊤ ∧
+      Analysis.cn k (fun y ↦ B₁ y * S₁ y + (-1) * (B₂ y * S₂ y)) ≤
+        2 ^ k * Analysis.cn k B₁ * b₁ + 2 ^ k * Analysis.cn k B₂ * b₂ := by
+  have hP₁ := steer_timeRows_s_rd_1_aux_mul_bound k hB₁ hB₁c hS₁ hb₁ h₁
+  have hP₂ := steer_timeRows_s_rd_1_aux_mul_bound k hB₂ hB₂c hS₂ hb₂ h₂
+  have hP₁s : ContDiff ℝ ∞ (fun y ↦ B₁ y * S₁ y) := hB₁.mul hS₁
+  have hneg : ContDiff ℝ ∞ (fun y ↦ (-1 : ℝ) * (B₂ y * S₂ y)) := contDiff_const.mul (hB₂.mul hS₂)
+  have hP₁fin := ne_top_of_le_ne_top ENNReal.ofReal_ne_top hP₁
+  have hP₂fin := ne_top_of_le_ne_top ENNReal.ofReal_ne_top hP₂
+  have hnegfin : Analysis.cnorm k (fun y ↦ (-1 : ℝ) * (B₂ y * S₂ y)) ≠ ⊤ :=
+    (Analysis.cnorm_lt_top (hneg.of_le (by exact_mod_cast le_top)) hB₂c.mul_right.mul_left).ne
+  have hsum := Analysis.cn_add_le (hP₁s.of_le (by exact_mod_cast le_top))
+      (hneg.of_le (by exact_mod_cast le_top)) hP₁fin hnegfin
+  refine ⟨(Analysis.cnorm_lt_top ((hP₁s.add hneg).of_le (by exact_mod_cast le_top))
+      (hB₁c.mul_right.add hB₂c.mul_right.mul_left)).ne, hsum.trans ?_⟩
+  have hB1n := Analysis.cn_nonneg k B₁
+  have hB2n := Analysis.cn_nonneg k B₂
+  have h1 := (Analysis.cnorm_le_ofReal_iff hP₁fin (mul_nonneg (by positivity) hb₁)).1 hP₁
+  have h2' := (Analysis.cnorm_le_ofReal_iff hP₂fin (mul_nonneg (by positivity) hb₂)).1 hP₂
+  have h2 : Analysis.cn k (fun y ↦ (-1 : ℝ) * (B₂ y * S₂ y)) ≤ 2 ^ k * Analysis.cn k B₂ * b₂ := by
+    rw [Analysis.cn_smul]; simpa using h2'
+  exact add_le_add h1 h2
+
 /-- Time rows of the steering velocity: every time derivative of order `j' ≤ j` of a component of
 `vSt` has `C^k` norm at most `C Ψb (1 + Xb) ^ {j'}`. -/
 theorem steer_timeRows_s_rd_1_aux_v (g : RingGeom) (η : ℝ → ℝ)
@@ -555,26 +614,10 @@ theorem steer_timeRows_s_rd_1_aux_v (g : RingGeom) (η : ℝ → ℝ)
   have hI : UniqueDiffOn ℝ (Ico (0 : ℝ) T) := uniqueDiffOn_Ico 0 T
   have htI : t ∈ Ico (0 : ℝ) T := ht
   have hxcI : ContDiffOn ℝ ∞ xc (Ico 0 T) := hD.xc_smooth
-  set a : ℝ → ℝ := derivWithin ψ (Ici 0) with hadef
-  have haI : ContDiffOn ℝ ∞ a (Ico 0 T) :=
-    (hD.psi_smooth.derivWithin (uniqueDiffOn_Ico 0 T) (by norm_cast)).congr
-      (fun τ hτ ↦ by
-        rw [hadef]; exact derivWithin_congr_set (steer_timeRows_s_rd_1_aux_Ico_Ici hτ).symm)
   have hset : ∀ τ ∈ Ico (0 : ℝ) T, (Ico 0 T : Set ℝ) =ᶠ[𝓝 τ] Ici 0 :=
     fun τ hτ ↦ steer_timeRows_s_rd_1_aux_Ico_Ici hτ
-  have haB : ∀ r ≤ j', |iteratedDerivWithin r a (Ico 0 T) t| ≤ Ψb := by
-    intro r hr
-    rw [iteratedDerivWithin_congr_set (f := a) (hset t htI) r, hadef, ← iteratedDerivWithin_succ']
-    exact hD.psi_bound t ht (r + 1) (by omega) (by omega)
-  have hcB : ∀ s, 1 ≤ s → s ≤ j' →
-      ∀ m : Fin 2, |iteratedDerivWithin s (fun σ ↦ xc σ m) (Ico 0 T) t| ≤ Xb := by
-    intro s hs1 hs2 m
-    rw [steer_timeRows_s_rd_1_aux_icomp hI hxcI m s t htI,
-        iteratedDerivWithin_congr_set (f := xc) (hset t htI) s]
-    have h1 : |(iteratedDerivWithin s xc (Ici 0) t) m| ≤ ‖iteratedDerivWithin s xc (Ici 0) t‖ := by
-      have := PiLp.norm_apply_le (iteratedDerivWithin s xc (Ici 0) t) m;
-          rwa [Real.norm_eq_abs] at this
-    exact h1.trans (hD.xc_bound t ht s hs1 (by omega))
+  obtain ⟨haI, haB, hcB⟩ := steer_timeRows_s_rd_1_aux_timeData hD hj' ht
+  set a : ℝ → ℝ := derivWithin ψ (Ici 0) with hadef
   obtain ⟨L₁, hL₁len, hL₁p, hL₁id⟩ :=
     steer_timeRows_s_rd_1_aux_iter hI hxcI (hQs i) haI htI j' hΨ0 hX0 haB hcB j' le_rfl
   obtain ⟨L₂, hL₂len, hL₂p, hL₂id⟩ :=
@@ -639,68 +682,16 @@ theorem steer_timeRows_s_rd_1_aux_v (g : RingGeom) (η : ℝ → ℝ)
   have hSn₂ : 0 ≤ (L₂.length : ℝ) * Bmax * Analysis.cn (k + j')
       (fun x : R2 ↦ x 1 * perpGrad (ReducedSystem.steerH η g.R₀) x i) :=
     mul_nonneg (mul_nonneg (Nat.cast_nonneg _) hBmax0) (Analysis.cn_nonneg _ _)
-  have hP₁ := steer_timeRows_s_rd_1_aux_mul_bound k hB1s hB1c hS₁s hSn₁ hS₁
-  have hP₂ := steer_timeRows_s_rd_1_aux_mul_bound k hΦs hΦc hS₂s hSn₂ hS₂
-  have hP₁s : ContDiff ℝ ∞ (fun y ↦ (Φ y * g.rad y) * (L₁.map (fun p : (ℝ → ℝ) × List (Fin 2) ↦
-      p.1 t * iteratedPartialDeriv p.2 (fun x ↦ perpGrad (ReducedSystem.steerH η g.R₀) x i)
-        (y - xc t))).sum) := hB1s.mul hS₁s
-  have hP₂s : ContDiff ℝ ∞ (fun y ↦ Φ y * (L₂.map (fun p : (ℝ → ℝ) × List (Fin 2) ↦
-      p.1 t * iteratedPartialDeriv p.2 (fun x : R2 ↦
-        x 1 * perpGrad (ReducedSystem.steerH η g.R₀) x i)
-        (y - xc t))).sum) := hΦs.mul hS₂s
-  have hP₁fin := ne_top_of_le_ne_top ENNReal.ofReal_ne_top hP₁
-  have hP₂fin := ne_top_of_le_ne_top ENNReal.ofReal_ne_top hP₂
-  have hneg : ContDiff ℝ ∞ (fun y ↦ (-1 : ℝ) * (Φ y * (L₂.map (fun p : (ℝ → ℝ) × List (Fin 2) ↦
-      p.1 t * iteratedPartialDeriv p.2 (fun x : R2 ↦
-        x 1 * perpGrad (ReducedSystem.steerH η g.R₀) x i)
-        (y - xc t))).sum)) :=
-    contDiff_const.mul hP₂s
-  have hnegfin : Analysis.cnorm k (fun y ↦
-      (-1 : ℝ) * (Φ y * (L₂.map (fun p : (ℝ → ℝ) × List (Fin 2) ↦
-      p.1 t * iteratedPartialDeriv p.2 (fun x : R2 ↦
-        x 1 * perpGrad (ReducedSystem.steerH η g.R₀) x i)
-        (y - xc t))).sum)) ≠ ⊤ := by
-    rw [show (fun y ↦ (-1 : ℝ) * (Φ y * (L₂.map (fun p : (ℝ → ℝ) × List (Fin 2) ↦
-      p.1 t * iteratedPartialDeriv p.2 (fun x : R2 ↦
-        x 1 * perpGrad (ReducedSystem.steerH η g.R₀) x i)
-        (y - xc t))).sum)) =
-      fun y ↦ Φ y * ((-1 : ℝ) * (L₂.map (fun p : (ℝ → ℝ) × List (Fin 2) ↦
-      p.1 t * iteratedPartialDeriv p.2 (fun x : R2 ↦
-        x 1 * perpGrad (ReducedSystem.steerH η g.R₀) x i)
-        (y - xc t))).sum) by funext y; ring]
-    exact (Analysis.cnorm_lt_top
-        ((hΦs.mul (contDiff_const.mul hS₂s)).of_le (by exact_mod_cast le_top))
-        hΦc.mul_right).ne
-  have hsum := Analysis.cn_add_le (hP₁s.of_le (by exact_mod_cast le_top))
-      (hneg.of_le (by exact_mod_cast le_top)) hP₁fin hnegfin
-  have hfinal : Analysis.cnorm k (fun y ↦
-      (Φ y * g.rad y) * (L₁.map (fun p : (ℝ → ℝ) × List (Fin 2) ↦
-      p.1 t * iteratedPartialDeriv p.2 (fun x ↦ perpGrad (ReducedSystem.steerH η g.R₀) x i)
-        (y - xc t))).sum
-      + (-1) * (Φ y * (L₂.map (fun p : (ℝ → ℝ) × List (Fin 2) ↦
-      p.1 t * iteratedPartialDeriv p.2 (fun x : R2 ↦
-        x 1 * perpGrad (ReducedSystem.steerH η g.R₀) x i)
-        (y - xc t))).sum)) ≠ ⊤ :=
-    (Analysis.cnorm_lt_top ((hP₁s.add hneg).of_le (by exact_mod_cast le_top))
-      ((hB1c.mul_right).add (hΦc.mul_right).mul_left)).ne
+  obtain ⟨hfinal, hle⟩ :=
+    steer_timeRows_s_rd_1_aux_diff_bound k hB1s hB1c hΦs hΦc hS₁s hS₂s hSn₁ hSn₂ hS₁ hS₂
   refine (Analysis.cnorm_le_ofReal_iff hfinal (by
     have :=
       mul_nonneg (mul_nonneg (mul_nonneg (mul_nonneg hCB0 (by positivity : (0 : ℝ) ≤ 3 ^ j))
           (by positivity : (0 : ℝ) ≤ 2 ^ (j * j))) hAG0)
           (mul_nonneg hΨ0 (by positivity : (0 : ℝ) ≤ (1 + Xb) ^ j'))
-    linarith [this])).2 (hsum.trans ?_)
+    linarith [this])).2 (hle.trans ?_)
   have hB1n := Analysis.cn_nonneg k (fun y : R2 ↦ Φ y * g.rad y)
   have hΦn := Analysis.cn_nonneg k Φ
-  have h1 := (Analysis.cnorm_le_ofReal_iff hP₁fin (mul_nonneg (by positivity) hSn₁)).1 hP₁
-  have h2' := (Analysis.cnorm_le_ofReal_iff hP₂fin (mul_nonneg (by positivity) hSn₂)).1 hP₂
-  have h2 : Analysis.cn k (fun y ↦ (-1 : ℝ) * (Φ y * (L₂.map (fun p : (ℝ → ℝ) × List (Fin 2) ↦
-      p.1 t * iteratedPartialDeriv p.2 (fun x : R2 ↦
-        x 1 * perpGrad (ReducedSystem.steerH η g.R₀) x i)
-        (y - xc t))).sum))
-      ≤ 2 ^ k * Analysis.cn k Φ * (L₂.length * Bmax * Analysis.cn (k + j')
-        (fun x : R2 ↦ x 1 * perpGrad (ReducedSystem.steerH η g.R₀) x i)) := by
-    rw [Analysis.cn_smul]; simpa using h2'
-  refine (add_le_add h1 h2).trans ?_
   have hQfin : Analysis.cnorm (k + j) (fun x ↦ perpGrad (ReducedSystem.steerH η g.R₀) x i) ≠ ⊤ :=
     (Analysis.cnorm_lt_top ((hQs i).of_le (by exact_mod_cast le_top)) (hQc i)).ne
   have hG2fin : Analysis.cnorm (k + j)
@@ -829,6 +820,34 @@ theorem steer_timeRows_s_rd_1_aux_cn_list (k : ℕ) : ∀ L : List ((R2 → ℝ)
       exact add_le_add ((Analysis.cnorm_le_ofReal_iff hafin hba0).1 hba)
           ((Analysis.cnorm_le_ofReal_iff hsfin hb0).1 hbnd)
 
+/-- One term of the vorticity row bound: the bound `2^k ‖f‖_k 3^{j'} (2^{j'} (1 + Xb))^{j'} Ψb
+‖G‖_{k+j'}` is at most `2^k 3^j 2^{j j} ‖f‖_k ‖G‖_{k+j} Ψb (1 + Xb)^{j'}` for `j' ≤ j`. -/
+theorem steer_timeRows_s_rd_1_aux_termBound (k : ℕ) {j j' : ℕ} (hj' : j' ≤ j) {Ψb Xb : ℝ}
+    (hΨ0 : 0 ≤ Ψb) (hX0 : 0 ≤ Xb) (f G : R2 → ℝ) (hG : ContDiff ℝ ∞ G)
+    (hGc : HasCompactSupport G) :
+    2 ^ k * Analysis.cn k f * (3 ^ j' * ((2 ^ j' * (1 + Xb)) ^ j' * Ψb) * Analysis.cn (k + j') G)
+      ≤ (2 ^ k * 3 ^ j * 2 ^ (j * j) * (Analysis.cn k f * Analysis.cn (k + j) G)) *
+        (Ψb * (1 + Xb) ^ j') := by
+  have h3 : (3 : ℝ) ^ j' ≤ 3 ^ j := pow_le_pow_right₀ (by norm_num) hj'
+  have h22 : ((2 : ℝ) ^ j' * (1 + Xb)) ^ j' ≤ 2 ^ (j * j) * (1 + Xb) ^ j' := by
+    rw [mul_pow, ← pow_mul]
+    exact mul_le_mul_of_nonneg_right (pow_le_pow_right₀ (by norm_num) (Nat.mul_le_mul hj' hj'))
+        (by positivity)
+  have hfin : Analysis.cnorm (k + j) G ≠ ⊤ :=
+    (Analysis.cnorm_lt_top (hG.of_le (by exact_mod_cast le_top)) hGc).ne
+  have hm : Analysis.cn (k + j') G ≤ Analysis.cn (k + j) G := Analysis.cn_mono (by omega) hfin
+  have hf0 := Analysis.cn_nonneg k f
+  have hG0 := Analysis.cn_nonneg (k + j') G
+  calc 2 ^ k * Analysis.cn k f * (3 ^ j' * ((2 ^ j' * (1 + Xb)) ^ j' * Ψb) *
+      Analysis.cn (k + j') G)
+      ≤ 2 ^ k * Analysis.cn k f * (3 ^ j *
+        (2 ^ (j * j) * (1 + Xb) ^ j' * Ψb) * Analysis.cn (k + j) G) := by
+        refine mul_le_mul_of_nonneg_left ?_ (by positivity)
+        exact mul_le_mul (mul_le_mul h3 (mul_le_mul_of_nonneg_right h22 hΨ0)
+            (by positivity) (by positivity)) hm hG0 (by positivity)
+    _ = (2 ^ k * 3 ^ j * 2 ^ (j * j) * (Analysis.cn k f * Analysis.cn (k + j) G)) *
+        (Ψb * (1 + Xb) ^ j') := by ring
+
 /-- Time rows of the steering vorticity: every time derivative of order `j' ≤ j` of `omSt` has `C^k`
 norm at most `C Ψb (1 + Xb) ^ {j'}`. -/
 theorem steer_timeRows_s_rd_1_aux_om (g : RingGeom) (η : ℝ → ℝ)
@@ -890,16 +909,11 @@ theorem steer_timeRows_s_rd_1_aux_om (g : RingGeom) (η : ℝ → ℝ)
        Analysis.cn k (fun y ↦ (-1 : ℝ) * nΦ y) * Analysis.cn (k + j) (dG2 1 0)) with hCC
   have hcn0 : ∀ (n : ℕ) (f : R2 → ℝ), 0 ≤ Analysis.cn n f := fun n f ↦ Analysis.cn_nonneg n f
   have hCC0 : 0 ≤ CC := by
+    have h := fun (f G : R2 → ℝ) ↦ mul_nonneg (hcn0 k f) (hcn0 (k + j) G)
     rw [hCC]
-    have := hcn0 k (fun y ↦ (1 : ℝ) * dB1 0 y); have := hcn0 (k + j) (Q 1); have :=
-      hcn0 k (fun y ↦ (1 : ℝ) * B1 y); have := hcn0 (k + j) (dQ 0 1)
-    have := hcn0 k (fun y ↦ (1 : ℝ) * dN 0 y); have := hcn0 (k + j) (G2 1); have :=
-      hcn0 k (fun y ↦ (1 : ℝ) * nΦ y); have := hcn0 (k + j) (dG2 0 1)
-    have := hcn0 k (fun y ↦ (-1 : ℝ) * dB1 1 y); have := hcn0 (k + j) (Q 0); have :=
-      hcn0 k (fun y ↦ (-1 : ℝ) * B1 y); have := hcn0 (k + j) (dQ 1 0)
-    have := hcn0 k (fun y ↦ (-1 : ℝ) * dN 1 y); have := hcn0 (k + j) (G2 0); have :=
-      hcn0 k (fun y ↦ (-1 : ℝ) * nΦ y); have := hcn0 (k + j) (dG2 1 0)
-    positivity
+    refine mul_nonneg (by positivity) ?_
+    repeat' apply add_nonneg
+    all_goals exact h _ _
   refine ⟨CC, hCC0, ?_⟩
   intro T ψ xc Ψb Xb hD j' hj' t ht
   have hΨ0 := hD.Ψb_nonneg
@@ -907,26 +921,10 @@ theorem steer_timeRows_s_rd_1_aux_om (g : RingGeom) (η : ℝ → ℝ)
   have hI : UniqueDiffOn ℝ (Ico (0 : ℝ) T) := uniqueDiffOn_Ico 0 T
   have htI : t ∈ Ico (0 : ℝ) T := ht
   have hxcI : ContDiffOn ℝ ∞ xc (Ico 0 T) := hD.xc_smooth
-  set a : ℝ → ℝ := derivWithin ψ (Ici 0) with hadef
-  have haI : ContDiffOn ℝ ∞ a (Ico 0 T) :=
-    (hD.psi_smooth.derivWithin (uniqueDiffOn_Ico 0 T) (by norm_cast)).congr
-      (fun τ hτ ↦ by
-        rw [hadef]; exact derivWithin_congr_set (steer_timeRows_s_rd_1_aux_Ico_Ici hτ).symm)
   have hset : ∀ τ ∈ Ico (0 : ℝ) T, (Ico 0 T : Set ℝ) =ᶠ[𝓝 τ] Ici 0 :=
     fun τ hτ ↦ steer_timeRows_s_rd_1_aux_Ico_Ici hτ
-  have haB : ∀ r ≤ j', |iteratedDerivWithin r a (Ico 0 T) t| ≤ Ψb := by
-    intro r hr
-    rw [iteratedDerivWithin_congr_set (f := a) (hset t htI) r, hadef, ← iteratedDerivWithin_succ']
-    exact hD.psi_bound t ht (r + 1) (by omega) (by omega)
-  have hcB : ∀ s, 1 ≤ s → s ≤ j' →
-      ∀ m : Fin 2, |iteratedDerivWithin s (fun σ ↦ xc σ m) (Ico 0 T) t| ≤ Xb := by
-    intro s hs1 hs2 m
-    rw [steer_timeRows_s_rd_1_aux_icomp hI hxcI m s t htI,
-        iteratedDerivWithin_congr_set (f := xc) (hset t htI) s]
-    have h1 : |(iteratedDerivWithin s xc (Ici 0) t) m| ≤ ‖iteratedDerivWithin s xc (Ici 0) t‖ := by
-      have := PiLp.norm_apply_le (iteratedDerivWithin s xc (Ici 0) t) m;
-          rwa [Real.norm_eq_abs] at this
-    exact h1.trans (hD.xc_bound t ht s hs1 (by omega))
+  obtain ⟨haI, haB, hcB⟩ := steer_timeRows_s_rd_1_aux_timeData hD hj' ht
+  set a : ℝ → ℝ := derivWithin ψ (Ici 0) with hadef
   have hv : ∀ τ ∈ Ico (0 : ℝ) T, ∀ i : Fin 2, (fun y ↦ (vSt g η xc ψ τ y) i) =
       fun y ↦ a τ * (B1 y * Q i (y - xc τ)) + a τ * (nΦ y * G2 i (y - xc τ)) := by
     intro τ hτ i
@@ -988,45 +986,19 @@ theorem steer_timeRows_s_rd_1_aux_om (g : RingGeom) (η : ℝ → ℝ)
       ContDiffWithinAt ℝ j' (fun τ ↦ s * (a τ * G (y - xc τ))) (Ico 0 T) t := fun y s G hG ↦
     ((contDiffOn_const.mul (haI.mul (hG.comp_contDiffOn (contDiffOn_const.sub hxcI)))) t htI).of_le
       (hle j')
+  set F : ℝ → (R2 → ℝ) → (R2 → ℝ) → (R2 → ℝ) × ℝ := fun s f G ↦
+    ((fun y ↦ (s * f y) * iteratedDerivWithin j' (fun τ ↦ a τ * G (y - xc τ)) (Ico 0 T) t),
+      (2 ^ k * Analysis.cn k (fun y ↦ s * f y) *
+        (3 ^ j' * ((2 ^ j' * (1 + Xb)) ^ j' * Ψb) * Analysis.cn (k + j') G))) with hF
   have hfun : (fun y ↦ iteratedDerivWithin j' (fun τ ↦ omSt g η xc ψ τ y) (Ici 0) t) = fun y ↦
-      ([((fun y ↦ ((1 : ℝ) * (dB1 0) y) * iteratedDerivWithin j' (fun τ ↦
-        a τ * (Q 1) (y - xc τ)) (Ico 0 T) t),
-        (2 ^ k * Analysis.cn k (fun y ↦ (1 : ℝ) * (dB1 0) y) *
-          (3 ^ j' * ((2 ^ j' * (1 + Xb)) ^ j' * Ψb) * Analysis.cn (k + j') (Q 1)))),
-      ((fun y ↦ ((1 : ℝ) * (B1) y) * iteratedDerivWithin j' (fun τ ↦
-        a τ * (dQ 0 1) (y - xc τ)) (Ico 0 T) t),
-        (2 ^ k * Analysis.cn k (fun y ↦ (1 : ℝ) * (B1) y) *
-          (3 ^ j' * ((2 ^ j' * (1 + Xb)) ^ j' * Ψb) * Analysis.cn (k + j') (dQ 0 1)))),
-      ((fun y ↦ ((1 : ℝ) * (dN 0) y) * iteratedDerivWithin j' (fun τ ↦
-        a τ * (G2 1) (y - xc τ)) (Ico 0 T) t),
-        (2 ^ k * Analysis.cn k (fun y ↦ (1 : ℝ) * (dN 0) y) *
-          (3 ^ j' * ((2 ^ j' * (1 + Xb)) ^ j' * Ψb) * Analysis.cn (k + j') (G2 1)))),
-      ((fun y ↦ ((1 : ℝ) * (nΦ) y) * iteratedDerivWithin j' (fun τ ↦
-        a τ * (dG2 0 1) (y - xc τ)) (Ico 0 T) t),
-        (2 ^ k * Analysis.cn k (fun y ↦ (1 : ℝ) * (nΦ) y) *
-          (3 ^ j' * ((2 ^ j' * (1 + Xb)) ^ j' * Ψb) * Analysis.cn (k + j') (dG2 0 1)))),
-      ((fun y ↦ ((-1 : ℝ) * (dB1 1) y) * iteratedDerivWithin j' (fun τ ↦
-        a τ * (Q 0) (y - xc τ)) (Ico 0 T) t),
-        (2 ^ k * Analysis.cn k (fun y ↦ (-1 : ℝ) * (dB1 1) y) *
-          (3 ^ j' * ((2 ^ j' * (1 + Xb)) ^ j' * Ψb) * Analysis.cn (k + j') (Q 0)))),
-      ((fun y ↦ ((-1 : ℝ) * (B1) y) * iteratedDerivWithin j' (fun τ ↦
-        a τ * (dQ 1 0) (y - xc τ)) (Ico 0 T) t),
-        (2 ^ k * Analysis.cn k (fun y ↦ (-1 : ℝ) * (B1) y) *
-          (3 ^ j' * ((2 ^ j' * (1 + Xb)) ^ j' * Ψb) * Analysis.cn (k + j') (dQ 1 0)))),
-      ((fun y ↦ ((-1 : ℝ) * (dN 1) y) * iteratedDerivWithin j' (fun τ ↦
-        a τ * (G2 0) (y - xc τ)) (Ico 0 T) t),
-        (2 ^ k * Analysis.cn k (fun y ↦ (-1 : ℝ) * (dN 1) y) *
-          (3 ^ j' * ((2 ^ j' * (1 + Xb)) ^ j' * Ψb) * Analysis.cn (k + j') (G2 0)))),
-      ((fun y ↦ ((-1 : ℝ) * (nΦ) y) * iteratedDerivWithin j' (fun τ ↦
-        a τ * (dG2 1 0) (y - xc τ)) (Ico 0 T) t),
-        (2 ^ k * Analysis.cn k (fun y ↦ (-1 : ℝ) * (nΦ) y) *
-          (3 ^ j' * ((2 ^ j' * (1 + Xb)) ^ j' * Ψb) * Analysis.cn (k + j') (dG2 1 0))))].map
+      ([F 1 (dB1 0) (Q 1), F 1 B1 (dQ 0 1), F 1 (dN 0) (G2 1), F 1 nΦ (dG2 0 1),
+        F (-1) (dB1 1) (Q 0), F (-1) B1 (dQ 1 0), F (-1) (dN 1) (G2 0), F (-1) nΦ (dG2 1 0)].map
         (fun p : (R2 → ℝ) × ℝ ↦ p.1 y)).sum := by
     funext y
     rw [← iteratedDerivWithin_congr_set (hset t htI) j',
         iteratedDerivWithin_congr (hom y) htI]
     rw [(steer_timeRows_s_rd_1_aux_idw_sum hI htI j' _ ?_).2]
-    · simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+    · simp only [hF, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
       rw [iteratedDerivWithin_const_mul htI hI _ (hcw y 1 _ (hQs 1) |> fun h ↦ by simpa using h),
         iteratedDerivWithin_const_mul htI hI _ (hcw y 1 _ (hdQs 0 1) |> fun h ↦ by simpa using h),
         iteratedDerivWithin_const_mul htI hI _ (hcw y 1 _ (hG2s 1) |> fun h ↦ by simpa using h),
@@ -1043,40 +1015,10 @@ theorem steer_timeRows_s_rd_1_aux_om (g : RingGeom) (η : ℝ → ℝ)
   rw [hfun]
   have hlist :=
     steer_timeRows_s_rd_1_aux_cn_list k
-        [((fun y ↦ ((1 : ℝ) * (dB1 0) y) * iteratedDerivWithin j' (fun τ ↦
-          a τ * (Q 1) (y - xc τ)) (Ico 0 T) t),
-        (2 ^ k * Analysis.cn k (fun y ↦ (1 : ℝ) * (dB1 0) y) *
-          (3 ^ j' * ((2 ^ j' * (1 + Xb)) ^ j' * Ψb) * Analysis.cn (k + j') (Q 1)))),
-      ((fun y ↦ ((1 : ℝ) * (B1) y) * iteratedDerivWithin j' (fun τ ↦
-        a τ * (dQ 0 1) (y - xc τ)) (Ico 0 T) t),
-        (2 ^ k * Analysis.cn k (fun y ↦ (1 : ℝ) * (B1) y) *
-          (3 ^ j' * ((2 ^ j' * (1 + Xb)) ^ j' * Ψb) * Analysis.cn (k + j') (dQ 0 1)))),
-      ((fun y ↦ ((1 : ℝ) * (dN 0) y) * iteratedDerivWithin j' (fun τ ↦
-        a τ * (G2 1) (y - xc τ)) (Ico 0 T) t),
-        (2 ^ k * Analysis.cn k (fun y ↦ (1 : ℝ) * (dN 0) y) *
-          (3 ^ j' * ((2 ^ j' * (1 + Xb)) ^ j' * Ψb) * Analysis.cn (k + j') (G2 1)))),
-      ((fun y ↦ ((1 : ℝ) * (nΦ) y) * iteratedDerivWithin j' (fun τ ↦
-        a τ * (dG2 0 1) (y - xc τ)) (Ico 0 T) t),
-        (2 ^ k * Analysis.cn k (fun y ↦ (1 : ℝ) * (nΦ) y) *
-          (3 ^ j' * ((2 ^ j' * (1 + Xb)) ^ j' * Ψb) * Analysis.cn (k + j') (dG2 0 1)))),
-      ((fun y ↦ ((-1 : ℝ) * (dB1 1) y) * iteratedDerivWithin j' (fun τ ↦
-        a τ * (Q 0) (y - xc τ)) (Ico 0 T) t),
-        (2 ^ k * Analysis.cn k (fun y ↦ (-1 : ℝ) * (dB1 1) y) *
-          (3 ^ j' * ((2 ^ j' * (1 + Xb)) ^ j' * Ψb) * Analysis.cn (k + j') (Q 0)))),
-      ((fun y ↦ ((-1 : ℝ) * (B1) y) * iteratedDerivWithin j' (fun τ ↦
-        a τ * (dQ 1 0) (y - xc τ)) (Ico 0 T) t),
-        (2 ^ k * Analysis.cn k (fun y ↦ (-1 : ℝ) * (B1) y) *
-          (3 ^ j' * ((2 ^ j' * (1 + Xb)) ^ j' * Ψb) * Analysis.cn (k + j') (dQ 1 0)))),
-      ((fun y ↦ ((-1 : ℝ) * (dN 1) y) * iteratedDerivWithin j' (fun τ ↦
-        a τ * (G2 0) (y - xc τ)) (Ico 0 T) t),
-        (2 ^ k * Analysis.cn k (fun y ↦ (-1 : ℝ) * (dN 1) y) *
-          (3 ^ j' * ((2 ^ j' * (1 + Xb)) ^ j' * Ψb) * Analysis.cn (k + j') (G2 0)))),
-      ((fun y ↦ ((-1 : ℝ) * (nΦ) y) * iteratedDerivWithin j' (fun τ ↦
-        a τ * (dG2 1 0) (y - xc τ)) (Ico 0 T) t),
-        (2 ^ k * Analysis.cn k (fun y ↦ (-1 : ℝ) * (nΦ) y) *
-          (3 ^ j' * ((2 ^ j' * (1 + Xb)) ^ j' * Ψb) * Analysis.cn (k + j') (dG2 1 0))))] (by
+      [F 1 (dB1 0) (Q 1), F 1 B1 (dQ 0 1), F 1 (dN 0) (G2 1), F 1 nΦ (dG2 0 1),
+        F (-1) (dB1 1) (Q 0), F (-1) B1 (dQ 1 0), F (-1) (dN 1) (G2 0), F (-1) nΦ (dG2 1 0)] (by
     intro p hp
-    simp only [List.mem_cons, List.mem_nil_iff, or_false] at hp
+    simp only [hF, List.mem_cons, List.mem_nil_iff, or_false] at hp
     have hb0 : ∀ (f : R2 → ℝ) (G : R2 → ℝ), 0 ≤
         2 ^ k * Analysis.cn k f *
           (3 ^ j' * ((2 ^ j' * (1 + Xb)) ^ j' * Ψb) * Analysis.cn (k + j') G) :=
@@ -1091,31 +1033,8 @@ theorem steer_timeRows_s_rd_1_aux_om (g : RingGeom) (η : ℝ → ℝ)
     · exact ⟨r7.1, r7.2.1, r7.2.2, hb0 _ _⟩
     · exact ⟨r8.1, r8.2.1, r8.2.2, hb0 _ _⟩)
   refine hlist.2.2.1.trans (ENNReal.ofReal_le_ofReal ?_)
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, add_zero]
-  have h3 : (3 : ℝ) ^ j' ≤ 3 ^ j := pow_le_pow_right₀ (by norm_num) hj'
-  have h22 : ((2 : ℝ) ^ j' * (1 + Xb)) ^ j' ≤ 2 ^ (j * j) * (1 + Xb) ^ j' := by
-    rw [mul_pow, ← pow_mul]
-    exact mul_le_mul_of_nonneg_right (pow_le_pow_right₀ (by norm_num) (Nat.mul_le_mul hj' hj'))
-        (by positivity)
-  have hone : ∀ (f : R2 → ℝ) (G : R2 → ℝ), ContDiff ℝ ∞ G → HasCompactSupport G →
-      2 ^ k * Analysis.cn k f * (3 ^ j' * ((2 ^ j' * (1 + Xb)) ^ j' * Ψb) * Analysis.cn (k + j') G)
-        ≤ (2 ^ k * 3 ^ j * 2 ^ (j * j) * (Analysis.cn k f * Analysis.cn (k + j) G)) *
-          (Ψb * (1 + Xb) ^ j') := by
-    intro f G hG hGc
-    have hfin : Analysis.cnorm (k + j) G ≠ ⊤ :=
-      (Analysis.cnorm_lt_top (hG.of_le (by exact_mod_cast le_top)) hGc).ne
-    have hm : Analysis.cn (k + j') G ≤ Analysis.cn (k + j) G := Analysis.cn_mono (by omega) hfin
-    have hf0 := hcn0 k f
-    have hG0 := hcn0 (k + j') G
-    calc 2 ^ k * Analysis.cn k f * (3 ^ j' * ((2 ^ j' * (1 + Xb)) ^ j' * Ψb) *
-        Analysis.cn (k + j') G)
-        ≤ 2 ^ k * Analysis.cn k f * (3 ^ j *
-          (2 ^ (j * j) * (1 + Xb) ^ j' * Ψb) * Analysis.cn (k + j) G) := by
-          refine mul_le_mul_of_nonneg_left ?_ (by positivity)
-          exact mul_le_mul (mul_le_mul h3 (mul_le_mul_of_nonneg_right h22 hΨ0)
-              (by positivity) (by positivity)) hm hG0 (by positivity)
-      _ = (2 ^ k * 3 ^ j * 2 ^ (j * j) * (Analysis.cn k f * Analysis.cn (k + j) G)) *
-          (Ψb * (1 + Xb) ^ j') := by ring
+  simp only [hF, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, add_zero]
+  have hone := fun f G ↦ steer_timeRows_s_rd_1_aux_termBound k hj' hΨ0 hX0 f G
   have e1 := hone (fun y ↦ (1 : ℝ) * dB1 0 y) (Q 1) (hQs 1) (hQc 1)
   have e2 := hone (fun y ↦ (1 : ℝ) * B1 y) (dQ 0 1) (hdQs 0 1) (hdQc 0 1)
   have e3 := hone (fun y ↦ (1 : ℝ) * dN 0 y) (G2 1) (hG2s 1) (hG2c 1)

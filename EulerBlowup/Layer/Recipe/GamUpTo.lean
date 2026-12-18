@@ -78,8 +78,8 @@ private theorem gamUpTo_solves_step (Pr : Layer.Profiles) (Cg : ℝ) :
   have hX : Differentiable ℝ (R.X t) := Analysis.R10_propagator_aux1 (R.Xt t)
   have hXs : ContDiff ℝ ∞ (R.X t) := by
     have hXf : R.X t = fun x ↦ ∑ ij : Analysis.Idx p.M,
-        (R.Xt t ij / (((ij.1.1 : ℕ).factorial : ℝ) * ((ij.1.2 : ℕ).factorial : ℝ))) *
-          Analysis.monom ij.1.1 ij.1.2 x := by
+        (R.Xt t ij / (((ij.val.1 : ℕ).factorial : ℝ) * ((ij.val.2 : ℕ).factorial : ℝ))) *
+          Analysis.monom ij.val.1 ij.val.2 x := by
       funext x
       simp only [NodeRecipeKin.X, Analysis.Poly.eval, Analysis.monom]
       exact Finset.sum_congr rfl fun ij _ ↦ by ring

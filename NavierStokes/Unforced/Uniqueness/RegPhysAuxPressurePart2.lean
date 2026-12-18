@@ -183,7 +183,7 @@ theorem memLp_pressureSingle {k : ℕ} {f g : Space → Coef} (hf : MemLp f 1 (w
     (hg : MemLp g 1 (weightedVolume k)) :
     MemLp (fun ξ => pressureBilinSymbol f g ξ • EuclideanSpace.single (0 : Fin 3) (1 : ℂ)) 1
       (weightedVolume k) :=
-  memLp_iff.2 (lt_of_le_of_lt (eLpNorm_pressureSingle_le hf hg)
+  (memLp_iff_eLpNorm_of_ne_zero one_ne_zero).2 (lt_of_le_of_lt (eLpNorm_pressureSingle_le hf hg)
     (ENNReal.mul_lt_top (by simp) (ENNReal.mul_lt_top hf.eLpNorm_lt_top hg.eLpNorm_lt_top)))
 
 end PressureSingle.Internal

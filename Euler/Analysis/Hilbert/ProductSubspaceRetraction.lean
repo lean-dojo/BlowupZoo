@@ -87,7 +87,7 @@ omit [CompactSpace K] in
     packPaths (ι := ι) (K := K) (V := V) p t i = p i t := by
   classical
   simp only [packPaths, sum_apply, comp_apply, proj_apply, compLeftContinuous_apply,
-    ZeroHom.toFun_eq_coe, AddMonoidHom.toZeroHom_coe, ContinuousMap.coe_sum, Finset.sum_apply]
+    ZeroHom.toFun_eq_coe, AddMonoidHom.toZeroHom_coe, Finset.sum_apply]
   change (∑ j : ι, Pi.single j (p j t) i) = p i t
   simp [Pi.single_apply]
 

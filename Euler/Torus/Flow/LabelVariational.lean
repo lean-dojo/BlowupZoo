@@ -11,6 +11,7 @@ public import Euler.Torus.Affine.LinearFlowExistence
 public import Euler.Torus.Flow.TorusLabelFlow
 import Euler.Torus.Flow.TransportedPhase
 public import Mathlib.Analysis.ODE.Gronwall
+import Mathlib.Analysis.Calculus.TangentCone.Prod
 
 /-!
 # First variations of the label flow, in the label and in the velocity

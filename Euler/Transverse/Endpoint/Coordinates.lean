@@ -145,7 +145,7 @@ theorem coordinateSlope_h1_of_path (ξ : U) (v : ℝ → U) (hv : Continuous v)
       ∀ᵐ t ∂timeMeasure T,
         HasDerivAt v (coordinateAcceleration T hT Q Q₁ H c hc hQ hd K hK hH hsmall ξ t) t := by
   let g : C(Icc (0 : ℝ) T, U) := ⟨fun t ↦ generator T Q Q₁ c hc hQ t (v t),
-    (generator T Q Q₁ c hc hQ).continuous.clm_apply (hv.comp continuous_subtype_val)⟩
+    (generator T Q Q₁ c hc hQ).continuous.clm_apply (hv.comp continuous_subtypeVal)⟩
   have hdv (t : Icc (0 : ℝ) T) : HasDerivWithinAt v (g t) (Icc (0 : ℝ) T) t := hgen t
   have hcont : AbsolutelyContinuousOnInterval v 0 T := by
     have hl : LipschitzOnWith ‖g‖₊ v (Icc (0 : ℝ) T) := by

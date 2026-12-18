@@ -689,6 +689,8 @@ theorem certOK_sound (B : ℚ) (cs : List (ℚ × List ℚ × List ℚ)) (a Fa I
         exact_mod_cast hB
       · exact hq y ⟨hy.1, h⟩
 
+-- Certificate data, kept in one command.
+set_option linter.longDeclaration false in
 /-- A coarse certificate, checked by kernel evaluation. -/
 private theorem crude_bounds_aux :
     certOK (163 / 2000) [

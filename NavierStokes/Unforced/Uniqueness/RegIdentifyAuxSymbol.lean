@@ -169,7 +169,7 @@ theorem memLp_two_advectionSymbol {f : Space → Coef} (hm : AEStronglyMeasurabl
     MemLp (advectionSymbol f) 2 volume := by
   obtain ⟨C, hC⟩ := Breakdown.SmoothFlow.hsNormSq_advection_tame_bound 0
   obtain ⟨D, hD⟩ := freqL1Norm_le_hsNormSq
-  refine memLp_iff.2 ?_
+  refine (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).2 ?_
   have hw : freqL1Norm f < ⊤ := lt_of_le_of_lt (hD f) (ENNReal.mul_lt_top ENNReal.ofReal_lt_top
     (ENNReal.rpow_lt_top_of_nonneg (by norm_num) (hf 2).ne))
   have hg : gradFreqL1Norm f < ⊤ := by

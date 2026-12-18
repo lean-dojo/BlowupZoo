@@ -165,6 +165,440 @@ private theorem vartheta_floor {ϑ s εs κ χ Ka Kb K : ℝ}
     nlinarith [h3, h4]
   exact hprod.trans hmain
 
+/-- The model links give `kBlendPrev ≤ kOmegaLand`. -/
+private theorem kBlendPrev_le_kOmegaLand {W : StageWindows} {L : StageLetters} {P : DesignParams}
+    {εs : ℝ} (hml : ModelLinks W L P εs) (hL : L.Valid) : L.kBlendPrev ≤ L.kOmegaLand := by
+  obtain ⟨K, δ₀, hK, -, -, hdom, -⟩ := hml.landingW
+  have hD : 0 ≤ 1 + L.kRed + L.kChi1 + L.kW0 + L.kV0 := by
+    linarith only [hL.kRed_pos, hL.kChi1_pos, hL.kW0_pos, hL.kV0_pos]
+  have hKD : 0 ≤ K * (1 + L.kRed + L.kChi1 + L.kW0 + L.kV0) := mul_nonneg hK hD
+  linarith only [hdom, hKD]
+
+/-- At the end `t_a` of the growth the amplitude of the selected family member is the target
+`N_m^{-7/8}` of the hit. -/
+private theorem Pamp_tA_eq {W : StageWindows} {L : StageLetters} {P : DesignParams}
+    {ε εs N1 : ℝ} {k : ℕ → ℕ} {n : ℕ} {S R : SkeletonReadout}
+    (hSdef : S = Protocol.readout W P N1 k)
+    (hRdef : R = Protocol.familyReadout W P N1 k (n + 2) (S.lam (n + 2)))
+    (hAt : FamilyAtLam W P N1 k (n + 2)) (hH : hypH W L P ε εs N1 k S (n + 2))
+    (hsched : ScheduleFacts W P εs N1 k S.sigma)
+    (H : Protocol.StageSetup.RegularInputs (Protocol.protocolData W.CS P N1 k).pr
+      (Protocol.protocolData W.CS P N1 k).th
+      (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)))
+    (hnd' : Protocol.StageSetup.NoDefault (Protocol.protocolData W.CS P N1 k).pr
+      (Protocol.protocolData W.CS P N1 k).th
+      (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)))
+    (h1b' : Protocol.StageSetup.t1 (Protocol.protocolData W.CS P N1 k).pr
+        (Protocol.protocolData W.CS P N1 k).th
+        (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)) ≤
+      Protocol.StageSetup.tb (Protocol.protocolData W.CS P N1 k).pr
+        (Protocol.protocolData W.CS P N1 k).th
+        (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)))
+    (hlam' : S.lam (n + 2) ∈ Icc 0
+      (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).inp.lamMax)
+    (hidx : ∀ t ∈ Ico (S.tIn (n + 2)) (S.tB (n + 2)),
+      Protocol.Readout.stageIndex (Protocol.protocolData W.CS P N1 k) t = n + 2 - 1)
+    (hordA : S.tIn (n + 2) ≤ S.tA (n + 2) ∧ S.tA (n + 2) ≤ S.tOne (n + 2))
+    (h1lt : S.tOne (n + 2) < S.tB (n + 2)) :
+    R.Pamp (n + 2) (S.tA (n + 2)) = N P N1 (n + 2) ^ (-(7 : ℝ) / 8) := by
+  subst hRdef hSdef
+  set S : SkeletonReadout := Protocol.readout W P N1 k
+  have htAI : S.tA (n + 2) ∈ Icc (S.tIn (n + 2)) (S.tB (n + 2)) :=
+    ⟨hordA.1, hordA.2.trans h1lt.le⟩
+  rw [atLam_Pamp_eq hAt htAI (by omega) le_rfl]
+  have hHH := hH.1
+  have hclk : SchedClockLaw W P N1 S.sigma (n + 2 - 1) :=
+    ⟨hHH.sigma_zero, fun j hj hjm ↦
+      ⟨hHH.sigma_pos j (by omega), (hHH.clock_all j hj (by omega)).1,
+        (hHH.clock_all j hj (by omega)).2⟩⟩
+  obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, -, -, hS15⟩ := hsched (n + 2) hclk
+  have hNgt : 1 < N P N1 (n + 2) := sched_S15.one_lt_N hS15 (by omega) le_rfl
+  have hlow := Skeleton.StageAux.SelectedSteer.growthAmp_tin_lt_target W P N1 k (n := n + 1)
+    (by omega) hNgt
+  have hmax :
+      0 ≤ (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).inp.lamMax :=
+    hlam'.1.trans hlam'.2
+  have hidx' : ∀ t ∈ Icc (S.tIn (n + 2)) (S.tA (n + 2)),
+      Protocol.Readout.stageIndex (Protocol.protocolData W.CS P N1 k) t = n + 1 :=
+    fun t ht ↦ by
+      have := hidx t ⟨ht.1, lt_of_le_of_lt ht.2 (lt_of_le_of_lt hordA.2 h1lt)⟩
+      simpa using this
+  have hPa := (Skeleton.StageAux.SelectedSteer.Pamp_hits W P N1 k (n + 1) H hnd' h1b' hmax hlow
+    hidx').1
+  rw [show (Protocol.readout W P N1 k).Pamp (n + 2) (S.tA (n + 2)) = _ from hPa]
+  change (Protocol.Readout.inputs (Protocol.protocolData W.CS P N1 k) (n + 1)).target = _
+  rw [Skeleton.ReadoutDict.inputs_eq_scheduleOf]
+  change N P N1 (n + 1 + 1) ^ ((1 / 8 : ℝ) - 1) = _
+  norm_num
+
+/-- The relative tilt stays in `(0, (1 + kVarthetaHi εs) s_m]` on the stage window: below `s_m`
+during the growth, within `kBlendDrift εs s_m` of its value at `t_a` during the blend, and by the
+steer prescription after `t₁`. -/
+private theorem vartheta_on_window {W : StageWindows} {L : StageLetters} {P : DesignParams}
+    {εs N1 : ℝ} {k : ℕ → ℕ} {S R : SkeletonReadout} {m : ℕ} (hL : L.Valid)
+    (hDom : L.Dominates W P) (hεs : 0 < εs) (hspos : 0 < S.sTilt P N1 k m)
+    (hchi : (L.kGrowthDrift + L.kBlendDrift) * εs ≤ 1 / 2) (hordA1 : S.tIn m ≤ S.tA m)
+    (hdriftG : ∀ t ∈ Icc (S.tIn m) (S.tA m),
+      0 ≤ S.sTilt P N1 k m - R.vartheta m t ∧
+        S.sTilt P N1 k m - R.vartheta m t ≤ L.kGrowthDrift * εs * S.sTilt P N1 k m ∧
+        1 - L.kGrowthDrift * εs ≤ Real.exp (R.rho m t) ∧
+        Real.exp (R.rho m t) ≤ 1 + 2 * (L.kGrowthDrift * εs))
+    (hϑB : ∀ t ∈ Icc (S.tA m) (S.tOne m),
+      |R.vartheta m t - R.vartheta m (S.tA m)| ≤ L.kBlendDrift * εs * S.sTilt P N1 k m)
+    (hϑS : ∀ t ∈ Icc (S.tOne m) (S.tB m), 0 < R.vartheta m t ∧
+      R.vartheta m t ≤ (1 + L.kVarthetaHi * εs) * S.sTilt P N1 k m) :
+    ∀ t ∈ S.Wwin m, 0 < R.vartheta m t ∧
+      R.vartheta m t ≤ (1 + L.kVarthetaHi * εs) * S.sTilt P N1 k m := by
+  have hKdom : L.kBlendDrift ≤ L.kVarthetaHi := by
+    have h1 := hDom.kVarthetaHi_dom; have h2 := hDom.kChi1_dom
+    have h3 := hL.kChi_pos; have h4 := hL.kGrowthDrift_pos; have h5 := hL.kBlendDrift_pos
+    linarith
+  intro t ht
+  set s := S.sTilt P N1 k m
+  have hB0 : 0 < L.kBlendDrift * εs := mul_pos hL.kBlendDrift_pos hεs
+  have hsum : (L.kGrowthDrift * εs + L.kBlendDrift * εs) * s ≤ s / 2 := by
+    have h' : (L.kGrowthDrift * εs + L.kBlendDrift * εs) * s ≤ (1 / 2) * s :=
+      mul_le_mul_of_nonneg_right (by linarith only [hchi]) hspos.le
+    linarith only [h']
+  have hKs : L.kBlendDrift * εs * s ≤ L.kVarthetaHi * εs * s :=
+    mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hKdom hεs.le) hspos.le
+  have hBs : 0 ≤ L.kBlendDrift * εs * s := (mul_pos hB0 hspos).le
+  rcases le_or_gt t (S.tA m) with hta | hta
+  · obtain ⟨h0, h1'⟩ := hdriftG t ⟨ht.1, hta⟩
+    exact ⟨by linarith only [h0, h1', hsum, hBs, hspos],
+      by linarith only [h0, hKs, hBs]⟩
+  rcases le_or_gt t (S.tOne m) with ht1 | ht1
+  · have hdv' := hϑB t ⟨hta.le, ht1⟩
+    obtain ⟨h0, h1', -, -⟩ := hdriftG (S.tA m) ⟨hordA1, le_rfl⟩
+    have hab := abs_le.1 hdv'
+    exact ⟨by linarith only [hab.1, h1', hsum, hspos],
+      by linarith only [hab.2, h0, hKs]⟩
+  · exact hϑS t ⟨ht1.le, ht.2⟩
+
+/-- The vorticity of the layer below stays under `(1 + v̄ + kOmegaLand εs) σ_{m-1}` on the stage
+window: it vanishes during the growth, stays within `kBlendPrev εs σ_{m-1}` during the blend and
+obeys the steer bound after `t₁`. -/
+private theorem omega_prev_le_on_window {W : StageWindows} {L : StageLetters} {εs : ℝ}
+    {S R : SkeletonReadout} {m : ℕ} (hW : W.Valid) (hL : L.Valid) (hεs : 0 < εs)
+    (hσ : 0 < S.sigma (m - 1)) (hKOL : L.kBlendPrev ≤ L.kOmegaLand)
+    (hΩ0 : ∀ t ∈ Icc (S.tIn m) (S.tA m), R.Omega (m - 1) t = 0)
+    (hΩB : ∀ t ∈ Icc (S.tA m) (S.tOne m),
+      |R.Omega (m - 1) t| ≤ L.kBlendPrev * εs * S.sigma (m - 1))
+    (hWsteer : ∀ t ∈ Icc (S.tOne m) (S.tB m),
+      R.Omega (m - 1) t ≤ (1 + W.vbar + (L.kOmegaLand - L.kBlendPrev) * εs) * S.sigma (m - 1)) :
+    ∀ t ∈ S.Wwin m, R.Omega (m - 1) t ≤ (1 + W.vbar + L.kOmegaLand * εs) * S.sigma (m - 1) := by
+  intro t ht
+  have hKb : 0 ≤ L.kBlendPrev * εs * S.sigma (m - 1) :=
+    mul_nonneg (mul_pos hL.kBlendPrev_pos hεs).le hσ.le
+  have hv : 0 ≤ 1 + W.vbar := by linarith [hW.vbar_gt]
+  have hKσ : L.kBlendPrev * εs * S.sigma (m - 1) ≤ L.kOmegaLand * εs * S.sigma (m - 1) :=
+    mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hKOL hεs.le) hσ.le
+  have hvσ : 0 ≤ (1 + W.vbar) * S.sigma (m - 1) := mul_nonneg hv hσ.le
+  rcases le_or_gt t (S.tA m) with hta | hta
+  · rw [hΩ0 t ⟨ht.1, hta⟩]; linarith only [hvσ, hKσ, hKb]
+  rcases le_or_gt t (S.tOne m) with ht1 | ht1
+  · have := (abs_le.1 (hΩB t ⟨hta.le, ht1⟩)).2
+    linarith only [this, hvσ, hKσ]
+  · have := hWsteer t ⟨ht1.le, ht.2⟩
+    linarith only [this, hKb]
+
+/-- The landing floor `(2/3 - kVarthetaLand εs) s ≤ ϑ_m(t_b)` of the relative tilt, from
+`sin ϑ = κ/χ`, the floor `(1 - kKappa εs) sin s ≤ κ`, the dip ratio `χ/χ₁ ≤ 3/2 + K δ` of the steer
+model and the blend window of `χ₁`. -/
+private theorem vartheta_land_floor {W : StageWindows} {L : StageLetters} {P : DesignParams}
+    {ε εs N1 lam tb s : ℝ} {k : ℕ → ℕ} {R : SkeletonReadout} {m : ℕ}
+    (hml : ModelLinks W L P εs) (hW : W.Valid) (hL : L.Valid) (hεs : 0 < εs)
+    (hsmall : SmallEnough W L P ε εs) (hΓR : 0 < R.Gam P N1 k m)
+    (hΛS : 0 < SkeletonReadout.Lam P N1 k m)
+    (htBeq : tb = R.tOne m + (1 + (SkeletonReadout.Lam P N1 k m)⁻¹) / R.Gam P N1 k m)
+    (h1b : R.tOne m ≤ tb)
+    (hMH : (steerSystemOf P N1 k R m lam tb).ModelHyp ⟨P.eta, P.eta2⟩ P.cLam
+      ((1 + L.kRed + L.kChi1 + L.kW0 + L.kV0) * εs))
+    (hϑpos : 0 < R.vartheta m tb) (hspos : 0 < s) (hsε : s ≤ εs)
+    (hχlo : 1 - L.kZetaLen * εs ≤ ‖R.zeta m tb‖)
+    (hχ1 : 1 - L.kChi1 * εs ≤ ‖R.zeta m (R.tOne m)‖ ∧ ‖R.zeta m (R.tOne m)‖ ≤ 1 + L.kChi1 * εs)
+    (h13d : (1 - L.kKappa * εs) * Real.sin s ≤ kappa R m tb) :
+    (2 / 3 - L.kVarthetaLand * εs) * s ≤ R.vartheta m tb := by
+  obtain ⟨K12, δ12, hK12, -, hitem12, -, hdomVL, -, -, -, hδ12⟩ := hml.C12
+  have hχ0 : 0 < ‖R.zeta m tb‖ := by
+    have h1z := hsmall.zetaLen_window.1; have h2z := hW.zetaLo_pos
+    linarith only [h1z, h2z, hχlo]
+  have hsin : Real.sin (R.vartheta m tb) = kappa R m tb / ‖R.zeta m tb‖ := by
+    change Real.sin (R.vartheta m tb) =
+      Real.exp (Real.log ‖R.zeta m tb‖) * Real.sin (R.vartheta m tb) / ‖R.zeta m tb‖
+    rw [Real.exp_log hχ0, mul_div_cancel_left₀ _ hχ0.ne']
+  set D := 1 + L.kRed + L.kChi1 + L.kW0 + L.kV0 with hDdef
+  have hD0 : 0 ≤ D := by
+    rw [hDdef]; linarith only [hL.kRed_pos, hL.kChi1_pos, hL.kW0_pos, hL.kV0_pos]
+  have hδ : 0 < D * εs := mul_pos (by rw [hDdef]; linarith only [hL.kRed_pos, hL.kChi1_pos,
+    hL.kW0_pos, hL.kV0_pos]) hεs
+  have hone : 1 ≤ R.Gam P N1 k m * (tb - R.tOne m) := by
+    have e : R.Gam P N1 k m * (tb - R.tOne m) = 1 + (SkeletonReadout.Lam P N1 k m)⁻¹ := by
+      have hG : R.Gam P N1 k m ≠ 0 := hΓR.ne'
+      rw [htBeq]; field_simp; ring
+    rw [e]; linarith only [inv_pos.2 hΛS]
+  have hratio := (SteerClosedFacts.chi_dip_window (S := R) hΓR hitem12 hδ hδ12 hMH
+    (t := tb) ⟨h1b, le_rfl⟩ hone).2
+  have hχ1' : ‖R.zeta m (R.tOne m)‖ ≤ 1 + L.kChi1 * εs := hχ1.2
+  have hχ1lo : 1 - L.kChi1 * εs ≤ ‖R.zeta m (R.tOne m)‖ := hχ1.1
+  have hχ10 : 0 < ‖R.zeta m (R.tOne m)‖ := by
+    have := hsmall.halfChi1; linarith only [this, hχ1lo]
+  have hχhi : ‖R.zeta m tb‖ ≤
+      3 / 2 + ((3 / 2) * L.kChi1 + K12 * D + K12 * D * (L.kChi1 * εs)) * εs := by
+    rw [div_le_iff₀ hχ10] at hratio
+    have hKδ : 0 ≤ K12 * (D * εs) := mul_nonneg hK12 hδ.le
+    have h2 : (3 / 2 + K12 * (D * εs)) * ‖R.zeta m (R.tOne m)‖ ≤
+        (3 / 2 + K12 * (D * εs)) * (1 + L.kChi1 * εs) :=
+      mul_le_mul_of_nonneg_left hχ1' (by linarith only [hKδ])
+    have e : (3 / 2 + K12 * (D * εs)) * (1 + L.kChi1 * εs) =
+        3 / 2 + ((3 / 2) * L.kChi1 + K12 * D + K12 * D * (L.kChi1 * εs)) * εs := by ring
+    linarith only [hratio, h2, e.le]
+  have hc1 := hsmall.halfChi1
+  have hK : 2 / 3 * L.kKappa + 4 / 9 * ((3 / 2) * L.kChi1 + K12 * D + K12 * D * (L.kChi1 * εs)) +
+      1 / 12 ≤ L.kVarthetaLand := by
+    have hKD : 0 ≤ K12 * D := mul_nonneg hK12 hD0
+    have h5 : K12 * D * (L.kChi1 * εs) ≤ K12 * D * (1 / 2) := mul_le_mul_of_nonneg_left hc1 hKD
+    linarith only [hdomVL, hKD, h5, hL.kKappa_pos, hL.kChi1_pos]
+  have haε : L.kKappa * εs ≤ 2 / 3 := by
+    have h1 := hsmall.vthLand_small
+    have hKD : 0 ≤ K12 * D := mul_nonneg hK12 hD0
+    have h2 : (L.kKappa + L.kChi1 + 1 + K12 * D) * εs ≤ L.kVarthetaLand * εs :=
+      mul_le_mul_of_nonneg_right hdomVL hεs.le
+    have h3 : 0 ≤ (L.kChi1 + 1 + K12 * D) * εs :=
+      mul_nonneg (by linarith only [hL.kChi1_pos, hKD]) hεs.le
+    linarith only [h1, h2, h3]
+  have hKb : 0 ≤ (3 / 2) * L.kChi1 + K12 * D + K12 * D * (L.kChi1 * εs) := by
+    have hKD : 0 ≤ K12 * D := mul_nonneg hK12 hD0
+    have h6 : 0 ≤ K12 * D * (L.kChi1 * εs) := mul_nonneg hKD (mul_pos hL.kChi1_pos hεs).le
+    linarith only [hKD, h6, hL.kChi1_pos]
+  exact vartheta_floor hϑpos hspos hsε hsmall.epss_le_half
+    hL.kKappa_pos.le hKb haε hχ0 hχhi h13d hsin hK
+
+/-- The narrow steer band `bootBS_rec` up to `t'` from the steer bounds on `χ` and on the vorticity
+of the layer below. -/
+private theorem bootBS_rec_of_steer {L : StageLetters} {εs t' : ℝ} {R : SkeletonReadout} {m : ℕ}
+    (hL : L.Valid) (hεs : 0 < εs) (hσ : 0 < R.sigma (m - 1))
+    (hχ : ∀ t ∈ Icc (R.tOne m) t',
+      (1 - L.kChi * εs) * ‖R.zeta m (R.tOne m)‖ ≤ ‖R.zeta m t‖ ∧
+        ‖R.zeta m t‖ ≤ (3 / 2 + L.kChi * εs) * ‖R.zeta m (R.tOne m)‖)
+    (hΩ : ∀ t ∈ Icc (R.tOne m) t', -(L.kOmegaPrev * εs) * R.sigma (m - 1) ≤ R.Omega (m - 1) t) :
+    bootBS_rec L εs R m t' := by
+  intro t ht
+  obtain ⟨hrlo, hrhi⟩ := hχ t ht
+  have hΩlo := hΩ t ht
+  have hχ10 : 0 ≤ ‖R.zeta m (R.tOne m)‖ := norm_nonneg _
+  have hKχ : 0 ≤ L.kChi * εs * ‖R.zeta m (R.tOne m)‖ :=
+    mul_nonneg (mul_pos hL.kChi_pos hεs).le hχ10
+  refine ⟨?_, ?_, ?_⟩
+  · change (1 - 2 * L.kChi * εs) * ‖R.zeta m (R.tOne m)‖ ≤ ‖R.zeta m t‖
+    linarith only [hrlo, hKχ]
+  · change ‖R.zeta m t‖ ≤ (3 / 2 + 2 * L.kChi * εs) * ‖R.zeta m (R.tOne m)‖
+    linarith only [hrhi, hKχ]
+  · change -(2 * L.kOmegaPrev * εs) ≤ R.Omega (m - 1) t / R.sigma (m - 1)
+    rw [le_div_iff₀ hσ]
+    have hK : 0 ≤ L.kOmegaPrev * εs * R.sigma (m - 1) :=
+      mul_nonneg (mul_pos hL.kOmegaPrev_pos hεs).le hσ.le
+    linarith only [hΩlo, hK]
+
+/-- On the stage window, a polar angle `|φ_m| ≤ 2 s_m` of the selected family member gives
+`0 < |ζ_m|` and `|ζ_m| cos (2 s_m) ≤ ζ_m,₁`, read off the family solution of the stage ODE. -/
+private theorem zeta_cos_floor {W : StageWindows} {P : DesignParams} {N1 : ℝ} {k : ℕ → ℕ}
+    {n : ℕ} {S R : SkeletonReadout} (hSdef : S = Protocol.readout W P N1 k)
+    (hRdef : R = Protocol.familyReadout W P N1 k (n + 2) (S.lam (n + 2)))
+    (H : Protocol.StageSetup.RegularInputs (Protocol.protocolData W.CS P N1 k).pr
+      (Protocol.protocolData W.CS P N1 k).th
+      (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)))
+    (hnd' : Protocol.StageSetup.NoDefault (Protocol.protocolData W.CS P N1 k).pr
+      (Protocol.protocolData W.CS P N1 k).th
+      (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)))
+    (hlam' : S.lam (n + 2) ∈ Icc 0
+      (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).inp.lamMax)
+    (hshalf : S.sTilt P N1 k (n + 2) ≤ 1 / 2) :
+    ∀ t ∈ S.Wwin (n + 2), |R.phi (n + 2) t| ≤ 2 * S.sTilt P N1 k (n + 2) →
+      0 < ‖R.zeta (n + 2) t‖ ∧
+        ‖R.zeta (n + 2) t‖ * Real.cos (2 * S.sTilt P N1 k (n + 2)) ≤ (R.zeta (n + 2) t) 1 := by
+  subst hRdef hSdef
+  set S : SkeletonReadout := Protocol.readout W P N1 k
+  set R : SkeletonReadout := Protocol.familyReadout W P N1 k (n + 2) (S.lam (n + 2))
+  intro t ht habsφ
+  set s := S.sTilt P N1 k (n + 2)
+  have hw : Protocol.Readout.tIn (Protocol.protocolData W.CS P N1 k) (n + 1) ≤ t ∧
+      t ≤ Protocol.Readout.tB (Protocol.protocolData W.CS P N1 k) (n + 1) := by
+    rw [← Bridge.readout_tIn_succ W P N1 k (n + 1), ← Bridge.readout_tB_succ W P N1 k (n + 1)]
+    exact ⟨ht.1, ht.2⟩
+  have hz := Bridge.familyReadout_zeta_eq W P N1 k (S.lam (n + 2)) hw (Fin.last (n + 1))
+  have hφR := Bridge.familyReadout_phi_eq W P N1 k (S.lam (n + 2)) hw (Fin.last (n + 1))
+  simp only [Fin.val_last] at hz hφR
+  have hmem := (RunGlue.solvesOn_family H hnd' hlam').mem t (by
+    obtain ⟨e0, -, -, e3, -⟩ := Bridge.stage_times_eq (Protocol.protocolData W.CS P N1 k) (n + 1)
+    rw [← e0, ← e3]; exact hw)
+  have hz2pos : 0 < (Readings.zeta
+      (Protocol.Readout.stageOut (Protocol.protocolData W.CS P N1 k) (n + 1)).P
+      ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).family
+        (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th
+        (S.lam (n + 2)) t) (Fin.last (n + 1))) 1 :=
+    lt_of_le_of_lt H.thresholds.z2 ((hmem (Fin.last (n + 1))).2.2 (by simp))
+  have hδπ : 2 * s ≤ Real.pi := by linarith only [hshalf, Real.pi_gt_three]
+  have hφ' : |Real.arcsin ((Readings.ehat
+      (Protocol.Readout.stageOut (Protocol.protocolData W.CS P N1 k) (n + 1)).P
+      ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).family
+        (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th
+        (S.lam (n + 2)) t) (Fin.last (n + 1))) 0)| ≤ 2 * s := by
+    rw [← hφR]; exact habsφ
+  have hineq := Angles.norm_mul_cos_le_zeta_two _ _ (Fin.last (n + 1)) hz2pos hφ' hδπ
+  rw [← hz] at hineq hz2pos
+  have hnorm0 : 0 < ‖R.zeta (n + 2) t‖ := by
+    have : R.zeta (n + 2) t ≠ 0 := fun h0 ↦ by rw [h0] at hz2pos; simp at hz2pos
+    exact norm_pos_iff.2 this
+  exact ⟨hnorm0, hineq⟩
+
+/-- The floor `1 - kZeta2 εs ≤ ζ_m,₁` on the stage window. On the steer it is given; before `t₁`
+it comes from `|ζ_m| cos (2 s_m) ≤ ζ_m,₁` with `|φ_m| ≤ 2 s_m` and the drift of `log |ζ_m|` along
+the growth and the blend. -/
+private theorem zeta2_floor {W : StageWindows} {L : StageLetters} {P : DesignParams}
+    {ε εs N1 : ℝ} {k : ℕ → ℕ} {S R : SkeletonReadout} {m : ℕ} (hm : 2 ≤ m)
+    (hW : W.Valid) (hL : L.Valid) (hDom : L.Dominates W P) (hP : P.Admissible)
+    (hεs : 0 < εs) (hεr : ε ≤ min (min (1 / 4) P.sStar) W.Ctl)
+    (hsmall : SmallEnough W L P ε εs) (hKOL : L.kBlendPrev ≤ L.kOmegaLand)
+    (hspos : 0 < S.sTilt P N1 k m) (hshalf : S.sTilt P N1 k m ≤ 1 / 2)
+    (hsε : S.sTilt P N1 k m ≤ εs) (hordA1 : S.tIn m ≤ S.tA m)
+    (hsteer : ∀ t ∈ Icc (S.tOne m) (S.tB m), 1 - L.kZeta2 * εs ≤ (R.zeta m t) 1)
+    (hcos : ∀ t ∈ S.Wwin m, |R.phi m t| ≤ 2 * S.sTilt P N1 k m →
+      0 < ‖R.zeta m t‖ ∧ ‖R.zeta m t‖ * Real.cos (2 * S.sTilt P N1 k m) ≤ (R.zeta m t) 1)
+    (hd3 : ∀ t ∈ S.Wwin m, 0 < R.vartheta m t ∧
+      R.vartheta m t ≤ (1 + L.kVarthetaHi * εs) * S.sTilt P N1 k m)
+    (hφ0 : ∀ t ∈ Icc (S.tIn m) (S.tA m), R.phi (m - 1) t = 0)
+    (hφB : ∀ t ∈ Icc (S.tA m) (S.tOne m),
+      |R.phi (m - 1) t| ≤ L.kBlendPrev * εs * S.sTilt P N1 k m)
+    (hρG : ∀ t ∈ Icc (S.tIn m) (S.tA m), 1 - L.kGrowthDrift * εs ≤ Real.exp (R.rho m t))
+    (hρB : ∀ t ∈ Icc (S.tA m) (S.tOne m),
+      |R.rho m t - R.rho m (S.tA m)| ≤ L.kBlendDrift * εs) :
+    ∀ t ∈ S.Wwin m, 1 - L.kZeta2 * εs ≤ (R.zeta m t) 1 := by
+  intro t ht
+  rcases le_or_gt (S.tOne m) t with hts | hte
+  · exact hsteer t ⟨hts, ht.2⟩
+  set s := S.sTilt P N1 k m
+  obtain ⟨hϑ0, hϑ1⟩ := hd3 t ht
+  have hvφ := ReadoutAlong.readout_vartheta_eq_phi_sub R hm t
+  have hKε1 : L.kVarthetaHi * εs ≤ 1 / 4 := by
+    have h1 := hsmall.vartheta_eps
+    have h5 : L.kVarthetaHi * εs ≤
+        max L.kVarthetaFloor (max L.kVarthetaLand L.kVarthetaHi) * εs :=
+      mul_le_mul_of_nonneg_right ((le_max_right _ _).trans (le_max_right _ _)) hεs.le
+    linarith only [h1, h5, (le_min_iff.1 (le_min_iff.1 hεr).1).1]
+  have hKε2 : L.kBlendPrev * εs ≤ 1 / 3 := by
+    have h1 := hsmall.omega_window.1
+    have h2 := hW.cW_pos
+    have h3 : L.kOmegaLand * εs ≤ max L.kWitness (L.kOmegaLand + L.kOmegaIncr) * εs :=
+      mul_le_mul_of_nonneg_right ((le_add_of_nonneg_right hL.kOmegaIncr_pos.le).trans
+        (le_max_right _ _)) hεs.le
+    have h4 : L.kBlendPrev * εs ≤ L.kOmegaLand * εs := mul_le_mul_of_nonneg_right hKOL hεs.le
+    linarith only [h1, h2, h3, h4]
+  have hφprev : |R.phi (m - 1) t| ≤ L.kBlendPrev * εs * s := by
+    rcases le_or_gt t (S.tA m) with hta | hta
+    · rw [hφ0 t ⟨ht.1, hta⟩, abs_zero]
+      exact mul_nonneg (mul_pos hL.kBlendPrev_pos hεs).le hspos.le
+    · exact hφB t ⟨hta.le, hte.le⟩
+  have habsφ : |R.phi m t| ≤ 2 * s := by
+    have e : R.phi m t = R.vartheta m t + R.phi (m - 1) t := by linarith
+    rw [e]
+    have h1 := abs_le.1 hφprev
+    have hKs1 : L.kVarthetaHi * εs * s ≤ 1 / 4 * s := mul_le_mul_of_nonneg_right hKε1 hspos.le
+    have hKs2 : L.kBlendPrev * εs * s ≤ 1 / 3 * s := mul_le_mul_of_nonneg_right hKε2 hspos.le
+    rw [abs_le]
+    constructor <;> nlinarith only [hϑ0, hϑ1, h1.1, h1.2, hKs1, hKs2, hspos]
+  obtain ⟨hnorm0, hineq⟩ := hcos t ht habsφ
+  have hGD0 : 0 ≤ L.kGrowthDrift * εs := (mul_pos hL.kGrowthDrift_pos hεs).le
+  have hBD0 : 0 ≤ L.kBlendDrift * εs := (mul_pos hL.kBlendDrift_pos hεs).le
+  have hlen : 1 - (L.kGrowthDrift + L.kBlendDrift) * εs ≤ ‖R.zeta m t‖ := by
+    have e : ‖R.zeta m t‖ = Real.exp (R.rho m t) := by
+      change ‖R.zeta m t‖ = Real.exp (Real.log ‖R.zeta m t‖)
+      rw [Real.exp_log hnorm0]
+    rw [e]
+    rcases le_or_gt t (S.tA m) with hta | hta
+    · have hr := hρG t ⟨ht.1, hta⟩
+      linarith only [hr, hBD0]
+    · have hdr' := hρB t ⟨hta.le, hte.le⟩
+      have hrA := hρG (S.tA m) ⟨hordA1, le_rfl⟩
+      have esplit : Real.exp (R.rho m t) =
+          Real.exp (R.rho m (S.tA m)) * Real.exp (R.rho m t - R.rho m (S.tA m)) := by
+        rw [← Real.exp_add]; ring_nf
+      have h2 : 1 - L.kBlendDrift * εs ≤ Real.exp (R.rho m t - R.rho m (S.tA m)) := by
+        have := Real.add_one_le_exp (R.rho m t - R.rho m (S.tA m))
+        linarith only [this, (abs_le.1 hdr').1]
+      have hBD1 : L.kBlendDrift * εs ≤ 1 := by
+        have h5 := mul_le_mul_of_nonneg_right hDom.kChi1_dom hεs.le
+        linarith only [hGD0, h5, hsmall.halfChi1]
+      have h3 := mul_le_mul hrA h2 (by linarith only [hBD1]) (Real.exp_pos _).le
+      rw [esplit]
+      nlinarith only [h3, hGD0, hBD0]
+  have hcos2 : 1 - (2 * s) ^ 2 / 2 ≤ Real.cos (2 * s) := Real.one_sub_sq_div_two_le_cos
+  have hK0 : (L.kGrowthDrift + L.kBlendDrift) * εs ≤ 1 / 4 := by
+    have h1 := hDom.kChi1_dom; have h2 := hsmall.halfChi1
+    have h3 := mul_le_mul_of_nonneg_right h1 hεs.le
+    linarith only [h2, h3]
+  have hss : (2 * s) ^ 2 / 2 ≤ εs := by
+    have h1 : s * s ≤ εs * (1 / 2) := mul_le_mul hsε hshalf hspos.le (hspos.le.trans hsε)
+    nlinarith only [h1]
+  have hdomZ : L.kGrowthDrift + L.kBlendDrift + 1 ≤ L.kZeta2 := by
+    have h1 := hDom.kChi1_dom; have h2 := hDom.kZeta2_dom
+    have h3 := hL.kChi_pos
+    have hH2 : 0 ≤ P.H2 := (abs_nonneg _).trans (hP.eta2_bound 0)
+    have hx : 0 ≤ P.cLam * P.H2 := mul_nonneg hP.cLam_pos.le hH2
+    have h4 : 1 ≤ (1 + P.cLam * P.H2) ^ 2 := by nlinarith only [hx]
+    have h5 := hL.kGrowthDrift_pos; have h6 := hL.kBlendDrift_pos
+    linarith only [h1, h2, h3, h4, h5, h6]
+  have hb0 : 0 ≤ 1 - (2 * s) ^ 2 / 2 := by linarith only [hss, hsmall.epss_le_half]
+  have hprod : (1 - (L.kGrowthDrift + L.kBlendDrift) * εs) * (1 - (2 * s) ^ 2 / 2) ≤
+      ‖R.zeta m t‖ * Real.cos (2 * s) := mul_le_mul hlen hcos2 hb0 (norm_nonneg _)
+  have hlin : 1 - L.kZeta2 * εs ≤
+      (1 - (L.kGrowthDrift + L.kBlendDrift) * εs) * (1 - (2 * s) ^ 2 / 2) := by
+    have h7 := mul_le_mul_of_nonneg_right hdomZ hεs.le
+    have h8 : 0 ≤ (L.kGrowthDrift + L.kBlendDrift) * εs * ((2 * s) ^ 2 / 2) :=
+      mul_nonneg (by linarith) (by positivity)
+    nlinarith only [h7, h8, hss]
+  exact hlin.trans (hprod.trans hineq)
+
+/-- The landing values of the family member at `λ_m` are those of the protocol readout, since the
+two agree on stage `m`. -/
+private theorem landingValues_of_atLam {W : StageWindows} {L : StageLetters} {P : DesignParams}
+    {εs N1 : ℝ} {k : ℕ → ℕ} {n : ℕ} {S R : SkeletonReadout}
+    (hSdef : S = Protocol.readout W P N1 k)
+    (hRdef : R = Protocol.familyReadout W P N1 k (n + 2) (S.lam (n + 2)))
+    (hAt : FamilyAtLam W P N1 k (n + 2)) (hIA : S.tIn (n + 2) ≤ S.tA (n + 2))
+    (hAB : S.tA (n + 2) ≤ S.tB (n + 2)) (hLR : LandingValues W L P εs N1 k R (n + 2)) :
+    LandingValues W L P εs N1 k S (n + 2) := by
+  subst hRdef hSdef
+  have htBI : (Protocol.readout W P N1 k).tB (n + 2) ∈
+      Icc ((Protocol.readout W P N1 k).tIn (n + 2)) ((Protocol.readout W P N1 k).tB (n + 2)) :=
+    ⟨hIA.trans hAB, le_rfl⟩
+  have htAI : (Protocol.readout W P N1 k).tA (n + 2) ∈
+      Icc ((Protocol.readout W P N1 k).tIn (n + 2)) ((Protocol.readout W P N1 k).tB (n + 2)) :=
+    ⟨hIA, hAB⟩
+  have hm1 : 1 ≤ n + 2 - 1 := by omega
+  have hm1' : n + 2 - 1 ≤ n + 2 := by omega
+  obtain ⟨⟨a1, a2, a3⟩, ⟨b1, b2, b3⟩, ⟨c1, c2⟩, ⟨d1, d2, d3⟩, ⟨e1, e2, e3, e4, e5, e6⟩⟩ := hLR
+  have hm2 : 1 ≤ n + 2 := by omega
+  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_, ?_, fun t ht ↦ ?_⟩, ⟨?_, ?_⟩, ⟨?_, ?_, fun t ht ↦ ?_⟩,
+    ⟨?_, ?_, ?_, ?_, ?_, ?_⟩⟩
+  · rw [← atLam_Omega_eq hAt htBI hm2 le_rfl]; exact a1
+  · rw [← atLam_zeta_eq hAt htBI hm2 le_rfl]; exact a2
+  · rw [← atLam_phi_eq hAt htBI hm2 le_rfl]; exact a3
+  · rw [← atLam_Omega_eq hAt htBI hm1 hm1']; exact b1
+  · rw [← atLam_Omega_eq hAt htBI hm1 hm1']; exact b2
+  · rw [← atLam_Omega_eq hAt ht hm1 hm1']; exact b3 t ht
+  · rw [← atLam_rho_eq hAt htBI hm2 le_rfl]; exact c1
+  · rw [← atLam_rho_eq hAt htBI hm2 le_rfl]; exact c2
+  · rw [← atLam_vartheta_eq hAt htBI le_rfl]; exact d1
+  · rw [← atLam_phi_eq hAt htBI hm1 hm1']; exact d2
+  · rw [← atLam_vartheta_eq hAt ht le_rfl, ← atLam_zeta_eq hAt ht hm2 le_rfl]; exact d3 t ht
+  · rw [← atLam_Pamp_eq hAt htAI hm2 le_rfl]; exact e1
+  · rw [← atLam_Pamp_eq hAt htBI hm2 le_rfl]; exact e2
+  · rw [← atLam_Pamp_eq hAt htBI hm2 le_rfl, ← atLam_Pamp_eq hAt htAI hm2 le_rfl]; exact e3
+  · rw [← atLam_Pamp_eq hAt htBI hm2 le_rfl, ← atLam_Pamp_eq hAt htAI hm2 le_rfl]; exact e4
+  · rw [← atLam_Pamp_eq hAt htBI hm2 le_rfl]; exact e5
+  · rw [← atLam_Pamp_eq hAt htBI hm2 le_rfl]; exact e6
+
 end LandingValuesClosed
 
 open StageAnalysis.LandingValuesClosed in
@@ -290,371 +724,70 @@ theorem LandingValuesClosed.proof : LandingValuesClosed := by
   have hgain := gain_combine hPapos hP1pos hPpos hland.2.2 hbgain
   have hK : L.kGain - L.kBlendGain + L.kBlendGain = L.kGain := by ring
   rw [hK] at hgain
-  have htAI : S.tA (n + 2) ∈ Icc (S.tIn (n + 2)) (S.tB (n + 2)) := ⟨hordA.1, hordA.2.trans h1b⟩
-  have hPA : R.Pamp (n + 2) (S.tA (n + 2)) = N P N1 (n + 2) ^ (-(7 : ℝ) / 8) := by
-    rw [atLam_Pamp_eq hAt htAI (by omega) le_rfl]
-    have hHH := hH.1
-    have hclk : SchedClockLaw W P N1 S.sigma (n + 2 - 1) :=
-      ⟨hHH.sigma_zero, fun j hj hjm ↦
-        ⟨hHH.sigma_pos j (by omega), (hHH.clock_all j hj (by omega)).1,
-          (hHH.clock_all j hj (by omega)).2⟩⟩
-    obtain ⟨-, -, -, -, -, -, -, -, -, -, -, -, -, -, hS15⟩ := hsched (n + 2) hclk
-    have hNgt : 1 < N P N1 (n + 2) := sched_S15.one_lt_N hS15 (by omega) le_rfl
-    have hlow := Skeleton.StageAux.SelectedSteer.growthAmp_tin_lt_target W P N1 k (n := n + 1)
-      (by omega) hNgt
-    have hmax :
-        0 ≤ (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).inp.lamMax :=
-      hlam'.1.trans hlam'.2
-    have hidx' : ∀ t ∈ Icc (S.tIn (n + 2)) (S.tA (n + 2)),
-        Protocol.Readout.stageIndex (Protocol.protocolData W.CS P N1 k) t = n + 1 :=
-      fun t ht ↦ by
-        have := hidx t ⟨ht.1, lt_of_le_of_lt ht.2 (lt_of_le_of_lt hordA.2 (by linarith))⟩
-        simpa using this
-    have hPa := (Skeleton.StageAux.SelectedSteer.Pamp_hits W P N1 k (n + 1) H hnd' h1b' hmax hlow
-      hidx').1
-    rw [show (Protocol.readout W P N1 k).Pamp (n + 2) (S.tA (n + 2)) = _ from hPa]
-    change (Protocol.Readout.inputs (Protocol.protocolData W.CS P N1 k) (n + 1)).target = _
-    rw [Skeleton.ReadoutDict.inputs_eq_scheduleOf]
-    change N P N1 (n + 1 + 1) ^ ((1 / 8 : ℝ) - 1) = _
-    norm_num
+  have hPA : R.Pamp (n + 2) (S.tA (n + 2)) = N P N1 (n + 2) ^ (-(7 : ℝ) / 8) :=
+    Pamp_tA_eq (S := S) (R := R) rfl rfl hAt hH hsched H hnd' h1b' hlam' hidx hordA (by linarith)
   have hPwin := P_window hPapos hPpos hPA hgain
-  have hKb : 0 ≤ L.kBlendPrev * εs * S.sigma (n + 2 - 1) :=
-    mul_nonneg (mul_pos hL.kBlendPrev_pos hεs).le hσ.le
   have hGctrl : ∀ t ∈ Icc (S.tIn (n + 2)) (S.tA (n + 2)),
       R.psidot t = R.feedback P N1 k (n + 2 - 1) t := by
     rw [e21]; exact hGctrl'
+  have hJA : BootBJ W R (n + 2) (S.tA (n + 2)) :=
+    ⟨hordA.1, hordA.2.trans h1b, by
+      change S.tA (n + 2) - S.tIn (n + 2) ≤ W.CS / S.sigma (n + 2 - 2)
+      linarith [hlen, h1b, hordA.2]⟩
+  have hbootA : BootB W P ε N1 k R (n + 2) (S.tA (n + 2)) :=
+    ⟨fun t ht ↦ hbootR.1 t ⟨ht.1, ht.2.trans (hordA.2.trans h1b)⟩,
+      fun t ht ↦ hbootR.2 t ⟨ht.1, ht.2.trans (hordA.2.trans h1b)⟩⟩
+  have hGA := ((hGex (S.tA (n + 2))) hm hJA hHR hbootA hGctrl).2
   have hdriftG : ∀ t ∈ Icc (S.tIn (n + 2)) (S.tA (n + 2)),
       0 ≤ S.sTilt P N1 k (n + 2) - R.vartheta (n + 2) t ∧
         S.sTilt P N1 k (n + 2) - R.vartheta (n + 2) t ≤
           L.kGrowthDrift * εs * S.sTilt P N1 k (n + 2) ∧
         1 - L.kGrowthDrift * εs ≤ Real.exp (R.rho (n + 2) t) ∧
         Real.exp (R.rho (n + 2) t) ≤ 1 + 2 * (L.kGrowthDrift * εs) := by
-    have hGsel : GrowthExact W L P ε εs N1 k R (n + 2) (S.tA (n + 2)) := hGex _
-    have hJA : BootBJ W R (n + 2) (S.tA (n + 2)) :=
-      ⟨hordA.1, hordA.2.trans h1b, by
-        change S.tA (n + 2) - S.tIn (n + 2) ≤ W.CS / S.sigma (n + 2 - 2)
-        linarith [hlen, h1b, hordA.2]⟩
-    have hbootA : BootB W P ε N1 k R (n + 2) (S.tA (n + 2)) :=
-      ⟨fun t ht ↦ hbootR.1 t ⟨ht.1, ht.2.trans (hordA.2.trans h1b)⟩,
-        fun t ht ↦ hbootR.2 t ⟨ht.1, ht.2.trans (hordA.2.trans h1b)⟩⟩
     intro t ht
     have h := ((hGbox (S.tA (n + 2))) hm hJA hHR hbootA hGctrl).1 t ht
     exact ⟨h.2.2.2.2.2.1, h.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2.1⟩
   have hdriftB := (hBsel.2.1 hm hJ1 hHR hboot1 hordA.2 le_rfl hsub)
-  have hKdom : L.kBlendDrift ≤ L.kVarthetaHi := by
-    have h1 := hDom.kVarthetaHi_dom; have h2 := hDom.kChi1_dom
-    have h3 := hL.kChi_pos; have h4 := hL.kGrowthDrift_pos; have h5 := hL.kBlendDrift_pos
-    linarith
-  have hd3 : ∀ t ∈ R.Wwin (n + 2), 0 < R.vartheta (n + 2) t ∧
-      R.vartheta (n + 2) t ≤ (1 + L.kVarthetaHi * εs) * S.sTilt P N1 k (n + 2) := by
-    intro t ht
-    set s := S.sTilt P N1 k (n + 2)
-    have hB0 : 0 < L.kBlendDrift * εs := mul_pos hL.kBlendDrift_pos hεs
-    have hsum : (L.kGrowthDrift * εs + L.kBlendDrift * εs) * s ≤ s / 2 := by
-      have h := hsmall.blend_chi1
-      have h' : (L.kGrowthDrift * εs + L.kBlendDrift * εs) * s ≤ (1 / 2) * s :=
-        mul_le_mul_of_nonneg_right (by linarith only [h]) hspos.le
-      linarith only [h']
-    have hKs : L.kBlendDrift * εs * s ≤ L.kVarthetaHi * εs * s :=
-      mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hKdom hεs.le) hspos.le
-    have hBs : 0 ≤ L.kBlendDrift * εs * s := (mul_pos hB0 hspos).le
-    rcases le_or_gt t (S.tA (n + 2)) with hta | hta
-    · obtain ⟨h0, h1'⟩ := hdriftG t ⟨ht.1, hta⟩
-      exact ⟨by linarith only [h0, h1', hsum, hBs, hspos],
-        by linarith only [h0, hKs, hBs]⟩
-    rcases le_or_gt t (S.tOne (n + 2)) with ht1 | ht1
-    · obtain ⟨-, hdv, -⟩ := hdriftB t ⟨hta.le, ht1⟩
-      have hdv' : |R.vartheta (n + 2) t - R.vartheta (n + 2) (S.tA (n + 2))| ≤
-          L.kBlendDrift * εs * s := hdv
-      obtain ⟨h0, h1', -, -⟩ := hdriftG (S.tA (n + 2)) ⟨hordA.1, le_rfl⟩
-      have hab := abs_le.1 hdv'
-      exact ⟨by linarith only [hab.1, h1', hsum, hspos],
-        by linarith only [hab.2, h0, hKs]⟩
-    · obtain ⟨-, -, -, -, ⟨hp, -, hh⟩, -⟩ := hsteerR t ⟨ht1.le, ht.2⟩
-      exact ⟨hp, hh⟩
+  have hd3 : ∀ t ∈ S.Wwin (n + 2), 0 < R.vartheta (n + 2) t ∧
+      R.vartheta (n + 2) t ≤ (1 + L.kVarthetaHi * εs) * S.sTilt P N1 k (n + 2) :=
+    vartheta_on_window hL hDom hεs hspos hsmall.blend_chi1 hordA.1 hdriftG
+      (fun t ht ↦ (hdriftB t ht).2.1) (fun t ht ↦ ⟨(hsteerR t ht).2.2.2.2.1.1,
+        (hsteerR t ht).2.2.2.2.1.2.2⟩)
+  have hKb : 0 ≤ L.kBlendPrev * εs * S.sigma (n + 2 - 1) :=
+    mul_nonneg (mul_pos hL.kBlendPrev_pos hεs).le hσ.le
   have hb1 : (1 / 3 - L.kOmegaLand * εs) * S.sigma (n + 2 - 1) ≤
       R.Omega (n + 2 - 1) (S.tB (n + 2)) := by linarith
   have hb2 : R.Omega (n + 2 - 1) (S.tB (n + 2)) ≤
       (1 + W.vbar + L.kOmegaLand * εs) * S.sigma (n + 2 - 1) := by linarith
-  have hWsteer : ∀ t ∈ Icc (S.tOne (n + 2)) (S.tB (n + 2)),
-      R.Omega (n + 2 - 1) t ≤
-        (1 + W.vbar + (L.kOmegaLand - L.kBlendPrev) * εs) * S.sigma (n + 2 - 1) :=
-    W_le_on_steer (S := R) hml hW hL hεs hΓR hσR hMH htBeq hΛS hland.1.2
-  have hKOL : L.kBlendPrev ≤ L.kOmegaLand := by
-    obtain ⟨K, δ₀, hK, -, -, hdom, -⟩ := hml.landingW
-    have hD : 0 ≤ 1 + L.kRed + L.kChi1 + L.kW0 + L.kV0 := by
-      linarith only [hL.kRed_pos, hL.kChi1_pos, hL.kW0_pos, hL.kV0_pos]
-    have hKD : 0 ≤ K * (1 + L.kRed + L.kChi1 + L.kW0 + L.kV0) := mul_nonneg hK hD
-    linarith only [hdom, hKD]
-  have hb3 : ∀ t ∈ R.Wwin (n + 2),
-      R.Omega (n + 2 - 1) t ≤ (1 + W.vbar + L.kOmegaLand * εs) * S.sigma (n + 2 - 1) := by
-    intro t ht
-    have hv : 0 ≤ 1 + W.vbar := by linarith [hW.vbar_gt]
-    have hKσ : L.kBlendPrev * εs * S.sigma (n + 2 - 1) ≤ L.kOmegaLand * εs * S.sigma (n + 2 - 1) :=
-      mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hKOL hεs.le) hσ.le
-    have hvσ : 0 ≤ (1 + W.vbar) * S.sigma (n + 2 - 1) := mul_nonneg hv hσ.le
-    rcases le_or_gt t (S.tA (n + 2)) with hta | hta
-    · have hGsel : GrowthExact W L P ε εs N1 k R (n + 2) (S.tA (n + 2)) := hGex _
-      have hJA : BootBJ W R (n + 2) (S.tA (n + 2)) :=
-        ⟨hordA.1, hordA.2.trans h1b, by
-          change S.tA (n + 2) - S.tIn (n + 2) ≤ W.CS / S.sigma (n + 2 - 2)
-          linarith [hlen, h1b, hordA.2]⟩
-      have hbootA : BootB W P ε N1 k R (n + 2) (S.tA (n + 2)) :=
-        ⟨fun t ht ↦ hbootR.1 t ⟨ht.1, ht.2.trans (hordA.2.trans h1b)⟩,
-          fun t ht ↦ hbootR.2 t ⟨ht.1, ht.2.trans (hordA.2.trans h1b)⟩⟩
-      have h0 := ((hGsel hm hJA hHR hbootA hGctrl).2 t ⟨ht.1, hta⟩).2.2.1
-      rw [h0]; linarith only [hvσ, hKσ, hKb]
-    rcases le_or_gt t (S.tOne (n + 2)) with ht1 | ht1
-    · obtain ⟨-, hΩ, -⟩ := hblendR t ⟨hta.le, ht1⟩
-      have := (abs_le.1 hΩ).2
-      linarith only [this, hvσ, hKσ]
-    · have := hWsteer t ⟨ht1.le, ht.2⟩
-      linarith only [this, hKb]
+  have hKOL := kBlendPrev_le_kOmegaLand hml hL
+  have hb3 : ∀ t ∈ S.Wwin (n + 2),
+      R.Omega (n + 2 - 1) t ≤ (1 + W.vbar + L.kOmegaLand * εs) * S.sigma (n + 2 - 1) :=
+    omega_prev_le_on_window hW hL hεs hσ hKOL (fun t ht ↦ (hGA t ht).2.2.1)
+      (fun t ht ↦ (hblendR t ht).2.1)
+      (W_le_on_steer (S := R) hml hW hL hεs hΓR hσR hMH htBeq hΛS hland.1.2)
+  have hsε : S.sTilt P N1 k (n + 2) ≤ εs :=
+    (SteerClosedFacts.facts_sched_of_closed (lam := S.lam (n + 2)) (t' := S.tB (n + 2))
+      hW hP hsmall hsched hnd' hm hHR h1b le_rfl hlam.1 hlam.2).sTilt_le_epsS (n + 2) (by omega)
+      le_rfl
   have hd1 : (2 / 3 - L.kVarthetaLand * εs) * S.sTilt P N1 k (n + 2) ≤
-      R.vartheta (n + 2) (S.tB (n + 2)) := by
-    obtain ⟨K12, δ12, hK12, -, hitem12, -, hdomVL, -, -, -, hδ12⟩ := hml.C12
-    obtain ⟨⟨hχlo, -⟩, -⟩ := hsteerR (S.tB (n + 2)) ⟨h1b, le_rfl⟩
-    have h13d :=
+      R.vartheta (n + 2) (S.tB (n + 2)) :=
+    vartheta_land_floor (tb := S.tB (n + 2)) hml hW hL hεs hsmall hΓR hΛS htBeq h1b hMH hϑpos
+      hspos hsε (hsteerR (S.tB (n + 2)) ⟨h1b, le_rfl⟩).1.1
+      (hBsel.2.2.2 hm hJ1 hHR hboot1 hsub).1
       ((h13S (S.tB (n + 2))).2.2.2 hm hJ hHR hbootR (S.tB (n + 2)) htBI).2.2.2.2.2.2.2.1
-    have hF := SteerClosedFacts.facts_sched_of_closed (lam := S.lam (n + 2)) (t' := S.tB (n + 2))
-      hW hP hsmall hsched hnd' hm hHR h1b le_rfl hlam.1 hlam.2
-    have hsε : S.sTilt P N1 k (n + 2) ≤ εs := hF.sTilt_le_epsS (n + 2) (by omega) le_rfl
-    have hχ0 : 0 < ‖R.zeta (n + 2) (S.tB (n + 2))‖ := by
-      have h1z := hsmall.zetaLen_window.1; have h2z := hW.zetaLo_pos
-      linarith only [h1z, h2z, hχlo]
-    have hsin : Real.sin (R.vartheta (n + 2) (S.tB (n + 2))) =
-        kappa R (n + 2) (S.tB (n + 2)) / ‖R.zeta (n + 2) (S.tB (n + 2))‖ := by
-      change Real.sin (R.vartheta (n + 2) (S.tB (n + 2))) =
-        Real.exp (Real.log ‖R.zeta (n + 2) (S.tB (n + 2))‖) *
-          Real.sin (R.vartheta (n + 2) (S.tB (n + 2))) / ‖R.zeta (n + 2) (S.tB (n + 2))‖
-      rw [Real.exp_log hχ0, mul_div_cancel_left₀ _ hχ0.ne']
-    set D := 1 + L.kRed + L.kChi1 + L.kW0 + L.kV0 with hDdef
-    have hD0 : 0 ≤ D := by
-      rw [hDdef]; linarith only [hL.kRed_pos, hL.kChi1_pos, hL.kW0_pos, hL.kV0_pos]
-    have hδ : 0 < D * εs := mul_pos (by rw [hDdef]; linarith only [hL.kRed_pos, hL.kChi1_pos,
-      hL.kW0_pos, hL.kV0_pos]) hεs
-    have hone : 1 ≤ R.Gam P N1 k (n + 2) * (S.tB (n + 2) - R.tOne (n + 2)) := by
-      have e : R.Gam P N1 k (n + 2) * (S.tB (n + 2) - R.tOne (n + 2)) =
-          1 + (SkeletonReadout.Lam P N1 k (n + 2))⁻¹ := by
-        have h := htBeq
-        have hG : R.Gam P N1 k (n + 2) ≠ 0 := hΓR.ne'
-        change R.Gam P N1 k (n + 2) * (R.tB (n + 2) - R.tOne (n + 2)) = _
-        rw [h]; field_simp; ring
-      rw [e]; linarith only [inv_pos.2 hΛS]
-    have hratio := (SteerClosedFacts.chi_dip_window (S := R) hΓR hitem12 hδ hδ12 hMH
-      (t := S.tB (n + 2)) ⟨h1b, le_rfl⟩ hone).2
-    have hχ1 := (hBsel.2.2.2 hm hJ1 hHR hboot1 hsub).1
-    have hχ1' : ‖R.zeta (n + 2) (R.tOne (n + 2))‖ ≤ 1 + L.kChi1 * εs := hχ1.2
-    have hχ1lo : 1 - L.kChi1 * εs ≤ ‖R.zeta (n + 2) (R.tOne (n + 2))‖ := hχ1.1
-    have hχ10 : 0 < ‖R.zeta (n + 2) (R.tOne (n + 2))‖ := by
-      have := hsmall.halfChi1; linarith only [this, hχ1lo]
-    have hχhi : ‖R.zeta (n + 2) (S.tB (n + 2))‖ ≤
-        3 / 2 + ((3 / 2) * L.kChi1 + K12 * D + K12 * D * (L.kChi1 * εs)) * εs := by
-      rw [div_le_iff₀ hχ10] at hratio
-      have hKδ : 0 ≤ K12 * (D * εs) := mul_nonneg hK12 hδ.le
-      have h2 : (3 / 2 + K12 * (D * εs)) * ‖R.zeta (n + 2) (R.tOne (n + 2))‖ ≤
-          (3 / 2 + K12 * (D * εs)) * (1 + L.kChi1 * εs) :=
-        mul_le_mul_of_nonneg_left hχ1' (by linarith only [hKδ])
-      have e : (3 / 2 + K12 * (D * εs)) * (1 + L.kChi1 * εs) =
-          3 / 2 + ((3 / 2) * L.kChi1 + K12 * D + K12 * D * (L.kChi1 * εs)) * εs := by ring
-      linarith only [hratio, h2, e.le]
-    have hc1 := hsmall.halfChi1
-    have hK : 2 / 3 * L.kKappa + 4 / 9 * ((3 / 2) * L.kChi1 + K12 * D + K12 * D * (L.kChi1 * εs)) +
-        1 / 12 ≤ L.kVarthetaLand := by
-      have hKD : 0 ≤ K12 * D := mul_nonneg hK12 hD0
-      have h5 : K12 * D * (L.kChi1 * εs) ≤ K12 * D * (1 / 2) := mul_le_mul_of_nonneg_left hc1 hKD
-      linarith only [hdomVL, hKD, h5, hL.kKappa_pos, hL.kChi1_pos]
-    have haε : L.kKappa * εs ≤ 2 / 3 := by
-      have h1 := hsmall.vthLand_small
-      have hKD : 0 ≤ K12 * D := mul_nonneg hK12 hD0
-      have h2 : (L.kKappa + L.kChi1 + 1 + K12 * D) * εs ≤ L.kVarthetaLand * εs :=
-        mul_le_mul_of_nonneg_right hdomVL hεs.le
-      have h3 : 0 ≤ (L.kChi1 + 1 + K12 * D) * εs :=
-        mul_nonneg (by linarith only [hL.kChi1_pos, hKD]) hεs.le
-      linarith only [h1, h2, h3]
-    have hKb : 0 ≤ (3 / 2) * L.kChi1 + K12 * D + K12 * D * (L.kChi1 * εs) := by
-      have hKD : 0 ≤ K12 * D := mul_nonneg hK12 hD0
-      have h6 : 0 ≤ K12 * D * (L.kChi1 * εs) := mul_nonneg hKD (mul_pos hL.kChi1_pos hεs).le
-      linarith only [hKD, h6, hL.kChi1_pos]
-    exact vartheta_floor hϑpos hspos hsε hsmall.epss_le_half
-      hL.kKappa_pos.le hKb haε hχ0 hχhi h13d hsin hK
-  have hBSrec : bootBS_rec L εs R (n + 2) (S.tB (n + 2)) := by
-    intro t ht
-    obtain ⟨-, ⟨hrlo, hrhi⟩, -, -, -, -, -, -, -, ⟨hΩlo, -⟩, -⟩ := hsteerR t ht
-    have hχ10 : 0 ≤ ‖R.zeta (n + 2) (S.tOne (n + 2))‖ := norm_nonneg _
-    have hKχ : 0 ≤ L.kChi * εs * ‖R.zeta (n + 2) (S.tOne (n + 2))‖ :=
-      mul_nonneg (mul_pos hL.kChi_pos hεs).le hχ10
-    refine ⟨?_, ?_, ?_⟩
-    · change (1 - 2 * L.kChi * εs) * ‖R.zeta (n + 2) (S.tOne (n + 2))‖ ≤ ‖R.zeta (n + 2) t‖
-      linarith only [hrlo, hKχ]
-    · change ‖R.zeta (n + 2) t‖ ≤ (3 / 2 + 2 * L.kChi * εs) * ‖R.zeta (n + 2) (S.tOne (n + 2))‖
-      linarith only [hrhi, hKχ]
-    · change -(2 * L.kOmegaPrev * εs) ≤ R.Omega (n + 2 - 1) t / S.sigma (n + 2 - 1)
-      rw [le_div_iff₀ hσ]
-      have hK : 0 ≤ L.kOmegaPrev * εs * S.sigma (n + 2 - 1) :=
-        mul_nonneg (mul_pos hL.kOmegaPrev_pos hεs).le hσ.le
-      linarith only [hΩlo, hK]
+  have hBSrec : bootBS_rec L εs R (n + 2) (S.tB (n + 2)) :=
+    bootBS_rec_of_steer hL hεs hσR (fun t ht ↦ (hsteerR t ht).2.1)
+      (fun t ht ↦ (hsteerR t ht).2.2.2.2.2.2.2.2.2.1.1)
   have hR0 := (h414 (S.lam (n + 2)) (S.tB (n + 2))).1 hhyp hBSrec
-  have hsolR := RunGlue.solvesOn_family H hnd' hlam'
-  have hKOL : L.kBlendPrev ≤ L.kOmegaLand := by linarith
-  have hz2 : ∀ t ∈ S.Wwin (n + 2), 1 - L.kZeta2 * εs ≤ (R.zeta (n + 2) t) 1 := by
-    intro t ht
-    rcases le_or_gt (S.tOne (n + 2)) t with hts | hte
-    · exact ((hR0 t ⟨hts, ht.2⟩).2.2.2.2.1)
-    set s := S.sTilt P N1 k (n + 2)
-    have hw : Protocol.Readout.tIn (Protocol.protocolData W.CS P N1 k) (n + 1) ≤ t ∧
-        t ≤ Protocol.Readout.tB (Protocol.protocolData W.CS P N1 k) (n + 1) := by
-      rw [← Bridge.readout_tIn_succ W P N1 k (n + 1), ← Bridge.readout_tB_succ W P N1 k (n + 1)]
-      exact ⟨ht.1, ht.2⟩
-    have hz := Bridge.familyReadout_zeta_eq W P N1 k (S.lam (n + 2)) hw (Fin.last (n + 1))
-    have hφR := Bridge.familyReadout_phi_eq W P N1 k (S.lam (n + 2)) hw (Fin.last (n + 1))
-    simp only [Fin.val_last] at hz hφR
-    have hmem := hsolR.mem t (by
-      obtain ⟨e0, -, -, e3, -⟩ := Bridge.stage_times_eq (Protocol.protocolData W.CS P N1 k) (n + 1)
-      rw [← e0, ← e3]; exact hw)
-    have hz2pos : 0 < (Readings.zeta
-        (Protocol.Readout.stageOut (Protocol.protocolData W.CS P N1 k) (n + 1)).P
-        ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).family
-          (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th
-          (S.lam (n + 2)) t) (Fin.last (n + 1))) 1 :=
-      lt_of_le_of_lt H.thresholds.z2 ((hmem (Fin.last (n + 1))).2.2 (by simp))
-    obtain ⟨hϑ0, hϑ1⟩ := hd3 t ht
-    have hvφ := ReadoutAlong.readout_vartheta_eq_phi_sub R hm t
-    have hKε1 : L.kVarthetaHi * εs ≤ 1 / 4 := by
-      have h1 := hsmall.vartheta_eps
-      have h5 : L.kVarthetaHi * εs ≤
-          max L.kVarthetaFloor (max L.kVarthetaLand L.kVarthetaHi) * εs :=
-        mul_le_mul_of_nonneg_right ((le_max_right _ _).trans (le_max_right _ _)) hεs.le
-      linarith only [h1, h5, (le_min_iff.1 (le_min_iff.1 hεr).1).1]
-    have hKε2 : L.kBlendPrev * εs ≤ 1 / 3 := by
-      have h1 := hsmall.omega_window.1
-      have h2 := hW.cW_pos
-      have h3 : L.kOmegaLand * εs ≤ max L.kWitness (L.kOmegaLand + L.kOmegaIncr) * εs :=
-        mul_le_mul_of_nonneg_right ((le_add_of_nonneg_right hL.kOmegaIncr_pos.le).trans
-          (le_max_right _ _)) hεs.le
-      have h4 : L.kBlendPrev * εs ≤ L.kOmegaLand * εs := mul_le_mul_of_nonneg_right hKOL hεs.le
-      linarith only [h1, h2, h3, h4]
-    have hφprev : |R.phi (n + 2 - 1) t| ≤ L.kBlendPrev * εs * s := by
-      rcases le_or_gt t (S.tA (n + 2)) with hta | hta
-      · have hGsel : GrowthExact W L P ε εs N1 k R (n + 2) (S.tA (n + 2)) := hGex _
-        have hJA : BootBJ W R (n + 2) (S.tA (n + 2)) :=
-          ⟨hordA.1, hordA.2.trans h1b, by
-            change S.tA (n + 2) - S.tIn (n + 2) ≤ W.CS / S.sigma (n + 2 - 2)
-            linarith [hlen, h1b, hordA.2]⟩
-        have hbootA : BootB W P ε N1 k R (n + 2) (S.tA (n + 2)) :=
-          ⟨fun t ht ↦ hbootR.1 t ⟨ht.1, ht.2.trans (hordA.2.trans h1b)⟩,
-            fun t ht ↦ hbootR.2 t ⟨ht.1, ht.2.trans (hordA.2.trans h1b)⟩⟩
-        have h0 := ((hGsel hm hJA hHR hbootA hGctrl).2 t ⟨ht.1, hta⟩).2.1
-        rw [h0, abs_zero]
-        exact mul_nonneg (mul_pos hL.kBlendPrev_pos hεs).le hspos.le
-      · exact (hblendR t ⟨hta.le, hte.le⟩).1
-    have habsφ : |R.phi (n + 2) t| ≤ 2 * s := by
-      have e : R.phi (n + 2) t = R.vartheta (n + 2) t + R.phi (n + 2 - 1) t := by linarith
-      rw [e]
-      have h1 := abs_le.1 hφprev
-      have hKs1 : L.kVarthetaHi * εs * s ≤ 1 / 4 * s := mul_le_mul_of_nonneg_right hKε1 hspos.le
-      have hKs2 : L.kBlendPrev * εs * s ≤ 1 / 3 * s := mul_le_mul_of_nonneg_right hKε2 hspos.le
-      rw [abs_le]
-      constructor <;> nlinarith only [hϑ0, hϑ1, h1.1, h1.2, hKs1, hKs2, hspos]
-    have hδπ : 2 * s ≤ Real.pi := by linarith only [hshalf, Real.pi_gt_three]
-    have hφ' : |Real.arcsin ((Readings.ehat
-        (Protocol.Readout.stageOut (Protocol.protocolData W.CS P N1 k) (n + 1)).P
-        ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).family
-          (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th
-          (S.lam (n + 2)) t) (Fin.last (n + 1))) 0)| ≤ 2 * s := by
-      rw [← hφR]; exact habsφ
-    have hineq := Angles.norm_mul_cos_le_zeta_two _ _ (Fin.last (n + 1)) hz2pos hφ' hδπ
-    rw [← hz] at hineq hz2pos
-    have hnorm0 : 0 < ‖R.zeta (n + 2) t‖ := by
-      have : R.zeta (n + 2) t ≠ 0 := fun h0 ↦ by rw [h0] at hz2pos; simp at hz2pos
-      exact norm_pos_iff.2 this
-    have hGD0 : 0 ≤ L.kGrowthDrift * εs := (mul_pos hL.kGrowthDrift_pos hεs).le
-    have hBD0 : 0 ≤ L.kBlendDrift * εs := (mul_pos hL.kBlendDrift_pos hεs).le
-    have hlen : 1 - (L.kGrowthDrift + L.kBlendDrift) * εs ≤ ‖R.zeta (n + 2) t‖ := by
-      have e : ‖R.zeta (n + 2) t‖ = Real.exp (R.rho (n + 2) t) := by
-        change ‖R.zeta (n + 2) t‖ = Real.exp (Real.log ‖R.zeta (n + 2) t‖)
-        rw [Real.exp_log hnorm0]
-      rw [e]
-      rcases le_or_gt t (S.tA (n + 2)) with hta | hta
-      · obtain ⟨-, -, hr, -⟩ := hdriftG t ⟨ht.1, hta⟩
-        linarith only [hr, hBD0]
-      · obtain ⟨hdr, -, -⟩ := hdriftB t ⟨hta.le, hte.le⟩
-        obtain ⟨-, -, hrA, -⟩ := hdriftG (S.tA (n + 2)) ⟨hordA.1, le_rfl⟩
-        have hdr' : |R.rho (n + 2) t - R.rho (n + 2) (S.tA (n + 2))| ≤ L.kBlendDrift * εs := hdr
-        have esplit : Real.exp (R.rho (n + 2) t) =
-            Real.exp (R.rho (n + 2) (S.tA (n + 2))) *
-              Real.exp (R.rho (n + 2) t - R.rho (n + 2) (S.tA (n + 2))) := by
-          rw [← Real.exp_add]; ring_nf
-        have h2 : 1 - L.kBlendDrift * εs ≤
-            Real.exp (R.rho (n + 2) t - R.rho (n + 2) (S.tA (n + 2))) := by
-          have := Real.add_one_le_exp (R.rho (n + 2) t - R.rho (n + 2) (S.tA (n + 2)))
-          linarith only [this, (abs_le.1 hdr').1]
-        have hBD1 : L.kBlendDrift * εs ≤ 1 := by
-          have h5 := mul_le_mul_of_nonneg_right hDom.kChi1_dom hεs.le
-          linarith only [hGD0, h5, hsmall.halfChi1]
-        have h3 := mul_le_mul hrA h2 (by linarith only [hBD1]) (Real.exp_pos _).le
-        rw [esplit]
-        nlinarith only [h3, hGD0, hBD0]
-    have hcos : 1 - (2 * s) ^ 2 / 2 ≤ Real.cos (2 * s) := Real.one_sub_sq_div_two_le_cos
-    have hsε' : s ≤ εs := by
-      have hF := SteerClosedFacts.facts_sched_of_closed (lam := S.lam (n + 2)) (t' := S.tB (n + 2))
-        hW hP hsmall hsched hnd' hm hHR h1b le_rfl hlam.1 hlam.2
-      exact hF.sTilt_le_epsS (n + 2) (by omega) le_rfl
-    have hK0 : (L.kGrowthDrift + L.kBlendDrift) * εs ≤ 1 / 4 := by
-      have h1 := hDom.kChi1_dom; have h2 := hsmall.halfChi1
-      have h3 := mul_le_mul_of_nonneg_right h1 hεs.le
-      linarith only [h2, h3]
-    have hss : (2 * s) ^ 2 / 2 ≤ εs := by
-      have h1 : s * s ≤ εs * (1 / 2) := mul_le_mul hsε' hshalf hspos.le (hspos.le.trans hsε')
-      nlinarith only [h1]
-    have hdomZ : L.kGrowthDrift + L.kBlendDrift + 1 ≤ L.kZeta2 := by
-      have h1 := hDom.kChi1_dom; have h2 := hDom.kZeta2_dom
-      have h3 := hL.kChi_pos
-      have hH2 : 0 ≤ P.H2 := (abs_nonneg _).trans (hP.eta2_bound 0)
-      have hx : 0 ≤ P.cLam * P.H2 := mul_nonneg hP.cLam_pos.le hH2
-      have h4 : 1 ≤ (1 + P.cLam * P.H2) ^ 2 := by nlinarith only [hx]
-      have h5 := hL.kGrowthDrift_pos; have h6 := hL.kBlendDrift_pos
-      linarith only [h1, h2, h3, h4, h5, h6]
-    have ha0 : 0 ≤ 1 - (L.kGrowthDrift + L.kBlendDrift) * εs := by linarith only [hK0]
-    have hb0 : 0 ≤ 1 - (2 * s) ^ 2 / 2 := by linarith only [hss, hsmall.epss_le_half]
-    have hprod : (1 - (L.kGrowthDrift + L.kBlendDrift) * εs) * (1 - (2 * s) ^ 2 / 2) ≤
-        ‖R.zeta (n + 2) t‖ * Real.cos (2 * s) := mul_le_mul hlen hcos hb0 (norm_nonneg _)
-    have hlin : 1 - L.kZeta2 * εs ≤
-        (1 - (L.kGrowthDrift + L.kBlendDrift) * εs) * (1 - (2 * s) ^ 2 / 2) := by
-      have h7 := mul_le_mul_of_nonneg_right hdomZ hεs.le
-      have h8 : 0 ≤ (L.kGrowthDrift + L.kBlendDrift) * εs * ((2 * s) ^ 2 / 2) :=
-        mul_nonneg (by linarith) (by positivity)
-      nlinarith only [h7, h8, hss]
-    exact hlin.trans (hprod.trans hineq)
-  have hd3' : ∀ t ∈ R.Wwin (n + 2), 0 < R.vartheta (n + 2) t ∧
-      R.vartheta (n + 2) t ≤ (1 + L.kVarthetaHi * εs) * S.sTilt P N1 k (n + 2) ∧
-      1 - L.kZeta2 * εs ≤ (R.zeta (n + 2) t) 1 :=
-    fun t ht ↦ ⟨(hd3 t ht).1, (hd3 t ht).2, hz2 t ht⟩
-  have hLR : LandingValues W L P εs N1 k R (n + 2) :=
-    ⟨⟨ha1, ha2, ha3⟩, ⟨hb1, hb2, hb3⟩, hland.2.1, ⟨hd1, hd2, hd3'⟩,
+  have hz2 : ∀ t ∈ S.Wwin (n + 2), 1 - L.kZeta2 * εs ≤ (R.zeta (n + 2) t) 1 :=
+    zeta2_floor hm hW hL hDom hP hεs hεr hsmall hKOL hspos hshalf hsε hordA.1
+      (fun t ht ↦ (hR0 t ht).2.2.2.2.1)
+      (zeta_cos_floor (S := S) (R := R) rfl rfl H hnd' hlam' hshalf) hd3
+      (fun t ht ↦ (hGA t ht).2.1) (fun t ht ↦ (hblendR t ht).1)
+      (fun t ht ↦ (hdriftG t ht).2.2.1) (fun t ht ↦ (hdriftB t ht).1)
+  exact landingValues_of_atLam (S := S) (R := R) rfl rfl hAt hordA.1 (hordA.2.trans h1b)
+    ⟨⟨ha1, ha2, ha3⟩, ⟨hb1, hb2, hb3⟩, hland.2.1,
+      ⟨hd1, hd2, fun t ht ↦ ⟨(hd3 t ht).1, (hd3 t ht).2, hz2 t ht⟩⟩,
       ⟨hPapos, hPpos, hgain.1, hgain.2, hPwin.1, hPwin.2⟩⟩
-  have hm1 : 1 ≤ n + 2 - 1 := by omega
-  have hm1' : n + 2 - 1 ≤ n + 2 := by omega
-  obtain ⟨⟨a1, a2, a3⟩, ⟨b1, b2, b3⟩, ⟨c1, c2⟩, ⟨d1, d2, d3⟩, ⟨e1, e2, e3, e4, e5, e6⟩⟩ := hLR
-  have hm2 : 1 ≤ n + 2 := by omega
-  refine ⟨⟨?_, ?_, ?_⟩, ⟨?_, ?_, fun t ht ↦ ?_⟩, ⟨?_, ?_⟩, ⟨?_, ?_, fun t ht ↦ ?_⟩,
-    ⟨?_, ?_, ?_, ?_, ?_, ?_⟩⟩
-  · rw [← atLam_Omega_eq hAt htBI hm2 le_rfl]; exact a1
-  · rw [← atLam_zeta_eq hAt htBI hm2 le_rfl]; exact a2
-  · rw [← atLam_phi_eq hAt htBI hm2 le_rfl]; exact a3
-  · rw [← atLam_Omega_eq hAt htBI hm1 hm1']; exact b1
-  · rw [← atLam_Omega_eq hAt htBI hm1 hm1']; exact b2
-  · rw [← atLam_Omega_eq hAt ht hm1 hm1']; exact b3 t ht
-  · rw [← atLam_rho_eq hAt htBI hm2 le_rfl]; exact c1
-  · rw [← atLam_rho_eq hAt htBI hm2 le_rfl]; exact c2
-  · rw [← atLam_vartheta_eq hAt htBI le_rfl]; exact d1
-  · rw [← atLam_phi_eq hAt htBI hm1 hm1']; exact d2
-  · rw [← atLam_vartheta_eq hAt ht le_rfl, ← atLam_zeta_eq hAt ht hm2 le_rfl]; exact d3 t ht
-  · rw [← atLam_Pamp_eq hAt htAI hm2 le_rfl]; exact e1
-  · rw [← atLam_Pamp_eq hAt htBI hm2 le_rfl]; exact e2
-  · rw [← atLam_Pamp_eq hAt htBI hm2 le_rfl, ← atLam_Pamp_eq hAt htAI hm2 le_rfl]; exact e3
-  · rw [← atLam_Pamp_eq hAt htBI hm2 le_rfl, ← atLam_Pamp_eq hAt htAI hm2 le_rfl]; exact e4
-  · rw [← atLam_Pamp_eq hAt htBI hm2 le_rfl]; exact e5
-  · rw [← atLam_Pamp_eq hAt htBI hm2 le_rfl]; exact e6
 
 end AffineCore.StageAnalysis

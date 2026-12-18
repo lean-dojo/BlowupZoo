@@ -442,25 +442,25 @@ private theorem integral_homogeneous_mul_radialDeriv_eq_zero {h : En n → ℂ}
           hψlim,
         hψ0, sub_zero, Complex.ofReal_zero]
     have S1 : ∫ z, h z * ((deriv ψ ‖z‖ * ‖z‖ : ℝ) : ℂ) =
-        ∫ x : (({0} : Set (En n))ᶜ : Set (En n)), h x.1 * ((deriv ψ ‖x.1‖ * ‖x.1‖ : ℝ) : ℂ)
+        ∫ x : (({0} : Set (En n))ᶜ : Set (En n)), h x.val * ((deriv ψ ‖x.val‖ * ‖x.val‖ : ℝ) : ℂ)
           ∂((volume : Measure (En n)).comap Subtype.val) := by
       rw [integral_subtype_comap (measurableSet_singleton _).compl
         (fun z : En n ↦ h z * ((deriv ψ ‖z‖ * ‖z‖ : ℝ) : ℂ)), restrict_compl_singleton]
     have S2 := ((volume : Measure (En n)).measurePreserving_homeomorphUnitSphereProd).integral_comp
       (Homeomorph.measurableEmbedding _)
       (fun y : sphere (0 : En n) 1 × Ioi (0 : ℝ) ↦
-        h ((homeomorphUnitSphereProd (En n)).symm y).1 *
-          ((deriv ψ ‖((homeomorphUnitSphereProd (En n)).symm y).1‖ *
-            ‖((homeomorphUnitSphereProd (En n)).symm y).1‖ : ℝ) : ℂ))
+        h ((homeomorphUnitSphereProd (En n)).symm y).val *
+          ((deriv ψ ‖((homeomorphUnitSphereProd (En n)).symm y).val‖ *
+            ‖((homeomorphUnitSphereProd (En n)).symm y).val‖ : ℝ) : ℂ))
     simp only [Homeomorph.symm_apply_apply] at S2
     rw [S1, S2, finrank_euclideanSpace_fin]
     have S3 : ∀ y : sphere (0 : En n) 1 × Ioi (0 : ℝ),
-        h ((homeomorphUnitSphereProd (En n)).symm y).1 *
-          ((deriv ψ ‖((homeomorphUnitSphereProd (En n)).symm y).1‖ *
-            ‖((homeomorphUnitSphereProd (En n)).symm y).1‖ : ℝ) : ℂ) =
+        h ((homeomorphUnitSphereProd (En n)).symm y).val *
+          ((deriv ψ ‖((homeomorphUnitSphereProd (En n)).symm y).val‖ *
+            ‖((homeomorphUnitSphereProd (En n)).symm y).val‖ : ℝ) : ℂ) =
         h (y.1 : En n) * ((((y.2 : ℝ) ^ n)⁻¹ * (deriv ψ y.2 * y.2) : ℝ) : ℂ) := by
       intro y
-      have hr : 0 < (y.2 : ℝ) := y.2.2
+      have hr : 0 < (y.2 : ℝ) := y.2.property
       have hω : (y.1 : En n) ≠ 0 := ne_zero_of_mem_sphere one_ne_zero y.1
       rw [homeomorphUnitSphereProd_symm_apply_coe, hhom _ hω _ hr, norm_smul,
         Real.norm_of_nonneg hr.le, norm_eq_of_mem_sphere y.1, mul_one, Complex.ofReal_mul]
@@ -473,7 +473,7 @@ private theorem integral_homogeneous_mul_radialDeriv_eq_zero {h : En n → ℂ}
     have S4 : ∫ r : Ioi (0 : ℝ), ((((r : ℝ) ^ n)⁻¹ * (deriv ψ r * r) : ℝ) : ℂ)
         ∂(Measure.volumeIoiPow (n - 1)) = 0 := by
       simp only [Measure.volumeIoiPow, ENNReal.ofReal]
-      rw [integral_withDensity_eq_integral_smul (measurable_subtype_coe.pow_const _).real_toNNReal,
+      rw [integral_withDensity_eq_integral_smul (measurable_subtypeVal.pow_const _).real_toNNReal,
         integral_subtype_comap measurableSet_Ioi
           (fun a : ℝ ↦ (a ^ (n - 1)).toNNReal • (((a ^ n)⁻¹ * (deriv ψ a * a) : ℝ) : ℂ)),
         setIntegral_congr_fun measurableSet_Ioi (g := fun a : ℝ ↦

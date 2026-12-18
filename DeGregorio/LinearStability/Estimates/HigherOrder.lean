@@ -65,7 +65,7 @@ theorem derivativeEnergyWeight_pos
     rw [hfactor]
     exact div_pos (mul_pos (sub_pos.mpr hx.2) (add_pos hL hx.1))
       (mul_pos hx.1 (sq_pos_of_pos hL))
-  exact mul_pos (neg_pos.mpr (inv_neg''.mpr hprofile)) hkernel
+  exact mul_pos (neg_pos.mpr (inv_neg_iff.mpr hprofile)) hkernel
 
 /-- A negative profile on `(0, L)` makes `ψ` nonnegative there. -/
 theorem derivativeEnergyWeight_nonneg {L : ℝ} {omegaBar : ℝ → ℝ}

@@ -139,7 +139,7 @@ theorem angular_square_factorization (d : TailData) (y η : ℝ) :
   rw [angular_factorization d y η, mul_pow]
   change clockWeight d y * _ = clockWeight d y * _
   congr 1
-  rw [← Real.exp_nat_mul]
+  rw [← Real.exp_natCast_mul]
   unfold PressureDatum.kernel
   congr 1
   norm_num

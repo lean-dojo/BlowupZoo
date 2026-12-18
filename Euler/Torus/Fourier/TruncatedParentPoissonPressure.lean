@@ -323,7 +323,6 @@ theorem divergence_slabVelocityTimeDerivative {u : Velocity} {T t : ℝ}
       exact (hdiv r hr x).symm) ht
   have hzero : C (derivWithin (fun r => fderiv ℝ (u r) x) I t) = 0 := by
     rw [← hc.derivWithin (uniqueDiffOn_Icc hT t ht), derivWithin_fun_const]
-    rfl
   rw [divergence, (hasFDerivAt_slabVelocityTimeDerivative hT ht hu x).fderiv, ← hC]
   exact hzero
 

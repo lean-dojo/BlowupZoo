@@ -934,6 +934,26 @@ theorem lyapunov_ineq {lam w θ ν t : ℝ} {a : ℕ → ℝ → ℝ} (hlam : 1 
 
 /-! ### Breakdown in ratio form -/
 
+/-- The last step of `lt_horizon_of_integral`: the time `2 / ((r - L / s₁³) s₁)` of the comparison
+function is at most `4 / (r s)` when `r s / 2 · s₁² ≤ r s₁³ - L`. -/
+private theorem two_div_le_horizon {r L s s₁ : ℝ} (hr : 0 < r) (hs : 0 < s) (hs₁ : 0 < s₁)
+    (hfinal : r * s / 2 * s₁ ^ 2 ≤ r * s₁ ^ 3 - L) :
+    2 / ((r - L / (s₁ ^ 2 * s₁)) * s₁) ≤ 4 / (r * s) := by
+  have h3 : (r - L / (s₁ ^ 2 * s₁)) * s₁ * s₁ ^ 2 = r * s₁ ^ 3 - L := by
+    have h4 : L / (s₁ ^ 2 * s₁) * (s₁ ^ 2 * s₁) = L := div_mul_cancel₀ _ (by positivity)
+    calc (r - L / (s₁ ^ 2 * s₁)) * s₁ * s₁ ^ 2
+        = r * s₁ ^ 3 - L / (s₁ ^ 2 * s₁) * (s₁ ^ 2 * s₁) := by ring
+      _ = r * s₁ ^ 3 - L := by rw [h4]
+  have hX : r * s / 2 ≤ (r - L / (s₁ ^ 2 * s₁)) * s₁ := by
+    refine le_of_mul_le_mul_right ?_ (pow_pos hs₁ 2)
+    rw [h3]
+    exact hfinal
+  calc 2 / ((r - L / (s₁ ^ 2 * s₁)) * s₁)
+      ≤ 2 / (r * s / 2) := div_le_div_of_nonneg_left (by norm_num) (by positivity) hX
+    _ = 4 / (r * s) := by
+        rw [div_div_eq_mul_div]
+        norm_num
+
 /-- **Breakdown in ratio form, with a condition in the mean in time.** Consider the dyadic
 model with shell ratio `lam > 1`, dissipation coefficients `ν θ ^ j`, `ν ≥ 0`, `θ ≥ 0`, and a
 force `g` with `g_j (t) ≥ 0` on `(0, T)`. Let `1 < w < lam²` and let `ν = 0` or `θ³ w < lam²`.
@@ -1143,25 +1163,9 @@ theorem lt_horizon_of_integral {lam w θ ν T : ℝ} {g a : ℕ → ℝ → ℝ}
     (continuous_iff_continuousAt.mpr fun t ↦ (hWd t).continuousAt).continuousOn hWode h0
   rw [hW0, Real.sqrt_sq hs₁.le] at hfin
   -- the time of the comparison function is at most the horizon of `S`
-  have h3 : (rate lam w - loss lam w θ ν / (s₁ ^ 2 * s₁)) * s₁ * s₁ ^ 2 =
-      rate lam w * s₁ ^ 3 - loss lam w θ ν := by
-    have h4 : loss lam w θ ν / (s₁ ^ 2 * s₁) * (s₁ ^ 2 * s₁) = loss lam w θ ν :=
-      div_mul_cancel₀ _ (by positivity)
-    calc (rate lam w - loss lam w θ ν / (s₁ ^ 2 * s₁)) * s₁ * s₁ ^ 2
-        = rate lam w * s₁ ^ 3 - loss lam w θ ν / (s₁ ^ 2 * s₁) * (s₁ ^ 2 * s₁) := by ring
-      _ = rate lam w * s₁ ^ 3 - loss lam w θ ν := by rw [h4]
-  have hX : rate lam w * s / 2 ≤ (rate lam w - loss lam w θ ν / (s₁ ^ 2 * s₁)) * s₁ := by
-    refine le_of_mul_le_mul_right ?_ (pow_pos hs₁ 2)
-    rw [h3]
-    exact hfinal
   refine hfin.trans_le ?_
   unfold horizon
   rw [← hsdef]
-  calc 2 / ((rate lam w - loss lam w θ ν / (s₁ ^ 2 * s₁)) * s₁)
-      ≤ 2 / (rate lam w * s / 2) :=
-        div_le_div_of_nonneg_left (by norm_num) (by positivity) hX
-    _ = 4 / (rate lam w * s) := by
-        rw [div_div_eq_mul_div]
-        norm_num
+  exact two_div_le_horizon hrate hs hs₁ hfinal
 
 end NavierStokes.Dyadic

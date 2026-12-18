@@ -431,8 +431,167 @@ private theorem rbc_frameMass_le (d : LeafData) (j : ℕ) (hj : d.j = j + 1) (hs
   rw [mul_assoc]
   exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hS homK) (by norm_num)
 
+/-- In standing, the tilt scales of the stages up to `j + 1` lie in `(0, 1]`. -/
+private theorem rbc_tilt_mem (d : LeafData) (j : ℕ) (hj : d.j = j + 1) (hst : GenStanding d) :
+    ∀ i : ℕ, i ≤ j + 1 → 0 < BoxesGeneric.tiltScaleAt d.pd i ∧
+      BoxesGeneric.tiltScaleAt d.pd i ≤ 1 := by
+  have hsc : BoxesGeneric.ScalesPos d.pd (j + 1) := hj ▸ hst.boxFacts.scales
+  have hεh := hst.hsmall.epss_le_half
+  intro i hi
+  refine ⟨hsc.tilt i hi, ?_⟩
+  rcases Nat.eq_zero_or_pos i with h0 | hi1
+  · subst h0
+    change Readout.tiltS d.pd 0 ≤ 1
+    have : Readout.tiltS d.pd 0 ≤ 1 / 8 := hst.hPW.sStar_le
+    linarith
+  · obtain ⟨-, -, hS3, -⟩ := hst.hschedF (d.j + 1) hst.clockLaw
+    have h := (hS3.1 (i + 1) (by omega) (by omega)).2.1
+    have e : BoxesGeneric.tiltScaleAt d.pd i = d.S.sTilt d.P d.N1 d.k (i + 1) := by
+      change (Readout.inputs d.pd i).sAngle = (Protocol.readout d.W d.P d.N1 d.k).sTilt d.P d.N1
+        d.k (i + 1)
+      rw [Skeleton.ReadoutDict.readout_sTilt_succ]; rfl
+    rw [e]; exact h.trans (by linarith)
+
+/-- In standing, the frame factor of every layer is nonnegative. -/
+private theorem rbc_frameFactor_nonneg (d : LeafData) (j : ℕ) (hj : d.j = j + 1)
+    (hst : GenStanding d) (i : Fin (j + 1 + 1)) : 0 ≤ rbcFrameFactor d.cB d.pd j i := by
+  obtain ⟨hGam, -, hs0, hsε, -, hbl⟩ := RecoverBCompactSchedAux.rbcs_setup_facts d hst
+  rw [hj] at hGam hs0 hsε hbl
+  have hεh := hst.hsmall.epss_le_half
+  obtain ⟨hlen0, -, hhi1, -, -, homK, -, -⟩ := rbc_conf_values d hst
+  set q := d.cB.conf.lenHi / d.cB.conf.lenLo with hqdef
+  have hq0 : 0 ≤ q := by rw [hqdef, le_div_iff₀ hlen0]; linarith
+  have hCbar1 : 1 ≤ max d.W.CW d.W.CWall :=
+    le_max_of_le_left (by linarith [hst.hW.CW_gt, hst.hW.vbar_gt])
+  have homK0 : 0 ≤ d.cB.conf.omegaK := by rw [homK]; positivity
+  have hσJ : 0 < d.S.sigma (j + 1) := hst.sigma_pos (by omega)
+  have hsin : 0 < Real.sin (BoxesGeneric.tiltScaleAt d.pd (j + 1)) :=
+    Real.sin_pos_of_pos_of_lt_pi hs0 (by linarith [Real.pi_gt_three])
+  have hsc : BoxesGeneric.ScalesPos d.pd (j + 1) := hj ▸ hst.boxFacts.scales
+  unfold rbcFrameFactor; rw [← hqdef]
+  have h0 : 0 ≤ ((2 : ℝ)⁻¹ * ∑ k : Fin (j + 1 + 1),
+      if k.val + 1 < i.val + 1 then BoxesGeneric.omegaCap d.cB.conf d.pd (j + 1) k else 0) *
+    ((BoxesGeneric.setupAt d.pd (j + 1)).inp.blendLen /
+      (BoxesGeneric.setupAt d.pd (j + 1)).inp.Gam) := by
+    rw [hbl, hGam]
+    refine mul_nonneg (mul_nonneg (by norm_num) (Finset.sum_nonneg fun k _ ↦ ?_))
+      (by positivity)
+    split_ifs with h
+    · unfold BoxesGeneric.omegaCap
+      rw [ite_eq_right (by have := i.isLt; omega)]
+      exact mul_nonneg homK0 (hsc.sig k (by have := i.isLt; omega)).le
+    · exact le_rfl
+  positivity
+
+/-- In standing, the top frame bound of the newest layer is at most `4 + 16 C_W C_S`. -/
+private theorem rbc_topFrameR_le (d : LeafData) (j : ℕ) (hj : d.j = j + 1) (hst : GenStanding d) :
+    RecoverBCompactTopFrameAux.rbcATopFrameR d ≤ 4 + 16 * d.W.CW * d.W.CS := by
+  have hcG := hst.hcGeq
+  have hW := hst.hW
+  have hεs := hst.hεs
+  have hεh := hst.hsmall.epss_le_half
+  have h1ε : 0 < 1 - d.epsS := by linarith
+  have hσJ1 : 0 < d.S.sigma j := hst.sigma_pos (by omega)
+  have hCW0 : 0 < d.W.CW := by linarith [hW.CW_gt, hW.vbar_gt]
+  have hCS0 : 0 < d.W.CS := by linarith [hW.CS_gt]
+  have hsc : BoxesGeneric.ScalesPos d.pd (j + 1) := hj ▸ hst.boxFacts.scales
+  have ha : d.cG.box.chiLoR = 1 - d.L.kGrowthDrift * d.epsS := by rw [hcG]; rfl
+  have hb : d.cG.box.chiHiR = 1 + 2 * (d.L.kGrowthDrift * d.epsS) := by rw [hcG]; rfl
+  have hKG : d.L.kGrowthDrift * d.epsS ≤ 1 / 2 := by
+    have h1 := hst.hsmall.blend_chi1
+    have h2 : 0 ≤ d.L.kBlendDrift * d.epsS := (mul_pos hst.hL.kBlendDrift_pos hεs).le
+    linarith
+  have hhor : (Readout.inputs d.pd d.j).horizon = d.W.CS / d.S.sigma j := by
+    have e : (Readout.inputs d.pd d.j).horizon =
+        (Protocol.scheduleOf d.W.CS d.P d.N1 d.k (d.j + 1) (d.S.sigma (d.j - 1))
+          (d.S.sigma d.j)).horizon := by
+      change (Readout.inputs d.pd d.j).horizon =
+        (Protocol.scheduleOf d.W.CS d.P d.N1 d.k (d.j + 1)
+          ((Protocol.readout d.W d.P d.N1 d.k).sigma (d.j - 1))
+          ((Protocol.readout d.W d.P d.N1 d.k).sigma d.j)).horizon
+      rw [← Skeleton.ReadoutDict.inputs_eq_scheduleOf]; rfl
+    rw [e]
+    change (if d.j + 1 ≤ 1 then _ else d.W.CS / d.S.sigma (d.j - 1)) = _
+    rw [ite_eq_right (by omega), hj, Nat.add_sub_cancel]
+  have hX : RecoverBCompactTopFrameAux.rbcATopShear d * (Readout.inputs d.pd d.j).horizon ≤
+      d.W.CW * d.W.CS := by
+    have hcap : ∀ k : Fin (d.j + 1), RecoverBCompactTopFrameAux.rbcATopShearCap d k ≤
+        d.W.CW * (if k.val < j then BoxesGeneric.sigAt d.pd k else 0) := by
+      intro k
+      unfold RecoverBCompactTopFrameAux.rbcATopShearCap
+      split_ifs with h1 h2 h2
+      · rw [show max |d.cG.box.OmOldLoR| |d.cG.box.OmOldHiR| = d.W.CW by
+          rw [hcG]; change max |d.W.cW| |d.W.CW| = d.W.CW
+          rw [abs_of_pos hW.cW_pos, abs_of_pos hCW0]
+          exact max_eq_right (by linarith [hW.cW_lt, hW.CW_gt, hW.vbar_gt])]
+      · exfalso; omega
+      · rw [show max |d.cG.box.OmPrevLoR| |d.cG.box.OmPrevHiR| = 0 by
+          rw [hcG]; change max |(0 : ℝ)| |(0 : ℝ)| = 0; simp, zero_mul]
+        exact mul_nonneg hCW0.le (hsc.sig k (by omega)).le
+      · rw [show max |d.cG.box.OmPrevLoR| |d.cG.box.OmPrevHiR| = 0 by
+          rw [hcG]; change max |(0 : ℝ)| |(0 : ℝ)| = 0; simp, zero_mul, mul_zero]
+    have hsum : RecoverBCompactTopFrameAux.rbcATopShear d ≤
+        2⁻¹ * (d.W.CW * (d.S.sigma j / (1 - d.epsS))) := by
+      unfold RecoverBCompactTopFrameAux.rbcATopShear
+      refine mul_le_mul_of_nonneg_left ?_ (by norm_num)
+      have hS := RecoverBCompactSchedAux.rbcs_sum_sigAt_lt_le d hst (n := d.j)
+        ⟨j, by omega⟩ (by simp; omega)
+      simp only [] at hS
+      calc ∑ k : Fin (d.j + 1), (if k.val + 1 < d.j + 1 then
+            RecoverBCompactTopFrameAux.rbcATopShearCap d k else 0)
+          ≤ ∑ k : Fin (d.j + 1), d.W.CW * (if k.val < j then BoxesGeneric.sigAt d.pd k else 0) :=
+            Finset.sum_le_sum fun k _ ↦ by
+              by_cases hk : k.val + 1 < d.j + 1
+              · rw [ite_eq_left hk]; exact hcap k
+              · rw [ite_eq_right hk, ite_eq_right (by omega), mul_zero]
+        _ = d.W.CW * ∑ k : Fin (d.j + 1), (if k.val < j then BoxesGeneric.sigAt d.pd k else 0)
+          := by
+            rw [Finset.mul_sum]
+        _ ≤ d.W.CW * (d.S.sigma j / (1 - d.epsS)) := mul_le_mul_of_nonneg_left hS hCW0.le
+    rw [hhor]
+    calc RecoverBCompactTopFrameAux.rbcATopShear d * (d.W.CS / d.S.sigma j)
+        ≤ 2⁻¹ * (d.W.CW * (d.S.sigma j / (1 - d.epsS))) * (d.W.CS / d.S.sigma j) :=
+          mul_le_mul_of_nonneg_right hsum (by positivity)
+      _ = d.W.CW * d.W.CS * (2⁻¹ / (1 - d.epsS)) := by field_simp
+      _ ≤ d.W.CW * d.W.CS * 1 := by
+          refine mul_le_mul_of_nonneg_left ?_ (by positivity)
+          rw [div_le_one h1ε]; linarith
+      _ = d.W.CW * d.W.CS := mul_one _
+  have hX0 : 0 ≤ RecoverBCompactTopFrameAux.rbcATopShear d * (Readout.inputs d.pd d.j).horizon
+    := by
+    refine mul_nonneg ?_ (by rw [hhor]; positivity)
+    unfold RecoverBCompactTopFrameAux.rbcATopShear
+    refine mul_nonneg (by norm_num) (Finset.sum_nonneg fun k _ ↦ ?_)
+    split_ifs with h
+    · unfold RecoverBCompactTopFrameAux.rbcATopShearCap
+      split_ifs
+      · exact mul_nonneg (le_max_of_le_left (abs_nonneg _)) (hsc.sig k (by omega)).le
+      · refine mul_nonneg (le_max_of_le_left (abs_nonneg _)) ?_
+        rw [RecoverBCompactSchedAux.rbcs_sigAt_eq]
+        exact (hst.sigma_pos (by omega)).le
+    · exact le_rfl
+  unfold RecoverBCompactTopFrameAux.rbcATopFrameR
+  rw [ha, hb]
+  have hinv : (1 - d.L.kGrowthDrift * d.epsS)⁻¹ ≤ 2 := by
+    rw [inv_le_comm₀ (by linarith) (by norm_num)]; linarith
+  have hinv0 : 0 ≤ (1 - d.L.kGrowthDrift * d.epsS)⁻¹ := inv_nonneg.2 (by linarith)
+  have hinv2 : (1 - d.L.kGrowthDrift * d.epsS)⁻¹ ^ 2 ≤ 4 := by nlinarith
+  have hXX : (1 - d.L.kGrowthDrift * d.epsS)⁻¹ ^ 2 *
+      (RecoverBCompactTopFrameAux.rbcATopShear d * (Readout.inputs d.pd d.j).horizon) ≤
+      4 * (d.W.CW * d.W.CS) := mul_le_mul hinv2 hX hX0 (by norm_num)
+  have hchiHi : 1 + 2 * (d.L.kGrowthDrift * d.epsS) ≤ 2 := by linarith
+  have hbr : 0 ≤ 1 + 2 * (1 - d.L.kGrowthDrift * d.epsS)⁻¹ ^ 2 *
+      (RecoverBCompactTopFrameAux.rbcATopShear d * (Readout.inputs d.pd d.j).horizon) := by
+    positivity
+  calc (1 + 2 * (d.L.kGrowthDrift * d.epsS)) * (1 + 2 * (1 - d.L.kGrowthDrift * d.epsS)⁻¹ ^ 2 *
+        (RecoverBCompactTopFrameAux.rbcATopShear d * (Readout.inputs d.pd d.j).horizon)) +
+        (1 - d.L.kGrowthDrift * d.epsS)⁻¹
+      ≤ 2 * (1 + 2 * (4 * (d.W.CW * d.W.CS))) + 2 := by
+        refine add_le_add (mul_le_mul hchiHi (by linarith) hbr (by norm_num)) hinv
+    _ = 4 + 16 * d.W.CW * d.W.CS := by ring
+
 set_option maxHeartbeats 1000000 in
--- A 310-line proof: 10 `nlinarith` calls and 10 `change`/`unfold` steps through the box caps
+-- Several `nlinarith` calls and `change`/`unfold` steps through the box caps
 /-- In standing, the frame conditions hold at every stage `j + 1`. -/
 private theorem rbc_frameLetters_of (d : LeafData) (j : ℕ) (hj : d.j = j + 1)
     (hst : GenStanding d) :
@@ -463,22 +622,7 @@ private theorem rbc_frameLetters_of (d : LeafData) (j : ℕ) (hj : d.j = j + 1)
     rw [le_div_iff₀ (by positivity)]
     nlinarith [hW.zetaLo_lt_one, hW.zetaHi_gt, hζlo]
   have hsc : BoxesGeneric.ScalesPos d.pd (j + 1) := hj ▸ hst.boxFacts.scales
-  have htilt1 : ∀ i : ℕ, i ≤ j + 1 → 0 < BoxesGeneric.tiltScaleAt d.pd i ∧
-      BoxesGeneric.tiltScaleAt d.pd i ≤ 1 := by
-    intro i hi
-    refine ⟨hsc.tilt i hi, ?_⟩
-    rcases Nat.eq_zero_or_pos i with h0 | hi1
-    · subst h0
-      change Readout.tiltS d.pd 0 ≤ 1
-      have : Readout.tiltS d.pd 0 ≤ 1 / 8 := hst.hPW.sStar_le
-      linarith
-    · obtain ⟨-, -, hS3, -⟩ := hst.hschedF (d.j + 1) hst.clockLaw
-      have h := (hS3.1 (i + 1) (by omega) (by omega)).2.1
-      have e : BoxesGeneric.tiltScaleAt d.pd i = d.S.sTilt d.P d.N1 d.k (i + 1) := by
-        change (Readout.inputs d.pd i).sAngle = (Protocol.readout d.W d.P d.N1 d.k).sTilt d.P d.N1
-          d.k (i + 1)
-        rw [Skeleton.ReadoutDict.readout_sTilt_succ]; rfl
-      rw [e]; exact h.trans (by linarith)
+  have htilt1 := rbc_tilt_mem d j hj hst
   have homK0 : 0 ≤ d.cB.conf.omegaK := by rw [homK]; positivity
   have hq0 : 0 ≤ q := le_trans zero_le_one hq1
   have hmassB : ∀ i : Fin (j + 1 + 1), i.val < j + 1 →
@@ -523,22 +667,8 @@ private theorem rbc_frameLetters_of (d : LeafData) (j : ℕ) (hj : d.j = j + 1)
       have := mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left h
         (by positivity : (0 : ℝ) ≤ 2 * q ^ 2)) hq0
       linarith
-  have hFpos : ∀ i : Fin (j + 1 + 1), 0 ≤ rbcFrameFactor d.cB d.pd j i := by
-    intro i
-    unfold rbcFrameFactor; rw [← hqdef]
-    have h0 : 0 ≤ ((2 : ℝ)⁻¹ * ∑ k : Fin (j + 1 + 1),
-        if k.val + 1 < i.val + 1 then BoxesGeneric.omegaCap d.cB.conf d.pd (j + 1) k else 0) *
-      ((BoxesGeneric.setupAt d.pd (j + 1)).inp.blendLen /
-        (BoxesGeneric.setupAt d.pd (j + 1)).inp.Gam) := by
-      rw [hbl, hGam]
-      refine mul_nonneg (mul_nonneg (by norm_num) (Finset.sum_nonneg fun k _ ↦ ?_))
-        (by positivity)
-      split_ifs with h
-      · unfold BoxesGeneric.omegaCap
-        rw [ite_eq_right (by have := i.isLt; omega)]
-        exact mul_nonneg homK0 (hsc.sig k (by have := i.isLt; omega)).le
-      · exact le_rfl
-    positivity
+  have hFpos : ∀ i : Fin (j + 1 + 1), 0 ≤ rbcFrameFactor d.cB d.pd j i :=
+    rbc_frameFactor_nonneg d j hj hst
   have hFB : ∀ i : Fin (j + 1 + 1), i.val < j + 1 →
       rbcFrameFactor d.cB d.pd j i ≤ BoxesGeneric.frameFactor d.W := by
     intro i hi
@@ -584,101 +714,7 @@ private theorem rbc_frameLetters_of (d : LeafData) (j : ℕ) (hj : d.j = j + 1)
           have := mul_nonneg (pow_nonneg hq0 3) hC0
           nlinarith [mul_le_mul_of_nonneg_left hs2 (by linarith : (0 : ℝ) ≤ 2 * q)]
   clear hmassT
-  have hR : RecoverBCompactTopFrameAux.rbcATopFrameR d ≤ 4 + 16 * d.W.CW * d.W.CS := by
-    have ha : d.cG.box.chiLoR = 1 - d.L.kGrowthDrift * d.epsS := by rw [hcG]; rfl
-    have hb : d.cG.box.chiHiR = 1 + 2 * (d.L.kGrowthDrift * d.epsS) := by rw [hcG]; rfl
-    have hKG : d.L.kGrowthDrift * d.epsS ≤ 1 / 2 := by
-      have h1 := hst.hsmall.blend_chi1
-      have h2 : 0 ≤ d.L.kBlendDrift * d.epsS := (mul_pos hst.hL.kBlendDrift_pos hεs).le
-      linarith
-    have hhor : (Readout.inputs d.pd d.j).horizon = d.W.CS / d.S.sigma j := by
-      have e : (Readout.inputs d.pd d.j).horizon =
-          (Protocol.scheduleOf d.W.CS d.P d.N1 d.k (d.j + 1) (d.S.sigma (d.j - 1))
-            (d.S.sigma d.j)).horizon := by
-        change (Readout.inputs d.pd d.j).horizon =
-          (Protocol.scheduleOf d.W.CS d.P d.N1 d.k (d.j + 1)
-            ((Protocol.readout d.W d.P d.N1 d.k).sigma (d.j - 1))
-            ((Protocol.readout d.W d.P d.N1 d.k).sigma d.j)).horizon
-        rw [← Skeleton.ReadoutDict.inputs_eq_scheduleOf]; rfl
-      rw [e]
-      change (if d.j + 1 ≤ 1 then _ else d.W.CS / d.S.sigma (d.j - 1)) = _
-      rw [ite_eq_right (by omega), hj, Nat.add_sub_cancel]
-    have hX : RecoverBCompactTopFrameAux.rbcATopShear d * (Readout.inputs d.pd d.j).horizon ≤
-        d.W.CW * d.W.CS := by
-      have hcap : ∀ k : Fin (d.j + 1), RecoverBCompactTopFrameAux.rbcATopShearCap d k ≤
-          d.W.CW * (if k.val < j then BoxesGeneric.sigAt d.pd k else 0) := by
-        intro k
-        unfold RecoverBCompactTopFrameAux.rbcATopShearCap
-        split_ifs with h1 h2 h2
-        · rw [show max |d.cG.box.OmOldLoR| |d.cG.box.OmOldHiR| = d.W.CW by
-            rw [hcG]; change max |d.W.cW| |d.W.CW| = d.W.CW
-            rw [abs_of_pos hW.cW_pos, abs_of_pos hCW0]
-            exact max_eq_right (by linarith [hW.cW_lt, hW.CW_gt, hW.vbar_gt])]
-        · exfalso; omega
-        · rw [show max |d.cG.box.OmPrevLoR| |d.cG.box.OmPrevHiR| = 0 by
-            rw [hcG]; change max |(0 : ℝ)| |(0 : ℝ)| = 0; simp, zero_mul]
-          exact mul_nonneg hCW0.le (hsc.sig k (by omega)).le
-        · rw [show max |d.cG.box.OmPrevLoR| |d.cG.box.OmPrevHiR| = 0 by
-            rw [hcG]; change max |(0 : ℝ)| |(0 : ℝ)| = 0; simp, zero_mul, mul_zero]
-      have hsum : RecoverBCompactTopFrameAux.rbcATopShear d ≤
-          2⁻¹ * (d.W.CW * (d.S.sigma j / (1 - d.epsS))) := by
-        unfold RecoverBCompactTopFrameAux.rbcATopShear
-        refine mul_le_mul_of_nonneg_left ?_ (by norm_num)
-        have hS := RecoverBCompactSchedAux.rbcs_sum_sigAt_lt_le d hst (n := d.j)
-          ⟨j, by omega⟩ (by simp; omega)
-        simp only [] at hS
-        calc ∑ k : Fin (d.j + 1), (if k.val + 1 < d.j + 1 then
-              RecoverBCompactTopFrameAux.rbcATopShearCap d k else 0)
-            ≤ ∑ k : Fin (d.j + 1), d.W.CW * (if k.val < j then BoxesGeneric.sigAt d.pd k else 0) :=
-              Finset.sum_le_sum fun k _ ↦ by
-                by_cases hk : k.val + 1 < d.j + 1
-                · rw [ite_eq_left hk]; exact hcap k
-                · rw [ite_eq_right hk, ite_eq_right (by omega), mul_zero]
-          _ = d.W.CW * ∑ k : Fin (d.j + 1), (if k.val < j then BoxesGeneric.sigAt d.pd k else 0)
-            := by
-              rw [Finset.mul_sum]
-          _ ≤ d.W.CW * (d.S.sigma j / (1 - d.epsS)) := mul_le_mul_of_nonneg_left hS hCW0.le
-      rw [hhor]
-      calc RecoverBCompactTopFrameAux.rbcATopShear d * (d.W.CS / d.S.sigma j)
-          ≤ 2⁻¹ * (d.W.CW * (d.S.sigma j / (1 - d.epsS))) * (d.W.CS / d.S.sigma j) :=
-            mul_le_mul_of_nonneg_right hsum (by positivity)
-        _ = d.W.CW * d.W.CS * (2⁻¹ / (1 - d.epsS)) := by field_simp
-        _ ≤ d.W.CW * d.W.CS * 1 := by
-            refine mul_le_mul_of_nonneg_left ?_ (by positivity)
-            rw [div_le_one h1ε]; linarith
-        _ = d.W.CW * d.W.CS := mul_one _
-    have hX0 : 0 ≤ RecoverBCompactTopFrameAux.rbcATopShear d * (Readout.inputs d.pd d.j).horizon
-      := by
-      refine mul_nonneg ?_ (by rw [hhor]; positivity)
-      unfold RecoverBCompactTopFrameAux.rbcATopShear
-      refine mul_nonneg (by norm_num) (Finset.sum_nonneg fun k _ ↦ ?_)
-      split_ifs with h
-      · unfold RecoverBCompactTopFrameAux.rbcATopShearCap
-        split_ifs
-        · exact mul_nonneg (le_max_of_le_left (abs_nonneg _)) (hsc.sig k (by omega)).le
-        · refine mul_nonneg (le_max_of_le_left (abs_nonneg _)) ?_
-          rw [RecoverBCompactSchedAux.rbcs_sigAt_eq]
-          exact (hst.sigma_pos (by omega)).le
-      · exact le_rfl
-    unfold RecoverBCompactTopFrameAux.rbcATopFrameR
-    rw [ha, hb]
-    have hinv : (1 - d.L.kGrowthDrift * d.epsS)⁻¹ ≤ 2 := by
-      rw [inv_le_comm₀ (by linarith) (by norm_num)]; linarith
-    have hinv0 : 0 ≤ (1 - d.L.kGrowthDrift * d.epsS)⁻¹ := inv_nonneg.2 (by linarith)
-    have hinv2 : (1 - d.L.kGrowthDrift * d.epsS)⁻¹ ^ 2 ≤ 4 := by nlinarith
-    have hXX : (1 - d.L.kGrowthDrift * d.epsS)⁻¹ ^ 2 *
-        (RecoverBCompactTopFrameAux.rbcATopShear d * (Readout.inputs d.pd d.j).horizon) ≤
-        4 * (d.W.CW * d.W.CS) := mul_le_mul hinv2 hX hX0 (by norm_num)
-    have hchiHi : 1 + 2 * (d.L.kGrowthDrift * d.epsS) ≤ 2 := by linarith
-    have hbr : 0 ≤ 1 + 2 * (1 - d.L.kGrowthDrift * d.epsS)⁻¹ ^ 2 *
-        (RecoverBCompactTopFrameAux.rbcATopShear d * (Readout.inputs d.pd d.j).horizon) := by
-      positivity
-    calc (1 + 2 * (d.L.kGrowthDrift * d.epsS)) * (1 + 2 * (1 - d.L.kGrowthDrift * d.epsS)⁻¹ ^ 2 *
-          (RecoverBCompactTopFrameAux.rbcATopShear d * (Readout.inputs d.pd d.j).horizon)) +
-          (1 - d.L.kGrowthDrift * d.epsS)⁻¹
-        ≤ 2 * (1 + 2 * (4 * (d.W.CW * d.W.CS))) + 2 := by
-          refine add_le_add (mul_le_mul hchiHi (by linarith) hbr (by norm_num)) hinv
-      _ = 4 + 16 * d.W.CW * d.W.CS := by ring
+  have hR := rbc_topFrameR_le d j hj hst
   have hFF1 : 1 ≤ BoxesGeneric.frameFactor d.W := by nlinarith [pow_nonneg hq0 3]
   have hFF0 : 0 ≤ BoxesGeneric.frameFactor d.W := le_trans zero_le_one hFF1
   have hEK : d.W.CK * Real.exp (BoxesGeneric.normCapG d.W) * BoxesGeneric.frameFactor d.W ≤

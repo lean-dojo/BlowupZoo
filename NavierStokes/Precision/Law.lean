@@ -618,7 +618,7 @@ Why it matters: it fixes the meaning of the value `0`; no wave bound is needed. 
 supremum of the empty set of natural numbers is zero. -/
 theorem lastReach_eq_zero (h : ∀ n, ¬ Reaches B w β p n) : lastReach B w β p = 0 := by
   have he : {n | Reaches B w β p n} = ∅ := Set.eq_empty_iff_forall_notMem.2 h
-  rw [lastReach, he, csSup_empty]
+  rw [lastReach, he, sSup_empty]
   rfl
 
 /-- **The last band that reaches the threshold grows at most linearly in the precision.** For

@@ -112,7 +112,7 @@ private theorem radial_holomorphic {S : Set ℝ} {Ω : Set ℂ} (hS : IsOpen S) 
     have hb := (deriv V r - t⁻¹ • (V (r + t) - V r)).norm_coe_le_norm w'
     have hn : ‖radial F (r, w) - Q t w‖ ≤
         ‖deriv V r - t⁻¹ • (V (r + t) - V r)‖ := by
-      simpa only [ContinuousMap.sub_apply, ContinuousMap.smul_apply, hderiv,
+      simpa only [sub_apply, smul_apply, hderiv,
         hval (r + t) htr, hval r hr, Q, w'] using hb
     rw [dist_eq_norm]
     apply hn.trans_lt
@@ -226,11 +226,11 @@ private theorem compact_integral_holomorphic {Ω : Set ℂ} (hΩ : IsOpen Ω) {G
     apply DifferentiableAt.differentiableWithinAt
     apply HolomorphicFamily.differentiableAt_of_evaluations (CompactSmoothFamily.family K G)
     · exact (CompactSmoothFamily.hasFDerivAt_family K hΩ G D hGc hDc
-        (fun z hz t ↦ ((hG z hz t t.2).comp z
+        (fun z hz t ↦ ((hG z hz t t.property).comp z
           (contDiffAt_id.prodMk contDiffAt_const)).differentiableAt (by simp) |>.hasFDerivAt)
               hz).differentiableAt
     · intro t
-      apply ((hhol t t.2).differentiableAt (hΩ.mem_nhds hz)).congr_of_eventuallyEq
+      apply ((hhol t t.property).differentiableAt (hΩ.mem_nhds hz)).congr_of_eventuallyEq
       filter_upwards [hΩ.mem_nhds hz] with w hw
       exact CompactSmoothFamily.family_apply K G w
         (CompactSmoothFamily.slice_continuous hGc hw) t

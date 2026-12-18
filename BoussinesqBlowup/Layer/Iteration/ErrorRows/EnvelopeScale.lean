@@ -857,23 +857,23 @@ theorem poly_sub_linear_high_deriv_eq_zero {M : ℕ} (G : Analysis.Poly M) :
     ∀ w : List (Fin 2), M < w.length → ∀ x,
       iteratedPartialDeriv w (fun x ↦
         Analysis.Poly.eval G x - Analysis.taylorTrunc 1 (Analysis.Poly.eval G) x) x = 0 := by
-  set c : Analysis.Idx M → ℝ := fun ij ↦ if (ij.1.1 : ℕ) + ij.1.2 ≤ 1 then 0 else
-      G ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))
+  set c : Analysis.Idx M → ℝ := fun ij ↦ if (ij.val.1 : ℕ) + ij.val.2 ≤ 1 then 0 else
+      G ij / ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ))
   have hRf : (fun x ↦ Analysis.Poly.eval G x - Analysis.taylorTrunc 1 (Analysis.Poly.eval G) x) =
-      fun x ↦ ∑ ij : Analysis.Idx M, c ij * Analysis.monom ij.1.1 ij.1.2 x := by
+      fun x ↦ ∑ ij : Analysis.Idx M, c ij * Analysis.monom ij.val.1 ij.val.2 x := by
     funext x; exact poly_eval_sub_taylorTrunc_one G x
   have hsmooth : ContDiff ℝ (⊤ : ℕ∞) (fun x ↦
-      ∑ ij : Analysis.Idx M, c ij * Analysis.monom ij.1.1 ij.1.2 x) :=
+      ∑ ij : Analysis.Idx M, c ij * Analysis.monom ij.val.1 ij.val.2 x) :=
     ContDiff.sum fun ij _ ↦ Analysis.const_mul_monom_contDiff _ _ _
   rw [hRf]
   refine ⟨hsmooth, fun w hw x ↦ ?_⟩
   rw [Analysis.iterPartial_eq_mixedPartial (hsmooth.of_le (by exact_mod_cast le_top)) w le_rfl,
-    mixedPartial_sum_monom c (fun ij ↦ (ij.1.1 : ℕ)) (fun ij ↦ (ij.1.2 : ℕ))]
+    mixedPartial_sum_monom c (fun ij ↦ (ij.val.1 : ℕ)) (fun ij ↦ (ij.val.2 : ℕ))]
   refine Finset.sum_eq_zero fun ij _ ↦ ?_
   have hcnt := PDE.count_zero_add_count_one w
-  rcases Nat.lt_or_ge (ij.1.1 : ℕ) (w.count 0) with h1 | h1
+  rcases Nat.lt_or_ge (ij.val.1 : ℕ) (w.count 0) with h1 | h1
   · rw [Nat.descFactorial_eq_zero_iff_lt.mpr h1]; simp
-  · have h2 : (ij.1.2 : ℕ) < w.count 1 := by omega
+  · have h2 : (ij.val.2 : ℕ) < w.count 1 := by omega
     rw [Nat.descFactorial_eq_zero_iff_lt.mpr h2]; simp
 
 /-- The degree 1 Taylor polynomial of a degree `M ≥ 1` Taylor polynomial is the degree 1 Taylor
@@ -918,19 +918,20 @@ theorem timeRows_rowOm_transport_aux_taylorE (M : ℕ) (hM : 1 ≤ M) (g : R2 �
       ((M : ℝ) + 1) ^ (M + 2) * 2 ^ M) * ℓ' ^ (max (3 - w.length) 0) := by positivity
   rcases Nat.lt_or_ge (M + 2) w.length with hbig | hsmall
   · rw [hvan w (by omega) x, abs_zero]; exact hK0
-  have hG : ∀ ij : Analysis.Idx M, 1 ≤ (ij.1.1 : ℕ) + ij.1.2 → |G ij| ≤ Pb ^ (M + 1) * E := by
+  have hG : ∀ ij : Analysis.Idx M, 1 ≤ (ij.val.1 : ℕ) + ij.val.2 → |G ij| ≤ Pb ^ (M + 1) * E := by
     intro ij _
-    have hk : (ij.1.1 : ℕ) + ij.1.2 ≤ M := ij.2
+    have hk : (ij.val.1 : ℕ) + ij.val.2 ≤ M := ij.property
     have h1 := Analysis.abs_iteratedPartialDeriv_le_of_cnormOn (by positivity) (hb _ hk)
-      (List.replicate ij.1.1 0 ++ List.replicate ij.1.2 1) (by simp) 0
+      (List.replicate ij.val.1 0 ++ List.replicate ij.val.2 1) (by simp) 0
       (Metric.mem_ball_self (by norm_num))
-    have hmono : Pb ^ ((ij.1.1 : ℕ) + ij.1.2 + 1) * E ≤ Pb ^ (M + 1) * E :=
+    have hmono : Pb ^ ((ij.val.1 : ℕ) + ij.val.2 + 1) * E ≤ Pb ^ (M + 1) * E :=
       mul_le_mul_of_nonneg_right (pow_le_pow_right₀ hP1 (by omega)) hE
     refine le_trans ?_ (h1.trans hmono)
     rfl
-  have hGe : ∀ ij : Analysis.Idx M, Even ((ij.1.1 : ℕ) + ij.1.2) → G ij = 0 := by
+  have hGe : ∀ ij : Analysis.Idx M, Even ((ij.val.1 : ℕ) + ij.val.2) → G ij = 0 := by
     intro ij he
-    exact Analysis.mixedPartial_zero_of_isOdd (hg.of_le (by exact_mod_cast le_top)) hodd _ _ ij.2 he
+    exact Analysis.mixedPartial_zero_of_isOdd (hg.of_le (by exact_mod_cast le_top)) hodd _ _
+      ij.property he
   rw [Analysis.iterPartial_eq_mixedPartial (hs.of_le (by exact_mod_cast le_top)) w le_rfl]
   have hcnt := PDE.count_zero_add_count_one w
   have := abs_mixedPartial_nonlin_part_le G (Pb ^ (M + 1) * E) ℓ' hA0 hℓ hℓ1 hG hGe (w.count 0)
@@ -1012,6 +1013,134 @@ theorem abs_deriv_pd_taylorTrunc_sub_one_le (M : ℕ) (hM : 1 ≤ M) (g : R2 →
         mul_le_mul_of_nonneg_left hpow hKK
     _ = KK * ℓ' ^ 2 * (ℓ'⁻¹) ^ v.length := by ring
 
+/-- `(γ ℓ)⁻¹ ≤ N ^ (2β)` when `1 ≤ γ`, since `ℓ⁻¹ = N ^ (2β)`. -/
+private theorem inv_gammaStar_mul_ell_le (p : LayerParams) (hNpos : 0 < p.N)
+    (hγ1 : 1 ≤ p.gammaStar) : (p.gammaStar * p.ell)⁻¹ ≤ p.N ^ (2 * p.β) := by
+  rw [mul_inv]
+  have h1 : p.ell⁻¹ = p.N ^ (2 * p.β) := by
+    unfold LayerParams.ell; rw [Real.rpow_neg hNpos.le, inv_inv]
+  rw [h1]
+  have h2 : p.gammaStar⁻¹ ≤ 1 := inv_le_one_of_one_le₀ hγ1
+  calc p.gammaStar⁻¹ * p.N ^ (2 * p.β) ≤ 1 * p.N ^ (2 * p.β) := by gcongr
+    _ = _ := one_mul _
+
+/-- The coefficients of `FtTh_taylor`, written out: on each harmonic `l ≤ L` of piece `j`, the
+velocity components against the background temperature gradient beyond its linear part. -/
+private theorem ftTh_taylor_g_apply (R : RecipeKin κ M B) (N : ℝ) (Z : ℕ → Pres2) (j l : ℕ)
+    (s : Fin 2) (t : ℝ) (x : R2) :
+    (Def46.FtTh_taylor R N Z j).g l s t x =
+      (if l ≤ (Z j).om.L then
+          (pd 0 (B.PMTh M t) x - pd 0 (B.PMTh 1 t) x) * (uMpres M R.X N (Z j).om 0).g l s t x
+        else 0) +
+      (if l ≤ (Z j).om.L then
+          (pd 1 (B.PMTh M t) x - pd 1 (B.PMTh 1 t) x) * (uMpres M R.X N (Z j).om 1).g l s t x
+        else 0) :=
+  rfl
+
+/-- Under the gauge hypotheses the viscous scale `ν N / N = √(κ / A_flat)` is at most the gauge
+`(log N) ^ Cg`. -/
+theorem GaugeHyp.nu_div_le_gauge {p : LayerParams} {K : S4Const} {Nprev Cg : ℝ}
+    (hG : GaugeHyp κ p B K Nprev Cg) : B.nu κ p.N / p.N ≤ p.gauge Cg := by
+  have hNpos : 0 < p.N := lt_of_lt_of_le (Real.exp_pos 1) hG.N_ge
+  have hN0 : p.N ≠ 0 := hNpos.ne'
+  have hg1 : 1 ≤ p.gauge Cg := K.P_one.trans hG.P
+  have eν : B.nu κ p.N / p.N = Real.sqrt (κ / B.Aflat) := by unfold Background.nu; field_simp
+  rw [eν]
+  obtain ⟨hk0, hk1, -⟩ := hG.kappa
+  have h1 : κ / B.Aflat ≤ p.gauge Cg := (div_le_self hk0.le hG.Aflat.1).trans hk1
+  calc Real.sqrt (κ / B.Aflat) ≤ Real.sqrt (p.gauge Cg) := Real.sqrt_le_sqrt h1
+    _ ≤ p.gauge Cg := (Real.sqrt_le_left (by linarith)).mpr (le_self_pow₀ hg1 two_ne_zero)
+
+/-- A signed exponent is dominated by its absolute value: `c L ^ c ≤ |c| L ^ |c|` for `L ≥ 0`. -/
+theorem mul_rpow_le_abs_mul_rpow_abs {L : ℝ} (hL : 0 ≤ L) (c : ℝ) :
+    c * L ^ c ≤ |c| * L ^ |c| := by
+  rcases le_or_gt 0 c with hc | hc
+  · rw [abs_of_nonneg hc]
+  · have h1 : c * L ^ c ≤ 0 := mul_nonpos_of_nonpos_of_nonneg hc.le (Real.rpow_nonneg hL _)
+    have h2 : 0 ≤ |c| * L ^ |c| := by positivity
+    linarith
+
+/-- The envelope amplitude `max 0 (ν l C₀ (log N) ^ C₀ e)` of the harmonic `l`, divided by `N l`,
+is at most `gauge |C₀| (log N) ^ |C₀| e`, since `ν / N ≤ gauge` under the gauge hypotheses. -/
+theorem envAmp_div_le {p : LayerParams} {K : S4Const} {Nprev Cg : ℝ}
+    (hG : GaugeHyp κ p B K Nprev Cg) {l : ℕ} (hl1 : 0 < l) (C₀ : ℝ) {e : ℝ} (henv0 : 0 ≤ e) :
+    max 0 (B.nu κ p.N * l * (C₀ * Real.log p.N ^ C₀ * e)) / (p.N * l) ≤
+      p.gauge Cg * |C₀| * Real.log p.N ^ |C₀| * e := by
+  have hNe : Real.exp 1 ≤ p.N := hG.N_ge
+  have hNpos : 0 < p.N := lt_of_lt_of_le (Real.exp_pos 1) hNe
+  have hN0 : p.N ≠ 0 := hNpos.ne'
+  have hlog0 : 0 ≤ Real.log p.N := by
+    linarith [(Real.le_log_iff_exp_le hNpos).2 hNe]
+  have hν0 : 0 ≤ B.nu κ p.N := by unfold Background.nu; positivity
+  have hC := mul_rpow_le_abs_mul_rpow_abs hlog0 C₀
+  have h1 : max 0 (B.nu κ p.N * l * (C₀ * Real.log p.N ^ C₀ * e)) ≤
+      B.nu κ p.N * l * (|C₀| * Real.log p.N ^ |C₀| * e) := by
+    refine max_le (by positivity) ?_
+    exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right hC henv0) (by positivity)
+  calc max 0 (B.nu κ p.N * l * (C₀ * Real.log p.N ^ C₀ * e)) / (p.N * l) ≤ B.nu κ p.N * l *
+        (|C₀| * Real.log p.N ^ |C₀| * e) / (p.N * l) :=
+        div_le_div_of_nonneg_right h1 (by positivity)
+    _ = (B.nu κ p.N / p.N) * (|C₀| * Real.log p.N ^ |C₀| * e) := by
+        field_simp
+    _ ≤ p.gauge Cg * (|C₀| * Real.log p.N ^ |C₀| * e) :=
+        mul_le_mul_of_nonneg_right hG.nu_div_le_gauge (by positivity)
+    _ = _ := by ring
+
+/-- The last step of the error rows: once a bound reads `A₀ g ^ n L ^ c X` with `g ^ n` at most
+`L ^ (|Cg| n)`, it is at most `C L ^ C X` with `C = max A₀ a₀` and `a₀ = c + |Cg| n`, for `L ≥ 1`
+and `A₀, g, X ≥ 0`. -/
+theorem mul_pow_mul_rpow_le_max {A₀ a₀ c Cg g L X : ℝ} {n : ℕ} (hlog1 : 1 ≤ L) (hA₀ : 0 ≤ A₀)
+    (hg0 : 0 ≤ g) (hX : 0 ≤ X) (hgp : g ^ n ≤ L ^ (|Cg| * (n : ℝ)))
+    (ha₀ : a₀ = c + |Cg| * (n : ℝ)) :
+    A₀ * g ^ n * L ^ c * X ≤ max A₀ a₀ * L ^ max A₀ a₀ * X := by
+  have hL0 : 0 ≤ L := by linarith
+  have hLa : g ^ n * L ^ c ≤ L ^ a₀ := by
+    calc g ^ n * L ^ c ≤ L ^ (|Cg| * (n : ℝ)) * L ^ c :=
+          mul_le_mul_of_nonneg_right hgp (Real.rpow_nonneg hL0 _)
+      _ = L ^ a₀ := by rw [← Real.rpow_add (by linarith), ha₀, add_comm]
+  calc A₀ * g ^ n * L ^ c * X = A₀ * (g ^ n * L ^ c) * X := by ring
+    _ ≤ max A₀ a₀ * L ^ max A₀ a₀ * X := by
+        refine mul_le_mul_of_nonneg_right ?_ hX
+        exact mul_le_mul (le_max_left _ _)
+          (hLa.trans (Real.rpow_le_rpow_of_exponent_le hlog1 (le_max_right _ _)))
+          (by positivity) (hA₀.trans (le_max_left _ _))
+
+/-- The arithmetic that closes `cnorm_ftTh_taylor_le`. Twice the product bound
+`2 ^ m Kc ((m + 1) Bsum)` is at most `C L ^ C e lp N4` with `C = max A₀ a₀`, once the Taylor
+constant `Kc`, the phase factor `ge` and the amplitude `G0l` are bounded by powers of the gauge `g`
+and `g ^ k ≤ L ^ (|Cg| k)`. -/
+private theorem ftTh_taylor_arith {m Mβ e4 : ℕ}
+    {C4 KT Kc Bsum ge G0l lam lp g L e N4 C₀ Cg A₀ a₀ : ℝ}
+    (hC4 : 0 ≤ C4) (hKT0 : 0 ≤ KT) (hg0 : 0 ≤ g) (hge : 0 ≤ ge) (hG0l : 0 ≤ G0l)
+    (henv0 : 0 ≤ e) (hlp : 0 ≤ lp) (hN4 : 0 ≤ N4) (hlog1 : 1 ≤ L)
+    (hBsum : Bsum = C4 * ge * (G0l * lam ^ m)) (hlamPow : lam ^ m = lp)
+    (hA₀ : A₀ = 2 ^ (m + 1) * ((m : ℝ) + 1) * KT * C4 * 2 ^ e4 * |C₀|)
+    (ha₀ : a₀ = |C₀| + |Cg| * ((Mβ : ℝ) + e4 + 4))
+    (hF1 : Kc ≤ KT * g ^ (Mβ + 1) * (g ^ 2 * N4)) (hF2 : ge ≤ 2 ^ e4 * g ^ e4)
+    (hG0le : G0l ≤ g * |C₀| * L ^ |C₀| * e)
+    (hgp : g ^ (Mβ + e4 + 4) ≤ L ^ (|Cg| * ((Mβ + e4 + 4 : ℕ) : ℝ))) :
+    2 ^ m * Kc * (((m : ℝ) + 1) * Bsum) + 2 ^ m * Kc * (((m : ℝ) + 1) * Bsum) ≤
+      max A₀ a₀ * L ^ max A₀ a₀ * e * lp * N4 := by
+  have hlog0 : 0 ≤ L := by linarith
+  have step1 : 2 ^ m * Kc * (((m : ℝ) + 1) * Bsum) + 2 ^ m * Kc * (((m : ℝ) + 1) * Bsum) ≤
+      A₀ * g ^ (Mβ + e4 + 4) * L ^ |C₀| * (e * lp * N4) := by
+    have eq : 2 ^ m * Kc * (((m : ℝ) + 1) * Bsum) + 2 ^ m * Kc * (((m : ℝ) + 1) * Bsum) =
+        (2 ^ (m + 1) * ((m : ℝ) + 1) * C4) * Kc * ge * G0l * lam ^ m := by
+      rw [hBsum]; ring
+    rw [eq, hlamPow]
+    have ha0 : 0 ≤ 2 ^ (m + 1) * ((m : ℝ) + 1) * C4 := by positivity
+    calc (2 ^ (m + 1) * ((m : ℝ) + 1) * C4) * Kc * ge * G0l * lp
+        ≤ (2 ^ (m + 1) * ((m : ℝ) + 1) * C4) * (KT * g ^ (Mβ + 1) * (g ^ 2 * N4)) *
+            (2 ^ e4 * g ^ e4) * (g * |C₀| * L ^ |C₀| * e) * lp := by
+          apply mul_le_mul_of_nonneg_right _ hlp
+          apply mul_le_mul _ hG0le hG0l (by positivity)
+          apply mul_le_mul _ hF2 hge (by positivity)
+          exact mul_le_mul_of_nonneg_left hF1 ha0
+      _ = A₀ * g ^ (Mβ + e4 + 4) * L ^ |C₀| * (e * lp * N4) := by
+          rw [hA₀]; ring
+  refine step1.trans ((mul_pow_mul_rpow_le_max (a₀ := a₀) hlog1 (by rw [hA₀]; positivity) hg0
+    (by positivity) hgp (by rw [ha₀]; push_cast; ring)).trans_eq (by ring))
+
 /-- Taylor row of the temperature error. Above a threshold, under the envelope bounds of the first
 `j` pieces, the coefficients of `FtTh_taylor`, the local velocity of piece `j` against the
 background temperature gradient beyond its linear part, are at most
@@ -1071,25 +1200,13 @@ theorem cnorm_ftTh_taylor_le (Pr : Profiles) (β Cg : ℝ) :
   rcases Nat.eq_zero_or_pos l with rfl | hl1
   · have e : (Def46.FtTh_taylor R p.N (pieceFam Pr p R Nprev j) j).g 0 s t = fun _ ↦ 0 := by
       funext x
-      change (if 0 ≤ (pieceFam Pr p R Nprev j j).om.L then
-          (pd 0 (B.PMTh p.M t) x - pd 0 (B.PMTh 1 t) x) *
-              (uMpres p.M R.X p.N (pieceFam Pr p R Nprev j j).om 0).g 0 s t x else 0) +
-        (if 0 ≤ (pieceFam Pr p R Nprev j j).om.L then
-          (pd 1 (B.PMTh p.M t) x - pd 1 (B.PMTh 1 t) x) *
-              (uMpres p.M R.X p.N (pieceFam Pr p R Nprev j j).om 1).g 0 s t x else 0) = 0
-      rw [hU0 0, hU0 1]; simp
+      rw [ftTh_taylor_g_apply, hU0 0, hU0 1]; simp
     rw [e]; exact cnorm_zero_fun_le m _
   by_cases hlL : l ≤ (pieceFam Pr p R Nprev j j).om.L
   swap
   · have e : (Def46.FtTh_taylor R p.N (pieceFam Pr p R Nprev j) j).g l s t = fun _ ↦ 0 := by
       funext x
-      change (if l ≤ (pieceFam Pr p R Nprev j j).om.L then
-          (pd 0 (B.PMTh p.M t) x - pd 0 (B.PMTh 1 t) x) *
-              (uMpres p.M R.X p.N (pieceFam Pr p R Nprev j j).om 0).g l s t x else 0) +
-        (if l ≤ (pieceFam Pr p R Nprev j j).om.L then
-          (pd 1 (B.PMTh p.M t) x - pd 1 (B.PMTh 1 t) x) *
-              (uMpres p.M R.X p.N (pieceFam Pr p R Nprev j j).om 1).g l s t x else 0) = 0
-      rw [ite_eq_right hlL, ite_eq_right hlL, add_zero]
+      rw [ftTh_taylor_g_apply, ite_eq_right hlL, ite_eq_right hlL, add_zero]
     rw [e]; exact cnorm_zero_fun_le m _
   set U : Fin 2 → R2 → ℝ :=
     fun i ↦ (uMpres p.M R.X p.N (pieceFam Pr p R Nprev j j).om i).g l s t with hU
@@ -1097,13 +1214,7 @@ theorem cnorm_ftTh_taylor_le (Pr : Profiles) (β Cg : ℝ) :
   have e : (Def46.FtTh_taylor R p.N (pieceFam Pr p R Nprev j) j).g l s t = fun x ↦
       U 0 x * T 0 x + U 1 x * T 1 x := by
     funext x
-    change (if l ≤ (pieceFam Pr p R Nprev j j).om.L then
-        (pd 0 (B.PMTh p.M t) x - pd 0 (B.PMTh 1 t) x) *
-            (uMpres p.M R.X p.N (pieceFam Pr p R Nprev j j).om 0).g l s t x else 0) +
-      (if l ≤ (pieceFam Pr p R Nprev j j).om.L then
-        (pd 1 (B.PMTh p.M t) x - pd 1 (B.PMTh 1 t) x) *
-            (uMpres p.M R.X p.N (pieceFam Pr p R Nprev j j).om 1).g l s t x else 0) = _
-    rw [ite_eq_left hlL, ite_eq_left hlL]
+    rw [ftTh_taylor_g_apply, ite_eq_left hlL, ite_eq_left hlL]
     simp only [hU, hT]
     ring
   set G0 : ℝ := max 0 (B.nu κ p.N * l * (C₀ * Real.log p.N ^ C₀ * envScale p R j t)) with hG0
@@ -1163,13 +1274,7 @@ theorem cnorm_ftTh_taylor_le (Pr : Profiles) (β Cg : ℝ) :
   have hKc0 : 0 ≤ Kc := by rw [hKc']; have := K.P_one; positivity
   have hLc1 : 1 ≤ (p.gammaStar * p.ell)⁻¹ := (one_le_inv₀ hr).mpr hℓ1
   have hLclam : (p.gammaStar * p.ell)⁻¹ ≤ lam := by
-    rw [mul_inv, hlam]
-    have h1 : p.ell⁻¹ = p.N ^ (2 * p.β) := by
-      unfold LayerParams.ell; rw [Real.rpow_neg hNpos.le, inv_inv]
-    rw [h1]
-    have h2 : p.gammaStar⁻¹ ≤ 1 := inv_le_one_of_one_le₀ hγ1
-    calc p.gammaStar⁻¹ * p.N ^ (2 * p.β) ≤ 1 * p.N ^ (2 * p.β) := by gcongr
-      _ = _ := one_mul _
+    rw [hlam]; exact inv_gammaStar_mul_ell_le p hNpos hγ1
   set Bsum : ℝ := C4 * (p.gammaStar + K.CX) ^ e4 * (G0 / (p.N * l) * lam ^ m) with hBsum
   clear_value Bsum
   have hBsum0 : 0 ≤ Bsum := by rw [hBsum]; have := hγ1; have := hCX0; positivity
@@ -1210,35 +1315,8 @@ theorem cnorm_ftTh_taylor_le (Pr : Profiles) (β Cg : ℝ) :
     have := (hA t ht).1
     have : 0 < p.thetaSeed := by unfold LayerParams.thetaSeed; exact Real.rpow_pos_of_pos hNpos _
     positivity
-  have hν0 : 0 ≤ B.nu κ p.N := by unfold Background.nu; positivity
-  have hνN : B.nu κ p.N / p.N ≤ p.gauge Cg := by
-    have eν : B.nu κ p.N / p.N = Real.sqrt (κ / B.Aflat) := by unfold Background.nu; field_simp
-    rw [eν]
-    obtain ⟨hk0, hk1, -⟩ := hG.kappa
-    have hA1 := hG.Aflat.1
-    have h1 : κ / B.Aflat ≤ p.gauge Cg := (div_le_self hk0.le hA1).trans hk1
-    calc Real.sqrt (κ / B.Aflat) ≤ Real.sqrt (p.gauge Cg) := Real.sqrt_le_sqrt h1
-      _ ≤ p.gauge Cg := (Real.sqrt_le_left hg0).mpr (le_self_pow₀ hg1 two_ne_zero)
   have hG0le : G0 / (p.N * l) ≤ p.gauge Cg * |C₀| * Real.log p.N ^ |C₀| * envScale p R j t := by
-    have hC : C₀ * Real.log p.N ^ C₀ ≤ |C₀| * Real.log p.N ^ |C₀| := by
-      rcases le_or_gt 0 C₀ with hc | hc
-      · rw [abs_of_nonneg hc]
-      · have h1 : C₀ * Real.log p.N ^ C₀ ≤ 0 :=
-          mul_nonpos_of_nonpos_of_nonneg hc.le (Real.rpow_nonneg hlog0 _)
-        have h2 : 0 ≤ |C₀| * Real.log p.N ^ |C₀| := by positivity
-        linarith
-    have h1 : G0 ≤ B.nu κ p.N * l * (|C₀| * Real.log p.N ^ |C₀| * envScale p R j t) := by
-      rw [hG0]
-      refine max_le (by positivity) ?_
-      exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right hC henv0) (by positivity)
-    calc G0 / (p.N * l) ≤ B.nu κ p.N * l *
-          (|C₀| * Real.log p.N ^ |C₀| * envScale p R j t) / (p.N * l) :=
-          div_le_div_of_nonneg_right h1 (by positivity)
-      _ = (B.nu κ p.N / p.N) * (|C₀| * Real.log p.N ^ |C₀| * envScale p R j t) := by
-          field_simp
-      _ ≤ p.gauge Cg * (|C₀| * Real.log p.N ^ |C₀| * envScale p R j t) :=
-          mul_le_mul_of_nonneg_right hνN (by positivity)
-      _ = _ := by ring
+    rw [hG0]; exact envAmp_div_le hG hl1 C₀ henv0
   have hγg : p.gammaStar ≤ p.gauge Cg := hG.gammaStar
   have hCXg : K.CX ≤ p.gauge Cg := hG.CX
   have hPg : K.P ≤ p.gauge Cg := hG.P
@@ -1263,64 +1341,9 @@ theorem cnorm_ftTh_taylor_le (Pr : Profiles) (β Cg : ℝ) :
             (by positivity) (by positivity)
   have hlamPow : lam ^ m = lamPow p m := by
     rw [hlam, lamPow, ← Real.rpow_natCast, ← Real.rpow_mul hNpos.le]
-  have hX0 : 0 ≤ envScale p R j t * lamPow p m * p.N ^ (-(4 * p.β)) := by
-    have : 0 ≤ lamPow p m := Real.rpow_nonneg hNpos.le _
-    have : 0 ≤ p.N ^ (-(4 * p.β)) := Real.rpow_nonneg hNpos.le _
-    positivity
-  have step1 : 2 ^ m * Kc * (((m : ℝ) + 1) * Bsum) + 2 ^ m * Kc * (((m : ℝ) + 1) * Bsum) ≤
-      A₀ * p.gauge Cg ^ (Mβ + e4 + 4) * Real.log p.N ^ |C₀| *
-        (envScale p R j t * lamPow p m * p.N ^ (-(4 * p.β))) := by
-    have eq : 2 ^ m * Kc * (((m : ℝ) + 1) * Bsum) + 2 ^ m * Kc * (((m : ℝ) + 1) * Bsum) =
-        (2 ^ (m + 1) * ((m : ℝ) + 1) * C4) * Kc * (p.gammaStar + K.CX) ^ e4 *
-          (G0 / (p.N * l)) * lam ^ m := by
-      rw [hBsum]
-      generalize (p.gammaStar + K.CX) ^ e4 = ge
-      generalize G0 / (p.N * l) = gl
-      ring
-    rw [eq, hlamPow]
-    have ha0 : 0 ≤ 2 ^ (m + 1) * ((m : ℝ) + 1) * C4 := by positivity
-    have hlp : 0 ≤ lamPow p m := Real.rpow_nonneg hNpos.le _
-    calc (2 ^ (m + 1) * ((m : ℝ) + 1) * C4) * Kc * (p.gammaStar + K.CX) ^ e4 *
-          (G0 / (p.N * l)) * lamPow p m
-        ≤ (2 ^ (m + 1) * ((m : ℝ) + 1) * C4) *
-          (KT * p.gauge Cg ^ (Mβ + 1) * (p.gauge Cg ^ 2 * p.N ^ (-(4 * p.β)))) *
-            (2 ^ e4 * p.gauge Cg ^ e4) *
-              (p.gauge Cg * |C₀| * Real.log p.N ^ |C₀| * envScale p R j t) * lamPow p m := by
-          apply mul_le_mul_of_nonneg_right _ hlp
-          apply mul_le_mul _ hG0le (by positivity) (by positivity)
-          apply mul_le_mul _ hF2 (by positivity) (by positivity)
-          exact mul_le_mul_of_nonneg_left hF1 ha0
-      _ = A₀ * p.gauge Cg ^ (Mβ + e4 + 4) * Real.log p.N ^ |C₀| *
-          (envScale p R j t * lamPow p m * p.N ^ (-(4 * p.β))) := by
-          rw [hA₀]
-          generalize p.gauge Cg = g
-          generalize Real.log p.N ^ |C₀| = LC
-          generalize p.N ^ (-(4 * p.β)) = N4
-          generalize envScale p R j t = ev
-          generalize lamPow p m = lp
-          ring
-  refine step1.trans ?_
-  have hgp := hgpow (Mβ + e4 + 4)
-  have hLa : p.gauge Cg ^ (Mβ + e4 + 4) * Real.log p.N ^ |C₀| ≤ Real.log p.N ^ a₀ := by
-    calc p.gauge Cg ^ (Mβ + e4 + 4) * Real.log p.N ^ |C₀| ≤
-          Real.log p.N ^ (|Cg| * ((Mβ + e4 + 4 : ℕ) : ℝ)) * Real.log p.N ^ |C₀| :=
-          mul_le_mul_of_nonneg_right hgp (Real.rpow_nonneg hlog0 _)
-      _ = Real.log p.N ^ a₀ := by
-          rw [← Real.rpow_add (by linarith), ha₀]; congr 1; push_cast; ring
-  have hA0C : A₀ ≤ max A₀ a₀ := le_max_left _ _
-  have haC : Real.log p.N ^ a₀ ≤ Real.log p.N ^ (max A₀ a₀) :=
-    Real.rpow_le_rpow_of_exponent_le hlog1 (le_max_right _ _)
-  have hA00 : 0 ≤ A₀ := by rw [hA₀]; positivity
-  calc A₀ * p.gauge Cg ^ (Mβ + e4 + 4) * Real.log p.N ^ |C₀| * (envScale p R j t *
-      lamPow p m * p.N ^ (-(4 * p.β)))
-      = A₀ * (p.gauge Cg ^ (Mβ + e4 + 4) * Real.log p.N ^ |C₀|) *
-        (envScale p R j t * lamPow p m * p.N ^ (-(4 * p.β))) := by
-        linarith
-    _ ≤ (max A₀ a₀) * Real.log p.N ^ (max A₀ a₀) *
-        (envScale p R j t * lamPow p m * p.N ^ (-(4 * p.β))) := by
-        apply mul_le_mul_of_nonneg_right _ hX0
-        exact mul_le_mul hA0C (hLa.trans haC) (by positivity) (le_trans hA00 hA0C)
-    _ = _ := by ring
+  exact ftTh_taylor_arith hC4 hKT0 hg0 (by have := hγ1; have := hCX0; positivity)
+    (by positivity) henv0 (Real.rpow_nonneg hNpos.le _) (Real.rpow_nonneg hNpos.le _)
+    hlog1 hBsum hlamPow hA₀ ha₀ hF1 hF2 hG0le (hgpow (Mβ + e4 + 4))
 
 /-- `‖c f‖_(C^m) ≤ |c| r` when `‖f‖_(C^m) ≤ r`. -/
 theorem cnorm_const_mul_le_of_le {m : ℕ} {f : R2 → ℝ} {r : ℝ} (hr : 0 ≤ r)

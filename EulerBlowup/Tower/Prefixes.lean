@@ -306,12 +306,12 @@ theorem tower_prefixes_ring {g : RingGeom} {κc : ℝ} {Pr : Layer.Profiles} (pd
     exact ⟨T', β', (hINV (n + 1) T' β').2 h1, h2⟩
   have step' : ∀ s : {q : ℕ × Tower.TowerData g κc Pr × ℝ // INV q.1 q.2.1 q.2.2},
       ∃ s' : {q : ℕ × Tower.TowerData g κc Pr × ℝ // INV q.1 q.2.1 q.2.2},
-        s'.1.1 = s.1.1 + 1 ∧ s.1.2.1.AgreesUpTo s'.1.2.1 s.1.1 ∧
-        StageFactsRing pde K NStar Cr Cd Cg Cε En b s'.1.2.1 s.1.1 ∧
-        (s'.1.2.1.pl.P (s.1.1 + 1)).β = s.1.2.2 := by
+        s'.val.1 = s.val.1 + 1 ∧ s.val.2.1.AgreesUpTo s'.val.2.1 s.val.1 ∧
+        StageFactsRing pde K NStar Cr Cd Cg Cε En b s'.val.2.1 s.val.1 ∧
+        (s'.val.2.1.pl.P (s.val.1 + 1)).β = s.val.2.2 := by
     intro s
-    obtain ⟨T', β', h1, h2, h3, h4⟩ := step s.1.1 s.1.2.1 s.1.2.2 s.2
-    exact ⟨⟨(s.1.1 + 1, T', β'), h1⟩, rfl, h2, h3, h4⟩
+    obtain ⟨T', β', h1, h2, h3, h4⟩ := step s.val.1 s.val.2.1 s.val.2.2 s.property
+    exact ⟨⟨(s.val.1 + 1, T', β'), h1⟩, rfl, h2, h3, h4⟩
   choose G hG using step'
   have hBF' := hBF
   obtain ⟨hB1, h911, hS1, hUses1, hN1, hC1, hfree1, hsmall1, hself1, _, habs1, heps1, hjets1, hEsc1,
@@ -345,40 +345,40 @@ theorem tower_prefixes_ring {g : RingGeom} {κc : ℝ} {Pr : Layer.Profiles} (pd
   let s₁ : {q : ℕ × Tower.TowerData g κc Pr × ℝ // INV q.1 q.2.1 q.2.2} := ⟨(1, T₁, 1 / 80), hI1⟩
   let a : ℕ → {q : ℕ × Tower.TowerData g κc Pr × ℝ // INV q.1 q.2.1 q.2.2} := fun n ↦ G^[n] s₁
   have haS : ∀ n, a (n + 1) = G (a n) := fun n ↦ Function.iterate_succ_apply' G n s₁
-  have hidx : ∀ n, (a n).1.1 = n + 1 := by
+  have hidx : ∀ n, (a n).val.1 = n + 1 := by
     intro n
     induction n with
     | zero => rfl
     | succ m ih => rw [haS, (hG (a m)).1, ih]
-  have hbq : ∀ m, (a m).1.2.1.pl.base = T₁.pl.base := by
+  have hbq : ∀ m, (a m).val.2.1.pl.base = T₁.pl.base := by
     intro m
     induction m with
     | zero => rfl
     | succ m ih => rw [haS]; exact (hG (a m)).2.1.pl.base.trans ih
-  refine ⟨fun n ↦ (a (n - 1)).1.2.1, rfl, hBF, hβ1, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · change ((G s₁).1.2.1.pl.P 2).β = 1 / 80
+  refine ⟨fun n ↦ (a (n - 1)).val.2.1, rfl, hBF, hβ1, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · change ((G s₁).val.2.1.pl.P 2).β = 1 / 80
     exact (hG s₁).2.2.2
   · intro n _
-    have h := (hINV _ _ _).1 (a (n - 1)).2
+    have h := (hINV _ _ _).1 (a (n - 1)).property
     exact ⟨h.2.1, h.2.2.1⟩
   · intro n hn
     obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := ⟨n - 1, by omega⟩
-    change (a m).1.2.1.AgreesUpTo (a (m + 1)).1.2.1 (m + 1)
+    change (a m).val.2.1.AgreesUpTo (a (m + 1)).val.2.1 (m + 1)
     have h := (hG (a m)).2.1
     rw [hidx m, ← haS m] at h
     exact h
   · intro n hn
     obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := ⟨n - 1, by omega⟩
-    change (a m).1.2.1.pl.base = T₁.pl.base ∧ (a m).1.2.1.pl.t 0 = 0
-    exact ⟨hbq m, ((hINV _ _ _).1 (a m).2).2.1.t_zero⟩
+    change (a m).val.2.1.pl.base = T₁.pl.base ∧ (a m).val.2.1.pl.t 0 = 0
+    exact ⟨hbq m, ((hINV _ _ _).1 (a m).property).2.1.t_zero⟩
   · intro n hn
     obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := ⟨n - 1, by omega⟩
-    change StageFactsRing pde K NStar Cr Cd Cg Cε En b (a (m + 1)).1.2.1 (m + 1)
+    change StageFactsRing pde K NStar Cr Cd Cg Cε En b (a (m + 1)).val.2.1 (m + 1)
     have h := (hG (a m)).2.2.1
     rw [hidx m, ← haS m] at h
     exact h
   · intro n _
-    have h := (hINV _ _ _).1 (a (n - 1)).2
+    have h := (hINV _ _ _).1 (a (n - 1)).property
     exact ⟨h.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.1⟩
 
 end Tower

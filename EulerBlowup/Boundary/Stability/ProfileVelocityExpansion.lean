@@ -352,6 +352,68 @@ theorem IsProfileVelocityExpansion.mono {Ψ : ℝ^2 → ℝ} {A B : ℝ}
   ⟨h.horizontal.mono hAB, h.vertical.mono hAB, fun k ↦ (h.horizontal_deriv k).mono hAB,
     fun k ↦ (h.vertical_deriv k).mono hAB⟩
 
+/-- The order bounds of the inverse factor `w`, of `w³` and of `w - 1`, and of their first
+derivatives, at a point with `|c x₁| < 1/4`, for `0 ≤ c ≤ 1`. -/
+private theorem inverseFactor_orderBounds (hc0 : 0 ≤ c) (hc1 : c ≤ 1) {z : ℝ^2}
+    (hcz : |c * z 1| < 1 / 4) :
+    HasOrderBounds (inverseFactor c) z 0 8 ∧
+      HasOrderBounds (fun x ↦ inverseFactor c x ^ 3) z 0 64 ∧
+      (∀ k : Fin 2, HasOrderBounds (∂[k] (inverseFactor c)) z 0 (24 * c)) ∧
+      (∀ k : Fin 2, HasOrderBounds (∂[k] fun x ↦ inverseFactor c x ^ 3) z 0 (480 * c)) ∧
+      HasOrderBounds (fun x ↦ inverseFactor c x - 1) z 1 (4 * c) ∧
+      ∀ k : Fin 2, HasOrderBounds (∂[k] fun x ↦ inverseFactor c x - 1) z 0 (24 * c) := by
+  have bDw : ∀ k : Fin 2, HasOrderBounds (∂[k] (inverseFactor c)) z 0 (24 * c) := by
+    intro k
+    have h := hasOrderBounds_partialDeriv_inverseFactor_pow hc0 hc1 hcz 1 k
+    rw [show (fun x ↦ inverseFactor c x ^ 1) = inverseFactor c from
+      funext fun x ↦ pow_one _] at h
+    exact h.mono (le_of_eq (by push_cast; ring))
+  refine ⟨((hasOrderBounds_inverseFactor_pow hc0 hc1 hcz.le 1).mono (by norm_num)).congr
+      (Filter.Eventually.of_forall fun x ↦ pow_one _),
+    (hasOrderBounds_inverseFactor_pow hc0 hc1 hcz.le 3).mono (by norm_num), bDw,
+    fun k ↦ (hasOrderBounds_partialDeriv_inverseFactor_pow hc0 hc1 hcz 3 k).mono
+      (le_of_eq (by push_cast; ring)),
+    hasOrderBounds_inverseFactor_sub_one hc0 hcz.le, fun k ↦ ?_⟩
+  rw [partialDeriv_inverseFactor_sub_one]
+  exact bDw k
+
+/-- The order bounds of the profile stream near the origin: there is `Kψ ≥ 0` such that for
+every `m` and every `z` with `z₁ > 0` and `|z| < 2`, `∂₁ψ̄ + m x₀` and `∂₀ψ̄ + m x₁` vanish to
+order one with constant `Kψ + |m|` and so do their derivatives to order zero, and
+`ψ̄ - x₁ ∂₁ψ̄` and its derivatives vanish to the orders three and two with constant `Kψ`. -/
+private theorem exists_profileStream_orderBounds (hP : P.Spec) {χ : ℝ → ℝ}
+    (hχ : IsTruncationCutoff χ) :
+    ∃ Kψ, 0 ≤ Kψ ∧ ∀ (m : ℝ) (z : ℝ^2), 0 < z 1 → ‖z‖ < 2 →
+      HasOrderBounds (fun x ↦ (∂[1] P.streamFunction) x + m * x 0) z 1 (Kψ + |m|) ∧
+      HasOrderBounds (fun x ↦ (∂[0] P.streamFunction) x + m * x 1) z 1 (Kψ + |m|) ∧
+      (∀ j k : Fin 2, HasOrderBounds (∂[k] fun x ↦ (∂[j] P.streamFunction) x + m * x (1 - j))
+        z 0 (Kψ + |m|)) ∧
+      HasOrderBounds (fun x ↦ P.streamFunction x - x 1 * (∂[1] P.streamFunction) x) z 3 Kψ ∧
+      ∀ k : Fin 2, HasOrderBounds
+        (∂[k] fun x ↦ P.streamFunction x - x 1 * (∂[1] P.streamFunction) x) z 2 Kψ := by
+  obtain ⟨Kψ, hKψ, hψ⟩ := hP.exists_streamFunction_factor_bounds hχ
+  refine ⟨Kψ, hKψ, fun m z hz1 hz2 ↦ ?_⟩
+  obtain ⟨h1, h0, h2, h3, h4⟩ := hψ z hz1 hz2
+  have hU : ∀ᶠ x in 𝓝 z, 0 < x 1 ∧ ‖x‖ < 2 := by
+    have hc : Continuous fun x : ℝ^2 ↦ x 1 :=
+      (EuclideanSpace.proj (1 : Fin 2) : ℝ^2 →L[ℝ] ℝ).continuous
+    exact ((isOpen_lt continuous_const hc).inter
+      (isOpen_lt continuous_norm continuous_const)).mem_nhds ⟨hz1, hz2⟩
+  refine ⟨(HasOrderBounds.of_hasPointBounds h1 hKψ (by rw [pow_one])
+      (by rw [Nat.sub_self, pow_zero, mul_one])).add_const_mul_coord m 0,
+    (HasOrderBounds.of_hasPointBounds h0 hKψ (by rw [pow_one])
+      (by rw [Nat.sub_self, pow_zero, mul_one])).add_const_mul_coord m 1, fun j k ↦ ?_,
+    HasOrderBounds.of_hasPointBounds h3 hKψ le_rfl (le_of_eq (by norm_num)),
+    fun k ↦ HasOrderBounds.of_hasPointBounds (h4 k) hKψ le_rfl (le_of_eq (by norm_num))⟩
+  refine HasOrderBounds.partialDeriv_add_const_mul_coord ?_
+    (HasOrderBounds.of_hasPointBounds (h2 k j) hKψ (by rw [pow_zero, mul_one])
+      (by rw [Nat.zero_sub, pow_zero, mul_one])) m (1 - j)
+  refine hU.mono fun x hx ↦ ?_
+  obtain ⟨h1', h0', -⟩ := hψ x hx.1 hx.2
+  fin_cases j
+  · exact h0'.differentiableAt
+  · exact h1'.differentiableAt
+
 /-- **The expansion for an `X₁` corrected source**: for `0 < c < 1/384`, `‖Ω̃‖_{X₁} ≤ M` and
 `|Ψ_xy(0)| ≤ B`, the difference `δũ` has the near bounds of `IsProfileVelocityExpansion` with
 constant `K (M + c)`. -/
@@ -364,7 +426,7 @@ theorem exists_isProfileVelocityExpansion_of_isSource (hP : P.Spec) {χ : ℝ �
       IsProfileVelocityExpansion P c Ψ (K * (M + c)) := by
   obtain ⟨KE, hKE, hEb⟩ := exists_profileStreamError_bounds (P := P) B hB
   obtain ⟨KD, hKD, hD2⟩ := exists_isNearBound_hessian_profileStreamError (P := P) B hB
-  obtain ⟨Kψ, hKψ, hψ⟩ := hP.exists_streamFunction_factor_bounds hχ
+  obtain ⟨Kψ, hKψ, hψ⟩ := exists_profileStream_orderBounds hP hχ
   set K := 40000 * KE + 12000 * (Kψ + 66) + 200 * KD with hK
   refine ⟨K, by positivity, fun c M S ω Ψ hS hc hsrc hΩ hBs ↦ ?_⟩
   have hc0 : 0 < c := hS.scale_pos
@@ -426,67 +488,25 @@ theorem exists_isProfileVelocityExpansion_of_isSource (hP : P.Spec) {χ : ℝ �
     rw [show (3 - 1 : ℕ) = 2 from rfl]
     linarith [h2 j 0, h2 j 1]
   -- the factors `w`, `w - 1` and `g`
-  have bw : ∀ z ∈ expansionDomain c, HasOrderBounds (inverseFactor c) z 0 8 := fun z hz ↦
-    ((hasOrderBounds_inverseFactor_pow hc0.le hc1 (hcz z hz).le 1).mono (by norm_num)).congr
-      (Filter.Eventually.of_forall fun x ↦ pow_one _)
-  have bw3 : ∀ z ∈ expansionDomain c, HasOrderBounds (fun x ↦ inverseFactor c x ^ 3) z 0 64 :=
-    fun z hz ↦ (hasOrderBounds_inverseFactor_pow hc0.le hc1 (hcz z hz).le 3).mono (by norm_num)
-  have bDw : ∀ z ∈ expansionDomain c, ∀ k : Fin 2,
-      HasOrderBounds (∂[k] (inverseFactor c)) z 0 (24 * c) := by
-    intro z hz k
-    have h := hasOrderBounds_partialDeriv_inverseFactor_pow hc0.le hc1 (hcz z hz) 1 k
-    rw [show (fun x ↦ inverseFactor c x ^ 1) = inverseFactor c from
-      funext fun x ↦ pow_one _] at h
-    exact h.mono (le_of_eq (by push_cast; ring))
-  have bDw3 : ∀ z ∈ expansionDomain c, ∀ k : Fin 2,
-      HasOrderBounds (∂[k] fun x ↦ inverseFactor c x ^ 3) z 0 (480 * c) := fun z hz k ↦
-    (hasOrderBounds_partialDeriv_inverseFactor_pow hc0.le hc1 (hcz z hz) 3 k).mono
-      (le_of_eq (by push_cast; ring))
-  have bw1 : ∀ z ∈ expansionDomain c, HasOrderBounds (fun x ↦ inverseFactor c x - 1) z 1 (4 * c) :=
-    fun z hz ↦ hasOrderBounds_inverseFactor_sub_one hc0.le (hcz z hz).le
-  have bDw1 : ∀ z ∈ expansionDomain c, ∀ k : Fin 2,
-      HasOrderBounds (∂[k] fun x ↦ inverseFactor c x - 1) z 0 (24 * c) := fun z hz k ↦ by
-    rw [partialDeriv_inverseFactor_sub_one]; exact bDw z hz k
+  have hfac := fun z hz ↦ inverseFactor_orderBounds hc0.le hc1 (hcz z hz)
+  have bw := fun z hz ↦ (hfac z hz).1
+  have bw3 := fun z hz ↦ (hfac z hz).2.1
+  have bDw := fun z hz ↦ (hfac z hz).2.2.1
+  have bDw3 := fun z hz ↦ (hfac z hz).2.2.2.1
+  have bw1 := fun z hz ↦ (hfac z hz).2.2.2.2.1
+  have bDw1 := fun z hz ↦ (hfac z hz).2.2.2.2.2
   have bg : ∀ z ∈ expansionDomain c, HasOrderBounds (wallCancellation c) z 2 (24 * c ^ 2) :=
     fun z hz ↦ hasOrderBounds_wallCancellation (hcz z hz).le
   have bDg : ∀ z ∈ expansionDomain c, ∀ k : Fin 2,
       HasOrderBounds (∂[k] (wallCancellation c)) z 1 (84 * c ^ 2) :=
     fun z hz k ↦ hasOrderBounds_partialDeriv_wallCancellation (hcz z hz).le k
   -- the profile stream
-  have bΦ₁ : ∀ z ∈ expansionDomain c,
-      HasOrderBounds (fun x ↦ (∂[1] P.streamFunction) x + m * x 0) z 1 (Kψ + |m|) := by
-    intro z hz
-    obtain ⟨h1, -⟩ := hψ z (hzψ z hz).1 (hzψ z hz).2
-    exact (HasOrderBounds.of_hasPointBounds h1 hKψ (by rw [pow_one])
-      (by rw [Nat.sub_self, pow_zero, mul_one])).add_const_mul_coord m 0
-  have bΦ₀ : ∀ z ∈ expansionDomain c,
-      HasOrderBounds (fun x ↦ (∂[0] P.streamFunction) x + m * x 1) z 1 (Kψ + |m|) := by
-    intro z hz
-    obtain ⟨-, h0, -⟩ := hψ z (hzψ z hz).1 (hzψ z hz).2
-    exact (HasOrderBounds.of_hasPointBounds h0 hKψ (by rw [pow_one])
-      (by rw [Nat.sub_self, pow_zero, mul_one])).add_const_mul_coord m 1
-  have bDΦ : ∀ z ∈ expansionDomain c, ∀ j k : Fin 2,
-      HasOrderBounds (∂[k] fun x ↦ (∂[j] P.streamFunction) x + m * x (1 - j)) z 0 (Kψ + |m|) := by
-    intro z hz j k
-    obtain ⟨-, -, h2, -⟩ := hψ z (hzψ z hz).1 (hzψ z hz).2
-    refine HasOrderBounds.partialDeriv_add_const_mul_coord ?_
-      (HasOrderBounds.of_hasPointBounds (h2 k j) hKψ (by rw [pow_zero, mul_one])
-        (by rw [Nat.zero_sub, pow_zero, mul_one])) m (1 - j)
-    refine (hnb z hz).mono fun x hx ↦ ?_
-    obtain ⟨h1', h0', -⟩ := hψ x (hzψ x hx).1 (hzψ x hx).2
-    fin_cases j
-    · exact h0'.differentiableAt
-    · exact h1'.differentiableAt
-  have bf : ∀ z ∈ expansionDomain c, HasOrderBounds
-      (fun x ↦ P.streamFunction x - x 1 * (∂[1] P.streamFunction) x) z 3 Kψ := by
-    intro z hz
-    obtain ⟨-, -, -, h3, -⟩ := hψ z (hzψ z hz).1 (hzψ z hz).2
-    exact HasOrderBounds.of_hasPointBounds h3 hKψ le_rfl (le_of_eq (by norm_num))
-  have bDf : ∀ z ∈ expansionDomain c, ∀ k : Fin 2, HasOrderBounds
-      (∂[k] fun x ↦ P.streamFunction x - x 1 * (∂[1] P.streamFunction) x) z 2 Kψ := by
-    intro z hz k
-    obtain ⟨-, -, -, -, h4⟩ := hψ z (hzψ z hz).1 (hzψ z hz).2
-    exact HasOrderBounds.of_hasPointBounds (h4 k) hKψ le_rfl (le_of_eq (by norm_num))
+  have hΦ := fun z hz ↦ hψ m z (hzψ z hz).1 (hzψ z hz).2
+  have bΦ₁ := fun z hz ↦ (hΦ z hz).1
+  have bΦ₀ := fun z hz ↦ (hΦ z hz).2.1
+  have bDΦ := fun z hz ↦ (hΦ z hz).2.2.1
+  have bf := fun z hz ↦ (hΦ z hz).2.2.2.1
+  have bDf := fun z hz ↦ (hΦ z hz).2.2.2.2
   -- differentiability on the domain
   have evE : ∀ z ∈ expansionDomain c, ∀ᶠ x in 𝓝 z, DifferentiableAt ℝ E x := fun z hz ↦
     (hnb z hz).mono fun x hx ↦ (bE0 x hx).bounds.differentiableAt

@@ -290,7 +290,7 @@ theorem paperMean_normalized_potential_eq (G : C½) {φ ψ : Vec3 → ℝ}
   have heq : (fun x => φ x - ψ x) = fun _ => k := by
     apply eq_of_fderiv_eq (hφd.sub hψd) (differentiable_const k) _ 0 rfl
     intro x
-    rw [((hφ x).hasFDerivAt.sub (hψ x).hasFDerivAt).fderiv, sub_self, fderiv_fun_const, Pi.zero_apply]
+    rw [((hφ x).hasFDerivAt.sub (hψ x).hasFDerivAt).fderiv, sub_self, fderiv_fun_const]
   have hI : (∫ x in centeredCell, φ x - ψ x) = 0 := by
     rw [integral_sub (hφd.continuous.continuousOn.integrableOn_compact isCompact_centeredCell)
       (hψd.continuous.continuousOn.integrableOn_compact isCompact_centeredCell), mφ, mψ, sub_zero]

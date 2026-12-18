@@ -595,7 +595,8 @@ private theorem topRateSharp_le_Gam {d : LeafData} (hst : PreStanding d) (hL : d
     _ = (1 + d.cG.box.slopeMu) * U *
           ((1 + d.cG.box.aPrevA) * d.cG.box.vthTopHiA +
             2 * (d.epsS * (3 + 2 * d.cG.box.aOldR))) / d.cG.box.chiLoA *
-        (d.S.sTilt d.P d.N1 d.k (d.j + 1) * d.S.sigma d.j) := by grind
+        (d.S.sTilt d.P d.N1 d.k (d.j + 1) * d.S.sigma d.j) := by
+      field_simp
     _ ≤ (1 + d.cG.box.slopeMu) * U *
           ((1 + d.cG.box.aPrevA) * d.cG.box.vthTopHiA +
             2 * (d.epsS * (3 + 2 * d.cG.box.aOldR))) / d.cG.box.chiLoA *

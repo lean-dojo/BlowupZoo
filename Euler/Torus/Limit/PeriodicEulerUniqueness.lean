@@ -12,6 +12,7 @@ public import Euler.Torus.Fourier.TruncatedParentAdmissibility
 public import Euler.Torus.Limit.PeriodicEnergyCancellation
 public import Mathlib.Analysis.InnerProductSpace.Calculus
 public import Mathlib.Analysis.ODE.Gronwall
+import Mathlib.Analysis.Calculus.TangentCone.Prod
 
 /-!
 # Uniqueness of smooth periodic Euler solutions

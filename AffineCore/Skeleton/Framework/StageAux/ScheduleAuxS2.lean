@@ -451,7 +451,7 @@ theorem cross_carrier {W : StageWindows} {P : DesignParams} {εs N1 : ℝ} {k : 
   have hσ3 : sig (i' + 1) ^ 3 ≤ (Real.sqrt W.CSig * Real.exp (beta / 2 * t)) ^ 3 :=
     pow_le_pow_left₀ hpos.le hup 3
   have he3 : Real.exp (beta / 2 * t) ^ 3 = Real.exp (3 / 16 * t) := by
-    rw [← Real.exp_nat_mul]
+    rw [← exp_natCast_mul]
     congr 1
     unfold beta
     push_cast

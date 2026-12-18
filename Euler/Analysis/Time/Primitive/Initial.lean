@@ -96,7 +96,7 @@ private theorem initialRealPrimitive_norm_le (T : ℝ) (u : TimeLp T E) (t : ℝ
 /-- The initial primitive as a continuous path on `[0, T]`. -/
 @[expose] def initialPath (T : ℝ) (u : TimeLp T E) : C(Icc (0 : ℝ) T, E) :=
   ⟨fun t ↦ initialRealPrimitive T u t,
-    (initialRealPrimitive_continuous T u).comp continuous_subtype_val⟩
+    (initialRealPrimitive_continuous T u).comp continuous_subtypeVal⟩
 
 /-- The initial primitive is additive. -/
 theorem initialPath_add (T : ℝ) (hT : 0 ≤ T) (u v : TimeLp T E) :
@@ -106,7 +106,7 @@ theorem initialPath_add (T : ℝ) (hT : 0 ≤ T) (u v : TimeLp T E) :
     (primitivePath T u t - primitivePath T u ⟨0, le_rfl, hT⟩) +
       (primitivePath T v t - primitivePath T v ⟨0, le_rfl, hT⟩)
   rw [primitivePath_add]
-  simp only [ContinuousMap.add_apply]
+  simp only [add_apply]
   abel
 
 /-- The initial primitive is homogeneous. -/
@@ -116,7 +116,7 @@ private theorem initialPath_smul (T : ℝ) (hT : 0 ≤ T) (a : ℝ) (u : TimeLp 
   change primitivePath T (a • u) t - primitivePath T (a • u) ⟨0, le_rfl, hT⟩ =
     a • (primitivePath T u t - primitivePath T u ⟨0, le_rfl, hT⟩)
   rw [primitivePath_smul]
-  simp only [ContinuousMap.smul_apply, smul_sub]
+  simp only [smul_apply, smul_sub]
 
 /-- The initial primitive path has uniform norm at most `√T ‖u‖`. -/
 theorem initialPath_norm_le (T : ℝ) (u : TimeLp T E) :

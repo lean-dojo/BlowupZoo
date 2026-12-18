@@ -8,6 +8,7 @@ This file has been modified from its original form in fluid_lean
 -/
 module
 
+import Mathlib.Analysis.Calculus.TangentCone.Prod
 import BoussinesqBlowup.Analysis.DiffToolkit
 import BoussinesqBlowup.Analysis.TimeIntegral
 import BoussinesqBlowup.Evolution.StageLaws.Laws.Regularity
@@ -933,7 +934,7 @@ private theorem recipeOpsN_s_pot_6_aux_prim_step {a b : ℝ} (hab : a < b) (N : 
     · have hsw : ContDiffOn ℝ (N : WithTop ℕ∞)
           (fun z : ℝ × (ℝ × R2) ↦ f (z.2, z.1)) (Icc a b ×ˢ S) :=
         hf.comp (contDiffOn_snd.prodMk contDiffOn_fst) (fun z hz ↦ ⟨hz.2, hz.1⟩)
-      exact (ContinuousLinearMap.smulRightL ℝ (ℝ × (ℝ × R2)) E
+      exact (ContinuousLinearMap.smulRightL ℝ ℝ ℝ (ℝ × (ℝ × R2)) E
         (ContinuousLinearMap.fst ℝ ℝ (ℝ × R2))).contDiff.comp_contDiffOn hsw
     · exact (Evolution.smoothFamN_primitive_aux_nat hab N g hgs).clm_comp contDiffOn_const
   · rintro ⟨τ, p⟩ ⟨hτ, hp⟩

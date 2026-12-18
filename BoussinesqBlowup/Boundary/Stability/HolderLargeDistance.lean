@@ -702,14 +702,11 @@ theorem holder_le (hS : SeparatedPairCertificates P A v b rate Y Y₂) (j : Fin 
   have hhn : 0 < ‖x - z‖ := norm_pos_iff.2 hh
   have hρ0 := hS.separation_pos
   have hsρ : √b.separation ≤ √‖x - z‖ := Real.sqrt_le_sqrt hρ
-  -- at distance at least `ρ` the gap weight is at most `G/√ρ`
-  have hgρ : holderGap j (x - z) ≤ holderGapBound j / √b.separation := by
-    refine (holderGap_le_div_sqrt j hh).trans ?_
-    have hG : 0 ≤ holderGapBound j := (mul_nonneg hg (Real.sqrt_nonneg _)).trans
-      (holderGap_mul_sqrt_norm_le j (x - z))
-    exact div_le_div_of_nonneg_left hG (Real.sqrt_pos.2 hρ0) hsρ
   have hG : 0 ≤ holderGapBound j := (mul_nonneg hg (Real.sqrt_nonneg _)).trans
     (holderGap_mul_sqrt_norm_le j (x - z))
+  -- at distance at least `ρ` the gap weight is at most `G/√ρ`
+  have hgρ : holderGap j (x - z) ≤ holderGapBound j / √b.separation :=
+    (holderGap_le_div_sqrt j hh).trans (div_le_div_of_nonneg_left hG (Real.sqrt_pos.2 hρ0) hsρ)
   have hY₂Y : Y₂ ≤ Y := by linarith [hS.cover]
   -- the base point and the partner
   set p := if base then x else z with hp_def
@@ -717,9 +714,7 @@ theorem holder_le (hS : SeparatedPairCertificates P A v b rate Y Y₂) (j : Fin 
   have hp : p ∈ quadrant := by rw [hp_def]; split_ifs <;> assumption
   have hq : q ∈ quadrant := by rw [hq_def]; split_ifs <;> assumption
   have hgsym : holderGap j (x - z) = holderGap j (p - q) := by
-    rw [hp_def, hq_def]; split_ifs
-    · rfl
-    · exact (holderGap_sub_comm j x z).symm
+    rw [hp_def, hq_def]; split_ifs <;> [rfl; exact (holderGap_sub_comm j x z).symm]
   have hpq : p ≠ q := by rw [hp_def, hq_def]; split_ifs <;> [exact hxz; exact hxz.symm]
   -- the damping
   have hdamp := P.holderDampingCoefficient_le_of_lipschitz j p hxz

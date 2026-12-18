@@ -144,8 +144,8 @@ theorem freqTr_rotComp (R : Space ≃ₗᵢ[ℝ] Space) (A : Coef →L[ℂ] Coef
     have h1 : rotComp R A (φ.toLp 2) = ψ.toLp 2 := by
       refine Lp.ext ?_
       have hc := (LinearIsometryEquiv.measurePreserving R.symm).quasiMeasurePreserving.ae_eq_comp
-        (SchwartzMap.coeFn_toLp φ 2 (volume : Measure Space))
-      filter_upwards [coeFn_rotComp R A (φ.toLp 2), SchwartzMap.coeFn_toLp ψ 2 (volume : Measure Space), hc]
+        (SchwartzMap.coeFn_toLp φ (p := 2) two_ne_zero (volume : Measure Space))
+      filter_upwards [coeFn_rotComp R A (φ.toLp 2), SchwartzMap.coeFn_toLp ψ (p := 2) two_ne_zero (volume : Measure Space), hc]
         with x h2 h3 h4
       rw [h2, h3, hψ]
       simp only [Function.comp_apply] at h4
@@ -156,8 +156,8 @@ theorem freqTr_rotComp (R : Space ≃ₗᵢ[ℝ] Space) (A : Coef →L[ℂ] Coef
     rw [h1, h5, h6]
     refine Lp.ext ?_
     have hc := (LinearIsometryEquiv.measurePreserving R.symm).quasiMeasurePreserving.ae_eq_comp
-      (SchwartzMap.coeFn_toLp (𝓕 φ) 2 (volume : Measure Space))
-    filter_upwards [coeFn_rotComp R A ((𝓕 φ).toLp 2), SchwartzMap.coeFn_toLp (𝓕 ψ) 2 (volume : Measure Space), hc]
+      (SchwartzMap.coeFn_toLp (𝓕 φ) (p := 2) two_ne_zero (volume : Measure Space))
+    filter_upwards [coeFn_rotComp R A ((𝓕 φ).toLp 2), SchwartzMap.coeFn_toLp (𝓕 ψ) (p := 2) two_ne_zero (volume : Measure Space), hc]
       with x h2 h3 h4
     rw [h2, h3]
     simp only [Function.comp_apply] at h4

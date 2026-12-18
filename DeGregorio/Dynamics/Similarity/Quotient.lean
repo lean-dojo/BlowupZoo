@@ -152,7 +152,7 @@ private theorem LocalInitialization.exists_abs_vorticity_le :
   obtain ⟨K, hK⟩ := exists_lipschitzWith_interpolatedProfile exactSlopes
   set M : ℝ := K + √((5000 / 291) * 10) * energyThreshold with hM
   have hE : 0 ≤ energyThreshold := by norm_num [energyThreshold]
-  have hM0 : 0 ≤ M := add_nonneg K.2 (mul_nonneg (Real.sqrt_nonneg _) hE)
+  have hM0 : 0 ≤ M := add_nonneg K.val_nonneg (mul_nonneg (Real.sqrt_nonneg _) hE)
   have hpos : ∀ s, 0 ≤ s → ∀ y, 0 < y → |g.fields.vorticity y s| ≤ M * y := by
     intro s hs y hy
     rcases lt_or_ge y 10 with hy10 | hy10

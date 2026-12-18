@@ -248,11 +248,11 @@ private theorem tower_timeSmooth_aux_bgN {n : ℕ∞} (nn : ℕ) (T' : ℝ) (hT 
   obtain ⟨-, hΓs, -⟩ := tower_layers_reg_aux_steerProf F (g := g)
   obtain ⟨hstV, hstO⟩ := tower_timeSmooth_aux_steerN F (g := g) υ (xcOf F Z) (hυ.mono hI0)
       (hxc.mono hI0) (fun t ht ↦ (hok t (hI0 ht)).1)
-  have hGi := fun (i : Fin nn) ↦ ((hf i.val i.2).1).mono (hIi i.val i.2) (subset_refl _)
-  have hOi := fun (i : Fin nn) ↦ ((hf i.val i.2).2.1).mono (hIi i.val i.2) (subset_refl _)
+  have hGi := fun (i : Fin nn) ↦ ((hf i.val i.isLt).1).mono (hIi i.val i.isLt) (subset_refl _)
+  have hOi := fun (i : Fin nn) ↦ ((hf i.val i.isLt).2.1).mono (hIi i.val i.isLt) (subset_refl _)
   have hWi := fun (i : Fin nn) (q : Fin 2) ↦
-      ((hf i.val i.2).2.2 q).mono (hIi i.val i.2) (subset_refl _)
-  have hxi := fun (i : Fin nn) ↦ (hnodes i.val i.2).mono (hIi i.val i.2)
+      ((hf i.val i.isLt).2.2 q).mono (hIi i.val i.isLt) (subset_refl _)
+  have hxi := fun (i : Fin nn) ↦ (hnodes i.val i.isLt).mono (hIi i.val i.isLt)
   have hxcI := hxc.mono hI0
   have hTh_eq : (bg F Kop Pr κc ops Z υ nn).Th = fun t x ↦ F.rbase.GamBar (x + nodeN F Z nn t) +
       ∑ i : Fin nn, (fieldOf F Kop Pr κc ops Z υ i.val).Gam t
@@ -354,7 +354,7 @@ private theorem tower_timeSmooth_aux_conjN {n : ℕ∞} (Z : ℝ → E F) (nn : 
   have hcfi : ContDiffOn ℝ n (fun u ↦ (conjFactor F Z nn u)⁻¹) I := hcf.inv hne
   have hsm : ContDiff ℝ ⊤ fun c : ℝ ↦
       (EuclideanSpace.proj (𝕜 := ℝ) (1 : Fin 2)).smulRight (c • (e 1 : R2)) :=
-    (ContinuousLinearMap.smulRightL ℝ R2 R2
+    (ContinuousLinearMap.smulRightL ℝ ℝ ℝ R2 R2
       (EuclideanSpace.proj (𝕜 := ℝ) (1 : Fin 2))).contDiff.comp (contDiff_id.smul contDiff_const)
   have hD : ContDiffOn ℝ n (conjDiag F Z nn) I := by
     unfold conjDiag
@@ -643,18 +643,18 @@ theorem tower_timeSmooth (hK : Ring3D.KaxiFacts g.r₀ Kop)
         (bg F Kop Pr κc ops Z υ (i.val + 1)).U t (XtOf F Z i t)) I := by
       refine contDiffOn_pi.2 fun idx ↦ ?_
       change ContDiffOn ℝ n (fun t ↦
-          (-(∑ a ∈ Finset.range (idx.1.1.val + 1), ∑ b ∈ Finset.range (idx.1.2.val + 1),
+          (-(∑ a ∈ Finset.range (idx.val.1.val + 1), ∑ b ∈ Finset.range (idx.val.2.val + 1),
           Analysis.truncJet (F.P (i.val + 1)).M ((bg F Kop Pr κc ops Z υ (i.val + 1)).U t) 0 a b *
-            ((Nat.factorial idx.1.1.val : ℝ) * Nat.factorial idx.1.2.val /
+            ((Nat.factorial idx.val.1.val : ℝ) * Nat.factorial idx.val.2.val /
               (Nat.factorial a * Nat.factorial b)) *
-            (XtOf F Z i t).coeff (idx.1.1.val - a + 1) (idx.1.2.val - b) /
-              ((Nat.factorial (idx.1.1.val - a) : ℝ) * Nat.factorial (idx.1.2.val - b))) -
-        (∑ a ∈ Finset.range (idx.1.1.val + 1), ∑ b ∈ Finset.range (idx.1.2.val + 1),
+            (XtOf F Z i t).coeff (idx.val.1.val - a + 1) (idx.val.2.val - b) /
+              ((Nat.factorial (idx.val.1.val - a) : ℝ) * Nat.factorial (idx.val.2.val - b))) -
+        (∑ a ∈ Finset.range (idx.val.1.val + 1), ∑ b ∈ Finset.range (idx.val.2.val + 1),
           Analysis.truncJet (F.P (i.val + 1)).M ((bg F Kop Pr κc ops Z υ (i.val + 1)).U t) 1 a b *
-            ((Nat.factorial idx.1.1.val : ℝ) * Nat.factorial idx.1.2.val /
+            ((Nat.factorial idx.val.1.val : ℝ) * Nat.factorial idx.val.2.val /
               (Nat.factorial a * Nat.factorial b)) *
-            (XtOf F Z i t).coeff (idx.1.1.val - a) (idx.1.2.val - b + 1) /
-              ((Nat.factorial (idx.1.1.val - a) : ℝ) * Nat.factorial (idx.1.2.val - b))))) I
+            (XtOf F Z i t).coeff (idx.val.1.val - a) (idx.val.2.val - b + 1) /
+              ((Nat.factorial (idx.val.1.val - a) : ℝ) * Nat.factorial (idx.val.2.val - b))))) I
       refine (ContDiffOn.neg (ContDiffOn.sum fun a _ ↦ ContDiffOn.sum fun b _ ↦ ?_)).sub
         (ContDiffOn.sum fun a _ ↦ ContDiffOn.sum fun b _ ↦ ?_)
       · exact (((hjet 0 a b).mul contDiffOn_const).mul (hco _ _)).div_const _
@@ -773,18 +773,18 @@ theorem stage_path_smooth_aux_layerRows {n : ℕ∞}
       (bg F Kop Pr κc ops Z υ (i.val + 1)).U t (XtOf F Z i t)) I := by
     refine contDiffOn_pi.2 fun idx ↦ ?_
     change ContDiffOn ℝ n (fun t ↦
-        (-(∑ a ∈ Finset.range (idx.1.1.val + 1), ∑ b ∈ Finset.range (idx.1.2.val + 1),
+        (-(∑ a ∈ Finset.range (idx.val.1.val + 1), ∑ b ∈ Finset.range (idx.val.2.val + 1),
         Analysis.truncJet (F.P (i.val + 1)).M ((bg F Kop Pr κc ops Z υ (i.val + 1)).U t) 0 a b *
-          ((Nat.factorial idx.1.1.val : ℝ) * Nat.factorial idx.1.2.val /
+          ((Nat.factorial idx.val.1.val : ℝ) * Nat.factorial idx.val.2.val /
             (Nat.factorial a * Nat.factorial b)) *
-          (XtOf F Z i t).coeff (idx.1.1.val - a + 1) (idx.1.2.val - b) /
-            ((Nat.factorial (idx.1.1.val - a) : ℝ) * Nat.factorial (idx.1.2.val - b))) -
-      (∑ a ∈ Finset.range (idx.1.1.val + 1), ∑ b ∈ Finset.range (idx.1.2.val + 1),
+          (XtOf F Z i t).coeff (idx.val.1.val - a + 1) (idx.val.2.val - b) /
+            ((Nat.factorial (idx.val.1.val - a) : ℝ) * Nat.factorial (idx.val.2.val - b))) -
+      (∑ a ∈ Finset.range (idx.val.1.val + 1), ∑ b ∈ Finset.range (idx.val.2.val + 1),
         Analysis.truncJet (F.P (i.val + 1)).M ((bg F Kop Pr κc ops Z υ (i.val + 1)).U t) 1 a b *
-          ((Nat.factorial idx.1.1.val : ℝ) * Nat.factorial idx.1.2.val /
+          ((Nat.factorial idx.val.1.val : ℝ) * Nat.factorial idx.val.2.val /
             (Nat.factorial a * Nat.factorial b)) *
-          (XtOf F Z i t).coeff (idx.1.1.val - a) (idx.1.2.val - b + 1) /
-            ((Nat.factorial (idx.1.1.val - a) : ℝ) * Nat.factorial (idx.1.2.val - b))))) I
+          (XtOf F Z i t).coeff (idx.val.1.val - a) (idx.val.2.val - b + 1) /
+            ((Nat.factorial (idx.val.1.val - a) : ℝ) * Nat.factorial (idx.val.2.val - b))))) I
     refine (ContDiffOn.neg (ContDiffOn.sum fun a _ ↦ ContDiffOn.sum fun b _ ↦ ?_)).sub
       (ContDiffOn.sum fun a _ ↦ ContDiffOn.sum fun b _ ↦ ?_)
     · exact (((hjet 0 a b).mul contDiffOn_const).mul (hco _ _)).div_const _
@@ -841,8 +841,8 @@ private theorem stage_path_smooth_aux_bgThN {n : ℕ∞} (nn : ℕ) (T' : ℝ) (
   set I : Set ℝ := Icc (F.tIn nn) T'
   have hIi : ∀ i, i < nn → I ⊆ Icc (F.tIn i) T' := fun i hi ↦ Icc_subset_Icc_left (hmono i hi)
   obtain ⟨-, hΓs, -⟩ := tower_layers_reg_aux_steerProf F (g := g)
-  have hGi := fun (i : Fin nn) ↦ (hf i.val i.2).mono (hIi i.val i.2) (subset_refl _)
-  have hxi := fun (i : Fin nn) ↦ (hnodes i.val i.2).mono (hIi i.val i.2)
+  have hGi := fun (i : Fin nn) ↦ (hf i.val i.isLt).mono (hIi i.val i.isLt) (subset_refl _)
+  have hxi := fun (i : Fin nn) ↦ (hnodes i.val i.isLt).mono (hIi i.val i.isLt)
   have hTh_eq : (bg F Kop Pr κc ops Z υ nn).Th = fun t x ↦ F.rbase.GamBar (x + nodeN F Z nn t) +
       ∑ i : Fin nn, (fieldOf F Kop Pr κc ops Z υ i.val).Gam t
         (x + (nodeN F Z nn t - nodeN F Z i.val t)) := by

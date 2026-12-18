@@ -206,8 +206,8 @@ theorem packetInverse_joint_continuous (Y : Icc (0 : ℝ) A.T → ℝ^3 → ℝ^
 
 /-- The frame at `(t, x)` as a continuous linear equivalence, with the inverse frame as inverse. -/
 def frameEquiv (t : Icc (0 : ℝ) A.T) (x : ℝ^3) : ℝ^3 ≃L[ℝ] ℝ^3 :=
-  ContinuousLinearEquiv.equivOfInverse (A.frame.field t x) (A.inverse.field t x)
-    (A.inverse_left t x) (A.inverse_right t x)
+  ContinuousLinearEquiv.ofContinuousLinearMap (A.frame.field t x) (A.inverse.field t x)
+    (ContinuousLinearMap.ext (A.inverse_right t x)) (ContinuousLinearMap.ext (A.inverse_left t x))
 
 /-- The time-lifted normalized particle map `(t, x) ↦ (t, packetPosition (t, x))`. -/
 def packetLift (q : ℝ × ℝ^3) : ℝ × ℝ^3 := (q.1,A.packetPosition q)

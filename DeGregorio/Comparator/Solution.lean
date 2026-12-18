@@ -192,6 +192,78 @@ variable (p : Dynamics.LocalInitialization (Certificates.energyThreshold ^ 2))
 local notation "ρ₀" => ofRates g.forwardRate g.forwardRate
 local notation "ω₀" => physicallyReconstructedFields ρ₀ (actualFields g.fields.vorticity)
 
+/-- The profile part of the conclusions: the continuous representative `Ω` of the limiting graph
+has `H¹` derivative `Ω'`, the derivative `V` of the limiting velocity is locally integrable and is
+almost everywhere the Hilbert transform of `Ω`, the pair solves the stationary equation almost
+everywhere, and `Ω` is not almost everywhere zero. -/
+private theorem solution_of_blowup_profile
+    (blow : PhysicalStationaryBlowup (actualFields g.fields.vorticity) g.forwardRate g.forwardRate
+      (Ioo 0 (ρ₀).lifetime)) :
+    HasH1Derivative (realLineRepresentative blow.profile)
+        (realLineCoordinateCLM (singleDerivIndex 1 0) blow.profile) ∧
+      LocallyIntegrable (deriv blow.velocity) ∧
+      (∀ᵐ x, HasHilbertTransformAt (realLineRepresentative blow.profile) x
+        (deriv blow.velocity x)) ∧
+      (∀ᵐ x, (blow.rate * x + ∫ y in (0 : ℝ)..x, deriv blow.velocity y) *
+          (realLineCoordinateCLM (singleDerivIndex 1 0) blow.profile : ℝ → ℝ) x =
+        (blow.rate + deriv blow.velocity x) * realLineRepresentative blow.profile x) ∧
+      ¬ realLineRepresentative blow.profile =ᵐ[volume] 0 := by
+  set Ω := realLineRepresentative blow.profile with hΩ
+  set Ω' : ℝ → ℝ := (realLineCoordinateCLM (singleDerivIndex 1 0) blow.profile : ℝ → ℝ)
+    with hΩ'
+  have hΩ'2 : MemLp Ω' 2 := Lp.memLp _
+  have hΩ'loc : LocallyIntegrable Ω' := hΩ'2.locallyIntegrable (by norm_num)
+  have hinterval : ∀ a b : ℝ, IntervalIntegrable Ω' volume a b := fun a b ↦
+    (hΩ'loc.integrableOn_isCompact isCompact_uIcc).intervalIntegrable
+  have hH1 : HasH1Derivative Ω Ω' := by
+    refine ⟨memLp_realLineRepresentative _, hΩ'2, fun a b ↦ ?_⟩
+    change lineRepresentative _ Ω' b - lineRepresentative _ Ω' a = _
+    simp only [lineRepresentative]
+    rw [← intervalIntegral.integral_interval_sub_left (hinterval 0 b) (hinterval 0 a)]
+    ring
+  have hΩdiff : ∀ᵐ x, HasDerivAt Ω (Ω' x) x :=
+    ae_hasDerivAt_lineRepresentative_of_locallyIntegrable hΩ'loc
+  have hΩint : Integrable Ω :=
+    blow.continuous_profile.integrable_of_hasCompactSupport blow.compact_profile
+  set V := deriv blow.velocity with hV
+  have hVloc : LocallyIntegrable V :=
+    blow.hilbert_pair.memLp_right.locallyIntegrable (by norm_num)
+  have hPVae : ∀ᵐ x, HasHilbertTransformAt Ω x (V x) := by
+    obtain ⟨F, hF, hVF⟩ := blow.hilbert_pair
+    have h := hasHilbertPV_hilbertTransform_re_ae_of_ae_differentiableAt hΩint
+      (hΩdiff.mono fun x hx ↦ hx.differentiableAt) F hF
+    filter_upwards [h, hVF] with x hx hvx
+    have hre : V x = (hilbertTransform F x).re := by
+      rw [← hvx, Complex.ofReal_re]
+    rw [hre]
+    exact hasHilbertTransformAt_iff.mpr hx
+  have hvelint : ∀ x, blow.velocity x = ∫ y in (0 : ℝ)..x, V y := by
+    have hcont := continuous_lineRepresentative (f := blow.velocity) hVloc
+    have heq : blow.velocity = lineRepresentative blow.velocity V :=
+      (blow.continuous_velocity.ae_eq_iff_eq volume hcont).mp
+        blow.weak_derivative.ae_eq_lineRepresentative
+    intro x
+    have h0 := congrFun heq 0
+    have hx := congrFun heq x
+    rw [blow.velocity_zero] at h0
+    simp only [lineRepresentative, intervalIntegral.integral_same] at h0 hx
+    linarith
+  have hstat : ∀ᵐ x, (blow.rate * x + ∫ y in (0 : ℝ)..x, V y) * Ω' x =
+      (blow.rate + V x) * Ω x := by
+    filter_upwards [blow.stationary, hΩdiff] with x hx hdx
+    simp only [stationaryResidual, one_mul] at hx
+    rw [← hV] at hx
+    rw [← hvelint x, ← hdx.deriv]
+    linarith
+  have hne : ¬ Ω =ᵐ[volume] 0 := by
+    intro h
+    have hsq : (fun x ↦ Ω x ^ 2) =ᵐ[volume] fun _ ↦ (0 : ℝ) :=
+      h.mono fun x hx ↦ by simp only [Pi.zero_apply] at hx; simp [hx]
+    have hpos := blow.integral_sq_pos
+    rw [← hΩ, integral_congr_ae hsq, integral_zero] at hpos
+    exact lt_irrefl 0 hpos
+  exact ⟨hH1, hVloc, hPVae, hstat, hne⟩
+
 /-- The challenge's conclusions for the solution and the stationary limit of
 `DeGregorio.blowup`, before the existential packaging: the physical vorticity is a classical
 solution, and it is an expanding asymptotically self-similar singularity with the continuous
@@ -310,60 +382,10 @@ theorem solution_of_blowup
         exact (hcon x).trans (le_max_left _ _)
     exact absurd hnorm (not_lt.mpr hle)
   -- The profile.
-  set Ω := realLineRepresentative blow.profile with hΩ
+  obtain ⟨hH1, hVloc, hPVae, hstat, hne⟩ := solution_of_blowup_profile p g blow
+  set Ω := realLineRepresentative blow.profile
   set Ω' : ℝ → ℝ := (realLineCoordinateCLM (singleDerivIndex 1 0) blow.profile : ℝ → ℝ)
-    with hΩ'
-  have hΩ'2 : MemLp Ω' 2 := Lp.memLp _
-  have hΩ'loc : LocallyIntegrable Ω' := hΩ'2.locallyIntegrable (by norm_num)
-  have hinterval : ∀ a b : ℝ, IntervalIntegrable Ω' volume a b := fun a b ↦
-    (hΩ'loc.integrableOn_isCompact isCompact_uIcc).intervalIntegrable
-  have hH1 : HasH1Derivative Ω Ω' := by
-    refine ⟨memLp_realLineRepresentative _, hΩ'2, fun a b ↦ ?_⟩
-    change lineRepresentative _ Ω' b - lineRepresentative _ Ω' a = _
-    simp only [lineRepresentative]
-    rw [← intervalIntegral.integral_interval_sub_left (hinterval 0 b) (hinterval 0 a)]
-    ring
-  have hΩdiff : ∀ᵐ x, HasDerivAt Ω (Ω' x) x :=
-    ae_hasDerivAt_lineRepresentative_of_locallyIntegrable hΩ'loc
-  have hΩint : Integrable Ω :=
-    blow.continuous_profile.integrable_of_hasCompactSupport blow.compact_profile
-  set V := deriv blow.velocity with hV
-  have hVloc : LocallyIntegrable V :=
-    blow.hilbert_pair.memLp_right.locallyIntegrable (by norm_num)
-  have hPVae : ∀ᵐ x, HasHilbertTransformAt Ω x (V x) := by
-    obtain ⟨F, hF, hVF⟩ := blow.hilbert_pair
-    have h := hasHilbertPV_hilbertTransform_re_ae_of_ae_differentiableAt hΩint
-      (hΩdiff.mono fun x hx ↦ hx.differentiableAt) F hF
-    filter_upwards [h, hVF] with x hx hvx
-    have hre : V x = (hilbertTransform F x).re := by
-      rw [← hvx, Complex.ofReal_re]
-    rw [hre]
-    exact hasHilbertTransformAt_iff.mpr hx
-  have hvelint : ∀ x, blow.velocity x = ∫ y in (0 : ℝ)..x, V y := by
-    have hcont := continuous_lineRepresentative (f := blow.velocity) hVloc
-    have heq : blow.velocity = lineRepresentative blow.velocity V :=
-      (blow.continuous_velocity.ae_eq_iff_eq volume hcont).mp
-        blow.weak_derivative.ae_eq_lineRepresentative
-    intro x
-    have h0 := congrFun heq 0
-    have hx := congrFun heq x
-    rw [blow.velocity_zero] at h0
-    simp only [lineRepresentative, intervalIntegral.integral_same] at h0 hx
-    linarith
-  have hstat : ∀ᵐ x, (blow.rate * x + ∫ y in (0 : ℝ)..x, V y) * Ω' x =
-      (blow.rate + V x) * Ω x := by
-    filter_upwards [blow.stationary, hΩdiff] with x hx hdx
-    simp only [stationaryResidual, one_mul] at hx
-    rw [← hV] at hx
-    rw [← hvelint x, ← hdx.deriv]
-    linarith
-  have hne : ¬ Ω =ᵐ[volume] 0 := by
-    intro h
-    have hsq : (fun x ↦ Ω x ^ 2) =ᵐ[volume] fun _ ↦ (0 : ℝ) :=
-      h.mono fun x hx ↦ by simp only [Pi.zero_apply] at hx; simp [hx]
-    have hpos := blow.integral_sq_pos
-    rw [← hΩ, integral_congr_ae hsq, integral_zero] at hpos
-    exact lt_irrefl 0 hpos
+  set V := deriv blow.velocity
   -- Convergence in the evolving coordinates.
   have hconv : Tendsto (fun t ↦ ∫⁻ x, ENNReal.ofReal
       (convergenceWeight x * (A t * physical.vorticity (L t * x) t - Ω x) ^ 2))

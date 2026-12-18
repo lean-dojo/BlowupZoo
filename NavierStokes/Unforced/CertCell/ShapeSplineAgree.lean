@@ -116,7 +116,7 @@ theorem reflectPoly_reflectPoly (P : MvPolynomial (Fin 2) ℂ) : reflectPoly (re
       (fun k : Fin 2 => if k = 0 then (MvPolynomial.X 0 : MvPolynomial (Fin 2) ℂ) else -MvPolynomial.X 1)
       (if i = 0 then (MvPolynomial.X 0 : MvPolynomial (Fin 2) ℂ) else -MvPolynomial.X 1)) = MvPolynomial.X := by
     funext i
-    fin_cases i <;> simp
+    fin_cases i <;> simp [MvPolynomial.bind₁]
   rw [h, MvPolynomial.bind₁_X_left]
   rfl
 

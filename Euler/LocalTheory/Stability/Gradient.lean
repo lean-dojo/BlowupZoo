@@ -66,7 +66,7 @@ private theorem l2_energy_gradientIntegral (U V : Evolution T hT) (t : Icc (0 : 
   have h := le_mul_exp_integral_of_hasDerivWithinAt_le
     (k := fun r ↦ 2 * extendPath T hT U.gradientNormPath r) hT
     (extendPath_continuous T hT _).continuousOn
-    (continuous_const.mul (extendPath_continuous T hT _)).continuousOn hd hb t t.2
+    (continuous_const.mul (extendPath_continuous T hT _)).continuousOn hd hb t t.property
   simpa only [extendPath, projIcc_of_mem hT t.property,
     projIcc_of_mem hT (show (0 : ℝ) ∈ Icc 0 T from ⟨le_rfl, hT⟩), l2EnergyPath,
     ContinuousMap.coe_mk, gradientIntegral, realIntegral, intervalIntegral.integral_const_mul]

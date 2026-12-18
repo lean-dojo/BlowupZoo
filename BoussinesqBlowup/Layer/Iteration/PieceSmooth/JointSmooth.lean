@@ -11,6 +11,7 @@ module
 import BoussinesqBlowup.Analysis.PresentationCalculus
 import BoussinesqBlowup.Kit.SmoothODE
 import Mathlib.Analysis.Calculus.ContDiff.WithLp
+import Mathlib.Analysis.Calculus.TangentCone.Prod
 
 public import BoussinesqBlowup.Layer.Iteration.PieceSmooth.SliceJets
 
@@ -713,15 +714,15 @@ theorem contDiffOn_uncurry_poly_eval {S : Set ℝ} {Xt : ℝ → Analysis.Poly M
   have hXij : ∀ ij : Analysis.Idx M, ContDiffOn ℝ ∞ (fun t ↦ Xt t ij) S :=
     fun ij ↦ (contDiffOn_pi.1 hXt) ij
   have hXf : ∀ t, (fun x ↦ Analysis.Poly.eval (Xt t) x) = fun x ↦ ∑ ij : Analysis.Idx M,
-      (Xt t ij / ((Nat.factorial (ij.1.1 : ℕ) : ℝ) * (Nat.factorial (ij.1.2 : ℕ) : ℝ))) *
-        Analysis.monom ij.1.1 ij.1.2 x := by
+      (Xt t ij / ((Nat.factorial (ij.val.1 : ℕ) : ℝ) * (Nat.factorial (ij.val.2 : ℕ) : ℝ))) *
+        Analysis.monom ij.val.1 ij.val.2 x := by
     intro t; funext x
     simp only [Analysis.Poly.eval, Analysis.monom]
     exact Finset.sum_congr rfl fun ij _ ↦ by ring
   have h := piece_jointSmooth_auxJ_sum (A := S) (Finset.univ : Finset (Analysis.Idx M))
     (F := fun ij t x ↦
-      (Xt t ij / ((Nat.factorial (ij.1.1 : ℕ) : ℝ) * (Nat.factorial (ij.1.2 : ℕ) : ℝ))) *
-      Analysis.monom ij.1.1 ij.1.2 x)
+      (Xt t ij / ((Nat.factorial (ij.val.1 : ℕ) : ℝ) * (Nat.factorial (ij.val.2 : ℕ) : ℝ))) *
+      Analysis.monom ij.val.1 ij.val.2 x)
     (fun ij _ ↦ piece_jointSmooth_auxJ_smul ((hXij ij).div_const _)
       (piece_jointSmooth_auxJ_xonly (Analysis.monom_contDiff _ _)))
   exact piece_jointSmooth_auxJ_congr (fun t _ ↦ hXf t) h

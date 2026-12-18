@@ -753,6 +753,278 @@ private theorem c3v_x0_vartheta (W : StageWindows) {L : StageLetters} (P : Desig
     conv_lhs => rw [e, hphi]
     rfl
 
+/-- The tilt scales of the layers strictly above `i` and up to `n - 1` sum to at most `εs`, so
+`Σ_{i < l ≤ n - 1} 2 Cϑ s_{l+1} ≤ 2 Cϑ εs`, by the tail bound of the schedule. -/
+private theorem c3v_tilt_sum_le (W : StageWindows) {L : StageLetters} (P : DesignParams)
+    {ε εs : ℝ} (N1 : ℝ) (k : ℕ → ℕ) (n : ℕ) (hW : W.Valid) (hP : P.Admissible) (hεs : 0 < εs)
+    (hεs14 : εs ≤ 1 / 4) (hH : hypH W L P ε εs N1 k (Protocol.readout W P N1 k) (n + 1))
+    (hsched : ScheduleFacts W P εs N1 k (Protocol.readout W P N1 k).sigma)
+    (i : Fin (n + 1)) (hin : i.val < n) :
+    (∑ l : Fin (n + 1), if i < l ∧ l ≤ (⟨n - 1, by omega⟩ : Fin (n + 1))
+      then 2 * W.Cvth * tiltScaleAt (protocolData W.CS P N1 k) l else 0) ≤ 2 * W.Cvth * εs := by
+  set pd := protocolData W.CS P N1 k
+  set S := Protocol.readout W P N1 k
+  have hCv : 1 < W.Cvth := hW.Cvth_gt
+  have hsT := c3s_sTilt hH hsched
+  have hsTail := c3s_sTilt_tail hH hsched
+  have hterm : ∀ l : Fin (n + 1), (if i < l ∧ l ≤ (⟨n - 1, by omega⟩ : Fin (n + 1))
+      then 2 * W.Cvth * tiltScaleAt pd l else 0) ≤
+      2 * W.Cvth * (if i < l ∧ l ≤
+        (⟨n - 1, by omega⟩ : Fin (n + 1)) then S.sTilt P N1 k (l.val + 1) else 0) := by
+    intro l
+    split_ifs with hl
+    · rw [c3v_S_sTilt_succ]
+    · simp
+  refine (Finset.sum_le_sum fun l _ ↦ hterm l).trans ?_
+  rw [← Finset.mul_sum]
+  refine mul_le_mul_of_nonneg_left ?_ (by linarith)
+  have hre : (∑ l : Fin (n + 1), if i < l ∧ l ≤ (⟨n - 1, by omega⟩ : Fin (n + 1))
+      then S.sTilt P N1 k (l.val + 1) else 0) = ∑ q ∈ Finset.Ioc (i.val + 1) n,
+        S.sTilt P N1 k q := by
+    rw [Finset.sum_ite, Finset.sum_const_zero, add_zero]
+    refine Finset.sum_nbij' (fun l ↦ l.val + 1) (fun q ↦ ⟨min (q - 1) n, by omega⟩) ?_ ?_ ?_ ?_ ?_
+    · intro l hl
+      simp only [Finset.mem_filter, Finset.mem_univ, true_and, Fin.lt_def, Fin.le_def] at hl
+      simp only [Finset.mem_Ioc]; omega
+    · intro q hq
+      simp only [Finset.mem_Ioc] at hq
+      simp only [Finset.mem_filter, Finset.mem_univ, true_and, Fin.lt_def, Fin.le_def]
+      constructor <;> simp <;> omega
+    · intro l hl
+      simp only [Finset.mem_filter, Finset.mem_univ, true_and, Fin.lt_def, Fin.le_def] at hl
+      ext; simp; omega
+    · intro q hq
+      simp only [Finset.mem_Ioc] at hq
+      simp only; omega
+    · intro l _; rfl
+  rw [hre]
+  have ht1 := hsTail (i.val + 1) n (by omega) (by omega) (by omega)
+  have hs1 : S.sTilt P N1 k (i.val + 1) ≤ 1 := by
+    rcases Nat.eq_zero_or_pos i.val with hi0 | hi0
+    · rw [hi0, zero_add, Skeleton.ReadoutDict.readout_sTilt_succ]
+      change (Readout.inputs pd 0).sAngle ≤ 1
+      rw [Skeleton.ReadoutDict.inputs_eq_scheduleOf]
+      exact hP.sStar_lt_one.le
+    · exact ((hsT (i.val + 1) (by omega) (by omega)).2).trans (by linarith)
+  calc ∑ q ∈ Finset.Ioc (i.val + 1) n, S.sTilt P N1 k q ≤ εs * S.sTilt P N1 k (i.val + 1) := ht1
+    _ ≤ εs * 1 := mul_le_mul_of_nonneg_left hs1 hεs.le
+    _ = εs := mul_one _
+
+/-- At a state whose relative tilts below `n` lie in `[cv/2 sc_l, 2 Cϑ sc_l]`, with the tilt sums
+above every layer at most `2 Cϑ εs ≤ 1/6`, every angle `θ_{k,q}` with `k ≤ q < n` lies in
+`[0, 1/6]`. -/
+private theorem theta_window_of_tilts {n : ℕ} (Pl : Planting (n + 1)) (y : StageState (n + 1))
+    (sc : ℕ → ℝ) {cv Cv εs : ℝ} (hcv : 0 < cv) (hCv : 1 < Cv)
+    (hsc : ∀ l : ℕ, l < n + 1 → 0 < sc l)
+    (hvth : ∀ l : Fin (n + 1), l.val < n →
+      cv / 2 * sc l ≤ relTilt Pl y l ∧ relTilt Pl y l ≤ 2 * Cv * sc l)
+    (hsum : ∀ i : Fin (n + 1), i.val < n →
+      (∑ l : Fin (n + 1), if i < l ∧ l ≤ (⟨n - 1, by omega⟩ : Fin (n + 1))
+        then 2 * Cv * sc l else 0) ≤ 2 * Cv * εs)
+    (hCvεs : 2 * Cv * εs ≤ 1 / 6) :
+    ∀ k q : Fin (n + 1), k ≤ q → q.val < n →
+      0 ≤ thetaIdx Pl y k q ∧ thetaIdx Pl y k q ≤ 1 / 6 := by
+  intro k q hkq hq
+  obtain ⟨hlo, hhi⟩ := thetaIdx_window Pl y k q hkq
+    (lo := fun _ ↦ 0) (hi := fun l ↦ 2 * Cv * sc l)
+    (fun l _ hlq ↦ ⟨le_trans (by have := hsc l (by omega); nlinarith)
+      (hvth l (by have := Fin.le_def.1 hlq; omega)).1,
+        (hvth l (by have := Fin.le_def.1 hlq; omega)).2⟩)
+  have h0 : (0 : ℝ) ≤ ∑ l : Fin (n + 1), if k < l ∧ l ≤ q then (0 : ℝ) else 0 :=
+    Finset.sum_nonneg fun l _ ↦ by split_ifs <;> exact le_rfl
+  have hmono : (∑ l : Fin (n + 1), if k < l ∧ l ≤ q then 2 * Cv * sc l else 0) ≤
+      ∑ l : Fin (n + 1), if k < l ∧
+      l ≤ (⟨n - 1, by omega⟩ : Fin (n + 1)) then 2 * Cv * sc l else 0 := by
+    refine Finset.sum_le_sum fun l _ ↦ ?_
+    by_cases h1 : k < l ∧ l ≤ q
+    · have h2 : k < l ∧ l ≤ (⟨n - 1, by omega⟩ : Fin (n + 1)) :=
+        ⟨h1.1, Fin.le_def.2 (by have := Fin.le_def.1 h1.2; simp; omega)⟩
+      rw [ite_eq_left h1, ite_eq_left h2]
+    · rw [ite_eq_right h1]
+      split_ifs
+      · have := hsc l l.isLt; nlinarith
+      · exact le_rfl
+  exact ⟨h0.trans hlo, hhi.trans (hmono.trans ((hsum k (by omega)).trans hCvεs))⟩
+
+/-- At a state whose relative tilts below `n` lie in `[cv/2 sc_l, 2 Cϑ sc_l]`, with the polar angle
+of layer `n - 1` at most `cv/4 sc_{n-1}` and the tilt sums at most `2 Cϑ εs ≤ 1/6`, every polar
+angle `φ_i` with `i + 1 < n` is below `π/2`. -/
+private theorem tiltChart_lt_of_tilts {n : ℕ} (Pl : Planting (n + 1)) (y : StageState (n + 1))
+    (sc : ℕ → ℝ) {cv Cv εs : ℝ} (hcv : 0 < cv) (hcv23 : cv < 2 / 3)
+    (hεs : 0 < εs) (hεs14 : εs ≤ 1 / 4) (hsc : ∀ l : ℕ, l < n + 1 → 0 < sc l)
+    (hsc_le : ∀ l : ℕ, 1 ≤ l → l < n + 1 → sc l ≤ εs)
+    (hvth : ∀ l : Fin (n + 1), l.val < n →
+      cv / 2 * sc l ≤ relTilt Pl y l ∧ relTilt Pl y l ≤ 2 * Cv * sc l)
+    (hphi : 2 ≤ n → |tiltChart Pl y ⟨n - 1, by omega⟩| ≤ cv / 4 * sc (n - 1))
+    (hsum : ∀ i : Fin (n + 1), i.val < n →
+      (∑ l : Fin (n + 1), if i < l ∧ l ≤ (⟨n - 1, by omega⟩ : Fin (n + 1))
+        then 2 * Cv * sc l else 0) ≤ 2 * Cv * εs)
+    (hCvεs : 2 * Cv * εs ≤ 1 / 6) :
+    ∀ i : Fin (n + 1), i.val + 1 < n → |tiltChart Pl y i| < Real.pi / 2 := by
+  intro i hi'
+  have hi : i.val < n := by omega
+  have hip : i ≤ (⟨n - 1, by omega⟩ : Fin (n + 1)) := Fin.le_def.2 (by simp; omega)
+  have h := c3_abs_tiltChart_le Pl y i ⟨n - 1, by omega⟩ hip
+    (hi := fun l ↦ 2 * Cv * sc l)
+    (fun l _ hlp ↦ ⟨le_trans (by have := hsc l (by omega); nlinarith) (hvth l (by
+      grind)).1, (hvth l (by
+      grind)).2⟩) (hphi (by omega))
+  have hs := hsum i hi
+  have hpar : cv / 4 * sc (n - 1) ≤ 1 / 6 * εs + 1 / 4 := by
+    rcases Nat.eq_zero_or_pos (n - 1) with h0 | h0
+    · omega
+    · have := hsc_le (n - 1) h0 (by omega)
+      nlinarith
+  have hpi : (3 : ℝ) < Real.pi := Real.pi_gt_three
+  calc |tiltChart Pl y i| ≤ cv / 4 * sc (n - 1) + _ := h
+    _ ≤ (1 / 6 * εs + 1 / 4) + 2 * Cv * εs := add_le_add hpar hs
+    _ < Real.pi / 2 := by nlinarith
+
+/-- The angle steps below layer `I` needed for the antitonicity of `ϑ_I`: from the window
+`θ_{k,q} ∈ [0, 1/6]` and `ϑ_I ≥ 0`, for `k + 1 < I` the angle `θ_{k,I-1}` is nonnegative, at most
+`θ_{k,I}`, and `θ_{k,I} ≤ π/2`. -/
+private theorem theta_steps_of_window {n : ℕ} (Pl : Planting (n + 1)) (y : StageState (n + 1))
+    (sc : ℕ → ℝ) {cv Cv : ℝ} (hcv : 0 < cv) (hsc : ∀ l : ℕ, l < n + 1 → 0 < sc l)
+    (hvth : ∀ l : Fin (n + 1), l.val < n →
+      cv / 2 * sc l ≤ relTilt Pl y l ∧ relTilt Pl y l ≤ 2 * Cv * sc l)
+    (hθ : ∀ k q : Fin (n + 1), k ≤ q → q.val < n →
+      0 ≤ thetaIdx Pl y k q ∧ thetaIdx Pl y k q ≤ 1 / 6)
+    (I : Fin (n + 1)) (hI0 : 0 < I.val) (hIn : I.val < n) :
+    ∀ k : Fin (n + 1), k.val + 1 < I.val →
+      0 ≤ thetaIdx Pl y k ⟨I.val - 1, by omega⟩ ∧
+        thetaIdx Pl y k ⟨I.val - 1, by omega⟩ ≤ thetaIdx Pl y k I ∧
+        thetaIdx Pl y k I ≤ Real.pi / 2 := by
+  intro k hk
+  set Ip : Fin (n + 1) := ⟨I.val - 1, by omega⟩ with hIp
+  have h1 := hθ k Ip (Fin.le_def.2 (by simp [hIp]; omega)) (by simp [hIp]; omega)
+  have h2 := hθ k I (Fin.le_def.2 (by omega)) hIn
+  have hadd := thetaIdx_add Pl y k Ip I
+  have hrel : thetaIdx Pl y Ip I = relTilt Pl y I := (relTilt_eq_thetaIdx Pl y I hI0).symm
+  have hϑ0 : 0 ≤ relTilt Pl y I :=
+    le_trans (by have := hsc I.val (by omega); nlinarith) (hvth I hIn).1
+  have hpi : (3 : ℝ) < Real.pi := Real.pi_gt_three
+  refine ⟨h1.1, by linarith, by linarith⟩
+
+/-- The numerical floor of the relative tilt: with `0 ≤ B`, the rate `R ≤ kVarthetaRate B`, the
+span `B (c - t_b) ≤ 2 CT εs`, `t_b ≤ t_in ≤ c` and the domination of `kVarthetaFloor`, the landing
+floor `2/3 - kVarthetaLand εs` decayed at rate `kVarthetaRate B` up to `t_in` and at rate `R` up to
+`c` stays above `2/3 - kVarthetaFloor εs`. -/
+private theorem c3v_floor_num {W : StageWindows} {L : StageLetters} {P : DesignParams}
+    {εs B R c tin tb : ℝ} (hL : L.Valid) (hDom : L.Dominates W P) (hεs : 0 < εs)
+    (ha0 : 0 ≤ 2 / 3 - L.kVarthetaLand * εs) (hB0 : 0 ≤ B) (hR : R ≤ L.kVarthetaRate * B)
+    (hsp : B * (c - tb) ≤ 2 * W.CT * εs) (htB : tb ≤ tin) (htc : tin ≤ c) :
+    2 / 3 - L.kVarthetaFloor * εs ≤ (2 / 3 - L.kVarthetaLand * εs) *
+      Real.exp (-(L.kVarthetaRate * B * (tin - tb))) * Real.exp (-R * (c - tin)) := by
+  have hkVR : 0 ≤ L.kVarthetaRate := hL.kVarthetaRate_pos.le
+  have hdomF : L.kVarthetaLand + 2 * L.kVarthetaRate * W.CT ≤ L.kVarthetaFloor :=
+    hDom.kVarthetaFloor_dom
+  set X := L.kVarthetaRate * B * (c - tb) with hX
+  have hX0 : 0 ≤ X := by rw [hX]; exact mul_nonneg (mul_nonneg hkVR hB0) (by linarith)
+  have hXle : X ≤ 2 * L.kVarthetaRate * W.CT * εs := by
+    rw [hX, mul_assoc]
+    calc L.kVarthetaRate * (B * (c - tb)) ≤ L.kVarthetaRate * (2 * W.CT * εs) :=
+          mul_le_mul_of_nonneg_left hsp hkVR
+      _ = 2 * L.kVarthetaRate * W.CT * εs := by ring
+  have hexp : L.kVarthetaRate * B * (tin - tb) + R * (c - tin) ≤ X := by
+    rw [hX]
+    have h1 : R * (c - tin) ≤ L.kVarthetaRate * B * (c - tin) :=
+      mul_le_mul_of_nonneg_right hR (by linarith)
+    have e : L.kVarthetaRate * B * (tin - tb) + L.kVarthetaRate * B * (c - tin) =
+        L.kVarthetaRate * B * (c - tb) := by ring
+    linarith [h1, e]
+  have hlin : 1 - X ≤ Real.exp (-X) := by have := Real.add_one_le_exp (-X); linarith
+  have hkVL0 : 0 ≤ L.kVarthetaLand * εs := mul_nonneg hL.kVarthetaLand_pos.le hεs.le
+  have hd1 : (L.kVarthetaLand + 2 * L.kVarthetaRate * W.CT) * εs ≤ L.kVarthetaFloor * εs :=
+    mul_le_mul_of_nonneg_right hdomF hεs.le
+  have hd2 : 0 ≤ L.kVarthetaLand * εs * X := mul_nonneg hkVL0 hX0
+  have e2 : (2 / 3 - L.kVarthetaLand * εs) * (1 - X) =
+      2 / 3 - L.kVarthetaLand * εs - 2 / 3 * X + L.kVarthetaLand * εs * X := by ring
+  have e3 : (L.kVarthetaLand + 2 * L.kVarthetaRate * W.CT) * εs =
+      L.kVarthetaLand * εs + 2 * L.kVarthetaRate * W.CT * εs := by ring
+  calc 2 / 3 - L.kVarthetaFloor * εs ≤
+        2 / 3 - (L.kVarthetaLand + 2 * L.kVarthetaRate * W.CT) * εs := by
+        linarith
+    _ ≤ (2 / 3 - L.kVarthetaLand * εs) * (1 - X) := by rw [e2, e3]; linarith [hXle, hX0, hd2]
+    _ ≤ (2 / 3 - L.kVarthetaLand * εs) * Real.exp (-X) := mul_le_mul_of_nonneg_left hlin ha0
+    _ ≤ (2 / 3 - L.kVarthetaLand * εs) *
+          Real.exp (-(L.kVarthetaRate * B * (tin - tb) + R * (c - tin))) :=
+        mul_le_mul_of_nonneg_left (Real.exp_le_exp.2 (by linarith)) ha0
+    _ = (2 / 3 - L.kVarthetaLand * εs) *
+        Real.exp (-(L.kVarthetaRate * B * (tin - tb))) * Real.exp (-R * (c - tin)) := by
+        rw [neg_add, Real.exp_add]; ring_nf
+
+/-- The anchor of the floor of the relative tilt at planting: by (H), `ϑ_{i+1}(t_in)` is at least
+the landing floor `2/3 - kVarthetaLand εs` times `s_{i+1}`, decayed at the rate
+`kVarthetaRate (σ_i s_{i+1} + s_i σ_{i-1})` since `t_b(i + 1)`. -/
+private theorem c3v_anchor_floor (W : StageWindows) (L : StageLetters) (P : DesignParams)
+    {ε εs : ℝ} (N1 : ℝ) (k : ℕ → ℕ) (n : ℕ) (x : ℝ → StageState (n + 1))
+    (hH : hypH W L P ε εs N1 k (Protocol.readout W P N1 k) (n + 1))
+    (hidx : Readout.stageIndex (protocolData W.CS P N1 k)
+      (Readout.tIn (protocolData W.CS P N1 k) n) = n)
+    (hx0 : x ((Protocol.readout W P N1 k).tIn (n + 1)) =
+      (Readout.stageSetup (protocolData W.CS P N1 k) n).x0)
+    (i : ℕ) (hi1 : 1 ≤ i) (hin : i < n) :
+    (2 / 3 - L.kVarthetaLand * εs) * tiltScaleAt (protocolData W.CS P N1 k) i *
+        Real.exp (-(L.kVarthetaRate * ((Protocol.readout W P N1 k).sigma i *
+          (Protocol.readout W P N1 k).sTilt P N1 k (i + 1) + (if 3 ≤ i + 1 then
+            (Protocol.readout W P N1 k).sTilt P N1 k i * (Protocol.readout W P N1 k).sigma (i - 1)
+            else 0)) * ((Protocol.readout W P N1 k).tIn (n + 1) -
+              (Protocol.readout W P N1 k).tB (i + 1)))) ≤
+      varthetaIdx (Readout.stageSetup (protocolData W.CS P N1 k) n).P
+        (x ((Protocol.readout W P N1 k).tIn (n + 1))) ⟨i, by omega⟩ := by
+  set pd := protocolData W.CS P N1 k
+  set Sset := Readout.stageSetup pd n
+  set S := Protocol.readout W P N1 k
+  set tin := S.tIn (n + 1)
+  set I : Fin (n + 1) := ⟨i, by omega⟩ with hI
+  have eI : i + 1 = I.val + 1 := rfl
+  have hanc := InitGrowth.vartheta_at_tIn hH.1 (i + 1) (by omega) (by omega)
+  set B := S.sigma i * S.sTilt P N1 k (i + 1) +
+      (if 3 ≤ i + 1 then S.sTilt P N1 k i * S.sigma (i - 1) else 0) with hB
+  have hE0 : (HypConsts.ofLetters W L P εs).c1 * S.sigma (i + 1 - 1) * S.sTilt P N1 k (i + 1) +
+      (if 3 ≤ i + 1 then
+        (HypConsts.ofLetters W L P εs).c2 * S.sTilt P N1 k (i + 1 - 1) * S.sigma (i + 1 - 2)
+        else 0) = L.kVarthetaRate * B := by
+    rw [hB, Nat.add_sub_cancel, show i + 1 - 2 = i - 1 by omega]
+    change (L.kVarthetaRate * S.sigma i * S.sTilt P N1 k (i + 1) +
+      (if 3 ≤ i + 1 then L.kVarthetaRate * S.sTilt P N1 k i * S.sigma (i - 1) else 0)) = _
+    split_ifs <;> ring
+  have hCl : (HypConsts.ofLetters W L P εs).varthetaLandLo = 2 / 3 - L.kVarthetaLand * εs := rfl
+  rw [hE0, hCl, eI, c3v_x0_vartheta W P N1 k n hH hidx I, ← hx0, c3v_S_sTilt_succ] at hanc
+  exact hanc.1
+
+/-- The tilt scales of the protocol data are positive below `n + 1` and at most `εs` from layer `1`
+on, and the scales `σ` of the layers below `n` are nonnegative. -/
+private theorem c3v_scales (W : StageWindows) {L : StageLetters} (P : DesignParams) {ε εs : ℝ}
+    (N1 : ℝ) (k : ℕ → ℕ) (n : ℕ) (hP : P.Admissible)
+    (hH : hypH W L P ε εs N1 k (Protocol.readout W P N1 k) (n + 1))
+    (hsched : ScheduleFacts W P εs N1 k (Protocol.readout W P N1 k).sigma) :
+    (∀ l : ℕ, l < n + 1 → 0 < tiltScaleAt (protocolData W.CS P N1 k) l) ∧
+      (∀ l : ℕ, 1 ≤ l → l < n + 1 → tiltScaleAt (protocolData W.CS P N1 k) l ≤ εs) ∧
+      ∀ l : ℕ, l + 1 ≤ n → 0 ≤ sigAt (protocolData W.CS P N1 k) l := by
+  set pd := protocolData W.CS P N1 k
+  have hsT := c3s_sTilt hH hsched
+  refine ⟨fun l hl ↦ ?_, fun l hl1 hl ↦ ?_, fun l hl ↦ ?_⟩
+  · rcases Nat.eq_zero_or_pos l with rfl | hl1
+    · change 0 < (Readout.inputs pd 0).sAngle
+      rw [Skeleton.ReadoutDict.inputs_eq_scheduleOf]
+      exact hP.sStar_pos
+    · rw [← c3v_S_sTilt_succ W P N1 k l]; exact (hsT (l + 1) (by omega) (by omega)).1
+  · rw [← c3v_S_sTilt_succ W P N1 k l]; exact (hsT (l + 1) (by omega) (by omega)).2
+  · rw [← SteerClosureReadback.readout_sigma_eq W P N1 k l]
+    exact (hH.1.sigma_pos (l + 1) (by omega)).le
+
+/-- In the smallness range the old tilts give `2 Cϑ εs ≤ 1/6`. -/
+private theorem c3v_Cvth_eps {W : StageWindows} {L : StageLetters} {P : DesignParams} {ε εs : ℝ}
+    (hW : W.Valid) (hP : P.Admissible) (hPW : P.Compatible W) (hεs : 0 < εs)
+    (hsmall : SmallEnough W L P ε εs) : 2 * W.Cvth * εs ≤ 1 / 6 := by
+  have h := hsmall.oldTilt_neg
+  have hcv23 : W.cvth < 2 / 3 := hW.cvth_lt
+  have hCv : 1 < W.Cvth := hW.Cvth_gt
+  have hCphi : 0 < W.Cphi :=
+    lt_trans (mul_pos hP.cLam_pos (lt_of_lt_of_le one_pos hP.one_le_H2)) hPW.Cphi_gt
+  nlinarith
+
 /-- The relative tilt clause of part (d). Along a solution `x` of the stage field that starts at the
 planted state, under (H), the old-layer boxes and the rate and span hypotheses of `c3s_vth_rate` and
 `c3s_vth_span`, every relative tilt `ϑ_j` with `2 ≤ j ≤ n` stays between
@@ -846,25 +1118,9 @@ theorem c3v_vartheta_of (W : StageWindows) (L : StageLetters) (P : DesignParams)
   have hcv23 : W.cvth < 2 / 3 := hW.cvth_lt
   have hCv : 1 < W.Cvth := hW.Cvth_gt
   have hcW : 0 < W.cW := hW.cW_pos
-  have hCvεs : 2 * W.Cvth * εs ≤ 1 / 6 := by
-    have h := hsmall.oldTilt_neg
-    have hCphi : 0 < W.Cphi :=
-      lt_trans (mul_pos hP.cLam_pos (lt_of_lt_of_le one_pos hP.one_le_H2)) hPW.Cphi_gt
-    nlinarith
+  have hCvεs : 2 * W.Cvth * εs ≤ 1 / 6 := c3v_Cvth_eps hW hP hPW hεs hsmall
   have hsT := c3s_sTilt hH hsched
-  have hsTail := c3s_sTilt_tail hH hsched
-  have hscale : ∀ l : ℕ, l < n + 1 → 0 < tiltScaleAt pd l := by
-    intro l hl
-    rcases Nat.eq_zero_or_pos l with rfl | hl1
-    · change 0 < (Readout.inputs pd 0).sAngle
-      rw [Skeleton.ReadoutDict.inputs_eq_scheduleOf]
-      exact hP.sStar_pos
-    · rw [← c3v_S_sTilt_succ W P N1 k l]; exact (hsT (l + 1) (by omega) (by omega)).1
-  have hscale_le : ∀ l : ℕ, 1 ≤ l → l < n + 1 → tiltScaleAt pd l ≤ εs := fun l hl1 hl ↦ by
-    rw [← c3v_S_sTilt_succ W P N1 k l]; exact (hsT (l + 1) (by omega) (by omega)).2
-  have hσ : ∀ l : ℕ, l + 1 ≤ n → 0 ≤ sigAt pd l := fun l hl ↦ by
-    rw [← SteerClosureReadback.readout_sigma_eq W P N1 k l];
-        exact (hH.1.sigma_pos (l + 1) (by omega)).le
+  obtain ⟨hscale, hscale_le, hσ⟩ := c3v_scales W P N1 k n hP hH hsched
   have hvthS : ∀ s ∈ Icc tin c, ∀ l : Fin (n + 1), l.val < n →
       W.cvth / 2 * tiltScaleAt pd l ≤ relTilt Sset.P (x s) l ∧
         relTilt Sset.P (x s) l ≤ 2 * W.Cvth * tiltScaleAt pd l := by
@@ -889,74 +1145,10 @@ theorem c3v_vartheta_of (W : StageWindows) (L : StageLetters) (P : DesignParams)
       simp; omega
     rw [e, c3v_R_phi_succ, AffineCore.Leaves.SteerOlderLayersUpperStatement.c3_R_sTilt_succ] at h
     simpa using h
-  have hsumP : ∀ i : Fin (n + 1), i.val < n →
-      (∑ l : Fin (n + 1), if i < l ∧ l ≤ (⟨n - 1, by omega⟩ : Fin (n + 1))
-        then 2 * W.Cvth * tiltScaleAt pd l else 0) ≤ 2 * W.Cvth * εs := by
-    intro i hin
-    have hterm : ∀ l : Fin (n + 1), (if i < l ∧ l ≤ (⟨n - 1, by omega⟩ : Fin (n + 1))
-        then 2 * W.Cvth * tiltScaleAt pd l else 0) ≤
-        2 * W.Cvth * (if i < l ∧ l ≤
-          (⟨n - 1, by omega⟩ : Fin (n + 1)) then S.sTilt P N1 k (l.val + 1) else 0) := by
-      intro l
-      split_ifs with hl
-      · rw [c3v_S_sTilt_succ]
-      · simp
-    refine (Finset.sum_le_sum fun l _ ↦ hterm l).trans ?_
-    rw [← Finset.mul_sum]
-    refine mul_le_mul_of_nonneg_left ?_ (by linarith)
-    have hre : (∑ l : Fin (n + 1), if i < l ∧ l ≤ (⟨n - 1, by omega⟩ : Fin (n + 1))
-        then S.sTilt P N1 k (l.val + 1) else 0) = ∑ q ∈ Finset.Ioc (i.val + 1) n,
-          S.sTilt P N1 k q := by
-      rw [Finset.sum_ite, Finset.sum_const_zero, add_zero]
-      refine Finset.sum_nbij' (fun l ↦ l.val + 1) (fun q ↦ ⟨min (q - 1) n, by omega⟩) ?_ ?_ ?_ ?_ ?_
-      · intro l hl
-        simp only [Finset.mem_filter, Finset.mem_univ, true_and, Fin.lt_def, Fin.le_def] at hl
-        simp only [Finset.mem_Ioc]; omega
-      · intro q hq
-        simp only [Finset.mem_Ioc] at hq
-        simp only [Finset.mem_filter, Finset.mem_univ, true_and, Fin.lt_def, Fin.le_def]
-        constructor <;> simp <;> omega
-      · intro l hl
-        simp only [Finset.mem_filter, Finset.mem_univ, true_and, Fin.lt_def, Fin.le_def] at hl
-        ext; simp; omega
-      · intro q hq
-        simp only [Finset.mem_Ioc] at hq
-        simp only; omega
-      · intro l _; rfl
-    rw [hre]
-    have ht1 := hsTail (i.val + 1) n (by omega) (by omega) (by omega)
-    have hs1 : S.sTilt P N1 k (i.val + 1) ≤ 1 := by
-      rcases Nat.eq_zero_or_pos i.val with hi0 | hi0
-      · rw [hi0, zero_add, Skeleton.ReadoutDict.readout_sTilt_succ]
-        change (Readout.inputs pd 0).sAngle ≤ 1
-        rw [Skeleton.ReadoutDict.inputs_eq_scheduleOf]
-        exact hP.sStar_lt_one.le
-      · exact ((hsT (i.val + 1) (by omega) (by omega)).2).trans (by linarith)
-    calc ∑ q ∈ Finset.Ioc (i.val + 1) n, S.sTilt P N1 k q ≤ εs * S.sTilt P N1 k (i.val + 1) := ht1
-      _ ≤ εs * 1 := mul_le_mul_of_nonneg_left hs1 hεs.le
-      _ = εs := mul_one _
+  have hsumP := c3v_tilt_sum_le W P N1 k n hW hP hεs hεs14 hH hsched
   have htilt : ∀ s ∈ Icc tin c, ∀ i : Fin (n + 1), i.val + 1 < n → |tiltChart Sset.P (x s) i| <
-      Real.pi / 2 := by
-    intro s hs i hi'
-    have hi : i.val < n := by omega
-    have hip : i ≤ (⟨n - 1, by omega⟩ : Fin (n + 1)) := Fin.le_def.2 (by simp; omega)
-    have h := c3_abs_tiltChart_le Sset.P (x s) i ⟨n - 1, by omega⟩ hip
-      (hi := fun l ↦ 2 * W.Cvth * tiltScaleAt pd l)
-      (fun l _ hlp ↦ ⟨le_trans (by have := hscale l (by omega); nlinarith) (hvthS s hs l (by
-        grind)).1, (hvthS s hs l (by
-        grind)).2⟩) (hphiS (by omega) s hs)
-    have hsum := hsumP i hi
-    have hpar : W.cvth / 4 * tiltScaleAt pd (n - 1) ≤ 1 / 6 * εs + 1 / 4 := by
-      rcases Nat.eq_zero_or_pos (n - 1) with h0 | h0
-      · rw [h0]
-        have : tiltScaleAt pd 0 ≤ 1 := by omega
-        nlinarith
-      · have := hscale_le (n - 1) h0 (by omega)
-        nlinarith
-    have hpi : (3 : ℝ) < Real.pi := Real.pi_gt_three
-    calc |tiltChart Sset.P (x s) i| ≤ W.cvth / 4 * tiltScaleAt pd (n - 1) + _ := h
-      _ ≤ (1 / 6 * εs + 1 / 4) + 2 * W.Cvth * εs := add_le_add hpar hsum
-      _ < Real.pi / 2 := by nlinarith
+      Real.pi / 2 := fun s hs ↦ tiltChart_lt_of_tilts Sset.P (x s) (tiltScaleAt pd) hcv hcv23
+    hεs hεs14 hscale hscale_le (hvthS s hs) (fun hn2 ↦ hphiS hn2 s hs) hsumP hCvεs
   have hchart : ∀ s ∈ Icc tin c, ∀ i : Fin (n + 1), i.val < n →
       0 < Readings.zeta Sset.P (x s) i 1 := by
     intro s hs i hi
@@ -968,29 +1160,8 @@ theorem c3v_vartheta_of (W : StageWindows) (L : StageLetters) (P : DesignParams)
         (fun s hs ↦ htilt s hs i hi') h0 s hs
     · exact hth.z2.trans_lt ((hxF.mem s hs i).2.2 (by omega))
   have hθwin : ∀ s ∈ Icc tin c, ∀ k q : Fin (n + 1), k ≤ q → q.val < n →
-      0 ≤ thetaIdx Sset.P (x s) k q ∧ thetaIdx Sset.P (x s) k q ≤ 1 / 6 := by
-    intro s hs k q hkq hq
-    obtain ⟨hlo, hhi⟩ := thetaIdx_window Sset.P (x s) k q hkq
-      (lo := fun _ ↦ 0) (hi := fun l ↦ 2 * W.Cvth * tiltScaleAt pd l)
-      (fun l _ hlq ↦ ⟨le_trans (by have := hscale l (by omega); nlinarith)
-        (hvthS s hs l (by have := Fin.le_def.1 hlq; omega)).1,
-          (hvthS s hs l (by have := Fin.le_def.1 hlq; omega)).2⟩)
-    have h0 : (0 : ℝ) ≤ ∑ l : Fin (n + 1), if k < l ∧ l ≤ q then (0 : ℝ) else 0 :=
-      Finset.sum_nonneg fun l _ ↦ by split_ifs <;> exact le_rfl
-    have hmono : (∑ l : Fin (n + 1), if k < l ∧ l ≤ q then 2 * W.Cvth * tiltScaleAt pd l else 0) ≤
-        ∑ l : Fin (n + 1), if k < l ∧
-        l ≤ (⟨n - 1, by omega⟩ : Fin (n + 1)) then 2 * W.Cvth * tiltScaleAt pd l else 0 := by
-      refine Finset.sum_le_sum fun l _ ↦ ?_
-      by_cases h1 : k < l ∧ l ≤ q
-      · have h2 : k < l ∧ l ≤ (⟨n - 1, by omega⟩ : Fin (n + 1)) :=
-          ⟨h1.1, Fin.le_def.2 (by have := Fin.le_def.1 h1.2; simp; omega)⟩
-        rw [ite_eq_left h1, ite_eq_left h2]
-      · rw [ite_eq_right h1]
-        split_ifs
-        · have := hscale l l.isLt; nlinarith
-        · exact le_rfl
-    exact ⟨h0.trans hlo, hhi.trans (hmono.trans ((hsumP k (by omega)).trans hCvεs))⟩
-  have hpi : (3 : ℝ) < Real.pi := Real.pi_gt_three
+      0 ≤ thetaIdx Sset.P (x s) k q ∧ thetaIdx Sset.P (x s) k q ≤ 1 / 6 := fun s hs ↦
+    theta_window_of_tilts Sset.P (x s) (tiltScaleAt pd) hcv hCv hscale (hvthS s hs) hsumP hCvεs
   intro t ht
   have htin_le : tin ≤ t := ht.1
   have htI : tin ∈ Icc tin c := ⟨le_rfl, ht.1.trans ht.2⟩
@@ -1003,91 +1174,36 @@ theorem c3v_vartheta_of (W : StageWindows) (L : StageLetters) (P : DesignParams)
     rw [eI, AffineCore.Leaves.SteerOlderLayersUpperStatement.c3_R_vartheta_succ,
         c3v_x0_vartheta W P N1 k n hH hidx I, ← hx0, c3v_S_sTilt_succ]
     constructor
-    · have hanc := InitGrowth.vartheta_at_tIn hH.1 (i + 1) (by omega) (by omega)
+    · have hanc := c3v_anchor_floor W L P N1 k n x hH hidx hx0 i hi1 hin
       set B := S.sigma i * S.sTilt P N1 k (i + 1) +
           (if 3 ≤ i + 1 then S.sTilt P N1 k i * S.sigma (i - 1) else 0) with hB
-      have hE0 : ((HypConsts.ofLetters W L P εs).c1 * S.sigma (i + 1 - 1) * S.sTilt P N1 k (i + 1) +
-          (if 3 ≤
-            i +
-            1 then
-            (HypConsts.ofLetters W L P εs).c2 * S.sTilt P N1 k (i + 1 - 1) * S.sigma (i + 1 - 2)
-            else 0)) = L.kVarthetaRate * B := by
-        rw [hB, Nat.add_sub_cancel]
-        have e2 : i + 1 - 2 = i - 1 := by omega
-        rw [e2]
-        change (L.kVarthetaRate * S.sigma i * S.sTilt P N1 k (i + 1) +
-          (if 3 ≤ i + 1 then L.kVarthetaRate * S.sTilt P N1 k i * S.sigma (i - 1) else 0)) = _
-        split_ifs <;> ring
-      have hCl : (HypConsts.ofLetters W L P εs).varthetaLandLo = 2 / 3 - L.kVarthetaLand * εs := rfl
-      rw [hE0, hCl, eI, c3v_x0_vartheta W P N1 k n hH hidx I, ← hx0, c3v_S_sTilt_succ] at hanc
       set c₀ := (2 / 3 - L.kVarthetaLand * εs) *
           Real.exp (-(L.kVarthetaRate * B * (tin - S.tB (i + 1)))) with hc0
       have ha0 : 0 ≤ 2 / 3 - L.kVarthetaLand * εs := by linarith [hsmall.vthLand_small]
       have hc0nn : 0 ≤ c₀ := mul_nonneg ha0 (Real.exp_pos _).le
+      have hcs : (⟨i, hin⟩ : Fin n).castSucc = I := Fin.ext rfl
       have h0 : c₀ * tiltScaleAt pd i ≤ varthetaIdx Sset.P (x tin) (⟨i, hin⟩ : Fin n).castSucc ∧
           varthetaIdx Sset.P (x tin) (⟨i, hin⟩ : Fin n).castSucc ≤
             2 * W.Cvth * tiltScaleAt pd i := by
-        have hcs : (⟨i, hin⟩ : Fin n).castSucc = I := Fin.ext rfl
         rw [hcs]
         constructor
         · calc c₀ * tiltScaleAt pd i
               = (2 / 3 - L.kVarthetaLand * εs) * tiltScaleAt pd i *
                   Real.exp (-(L.kVarthetaRate * B * (tin - S.tB (i + 1)))) := by rw [hc0]; ring
-            _ ≤ varthetaIdx Sset.P (x tin) I := hanc.1
+            _ ≤ varthetaIdx Sset.P (x tin) I := hanc
         · rw [RecoverBPampBoxes.varthetaIdx_eq_relTilt]; exact (hvthS tin htI I hin).2
       set R := c3VthRate (2 * W.CW) (2 * W.Cvth) pd n ⟨i, hin⟩
-      have hR : R ≤ L.kVarthetaRate * B := hrate ⟨i, hin⟩ hi1
-      have hsp : B * (c - S.tB (i + 1)) ≤ 2 * W.CT * εs := hspan ⟨i, hin⟩ hi1
-      have hkVR : 0 ≤ L.kVarthetaRate := hL.kVarthetaRate_pos.le
       have hB0 : 0 ≤ B := by
-        rw [hB]
         have h1 : 0 ≤ S.sigma i := (hH.1.sigma_pos i (by omega)).le
-        have h2 : 0 ≤ S.sTilt P N1 k (i + 1) := by
-          rw [c3v_S_sTilt_succ]; exact (hscale i (by omega)).le
-        have h3 : 0 ≤ S.sTilt P N1 k i := by
-          rcases Nat.eq_zero_or_pos i with h | _
-          · omega
-          · have e : i = (i - 1) + 1 := by omega
-            rw [e, c3v_S_sTilt_succ]; exact (hscale (i - 1) (by omega)).le
+        have h2 : 0 ≤ S.sTilt P N1 k (i + 1) := (hsT (i + 1) (by omega) (by omega)).1.le
         have h4 : 0 ≤ S.sigma (i - 1) := (hH.1.sigma_pos (i - 1) (by omega)).le
-        split_ifs <;> positivity
-      have htB : S.tB (i + 1) ≤ tin := CloseCarry.tB_le_tIn hH.1 (i + 1) (by omega) (by omega)
-      have hdomF : L.kVarthetaLand + 2 * L.kVarthetaRate * W.CT ≤ L.kVarthetaFloor :=
-        hDom.kVarthetaFloor_dom
-      have hnum_lo : 2 / 3 - L.kVarthetaFloor * εs ≤ c₀ * Real.exp (-R * (c - tin)) := by
-        set X := L.kVarthetaRate * B * (c - S.tB (i + 1)) with hX
-        have hX0 : 0 ≤ X := by rw [hX]; exact mul_nonneg (mul_nonneg hkVR hB0) (by linarith [ht.2])
-        have hXle : X ≤ 2 * L.kVarthetaRate * W.CT * εs := by
-          rw [hX, mul_assoc]
-          calc L.kVarthetaRate * (B * (c - S.tB (i + 1))) ≤ L.kVarthetaRate * (2 * W.CT * εs) :=
-                mul_le_mul_of_nonneg_left hsp hkVR
-            _ = 2 * L.kVarthetaRate * W.CT * εs := by ring
-        have hexp : L.kVarthetaRate * B * (tin - S.tB (i + 1)) + R * (c - tin) ≤ X := by
-          rw [hX]
-          have h1 : R * (c - tin) ≤ L.kVarthetaRate * B * (c - tin) :=
-            mul_le_mul_of_nonneg_right hR (by linarith [ht.2])
-          have e : L.kVarthetaRate * B * (tin - S.tB (i + 1)) + L.kVarthetaRate * B * (c - tin) =
-              L.kVarthetaRate * B * (c - S.tB (i + 1)) := by ring
-          linarith [h1, e]
-        have hlin : 1 - X ≤ Real.exp (-X) := by have := Real.add_one_le_exp (-X); linarith
-        have hkVL0 : 0 ≤ L.kVarthetaLand * εs := mul_nonneg hL.kVarthetaLand_pos.le hεs.le
-        have hd1 : (L.kVarthetaLand + 2 * L.kVarthetaRate * W.CT) * εs ≤ L.kVarthetaFloor * εs :=
-          mul_le_mul_of_nonneg_right hdomF hεs.le
-        have hd2 : 0 ≤ L.kVarthetaLand * εs * X := mul_nonneg hkVL0 hX0
-        have e2 : (2 / 3 - L.kVarthetaLand * εs) * (1 - X) =
-            2 / 3 - L.kVarthetaLand * εs - 2 / 3 * X + L.kVarthetaLand * εs * X := by ring
-        have e3 : (L.kVarthetaLand + 2 * L.kVarthetaRate * W.CT) * εs =
-            L.kVarthetaLand * εs + 2 * L.kVarthetaRate * W.CT * εs := by ring
-        calc 2 / 3 - L.kVarthetaFloor * εs ≤
-              2 / 3 - (L.kVarthetaLand + 2 * L.kVarthetaRate * W.CT) * εs := by
-              linarith
-          _ ≤ (2 / 3 - L.kVarthetaLand * εs) * (1 - X) := by rw [e2, e3]; linarith [hXle, hX0, hd2]
-          _ ≤ (2 / 3 - L.kVarthetaLand * εs) * Real.exp (-X) := mul_le_mul_of_nonneg_left hlin ha0
-          _ ≤ (2 / 3 - L.kVarthetaLand * εs) *
-                Real.exp (-(L.kVarthetaRate * B * (tin - S.tB (i + 1)) + R * (c - tin))) :=
-              mul_le_mul_of_nonneg_left (Real.exp_le_exp.2 (by linarith)) ha0
-          _ = c₀ * Real.exp (-R * (c - tin)) := by
-              rw [hc0, neg_add, Real.exp_add]; ring_nf
+        rw [hB]; split_ifs with h3
+        · have : 0 ≤ S.sTilt P N1 k i := (hsT i (by omega) (by omega)).1.le
+          positivity
+        · positivity
+      have hnum_lo : 2 / 3 - L.kVarthetaFloor * εs ≤ c₀ * Real.exp (-R * (c - tin)) :=
+        c3v_floor_num hL hDom hεs ha0 hB0 (hrate ⟨i, hin⟩ hi1) (hspan ⟨i, hin⟩ hi1)
+          (CloseCarry.tB_le_tIn hH.1 (i + 1) (by omega) (by omega)) (ht.1.trans ht.2)
       have hw := c3_vthOld_window_gen (pd := pd) (j := n) hxF (vlo := W.cvth / 2)
           (vhi := 2 * W.Cvth)
         (olo := W.cW / 2) (ohi := 2 * W.CW)
@@ -1097,7 +1213,6 @@ theorem c3v_vartheta_of (W : StageWindows) (L : StageLetters) (P : DesignParams)
         (ell := c - tin) le_rfl h0 hc0nn (lo' := 2 / 3 - L.kVarthetaFloor * εs)
         (hi' := 2 * W.Cvth * Real.exp (c3VthK (2 * W.CW) (2 * W.Cvth) pd n ⟨i, hin⟩ * (c - tin)))
         hnum_lo le_rfl ht
-      have hcs : (⟨i, hin⟩ : Fin n).castSucc = I := Fin.ext rfl
       rw [hcs] at hw
       exact hw.1
     · have hanti := c3_vartheta_antitone hxF I (by simp [hI]; omega) hramp
@@ -1107,23 +1222,13 @@ theorem c3v_vartheta_of (W : StageWindows) (L : StageLetters) (P : DesignParams)
         (fun s hs k _ ↦ hζne s hs k)
         (fun s hs k hk ↦ hchart s (Ioo_subset_Icc_self hs) k
           (by have := Fin.le_def.1 hk; simp [hI] at this; omega))
-        (fun s hs k hk ↦ by
-          have hsI := Ioo_subset_Icc_self hs
-          set Ip : Fin (n + 1) := ⟨I.val - 1, by omega⟩ with hIp
-          have h1 := hθwin s hsI k Ip (Fin.le_def.2 (by simp [hIp, hI]; omega))
-              (by simp [hIp, hI]; omega)
-          have h2 := hθwin s hsI k I (Fin.le_def.2 (by simp [hI]; omega)) (by simp [hI]; omega)
-          have hadd := thetaIdx_add Sset.P (x s) k Ip I
-          have hrel : thetaIdx Sset.P (x s) Ip I = relTilt Sset.P (x s) I :=
-            (relTilt_eq_thetaIdx Sset.P (x s) I (by simp [hI]; omega)).symm
-          have hϑ0 : 0 ≤ relTilt Sset.P (x s) I :=
-            le_trans (by have := hscale i (by omega); nlinarith) (hvthS s hsI I hin).1
-          refine ⟨h1.1, by linarith, by linarith⟩)
+        (fun s hs k hk ↦ theta_steps_of_window Sset.P (x s) (tiltScaleAt pd) hcv hscale
+          (hvthS s (Ioo_subset_Icc_self hs)) (hθwin s (Ioo_subset_Icc_self hs)) I
+          (by simp [hI]; omega) hin k hk)
       exact hanti htI ht htin_le
   · have e1 : (1 : ℕ) = (⟨0, Nat.succ_pos n⟩ : Fin (n + 1)).val + 1 := rfl
     have hv := AffineCore.Leaves.SteerOlderLayersUpperStatement.c3_R_vartheta_succ
-        (frameOf P pd) Sset.P
-        x ⟨0, Nat.succ_pos n⟩ t
+        (frameOf P pd) Sset.P x ⟨0, Nat.succ_pos n⟩ t
     rw [← e1] at hv
     rw [hv, c3_varthetaIdx_first_const hxF (fun s hs ↦ hchart s hs _ (by simp; omega)) ht, hx0,
       ← c3v_x0_vartheta W P N1 k n hH hidx ⟨0, Nat.succ_pos n⟩]

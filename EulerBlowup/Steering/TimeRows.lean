@@ -13,6 +13,7 @@ import BoussinesqBlowup.Kit.ParamLinearOp
 import Mathlib.Analysis.Calculus.Deriv.Prod
 import Mathlib.Analysis.Calculus.ContDiff.WithLp
 import Mathlib.Analysis.Calculus.FDeriv.Symmetric
+import Mathlib.Analysis.Calculus.TangentCone.Prod
 import PDE.Analysis.Calculus.SpaceTime.TimeFirst
 
 public import EulerBlowup.Steering.TimeRows.Expansion
@@ -805,25 +806,10 @@ private theorem steer_timeRows_kinRes_aux_f (g : RingGeom) (η : ℝ → ℝ)
   have hI : UniqueDiffOn ℝ (Ico (0 : ℝ) T) := uniqueDiffOn_Ico 0 T
   have htI : t ∈ Ico (0 : ℝ) T := ht
   have hxcI : ContDiffOn ℝ ∞ xc (Ico 0 T) := hD.xc_smooth
+  obtain ⟨haI, haB, hcB⟩ := steer_timeRows_s_rd_1_aux_timeData hD (by omega : j' ≤ j + 1) ht
   set a : ℝ → ℝ := derivWithin ψ (Ici 0) with hadef
-  have haI : ContDiffOn ℝ ∞ a (Ico 0 T) :=
-    (hD.psi_smooth.derivWithin hI (by norm_cast)).congr fun τ hτ ↦ by
-      rw [hadef]; exact (derivWithin_congr_set (steer_timeRows_s_rd_1_aux_Ico_Ici hτ)).symm
   have hset : ∀ τ ∈ Ico (0 : ℝ) T, (Ico 0 T : Set ℝ) =ᶠ[𝓝 τ] Ici 0 :=
     fun τ hτ ↦ steer_timeRows_s_rd_1_aux_Ico_Ici hτ
-  have haB : ∀ r ≤ j', |iteratedDerivWithin r a (Ico 0 T) t| ≤ Ψb := by
-    intro r hr
-    rw [iteratedDerivWithin_congr_set (f := a) (hset t htI) r, hadef, ← iteratedDerivWithin_succ']
-    exact hD.psi_bound t ht (r + 1) (by omega) (by omega)
-  have hcB : ∀ s, 1 ≤ s → s ≤ j' →
-      ∀ m : Fin 2, |iteratedDerivWithin s (fun σ ↦ xc σ m) (Ico 0 T) t| ≤ Xb := by
-    intro s hs1 hs2 m
-    rw [steer_timeRows_s_rd_1_aux_icomp hI hxcI m s t htI,
-        iteratedDerivWithin_congr_set (f := xc) (hset t htI) s]
-    have h1 : |(iteratedDerivWithin s xc (Ici 0) t) m| ≤ ‖iteratedDerivWithin s xc (Ici 0) t‖ := by
-      have := PiLp.norm_apply_le (iteratedDerivWithin s xc (Ici 0) t) m;
-          rwa [Real.norm_eq_abs] at this
-    exact h1.trans (hD.xc_bound t ht s hs1 (by omega))
   have hΓfin : Analysis.cnorm (k + 1) Γbar ≠ ⊤ :=
     ne_top_of_le_ne_top ENNReal.ofReal_ne_top
       ((Kit.integral_iteratedDerivWithin_comm_aux_mono (by omega) Γbar).trans hΓG)
@@ -835,28 +821,15 @@ private theorem steer_timeRows_kinRes_aux_f (g : RingGeom) (η : ℝ → ℝ)
     fun i ↦ contDiff_top_iteratedPartialDeriv hΓs [i]
   have hpdb : ∀ i : Fin 2, Analysis.cnorm k (pd i Γbar) ≤ ENNReal.ofReal G := fun i ↦
     (steer_timeRows_s_rd_1_aux_pd_cn hΓfin i).trans (ENNReal.ofReal_le_ofReal hΓ1)
-  have hpdfin : ∀ i : Fin 2, Analysis.cnorm k (pd i Γbar) ≠ ⊤ :=
-    fun i ↦ ne_top_of_le_ne_top ENNReal.ofReal_ne_top (hpdb i)
   have hF1s : ∀ i, ContDiff ℝ ∞ (fun y ↦ P1 y * pd i Γbar y) := fun i ↦ hP1s.mul (hpds i)
   have hF1c : ∀ i, HasCompactSupport (fun y ↦ P1 y * pd i Γbar y) := fun i ↦ hP1c.mul_right
   have hF2s : ∀ i, ContDiff ℝ ∞ (fun y ↦ P2 y * pd i Γbar y) := fun i ↦ hP2s.mul (hpds i)
   have hF2c : ∀ i, HasCompactSupport (fun y ↦ P2 y * pd i Γbar y) := fun i ↦ hP2c.mul_right
-  have hP1fin : Analysis.cnorm k P1 ≠ ⊤ :=
-    (Analysis.cnorm_lt_top (hP1s.of_le (by exact_mod_cast le_top)) hP1c).ne
-  have hP2fin : Analysis.cnorm k P2 ≠ ⊤ :=
-    (Analysis.cnorm_lt_top (hP2s.of_le (by exact_mod_cast le_top)) hP2c).ne
-  have hF1b : ∀ i, Analysis.cn k (fun y ↦ P1 y * pd i Γbar y) ≤ 2 ^ k * Analysis.cn k P1 * G :=
-    fun i ↦ by
-    refine (Analysis.cn_mul_le (hP1s.of_le (by exact_mod_cast le_top))
-        ((hpds i).of_le (by exact_mod_cast le_top)) hP1fin (hpdfin i)).trans ?_
-    exact mul_le_mul_of_nonneg_left ((Analysis.cnorm_le_ofReal_iff (hpdfin i) hG0).1 (hpdb i))
-        (by have := hcn0 k P1; positivity)
-  have hF2b : ∀ i, Analysis.cn k (fun y ↦ P2 y * pd i Γbar y) ≤ 2 ^ k * Analysis.cn k P2 * G :=
-    fun i ↦ by
-    refine (Analysis.cn_mul_le (hP2s.of_le (by exact_mod_cast le_top))
-        ((hpds i).of_le (by exact_mod_cast le_top)) hP2fin (hpdfin i)).trans ?_
-    exact mul_le_mul_of_nonneg_left ((Analysis.cnorm_le_ofReal_iff (hpdfin i) hG0).1 (hpdb i))
-        (by have := hcn0 k P2; positivity)
+  have hFb (P : R2 → ℝ) (hPs : ContDiff ℝ ∞ P) (hPc : HasCompactSupport P) (i : Fin 2) :
+      Analysis.cn k (fun y ↦ P y * pd i Γbar y) ≤ 2 ^ k * Analysis.cn k P * G := by
+    have h := steer_timeRows_s_rd_1_aux_mul_bound k hPs hPc (hpds i) hG0 (hpdb i)
+    exact (Analysis.cnorm_le_ofReal_iff (ne_top_of_le_ne_top ENNReal.ofReal_ne_top h)
+      (by have := hcn0 k P; positivity)).1 h
   have hf : ∀ y : R2, Set.EqOn (fun τ ↦ fPhiSt g η xc ψ Γbar τ y)
       (fun τ ↦ ([fun τ ↦ (P1 y * pd 0 Γbar y) * (a τ * Q 0 (y - xc τ)), fun τ ↦
         (P2 y * pd 0 Γbar y) * (a τ * G2 0 (y - xc τ)),
@@ -943,35 +916,20 @@ private theorem steer_timeRows_kinRes_aux_f (g : RingGeom) (η : ℝ → ℝ)
     · exact ⟨r3.1, r3.2.1, r3.2.2, hb0 _ _⟩
     · exact ⟨r4.1, r4.2.1, r4.2.2, hb0 _ _⟩
   simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, add_zero]
-  have h3 : (3 : ℝ) ^ j' ≤ 3 ^ j := pow_le_pow_right₀ (by norm_num) hj'
-  have h22 : ((2 : ℝ) ^ j' * (1 + Xb)) ^ j' ≤ 2 ^ (j * j) * (1 + Xb) ^ j' := by
-    rw [mul_pow, ← pow_mul]
-    exact mul_le_mul_of_nonneg_right (pow_le_pow_right₀ (by norm_num) (Nat.mul_le_mul hj' hj'))
-        (by positivity)
-  have hone : ∀ (f : R2 → ℝ) (cf : ℝ), 0 ≤ cf → Analysis.cn k f ≤ 2 ^ k * cf * G →
+  have hone : ∀ (f : R2 → ℝ) (cf : ℝ), Analysis.cn k f ≤ 2 ^ k * cf * G →
       ∀ (Gf : R2 → ℝ), ContDiff ℝ ∞ Gf → HasCompactSupport Gf →
       2 ^ k * Analysis.cn k f * (3 ^ j' * ((2 ^ j' * (1 + Xb)) ^ j' * Ψb) * Analysis.cn (k + j') Gf)
         ≤ (2 ^ k * 2 ^ k * 3 ^ j * 2 ^ (j * j) * (cf * Analysis.cn (k + j) Gf)) *
           (Ψb * (1 + Xb) ^ j' * G) := by
-    intro f cf hcf hfb Gf hG hGc
-    have hfin : Analysis.cnorm (k + j) Gf ≠ ⊤ :=
-      (Analysis.cnorm_lt_top (hG.of_le (by exact_mod_cast le_top)) hGc).ne
-    have hm : Analysis.cn (k + j') Gf ≤ Analysis.cn (k + j) Gf := Analysis.cn_mono (by omega) hfin
-    have hG0' := hcn0 (k + j') Gf
-    calc 2 ^ k * Analysis.cn k f * (3 ^ j' * ((2 ^ j' * (1 + Xb)) ^ j' * Ψb) *
-        Analysis.cn (k + j') Gf)
-        ≤ 2 ^ k * (2 ^ k * cf * G) *
-          (3 ^ j * (2 ^ (j * j) * (1 + Xb) ^ j' * Ψb) * Analysis.cn (k + j) Gf) := by
-          refine mul_le_mul (mul_le_mul_of_nonneg_left hfb (by positivity)) ?_ (by positivity)
-              (by positivity)
-          exact mul_le_mul (mul_le_mul h3 (mul_le_mul_of_nonneg_right h22 hΨ0)
-              (by positivity) (by positivity)) hm hG0' (by positivity)
-      _ = (2 ^ k * 2 ^ k * 3 ^ j * 2 ^ (j * j) * (cf * Analysis.cn (k + j) Gf)) *
-          (Ψb * (1 + Xb) ^ j' * G) := by ring
-  have e1 := hone _ _ (hcn0 k P1) (hF1b 0) (Q 0) (hQs 0) (hQc 0)
-  have e2 := hone _ _ (hcn0 k P2) (hF2b 0) (G2 0) (hG2s 0) (hG2c 0)
-  have e3 := hone _ _ (hcn0 k P1) (hF1b 1) (Q 1) (hQs 1) (hQc 1)
-  have e4 := hone _ _ (hcn0 k P2) (hF2b 1) (G2 1) (hG2s 1) (hG2c 1)
+    intro f cf hfb Gf hG hGc
+    refine (steer_timeRows_s_rd_1_aux_termBound k hj' hΨ0 hX0 f Gf hG hGc).trans
+      (le_of_le_of_eq (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left
+        (mul_le_mul_of_nonneg_right hfb (hcn0 (k + j) Gf)) (by positivity)) (by positivity)) ?_)
+    ring
+  have e1 := hone _ _ (hFb P1 hP1s hP1c 0) (Q 0) (hQs 0) (hQc 0)
+  have e2 := hone _ _ (hFb P2 hP2s hP2c 0) (G2 0) (hG2s 0) (hG2c 0)
+  have e3 := hone _ _ (hFb P1 hP1s hP1c 1) (Q 1) (hQs 1) (hQc 1)
+  have e4 := hone _ _ (hFb P2 hP2s hP2c 1) (G2 1) (hG2s 1) (hG2c 1)
   have hsum := add_le_add (add_le_add (add_le_add e1 e2) e3) e4
   refine le_trans (le_of_eq (by ring)) (hsum.trans ?_)
   have hG1 : G ≤ 1 + G := by linarith
@@ -989,6 +947,134 @@ private theorem steer_timeRows_kinRes_aux_f (g : RingGeom) (η : ℝ → ℝ)
   have : CC * (Ψb * (1 + Xb) ^ j' * G) ≤ CC * (Ψb * (1 + Xb) ^ j' * (1 + G)) :=
     mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hG1 (by positivity)) hCC0
   linarith [this]
+
+/-- The time derivative of order `j'` of the vorticity residual `Tower.rSteer` of the steering
+flow, at a time `t ∈ [0, T)`, splits into the derivatives of its four terms: the time derivative of
+`omSt`, the advection, the stretching term `v₁ / r ω` (which equals `Φ (v₁ ω)` with `Φ = 1 / r`
+near the support) and the torque. -/
+private theorem steer_timeRows_kinRes_aux_R_fun (g : RingGeom) (η : ℝ → ℝ) {T : ℝ}
+    {ψ : ℝ → ℝ} {xc : ℝ → R2} (Γbar Φ : R2 → ℝ) {t : ℝ} (ht : t ∈ Ico 0 T) (j' : ℕ)
+    (hvj : ∀ i : Fin 2, ContDiffOn ℝ ∞ (fun z : ℝ × R2 ↦ (vSt g η xc ψ z.1 z.2) i)
+      (Ico 0 T ×ˢ (univ : Set R2)))
+    (hωj : ContDiffOn ℝ ∞ (fun z : ℝ × R2 ↦ omSt g η xc ψ z.1 z.2) (Ico 0 T ×ˢ (univ : Set R2)))
+    (hdωj : ∀ m : Fin 2, ContDiffOn ℝ ∞ (fun z : ℝ × R2 ↦ pd m (omSt g η xc ψ z.1) z.2)
+      (Ico 0 T ×ˢ (univ : Set R2)))
+    (hPj : ContDiffOn ℝ ∞ (fun z : ℝ × R2 ↦ pdt (omSt g η xc ψ) z.1 z.2)
+      (Ico 0 T ×ˢ (univ : Set R2)))
+    (hS_pt : ∀ τ ∈ Ico 0 T, ∀ y : R2, (vSt g η xc ψ τ y) 1 / g.rad y * omSt g η xc ψ τ y =
+      Φ y * ((vSt g η xc ψ τ y) 1 * omSt g η xc ψ τ y)) :
+    (fun y ↦ iteratedDerivWithin j' (fun τ ↦
+      Tower.rSteer g Γbar (vSt g η xc ψ) (omSt g η xc ψ) τ y) (Ici 0) t) =
+    fun y ↦ ((iteratedDerivWithin j' (fun τ ↦ pdt (omSt g η xc ψ) τ y) (Ici 0) t +
+      iteratedDerivWithin j' (fun τ ↦ advect (vSt g η xc ψ τ) (omSt g η xc ψ τ) y) (Ici 0) t) -
+      iteratedDerivWithin j' (fun τ ↦
+        (vSt g η xc ψ τ y) 1 / g.rad y * omSt g η xc ψ τ y) (Ici 0) t) -
+      iteratedDerivWithin j' (fun _ : ℝ ↦ torque g Γbar y) (Ici 0) t := by
+  have ht0 : t ∈ Ici (0 : ℝ) := ht.1
+  funext y
+  have c1 := steer_timeRows_s_pot_9_aux_slice_cdw T (fun τ y ↦
+      pdt (omSt g η xc ψ) τ y) hPj ht y j'
+  have hadvj : ContDiffOn ℝ ∞ (fun z : ℝ × R2 ↦ advect (vSt g η xc ψ z.1) (omSt g η xc ψ z.1) z.2)
+      (Ico 0 T ×ˢ (univ : Set R2)) := by
+    change ContDiffOn ℝ ∞ (fun z : ℝ × R2 ↦
+        (vSt g η xc ψ z.1 z.2) 0 * pd 0 (omSt g η xc ψ z.1) z.2 +
+      (vSt g η xc ψ z.1 z.2) 1 * pd 1 (omSt g η xc ψ z.1) z.2) (Ico 0 T ×ˢ (univ : Set R2))
+    exact ((hvj 0).mul (hdωj 0)).add ((hvj 1).mul (hdωj 1))
+  have c2 := steer_timeRows_s_pot_9_aux_slice_cdw T (fun τ y ↦
+      advect (vSt g η xc ψ τ) (omSt g η xc ψ τ) y) hadvj ht y j'
+  have hnhds : Ico 0 T ∈ 𝓝[Ici 0] t := by
+    have h1 : Ici (0 : ℝ) ∩ Iio T ∈ 𝓝[Ici 0] t :=
+      Filter.inter_mem self_mem_nhdsWithin (mem_nhdsWithin_of_mem_nhds (Iio_mem_nhds ht.2))
+    rwa [Ici_inter_Iio] at h1
+  have c3' :=
+    (steer_timeRows_s_pot_9_aux_slice_cdw T (fun σ y ↦ (vSt g η xc ψ σ y) 1 * omSt g η xc ψ σ y)
+        ((hvj 1).mul hωj) ht y j')
+  have c3 : ContDiffWithinAt ℝ j' (fun τ ↦ (vSt g η xc ψ τ y) 1 / g.rad y * omSt g η xc ψ τ y)
+      (Ici 0) t := by
+    have h := (contDiffWithinAt_const (c := Φ y)).mul c3'
+    exact h.congr_of_eventuallyEq
+        (Filter.eventually_of_mem hnhds fun τ hτ ↦ hS_pt τ hτ y) (hS_pt t ht y)
+  have c4 : ContDiffWithinAt ℝ j' (fun _ : ℝ ↦ torque g Γbar y) (Ici 0) t :=
+    contDiffWithinAt_const
+  have e : (fun τ ↦ Tower.rSteer g Γbar (vSt g η xc ψ) (omSt g η xc ψ) τ y) =
+      ((fun τ ↦ pdt (omSt g η xc ψ) τ y + advect (vSt g η xc ψ τ) (omSt g η xc ψ τ) y) -
+        (fun τ ↦ (vSt g η xc ψ τ y) 1 / g.rad y * omSt g η xc ψ τ y)) - (fun _ : ℝ ↦
+          torque g Γbar y) := by
+    rfl
+  have d2 : ContDiffWithinAt ℝ j' (fun τ ↦
+      pdt (omSt g η xc ψ) τ y + advect (vSt g η xc ψ τ) (omSt g η xc ψ τ) y) (Ici 0) t :=
+    c1.add c2
+  have d1 : ContDiffWithinAt ℝ j'
+      ((fun τ ↦ pdt (omSt g η xc ψ) τ y + advect (vSt g η xc ψ τ) (omSt g η xc ψ τ) y) -
+      (fun τ ↦ (vSt g η xc ψ τ y) 1 / g.rad y * omSt g η xc ψ τ y)) (Ici 0) t := d2.sub c3
+  rw [e, iteratedDerivWithin_sub
+      (f := (fun τ ↦ pdt (omSt g η xc ψ) τ y + advect (vSt g η xc ψ τ) (omSt g η xc ψ τ) y) -
+      (fun τ ↦ (vSt g η xc ψ τ y) 1 / g.rad y * omSt g η xc ψ τ y)) (g :=
+        fun _ : ℝ ↦ torque g Γbar y)
+      ht0 (uniqueDiffOn_Ici 0) d1 c4,
+    iteratedDerivWithin_sub (f := fun τ ↦
+      pdt (omSt g η xc ψ) τ y + advect (vSt g η xc ψ τ) (omSt g η xc ψ τ) y)
+      (g := fun τ ↦ (vSt g η xc ψ τ y) 1 / g.rad y * omSt g η xc ψ τ y) ht0
+        (uniqueDiffOn_Ici 0) d2 c3,
+    iteratedDerivWithin_fun_add (f := fun τ ↦ pdt (omSt g η xc ψ) τ y)
+      (g := fun τ ↦ advect (vSt g η xc ψ τ) (omSt g η xc ψ τ) y) ht0 (uniqueDiffOn_Ici 0) c1 c2]
+
+/-- The arithmetic that closes `steer_timeRows_kinRes_aux_R`: for `X ≥ 1`, `j' ≤ j` and
+nonnegative constants, the bounds of the four terms of the residual add up to at most
+`C Ψb (1 + Ψb) X ^ (j' + 1) (1 + G) + C (1 + G) ^ 2`, where
+`C = Cω + 2 (2^k 2^j Cv Cω') + 2^k cΦ (2^k 2^j Cv Cω) + Ct`. -/
+private theorem steer_timeRows_kinRes_aux_R_arith {k j j' : ℕ} (hj' : j' ≤ j)
+    {Cv Cω Cω' Ct cΦ C Ψb X G : ℝ} (hCv0 : 0 ≤ Cv) (hCω0 : 0 ≤ Cω) (hCω'0 : 0 ≤ Cω')
+    (hCt0 : 0 ≤ Ct) (hcΦ0 : 0 ≤ cΦ) (hΨ : 0 ≤ Ψb) (hX1 : 1 ≤ X) (hG : 0 ≤ G)
+    (hC : C = Cω + 2 * (2 ^ k * 2 ^ j * Cv * Cω') + 2 ^ k * cΦ * (2 ^ k * 2 ^ j * Cv * Cω) + Ct) :
+    Cω * Ψb * X ^ (j' + 1) + 2 * (2 ^ k * 2 ^ j' * (Cv * Ψb) * (Cω' * Ψb) * X ^ j') +
+        2 ^ k * cΦ * (2 ^ k * 2 ^ j' * (Cv * Ψb) * (Cω * Ψb) * X ^ j') + Ct * (1 + G) ^ 2 ≤
+      C * Ψb * (1 + Ψb) * X ^ (j' + 1) * (1 + G) + C * (1 + G) ^ 2 := by
+  have hX0 : 0 ≤ X := by linarith
+  have hj2 : (2 : ℝ) ^ j' ≤ 2 ^ j := pow_le_pow_right₀ (by norm_num) hj'
+  have hXj : X ^ j' ≤ X ^ (j' + 1) := pow_le_pow_right₀ hX1 (by omega)
+  have hΨΨ : Ψb * Ψb ≤ Ψb * (1 + Ψb) := by nlinarith
+  have e1 : Cω * Ψb * X ^ (j' + 1) ≤ Cω * (Ψb * (1 + Ψb) * X ^ (j' + 1) * (1 + G)) := by
+    have : Ψb * X ^ (j' + 1) ≤ Ψb * (1 + Ψb) * X ^ (j' + 1) * (1 + G) := by
+      have h1 : Ψb * X ^ (j' + 1) ≤ Ψb * (1 + Ψb) * X ^ (j' + 1) := by
+        have := pow_nonneg hX0 (j' + 1); nlinarith
+      have h2 : 0 ≤ Ψb * (1 + Ψb) * X ^ (j' + 1) := by positivity
+      nlinarith
+    nlinarith
+  have core : Ψb * Ψb * X ^ j' ≤ Ψb * (1 + Ψb) * X ^ (j' + 1) * (1 + G) := by
+    have h1 : Ψb * Ψb * X ^ j' ≤ Ψb * (1 + Ψb) * X ^ (j' + 1) :=
+      mul_le_mul hΨΨ hXj (pow_nonneg hX0 _) (by positivity)
+    have h2 : 0 ≤ Ψb * (1 + Ψb) * X ^ (j' + 1) := by positivity
+    nlinarith
+  have e2 : 2 * (2 ^ k * 2 ^ j' * (Cv * Ψb) * (Cω' * Ψb) * X ^ j') ≤
+      2 * (2 ^ k * 2 ^ j * Cv * Cω') * (Ψb * (1 + Ψb) * X ^ (j' + 1) * (1 + G)) := by
+    calc 2 * (2 ^ k * 2 ^ j' * (Cv * Ψb) * (Cω' * Ψb) * X ^ j')
+        = 2 * (2 ^ k * Cv * Cω') * 2 ^ j' * (Ψb * Ψb * X ^ j') := by ring
+      _ ≤ 2 * (2 ^ k * Cv * Cω') * 2 ^ j * (Ψb * (1 + Ψb) * X ^ (j' + 1) * (1 + G)) := by
+          gcongr
+      _ = _ := by ring
+  have e3 : 2 ^ k * cΦ * (2 ^ k * 2 ^ j' * (Cv * Ψb) * (Cω * Ψb) * X ^ j') ≤
+      2 ^ k * cΦ * (2 ^ k * 2 ^ j * Cv * Cω) * (Ψb * (1 + Ψb) * X ^ (j' + 1) * (1 + G)) := by
+    calc 2 ^ k * cΦ * (2 ^ k * 2 ^ j' * (Cv * Ψb) * (Cω * Ψb) * X ^ j')
+        = 2 ^ k * cΦ * (2 ^ k * Cv * Cω) * 2 ^ j' * (Ψb * Ψb * X ^ j') := by ring
+      _ ≤ 2 ^ k * cΦ * (2 ^ k * Cv * Cω) * 2 ^ j * (Ψb * (1 + Ψb) * X ^ (j' + 1) * (1 + G)) := by
+          gcongr
+      _ = _ := by ring
+  have e4 : Ct * (1 + G) ^ 2 ≤ C * (1 + G) ^ 2 := by
+    have : Ct ≤ C := by
+      have : 0 ≤ 2 * (2 ^ k * 2 ^ j * Cv * Cω') := by positivity
+      have : 0 ≤ 2 ^ k * cΦ * (2 ^ k * 2 ^ j * Cv * Cω) := by positivity
+      rw [hC]; linarith
+    exact mul_le_mul_of_nonneg_right this (by positivity)
+  have hsum : Cω * (Ψb * (1 + Ψb) * X ^ (j' + 1) * (1 + G)) +
+      2 * (2 ^ k * 2 ^ j * Cv * Cω') * (Ψb * (1 + Ψb) * X ^ (j' + 1) * (1 + G)) +
+      2 ^ k * cΦ * (2 ^ k * 2 ^ j * Cv * Cω) * (Ψb * (1 + Ψb) * X ^ (j' + 1) * (1 + G)) ≤
+      C * Ψb * (1 + Ψb) * X ^ (j' + 1) * (1 + G) := by
+    have hM : 0 ≤ Ψb * (1 + Ψb) * X ^ (j' + 1) * (1 + G) := by positivity
+    have : (Cω + 2 * (2 ^ k * 2 ^ j * Cv * Cω') + 2 ^ k * cΦ * (2 ^ k * 2 ^ j * Cv * Cω)) ≤ C := by
+      rw [hC]; linarith
+    nlinarith
+  linarith
 
 /-- Time rows of the steering vorticity residual `Tower.rSteer`: every time derivative of order
 `j' ≤ j` has `C^k` norm at most `C Ψb (1 + Ψb) (1 + Xb) ^ (j' + 1) (1 + G) + C (1 + G) ^ 2`, the
@@ -1168,61 +1254,7 @@ private theorem steer_timeRows_kinRes_aux_R (g : RingGeom) (η : ℝ → ℝ)
         have h := Analysis.iterPartial_const_mul 0 (fun _ : R2 ↦ (1 : ℝ)) w
         simpa using h
       simp only [this, abs_zero]; positivity
-  have hR_fun :
-      (fun y ↦ iteratedDerivWithin j' (fun τ ↦
-        Tower.rSteer g Γbar (vSt g η xc ψ) (omSt g η xc ψ) τ y) (Ici 0) t) =
-      fun y ↦ ((iteratedDerivWithin j' (fun τ ↦ pdt (omSt g η xc ψ) τ y) (Ici 0) t +
-        iteratedDerivWithin j' (fun τ ↦ advect (vSt g η xc ψ τ) (omSt g η xc ψ τ) y) (Ici 0) t) -
-        iteratedDerivWithin j' (fun τ ↦
-          (vSt g η xc ψ τ y) 1 / g.rad y * omSt g η xc ψ τ y) (Ici 0) t) -
-        iteratedDerivWithin j' (fun _ : ℝ ↦ torque g Γbar y) (Ici 0) t := by
-    funext y
-    have c1 := steer_timeRows_s_pot_9_aux_slice_cdw T (fun τ y ↦
-        pdt (omSt g η xc ψ) τ y) hPj ht y j'
-    have hadvj : ContDiffOn ℝ ∞ (fun z : ℝ × R2 ↦ advect (vSt g η xc ψ z.1) (omSt g η xc ψ z.1) z.2)
-        (Ico 0 T ×ˢ (univ : Set R2)) := by
-      change ContDiffOn ℝ ∞ (fun z : ℝ × R2 ↦
-          (vSt g η xc ψ z.1 z.2) 0 * pd 0 (omSt g η xc ψ z.1) z.2 +
-        (vSt g η xc ψ z.1 z.2) 1 * pd 1 (omSt g η xc ψ z.1) z.2) (Ico 0 T ×ˢ (univ : Set R2))
-      exact ((hvj 0).mul (hdωj 0)).add ((hvj 1).mul (hdωj 1))
-    have c2 := steer_timeRows_s_pot_9_aux_slice_cdw T (fun τ y ↦
-        advect (vSt g η xc ψ τ) (omSt g η xc ψ τ) y) hadvj ht y j'
-    have hnhds : Ico 0 T ∈ 𝓝[Ici 0] t := by
-      have h1 : Ici (0 : ℝ) ∩ Iio T ∈ 𝓝[Ici 0] t :=
-        Filter.inter_mem self_mem_nhdsWithin (mem_nhdsWithin_of_mem_nhds (Iio_mem_nhds ht.2))
-      rwa [Ici_inter_Iio] at h1
-    have c3' :=
-      (steer_timeRows_s_pot_9_aux_slice_cdw T (fun σ y ↦ (vSt g η xc ψ σ y) 1 * omSt g η xc ψ σ y)
-          ((hvj 1).mul hωj) ht y j')
-    have c3 : ContDiffWithinAt ℝ j' (fun τ ↦ (vSt g η xc ψ τ y) 1 / g.rad y * omSt g η xc ψ τ y)
-        (Ici 0) t := by
-      have h := (contDiffWithinAt_const (c := Φ y)).mul c3'
-      exact h.congr_of_eventuallyEq
-          (Filter.eventually_of_mem hnhds fun τ hτ ↦ hS_pt τ hτ y) (hS_pt t ht y)
-    have c4 : ContDiffWithinAt ℝ j' (fun _ : ℝ ↦ torque g Γbar y) (Ici 0) t :=
-      contDiffWithinAt_const
-    have e : (fun τ ↦ Tower.rSteer g Γbar (vSt g η xc ψ) (omSt g η xc ψ) τ y) =
-        ((fun τ ↦ pdt (omSt g η xc ψ) τ y + advect (vSt g η xc ψ τ) (omSt g η xc ψ τ) y) -
-          (fun τ ↦ (vSt g η xc ψ τ y) 1 / g.rad y * omSt g η xc ψ τ y)) - (fun _ : ℝ ↦
-            torque g Γbar y) := by
-      rfl
-    have d2 : ContDiffWithinAt ℝ j' (fun τ ↦
-        pdt (omSt g η xc ψ) τ y + advect (vSt g η xc ψ τ) (omSt g η xc ψ τ) y) (Ici 0) t :=
-      c1.add c2
-    have d1 : ContDiffWithinAt ℝ j'
-        ((fun τ ↦ pdt (omSt g η xc ψ) τ y + advect (vSt g η xc ψ τ) (omSt g η xc ψ τ) y) -
-        (fun τ ↦ (vSt g η xc ψ τ y) 1 / g.rad y * omSt g η xc ψ τ y)) (Ici 0) t := d2.sub c3
-    rw [e, iteratedDerivWithin_sub
-        (f := (fun τ ↦ pdt (omSt g η xc ψ) τ y + advect (vSt g η xc ψ τ) (omSt g η xc ψ τ) y) -
-        (fun τ ↦ (vSt g η xc ψ τ y) 1 / g.rad y * omSt g η xc ψ τ y)) (g :=
-          fun _ : ℝ ↦ torque g Γbar y)
-        ht0 (uniqueDiffOn_Ici 0) d1 c4,
-      iteratedDerivWithin_sub (f := fun τ ↦
-        pdt (omSt g η xc ψ) τ y + advect (vSt g η xc ψ τ) (omSt g η xc ψ τ) y)
-        (g := fun τ ↦ (vSt g η xc ψ τ y) 1 / g.rad y * omSt g η xc ψ τ y) ht0
-          (uniqueDiffOn_Ici 0) d2 c3,
-      iteratedDerivWithin_fun_add (f := fun τ ↦ pdt (omSt g η xc ψ) τ y)
-        (g := fun τ ↦ advect (vSt g η xc ψ τ) (omSt g η xc ψ τ) y) ht0 (uniqueDiffOn_Ici 0) c1 c2]
+  have hR_fun := steer_timeRows_kinRes_aux_R_fun g η Γbar Φ ht j' hvj hωj hdωj hPj hS_pt
   rw [hR_fun]
   have b1 := BoussinesqBlowup.Layer.cnorm_add_le_ofReal hP_sm hA_sm (by positivity)
       (by positivity) hP_bd hA_bd
@@ -1231,48 +1263,7 @@ private theorem steer_timeRows_kinRes_aux_R (g : RingGeom) (η : ℝ → ℝ)
   have b3 := steer_timeRows_s_pot_9_aux_sub_row k ((hP_sm.add hA_sm).sub hS_sm) hQ_sm
       (by positivity) (by positivity) b2 hQ_bd
   refine b3.trans (ENNReal.ofReal_le_ofReal ?_)
-  have hj2 : (2 : ℝ) ^ j' ≤ 2 ^ j := pow_le_pow_right₀ (by norm_num) hj'
-  have hXj : X ^ j' ≤ X ^ (j' + 1) := pow_le_pow_right₀ hX1 (by omega)
-  have hΨΨ : Ψb * Ψb ≤ Ψb * (1 + Ψb) := by nlinarith
-  have e1 : Cω * Ψb * X ^ (j' + 1) ≤ Cω * (Ψb * (1 + Ψb) * X ^ (j' + 1) * (1 + G)) := by
-    have : Ψb * X ^ (j' + 1) ≤ Ψb * (1 + Ψb) * X ^ (j' + 1) * (1 + G) := by
-      have h1 : Ψb * X ^ (j' + 1) ≤ Ψb * (1 + Ψb) * X ^ (j' + 1) := by
-        have := pow_nonneg hX0 (j' + 1); nlinarith
-      have h2 : 0 ≤ Ψb * (1 + Ψb) * X ^ (j' + 1) := by positivity
-      nlinarith
-    nlinarith
-  have core : Ψb * Ψb * X ^ j' ≤ Ψb * (1 + Ψb) * X ^ (j' + 1) * (1 + G) := by
-    have h1 : Ψb * Ψb * X ^ j' ≤ Ψb * (1 + Ψb) * X ^ (j' + 1) :=
-      mul_le_mul hΨΨ hXj (pow_nonneg hX0 _) (by positivity)
-    have h2 : 0 ≤ Ψb * (1 + Ψb) * X ^ (j' + 1) := by positivity
-    nlinarith
-  have e2 : 2 * (2 ^ k * 2 ^ j' * (Cv * Ψb) * (Cω' * Ψb) * X ^ j') ≤
-      2 * (2 ^ k * 2 ^ j * Cv * Cω') * (Ψb * (1 + Ψb) * X ^ (j' + 1) * (1 + G)) := by
-    calc 2 * (2 ^ k * 2 ^ j' * (Cv * Ψb) * (Cω' * Ψb) * X ^ j')
-        = 2 * (2 ^ k * Cv * Cω') * 2 ^ j' * (Ψb * Ψb * X ^ j') := by ring
-      _ ≤ 2 * (2 ^ k * Cv * Cω') * 2 ^ j * (Ψb * (1 + Ψb) * X ^ (j' + 1) * (1 + G)) := by
-          gcongr
-      _ = _ := by ring
-  have e3 : 2 ^ k * cΦ * (2 ^ k * 2 ^ j' * (Cv * Ψb) * (Cω * Ψb) * X ^ j') ≤
-      2 ^ k * cΦ * (2 ^ k * 2 ^ j * Cv * Cω) * (Ψb * (1 + Ψb) * X ^ (j' + 1) * (1 + G)) := by
-    calc 2 ^ k * cΦ * (2 ^ k * 2 ^ j' * (Cv * Ψb) * (Cω * Ψb) * X ^ j')
-        = 2 ^ k * cΦ * (2 ^ k * Cv * Cω) * 2 ^ j' * (Ψb * Ψb * X ^ j') := by ring
-      _ ≤ 2 ^ k * cΦ * (2 ^ k * Cv * Cω) * 2 ^ j * (Ψb * (1 + Ψb) * X ^ (j' + 1) * (1 + G)) := by
-          gcongr
-      _ = _ := by ring
-  have e4 : Ct * (1 + G) ^ 2 ≤ C * (1 + G) ^ 2 := by
-    have : Ct ≤ C := by cas
-    exact mul_le_mul_of_nonneg_right this (by positivity)
-  have hsum : Cω * (Ψb * (1 + Ψb) * X ^ (j' + 1) * (1 + G)) +
-      2 * (2 ^ k * 2 ^ j * Cv * Cω') * (Ψb * (1 + Ψb) * X ^ (j' + 1) * (1 + G)) +
-      2 ^ k * cΦ * (2 ^ k * 2 ^ j * Cv * Cω) * (Ψb * (1 + Ψb) * X ^ (j' + 1) * (1 + G)) ≤
-      C * Ψb * (1 + Ψb) * X ^ (j' + 1) * (1 + G) := by
-    have hM : 0 ≤ Ψb * (1 + Ψb) * X ^ (j' + 1) * (1 + G) := by positivity
-    have : (Cω + 2 * (2 ^ k * 2 ^ j * Cv * Cω') + 2 ^ k * cΦ * (2 ^ k * 2 ^ j * Cv * Cω)) ≤ C := by
-      rw [hC]; linarith
-    nlinarith
-  rw [hXdef] at e1 e2 e3 hsum
-  linarith
+  exact steer_timeRows_kinRes_aux_R_arith hj' hCv0 hCω0 hCω'0 hCt0 hcΦ0 hΨ hX1 hG hC
 
 /-- Time rows of the steering flow and its residuals. Under data of order `j + 1`, the time
 derivatives of order `j' ≤ j` of the steering velocity, vorticity and force have `C^k` norms at most

@@ -358,7 +358,7 @@ private theorem backgroundRowsRing_above_s_cyl_5_aux_Kcnorm (g : RingGeom) (K : 
           ENNReal.ofReal (C * b) := by
   have hR : 3 * g.R₀ / 2 < g.r₀ := by linarith [g.R₀_le, g.R₀_pos, g.r₀_pos]
   obtain ⟨C, hC⟩ := hK.cbound (3 * g.R₀ / 2) hR j
-  refine ⟨C, C.2, ?_⟩
+  refine ⟨C, C.val_nonneg, ?_⟩
   intro ζ u xc hζ hsupp hxc hu i b _ hζb
   obtain ⟨hsrc, hcn⟩ := backgroundRowsRing_above_s_cyl_5_aux_translate_src g ζ xc hζ hsupp hxc
   have hopen : IsOpen {x : R2 | xc + x ∈ g.halfPlane} := by
@@ -1045,7 +1045,7 @@ theorem backgroundRowsRing_above (g : RingGeom) (κc : ℝ) (hκ : 0 < κc)
               T'.node m t'
           rw [hcl t, hs, derivWithin_zero_of_not_accPt hnot, smul_zero, add_zero]
         have : nodeVel (T'.nbg m t').xc u = 0 := by
-          unfold nodeVel; rw [hxcc, derivWithin_fun_const]; rfl
+          unfold nodeVel; rw [hxcc, derivWithin_fun_const]
         rw [this, norm_zero]; exact Real.rpow_nonneg hL0.le _
       · have hd' : HasDerivWithinAt (T'.nbg m t').xc (T'.Vlt m u (T'.nodeRel m u))
             (Icc (T'.pl.tIn m) t') u :=

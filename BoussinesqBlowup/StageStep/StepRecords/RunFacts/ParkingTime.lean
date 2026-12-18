@@ -56,9 +56,9 @@ theorem stepFacts_suppliers_aux_phaseDatum_facts (B : Background) (M : ℕ) (hM 
   · refine (pi_norm_le_iff_of_nonneg (Real.sqrt_nonneg _)).2 fun ij ↦ ?_
     rw [← hnorm, Real.norm_eq_abs]
     have hc : Layer.phaseDatum B M ij =
-        (Analysis.jet M (Analysis.linForm B.seedDir)).coeff ij.1.1 ij.1.2 := by
+        (Analysis.jet M (Analysis.linForm B.seedDir)).coeff ij.val.1 ij.val.2 := by
       unfold Layer.phaseDatum Analysis.Poly.coeff
-      rw [dite_eq_left ij.2]
+      rw [dite_eq_left ij.property]
     rw [hc, Analysis.jet_linForm]
     split_ifs
     · exact abs_apply_le_norm _ 0

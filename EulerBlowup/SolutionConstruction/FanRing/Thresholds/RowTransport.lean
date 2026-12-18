@@ -8,6 +8,7 @@ This file has been modified from its original form in fluid_lean
 -/
 module
 
+import Mathlib.Analysis.Calculus.TangentCone.Prod
 import BoussinesqBlowup.Analysis.DiffToolkit
 import BoussinesqBlowup.CurlInversion.Basic
 

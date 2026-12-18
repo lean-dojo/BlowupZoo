@@ -84,7 +84,7 @@ theorem memLp_convC {p q : Space → ℂ} (hp : StronglyMeasurable p) (hq : Stro
   have hS : StronglyMeasurable (Function.uncurry fun (ξ η : Space) => p η * q (ξ - η)) :=
     (hp.comp_measurable measurable_snd).mul (hq.comp_measurable (measurable_fst.sub measurable_snd))
   have hm : StronglyMeasurable (convC p q) := hS.integral_prod_right
-  refine memLp_iff.2 ?_
+  refine (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).2 ?_
   rw [eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top two_ne_zero ENNReal.ofNat_ne_top
     hm.aestronglyMeasurable]
   have hq' := (eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top (μ := volume) (f := q) two_ne_zero

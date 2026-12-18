@@ -192,15 +192,15 @@ theorem cnormOn_polyEval_le (M n : ℕ) (r : ℝ) :
       Analysis.cnormOn (Metric.ball (0 : R2) r) n (Analysis.Poly.eval G) ≤
         ENNReal.ofReal (C * ‖G‖) := by
   obtain ⟨C, hC0, hC⟩ := cnormOn_sum_monom_le M n r (Finset.univ : Finset (Analysis.Idx M))
-    (fun ij ↦ (ij.1.1 : ℕ)) (fun ij ↦ (ij.1.2 : ℕ)) (fun ij _ ↦ ij.2)
+    (fun ij ↦ (ij.val.1 : ℕ)) (fun ij ↦ (ij.val.2 : ℕ)) (fun ij _ ↦ ij.property)
   refine ⟨C, hC0, fun G ↦ ?_⟩
   rw [Analysis.D3_2_equiv_aux1 G]
-  refine hC (fun ij ↦ G ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))) ‖G‖
+  refine hC (fun ij ↦ G ij / ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ))) ‖G‖
       (norm_nonneg _)
     (fun ij _ ↦ ?_)
-  have hD : (1 : ℝ) ≤ (Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ) := by
-    have h1 : (1 : ℝ) ≤ (Nat.factorial ij.1.1 : ℝ) := by exact_mod_cast Nat.factorial_pos _
-    have h2 : (1 : ℝ) ≤ (Nat.factorial ij.1.2 : ℝ) := by exact_mod_cast Nat.factorial_pos _
+  have hD : (1 : ℝ) ≤ (Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ) := by
+    have h1 : (1 : ℝ) ≤ (Nat.factorial ij.val.1 : ℝ) := by exact_mod_cast Nat.factorial_pos _
+    have h2 : (1 : ℝ) ≤ (Nat.factorial ij.val.2 : ℝ) := by exact_mod_cast Nat.factorial_pos _
     nlinarith
   rw [abs_div, abs_of_pos (lt_of_lt_of_le one_pos hD)]
   exact (div_le_self (abs_nonneg _) hD).trans
@@ -213,13 +213,13 @@ theorem smoothFam_polyEval {α : Type*} [TopologicalSpace α] {M : ℕ} (P : Set
     (hG : ContinuousOn G P) :
     SmoothFam P univ (fun a x ↦ Analysis.Poly.eval (G a) x) := by
   have hfun : (fun a x ↦ Analysis.Poly.eval (G a) x) = fun a x ↦ ∑ ij : Analysis.Idx M,
-      (G a ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))) *
-        Analysis.monom ij.1.1 ij.1.2 x := by
+      (G a ij / ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ))) *
+        Analysis.monom ij.val.1 ij.val.2 x := by
     funext a x; rw [Analysis.D3_2_equiv_aux1 (G a)]
   rw [hfun]
-  exact smoothFam_sum_monom P Finset.univ (fun ij : Analysis.Idx M ↦ (ij.1.1 : ℕ))
-      (fun ij ↦ (ij.1.2 : ℕ))
-    (fun a ij ↦ G a ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ)))
+  exact smoothFam_sum_monom P Finset.univ (fun ij : Analysis.Idx M ↦ (ij.val.1 : ℕ))
+      (fun ij ↦ (ij.val.2 : ℕ))
+    (fun a ij ↦ G a ij / ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ)))
     (fun ij _ ↦ ((continuous_apply ij).comp_continuousOn hG).div_const _)
 
 /-- The index pairs `(z₂, z₁ - z₂)` of the Taylor sum of order `M` have total degree at most `M`. -/

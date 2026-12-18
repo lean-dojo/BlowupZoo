@@ -392,41 +392,219 @@ private theorem adjT_apply_eq_zeta {m : ℕ} (P : Planting m) (x : StageState m)
   unfold Readings.zeta
   rw [cotrans_eq_adjT h]
 
-/-- Under `HypH` at stage `n + 2` with `InitCompatible`, the planted state of protocol stage `n + 1`
-lies in the recovered growth bands. -/
-theorem initG_growthList (c : GrowthBoxConsts) (W : StageWindows) (P : DesignParams) (N1 : ℝ)
-    (k : ℕ → ℕ) (C : StageAnalysis.HypConsts) {n : ℕ}
+/-- The readout `Omega` of layer `i + 1` at the planting time is the planted `Omega i`. -/
+private theorem initG_growthList_Omega (W : StageWindows) (P : DesignParams) (N1 : ℝ)
+    (k : ℕ → ℕ) {n : ℕ}
+    (hidx : Protocol.Readout.stageIndex (Protocol.protocolData W.CS P N1 k)
+      (Protocol.Readout.tIn (Protocol.protocolData W.CS P N1 k) (n + 1)) = n + 1)
+    (i : Fin (n + 2)) :
+    (Protocol.readout W P N1 k).Omega (i.val + 1) ((Protocol.readout W P N1 k).tIn (n + 2)) =
+        (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).x0.Omega i := by
+  rw [Bridge.readout_tIn_succ W P N1 k (n + 1), Bridge.readout_Omega_eq W P N1 k hidx i,
+    InitGeneric.traj_tIn_eq_x0]
+
+/-- The readout tilt of layer `i + 1` at the planting time is the planted chart angle. -/
+private theorem initG_growthList_phi (W : StageWindows) (P : DesignParams) (N1 : ℝ)
+    (k : ℕ → ℕ) {n : ℕ}
+    (hidx : Protocol.Readout.stageIndex (Protocol.protocolData W.CS P N1 k)
+      (Protocol.Readout.tIn (Protocol.protocolData W.CS P N1 k) (n + 1)) = n + 1)
+    (i : Fin (n + 2)) :
+    (Protocol.readout W P N1 k).phi (i.val + 1) ((Protocol.readout W P N1 k).tIn (n + 2)) =
+        tiltChart (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).P
+          (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).x0 i := by
+  rw [Bridge.readout_tIn_succ W P N1 k (n + 1), Bridge.readout_phi_eq W P N1 k hidx i,
+    InitGeneric.traj_tIn_eq_x0, InitGeneric.stageOut_P_eq]
+  rfl
+
+/-- Each inherited covector `ζ i` is planted with second coordinate at least `z2C`. -/
+private theorem initG_growthList_z2 (c : GrowthBoxConsts) (W : StageWindows)
+    (P : DesignParams) (N1 : ℝ) (k : ℕ → ℕ) (C : StageAnalysis.HypConsts) {n : ℕ}
+    (hH : StageAnalysis.HypH C P N1 k (Protocol.readout W P N1 k) (n + 2))
+    (hidx : Protocol.Readout.stageIndex (Protocol.protocolData W.CS P N1 k)
+      (Protocol.Readout.tIn (Protocol.protocolData W.CS P N1 k) (n + 1)) = n + 1)
+    (hc : InitCompatible c C W P N1 k n) (i : Fin (n + 2)) (hi : i.val ≤ n) :
+    c.box.z2C ≤ (Readings.zeta (Protocol.Readout.stageSetup
+      (Protocol.protocolData W.CS P N1 k) (n + 1)).P
+      (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).x0 i) 1 := by
+  have hPF := InitGeneric.planting_facts_of_hypH hH hidx
+  have htIn : (Protocol.readout W P N1 k).tIn (n + 2) =
+      Protocol.Readout.tIn (Protocol.protocolData W.CS P N1 k) (n + 1) :=
+    Bridge.readout_tIn_succ W P N1 k (n + 1)
+  have hphi := initG_growthList_phi W P N1 k hidx
+  have hz2pos :
+      0 <
+      (Readings.zeta (Protocol.Readout.stageSetup
+        (Protocol.protocolData W.CS P N1 k) (n + 1)).P
+      (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).x0 i) 1 :=
+    hc.zeta2Floor_pos.trans_le (hPF.zeta2_floor i hi)
+  have hlen := (hPF.zeta_len i hi).1
+  have hcos1 :
+      C.lenLo * Real.cos (C.phiPast * Protocol.Readout.tiltS
+        (Protocol.protocolData W.CS P N1 k) (i.val + 1)) ≤
+      C.lenLo := by
+    have :=
+      Real.cos_le_one (C.phiPast * Protocol.Readout.tiltS
+          (Protocol.protocolData W.CS P N1 k) (i.val + 1))
+    nlinarith [hc.CLenLo_nonneg]
+  refine (hc.z2_plant i (by omega)).trans ?_
+  rcases Nat.lt_or_ge (i.val + 1) (n + 1) with hold | hpar
+  · have hchart := GrowthReadings.chart_zeta_eq_smul_unitAt
+      (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).P
+      (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).x0 i hz2pos
+    have hζ1 :
+        (Readings.zeta (Protocol.Readout.stageSetup
+          (Protocol.protocolData W.CS P N1 k) (n + 1)).P
+        (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).x0 i) 1 =
+        ‖Readings.zeta (Protocol.Readout.stageSetup
+          (Protocol.protocolData W.CS P N1 k) (n + 1)).P
+          (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).x0 i‖ *
+        Real.cos
+          (tiltChart (Protocol.Readout.stageSetup
+            (Protocol.protocolData W.CS P N1 k) (n + 1)).P
+          (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).x0
+            i) := by
+      conv_lhs => rw [hchart]
+      rw [PiLp.smul_apply, smul_eq_mul, (Mat2.unitAt_coord _).2]
+      rfl
+    have htB : (Protocol.readout W P N1 k).tB (i.val + 1 + 1) ≤
+        (Protocol.readout W P N1 k).tIn (n + 2) := by
+      rw [(hH.times (i.val + 1 + 1) (by omega) (by omega)).2.2.2]
+      have hch := IndexAt.chain_of_hypH hH
+      have hmono : ∀ a b : ℕ, a ≤ b → b ≤ n + 1 →
+          Protocol.Readout.tIn (Protocol.protocolData W.CS P N1 k) a ≤
+            Protocol.Readout.tIn (Protocol.protocolData W.CS P N1 k) b := by
+        intro a b hab hb
+        induction b with
+        | zero => rw [Nat.le_zero.1 hab]
+        | succ b ih =>
+          rcases Nat.lt_or_ge a (b + 1) with hlt | hge
+          · exact (ih (by omega) (by omega)).trans (hch b (by omega)).le
+          · rw [le_antisymm hab hge]
+      rw [Bridge.readout_tIn_succ, htIn]
+      exact hmono (i.val + 2) (n + 1) (by omega) le_rfl
+    have hpast := hH.past_phi (i.val + 1) (by omega) (by omega) _ ⟨htB, le_rfl⟩
+    rw [hphi i, readout_sTilt_eq_tiltS W P N1 k (i.val + 1)] at hpast
+    have hpi := hc.phiPast_tilt_le_pi i (by omega)
+    have hcos :
+        Real.cos (C.phiPast * Protocol.Readout.tiltS
+          (Protocol.protocolData W.CS P N1 k) (i.val + 1)) ≤
+        Real.cos
+          (tiltChart (Protocol.Readout.stageSetup
+            (Protocol.protocolData W.CS P N1 k) (n + 1)).P
+          (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).x0
+            i) := by
+      rw [← Real.cos_abs (tiltChart _ _ i)]
+      exact Real.cos_le_cos_of_nonneg_of_le_pi (abs_nonneg _) hpi hpast
+    have hcosφ :
+        0 ≤
+        Real.cos
+        (tiltChart (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).P
+        (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).x0 i) := by
+      by_contra hneg
+      have hneg' := lt_of_not_ge hneg
+      have := mul_nonpos_of_nonneg_of_nonpos (norm_nonneg (Readings.zeta
+        (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).P
+        (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).x0 i))
+          hneg'.le
+      rw [← hζ1] at this
+      exact absurd hz2pos (not_lt.2 this)
+    rw [hζ1]
+    calc C.lenLo * Real.cos (C.phiPast * Protocol.Readout.tiltS
+        (Protocol.protocolData W.CS P N1 k) (i.val + 1))
+        ≤ C.lenLo * Real.cos (tiltChart
+          (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).P
+            (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).x0 i) :=
+          mul_le_mul_of_nonneg_left hcos hc.CLenLo_nonneg
+      _ ≤ _ := mul_le_mul_of_nonneg_right hlen hcosφ
+  · have hin : i = ⟨n, by omega⟩ := Fin.ext (by simp only; omega)
+    have hζ0 :
+        (Readings.zeta (Protocol.Readout.stageSetup
+          (Protocol.protocolData W.CS P N1 k) (n + 1)).P
+        (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).x0 i)
+          0 = 0 := by
+      rw [hin]; exact hPF.land_zeta1
+    have hζ1 :
+        (Readings.zeta (Protocol.Readout.stageSetup
+          (Protocol.protocolData W.CS P N1 k) (n + 1)).P
+        (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).x0 i) 1 =
+        ‖Readings.zeta (Protocol.Readout.stageSetup
+          (Protocol.protocolData W.CS P N1 k) (n + 1)).P
+          (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).x0
+            i‖ := by
+      have hsq :
+          ‖Readings.zeta (Protocol.Readout.stageSetup
+            (Protocol.protocolData W.CS P N1 k) (n + 1)).P
+          (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).x0
+            i‖ ^ 2 =
+          ((Readings.zeta (Protocol.Readout.stageSetup
+            (Protocol.protocolData W.CS P N1 k) (n + 1)).P
+            (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).x0
+              i) 1) ^ 2 := by
+        rw [normSq_coord, hζ0]; ring
+      exact ((sq_eq_sq₀ (norm_nonneg _) hz2pos.le).1 hsq).symm
+    rw [hζ1]
+    exact hcos1.trans hlen
+
+/-- The planted top layer has slope ratio exactly one. -/
+private theorem initG_growthList_slopeRatio (c : GrowthBoxConsts) (W : StageWindows)
+    (P : DesignParams) (N1 : ℝ) (k : ℕ → ℕ) (C : StageAnalysis.HypConsts) {n : ℕ}
     (hH : StageAnalysis.HypH C P N1 k (Protocol.readout W P N1 k) (n + 2))
     (hidx : Protocol.Readout.stageIndex (Protocol.protocolData W.CS P N1 k)
       (Protocol.Readout.tIn (Protocol.protocolData W.CS P N1 k) (n + 1)) = n + 1)
     (hc : InitCompatible c C W P N1 k n) :
-    (Protocol.StageSetup.Boxes.ofList (growthList c (Protocol.protocolData W.CS P N1 k) (n + 1))
-        (growthC c (Protocol.protocolData W.CS P N1 k) (n + 1))).InRecovered
-      (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).x0 := by
+    SlopeRatio.slopeRatio
+      (Frozen.ofStage c.cap (Protocol.protocolData W.CS P N1 k) (n + 1)).ustar0
+      (Frozen.ofStage c.cap (Protocol.protocolData W.CS P N1 k) (n + 1)).seedAmp
+        (Fin.last (n + 1))
+      (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).x0 = 1 := by
+  have hPF := InitGeneric.planting_facts_of_hypH hH hidx
+  unfold SlopeRatio.slopeRatio
+  have hsd :
+      (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).inp.seed <
+      0 :=
+    hc.seed_neg
+  have hS : (Frozen.ofStage c.cap (Protocol.protocolData W.CS P N1 k) (n + 1)).seedAmp =
+      -(Protocol.Readout.stageSetup
+        (Protocol.protocolData W.CS P N1 k) (n + 1)).inp.seed := by
+    change -((Protocol.Readout.stageSetup
+        (Protocol.protocolData W.CS P N1 k) (n + 1)).x0.Theta
+      (Fin.last (n + 1))) = _
+    rw [hPF.top_Theta]
+  have hU : (Frozen.ofStage c.cap (Protocol.protocolData W.CS P N1 k) (n + 1)).ustar0 =
+      Readings.ustar (Protocol.protocolData W.CS P N1 k).pr.eta
+        (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).P
+        (Protocol.Readout.tIn (Protocol.protocolData W.CS P N1 k) (n + 1))
+        (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).x0
+          (Fin.last (n + 1)) := rfl
+  rw [hPF.top_Omega, hPF.top_Theta, hS, ← hU]
+  rw [min_eq_left (by linarith)]
+  exact div_self (mul_ne_zero hc.ustar0_pos.ne' hsd.ne)
+
+/-- The planted state of stage `n + 1` satisfies every box of the recovered growth list. -/
+private theorem initG_growthList_specs (c : GrowthBoxConsts) (W : StageWindows)
+    (P : DesignParams) (N1 : ℝ) (k : ℕ → ℕ) (C : StageAnalysis.HypConsts) {n : ℕ}
+    (hH : StageAnalysis.HypH C P N1 k (Protocol.readout W P N1 k) (n + 2))
+    (hidx : Protocol.Readout.stageIndex (Protocol.protocolData W.CS P N1 k)
+      (Protocol.Readout.tIn (Protocol.protocolData W.CS P N1 k) (n + 1)) = n + 1)
+    (hc : InitCompatible c C W P N1 k n) :
+    ∀ b ∈ growthList c (Protocol.protocolData W.CS P N1 k) (n + 1),
+      b.lo' ≤ b.f (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).x0 ∧
+        b.f (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).x0 ≤
+          b.hi' := by
   have hPF := InitGeneric.planting_facts_of_hypH hH hidx
   have hx0 := InitGeneric.traj_tIn_eq_x0 (Protocol.protocolData W.CS P N1 k) (n + 1)
   have hP := InitGeneric.stageOut_P_eq (Protocol.protocolData W.CS P N1 k) (n + 1)
   have htIn : (Protocol.readout W P N1 k).tIn (n + 2) =
       Protocol.Readout.tIn (Protocol.protocolData W.CS P N1 k) (n + 1) :=
     Bridge.readout_tIn_succ W P N1 k (n + 1)
-  have hOm : ∀ i : Fin (n + 2), (Protocol.readout W P N1 k).Omega (i.val + 1)
-      ((Protocol.readout W P N1 k).tIn (n + 2)) =
-        (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).x0.Omega i := by
-    intro i
-    rw [htIn, Bridge.readout_Omega_eq W P N1 k hidx i, hx0]
+  have hOm := initG_growthList_Omega W P N1 k hidx
   have hA : ∀ i : Fin (n + 2), (Protocol.readout W P N1 k).Aamp P N1 (i.val + 1)
       ((Protocol.readout W P N1 k).tIn (n + 2)) =
         Readings.Aamp (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).P
           (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).x0 i := by
     intro i
     rw [htIn, Bridge.readout_Aamp_eq_Aamp W P N1 k hidx i, hx0, hP]
-  have hphi : ∀ i : Fin (n + 2), (Protocol.readout W P N1 k).phi (i.val + 1)
-      ((Protocol.readout W P N1 k).tIn (n + 2)) =
-        tiltChart (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).P
-          (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).x0 i := by
-    intro i
-    rw [htIn, Bridge.readout_phi_eq W P N1 k hidx i, hx0, hP]
-    rfl
+  have hphi := initG_growthList_phi W P N1 k hidx
   have hpsi : (Protocol.readout W P N1 k).psi ((Protocol.readout W P N1 k).tIn (n + 2)) =
       (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).x0.psi := by
     have hle : (Protocol.protocolData W.CS P N1 k).H0.tin ≤
@@ -467,6 +645,130 @@ theorem initG_growthList (c : GrowthBoxConsts) (W : StageWindows) (P : DesignPar
     unfold SkeletonReadout.vartheta SkeletonReadout.tilt
     rw [e, ite_eq_right (Nat.succ_ne_zero _), ite_eq_right (Nat.succ_ne_zero _), hphi i, hphi j,
       relTilt_of_ne_zero _ _ hi hj]
+  intro b hb
+  rw [growthList_eq] at hb
+  have hprev : prevIdx (n + 1) = (⟨n, by omega⟩ : Fin (n + 2)) := Fin.ext rfl
+  have htop_tilt :
+      tiltChart (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).P
+      (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).x0
+        (Fin.last (n + 1)) =
+      Protocol.Readout.tiltS (Protocol.protocolData W.CS P N1 k) (n + 1) := by
+    unfold tiltChart Readings.ehat
+    rw [hPF.top_zeta, unitVec_of_norm_one (by rw [← hPF.top_zeta]; exact hPF.top_zeta_norm),
+      (Mat2.unitAt_coord _).1]
+    exact Real.arcsin_sin hc.tiltS_top_range.1 hc.tiltS_top_range.2
+  have hprev_tilt :
+      tiltChart (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).P
+      (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).x0
+        ⟨n, by omega⟩ = 0 :=
+    hPF.land_phi
+  rcases mem_specs.1 hb with (rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl) |
+      (⟨i, hi, rfl⟩ | ⟨i, hi, rfl | rfl⟩)
+  · dsimp only [boxPhiPrev]
+    rw [hprev, hprev_tilt]
+    exact ⟨neg_nonpos.2 hc.phiPrev, hc.phiPrev⟩
+  · dsimp only [boxPhiTop]
+    rw [htop_tilt]
+    exact ⟨hc.phiTop_lo, hc.phiTop_hi⟩
+  · dsimp only [boxVarthetaTop]
+    rw [relTilt_of_ne_zero _ _ (i := Fin.last (n + 1)) (j := ⟨n, by omega⟩)
+      (by rw [Fin.val_last]; omega) (by rw [Fin.val_last]; simp), htop_tilt, hprev_tilt, sub_zero]
+    exact ⟨hc.vthTop_lo, hc.vthTop_hi⟩
+  · dsimp only [boxOmegaPrev]
+    rw [hprev, hPF.land_Omega]
+    exact ⟨neg_nonpos.2 hc.OmPrev_lo, hc.OmPrev_hi⟩
+  · dsimp only [boxZetaLenTop]
+    rw [hPF.top_zeta_norm]
+    exact ⟨hc.chi_lo, hc.chi_hi⟩
+  · dsimp only [boxRhoDriftPrev]
+    rw [show Readings.rho (Protocol.Readout.stageSetup
+        (Protocol.protocolData W.CS P N1 k) (n + 1)).P
+        (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).x0
+          (prevIdx (n + 1)) -
+        (Frozen.ofStage c.cap (Protocol.protocolData W.CS P N1 k) (n + 1)).rho0 =
+          0 from sub_self _]
+    exact ⟨hc.rhoDrift_lo, hc.rhoDrift_hi⟩
+  · dsimp only [boxAratioPrev]
+    unfold ampRatio
+    rw [hprev]
+    have h := hPF.land_Aratio
+    rw [Bridge.readout_sigma_succ W P N1 k n] at h
+    change 1 - c.box.aPrevR ≤ Readings.Aamp _ _ ⟨n, _⟩ /
+        Protocol.Readout.sigma (Protocol.protocolData W.CS P N1 k) n ^ 2 ∧
+      Readings.Aamp _ _ ⟨n, _⟩ / Protocol.Readout.sigma
+        (Protocol.protocolData W.CS P N1 k) n ^ 2 ≤
+        1 + c.box.aPrevR
+    exact ⟨by linarith [h.1, hc.aPrev], by linarith [h.2, hc.aPrev_nonneg]⟩
+  · dsimp only [boxSlopeRatio]
+    rw [initG_growthList_slopeRatio c W P N1 k C hH hidx hc]
+    exact ⟨hc.rLo, hc.rHi⟩
+  · dsimp only [boxPsi]
+    exact ⟨hc.psi_lo, hc.psi_hi⟩
+  · dsimp only [boxVarthetaAll]
+    have hi' := mem_lowerLayers.1 hi
+    by_cases h0 : i.val = 0
+    · rw [hvth0 i h0]
+      have : (Frozen.ofStage c.cap (Protocol.protocolData W.CS P N1 k) (n + 1)).s i =
+          Protocol.Readout.tiltS (Protocol.protocolData W.CS P N1 k) 0 := by
+        change Protocol.Readout.tiltS _ i.val = _
+        rw [h0]
+      rw [this]
+      exact ⟨hc.vthOld_one_lo, hc.vthOld_one_hi⟩
+    · have hw := vartheta_at_tIn hH (i.val + 1) (by omega) (by omega)
+      rw [hvth i ⟨i.val - 1, by omega⟩ h0 rfl] at hw
+      have hlo := hc.vthOld_lo (i.val + 1) (by omega) (by omega)
+      have hhi := hc.vthOld_hi (i.val + 1) (by omega) (by omega)
+      rw [hs i] at hlo hhi hw
+      change c.box.vthOldLoR * Protocol.Readout.tiltS _ i.val ≤ _ ∧
+          _ ≤ c.box.vthOldHiR * Protocol.Readout.tiltS _ i.val
+      exact ⟨hlo.trans hw.1, hw.2.trans hhi⟩
+  · dsimp only [boxOmegaOld]
+    have hi' := mem_oldLayers.1 hi
+    have hw := omega_at_tIn hH (i.val + 1) (by omega) (by omega)
+    have hhi := hc.OmOld_hi (i.val + 1) (by omega) (by omega)
+    rw [hOm i, hsig i] at hw
+    rw [hsig i] at hhi
+    have hσ := hsigpos i (by omega)
+    have hlo' := mul_le_mul_of_nonneg_right hc.OmOld_lo hσ.le
+    change c.box.OmOldLoR * Protocol.Readout.sigma _ i.val ≤ _ ∧
+        _ ≤ c.box.OmOldHiR * Protocol.Readout.sigma _ i.val
+    constructor
+    · linarith [hw.1]
+    · linarith [hw.2]
+  · dsimp only [boxAratioOld]
+    have hi' := mem_oldLayers.1 hi
+    have hw := aratio_at_tIn hH (i.val + 1) (by omega) (by omega)
+    have ha := hc.aOld (i.val + 1) (by omega) (by omega)
+    rw [hA i, hsig i] at hw
+    unfold ampRatio
+    change 1 - c.box.aOldR ≤ _ / Protocol.Readout.sigma _ i.val ^ 2 ∧
+        _ / Protocol.Readout.sigma _ i.val ^ 2 ≤ 1 + c.box.aOldR
+    exact ⟨by linarith [hw.1, ha, hc.aTolLand_nonneg], by linarith [hw.2, ha, hc.aTolLand_nonneg]⟩
+
+/-- Under `HypH` at stage `n + 2` with `InitCompatible`, the planted state of protocol stage `n + 1`
+lies in the recovered growth bands. -/
+theorem initG_growthList (c : GrowthBoxConsts) (W : StageWindows) (P : DesignParams) (N1 : ℝ)
+    (k : ℕ → ℕ) (C : StageAnalysis.HypConsts) {n : ℕ}
+    (hH : StageAnalysis.HypH C P N1 k (Protocol.readout W P N1 k) (n + 2))
+    (hidx : Protocol.Readout.stageIndex (Protocol.protocolData W.CS P N1 k)
+      (Protocol.Readout.tIn (Protocol.protocolData W.CS P N1 k) (n + 1)) = n + 1)
+    (hc : InitCompatible c C W P N1 k n) :
+    (Protocol.StageSetup.Boxes.ofList (growthList c (Protocol.protocolData W.CS P N1 k) (n + 1))
+        (growthC c (Protocol.protocolData W.CS P N1 k) (n + 1))).InRecovered
+      (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).x0 := by
+  have hPF := InitGeneric.planting_facts_of_hypH hH hidx
+  have hOm := initG_growthList_Omega W P N1 k hidx
+  have hsig : ∀ i : Fin (n + 2), (Protocol.readout W P N1 k).sigma (i.val + 1) =
+      Protocol.Readout.sigma (Protocol.protocolData W.CS P N1 k) i.val :=
+    fun i ↦ Bridge.readout_sigma_succ W P N1 k i.val
+  have hsigpos : ∀ i : Fin (n + 2), i.val ≤ n →
+      0 < Protocol.Readout.sigma (Protocol.protocolData W.CS P N1 k) i.val := by
+    intro i hi
+    rw [← hsig i]
+    exact hH.sigma_pos (i.val + 1) (by omega)
+  have hs : ∀ i : Fin (n + 2), (Protocol.readout W P N1 k).sTilt P N1 k (i.val + 1) =
+      Protocol.Readout.tiltS (Protocol.protocolData W.CS P N1 k) i.val :=
+    fun i ↦ readout_sTilt_eq_tiltS W P N1 k i.val
   rw [Protocol.StageSetup.Boxes.ofList_inRecovered]
   refine ⟨?_, ?_⟩
   · change _ ∈ confining c.box _ (Frozen.ofStage c.cap _ (n + 1))
@@ -500,119 +802,7 @@ theorem initG_growthList (c : GrowthBoxConsts) (W : StageWindows) (P : DesignPar
             (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).P
             (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).x0 i) 1 ↦
           ⟨hc.z2C_eighth.trans hmain, fun _ ↦ hmain⟩) ?_
-        have hz2pos :
-            0 <
-            (Readings.zeta (Protocol.Readout.stageSetup
-              (Protocol.protocolData W.CS P N1 k) (n + 1)).P
-            (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).x0 i) 1 :=
-          hc.zeta2Floor_pos.trans_le (hPF.zeta2_floor i hi)
-        have hlen := (hPF.zeta_len i hi).1
-        have hcos1 :
-            C.lenLo * Real.cos (C.phiPast * Protocol.Readout.tiltS
-              (Protocol.protocolData W.CS P N1 k) (i.val + 1)) ≤
-            C.lenLo := by
-          have :=
-            Real.cos_le_one (C.phiPast * Protocol.Readout.tiltS
-                (Protocol.protocolData W.CS P N1 k) (i.val + 1))
-          nlinarith [hc.CLenLo_nonneg]
-        refine (hc.z2_plant i (by omega)).trans ?_
-        rcases Nat.lt_or_ge (i.val + 1) (n + 1) with hold | hpar
-        · have hchart := GrowthReadings.chart_zeta_eq_smul_unitAt
-            (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).P
-            (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).x0 i hz2pos
-          have hζ1 :
-              (Readings.zeta (Protocol.Readout.stageSetup
-                (Protocol.protocolData W.CS P N1 k) (n + 1)).P
-              (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).x0 i) 1 =
-              ‖Readings.zeta (Protocol.Readout.stageSetup
-                (Protocol.protocolData W.CS P N1 k) (n + 1)).P
-                (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).x0 i‖ *
-              Real.cos
-                (tiltChart (Protocol.Readout.stageSetup
-                  (Protocol.protocolData W.CS P N1 k) (n + 1)).P
-                (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).x0
-                  i) := by
-            conv_lhs => rw [hchart]
-            rw [PiLp.smul_apply, smul_eq_mul, (Mat2.unitAt_coord _).2]
-            rfl
-          have htB : (Protocol.readout W P N1 k).tB (i.val + 1 + 1) ≤
-              (Protocol.readout W P N1 k).tIn (n + 2) := by
-            rw [(hH.times (i.val + 1 + 1) (by omega) (by omega)).2.2.2]
-            have hch := IndexAt.chain_of_hypH hH
-            have hmono : ∀ a b : ℕ, a ≤ b → b ≤ n + 1 →
-                Protocol.Readout.tIn (Protocol.protocolData W.CS P N1 k) a ≤
-                  Protocol.Readout.tIn (Protocol.protocolData W.CS P N1 k) b := by
-              intro a b hab hb
-              induction b with
-              | zero => rw [Nat.le_zero.1 hab]
-              | succ b ih =>
-                rcases Nat.lt_or_ge a (b + 1) with hlt | hge
-                · exact (ih (by omega) (by omega)).trans (hch b (by omega)).le
-                · rw [le_antisymm hab hge]
-            rw [Bridge.readout_tIn_succ, htIn]
-            exact hmono (i.val + 2) (n + 1) (by omega) le_rfl
-          have hpast := hH.past_phi (i.val + 1) (by omega) (by omega) _ ⟨htB, le_rfl⟩
-          rw [hphi i, readout_sTilt_eq_tiltS W P N1 k (i.val + 1)] at hpast
-          have hpi := hc.phiPast_tilt_le_pi i (by omega)
-          have hcos :
-              Real.cos (C.phiPast * Protocol.Readout.tiltS
-                (Protocol.protocolData W.CS P N1 k) (i.val + 1)) ≤
-              Real.cos
-                (tiltChart (Protocol.Readout.stageSetup
-                  (Protocol.protocolData W.CS P N1 k) (n + 1)).P
-                (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).x0
-                  i) := by
-            rw [← Real.cos_abs (tiltChart _ _ i)]
-            exact Real.cos_le_cos_of_nonneg_of_le_pi (abs_nonneg _) hpi hpast
-          have hcosφ :
-              0 ≤
-              Real.cos
-              (tiltChart (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).P
-              (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).x0 i) := by
-            by_contra hneg
-            have hneg' := lt_of_not_ge hneg
-            have := mul_nonpos_of_nonneg_of_nonpos (norm_nonneg (Readings.zeta
-              (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).P
-              (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).x0 i))
-                hneg'.le
-            rw [← hζ1] at this
-            exact absurd hz2pos (not_lt.2 this)
-          rw [hζ1]
-          calc C.lenLo * Real.cos (C.phiPast * Protocol.Readout.tiltS
-              (Protocol.protocolData W.CS P N1 k) (i.val + 1))
-              ≤ C.lenLo * Real.cos (tiltChart
-                (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).P
-                  (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).x0 i) :=
-                mul_le_mul_of_nonneg_left hcos hc.CLenLo_nonneg
-            _ ≤ _ := mul_le_mul_of_nonneg_right hlen hcosφ
-        · have hin : i = ⟨n, by omega⟩ := Fin.ext (by simp only; omega)
-          have hζ0 :
-              (Readings.zeta (Protocol.Readout.stageSetup
-                (Protocol.protocolData W.CS P N1 k) (n + 1)).P
-              (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).x0 i)
-                0 = 0 := by
-            rw [hin]; exact hPF.land_zeta1
-          have hζ1 :
-              (Readings.zeta (Protocol.Readout.stageSetup
-                (Protocol.protocolData W.CS P N1 k) (n + 1)).P
-              (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).x0 i) 1 =
-              ‖Readings.zeta (Protocol.Readout.stageSetup
-                (Protocol.protocolData W.CS P N1 k) (n + 1)).P
-                (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).x0
-                  i‖ := by
-            have hsq :
-                ‖Readings.zeta (Protocol.Readout.stageSetup
-                  (Protocol.protocolData W.CS P N1 k) (n + 1)).P
-                (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).x0
-                  i‖ ^ 2 =
-                ((Readings.zeta (Protocol.Readout.stageSetup
-                  (Protocol.protocolData W.CS P N1 k) (n + 1)).P
-                  (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).x0
-                    i) 1) ^ 2 := by
-              rw [normSq_coord, hζ0]; ring
-            exact ((sq_eq_sq₀ (norm_nonneg _) hz2pos.le).1 hsq).symm
-          rw [hζ1]
-          exact hcos1.trans hlen
+        exact initG_growthList_z2 c W P N1 k C hH hidx hc i hi
       · rw [show (Frozen.ofStage c.cap (Protocol.protocolData W.CS P N1 k) (n + 1)).ThetaCap i =
             c.cap.ThetaOldCoef * Readings.Pamp
               (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).x0 i from
@@ -670,131 +860,7 @@ theorem initG_growthList (c : GrowthBoxConsts) (W : StageWindows) (P : DesignPar
       · rw [hPF.top_Theta]
         exact hc.ThetaTop
       · exact hc.OmegaTop
-  · intro b hb
-    rw [growthList_eq] at hb
-    have hprev : prevIdx (n + 1) = (⟨n, by omega⟩ : Fin (n + 2)) := Fin.ext rfl
-    have htop_tilt :
-        tiltChart (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).P
-        (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).x0
-          (Fin.last (n + 1)) =
-        Protocol.Readout.tiltS (Protocol.protocolData W.CS P N1 k) (n + 1) := by
-      unfold tiltChart Readings.ehat
-      rw [hPF.top_zeta, unitVec_of_norm_one (by rw [← hPF.top_zeta]; exact hPF.top_zeta_norm),
-        (Mat2.unitAt_coord _).1]
-      exact Real.arcsin_sin hc.tiltS_top_range.1 hc.tiltS_top_range.2
-    have hprev_tilt :
-        tiltChart (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).P
-        (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).x0
-          ⟨n, by omega⟩ = 0 :=
-      hPF.land_phi
-    rcases mem_specs.1 hb with (rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl) |
-        (⟨i, hi, rfl⟩ | ⟨i, hi, rfl | rfl⟩)
-    · dsimp only [boxPhiPrev]
-      rw [hprev, hprev_tilt]
-      exact ⟨neg_nonpos.2 hc.phiPrev, hc.phiPrev⟩
-    · dsimp only [boxPhiTop]
-      rw [htop_tilt]
-      exact ⟨hc.phiTop_lo, hc.phiTop_hi⟩
-    · dsimp only [boxVarthetaTop]
-      rw [relTilt_of_ne_zero _ _ (i := Fin.last (n + 1)) (j := ⟨n, by omega⟩)
-        (by rw [Fin.val_last]; omega) (by rw [Fin.val_last]; simp), htop_tilt, hprev_tilt, sub_zero]
-      exact ⟨hc.vthTop_lo, hc.vthTop_hi⟩
-    · dsimp only [boxOmegaPrev]
-      rw [hprev, hPF.land_Omega]
-      exact ⟨neg_nonpos.2 hc.OmPrev_lo, hc.OmPrev_hi⟩
-    · dsimp only [boxZetaLenTop]
-      rw [hPF.top_zeta_norm]
-      exact ⟨hc.chi_lo, hc.chi_hi⟩
-    · dsimp only [boxRhoDriftPrev]
-      rw [show Readings.rho (Protocol.Readout.stageSetup
-          (Protocol.protocolData W.CS P N1 k) (n + 1)).P
-          (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).x0
-            (prevIdx (n + 1)) -
-          (Frozen.ofStage c.cap (Protocol.protocolData W.CS P N1 k) (n + 1)).rho0 =
-            0 from sub_self _]
-      exact ⟨hc.rhoDrift_lo, hc.rhoDrift_hi⟩
-    · dsimp only [boxAratioPrev]
-      unfold ampRatio
-      rw [hprev]
-      have h := hPF.land_Aratio
-      rw [Bridge.readout_sigma_succ W P N1 k n] at h
-      change 1 - c.box.aPrevR ≤ Readings.Aamp _ _ ⟨n, _⟩ /
-          Protocol.Readout.sigma (Protocol.protocolData W.CS P N1 k) n ^ 2 ∧
-        Readings.Aamp _ _ ⟨n, _⟩ / Protocol.Readout.sigma
-          (Protocol.protocolData W.CS P N1 k) n ^ 2 ≤
-          1 + c.box.aPrevR
-      exact ⟨by linarith [h.1, hc.aPrev], by linarith [h.2, hc.aPrev_nonneg]⟩
-    · dsimp only [boxSlopeRatio]
-      have hr : SlopeRatio.slopeRatio
-          (Frozen.ofStage c.cap (Protocol.protocolData W.CS P N1 k) (n + 1)).ustar0
-          (Frozen.ofStage c.cap (Protocol.protocolData W.CS P N1 k) (n + 1)).seedAmp
-            (Fin.last (n + 1))
-          (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).x0 = 1 := by
-        unfold SlopeRatio.slopeRatio
-        have hsd :
-            (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).inp.seed <
-            0 :=
-          hc.seed_neg
-        have hS : (Frozen.ofStage c.cap (Protocol.protocolData W.CS P N1 k) (n + 1)).seedAmp =
-            -(Protocol.Readout.stageSetup
-              (Protocol.protocolData W.CS P N1 k) (n + 1)).inp.seed := by
-          change -((Protocol.Readout.stageSetup
-              (Protocol.protocolData W.CS P N1 k) (n + 1)).x0.Theta
-            (Fin.last (n + 1))) = _
-          rw [hPF.top_Theta]
-        have hU : (Frozen.ofStage c.cap (Protocol.protocolData W.CS P N1 k) (n + 1)).ustar0 =
-            Readings.ustar (Protocol.protocolData W.CS P N1 k).pr.eta
-              (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).P
-              (Protocol.Readout.tIn (Protocol.protocolData W.CS P N1 k) (n + 1))
-              (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).x0
-                (Fin.last (n + 1)) := rfl
-        rw [hPF.top_Omega, hPF.top_Theta, hS, ← hU]
-        rw [min_eq_left (by linarith)]
-        exact div_self (mul_ne_zero hc.ustar0_pos.ne' hsd.ne)
-      rw [hr]
-      exact ⟨hc.rLo, hc.rHi⟩
-    · dsimp only [boxPsi]
-      exact ⟨hc.psi_lo, hc.psi_hi⟩
-    · dsimp only [boxVarthetaAll]
-      have hi' := mem_lowerLayers.1 hi
-      by_cases h0 : i.val = 0
-      · rw [hvth0 i h0]
-        have : (Frozen.ofStage c.cap (Protocol.protocolData W.CS P N1 k) (n + 1)).s i =
-            Protocol.Readout.tiltS (Protocol.protocolData W.CS P N1 k) 0 := by
-          change Protocol.Readout.tiltS _ i.val = _
-          rw [h0]
-        rw [this]
-        exact ⟨hc.vthOld_one_lo, hc.vthOld_one_hi⟩
-      · have hw := vartheta_at_tIn hH (i.val + 1) (by omega) (by omega)
-        rw [hvth i ⟨i.val - 1, by omega⟩ h0 rfl] at hw
-        have hlo := hc.vthOld_lo (i.val + 1) (by omega) (by omega)
-        have hhi := hc.vthOld_hi (i.val + 1) (by omega) (by omega)
-        rw [hs i] at hlo hhi hw
-        change c.box.vthOldLoR * Protocol.Readout.tiltS _ i.val ≤ _ ∧
-            _ ≤ c.box.vthOldHiR * Protocol.Readout.tiltS _ i.val
-        exact ⟨hlo.trans hw.1, hw.2.trans hhi⟩
-    · dsimp only [boxOmegaOld]
-      have hi' := mem_oldLayers.1 hi
-      have hw := omega_at_tIn hH (i.val + 1) (by omega) (by omega)
-      have hhi := hc.OmOld_hi (i.val + 1) (by omega) (by omega)
-      rw [hOm i, hsig i] at hw
-      rw [hsig i] at hhi
-      have hσ := hsigpos i (by omega)
-      have hlo' := mul_le_mul_of_nonneg_right hc.OmOld_lo hσ.le
-      change c.box.OmOldLoR * Protocol.Readout.sigma _ i.val ≤ _ ∧
-          _ ≤ c.box.OmOldHiR * Protocol.Readout.sigma _ i.val
-      constructor
-      · linarith [hw.1]
-      · linarith [hw.2]
-    · dsimp only [boxAratioOld]
-      have hi' := mem_oldLayers.1 hi
-      have hw := aratio_at_tIn hH (i.val + 1) (by omega) (by omega)
-      have ha := hc.aOld (i.val + 1) (by omega) (by omega)
-      rw [hA i, hsig i] at hw
-      unfold ampRatio
-      change 1 - c.box.aOldR ≤ _ / Protocol.Readout.sigma _ i.val ^ 2 ∧
-          _ / Protocol.Readout.sigma _ i.val ^ 2 ≤ 1 + c.box.aOldR
-      exact ⟨by linarith [hw.1, ha, hc.aTolLand_nonneg], by linarith [hw.2, ha, hc.aTolLand_nonneg]⟩
+  · exact initG_growthList_specs c W P N1 k C hH hidx hc
 
 end InitGrowth
 end StageAux

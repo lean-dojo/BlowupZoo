@@ -182,7 +182,7 @@ theorem linProp_gronwall (A : ℝ → (R2 →L[ℝ] R2)) (t0 t1 : ℝ) (Y : ℝ 
     calc ‖Y t‖ ^ 2 = Real.exp (-2 * Λ t) * ‖Y t‖ ^ 2 * Real.exp (2 * Λ t) := by nlinarith
       _ ≤ ‖Y s‖ ^ 2 * Real.exp (2 * Λ t) := mul_le_mul_of_nonneg_right h1 (Real.exp_pos _).le
       _ = (Real.exp (Λ t) * ‖Y s‖) ^ 2 := by
-          rw [mul_pow, ← Real.exp_nat_mul]; ring_nf
+          rw [mul_pow, ← exp_natCast_mul]; ring_nf
   have hpos : 0 ≤ Real.exp (Λ t) * ‖Y s‖ := by positivity
   exact (pow_le_pow_iff_left₀ (norm_nonneg _) hpos two_ne_zero).1 h2
 

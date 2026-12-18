@@ -377,7 +377,7 @@ private theorem native_modulated_bound {α : ℝ}
       filter_upwards [h0] with y hy
       rw [hy, smul_zero]
     rw [(hg.iteratedFDeriv ℝ i).eq_of_nhds]
-    simp only [iteratedFDeriv_fun_zero, Pi.zero_apply, norm_zero]
+    simp only [iteratedFDeriv_fun_zero, norm_zero]
     exact Q_rpow_mul_S_pow_nonneg hC _ _ hn
 
 end NativeModes
@@ -629,7 +629,7 @@ private theorem mode_bound_of_native {E F : Type} [NormedAddCommGroup E] [Normed
     rwa [hzrad]
   · rw [(((hzero l).zero_germ outgoing.data.h_pos outgoing.data.h_lt_half (Nat.zero_le n)
       hw hr).iteratedFDeriv ℝ m).eq_of_nhds]
-    simp only [iteratedFDeriv_fun_zero, Pi.zero_apply, norm_zero]
+    simp only [iteratedFDeriv_fun_zero, norm_zero]
     exact mul_nonneg hC (Real.rpow_pos_of_pos hqpos _).le
 
 /-- Physical jet bound for a current particular potential mode, with the exponent

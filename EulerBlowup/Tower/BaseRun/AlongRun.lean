@@ -547,7 +547,7 @@ private theorem base_bounds_extend {g : RingGeom} {Pr : Profiles} (Kop : KOp)
   have hdψ : ∀ s ∈ Icc 0 M, deriv T'.pl.ψ s = 0 := fun s hs ↦ by
     rw [← (base_drive_ring_s_cyl_5_aux_psiDiff Cg b Kop hK χ₀ hχ η T₀ T' c _ _ hrunM hB' s
       hs).derivWithin (uniqueDiffOn_Icc hM s hs), derivWithin_congr hψ0 (hψ0 s hs),
-      derivWithin_fun_const, Pi.zero_apply]
+      derivWithin_fun_const]
   have hFW := base_alongRun_ring_s_ba_2_aux_freeWindow b Cg η T' hB' _ hM hman'.ge hkinM hstM hdψ
     fun s hs x ↦ ((hag.1.2.1 0 le_rfl s ⟨by change T₀.pl.t 0 ≤ s; rw [hT₀.t_zero]; exact hs.1,
       hs.2⟩) x).2.2.symm.trans ((hT₀.inert s hs).2.1 x)

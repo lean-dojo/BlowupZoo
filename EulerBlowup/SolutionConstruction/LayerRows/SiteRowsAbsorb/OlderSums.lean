@@ -412,7 +412,7 @@ theorem siteRows_of_nodeRows_ring_s_cyl_6_aux_Om0_le (NStar Cr Cg : ℝ → ℝ)
     unfold TowerData.sigmaS2 TowerData.sigmaFlat
     change Real.sqrt (κc * T.pl.Agrad 0 (T.pl.t 1)) ≤
         Real.exp 0.0615 * Real.sqrt (κc * T.pl.Aflat 0)
-    have he : Real.exp 0.123 = Real.exp 0.0615 ^ 2 := by rw [← Real.exp_nat_mul]; norm_num
+    have he : Real.exp 0.123 = Real.exp 0.0615 ^ 2 := by rw [← exp_natCast_mul]; norm_num
     calc Real.sqrt (κc * T.pl.Agrad 0 (T.pl.t 1)) ≤
           Real.sqrt (κc * (Real.exp 0.123 * T.pl.Aflat 0)) :=
           Real.sqrt_le_sqrt (mul_le_mul_of_nonneg_left hAg hκ.le)

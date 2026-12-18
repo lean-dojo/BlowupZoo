@@ -65,7 +65,7 @@ namespace NavierStokes.AxisEvaluation
 /-- The `n`-th term of the `(k, m)` mixed derivative series: the polynomial jet times the parameter
 jet. -/
 @[expose] def term (I : Window) (ε : ℝ) (A : AxisSpace I ε) (k m n : ℕ) (p : ℝ × ℝ) : ℝ :=
-  polynomialJet n k p.1 * jet I (weight ε) A.1 n m p.2
+  polynomialJet n k p.1 * jet I (weight ε) A.val n m p.2
 
 /-- The `(k, m)` mixed derivative series, `k` radial and `m` parameter derivatives. -/
 @[expose] def mixedSeries (I : Window) (ε : ℝ) (A : AxisSpace I ε) (k m : ℕ) (p : ℝ × ℝ) : ℝ :=
@@ -130,7 +130,7 @@ theorem polynomialJet_bound {R Y : ℝ} (hR : 1 ≤ R) (hY : |Y| ≤ R) (n k : �
 private theorem term_bound (I : Window) {ε R : ℝ} (hε : 0 < ε) (hR : 1 ≤ R)
     (A : AxisSpace I ε) (k m n : ℕ) {p : ℝ × ℝ} (hp : |p.1| ≤ R) :
     ‖term I ε A k m n p‖ ≤ majorant ε ‖A‖ R k m n := by
-  have hj : |jet I (weight ε) A.1 n m p.2| ≤ weight ε n m * ‖A‖ := by
+  have hj : |jet I (weight ε) A.val n m p.2| ≤ weight ε n m * ‖A‖ := by
     simpa only [abs_of_pos (weight_pos hε n m)] using abs_jet_le I (weight ε) A n m p.2
   rw [term, Real.norm_eq_abs, abs_mul]
   calc
@@ -200,7 +200,7 @@ private theorem mixedSeries_hasFDerivAt (I : Window) {ε : ℝ} (hε : 0 < ε)
     have hy := hpoly.comp_hasFDerivAt x (hasFDerivAt_fst (𝕜 := ℝ) (E := ℝ) (F := ℝ))
     have hη := (hasDerivAt_jet_interior I (weight ε) A n m hx.2).comp_hasFDerivAt x
       (hasFDerivAt_snd (𝕜 := ℝ) (E := ℝ) (F := ℝ))
-    change HasFDerivAt (fun x : ℝ × ℝ ↦ polynomialJet n k x.1 * jet I (weight ε) A.1 n m x.2) _ x
+    change HasFDerivAt (fun x : ℝ × ℝ ↦ polynomialJet n k x.1 * jet I (weight ε) A.val n m x.2) _ x
     convert! hy.mul hη using 1
     apply ContinuousLinearMap.ext
     intro v
@@ -325,7 +325,7 @@ theorem mixed_derivative_profile (I : Window) {ε : ℝ} (hε : 0 < ε)
     (hY : Y ∈ Ioo (-20 : ℝ) 20) (hη : η ∈ Ioo I.left I.right) :
     iteratedDeriv m (fun x ↦ iteratedDeriv k (fun y ↦ profile I ε A (y, x)) Y) η =
       ∑' n : ℕ, (n.descFactorial k : ℝ) * Y ^ (n - k) *
-        jet I (weight ε) A.1 n m η := by
+        jet I (weight ε) A.val n m η := by
   rw [← mixedSeries_zero]
   have heq :
       (fun x ↦ iteratedDeriv k (fun y ↦ mixedSeries I ε A 0 0 (y, x)) Y) =ᶠ[𝓝 η]

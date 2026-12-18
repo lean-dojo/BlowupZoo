@@ -324,7 +324,7 @@ theorem copySolve_zero_of_source_zero (k : Frequency) (p : P) (Y : Plane)
     d.copySolve g hab k (p, Y) = 0 := by
   have hF : d.forcingPath (a := a) (b := b) g k (p, Y) = 0 := by
     rw [forcingPath, pathFamily_congr_slice _ (fun _ : (P × Plane) × ℝ ↦ (0 : E)) _ (p, Y)
-      fun s ↦ by simp only [forcingAlong, hf s s.2, map_zero]]
+      fun s ↦ by simp only [forcingAlong, hf s s.property, map_zero]]
     ext t
     rw [CompactSmoothFamily.family_apply (Icc a b) _ _ continuous_const]
     rfl

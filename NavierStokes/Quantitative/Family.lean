@@ -827,7 +827,7 @@ private theorem exists_independent_of_candidate
   obtain ⟨δ, hδ0, hδn⟩ : ∃ δ : ℝ, 0 < δ ∧ δ * n + δ = ρ / 2 :=
     ⟨ρ / (2 * (n + 1)), by positivity, by field_simp⟩
   have hi : ∀ i : Fin n, δ * (i : ℝ) + δ ≤ δ * n := fun i ↦ by
-    have h : ((i : ℕ) : ℝ) + 1 ≤ n := by exact_mod_cast i.2
+    have h : ((i : ℕ) : ℝ) + 1 ≤ n := by exact_mod_cast i.isLt
     nlinarith
   have hnear : ∀ (i : Fin n) (s : ℝ), |s - (t₀ + δ * (i : ℝ))| ≤ δ / 2 → dist s t₀ < ρ := by
     intro i s hs

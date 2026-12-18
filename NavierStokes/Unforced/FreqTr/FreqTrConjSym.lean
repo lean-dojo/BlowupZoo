@@ -98,7 +98,7 @@ theorem complexify_toLp (φ : SchwartzMap Space Space) :
     complexify (φ.toLp 2) = (SchwartzMap.postcompCLM (𝕜 := ℝ) complexifyVec φ).toLp 2 := by
   apply Lp.ext
   filter_upwards [ContinuousLinearMap.coeFn_compLpL (p := 2) (μ := volume) complexifyVec (φ.toLp 2),
-    φ.coeFn_toLp 2 volume, (SchwartzMap.postcompCLM (𝕜 := ℝ) complexifyVec φ).coeFn_toLp 2 volume]
+    φ.coeFn_toLp (p := 2) two_ne_zero volume, (SchwartzMap.postcompCLM (𝕜 := ℝ) complexifyVec φ).coeFn_toLp (p := 2) two_ne_zero volume]
     with x hx1 hx2 hx3
   rw [complexify, hx1, hx3, hx2, SchwartzMap.postcompCLM_apply]
 
@@ -111,9 +111,9 @@ theorem reflConj_freqTr_rapid (h1 : FieldOpRealized) (φ : SchwartzMap Space Spa
   apply Lp.ext
   have hneg : (((𝓕 ψ).toLp 2 : L2C) : Space → Coef) ∘ (fun ξ => -ξ) =ᵐ[volume]
       ((𝓕 ψ : SchwartzMap Space Coef) : Space → Coef) ∘ (fun ξ => -ξ) :=
-    ((𝓕 ψ).coeFn_toLp 2 volume).comp_tendsto
+    ((𝓕 ψ).coeFn_toLp (p := 2) two_ne_zero volume).comp_tendsto
       (Measure.measurePreserving_neg volume).quasiMeasurePreserving.tendsto_ae
-  filter_upwards [reflConj_ae h1 ((𝓕 ψ).toLp 2), hneg, (𝓕 ψ).coeFn_toLp 2 volume] with ξ ha hb hc
+  filter_upwards [reflConj_ae h1 ((𝓕 ψ).toLp 2), hneg, (𝓕 ψ).coeFn_toLp (p := 2) two_ne_zero volume] with ξ ha hb hc
   rw [ha, hc]
   simp only [Function.comp] at hb
   rw [hb, SchwartzMap.fourier_coe]

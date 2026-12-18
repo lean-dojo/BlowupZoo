@@ -60,7 +60,7 @@ private theorem high_expansion (J : ℕ) (C c K : ℝ) (p q N m : ℕ) (X : ℝ)
           (m : ℝ)*(scaleSequence J X n/((J+n : ℕ) : ℝ)^(7/2 : ℝ))+
           (N : ℝ)*(c*(scaleSequence J X n/((J-1+n : ℕ) : ℝ)^3))) := by
   simp only [highMajorant, parameterEnvelope, supportScale, frequency, mul_pow,
-    ← pow_mul, exp_add, exp_nat_mul, neg_div, exp_neg, inv_inv]
+    ← pow_mul, exp_add, exp_natCast_mul, neg_div, exp_neg, inv_inv]
   ring
 
 /-- The mean majorant written as a polynomial factor times an exponential. -/
@@ -72,7 +72,7 @@ private theorem mean_expansion (J : ℕ) (C c K : ℝ) (p q N m : ℕ) (X : ℝ)
           (N : ℝ)*(c*(scaleSequence J X n/((J-1+n : ℕ) : ℝ)^3))) := by
   have he (x : ℝ) : exp (-2*x)=((exp x)^2)⁻¹ := by cas
   simp only [meanMajorant, parameterEnvelope, supportScale, frequency, mul_pow,
-    ← pow_mul, exp_add, exp_nat_mul, neg_div, exp_neg, inv_inv, he]
+    ← pow_mul, exp_add, exp_natCast_mul, neg_div, exp_neg, inv_inv, he]
   ring
 
 /-- Dividing the scale by `(J+n)^a` gives at most dividing it by `(J−1+n)^p`, when `p ≤ a`. -/

@@ -19,6 +19,7 @@ import Mathlib.Algebra.Order.Interval.Basic
 import Mathlib.Algebra.Order.Star.Real
 import Mathlib.Analysis.Calculus.ContDiff.WithLp
 import Mathlib.Analysis.Calculus.Deriv.Prod
+import Mathlib.Analysis.Calculus.TangentCone.Prod
 import Mathlib.Analysis.Complex.UpperHalfPlane.Basic
 import Mathlib.Analysis.SpecialFunctions.Bernstein
 import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
@@ -493,7 +494,7 @@ theorem parametricPrimitive_core_contDiffOn_aux2 {P : Type u} [NormedAddCommGrou
     · apply ContDiffOn.add
       · have hsw : ContDiffOn ℝ ∞ (fun z : ℝ × P ↦ f (z.2, z.1)) (Icc a b ×ˢ S) :=
           hf.comp (contDiffOn_snd.prodMk contDiffOn_fst) (fun z hz ↦ ⟨hz.2, hz.1⟩)
-        exact (ContinuousLinearMap.smulRightL ℝ (ℝ × P) E
+        exact (ContinuousLinearMap.smulRightL ℝ ℝ ℝ (ℝ × P) E
             (ContinuousLinearMap.fst ℝ ℝ P)).contDiff.comp_contDiffOn
           (hsw.of_le (by exact_mod_cast le_top))
       · exact (ih _ hgs).clm_comp contDiffOn_const

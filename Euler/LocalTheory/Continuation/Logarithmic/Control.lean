@@ -163,7 +163,7 @@ private theorem gradientIntegral_logarithmic_bound (t : Icc (0 : ℝ) T) :
     simpa only [gradientIntegral, projIcc_of_mem hT (show r ∈ Icc 0 T from ⟨hr.1, hr.2.le⟩)] using h
   have h := le_mul_exp_integral_of_hasDerivWithinAt_le (k := fun r ↦
       logarithmicGronwallConstant C (U.velocity ⟨0, le_rfl, hT⟩) * extendPath T hT K r) hT hc
-    (continuous_const.mul (extendPath_continuous T hT K)).continuousOn hder hi t t.2
+    (continuous_const.mul (extendPath_continuous T hT K)).continuousOn hder hi t t.property
   have hX0 : X 0 = 1 := by simp only [X, realIntegral, intervalIntegral.integral_same, add_zero]
   have hK : ∫ r in (0 : ℝ)..(t : ℝ), extendPath T hT K r = (t : ℝ) + realIntegral T hT W t := by
     change (∫ r in (0 : ℝ)..(t : ℝ), (1 + extendPath T hT W r)) = _

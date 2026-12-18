@@ -117,6 +117,176 @@ private theorem traj_solves_of_noDefault (W : StageWindows) (P : DesignParams) (
   exact ODE.flow_solvesOn (ReadoutAlong.uniqueSolutions_protocolData W hP N1 k hN n _ _ _)
       (hsolv _ hlam)
 
+/-- With positive `Γ` and nonnegative `Λ`, the inputs of stage `n + 1` are regular. -/
+private theorem junction_regularInputs_succ (W : StageWindows) (P : DesignParams) (N1 : ℝ)
+    (k : ℕ → ℕ) (n : ℕ) (hP : P.Admissible) (hN : ∀ j : ℕ, 1 ≤ j → N P N1 j ≠ 0)
+    (hΓ2 : 0 < (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).inp.Gam)
+    (hΛ2 : 0 ≤ (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).inp.Lam) :
+    Protocol.StageSetup.RegularInputs (Protocol.protocolData W.CS P N1 k).pr
+      (Protocol.protocolData W.CS P N1 k).th
+      (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)) := by
+  have hpf := ReadoutAlong.profileFacts_protocolData (CS := W.CS) hP N1 k
+  have hth := ReadoutAlong.thresholds_protocolData W.CS P N1 k
+  have hN2 : ∀ i : Fin (n + 2),
+      (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).P.Nlay i ≠ 0 := by
+    intro i; rw [ReadoutAlong.stageSetup_P_Nlay]; exact hN _ (Nat.succ_le_succ (Nat.zero_le _))
+  exact
+    { profiles := hpf, thresholds := hth, freq := hN2, Gam_nonneg := hΓ2.le, Lam_nonneg := hΛ2,
+      blend_nonneg := by
+        have hbl2 :
+            (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).inp.blendLen =
+            1 := ReadoutDict.inputs_blendLen W P N1 k (n + 1)
+        rw [hbl2]; exact div_nonneg zero_le_one hΓ2.le }
+
+/-- With positive `Γ` and nonnegative `Λ`, stage `n + 1` steers for a positive time: `ta < tb`. -/
+private theorem junction_ta_lt_tb_succ (W : StageWindows) (P : DesignParams) (N1 : ℝ)
+    (k : ℕ → ℕ) (n : ℕ)
+    (hΓ2 : 0 < (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).inp.Gam)
+    (hΛ2 : 0 ≤ (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).inp.Lam) :
+    (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).ta
+      (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th <
+      (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).tb
+      (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th := by
+  have hbl2 :
+      (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).inp.blendLen =
+      1 := ReadoutDict.inputs_blendLen W P N1 k (n + 1)
+  have hsl2 :
+      (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).inp.steerLen =
+      1 + 1 / (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).inp.Lam :=
+    ReadoutDict.inputs_steerLen W P N1 k (n + 1)
+  change (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).ta
+      (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th <
+      (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).ta
+      (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th +
+      (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).inp.blendLen /
+      (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).inp.Gam +
+      (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).inp.steerLen /
+      (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).inp.Gam
+  rw [hbl2, hsl2]
+  have h1 :
+      0 < 1 / (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).inp.Gam :=
+    one_div_pos.2 hΓ2
+  have h2 :
+      0 ≤
+      (1 +
+        1 / (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).inp.Lam) /
+      (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).inp.Gam :=
+    div_nonneg (by have := one_div_nonneg.2 hΛ2; linarith) hΓ2.le
+  linarith
+
+/-- The old layers of the start state of stage `n + 1` are the end state of stage `n`. -/
+private theorem junction_restrict_start (W : StageWindows) (P : DesignParams) (N1 : ℝ)
+    (k : ℕ → ℕ) (n : ℕ) :
+    StageState.restrict (n + 1) (Nat.le_succ _)
+      ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).traj
+        (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th
+        (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).tin) =
+      (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) n).traj
+        (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th
+        ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) n).tb
+          (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th) := by
+  rw [Protocol.traj_tin, Protocol.stageSetup_succ_x0, Protocol.restrict_plantState]
+
+/-- Without defaults at stage `n + 1`, the old layers of its trajectory solve the hold field of
+stage `n` and stay in the open set of stage `n` on an interval `[tb, b]`. -/
+private theorem junction_right_piece (W : StageWindows) (P : DesignParams) (N1 : ℝ)
+    (k : ℕ → ℕ) (n : ℕ) (hP : P.Admissible) (hN : ∀ j : ℕ, 1 ≤ j → N P N1 j ≠ 0)
+    (hND : (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) n).NoDefault
+      (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th)
+    (hlamMax : 0 ≤ (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) n).inp.lamMax)
+    (hND2 : (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).NoDefault
+      (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th)
+    (hlamMax2 : 0 ≤
+      (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).inp.lamMax)
+    (hta2 : (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).tin <
+      (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).ta
+      (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th)
+    (hΓ2 : 0 < (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).inp.Gam)
+    (hΛ2 : 0 ≤ (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).inp.Lam)
+    (htin : (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) n).tin ≤
+      (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) n).tb
+        (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th) :
+    ∃ b, (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).tin < b ∧
+      b ≤ (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).ta
+      (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th ∧
+      ODE.SolvesOn (StageField.holdField (Protocol.protocolData W.CS P N1 k).pr
+        (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) n).P)
+      ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) n).U
+        (Protocol.protocolData W.CS P N1 k).th)
+      ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) n).tb
+        (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th) b
+      (fun t ↦ StageState.restrict (n + 1) (Nat.le_succ _)
+        ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).traj
+          (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th t)) := by
+  have hsol1 := traj_solves_of_noDefault W P N1 k hP hN n hlamMax hND
+  have hth := ReadoutAlong.thresholds_protocolData W.CS P N1 k
+  have hP2 := Protocol.stageSetup_succ_P (Protocol.protocolData W.CS P N1 k) n
+  have hR2 := junction_regularInputs_succ W P N1 k n hP hN hΓ2 hΛ2
+  have htatb2 := (junction_ta_lt_tb_succ W P N1 k n hΓ2 hΛ2).le
+  have hgrow :
+      ODE.SolvesOn (StageField.growthField (Protocol.protocolData W.CS P N1 k).pr
+        (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).P)
+      ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).U
+        (Protocol.protocolData W.CS P N1 k).th)
+      (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).tin
+      ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).ta
+        (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th)
+        ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).traj
+          (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th) :=
+    ((traj_solves_of_noDefault W P N1 k hP hN (n + 1) hlamMax2 hND2).mono le_rfl htatb2).congr_field
+      (fun t ht ↦ Protocol.StageSetup.agree_growth_of hR2 _ t _ ht.2.le)
+  have hpush :
+      ODE.SolvesOn (StageField.holdField (Protocol.protocolData W.CS P N1 k).pr
+        (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) n).P) univ
+      (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).tin
+      ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).ta
+        (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th)
+      (fun t ↦ StageState.restrict (n + 1) (Nat.le_succ _)
+        ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).traj
+          (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th t)) := by
+    have h := Junction.solvesOn_map (U' := (univ : Set (StageState (n + 1))))
+      (w := StageField.holdField (Protocol.protocolData W.CS P N1 k).pr
+        (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) n).P)
+      (Junction.restrictL (n + 1) (Nat.le_succ _)) hgrow (fun t _ z _ ↦ ?_) (fun _ _ ↦ mem_univ _)
+    · simpa only [Junction.restrictL_apply] using h
+    · rw [Junction.restrictL_apply, Junction.restrictL_apply, hP2,
+          Junction.restrict_growthField_plant]
+  have hstart := junction_restrict_start W P N1 k n
+  obtain ⟨b, hb, hbU⟩ : ∃ b,
+      (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).tin < b ∧
+      b ≤ (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).ta
+      (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th ∧
+      ∀ t ∈ Icc (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).tin b,
+        StageState.restrict (n + 1) (Nat.le_succ _)
+        ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).traj
+          (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th t) ∈
+        (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) n).U
+          (Protocol.protocolData W.CS P N1 k).th := by
+    have hcont : ContinuousWithinAt (fun t ↦
+        StageState.restrict (n + 1) (Nat.le_succ _)
+        ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).traj
+          (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th t))
+        (Icc (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).tin
+          ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).ta
+            (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th))
+          (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).tin :=
+      (hpush.cont _ ⟨le_rfl, hta2.le⟩)
+    have hopen :
+        IsOpen ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) n).U
+          (Protocol.protocolData W.CS P N1 k).th) := Regularity.isOpen_Uopen hth
+    have hev := hcont.preimage_mem_nhdsWithin
+      (hopen.mem_nhds (by rw [hstart]; exact hsol1.mem _ ⟨htin, le_rfl⟩))
+    rw [nhdsWithin_Icc_eq_nhdsGE hta2] at hev
+    obtain ⟨u, hu, hsub⟩ := mem_nhdsGE_iff_exists_Icc_subset.1 hev
+    refine ⟨min u ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).ta
+        (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th),
+        lt_min hu hta2, min_le_right _ _, fun t ht ↦ ?_⟩
+    exact hsub ⟨ht.1, ht.2.trans (min_le_left _ _)⟩
+  obtain ⟨hb2, hbU⟩ := hbU
+  refine ⟨b, hb, hb2, ?_⟩
+  have h := hpush.mono le_rfl hb2
+  exact { cont := h.cont, derivAt := h.derivAt, mem := fun t ht ↦ hbU t ht }
+
 /-- Without defaults at stages `n` and `n + 1`, there is an interval `[a, b]` around `tb` on which
 `glue` solves the hold field and stays in the open set of stage `n`. -/
 private theorem junction_of_noDefault (W : StageWindows) (P : DesignParams) (N1 : ℝ) (k : ℕ → ℕ)
@@ -248,135 +418,8 @@ private theorem junction_of_noDefault (W : StageWindows) (P : DesignParams) (N1 
            (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th +
            1 / (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) n).inp.Gam ≤
            t; rw [← ht1]; linarith [ht.1]) _
-  have hP2 : (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).P =
-      (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) n).P.plant
-      (Mat2.unitAt (Protocol.Readout.stageSetup
-        (Protocol.protocolData W.CS P N1 k) (n + 1)).inp.sAngle)
-      (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).inp.Nlay
-      (Protocol.Readout.tIn (Protocol.protocolData W.CS P N1 k) (n + 1))
-        (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).inp.Gam :=
-        Protocol.stageSetup_succ_P (Protocol.protocolData W.CS P N1 k) n
-  have hN2 : ∀ i : Fin (n + 2),
-      (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).P.Nlay i ≠ 0 := by
-    intro i; rw [ReadoutAlong.stageSetup_P_Nlay]; exact hN _ (Nat.succ_le_succ (Nat.zero_le _))
-  have hR2 : Protocol.StageSetup.RegularInputs (Protocol.protocolData W.CS P N1 k).pr
-      (Protocol.protocolData W.CS P N1 k).th
-      (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)) :=
-    { profiles := hpf, thresholds := hth, freq := hN2, Gam_nonneg := hΓ2.le, Lam_nonneg := hΛ2,
-      blend_nonneg := by
-        have hbl2 :
-            (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).inp.blendLen =
-            1 := ReadoutDict.inputs_blendLen W P N1 k (n + 1)
-        rw [hbl2]; exact div_nonneg zero_le_one hΓ2.le }
-  have htatb2 : (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).ta
-      (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th ≤
-      (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).tb
-      (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th := by
-    have hsl2 :
-        (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).inp.steerLen =
-        1 + 1 / (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).inp.Lam :=
-      ReadoutDict.inputs_steerLen W P N1 k (n + 1)
-    refine (Protocol.StageSetup.ta_le_t1_of hR2).trans ?_
-    change (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).t1
-        (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th ≤
-        (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).t1
-        (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th +
-        (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).inp.steerLen /
-        (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).inp.Gam
-    rw [hsl2]
-    have :
-        0 ≤
-        (1 +
-          1 / (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).inp.Lam) /
-        (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).inp.Gam :=
-      div_nonneg (by have := one_div_nonneg.2 hΛ2; linarith) hΓ2.le
-    linarith
-  have hgrow :
-      ODE.SolvesOn (StageField.growthField (Protocol.protocolData W.CS P N1 k).pr
-        (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).P)
-      ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).U
-        (Protocol.protocolData W.CS P N1 k).th)
-      (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).tin
-      ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).ta
-        (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th)
-        ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).traj
-          (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th) :=
-    ((traj_solves_of_noDefault W P N1 k hP hN (n + 1) hlamMax2 hND2).mono le_rfl htatb2).congr_field
-      (fun t ht ↦ Protocol.StageSetup.agree_growth_of hR2 _ t _ ht.2.le)
-  have hpush :
-      ODE.SolvesOn (StageField.holdField (Protocol.protocolData W.CS P N1 k).pr
-        (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) n).P) univ
-      (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).tin
-      ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).ta
-        (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th)
-      (fun t ↦ StageState.restrict (n + 1) (Nat.le_succ _)
-        ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).traj
-          (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th t)) := by
-    have h := Junction.solvesOn_map (U' := (univ : Set (StageState (n + 1))))
-      (w := StageField.holdField (Protocol.protocolData W.CS P N1 k).pr
-        (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) n).P)
-      (Junction.restrictL (n + 1) (Nat.le_succ _)) hgrow (fun t _ z _ ↦ ?_) (fun _ _ ↦ mem_univ _)
-    · simpa only [Junction.restrictL_apply] using h
-    · rw [Junction.restrictL_apply, Junction.restrictL_apply, hP2,
-          Junction.restrict_growthField_plant]
-  have hstart : StageState.restrict (n + 1) (Nat.le_succ _)
-      ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).traj
-        (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th
-        (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).tin) =
-      (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) n).traj
-        (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th
-        ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) n).tb
-          (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th) := by
-    rw [Protocol.traj_tin, Protocol.stageSetup_succ_x0, Protocol.restrict_plantState]
-  have hmem_tb : (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) n).traj
-      (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th
-      ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) n).tb
-        (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th) ∈
-      (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) n).U
-      (Protocol.protocolData W.CS P N1 k).th :=
-    hsol1.mem _ ⟨by linarith [hta, ht1, one_div_pos.2 hΓ, hT1, hTlt], le_rfl⟩
-  obtain ⟨b, hb, hbU⟩ : ∃ b,
-      (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).tin < b ∧
-      b ≤ (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).ta
-      (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th ∧
-      ∀ t ∈ Icc (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).tin b,
-        StageState.restrict (n + 1) (Nat.le_succ _)
-        ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).traj
-          (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th t) ∈
-        (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) n).U
-          (Protocol.protocolData W.CS P N1 k).th := by
-    have hcont : ContinuousWithinAt (fun t ↦
-        StageState.restrict (n + 1) (Nat.le_succ _)
-        ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).traj
-          (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th t))
-        (Icc (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).tin
-          ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).ta
-            (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th))
-          (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).tin :=
-      (hpush.cont _ ⟨le_rfl, hta2.le⟩)
-    have hopen :
-        IsOpen ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) n).U
-          (Protocol.protocolData W.CS P N1 k).th) := Regularity.isOpen_Uopen hth
-    have hev := hcont.preimage_mem_nhdsWithin (hopen.mem_nhds (by rw [hstart]; exact hmem_tb))
-    rw [nhdsWithin_Icc_eq_nhdsGE hta2] at hev
-    obtain ⟨u, hu, hsub⟩ := mem_nhdsGE_iff_exists_Icc_subset.1 hev
-    refine ⟨min u ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).ta
-        (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th),
-        lt_min hu hta2, min_le_right _ _, fun t ht ↦ ?_⟩
-    exact hsub ⟨ht.1, ht.2.trans (min_le_left _ _)⟩
-  obtain ⟨hb2, hbU⟩ := hbU
-  have hright :
-      ODE.SolvesOn (StageField.holdField (Protocol.protocolData W.CS P N1 k).pr
-        (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) n).P)
-      ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) n).U
-        (Protocol.protocolData W.CS P N1 k).th)
-      ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) n).tb
-        (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th) b
-      (fun t ↦ StageState.restrict (n + 1) (Nat.le_succ _)
-        ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).traj
-          (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th t)) := by
-    have h := hpush.mono le_rfl hb2
-    exact { cont := h.cont, derivAt := h.derivAt, mem := fun t ht ↦ hbU t ht }
+  obtain ⟨b, hb, hb2, hright⟩ := junction_right_piece W P N1 k n hP hN hND hlamMax hND2
+    hlamMax2 hta2 hΓ2 hΛ2 (by linarith [hta, ht1, one_div_pos.2 hΓ, hT1, hTlt])
   have hmatch : (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) n).traj
       (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th
       ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) n).tb
@@ -386,7 +429,7 @@ private theorem junction_of_noDefault (W : StageWindows) (P : DesignParams) (N1 
           (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th t))
         ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) n).tb
           (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th) := by
-    exact hstart.symm
+    exact (junction_restrict_start W P N1 k n).symm
   have hv : ContDiffOn ℝ ∞ (fun p : ℝ × StageState (n + 1) ↦
       StageField.holdField (Protocol.protocolData W.CS P N1 k).pr
       (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) n).P p.1 p.2)
@@ -499,39 +542,13 @@ private theorem readout_smooth_across_of_noDefault (W : StageWindows) (P : Desig
   have hN1 : ∀ i : Fin (n + 1),
       (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) n).P.Nlay i ≠ 0 := by
     intro i; rw [ReadoutAlong.stageSetup_P_Nlay]; exact hN _ (Nat.succ_le_succ (Nat.zero_le _))
-  have hN2 : ∀ i : Fin (n + 2),
-      (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).P.Nlay i ≠ 0 := by
-    intro i; rw [ReadoutAlong.stageSetup_P_Nlay]; exact hN _ (Nat.succ_le_succ (Nat.zero_le _))
   obtain ⟨etIn1, -, -, _, -, etraj1, eP1⟩ :=
     Bridge.stage_times_eq (Protocol.protocolData W.CS P N1 k) n
   obtain ⟨etIn2, -, -, etB2, -, etraj2, eP2⟩ :=
     Bridge.stage_times_eq (Protocol.protocolData W.CS P N1 k) (n + 1)
-  have hP2 : (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).P =
-      (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) n).P.plant
-      (Mat2.unitAt (Protocol.Readout.stageSetup
-        (Protocol.protocolData W.CS P N1 k) (n + 1)).inp.sAngle)
-      (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).inp.Nlay
-      (Protocol.Readout.tIn (Protocol.protocolData W.CS P N1 k) (n + 1))
-        (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).inp.Gam :=
-        Protocol.stageSetup_succ_P (Protocol.protocolData W.CS P N1 k) n
-  have hR2 : Protocol.StageSetup.RegularInputs (Protocol.protocolData W.CS P N1 k).pr
-      (Protocol.protocolData W.CS P N1 k).th
-      (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)) :=
-    { profiles := hpf, thresholds := hth, freq := hN2, Gam_nonneg := hΓ2.le, Lam_nonneg := hΛ2,
-      blend_nonneg := by
-        have hbl2 :
-            (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).inp.blendLen =
-            1 := ReadoutDict.inputs_blendLen W P N1 k (n + 1)
-        rw [hbl2]; exact div_nonneg zero_le_one hΓ2.le }
-  have hstart : StageState.restrict (n + 1) (Nat.le_succ _)
-      ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).traj
-        (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th
-        (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).tin) =
-      (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) n).traj
-        (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th
-        ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) n).tb
-          (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th) := by
-    rw [Protocol.traj_tin, Protocol.stageSetup_succ_x0, Protocol.restrict_plantState]
+  have hP2 := Protocol.stageSetup_succ_P (Protocol.protocolData W.CS P N1 k) n
+  have hR2 := junction_regularInputs_succ W P N1 k n hP hN hΓ2 hΛ2
+  have hstart := junction_restrict_start W P N1 k n
   have hzr : ∀ (x : StageState (n + 2)) (i : Fin (n + 1)),
       Readings.zeta (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) n).P
         (StageState.restrict (n + 1) (Nat.le_succ _) x) i =
@@ -553,36 +570,7 @@ private theorem readout_smooth_across_of_noDefault (W : StageWindows) (P : Desig
     rfl
   have htin_a : Protocol.Readout.tIn (Protocol.protocolData W.CS P N1 k) n < a := by
     rw [etIn1]; have := one_div_pos.2 hΓ; linarith
-  have hta_tb2 : (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).ta
-      (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th <
-      (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).tb
-      (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th := by
-    have hbl2 :
-        (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).inp.blendLen =
-        1 := ReadoutDict.inputs_blendLen W P N1 k (n + 1)
-    have hsl2 :
-        (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).inp.steerLen =
-        1 + 1 / (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).inp.Lam :=
-      ReadoutDict.inputs_steerLen W P N1 k (n + 1)
-    change (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).ta
-        (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th <
-        (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).ta
-        (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th +
-        (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).inp.blendLen /
-        (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).inp.Gam +
-        (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).inp.steerLen /
-        (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).inp.Gam
-    rw [hbl2, hsl2]
-    have h1 :
-        0 < 1 / (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).inp.Gam :=
-      one_div_pos.2 hΓ2
-    have h2 :
-        0 ≤
-        (1 +
-          1 / (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).inp.Lam) /
-        (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) (n + 1)).inp.Gam :=
-      div_nonneg (by have := one_div_nonneg.2 hΛ2; linarith) hΓ2.le
-    linarith
+  have hta_tb2 := junction_ta_lt_tb_succ W P N1 k n hΓ2 hΛ2
   have hdict : ∀ t ∈ Icc a b,
       (Protocol.readout W P N1 k).psi t = (glue W P N1 k n t).psi ∧
       (Protocol.readout W P N1 k).psidot t =

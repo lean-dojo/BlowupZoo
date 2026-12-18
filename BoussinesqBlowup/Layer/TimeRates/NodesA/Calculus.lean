@@ -11,6 +11,7 @@ module
 import BoussinesqBlowup.Analysis.DiffToolkit
 import BoussinesqBlowup.Basic
 import Mathlib.Analysis.Calculus.ContDiff.Bounds
+import Mathlib.Analysis.Calculus.TangentCone.Prod
 
 public import BoussinesqBlowup.Layer.TimeRates.Core.RecipeRows
 
@@ -987,7 +988,7 @@ theorem nodeRows_congr {a b : ℝ} {f g : ℝ → R2 → ℝ} {jm mt : ℕ} {A :
 index. -/
 theorem nodeRows_poly_aux_jet {M : ℕ} (G : Analysis.Poly M) (w : List (Fin 2)) :
     iteratedPartialDeriv w (Analysis.Poly.eval G) 0 =
-      ∑ ij : Analysis.Idx M, if w.count 0 = ij.1.1 ∧ w.count 1 = ij.1.2 then G ij else 0 := by
+      ∑ ij : Analysis.Idx M, if w.count 0 = ij.val.1 ∧ w.count 1 = ij.val.2 then G ij else 0 := by
   rw [Analysis.iterPartial_eq_mixedPartial
       ((Analysis.D3_2_equiv_aux2 G).of_le (by exact_mod_cast le_top)) w le_rfl]
   rw [Analysis.D3_2_equiv_aux1, Analysis.mixedPartial_finset_sum _ _ (fun _ _ ↦
@@ -1006,13 +1007,14 @@ theorem nodeRows_poly {a b : ℝ} (hab : a < b) {M : ℕ} (Xt : ℝ → Analysis
     (hXt : ContDiffOn ℝ ∞ Xt (Icc a b))
     {jm : ℕ} {A : ℕ → ℕ → ℝ → ℝ} (hA0 : ∀ j m t, 0 ≤ A j m t)
     (hA : ∀ j' ≤ jm, ∀ t ∈ Icc a b, ∀ ij : Analysis.Idx M,
-      |iteratedDerivWithin j' Xt (Icc a b) t ij| ≤ A j' ((ij.1.1 : ℕ) + (ij.1.2 : ℕ)) t) (mt : ℕ) :
+      |iteratedDerivWithin j' Xt (Icc a b) t ij| ≤
+        A j' ((ij.val.1 : ℕ) + (ij.val.2 : ℕ)) t) (mt : ℕ) :
     NodeTimeRows (Icc a b) (fun t x ↦ Analysis.Poly.eval (Xt t) x) jm mt A := by
   have hU := uniqueDiffOn_Icc hab
   refine ⟨⟨1, one_pos, ?_⟩, fun w _ j' hj' t ht ↦ ?_⟩
   · have h : (fun z : ℝ × R2 ↦ Analysis.Poly.eval (Xt z.1) z.2) = fun z ↦ ∑ ij : Analysis.Idx M,
-        (Xt z.1 ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))) *
-          Analysis.monom ij.1.1 ij.1.2 z.2 := by
+        (Xt z.1 ij / ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ))) *
+          Analysis.monom ij.val.1 ij.val.2 z.2 := by
       funext z; rw [Analysis.D3_2_equiv_aux1]
     rw [h]
     refine ContDiffOn.sum fun ij _ ↦
@@ -1022,13 +1024,14 @@ theorem nodeRows_poly {a b : ℝ} (hab : a < b) {M : ℕ} (Xt : ℝ → Analysis
         (hXt.comp contDiffOn_fst fun z hz ↦ hz.1))
     exact hc.div_const _
   · have hEq : (fun s ↦ iteratedPartialDeriv w (Analysis.Poly.eval (Xt s)) 0) = fun s ↦
-        ∑ ij : Analysis.Idx M, if w.count 0 = ij.1.1 ∧ w.count 1 = ij.1.2 then Xt s ij else 0 := by
+        ∑ ij : Analysis.Idx M,
+          if w.count 0 = ij.val.1 ∧ w.count 1 = ij.val.2 then Xt s ij else 0 := by
       funext s; rw [nodeRows_poly_aux_jet]
     rw [hEq]
     by_cases hdeg : w.count (0 : Fin 2) + w.count (1 : Fin 2) ≤ M
     · let ij0 : Analysis.Idx M := ⟨(⟨w.count 0, by omega⟩, ⟨w.count 1, by omega⟩), hdeg⟩
-      have hsel : ∀ s, (∑ ij : Analysis.Idx M, if w.count 0 = ij.1.1 ∧
-          w.count 1 = ij.1.2 then Xt s ij else 0) = Xt s ij0 := by
+      have hsel : ∀ s, (∑ ij : Analysis.Idx M, if w.count 0 = ij.val.1 ∧
+          w.count 1 = ij.val.2 then Xt s ij else 0) = Xt s ij0 := by
         intro s
         rw [Finset.sum_eq_single ij0]
         · simp [ij0]
@@ -1045,7 +1048,7 @@ theorem nodeRows_poly {a b : ℝ} (hab : a < b) {M : ℕ} (Xt : ℝ → Analysis
         timeRows_Xt_aux_clm (ContinuousLinearMap.proj ij0 : Analysis.Poly M →L[ℝ] ℝ)
           ((hXt t ht).of_le (by exact_mod_cast le_top)) hU ht
       rw [hcoord]
-      have hlen : w.length = (ij0.1.1 : ℕ) + (ij0.1.2 : ℕ) := by
+      have hlen : w.length = (ij0.val.1 : ℕ) + (ij0.val.2 : ℕ) := by
         simp only [ij0]
         have := List.length_eq_countP_add_countP (fun i ↦ i == (0 : Fin 2)) (l := w)
         rw [this, List.count, List.count]
@@ -1055,14 +1058,14 @@ theorem nodeRows_poly {a b : ℝ} (hab : a < b) {M : ℕ} (Xt : ℝ → Analysis
         fin_cases i <;> simp
       rw [hlen]
       exact hA j' hj' t ht ij0
-    · have hzero : ∀ s, (∑ ij : Analysis.Idx M, if w.count 0 = ij.1.1 ∧
-          w.count 1 = ij.1.2 then Xt s ij else 0) = 0 := by
+    · have hzero : ∀ s, (∑ ij : Analysis.Idx M, if w.count 0 = ij.val.1 ∧
+          w.count 1 = ij.val.2 then Xt s ij else 0) = 0 := by
         intro s
         refine Finset.sum_eq_zero fun ij _ ↦ ?_
         rw [ite_eq_right]
         rintro ⟨h0, h1⟩
         apply hdeg
-        have := ij.2
+        have := ij.property
         rw [h0, h1]; exact this
       simp_rw [hzero]
       simp only [iteratedDerivWithin_const, ite_self, abs_zero]

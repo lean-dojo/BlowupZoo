@@ -168,7 +168,7 @@ theorem continuous_perp : Continuous (fun v : R2 ↦ Mat2.perp v) := by
 
 /-- The outer product `u ⊗ v` as `smulRightL` applied to `⟨v, ·⟩` and `u`. -/
 private theorem outer_eq_smulRightL (u v : R2) :
-    Mat2.outer u v = ContinuousLinearMap.smulRightL ℝ R2 R2 (innerSL ℝ v) u := by rfl
+    Mat2.outer u v = ContinuousLinearMap.smulRightL ℝ ℝ ℝ R2 R2 (innerSL ℝ v) u := by rfl
 
 /-- Along a solution of the stage field with a continuous control and nonzero covectors below `j`,
 `Dbelow` is continuous in time. -/
@@ -191,7 +191,7 @@ theorem continuousOn_Dbelow_along {m : ℕ} {eta : ℝ → ℝ} (heta : Continuo
         (fun s ↦ Mat2.outer (Mat2.perp (Readings.ehat P (x s) k)) (Readings.ehat P (x s) k))
         (Icc a b) := by
       simp only [outer_eq_smulRightL]
-      exact (((ContinuousLinearMap.smulRightL ℝ R2 R2).continuous.comp_continuousOn
+      exact (((ContinuousLinearMap.smulRightL ℝ ℝ ℝ R2 R2).continuous.comp_continuousOn
         ((innerSL ℝ).continuous.comp_continuousOn he)).clm_apply
         (continuous_perp.comp_continuousOn he))
     exact hcoef.smul houter

@@ -114,8 +114,8 @@ theorem isHolderClass_of_hasCompactSupport {f : ℝ^2 → ℝ} (hf : ContDiff �
         _ ≤ max B 0 + max B 0 := add_le_add ((hB x).trans (le_max_left _ _))
             ((hB y).trans (le_max_left _ _))
         _ = 2 * max B 0 := by ring
-    rw [NNReal.coe_zero, ENNReal.rpow_zero, mul_one, edist_nndist, ENNReal.coe_le_coe,
-      ← NNReal.coe_le_coe, coe_nndist]
+    rw [NNReal.coe_zero, ENNReal.rpow_zero, mul_one, eDist_nnDist, ENNReal.coe_le_coe,
+      ← NNReal.coe_le_coe, coe_nnDist]
     exact hd
   exact ⟨_, h0.of_le_of_le hL.holderWith (by simp) hα⟩
 

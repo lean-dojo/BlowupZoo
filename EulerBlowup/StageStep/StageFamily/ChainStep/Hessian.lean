@@ -823,7 +823,7 @@ private theorem hCH_of_chain_at_aux_hessU_bound (L β c n P P' : ℝ) (hL : 4 �
       exact Real.exp_le_exp.2 (by nlinarith [div_pos (by norm_num : (0 : ℝ) < 24) hβ])
     have h8 : 8 / β ≤ Real.exp (8 / β) := by linarith [Real.add_one_le_exp (8 / β)]
     have h512 : (8 / β) ^ 3 ≤ Real.exp (24 / β) := by
-      rw [show (24 / β) = ((3 : ℕ) : ℝ) * (8 / β) by push_cast; ring, Real.exp_nat_mul]
+      rw [show (24 / β) = ((3 : ℕ) : ℝ) * (8 / β) by push_cast; ring, exp_natCast_mul]
       exact pow_le_pow_left₀ (by positivity) h8 3
     have hA : (8 / β) ^ 3 ≤ L ^ (24 / β) := h512.trans hexp
     have hB : L ^ (3 : ℝ) ≤ L ^ (16 : ℝ) := Real.rpow_le_rpow_of_exponent_le hL1 (by norm_num)

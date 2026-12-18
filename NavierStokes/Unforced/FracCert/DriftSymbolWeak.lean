@@ -111,7 +111,7 @@ theorem pairing {F : Space → Space} (hF : MemLp F 2 volume) (Θ : 𝓢(Space, 
       inner ℝ (fieldSymbol F) ((𝓕 Θ).toLp 2) := by
     rw [L2.inner_def]
     apply integral_congr_ae
-    filter_upwards [(𝓕 Θ).coeFn_toLp 2 volume] with ξ hξ
+    filter_upwards [(𝓕 Θ).coeFn_toLp (p := 2) two_ne_zero volume] with ξ hξ
     rw [hξ]
   have h2 : Freq.freqTrR (Θ.toLp 2) = (𝓕 Θ).toLp 2 := SchwartzMap.toLp_fourier_eq Θ
   rw [h1, ← h2]
@@ -119,7 +119,7 @@ theorem pairing {F : Space → Space} (hF : MemLp F 2 volume) (Θ : 𝓢(Space, 
   rw [Freq.Internal.VelocityInjective.freqTrR_inner, L2.inner_def]
   apply integral_congr_ae
   filter_upwards [ContinuousLinearMap.coeFn_compLpL (p := 2) (μ := volume) Freq.complexifyVec
-      (Freq.toLpOrZero 2 F), Freq.toLpOrZero_coe hF, Θ.coeFn_toLp 2 volume] with y h1 h2 h3
+      (Freq.toLpOrZero 2 F), Freq.toLpOrZero_coe hF, Θ.coeFn_toLp (p := 2) two_ne_zero volume] with y h1 h2 h3
   unfold Freq.complexify
   rw [h1, h2, h3, Freq.inner_complexifyVec]
 

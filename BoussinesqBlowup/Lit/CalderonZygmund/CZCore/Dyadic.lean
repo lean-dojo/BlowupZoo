@@ -262,23 +262,23 @@ private theorem czCubes_avg_le {f : En n → ℂ} (hf : BoundedCompactSupport f)
 /-- A sum over the Calderón-Zygmund cubes of integrals over them is the integral over their union.
 -/
 private theorem czCubes_tsum_volume_aux (f : En n → ℂ) (t : ℝ) (g : En n → ℝ≥0∞) :
-    ∑' i : czCubes f t, ∫⁻ x in dcube i.1.1 i.1.2, g x
+    ∑' i : czCubes f t, ∫⁻ x in dcube i.val.1 i.val.2, g x
       = ∫⁻ x in ⋃ i ∈ czCubes f t, dcube i.1 i.2, g x := by
   rw [Set.biUnion_eq_iUnion, lintegral_iUnion (fun i ↦ dcube_measurableSet _ _)]
   intro i j hij
-  exact czCubes_disjoint i.2 j.2 fun h ↦ hij (Subtype.ext h)
+  exact czCubes_disjoint i.property j.property fun h ↦ hij (Subtype.ext h)
 
 /-- At positive height, the maximal bad cubes of any function have total volume at most
 `t⁻¹ ∫⁻ x, ‖f x‖ₑ`. -/
 theorem czCubes_tsum_volume {f : En n → ℂ} {t : ℝ} (ht : 0 < t) :
-    ∑' i : czCubes f t, volume (dcube i.1.1 i.1.2) ≤ ENNReal.ofReal t⁻¹ * ∫⁻ x, ‖f x‖ₑ := by
-  have hle : ∀ i : czCubes f t, volume (dcube i.1.1 i.1.2)
-      ≤ ENNReal.ofReal t⁻¹ * ∫⁻ x in dcube i.1.1 i.1.2, ‖f x‖ₑ := by
+    ∑' i : czCubes f t, volume (dcube i.val.1 i.val.2) ≤ ENNReal.ofReal t⁻¹ * ∫⁻ x, ‖f x‖ₑ := by
+  have hle : ∀ i : czCubes f t, volume (dcube i.val.1 i.val.2)
+      ≤ ENNReal.ofReal t⁻¹ * ∫⁻ x in dcube i.val.1 i.val.2, ‖f x‖ₑ := by
     intro i
-    have hbad := i.2.1
+    have hbad := i.property.1
     unfold IsCZBad at hbad
-    have hvt := volume_dcube_ne_top (n := n) i.1.1 i.1.2
-    have hpos : 0 < ∫ x in dcube i.1.1 i.1.2, ‖f x‖ :=
+    have hvt := volume_dcube_ne_top (n := n) i.val.1 i.val.2
+    have hpos : 0 < ∫ x in dcube i.val.1 i.val.2, ‖f x‖ :=
       (mul_nonneg ht.le ENNReal.toReal_nonneg).trans_lt hbad
     -- A positive Bochner integral forces integrability of the norm on this cube.
     have hint := Integrable.of_integral_ne_zero hpos.ne'
@@ -289,8 +289,8 @@ theorem czCubes_tsum_volume {f : En n → ℂ} {t : ℝ} (ht : 0 < t) :
     apply ENNReal.ofReal_le_ofReal
     rw [← div_eq_inv_mul, le_div_iff₀ ht]
     linarith
-  calc ∑' i : czCubes f t, volume (dcube i.1.1 i.1.2)
-      ≤ ∑' i : czCubes f t, ENNReal.ofReal t⁻¹ * ∫⁻ x in dcube i.1.1 i.1.2, ‖f x‖ₑ :=
+  calc ∑' i : czCubes f t, volume (dcube i.val.1 i.val.2)
+      ≤ ∑' i : czCubes f t, ENNReal.ofReal t⁻¹ * ∫⁻ x in dcube i.val.1 i.val.2, ‖f x‖ₑ :=
         tsum_le_tsum hle
     _ = ENNReal.ofReal t⁻¹ * ∫⁻ x in ⋃ i ∈ czCubes f t, dcube i.1 i.2, ‖f x‖ₑ := by
         rw [ENNReal.tsum_mul_left, czCubes_tsum_volume_aux]
@@ -563,7 +563,8 @@ private theorem czGood_aestronglyMeasurable {f : En n → ℂ} (hf : BoundedComp
       (volume.restrict (⋃ i ∈ czCubes f t, dcube i.1 i.2)) := by
     rw [Set.biUnion_eq_iUnion]
     exact AEStronglyMeasurable.iUnion fun i ↦ aestronglyMeasurable_const.congr
-      ((ae_restrict_mem (dcube_measurableSet _ _)).mono fun x hx ↦ (czGood_eq_of_mem i.2 hx).symm)
+      ((ae_restrict_mem (dcube_measurableSet _ _)).mono fun x hx ↦
+        (czGood_eq_of_mem i.property hx).symm)
   have h := aestronglyMeasurable_union_iff.2 ⟨h2, h1⟩
   rwa [Set.union_compl_self, Measure.restrict_univ] at h
 
@@ -644,9 +645,10 @@ private theorem eLpNorm_one_czGood_le {f : En n → ℂ} (hf : BoundedCompactSup
     rw [← czCubes_tsum_volume_aux f t (fun x ↦ ‖czGood f t x‖ₑ),
       ← czCubes_tsum_volume_aux f t (fun x ↦ ‖f x‖ₑ)]
     refine tsum_le_tsum fun i ↦ ?_
-    calc ∫⁻ x in dcube i.1.1 i.1.2, ‖czGood f t x‖ₑ = ∫⁻ _ in dcube i.1.1 i.1.2, ‖czAvg f i‖ₑ :=
+    calc ∫⁻ x in dcube i.val.1 i.val.2, ‖czGood f t x‖ₑ
+        = ∫⁻ _ in dcube i.val.1 i.val.2, ‖czAvg f i‖ₑ :=
           setLIntegral_congr_fun (dcube_measurableSet _ _) fun x hx ↦ by
-            rw [czGood_eq_of_mem i.2 hx]
+            rw [czGood_eq_of_mem i.property hx]
       _ ≤ _ := lintegral_enorm_czAvg_le hf i
   rw [hc]
   gcongr
@@ -717,8 +719,8 @@ private theorem eLpNorm_one_czBad_le {f : En n → ℂ} (hf : BoundedCompactSupp
 theorem tsum_eLpNorm_one_czBad_le {f : En n → ℂ} (hf : BoundedCompactSupport f) {t : ℝ} :
     ∑' i : czCubes f t, ∫⁻ x, ‖czBad f t i x‖ₑ ≤ 2 * ∫⁻ x, ‖f x‖ₑ := by
   calc ∑' i : czCubes f t, ∫⁻ x, ‖czBad f t i x‖ₑ
-      ≤ ∑' i : czCubes f t, 2 * ∫⁻ x in dcube i.1.1 i.1.2, ‖f x‖ₑ :=
-        tsum_le_tsum fun i ↦ eLpNorm_one_czBad_le hf i.2
+      ≤ ∑' i : czCubes f t, 2 * ∫⁻ x in dcube i.val.1 i.val.2, ‖f x‖ₑ :=
+        tsum_le_tsum fun i ↦ eLpNorm_one_czBad_le hf i.property
     _ = 2 * ∫⁻ x in ⋃ i ∈ czCubes f t, dcube i.1 i.2, ‖f x‖ₑ := by
         rw [ENNReal.tsum_mul_left, czCubes_tsum_volume_aux]
     _ ≤ 2 * ∫⁻ x, ‖f x‖ₑ := by

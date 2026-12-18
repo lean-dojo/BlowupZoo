@@ -71,7 +71,7 @@ private theorem time_rates_force_ends_ring_s_pot_0_aux_velKN {g : RingGeom}
       Analysis.cnorm m Q ≤ ENNReal.ofReal X → velCnormRing g xc m (velFormRing Kop xc Q) ≤
         ENNReal.ofReal (C * X) := by
   obtain ⟨C, hC⟩ := vM_ring_s_cyl_4_aux_p9_KN_cbound hK m
-  refine ⟨C, C.2, fun xc hxc Q r X hQ hz hr _ hQX ↦ ?_⟩
+  refine ⟨C, C.val_nonneg, fun xc hxc Q r X hQ hz hr _ hQX ↦ ?_⟩
   have hts : tsupport Q ⊆ Metric.closedBall 0 r := @Evolution.tsupport_subset_of_vanish Q r hz
   have htsR : tsupport Q ⊆ Metric.closedBall 0 g.R₀ :=
     hts.trans (Metric.closedBall_subset_closedBall hr)

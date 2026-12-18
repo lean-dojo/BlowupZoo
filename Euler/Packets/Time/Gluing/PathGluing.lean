@@ -85,7 +85,7 @@ and the second after it. -/
       simpa only [Function.comp_def, projIcc_of_mem hτ0 ⟨hτ0, le_rfl⟩,
         projIcc_of_mem hτS ⟨le_rfl, hτS⟩] using matching_values S τ hτ0 hτS u)
       (u.val.1.continuous.comp continuous_projIcc)
-      (u.val.2.continuous.comp continuous_projIcc)).comp continuous_subtype_val⟩
+      (u.val.2.continuous.comp continuous_projIcc)).comp continuous_subtypeVal⟩
 
 /-- Gluing does not increase the sup norm. -/
 private theorem gluePath_norm_le (S τ : ℝ) (hτ0 : 0 ≤ τ) (hτS : τ ≤ S)

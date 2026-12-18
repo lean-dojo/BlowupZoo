@@ -263,8 +263,8 @@ theorem tendsto_cut {g : Space → (Space →L[ℝ] Space)}
   have hmj : MemLp (fun y => complexifyVec (gradComponent g j y)) 2 volume :=
     complexifyVec.comp_memLp' (hm j)
   have hd : MemLp (fun y => ‖fderiv ℝ (Θ : Space → ℂ) y (unitVector k)‖ + B * ‖Θ y‖) 2 volume :=
-    ((SchwartzMap.memLp (∂_{unitVector k} Θ) 2 volume).norm).add
-      ((SchwartzMap.memLp Θ 2 volume).norm.const_mul B)
+    ((SchwartzMap.memLp (∂_{unitVector k} Θ) 2 two_ne_zero volume).norm).add
+      ((SchwartzMap.memLp Θ 2 two_ne_zero volume).norm.const_mul B)
   refine tendsto_integral_of_dominated_convergence
     (fun y => (‖fderiv ℝ (Θ : Space → ℂ) y (unitVector k)‖ + B * ‖Θ y‖) *
       ‖complexifyVec (gradComponent g j y)‖) (fun n => ?_) ?_ (fun n => ?_) ?_

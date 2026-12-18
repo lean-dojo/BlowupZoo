@@ -178,7 +178,7 @@ private theorem extendPath_continuous {R : ℝ} (hR : 0 ≤ R) (f : Path R) :
   ⟨fun ξ i ↦ regularPrimitive (c i) (fun s ↦ extendPath hR f s i) ξ, by
     exact continuous_pi fun i ↦
       (regularPrimitive_continuous (c i)
-        ((continuous_apply i).comp (extendPath_continuous hR f))).comp continuous_subtype_val⟩
+        ((continuous_apply i).comp (extendPath_continuous hR f))).comp continuous_subtypeVal⟩
 
 /-- The componentwise inverse has operator bound `R`. -/
 theorem norm_pathInverseValue_le {R : ℝ} (hR : 0 ≤ R)
@@ -192,7 +192,7 @@ theorem norm_pathInverseValue_le {R : ℝ} (hR : 0 ≤ R)
   · intro t _
     exact (norm_le_pi_norm (extendPath hR f (t * ξ)) i).trans (f.norm_coe_le_norm _)
   · exact mul_le_mul_of_nonneg_right
-      ((abs_of_nonneg ξ.2.1).le.trans ξ.2.2) (norm_nonneg f)
+      ((abs_of_nonneg ξ.property.1).le.trans ξ.property.2) (norm_nonneg f)
 
 /-- The diagonal integral operator is bounded and complex linear on paths. -/
 @[expose] def pathInverse {R : ℝ} (hR : 0 ≤ R) (c : Fin 6 → ℕ) : Path R →L[ℂ] Path R :=
@@ -296,7 +296,7 @@ private theorem pathEvaluation_deriv {R : ℝ} {F : ℂ → Path R} {z : ℂ}
 theorem rawCoefficient_mulVec {R : ℝ} (hR : 0 ≤ R) (A : ℂ → CoefficientPath R)
     (r : ℝ) (z : ℂ) (v : Vec) :
     (rawCoefficient hR A r z).mulVec v = A z (projIcc 0 R hR r) v := by
-  rw [rawCoefficient, ← Matrix.toLin'_apply, Matrix.toLin'_toMatrix']
+  rw [rawCoefficient, ← Matrix.mulVecLin_apply, LinearMap.mulVecLin_toMatrix']
   rfl
 
 /-- The parameter derivative of `rawField F` is `rawField` of the derivative of `F`. -/
@@ -497,8 +497,8 @@ private theorem pathWord_bound (w : List Bool) {z : ℂ} (hz : z ∈ Metric.clos
   intro i
   have hb := VolterraAnalyticBounds.norm_word_le hB hM hR hgap hshape hbA₀ hbA₁
     (rawField_bound hR F hbF) (fun v ↦ raw_word_analytic hR hU hA₀ hA₁ hF hDisk v)
-    w ξ.2 hz i
-  rw [rawField_pathWord hR hU hA₀ hA₁ hF w ξ.2
+    w ξ.property hz i
+  rw [rawField_pathWord hR hU hA₀ hA₁ hF w ξ.property
     (hDisk (Metric.closedBall_subset_closedBall hgap.le hz))] at hb
   simpa only [rawField, extendPath, projIcc_val] using hb
 

@@ -364,17 +364,17 @@ noncomputable def parameterCoord (i : BasisIndex P) : P →L[ℝ] ℝ :=
 
 /-- The functional `v ↦ coord_i(v.1) • c`. -/
 noncomputable def parameterLift (i : BasisIndex P) : ℂ →L[ℝ] (Point P →L[ℝ] ℂ) :=
-  ContinuousLinearMap.smulRightL ℝ (Point P) ℂ
+  ContinuousLinearMap.smulRightL ℝ ℝ ℝ (Point P) ℂ
     ((parameterCoord i).comp (ContinuousLinearMap.fst ℝ P Plane))
 
 /-- The functional `v ↦ v.2.1 • c`. -/
 noncomputable def torusLiftX : ℂ →L[ℝ] (Point P →L[ℝ] ℂ) :=
-  ContinuousLinearMap.smulRightL ℝ (Point P) ℂ
+  ContinuousLinearMap.smulRightL ℝ ℝ ℝ (Point P) ℂ
     (dx.comp (ContinuousLinearMap.snd ℝ P Plane))
 
 /-- The functional `v ↦ v.2.2 • c`. -/
 noncomputable def torusLiftY : ℂ →L[ℝ] (Point P →L[ℝ] ℂ) :=
-  ContinuousLinearMap.smulRightL ℝ (Point P) ℂ
+  ContinuousLinearMap.smulRightL ℝ ℝ ℝ (Point P) ℂ
     (dy.comp (ContinuousLinearMap.snd ℝ P Plane))
 
 /-- Values of `parameterLift`. -/

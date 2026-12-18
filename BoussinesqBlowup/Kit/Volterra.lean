@@ -174,7 +174,7 @@ theorem volterra_exists_local [CompleteSpace E] {G : ℝ → (ℝ → E) → E} 
       have := intervalIntegral.continuousOn_primitive_interval' (hii u hu T ⟨hT, le_rfl⟩)
         (by rw [uIcc_of_le hT]; exact ht₀mem)
       rwa [uIcc_of_le hT] at this
-    exact continuous_const.add (hc.comp_continuous continuous_subtype_val (fun t ↦ t.2))
+    exact continuous_const.add (hc.comp_continuous continuous_subtypeVal (fun t ↦ t.property))
   set Φ : C(Icc t₀ T, E) → C(Icc t₀ T, E) := fun u ↦
     if hu :
       u ∈ X₁ then ⟨fun t ↦ h t₀ + ∫ s in t₀..(t : ℝ), G s (ext u), prim_cont u hu⟩ else u with hΦ
@@ -190,31 +190,31 @@ theorem volterra_exists_local [CompleteSpace E] {G : ℝ → (ℝ → E) → E} 
     calc ‖∫ s in t₀..(x : ℝ), G s (ext u)‖ ≤ M * |(x : ℝ) - t₀| := by
           apply intervalIntegral.norm_integral_le_of_norm_le_const
           intro s hs
-          rw [uIoc_of_le x.2.1] at hs
-          exact hG.bounded _ (adm u hu) s ⟨hs.1.le, hs.2.trans x.2.2⟩
+          rw [uIoc_of_le x.property.1] at hs
+          exact hG.bounded _ (adm u hu) s ⟨hs.1.le, hs.2.trans x.property.2⟩
       _ ≤ M * (T - t₀) := by
-          rw [abs_of_nonneg (sub_nonneg.2 x.2.1)]
-          exact mul_le_mul_of_nonneg_left (sub_le_sub_right x.2.2 _) hM
+          rw [abs_of_nonneg (sub_nonneg.2 x.property.1)]
+          exact mul_le_mul_of_nonneg_left (sub_le_sub_right x.property.2 _) hM
       _ ≤ r := hMT
   have hlipΦ : ∀ u ∈ X₁, ∀ v ∈ X₁, dist (Φ u) (Φ v) ≤ L * (T - t₀) * dist u v := by
     intro u hu v hv
     rw [ContinuousMap.dist_le (by positivity)]
     intro x
     rw [Φ_apply u hu, Φ_apply v hv, dist_eq_norm, add_sub_add_left_eq_sub,
-      ← intervalIntegral.integral_sub (hii u hu x x.2) (hii v hv x x.2)]
+      ← intervalIntegral.integral_sub (hii u hu x x.property) (hii v hv x x.property)]
     calc ‖∫ s in t₀..(x : ℝ), (G s (ext u) - G s (ext v))‖ ≤ (L * dist u v) * |(x : ℝ) - t₀| := by
           apply intervalIntegral.norm_integral_le_of_norm_le_const
           intro s hs
-          rw [uIoc_of_le x.2.1] at hs
-          have hs' : s ∈ Icc t₀ T := ⟨hs.1.le, hs.2.trans x.2.2⟩
+          rw [uIoc_of_le x.property.1] at hs
+          have hs' : s ∈ Icc t₀ T := ⟨hs.1.le, hs.2.trans x.property.2⟩
           apply hG.lipschitz _ _ (adm u hu) (adm v hv) s hs' (dist u v)
           intro s' hs'2
           have hs'T : s' ∈ Icc t₀ T := ⟨hs'2.1, hs'2.2.trans hs'.2⟩
           rw [ext_Icc u hu.1 s' hs'T, ext_Icc v hv.1 s' hs'T, ← dist_eq_norm]
           exact ContinuousMap.dist_apply_le_dist _
       _ ≤ L * (T - t₀) * dist u v := by
-          rw [abs_of_nonneg (sub_nonneg.2 x.2.1)]
-          have h1 : (x : ℝ) - t₀ ≤ T - t₀ := sub_le_sub_right x.2.2 _
+          rw [abs_of_nonneg (sub_nonneg.2 x.property.1)]
+          have h1 : (x : ℝ) - t₀ ≤ T - t₀ := sub_le_sub_right x.property.2 _
           have h2 : 0 ≤ L * dist u v := mul_nonneg hL dist_nonneg
           nlinarith [h1, h2]
   set K : NNReal := ⟨L * (T - t₀), mul_nonneg hL (sub_nonneg.2 hT)⟩
@@ -223,7 +223,7 @@ theorem volterra_exists_local [CompleteSpace E] {G : ℝ → (ℝ → E) → E} 
     · rw [← NNReal.coe_lt_coe]
       exact hLT
     · rw [Subtype.dist_eq, MapsTo.val_restrict_apply, MapsTo.val_restrict_apply, Subtype.dist_eq]
-      exact hlipΦ u u.2 v v.2
+      exact hlipΦ u u.property v v.property
   set u₀ : C(Icc t₀ T, E) := ContinuousMap.const _ (h t₀)
   have hu₀ : u₀ ∈ X₁ := ⟨rfl, fun _ ↦ mem_closedBall_self hr⟩
   obtain ⟨u, huX, hfix, -, -⟩ :=

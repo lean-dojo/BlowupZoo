@@ -61,7 +61,7 @@ theorem joinedVelocity_continuous
     funext t
     exact map_join U.velocity V.velocity (fun A : SmoothL2Field ℝ^3 ↦ A.jetLp n) t
   rw [he]
-  exact hc.comp continuous_subtype_val
+  exact hc.comp continuous_subtypeVal
 
 /-- On the closed interval the `L²` velocity has derivative the projected right-hand side. -/
 theorem velocity_toLp_hasDerivWithinAt_projected (hpos : 0 < T) (t : Icc (0 : ℝ) T) :

@@ -19,6 +19,7 @@ import Mathlib.Algebra.Order.Star.Int
 import Mathlib.Algebra.Order.Star.Real
 import Mathlib.Analysis.Calculus.Deriv.Prod
 import Mathlib.Analysis.Complex.UpperHalfPlane.Basic
+import Mathlib.Analysis.Calculus.TangentCone.Prod
 import Mathlib.Analysis.SpecialFunctions.Bernstein
 import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
 import Mathlib.Combinatorics.Enumerative.DyckWord
@@ -603,8 +604,8 @@ private theorem solvesTrunc_wField_conjJet (k l : ℕ) (hk : 1 ≤ k) (u : ℝ �
   have hT : T ∈ uIcc t T := right_mem_uIcc
   have htop : ∀ n : ℕ, ((n : ℕ∞) : WithTop ℕ∞) ≤ ((⊤ : ℕ∞) : WithTop ℕ∞) := fun n ↦ by norm_num
   have he' : ∀ (P : Analysis.Poly l) (y : R2), Analysis.Poly.eval P y = ∑ ij : Analysis.Idx l,
-      (P ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))) *
-      Analysis.monom ij.1.1 ij.1.2 y := by
+      (P ij / ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ))) *
+      Analysis.monom ij.val.1 ij.val.2 y := by
     intro P y; unfold Analysis.Poly.eval Analysis.monom
     exact Finset.sum_congr rfl fun _ _ ↦ by ring
   have hmon : ∀ (Am : Matrix (Fin 2) (Fin 2) ℝ) (i j : ℕ) (x : R2),
@@ -612,12 +613,12 @@ private theorem solvesTrunc_wField_conjJet (k l : ℕ) (hk : 1 ≤ k) (u : ℝ �
       (Am 0 0 * x 0 + Am 0 1 * x 1) ^ i * (Am 1 0 * x 0 + Am 1 1 * x 1) ^ j := by
     intro Am i j x; simp [Analysis.monom, Analysis.linMap]
   have hexp : ∀ (r : ℝ) (x : R2), (G r).eval (Analysis.linMap (Φ r) x) =
-      ∑ ij : Analysis.Idx l, ∑ a ∈ Finset.range ((ij.1.1 : ℕ) + 1),
-        ∑ b ∈ Finset.range ((ij.1.2 : ℕ) + 1),
-        ((G r ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))) *
-          (Φ r 0 0 ^ a * Φ r 0 1 ^ ((ij.1.1 : ℕ) - a) * ((ij.1.1 : ℕ).choose a : ℝ)) *
-          (Φ r 1 0 ^ b * Φ r 1 1 ^ ((ij.1.2 : ℕ) - b) * ((ij.1.2 : ℕ).choose b : ℝ))) *
-        Analysis.monom (a + b) ((ij.1.1 : ℕ) - a + ((ij.1.2 : ℕ) - b)) x := by
+      ∑ ij : Analysis.Idx l, ∑ a ∈ Finset.range ((ij.val.1 : ℕ) + 1),
+        ∑ b ∈ Finset.range ((ij.val.2 : ℕ) + 1),
+        ((G r ij / ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ))) *
+          (Φ r 0 0 ^ a * Φ r 0 1 ^ ((ij.val.1 : ℕ) - a) * ((ij.val.1 : ℕ).choose a : ℝ)) *
+          (Φ r 1 0 ^ b * Φ r 1 1 ^ ((ij.val.2 : ℕ) - b) * ((ij.val.2 : ℕ).choose b : ℝ))) *
+        Analysis.monom (a + b) ((ij.val.1 : ℕ) - a + ((ij.val.2 : ℕ) - b)) x := by
     intro r x
     rw [he' (G r)]
     refine Finset.sum_congr rfl fun ij _ ↦ ?_
@@ -627,30 +628,30 @@ private theorem solvesTrunc_wField_conjJet (k l : ℕ) (hk : 1 ≤ k) (u : ℝ �
     refine Finset.sum_congr rfl fun b _ ↦ ?_
     simp only [Analysis.monom]; ring
   have hF : ∀ r : ℝ, Analysis.conjJet l G Φ r =
-      ∑ ij : Analysis.Idx l, ∑ a ∈ Finset.range ((ij.1.1 : ℕ) + 1),
-        ∑ b ∈ Finset.range ((ij.1.2 : ℕ) + 1),
-        ((G r ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))) *
-          (Φ r 0 0 ^ a * Φ r 0 1 ^ ((ij.1.1 : ℕ) - a) * ((ij.1.1 : ℕ).choose a : ℝ)) *
-          (Φ r 1 0 ^ b * Φ r 1 1 ^ ((ij.1.2 : ℕ) - b) * ((ij.1.2 : ℕ).choose b : ℝ))) •
-        Analysis.jet l (Analysis.monom (a + b) ((ij.1.1 : ℕ) - a + ((ij.1.2 : ℕ) - b))) := by
+      ∑ ij : Analysis.Idx l, ∑ a ∈ Finset.range ((ij.val.1 : ℕ) + 1),
+        ∑ b ∈ Finset.range ((ij.val.2 : ℕ) + 1),
+        ((G r ij / ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ))) *
+          (Φ r 0 0 ^ a * Φ r 0 1 ^ ((ij.val.1 : ℕ) - a) * ((ij.val.1 : ℕ).choose a : ℝ)) *
+          (Φ r 1 0 ^ b * Φ r 1 1 ^ ((ij.val.2 : ℕ) - b) * ((ij.val.2 : ℕ).choose b : ℝ))) •
+        Analysis.jet l (Analysis.monom (a + b) ((ij.val.1 : ℕ) - a + ((ij.val.2 : ℕ) - b))) := by
     intro r
     unfold Analysis.conjJet
     rw [show (fun x ↦ (G r).eval (Analysis.linMap (Φ r) x)) = fun x ↦
-        ∑ ij : Analysis.Idx l, ∑ a ∈ Finset.range ((ij.1.1 : ℕ) + 1),
-        ∑ b ∈ Finset.range ((ij.1.2 : ℕ) + 1),
-        ((G r ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))) *
-          (Φ r 0 0 ^ a * Φ r 0 1 ^ ((ij.1.1 : ℕ) - a) * ((ij.1.1 : ℕ).choose a : ℝ)) *
-          (Φ r 1 0 ^ b * Φ r 1 1 ^ ((ij.1.2 : ℕ) - b) * ((ij.1.2 : ℕ).choose b : ℝ))) *
-        Analysis.monom (a + b) ((ij.1.1 : ℕ) - a + ((ij.1.2 : ℕ) - b)) x
+        ∑ ij : Analysis.Idx l, ∑ a ∈ Finset.range ((ij.val.1 : ℕ) + 1),
+        ∑ b ∈ Finset.range ((ij.val.2 : ℕ) + 1),
+        ((G r ij / ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ))) *
+          (Φ r 0 0 ^ a * Φ r 0 1 ^ ((ij.val.1 : ℕ) - a) * ((ij.val.1 : ℕ).choose a : ℝ)) *
+          (Φ r 1 0 ^ b * Φ r 1 1 ^ ((ij.val.2 : ℕ) - b) * ((ij.val.2 : ℕ).choose b : ℝ))) *
+        Analysis.monom (a + b) ((ij.val.1 : ℕ) - a + ((ij.val.2 : ℕ) - b)) x
       from funext (hexp r)]
     exact Analysis.jet_sum_monom l Finset.univ (fun ij : Analysis.Idx l ↦
-        Finset.range ((ij.1.1 : ℕ) + 1))
-      (fun ij : Analysis.Idx l ↦ Finset.range ((ij.1.2 : ℕ) + 1)) (fun (ij : Analysis.Idx l) a b ↦
-        (G r ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))) *
-        (Φ r 0 0 ^ a * Φ r 0 1 ^ ((ij.1.1 : ℕ) - a) * ((ij.1.1 : ℕ).choose a : ℝ)) *
-        (Φ r 1 0 ^ b * Φ r 1 1 ^ ((ij.1.2 : ℕ) - b) * ((ij.1.2 : ℕ).choose b : ℝ)))
+        Finset.range ((ij.val.1 : ℕ) + 1))
+      (fun ij : Analysis.Idx l ↦ Finset.range ((ij.val.2 : ℕ) + 1)) (fun (ij : Analysis.Idx l) a b ↦
+        (G r ij / ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ))) *
+        (Φ r 0 0 ^ a * Φ r 0 1 ^ ((ij.val.1 : ℕ) - a) * ((ij.val.1 : ℕ).choose a : ℝ)) *
+        (Φ r 1 0 ^ b * Φ r 1 1 ^ ((ij.val.2 : ℕ) - b) * ((ij.val.2 : ℕ).choose b : ℝ)))
       (fun (_ : Analysis.Idx l) a b ↦ a + b) (fun (ij : Analysis.Idx l) a b ↦
-        (ij.1.1 : ℕ) - a + ((ij.1.2 : ℕ) - b))
+        (ij.val.1 : ℕ) - a + ((ij.val.2 : ℕ) - b))
   intro s hs
   by_cases htT : t = T
   · subst htT
@@ -664,71 +665,78 @@ private theorem solvesTrunc_wField_conjJet (k l : ℕ) (hk : 1 ≤ k) (u : ℝ �
   have hΦd := hΦ.2 s hs
   have hE : ∀ (ij : Analysis.Idx l) (a b : ℕ), ∃ E' : ℝ,
       HasDerivWithinAt (fun r ↦
-        (G r ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))) *
-        (Φ r 0 0 ^ a * Φ r 0 1 ^ ((ij.1.1 : ℕ) - a) * ((ij.1.1 : ℕ).choose a : ℝ)) *
-        (Φ r 1 0 ^ b * Φ r 1 1 ^ ((ij.1.2 : ℕ) - b) * ((ij.1.2 : ℕ).choose b : ℝ))) E'
+        (G r ij / ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ))) *
+        (Φ r 0 0 ^ a * Φ r 0 1 ^ ((ij.val.1 : ℕ) - a) * ((ij.val.1 : ℕ).choose a : ℝ)) *
+        (Φ r 1 0 ^ b * Φ r 1 1 ^ ((ij.val.2 : ℕ) - b) * ((ij.val.2 : ℕ).choose b : ℝ))) E'
       (uIcc t T) s :=
     fun ij a b ↦ ⟨_, (((hGd ij).div_const _).fun_mul ((((hΦd 0 0).fun_pow _).fun_mul
       ((hΦd 0 1).fun_pow _)).mul_const _)).fun_mul ((((hΦd 1 0).fun_pow _).fun_mul
       ((hΦd 1 1).fun_pow _)).mul_const _)⟩
   have hEd : ∀ (ij : Analysis.Idx l) (a b : ℕ),
       HasDerivWithinAt (fun r ↦
-        (G r ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))) *
-        (Φ r 0 0 ^ a * Φ r 0 1 ^ ((ij.1.1 : ℕ) - a) * ((ij.1.1 : ℕ).choose a : ℝ)) *
-        (Φ r 1 0 ^ b * Φ r 1 1 ^ ((ij.1.2 : ℕ) - b) * ((ij.1.2 : ℕ).choose b : ℝ)))
-      (derivWithin (fun r ↦ (G r ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))) *
-        (Φ r 0 0 ^ a * Φ r 0 1 ^ ((ij.1.1 : ℕ) - a) * ((ij.1.1 : ℕ).choose a : ℝ)) *
-        (Φ r 1 0 ^ b * Φ r 1 1 ^ ((ij.1.2 : ℕ) - b) * ((ij.1.2 : ℕ).choose b : ℝ))) (uIcc t T) s)
+        (G r ij / ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ))) *
+        (Φ r 0 0 ^ a * Φ r 0 1 ^ ((ij.val.1 : ℕ) - a) * ((ij.val.1 : ℕ).choose a : ℝ)) *
+        (Φ r 1 0 ^ b * Φ r 1 1 ^ ((ij.val.2 : ℕ) - b) * ((ij.val.2 : ℕ).choose b : ℝ)))
+      (derivWithin (fun r ↦
+        (G r ij / ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ))) *
+        (Φ r 0 0 ^ a * Φ r 0 1 ^ ((ij.val.1 : ℕ) - a) * ((ij.val.1 : ℕ).choose a : ℝ)) *
+        (Φ r 1 0 ^ b * Φ r 1 1 ^ ((ij.val.2 : ℕ) - b) * ((ij.val.2 : ℕ).choose b : ℝ))) (uIcc t T)
+        s)
         (uIcc t T) s :=
     fun ij a b ↦ (hE ij a b).choose_spec.differentiableWithinAt.hasDerivWithinAt
   have hsum : HasDerivWithinAt (fun r ↦ ∑ ij : Analysis.Idx l,
-      ∑ a ∈ Finset.range ((ij.1.1 : ℕ) + 1),
-      ∑ b ∈ Finset.range ((ij.1.2 : ℕ) + 1),
-      ((G r ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))) *
-        (Φ r 0 0 ^ a * Φ r 0 1 ^ ((ij.1.1 : ℕ) - a) * ((ij.1.1 : ℕ).choose a : ℝ)) *
-        (Φ r 1 0 ^ b * Φ r 1 1 ^ ((ij.1.2 : ℕ) - b) * ((ij.1.2 : ℕ).choose b : ℝ))) •
-      Analysis.jet l (Analysis.monom (a + b) ((ij.1.1 : ℕ) - a + ((ij.1.2 : ℕ) - b))))
-      (∑ ij : Analysis.Idx l, ∑ a ∈ Finset.range ((ij.1.1 : ℕ) + 1),
-        ∑ b ∈ Finset.range ((ij.1.2 : ℕ) + 1),
-        (derivWithin (fun r ↦ (G r ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))) *
-          (Φ r 0 0 ^ a * Φ r 0 1 ^ ((ij.1.1 : ℕ) - a) * ((ij.1.1 : ℕ).choose a : ℝ)) *
-          (Φ r 1 0 ^ b * Φ r 1 1 ^ ((ij.1.2 : ℕ) - b) * ((ij.1.2 : ℕ).choose b : ℝ))) (uIcc t T)
-        s) • Analysis.jet l (Analysis.monom (a + b) ((ij.1.1 : ℕ) - a + ((ij.1.2 : ℕ) - b))))
+      ∑ a ∈ Finset.range ((ij.val.1 : ℕ) + 1),
+      ∑ b ∈ Finset.range ((ij.val.2 : ℕ) + 1),
+      ((G r ij / ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ))) *
+        (Φ r 0 0 ^ a * Φ r 0 1 ^ ((ij.val.1 : ℕ) - a) * ((ij.val.1 : ℕ).choose a : ℝ)) *
+        (Φ r 1 0 ^ b * Φ r 1 1 ^ ((ij.val.2 : ℕ) - b) * ((ij.val.2 : ℕ).choose b : ℝ))) •
+      Analysis.jet l (Analysis.monom (a + b) ((ij.val.1 : ℕ) - a + ((ij.val.2 : ℕ) - b))))
+      (∑ ij : Analysis.Idx l, ∑ a ∈ Finset.range ((ij.val.1 : ℕ) + 1),
+        ∑ b ∈ Finset.range ((ij.val.2 : ℕ) + 1),
+        (derivWithin (fun r ↦
+          (G r ij / ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ))) *
+          (Φ r 0 0 ^ a * Φ r 0 1 ^ ((ij.val.1 : ℕ) - a) * ((ij.val.1 : ℕ).choose a : ℝ)) *
+          (Φ r 1 0 ^ b * Φ r 1 1 ^ ((ij.val.2 : ℕ) - b) * ((ij.val.2 : ℕ).choose b : ℝ))) (uIcc t T)
+        s) • Analysis.jet l (Analysis.monom (a + b) ((ij.val.1 : ℕ) - a + ((ij.val.2 : ℕ) - b))))
         (uIcc t T) s :=
     HasDerivWithinAt.fun_sum fun ij _ ↦ HasDerivWithinAt.fun_sum fun a _ ↦
       HasDerivWithinAt.fun_sum fun b _ ↦ (hEd ij a b).smul_const _
   have hderF := hsum.congr_of_mem (fun r _ ↦ hF r) hs
   have hpt : ∀ x : R2, HasDerivWithinAt (fun r ↦ (G r).eval (Analysis.linMap (Φ r) x))
-      (∑ ij : Analysis.Idx l, ∑ a ∈ Finset.range ((ij.1.1 : ℕ) + 1),
-        ∑ b ∈ Finset.range ((ij.1.2 : ℕ) + 1),
-        (derivWithin (fun r ↦ (G r ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))) *
-          (Φ r 0 0 ^ a * Φ r 0 1 ^ ((ij.1.1 : ℕ) - a) * ((ij.1.1 : ℕ).choose a : ℝ)) *
-          (Φ r 1 0 ^ b * Φ r 1 1 ^ ((ij.1.2 : ℕ) - b) * ((ij.1.2 : ℕ).choose b : ℝ))) (uIcc t T)
-        s) * Analysis.monom (a + b) ((ij.1.1 : ℕ) - a + ((ij.1.2 : ℕ) - b)) x) (uIcc t T) s := by
+      (∑ ij : Analysis.Idx l, ∑ a ∈ Finset.range ((ij.val.1 : ℕ) + 1),
+        ∑ b ∈ Finset.range ((ij.val.2 : ℕ) + 1),
+        (derivWithin (fun r ↦
+          (G r ij / ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ))) *
+          (Φ r 0 0 ^ a * Φ r 0 1 ^ ((ij.val.1 : ℕ) - a) * ((ij.val.1 : ℕ).choose a : ℝ)) *
+          (Φ r 1 0 ^ b * Φ r 1 1 ^ ((ij.val.2 : ℕ) - b) * ((ij.val.2 : ℕ).choose b : ℝ))) (uIcc t T)
+        s) * Analysis.monom (a + b) ((ij.val.1 : ℕ) - a + ((ij.val.2 : ℕ) - b)) x)
+        (uIcc t T) s := by
     intro x
     have hsx : HasDerivWithinAt (fun r ↦ ∑ ij : Analysis.Idx l,
-        ∑ a ∈ Finset.range ((ij.1.1 : ℕ) + 1),
-        ∑ b ∈ Finset.range ((ij.1.2 : ℕ) + 1),
-        ((G r ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))) *
-          (Φ r 0 0 ^ a * Φ r 0 1 ^ ((ij.1.1 : ℕ) - a) * ((ij.1.1 : ℕ).choose a : ℝ)) *
-          (Φ r 1 0 ^ b * Φ r 1 1 ^ ((ij.1.2 : ℕ) - b) * ((ij.1.2 : ℕ).choose b : ℝ))) *
-        Analysis.monom (a + b) ((ij.1.1 : ℕ) - a + ((ij.1.2 : ℕ) - b)) x)
-        (∑ ij : Analysis.Idx l, ∑ a ∈ Finset.range ((ij.1.1 : ℕ) + 1),
-          ∑ b ∈ Finset.range ((ij.1.2 : ℕ) + 1),
+        ∑ a ∈ Finset.range ((ij.val.1 : ℕ) + 1),
+        ∑ b ∈ Finset.range ((ij.val.2 : ℕ) + 1),
+        ((G r ij / ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ))) *
+          (Φ r 0 0 ^ a * Φ r 0 1 ^ ((ij.val.1 : ℕ) - a) * ((ij.val.1 : ℕ).choose a : ℝ)) *
+          (Φ r 1 0 ^ b * Φ r 1 1 ^ ((ij.val.2 : ℕ) - b) * ((ij.val.2 : ℕ).choose b : ℝ))) *
+        Analysis.monom (a + b) ((ij.val.1 : ℕ) - a + ((ij.val.2 : ℕ) - b)) x)
+        (∑ ij : Analysis.Idx l, ∑ a ∈ Finset.range ((ij.val.1 : ℕ) + 1),
+          ∑ b ∈ Finset.range ((ij.val.2 : ℕ) + 1),
           (derivWithin (fun r ↦
-            (G r ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))) *
-            (Φ r 0 0 ^ a * Φ r 0 1 ^ ((ij.1.1 : ℕ) - a) * ((ij.1.1 : ℕ).choose a : ℝ)) *
-            (Φ r 1 0 ^ b * Φ r 1 1 ^ ((ij.1.2 : ℕ) - b) * ((ij.1.2 : ℕ).choose b : ℝ))) (uIcc t T)
-          s) * Analysis.monom (a + b) ((ij.1.1 : ℕ) - a + ((ij.1.2 : ℕ) - b)) x) (uIcc t T) s :=
+            (G r ij / ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ))) *
+            (Φ r 0 0 ^ a * Φ r 0 1 ^ ((ij.val.1 : ℕ) - a) * ((ij.val.1 : ℕ).choose a : ℝ)) *
+            (Φ r 1 0 ^ b * Φ r 1 1 ^ ((ij.val.2 : ℕ) - b) * ((ij.val.2 : ℕ).choose b : ℝ)))
+          (uIcc t T) s) * Analysis.monom (a + b) ((ij.val.1 : ℕ) - a + ((ij.val.2 : ℕ) - b)) x)
+          (uIcc t T) s :=
       HasDerivWithinAt.fun_sum fun ij _ ↦ HasDerivWithinAt.fun_sum fun a _ ↦
         HasDerivWithinAt.fun_sum fun b _ ↦ (hEd ij a b).mul_const _
     exact hsx.congr_of_mem (fun r _ ↦ hexp r x) hs
-  have hD : (fun x : R2 ↦ ∑ ij : Analysis.Idx l, ∑ a ∈ Finset.range ((ij.1.1 : ℕ) + 1),
-      ∑ b ∈ Finset.range ((ij.1.2 : ℕ) + 1),
-      (derivWithin (fun r ↦ (G r ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))) *
-        (Φ r 0 0 ^ a * Φ r 0 1 ^ ((ij.1.1 : ℕ) - a) * ((ij.1.1 : ℕ).choose a : ℝ)) *
-        (Φ r 1 0 ^ b * Φ r 1 1 ^ ((ij.1.2 : ℕ) - b) * ((ij.1.2 : ℕ).choose b : ℝ))) (uIcc t T) s) *
-      Analysis.monom (a + b) ((ij.1.1 : ℕ) - a + ((ij.1.2 : ℕ) - b)) x) = fun x ↦
+  have hD : (fun x : R2 ↦ ∑ ij : Analysis.Idx l, ∑ a ∈ Finset.range ((ij.val.1 : ℕ) + 1),
+      ∑ b ∈ Finset.range ((ij.val.2 : ℕ) + 1),
+      (derivWithin (fun r ↦
+        (G r ij / ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ))) *
+        (Φ r 0 0 ^ a * Φ r 0 1 ^ ((ij.val.1 : ℕ) - a) * ((ij.val.1 : ℕ).choose a : ℝ)) *
+        (Φ r 1 0 ^ b * Φ r 1 1 ^ ((ij.val.2 : ℕ) - b) * ((ij.val.2 : ℕ).choose b : ℝ))) (uIcc t T)
+      s) * Analysis.monom (a + b) ((ij.val.1 : ℕ) - a + ((ij.val.2 : ℕ) - b)) x) = fun x ↦
       -(Analysis.Poly.eval (Analysis.jet l
         (Analysis.advect (Analysis.taylorTruncVec k (u s)) (G s).eval))
         (Analysis.linMap (Φ s) x)) +
@@ -744,8 +752,8 @@ private theorem solvesTrunc_wField_conjJet (k l : ℕ) (hk : 1 ≤ k) (u : ℝ �
   have hC1 : ContDiff ℝ 1 (G s).eval := by
     rw [show (G s).eval = fun y ↦
         ∑ ij : Analysis.Idx l,
-          (G s ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))) *
-        Analysis.monom ij.1.1 ij.1.2 y from funext (he' (G s))]
+          (G s ij / ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ))) *
+        Analysis.monom ij.val.1 ij.val.2 y from funext (he' (G s))]
     exact (ContDiff.sum fun _ _ ↦ Analysis.const_mul_monom_contDiff _ _ _).of_le (htop 1)
   have hsmk : ContDiff ℝ l (fun x ↦
       Analysis.taylorTrunc l (Analysis.Poly.eval Hk) (Analysis.linMap (Φ s) x)) := by
@@ -833,29 +841,31 @@ private theorem solvesTrunc_wField_conjJet (k l : ℕ) (hk : 1 ≤ k) (u : ℝ �
     funext y
     rw [← Analysis.D3_1_eval_jet l (Analysis.Poly.eval (G s)), Analysis.D3_1_jet_eval]
   refine hderF.congr_deriv ?_
-  calc ∑ ij : Analysis.Idx l, ∑ a ∈ Finset.range ((ij.1.1 : ℕ) + 1),
-        ∑ b ∈ Finset.range ((ij.1.2 : ℕ) + 1),
-        (derivWithin (fun r ↦ (G r ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))) *
-          (Φ r 0 0 ^ a * Φ r 0 1 ^ ((ij.1.1 : ℕ) - a) * ((ij.1.1 : ℕ).choose a : ℝ)) *
-          (Φ r 1 0 ^ b * Φ r 1 1 ^ ((ij.1.2 : ℕ) - b) * ((ij.1.2 : ℕ).choose b : ℝ))) (uIcc t T)
-        s) • Analysis.jet l (Analysis.monom (a + b) ((ij.1.1 : ℕ) - a + ((ij.1.2 : ℕ) - b)))
-      = Analysis.jet l (fun x : R2 ↦ ∑ ij : Analysis.Idx l, ∑ a ∈ Finset.range ((ij.1.1 : ℕ) + 1),
-        ∑ b ∈ Finset.range ((ij.1.2 : ℕ) + 1),
-        (derivWithin (fun r ↦ (G r ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))) *
-          (Φ r 0 0 ^ a * Φ r 0 1 ^ ((ij.1.1 : ℕ) - a) * ((ij.1.1 : ℕ).choose a : ℝ)) *
-          (Φ r 1 0 ^ b * Φ r 1 1 ^ ((ij.1.2 : ℕ) - b) * ((ij.1.2 : ℕ).choose b : ℝ))) (uIcc t T)
-        s) * Analysis.monom (a + b) ((ij.1.1 : ℕ) - a + ((ij.1.2 : ℕ) - b)) x) :=
+  calc ∑ ij : Analysis.Idx l, ∑ a ∈ Finset.range ((ij.val.1 : ℕ) + 1),
+        ∑ b ∈ Finset.range ((ij.val.2 : ℕ) + 1),
+        (derivWithin (fun r ↦
+          (G r ij / ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ))) *
+          (Φ r 0 0 ^ a * Φ r 0 1 ^ ((ij.val.1 : ℕ) - a) * ((ij.val.1 : ℕ).choose a : ℝ)) *
+          (Φ r 1 0 ^ b * Φ r 1 1 ^ ((ij.val.2 : ℕ) - b) * ((ij.val.2 : ℕ).choose b : ℝ))) (uIcc t T)
+        s) • Analysis.jet l (Analysis.monom (a + b) ((ij.val.1 : ℕ) - a + ((ij.val.2 : ℕ) - b)))
+      = Analysis.jet l (fun x : R2 ↦ ∑ ij : Analysis.Idx l, ∑ a ∈ Finset.range ((ij.val.1 : ℕ) + 1),
+        ∑ b ∈ Finset.range ((ij.val.2 : ℕ) + 1),
+        (derivWithin (fun r ↦
+          (G r ij / ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ))) *
+          (Φ r 0 0 ^ a * Φ r 0 1 ^ ((ij.val.1 : ℕ) - a) * ((ij.val.1 : ℕ).choose a : ℝ)) *
+          (Φ r 1 0 ^ b * Φ r 1 1 ^ ((ij.val.2 : ℕ) - b) * ((ij.val.2 : ℕ).choose b : ℝ))) (uIcc t T)
+        s) * Analysis.monom (a + b) ((ij.val.1 : ℕ) - a + ((ij.val.2 : ℕ) - b)) x) :=
         (Analysis.jet_sum_monom l Finset.univ (fun ij : Analysis.Idx l ↦
-          Finset.range ((ij.1.1 : ℕ) + 1))
-          (fun ij : Analysis.Idx l ↦ Finset.range ((ij.1.2 : ℕ) + 1))
+          Finset.range ((ij.val.1 : ℕ) + 1))
+          (fun ij : Analysis.Idx l ↦ Finset.range ((ij.val.2 : ℕ) + 1))
             (fun (ij : Analysis.Idx l) a b ↦
             derivWithin (fun r ↦
-              (G r ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))) *
-              (Φ r 0 0 ^ a * Φ r 0 1 ^ ((ij.1.1 : ℕ) - a) * ((ij.1.1 : ℕ).choose a : ℝ)) *
-              (Φ r 1 0 ^ b * Φ r 1 1 ^ ((ij.1.2 : ℕ) - b) *
-                ((ij.1.2 : ℕ).choose b : ℝ))) (uIcc t T) s)
+              (G r ij / ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ))) *
+              (Φ r 0 0 ^ a * Φ r 0 1 ^ ((ij.val.1 : ℕ) - a) * ((ij.val.1 : ℕ).choose a : ℝ)) *
+              (Φ r 1 0 ^ b * Φ r 1 1 ^ ((ij.val.2 : ℕ) - b) *
+                ((ij.val.2 : ℕ).choose b : ℝ))) (uIcc t T) s)
           (fun (_ : Analysis.Idx l) a b ↦ a + b) (fun (ij : Analysis.Idx l) a b ↦
-            (ij.1.1 : ℕ) - a + ((ij.1.2 : ℕ) - b))).symm
+            (ij.val.1 : ℕ) - a + ((ij.val.2 : ℕ) - b))).symm
     _ = Analysis.jet l (fun x : R2 ↦
         -(Analysis.Poly.eval (Analysis.jet l
           (Analysis.advect (Analysis.taylorTruncVec k (u s)) (G s).eval))
@@ -1157,14 +1167,14 @@ private theorem exists_conjJet_coeff_le : ∃ C : ℕ → ℝ, (∀ n, 1 ≤ C n
 
 /-- A coefficient of degree zero of a polynomial is its value at the origin. -/
 private theorem coeff_zero_eq_poly_eval_zero {M : ℕ} (G : Analysis.Poly M) (ij : Analysis.Idx M)
-    (h : (ij.1.1 : ℕ) + ij.1.2 = 0) : G ij = Analysis.Poly.eval G 0 := by
+    (h : (ij.val.1 : ℕ) + ij.val.2 = 0) : G ij = Analysis.Poly.eval G 0 := by
   unfold Analysis.Poly.eval
   rw [Finset.sum_eq_single ij]
-  · have h1 : (ij.1.1 : ℕ) = 0 := by omega
-    have h2 : (ij.1.2 : ℕ) = 0 := by omega
+  · have h1 : (ij.val.1 : ℕ) = 0 := by omega
+    have h2 : (ij.val.2 : ℕ) = 0 := by omega
     simp [h1, h2]
   · intro ab _ hne
-    have hne' : (ab.1.1 : ℕ) ≠ 0 ∨ (ab.1.2 : ℕ) ≠ 0 := by grind
+    have hne' : (ab.val.1 : ℕ) ≠ 0 ∨ (ab.val.2 : ℕ) ≠ 0 := by grind
     rcases hne' with ha | hb
     · simp [zero_pow ha]
     · simp [zero_pow hb]
@@ -1205,17 +1215,17 @@ at most `Cg n γ ^ (3 n - 2) (1 + |t - tIn|) ^ (n - 1) max 1 P ^ (n - 1)`. -/
 private theorem exists_abs_Xt_coeff_le (M : ℕ) : ∃ Cg : ℕ → ℝ, (∀ n, 1 ≤ Cg n) ∧
     ∀ (κ : ℝ) (g : RingGeom) (B : NodeBackground g) (R : NodeRecipeKin κ M B) (γ P T : ℝ),
       KinBoundsHypRing R γ P T →
-    ∀ t ∈ Icc B.tIn B.τ, ∀ ij : Analysis.Idx M, 1 ≤ (ij.1.1 : ℕ) + ij.1.2 →
-      |(R.Xt t) ij| ≤ Cg (ij.1.1 + ij.1.2) * γ ^ (3 * ((ij.1.1 : ℕ) + ij.1.2) - 2) *
-        (1 + |B.tIn - t|) ^ ((ij.1.1 : ℕ) + ij.1.2 - 1) * max 1 P ^
-          ((ij.1.1 : ℕ) + ij.1.2 - 1) := by
+    ∀ t ∈ Icc B.tIn B.τ, ∀ ij : Analysis.Idx M, 1 ≤ (ij.val.1 : ℕ) + ij.val.2 →
+      |(R.Xt t) ij| ≤ Cg (ij.val.1 + ij.val.2) * γ ^ (3 * ((ij.val.1 : ℕ) + ij.val.2) - 2) *
+        (1 + |B.tIn - t|) ^ ((ij.val.1 : ℕ) + ij.val.2 - 1) * max 1 P ^
+          ((ij.val.1 : ℕ) + ij.val.2 - 1) := by
   obtain ⟨Cg, hCg1, hCg⟩ := exists_conjJet_coeff_le
   refine ⟨Cg, hCg1, ?_⟩
   intro κ g B R γ P T hL t ht ij h1
   have hB := hL.wf
   have hP1 := hL.one_le_P
   have hγ1 := hL.one_le_γ
-  have hM1 : 1 ≤ M := le_trans h1 ij.2
+  have hM1 : 1 ≤ M := le_trans h1 ij.property
   have hI : uIcc t B.tIn = Icc B.tIn t := by rw [Set.uIcc_comm]; exact Set.uIcc_of_le ht.1
   have hsub : uIcc t B.tIn ⊆ Icc B.tIn B.τ := by rw [hI]; exact Icc_subset_Icc_right ht.2
   set Φt : ℝ → Matrix (Fin 2) (Fin 2) ℝ := fun s ↦ Matrix.of fun i j : Fin 2 ↦ R.Phi s t (e j) i
@@ -1266,14 +1276,14 @@ private theorem exists_abs_Xt_coeff_le (M : ℕ) : ∃ Cg : ℕ → ℝ, (∀ n,
         _ = 4 * γ := by ring
   have hmain := hCg M M hM1 hM1 B.U t B.tIn h0 P (by linarith) hu R.Xt hG Φt hΦ hdet
       γ hγ1 hMM θ' hθ'
-    hdat' t left_mem_uIcc ij.1.1 ij.1.2 h1 ij.2
+    hdat' t left_mem_uIcc ij.val.1 ij.val.2 h1 ij.property
   have hid : Analysis.conjJet M R.Xt Φt t = R.Xt t := by
     unfold Analysis.conjJet
     have h1 : ∀ x : R2, Analysis.linMap (Φt t) x = x := by
       intro x; rw [hΦ.1]; ext i; fin_cases i <;> simp [Analysis.linMap]
     simp only [h1]
     exact Analysis.D3_1_jet_eval M (R.Xt t)
-  have hc : (R.Xt t) ij = (R.Xt t).coeff ij.1.1 ij.1.2 := by
+  have hc : (R.Xt t) ij = (R.Xt t).coeff ij.val.1 ij.val.2 := by
     obtain ⟨⟨⟨i, hi⟩, ⟨j, hj⟩⟩, hij'⟩ := ij
     simp [Analysis.Poly.coeff, hij']
   rw [hc, ← hid]

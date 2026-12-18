@@ -254,7 +254,7 @@ theorem norm_le {T G δ : ℝ} (hv : IsDampedAmplitude M m d v (Icc 0 T))
   -- `φ(t) ≤ φ(0)` is the bound for the squares of the norms
   have hsq : ‖v t‖ ^ 2 ≤ (‖v 0‖ * exp ((G - δ) * t)) ^ 2 := by
     have he : exp (-(2 * (G - δ)) * t) * exp ((G - δ) * t) ^ 2 = 1 := by
-      rw [← exp_nat_mul, ← exp_add]
+      rw [← exp_natCast_mul, ← exp_add]
       have : -(2 * (G - δ)) * t + ((2 : ℕ) : ℝ) * ((G - δ) * t) = 0 := by push_cast; ring
       rw [this, exp_zero]
     have hpos := sq_nonneg (exp ((G - δ) * t))

@@ -22,6 +22,7 @@ import BoussinesqBlowup.Kit.ParamConvolution
 import BoussinesqBlowup.Analysis.TimeIntegral
 import BoussinesqBlowup.Analysis.LinearComp
 import BoussinesqBlowup.Lit.PotentialTheory
+import Mathlib.Analysis.Calculus.TangentCone.Prod
 import Mathlib.Algebra.Order.Floor.Extended
 import Mathlib.Algebra.Order.Floor.Semifield
 import Mathlib.Algebra.Order.Interval.Basic
@@ -459,13 +460,13 @@ theorem smoothFamN_polyEval {n : ℕ∞} {M : ℕ} (P : Set α) (G : α → Anal
     (hG : ContDiffOn ℝ n G P) :
     SmoothFamN n P univ (fun a x ↦ Analysis.Poly.eval (G a) x) := by
   have hfun : (fun a x ↦ Analysis.Poly.eval (G a) x) = fun a x ↦ ∑ ij : Analysis.Idx M,
-      (G a ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))) *
-        Analysis.monom ij.1.1 ij.1.2 x := by
+      (G a ij / ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ))) *
+        Analysis.monom ij.val.1 ij.val.2 x := by
     funext a x; rw [Analysis.D3_2_equiv_aux1 (G a)]
   rw [hfun]
-  exact smoothFamN_polyEval_aux_sum_monom P Finset.univ (fun ij : Analysis.Idx M ↦ (ij.1.1 : ℕ))
-      (fun ij ↦ (ij.1.2 : ℕ))
-    (fun a ij ↦ G a ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ)))
+  exact smoothFamN_polyEval_aux_sum_monom P Finset.univ (fun ij : Analysis.Idx M ↦ (ij.val.1 : ℕ))
+      (fun ij ↦ (ij.val.2 : ℕ))
+    (fun a ij ↦ G a ij / ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ)))
     (fun ij _ ↦ ((contDiff_apply ℝ (fun _ ↦ ℝ) ij).comp_contDiffOn hG).div_const _)
 
 /-- The Taylor truncation of order `M` at the origin of `g a` is a `C^n` family when the mixed
@@ -576,7 +577,7 @@ private theorem smoothFamN_primitive_aux_base {E : Type} [NormedAddCommGroup E] 
         ((((projIcc a b hab y.1.2.1 : ℝ), y.1.2.2) : ℝ × R2), (projIcc a b hab y.2 : ℝ)) := by
           fun_prop
     have := hf.comp_continuous hmap
-      (fun y ↦ ⟨⟨(projIcc a b hab y.1.2.1).2, mem_univ _⟩, (projIcc a b hab y.2).2⟩)
+      (fun y ↦ ⟨⟨(projIcc a b hab y.1.2.1).property, mem_univ _⟩, (projIcc a b hab y.2).property⟩)
     simpa [hH, Function.comp_def] using this
   have hcont : Continuous fun z : ℝ × (ℝ × R2) ↦ ∫ s in a..z.1, H z s :=
     intervalIntegral.continuous_parametric_intervalIntegral_of_continuous hHc continuous_fst
@@ -634,7 +635,7 @@ theorem smoothFamN_primitive_aux_nat {a b : ℝ} (hab : a < b) (N : ℕ) :
       · have hsw : ContDiffOn ℝ ((N : WithTop ℕ∞) + 1)
             (fun z : ℝ × (ℝ × R2) ↦ f (z.2, z.1)) (Icc a b ×ˢ S) :=
           hf.comp (contDiffOn_snd.prodMk contDiffOn_fst) (fun z hz ↦ ⟨hz.2, hz.1⟩)
-        exact (ContinuousLinearMap.smulRightL ℝ (ℝ × (ℝ × R2)) E
+        exact (ContinuousLinearMap.smulRightL ℝ ℝ ℝ (ℝ × (ℝ × R2)) E
           (ContinuousLinearMap.fst ℝ ℝ (ℝ × R2))).contDiff.comp_contDiffOn
           (hsw.of_le (by exact_mod_cast Nat.le_succ N))
       · exact (ih g hgs).clm_comp contDiffOn_const

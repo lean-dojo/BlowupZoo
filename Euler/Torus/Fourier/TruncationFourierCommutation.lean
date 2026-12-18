@@ -247,7 +247,7 @@ private theorem mFourierCoeff_add_continuous
     simpa only [integrableOn_univ] using
       hc.continuousOn.integrableOn_compact (μ := unitTorusMeasure) isCompact_univ
   unfold mFourierCoeff
-  simp only [ContinuousMap.add_apply, smul_add]
+  simp only [add_apply, smul_add]
   exact integral_add (hI g) (hI h)
 
 /-- Real vector cutoff preserves addition of continuous torus fields. -/
@@ -330,7 +330,7 @@ theorem realVectorFourierCutoff_tensorDivergence
     ext a : 1
     obtain ⟨x, rfl⟩ := toUnitTorus_surjective a
     rw [hd, momentumTensorDivergence_apply]
-    simp only [ContinuousMap.sum_apply, hdc]
+    simp only [sum_apply, hdc]
     exact Finset.sum_congr rfl fun j _ => (fderiv_tensorColumn (hg.differentiable (by simp) x) j).symm
   funext x
   change realVectorFourierCutoff ψ Λ d (toUnitTorus x) = momentumTensorDivergence (fderiv ℝ T x)

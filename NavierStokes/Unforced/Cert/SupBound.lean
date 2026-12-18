@@ -464,7 +464,7 @@ theorem supBoundHolds_of (h1 : FreeEnergyLocalHolds) (h2 : FrozenBridgeHolds) (_
     unfold convection
     rw [dite_eq_left hex]
     exact hex.choose_spec
-  have hB : (bordered d p (f, κ)).1 = f + convection d p (freeInv (d.period p) f) + actuatorH d κ := by simp [bordered]
+  have hB : (bordered d p (f, κ)).1 = f + convection d p (freeInv (d.period p) f) + actuatorH d κ := by unfold bordered; simp
   have hb := core_bound hN hP hd.weight_pos hd.weightFn_measurable hd.weightFn_lower
     hd.weightFn_upper hd.formBound_nonneg (freeInv (d.period p) f) f (bordered d p (f, κ)).1
     (actuatorH d κ) (convection d p (freeInv (d.period p) f))

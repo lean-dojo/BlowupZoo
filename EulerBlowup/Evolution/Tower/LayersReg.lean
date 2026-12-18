@@ -107,7 +107,7 @@ private theorem tower_layers_reg_aux_bgAgree (hmono : ∀ j n : ℕ, j ≤ n →
         (fieldsUpTo F Kop Pr κc ops W υ' (n + 1) i).v t' := by
     intro i t' ht'
     rw [fieldsUpTo_apply, fieldsUpTo_apply]
-    exact hfield i.val i.2 t' ⟨(hmono i.val (n + 1) i.2.le).trans ht'.1, ht'.2⟩
+    exact hfield i.val i.isLt t' ⟨(hmono i.val (n + 1) i.isLt.le).trans ht'.1, ht'.2⟩
   have hUlt : ∀ t' ∈ Icc (F.tIn (n + 1)) t, ∀ y,
       UltAt F Z υ (n + 1) (fieldsUpTo F Kop Pr κc ops Z υ (n + 1)) t' y =
         UltAt F W υ' (n + 1) (fieldsUpTo F Kop Pr κc ops W υ' (n + 1)) t' y := by
@@ -385,23 +385,23 @@ private theorem tower_layers_reg_aux_bgFacts (Mυ : ℝ) (Mx : ℕ) :
     tower_layers_reg_aux_UltAt_eq F Kop Pr κc ops Z υ n t y
   have hGf : ∀ i : Fin n, Evolution.SmoothFam I univ
       (fieldOf F Kop Pr κc ops Z υ i.val).Gam := fun i ↦
-    (hf i.val i.2).1.mono (hIi i.val i.2) subset_rfl
+    (hf i.val i.isLt).1.mono (hIi i.val i.isLt) subset_rfl
   have hOf : ∀ i : Fin n, Evolution.SmoothFam I univ
       (fieldOf F Kop Pr κc ops Z υ i.val).om := fun i ↦
-    (hf i.val i.2).2.1.mono (hIi i.val i.2) subset_rfl
+    (hf i.val i.isLt).2.1.mono (hIi i.val i.isLt) subset_rfl
   have hWf : ∀ (i : Fin n) (q : Fin 2),
       Evolution.SmoothFam I g.halfPlane (fun t y ↦ W i.val t y q) :=
     fun i q ↦
-    ((hf i.val i.2).2.2.1 q).mono (hIi i.val i.2) subset_rfl
+    ((hf i.val i.isLt).2.2.1 q).mono (hIi i.val i.isLt) subset_rfl
   have hGb : ∀ (i : Fin n), ∀ t ∈ I, Analysis.cnorm Mx ((fieldOf F Kop Pr κc ops Z υ i.val).Gam t) ≤
       ENNReal.ofReal C :=
-    fun i t ht ↦ ((hf i.val i.2).2.2.2 t (hIi i.val i.2 ht)).1
+    fun i t ht ↦ ((hf i.val i.isLt).2.2.2 t (hIi i.val i.isLt ht)).1
   have hOb : ∀ (i : Fin n), ∀ t ∈ I, Analysis.cnorm Mx ((fieldOf F Kop Pr κc ops Z υ i.val).om t) ≤
       ENNReal.ofReal C :=
-    fun i t ht ↦ ((hf i.val i.2).2.2.2 t (hIi i.val i.2 ht)).2.1
+    fun i t ht ↦ ((hf i.val i.isLt).2.2.2 t (hIi i.val i.isLt ht)).2.1
   have hWb : ∀ (i : Fin n) (q : Fin 2), ∀ t ∈ I,
       Analysis.cnormOn g.halfPlane Mx (fun y ↦ W i.val t y q) ≤ ENNReal.ofReal C :=
-    fun i q t ht ↦ ((hf i.val i.2).2.2.2 t (hIi i.val i.2 ht)).2.2 q
+    fun i q t ht ↦ ((hf i.val i.isLt).2.2.2 t (hIi i.val i.isLt ht)).2.2 q
   have hci : ∀ i : Fin n, ContinuousOn (fun t ↦ xn t - nodeN F Z i.val t) I :=
     fun i ↦ hxnc.sub ((hnode i.val).mono hI0)
   have hcst : ContinuousOn (fun t ↦ xn t - xcOf F Z t) I := hxnc.sub (hxc.mono hI0)
@@ -669,7 +669,7 @@ theorem tower_layers_reg_aux_conj (Z : ℝ → E F) (n : ℕ) (I : Set ℝ)
   obtain ⟨hcf, hcfi, hcfb⟩ := tower_field_aux_cf F Z n I hZc hok hok0
   have hsm : Continuous fun c : ℝ ↦
       (EuclideanSpace.proj (𝕜 := ℝ) (1 : Fin 2)).smulRight (c • (e 1 : R2)) :=
-    ((ContinuousLinearMap.smulRightL ℝ R2 R2
+    ((ContinuousLinearMap.smulRightL ℝ ℝ ℝ R2 R2
       (EuclideanSpace.proj (𝕜 := ℝ) (1 : Fin 2))).continuous).comp
       (continuous_id.smul continuous_const)
   refine ⟨?_, ?_, fun u hu ↦ ?_, fun u hu ↦ ?_⟩
@@ -1290,7 +1290,7 @@ theorem tower_layers_reg (hK : Ring3D.KaxiFacts g.r₀ Kop) (T R γ c : ℝ) (r�
         ≤ ∑ m : Fin (i.val + 1), 4 * C := Finset.sum_le_sum fun m _ ↦ hb m
       _ = (i.val + 1) * (4 * C) := by simp [Finset.sum_const, nsmul_eq_mul]
       _ ≤ Rb := by
-          have : (i.val : ℝ) + 1 ≤ F.k + 1 := by exact_mod_cast Nat.succ_le_of_lt i.2
+          have : (i.val : ℝ) + 1 ≤ F.k + 1 := by exact_mod_cast Nat.succ_le_of_lt i.isLt
           rw [hRb]; nlinarith
   · change ContinuousOn (fun t ↦ ∑ m : Fin (i.val + 1),
       fderiv ℝ ((fieldOf F Kop Pr κc ops Z υ m.val).v t)
@@ -1300,7 +1300,7 @@ theorem tower_layers_reg (hK : Ring3D.KaxiFacts g.r₀ Kop) (T R γ c : ℝ) (r�
         (hIt m.val (by omega))
   · exact tower_layers_reg_aux_Aflat F Kop Pr κc ops hF.tIn_mono (htIn0 0 (by omega)) t₀ h Z υh
         υ hadm.hist hυh
-      i.val i.2 (hH.tIn_le (i.val + 1) (by omega))
+      i.val i.isLt (hH.tIn_le (i.val + 1) (by omega))
 
 /-- Paths and rates that agree up to `s` give the same site and node gradients at every time up to
 `s` after all entries. -/
@@ -1321,7 +1321,7 @@ theorem tower_causal (T R γ c : ℝ) (r₀ : Fin (F.k + 1) → ℝ) (hF : Frame
   have htIn0 : ∀ m, 0 ≤ F.tIn m := fun m ↦ h0.trans (hF.tIn_mono 0 m (Nat.zero_le _))
   have hc := tower_layers_reg_aux_causal F Kop Pr κc ops hF.tIn_mono h0 Z W υ υ' s hZW hυ
   refine ⟨fun i _ ↦ ?_, fun n t ht hn ↦ hc n t ⟨hn, ht.2⟩, fun t ht hall ↦ ?_⟩
-  · exact (tower_layers_reg_aux_bgAgree F Kop Pr κc ops hF.tIn_mono Z W υ υ' i.val i.2 s
+  · exact (tower_layers_reg_aux_bgAgree F Kop Pr κc ops hF.tIn_mono Z W υ υ' i.val i.isLt s
       (fun t' ht' ↦ hZW t' ⟨(htIn0 _).trans ht'.1, ht'.2⟩) (fun t' ht' ↦
         hυ t' ⟨(htIn0 _).trans ht'.1, ht'.2⟩) fun j _ ↦ hc j).1
   · have hZt : Z t = W t := hZW t ht

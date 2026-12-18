@@ -102,7 +102,7 @@ def torusHalfHolderDerivativeOperator {E : Type u} [NormedAddCommGroup E] [Norme
     (P : HalfHolder CTorus E →L[ℝ] HalfHolder CTorus E) :
     HalfHolder CTorus (Vec3 →L[ℝ] E) →L[ℝ] HalfHolder CTorus (Vec3 →L[ℝ] E) :=
   ∑ i : Fin 3, (HalfHolder.map (X := CTorus)
-    (ContinuousLinearMap.smulRightL ℝ Vec3 E (EuclideanSpace.proj i))).comp
+    (ContinuousLinearMap.smulRightL ℝ ℝ ℝ Vec3 E (EuclideanSpace.proj i))).comp
     (P.comp (HalfHolder.map (ContinuousLinearMap.apply ℝ E (EuclideanSpace.single i 1))))
 
 /-- The column-wise operator applied to a field `H` is `torusHalfHolderProjectedDerivative P H`. -/
@@ -149,7 +149,7 @@ theorem CommutesTorusLineDerivatives.derivativeOperator {E : Type u}
     CommutesTorusLineDerivatives (torusHalfHolderDerivativeOperator P) := by
   intro v f df hline a t
   let e (i : Fin 3) := EuclideanSpace.single i (1 : ℝ)
-  let L (i : Fin 3) := ContinuousLinearMap.smulRightL ℝ Vec3 E (EuclideanSpace.proj i)
+  let L (i : Fin 3) := ContinuousLinearMap.smulRightL ℝ ℝ ℝ Vec3 E (EuclideanSpace.proj i)
   have hin (i : Fin 3) (b : CTorus) (r : ℝ) : HasDerivAt
       (fun s : ℝ => HalfHolder.eval (b + toUnitTorus (s • v)) (torusHalfHolderDirection (e i) f))
       (HalfHolder.eval (b + toUnitTorus (r • v)) (torusHalfHolderDirection (e i) df)) r := by

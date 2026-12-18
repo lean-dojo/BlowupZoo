@@ -321,7 +321,7 @@ theorem IsLabelFlowOn.hasDerivWithinAt_labelWaveVector (hX : IsLabelFlowOn U X (
   let G (u : ℝ) := fderiv ℝ (X u s) (X s u a)
   let E (u : ℝ) : Vec3 ≃L[ℝ] Vec3 :=
     if hu : u ∈ Icc l r then
-      ContinuousLinearEquiv.equivOfInverse' (F u) (G u) (hX.labelDerivative_inverse hlr hU hper hs hu a).2
+      ContinuousLinearEquiv.ofContinuousLinearMap (F u) (G u) (hX.labelDerivative_inverse hlr hU hper hs hu a).2
         (hX.labelDerivative_inverse hlr hU hper hs hu a).1
     else ContinuousLinearEquiv.refl ℝ Vec3
   have hEF (u : ℝ) (hu : u ∈ Icc l r) : (E u).toContinuousLinearMap = F u := by

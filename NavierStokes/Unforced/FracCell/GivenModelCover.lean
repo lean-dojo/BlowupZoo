@@ -654,7 +654,7 @@ theorem cartOp_meas' {μ : Measure Space} (g : Space → ℝ) (M : Space → Fin
   refine (hM a b).aestronglyMeasurable.smul ?_
   have h1 : Continuous (fun θ : ℝ => innerSL ℝ (frameUnit θ b)) := (innerSL ℝ).continuous.comp (CellAnalysis.frameUnit_cont b)
   have hS : Continuous (fun θ : ℝ => (innerSL ℝ (frameUnit θ b)).smulRight (frameUnit θ a)) :=
-    (ContinuousLinearMap.smulRightL ℝ Space Space).continuous₂.comp (h1.prodMk (CellAnalysis.frameUnit_cont a))
+    (ContinuousLinearMap.smulRightL ℝ ℝ ℝ Space Space).continuous₂.comp (h1.prodMk (CellAnalysis.frameUnit_cont a))
   exact hS.comp_aestronglyMeasurable hg.aestronglyMeasurable
 
 theorem tensor_meas' {μ : Measure Space} (m : ℕ) {d J : ℕ} (P : Fin (J + 1) → Fin 3 → Fin 3 → CellPoly d) :

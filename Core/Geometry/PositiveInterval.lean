@@ -66,7 +66,7 @@ namespace PositiveInterval
 /-- The projection lands in the closed interval. -/
 theorem clamp_mem (P : PositiveInterval) (x : ℝ) :
     P.clamp x ∈ Set.Icc P.left P.right :=
-  (Set.projIcc P.left P.right P.ordered.le x).2
+  (Set.projIcc P.left P.right P.ordered.le x).property
 
 end PositiveInterval
 end Core

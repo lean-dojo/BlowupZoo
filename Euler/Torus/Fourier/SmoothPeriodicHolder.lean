@@ -10,6 +10,7 @@ module
 public import Euler.Torus.Flow.PeriodicLift
 public import Euler.Torus.Fourier.HolderTail
 public import Euler.Torus.Hierarchy.PhaseJetBounds
+import Mathlib.Analysis.Calculus.TangentCone.Prod
 
 /-!
 # Smooth periodic fields have finite norms `C^{m,1/2}`, uniformly on a closed time slab

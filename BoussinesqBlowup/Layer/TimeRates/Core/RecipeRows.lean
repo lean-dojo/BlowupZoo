@@ -49,7 +49,7 @@ theorem timeRows_Xt (β Cg : ℝ) :
       ContDiffOn ℝ ∞ R.Xt (Icc B.tIn B.τ) ∧
       ∀ j' ≤ j + 1, ∀ t ∈ Icc B.tIn B.τ,
         (∀ ij : Analysis.Idx p.M, |iteratedDerivWithin j' R.Xt (Icc B.tIn B.τ) t ij| ≤
-            rowG c j' * L ^ j' * L ^ (2 * ((ij.1.1 : ℕ) + (ij.1.2 : ℕ) - 1)) * MX) ∧
+            rowG c j' * L ^ j' * L ^ (2 * ((ij.val.1 : ℕ) + (ij.val.2 : ℕ) - 1)) * MX) ∧
         ‖iteratedDerivWithin j' R.Xt (Icc B.tIn B.τ) t‖ ≤
           rowG c j' * L ^ ((p.M + 1) * j') * MX := by
   obtain ⟨M₀, hM₀⟩ : ∃ M₀ : ℕ, M₀ = Nat.ceil (1 / β ^ 2) := ⟨_, rfl⟩
@@ -86,7 +86,7 @@ theorem timeRows_Xt_split (β Cg : ℝ) :
       ∀ (MX : ℝ), (∀ s ∈ Icc B.tIn B.τ, ‖R.Xt s‖ ≤ MX) →
       ∀ j' ≤ j + 1, ∀ t ∈ Icc B.tIn B.τ, ∀ ij : Analysis.Idx p.M,
         |iteratedDerivWithin j' R.Xt (Icc B.tIn B.τ) t ij| ≤
-          rowG c j' * (L + K.P ^ 2) ^ j' * K.P ^ ((ij.1.1 : ℕ) + (ij.1.2 : ℕ) - 1) * MX := by
+          rowG c j' * (L + K.P ^ 2) ^ j' * K.P ^ ((ij.val.1 : ℕ) + (ij.val.2 : ℕ) - 1) * MX := by
   obtain ⟨M₀, hM₀⟩ : ∃ M₀ : ℕ, M₀ = Nat.ceil (1 / β ^ 2) := ⟨_, rfl⟩
   have hα₀0 : (0 : ℝ) ≤ 2 ^ (M₀ + 1) * ((M₀ : ℝ) + 1) ^ 4 := by positivity
   refine ⟨3 * (2 ^ (M₀ + 1) * ((M₀ : ℝ) + 1) ^ 4 + 1), by linarith, 0, ?_⟩
@@ -114,15 +114,15 @@ theorem timeRows_Xt_split (β Cg : ℝ) :
 
 /-- A polynomial evaluated at the origin is its constant coefficient. -/
 theorem timeRows_X_node_aux_eval0 {M : ℕ} (G : Analysis.Poly M) (ij : Analysis.Idx M)
-    (hij : (ij.1.1 : ℕ) + (ij.1.2 : ℕ) = 0) :
+    (hij : (ij.val.1 : ℕ) + (ij.val.2 : ℕ) = 0) :
     Analysis.Poly.eval G 0 = G ij := by
   unfold Analysis.Poly.eval
   rw [Finset.sum_eq_single ij]
-  · have hi : (ij.1.1 : ℕ) = 0 := by omega
-    have hj : (ij.1.2 : ℕ) = 0 := by omega
+  · have hi : (ij.val.1 : ℕ) = 0 := by omega
+    have hj : (ij.val.2 : ℕ) = 0 := by omega
     simp [hi, hj]
   · intro ij' _ hne
-    have h : (ij'.1.1 : ℕ) ≠ 0 ∨ (ij'.1.2 : ℕ) ≠ 0 := by grind
+    have h : (ij'.val.1 : ℕ) ≠ 0 ∨ (ij'.val.2 : ℕ) ≠ 0 := by grind
     rcases h with h | h <;> simp [h]
   · intro h; exact absurd (Finset.mem_univ _) h
 
@@ -145,8 +145,8 @@ coefficient of degree `n` is at most `A L ^ (2(n - 1))`. -/
 private theorem timeRows_X_node_aux_poly {M : ℕ} (G : Analysis.Poly M) {A L ρ : ℝ}
     (hA : 0 ≤ A) (hL : 1 ≤ L)
     (hρ : L ^ 2 * ρ ≤ 1)
-    (hG : ∀ ij : Analysis.Idx M, |G ij| ≤ A * L ^ (2 * ((ij.1.1 : ℕ) + (ij.1.2 : ℕ) - 1)))
-    (h00 : ∀ ij : Analysis.Idx M, (ij.1.1 : ℕ) + (ij.1.2 : ℕ) = 0 → G ij = 0)
+    (hG : ∀ ij : Analysis.Idx M, |G ij| ≤ A * L ^ (2 * ((ij.val.1 : ℕ) + (ij.val.2 : ℕ) - 1)))
+    (h00 : ∀ ij : Analysis.Idx M, (ij.val.1 : ℕ) + (ij.val.2 : ℕ) = 0 → G ij = 0)
     (w : List (Fin 2)) (x : R2) (hx : ‖x‖ ≤ ρ) :
     |iteratedPartialDeriv w (Analysis.Poly.eval G) x| ≤
       ((M : ℝ) + 1) ^ (2 * M + 6) * A *
@@ -161,8 +161,8 @@ private theorem timeRows_X_node_aux_poly {M : ℕ} (G : Analysis.Poly M) {A L ρ
   rcases Nat.lt_or_ge M w.length with hbig | hsmall
   · rw [hvan w hbig]; simp only [abs_zero]; positivity
   have hrepr : Analysis.Poly.eval G = fun y ↦ ∑ ij : Analysis.Idx M,
-      (G ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))) *
-        Analysis.monom ij.1.1 ij.1.2 y := by
+      (G ij / ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ))) *
+        Analysis.monom ij.val.1 ij.val.2 y := by
     funext y; unfold Analysis.Poly.eval Analysis.monom
     exact Finset.sum_congr rfl fun _ _ ↦ by ring
   rw [Analysis.iterPartial_eq_mixedPartial (hs.of_le (by exact_mod_cast le_top)) w le_rfl,
@@ -175,58 +175,59 @@ private theorem timeRows_X_node_aux_poly {M : ℕ} (G : Analysis.Poly M) {A L ρ
     ⟨_, rfl⟩
   have hK0 : 0 ≤ K := by rw [hK]; positivity
   have hterm : ∀ ij : Analysis.Idx M,
-      |G ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ)) *
-      (((ij.1.1 : ℕ).descFactorial p : ℝ) * ((ij.1.2 : ℕ).descFactorial q : ℝ)) *
-      Analysis.monom (ij.1.1 - p) (ij.1.2 - q) x| ≤ K := by
+      |G ij / ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ)) *
+      (((ij.val.1 : ℕ).descFactorial p : ℝ) * ((ij.val.2 : ℕ).descFactorial q : ℝ)) *
+      Analysis.monom (ij.val.1 - p) (ij.val.2 - q) x| ≤ K := by
     intro ij
-    have hiM : (ij.1.1 : ℕ) ≤ M := by have := ij.2; omega
-    have hjM : (ij.1.2 : ℕ) ≤ M := by have := ij.2; omega
-    by_cases hip : (ij.1.1 : ℕ) < p
+    have hiM : (ij.val.1 : ℕ) ≤ M := by have := ij.property; omega
+    have hjM : (ij.val.2 : ℕ) ≤ M := by have := ij.property; omega
+    by_cases hip : (ij.val.1 : ℕ) < p
     · rw [Nat.descFactorial_eq_zero_iff_lt.2 hip]; simp only [Nat.cast_zero,
           zero_mul, mul_zero, abs_zero]; exact hK0
-    by_cases hjq : (ij.1.2 : ℕ) < q
+    by_cases hjq : (ij.val.2 : ℕ) < q
     · rw [Nat.descFactorial_eq_zero_iff_lt.2 hjq]; simp only [Nat.cast_zero,
           zero_mul, mul_zero, abs_zero]; exact hK0
     rw [not_lt] at hip hjq
-    by_cases hd0 : (ij.1.1 : ℕ) + (ij.1.2 : ℕ) = 0
+    by_cases hd0 : (ij.val.1 : ℕ) + (ij.val.2 : ℕ) = 0
     · rw [h00 ij hd0]; simp only [zero_div, zero_mul, abs_zero]; exact hK0
-    have hfac : (1 : ℝ) ≤ (Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ) := by
-      have h1 : (1 : ℝ) ≤ Nat.factorial ij.1.1 := by exact_mod_cast Nat.factorial_pos _
-      have h2 : (1 : ℝ) ≤ Nat.factorial ij.1.2 := by exact_mod_cast Nat.factorial_pos _
+    have hfac : (1 : ℝ) ≤ (Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ) := by
+      have h1 : (1 : ℝ) ≤ Nat.factorial ij.val.1 := by exact_mod_cast Nat.factorial_pos _
+      have h2 : (1 : ℝ) ≤ Nat.factorial ij.val.2 := by exact_mod_cast Nat.factorial_pos _
       nlinarith
-    have hc : |G ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))| ≤
-        A * L ^ (2 * ((ij.1.1 : ℕ) + (ij.1.2 : ℕ) - 1)) := by
+    have hc : |G ij / ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ))| ≤
+        A * L ^ (2 * ((ij.val.1 : ℕ) + (ij.val.2 : ℕ) - 1)) := by
       rw [abs_div, abs_of_pos (lt_of_lt_of_le zero_lt_one hfac)]
       exact (div_le_self (abs_nonneg _) hfac).trans (hG ij)
-    have hd1 := descFactorial_le_succ_pow M ij.1.1 p hiM (by omega)
-    have hd2 := descFactorial_le_succ_pow M ij.1.2 q hjM (by omega)
-    have hmon : |Analysis.monom (ij.1.1 - p) (ij.1.2 - q) x| ≤
-        ‖x‖ ^ ((ij.1.1 : ℕ) + ij.1.2 - (p + q)) := by
+    have hd1 := descFactorial_le_succ_pow M ij.val.1 p hiM (by omega)
+    have hd2 := descFactorial_le_succ_pow M ij.val.2 q hjM (by omega)
+    have hmon : |Analysis.monom (ij.val.1 - p) (ij.val.2 - q) x| ≤
+        ‖x‖ ^ ((ij.val.1 : ℕ) + ij.val.2 - (p + q)) := by
       refine (abs_monom_le_norm_pow _ _ x).trans (le_of_eq ?_)
       congr 1; omega
-    have hkey : L ^ (2 * ((ij.1.1 : ℕ) + (ij.1.2 : ℕ) - 1)) * ‖x‖ ^
-        ((ij.1.1 : ℕ) + ij.1.2 - (p + q)) ≤ B := by
+    have hkey : L ^ (2 * ((ij.val.1 : ℕ) + (ij.val.2 : ℕ) - 1)) * ‖x‖ ^
+        ((ij.val.1 : ℕ) + ij.val.2 - (p + q)) ≤ B := by
       rw [hB]
       split_ifs with hk
-      · have hd : (ij.1.1 : ℕ) + (ij.1.2 : ℕ) - (p + q) =
-            ((ij.1.1 : ℕ) + (ij.1.2 : ℕ) - 1) + 1 := by omega
+      · have hd : (ij.val.1 : ℕ) + (ij.val.2 : ℕ) - (p + q) =
+            ((ij.val.1 : ℕ) + (ij.val.2 : ℕ) - 1) + 1 := by omega
         rw [hd, pow_succ, pow_mul, ← mul_assoc, ← mul_pow]
         exact mul_le_of_le_one_left hx0 (pow_le_one₀ hLx0 hLx)
-      · have hd : 2 * ((ij.1.1 : ℕ) + (ij.1.2 : ℕ) - 1) = 2 * (w.length - 1) +
-            2 * ((ij.1.1 : ℕ) + ij.1.2 - (p + q)) := by
+      · have hd : 2 * ((ij.val.1 : ℕ) + (ij.val.2 : ℕ) - 1) = 2 * (w.length - 1) +
+            2 * ((ij.val.1 : ℕ) + ij.val.2 - (p + q)) := by
           grind
         rw [hd, pow_add, mul_assoc, pow_mul, pow_mul, ← mul_pow]
         exact mul_le_of_le_one_right (by positivity) (pow_le_one₀ hLx0 hLx)
     rw [abs_mul, abs_mul, abs_mul, Nat.abs_cast, Nat.abs_cast]
-    calc |G ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))| *
-          ((((ij.1.1 : ℕ).descFactorial p : ℕ) : ℝ) * (((ij.1.2 : ℕ).descFactorial q : ℕ) : ℝ)) *
-          |Analysis.monom (ij.1.1 - p) (ij.1.2 - q) x|
-        ≤ (A * L ^ (2 * ((ij.1.1 : ℕ) + (ij.1.2 : ℕ) - 1))) *
+    calc |G ij / ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ))| *
+          ((((ij.val.1 : ℕ).descFactorial p : ℕ) : ℝ)
+            * (((ij.val.2 : ℕ).descFactorial q : ℕ) : ℝ)) *
+          |Analysis.monom (ij.val.1 - p) (ij.val.2 - q) x|
+        ≤ (A * L ^ (2 * ((ij.val.1 : ℕ) + (ij.val.2 : ℕ) - 1))) *
               (((M : ℝ) + 1) ^ (M + 2) * ((M : ℝ) + 1) ^ (M + 2)) *
-          ‖x‖ ^ ((ij.1.1 : ℕ) + ij.1.2 - (p + q)) := by gcongr
+          ‖x‖ ^ ((ij.val.1 : ℕ) + ij.val.2 - (p + q)) := by gcongr
       _ = A * (((M : ℝ) + 1) ^ (M + 2) * ((M : ℝ) + 1) ^ (M + 2)) *
-          (L ^ (2 * ((ij.1.1 : ℕ) + (ij.1.2 : ℕ) - 1)) * ‖x‖ ^
-            ((ij.1.1 : ℕ) + ij.1.2 - (p + q))) := by ring
+          (L ^ (2 * ((ij.val.1 : ℕ) + (ij.val.2 : ℕ) - 1)) * ‖x‖ ^
+            ((ij.val.1 : ℕ) + ij.val.2 - (p + q))) := by ring
       _ ≤ K := by rw [hK]; exact mul_le_mul_of_nonneg_left hkey (by positivity)
   have hcard : (Fintype.card (Analysis.Idx M) : ℝ) ≤ ((M : ℝ) + 1) ^ 2 := by
     have h1 : Fintype.card (Analysis.Idx M) ≤ (M + 1) ^ 2 := by
@@ -234,9 +235,10 @@ private theorem timeRows_X_node_aux_poly {M : ℕ} (G : Analysis.Poly M) {A L ρ
             Fintype.card_subtype_le _
         _ = (M + 1) ^ 2 := by simp [pow_two]
     exact_mod_cast h1
-  calc ∑ ij : Analysis.Idx M, |G ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ)) *
-      (((ij.1.1 : ℕ).descFactorial p : ℝ) * ((ij.1.2 : ℕ).descFactorial q : ℝ)) *
-      Analysis.monom (ij.1.1 - p) (ij.1.2 - q) x|
+  calc ∑ ij : Analysis.Idx M, |G ij / ((Nat.factorial ij.val.1 : ℝ)
+    * (Nat.factorial ij.val.2 : ℝ)) *
+      (((ij.val.1 : ℕ).descFactorial p : ℝ) * ((ij.val.2 : ℕ).descFactorial q : ℝ)) *
+      Analysis.monom (ij.val.1 - p) (ij.val.2 - q) x|
       ≤ ∑ _ : Analysis.Idx M, K := Finset.sum_le_sum fun ij _ ↦ hterm ij
     _ = Fintype.card (Analysis.Idx M) * K := by simp
     _ ≤ ((M : ℝ) + 1) ^ 2 * K := by gcongr
@@ -253,7 +255,7 @@ theorem timeRows_X_node_of_rows {M M₀ : ℕ} (hMM : M = M₀) {tIn τ : ℝ} (
     (hL1 : 1 ≤ L) (hMX : ∀ s ∈ Icc tIn τ, ‖Xt s‖ ≤ MX)
     (hrows : ∀ j' ≤ j + 1, ∀ t ∈ Icc tIn τ, ∀ ij : Analysis.Idx M,
       |iteratedDerivWithin j' Xt (Icc tIn τ) t ij| ≤
-        rowG c j' * (L + K.P ^ 2) ^ j' * K.P ^ ((ij.1.1 : ℕ) + (ij.1.2 : ℕ) - 1) * MX) :
+        rowG c j' * (L + K.P ^ 2) ^ j' * K.P ^ ((ij.val.1 : ℕ) + (ij.val.2 : ℕ) - 1) * MX) :
     CoefTimeRows (Icc tIn τ) (Metric.ball (0 : R2) (2 * p.gammaStar * p.ell))
         (fun t x ↦ Analysis.Poly.eval (Xt t) x) (j + 1)
         (fun a k _ ↦ rowG (c * ((M₀ : ℝ) + 1) ^ (2 * M₀ + 6)) a * (L + K.P ^ 2) ^
@@ -323,7 +325,8 @@ theorem timeRows_X_node_of_rows {M M₀ : ℕ} (hMM : M = M₀) {tIn τ : ℝ} (
     congr 1
     funext s'
     exact (hev (Xt s')).symm
-  have h00 : ∀ (a : ℕ), ∀ s ∈ Icc tIn τ, ∀ ij : Analysis.Idx M, (ij.1.1 : ℕ) + (ij.1.2 : ℕ) = 0 →
+  have h00 : ∀ (a : ℕ), ∀ s ∈ Icc tIn τ,
+      ∀ ij : Analysis.Idx M, (ij.val.1 : ℕ) + (ij.val.2 : ℕ) = 0 →
       iteratedDerivWithin a Xt (Icc tIn τ) s ij = 0 := by
     intro a s hs ij hij
     have h1 : iteratedDerivWithin a Xt (Icc tIn τ) s ij =
@@ -338,7 +341,7 @@ theorem timeRows_X_node_of_rows {M M₀ : ℕ} (hMM : M = M₀) {tIn τ : ℝ} (
   have hjets : ∀ a ≤ j + 1, ∀ s ∈ Icc tIn τ, ∀ ij : Analysis.Idx M,
       |iteratedDerivWithin a Xt (Icc tIn τ) s ij| ≤
         (rowG c a * (L + K.P ^ 2) ^ a * MX) * Real.sqrt K.P ^
-          (2 * ((ij.1.1 : ℕ) + (ij.1.2 : ℕ) - 1)) :=
+          (2 * ((ij.val.1 : ℕ) + (ij.val.2 : ℕ) - 1)) :=
     fun a ha s hs ij ↦ (hrows a ha s hs ij).trans (le_of_eq (by rw [hsP2]; ring))
   have hrowG : ∀ a, ((M : ℝ) + 1) ^ (2 * M + 6) * (rowG c a * (L + K.P ^ 2) ^ a * MX) ≤
       rowG (c * ((M₀ : ℝ) + 1) ^ (2 * M₀ + 6)) a * (L + K.P ^ 2) ^ a * MX := by
@@ -375,7 +378,7 @@ theorem timeRows_X_node_of_rows {M M₀ : ℕ} (hMM : M = M₀) {tIn τ : ℝ} (
       _ = rowG (c * ((M₀ : ℝ) + 1) ^ (2 * M₀ + 6)) a * (L + K.P ^ 2) ^ a * K.P ^
           (k - 1) * MX := by ring
   · rw [hid a 0 s hs]
-    obtain ⟨ij0, hij0⟩ : ∃ ij : Analysis.Idx M, (ij.1.1 : ℕ) + (ij.1.2 : ℕ) = 0 :=
+    obtain ⟨ij0, hij0⟩ : ∃ ij : Analysis.Idx M, (ij.val.1 : ℕ) + (ij.val.2 : ℕ) = 0 :=
       ⟨⟨((0 : Fin (M + 1)), (0 : Fin (M + 1))), by simp⟩, by rfl⟩
     rw [timeRows_X_node_aux_eval0 _ ij0 hij0]
     exact h00 a s hs ij0 hij0
@@ -441,7 +444,7 @@ private theorem timeRows_props_aux_adj :
     ∃ 𝓛 : (R2 →L[ℝ] R2) →L[ℝ] (R2 →L[ℝ] R2), ∀ D : R2 →L[ℝ] R2, 𝓛 D =
       ContinuousLinearMap.adjoint D := by
   let Li : Fin 2 → ((R2 →L[ℝ] R2) →L[ℝ] (R2 →L[ℝ] R2)) := fun i ↦
-    ((ContinuousLinearMap.smulRightL ℝ R2 R2).flip (e i)).comp
+    ((ContinuousLinearMap.smulRightL ℝ ℝ ℝ R2 R2).flip (e i)).comp
       ((innerSL ℝ (E := R2)).comp (ContinuousLinearMap.apply ℝ R2 (e i)))
   have hLi : ∀ i (D : R2 →L[ℝ] R2), Li i D = (innerSL ℝ (D (e i))).smulRight (e i) := fun i D ↦ rfl
   refine ⟨∑ i, Li i, fun D ↦ ?_⟩
@@ -704,7 +707,7 @@ theorem timeRows_xi_aux_adj :
     ∃ 𝓛 : (R2 →L[ℝ] R2) →L[ℝ] (R2 →L[ℝ] R2),
       (∀ D : R2 →L[ℝ] R2, 𝓛 D = ContinuousLinearMap.adjoint D) ∧ ‖𝓛‖ ≤ 2 := by
   let Li : Fin 2 → ((R2 →L[ℝ] R2) →L[ℝ] (R2 →L[ℝ] R2)) := fun i ↦
-    ((ContinuousLinearMap.smulRightL ℝ R2 R2).flip (e i)).comp
+    ((ContinuousLinearMap.smulRightL ℝ ℝ ℝ R2 R2).flip (e i)).comp
       ((innerSL ℝ (E := R2)).comp (ContinuousLinearMap.apply ℝ R2 (e i)))
   have hLi : ∀ i (D : R2 →L[ℝ] R2), Li i D = (innerSL ℝ (D (e i))).smulRight (e i) := fun i D ↦ rfl
   refine ⟨∑ i, Li i, fun D ↦ ?_, ?_⟩

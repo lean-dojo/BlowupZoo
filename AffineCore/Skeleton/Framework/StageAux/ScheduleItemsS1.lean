@@ -417,6 +417,28 @@ private theorem schedB1_logGain_double (P : DesignParams) (hP : P.Admissible) (l
     le_trans (mul_le_mul_of_nonneg_right hcoef hL') h
   nlinarith
 
+/-- If `Γ i ≤ ε Γ (i + 1)` for `1 ≤ i < j` and `0 ≤ ε ≤ 1`, then
+`(1 - ε) Σ_{1 ≤ i ≤ j} Γ i ≤ Γ j`. -/
+private theorem schedB1_weighted_sum_le {Γ : ℕ → ℝ} {ε : ℝ} (hε : 0 ≤ ε) (hε1 : ε ≤ 1) {j : ℕ}
+    (hstep : ∀ i : ℕ, 1 ≤ i → i + 1 ≤ j → Γ i ≤ ε * Γ (i + 1)) (hΓj : 0 ≤ Γ j) :
+    (1 - ε) * ∑ i ∈ Finset.Icc 1 j, Γ i ≤ Γ j := by
+  have hchain := schedB1_chain_le_pow (σ := fun i ↦ Γ (i + 1)) (n := j - 1) hε
+    (fun i hi ↦ hstep (i + 1) (by omega) (by omega))
+  have hterm : ∀ i ∈ Finset.Icc 1 j, Γ i ≤ ε ^ (j - i) * Γ j := by
+    intro i hi
+    obtain ⟨hi1, hij⟩ := Finset.mem_Icc.1 hi
+    have h' : Γ (i - 1 + 1) ≤ ε ^ (j - i) * Γ (i - 1 + (j - i) + 1) :=
+      hchain (j - i) (i - 1) (by omega)
+    rwa [show i - 1 + 1 = i by omega, show i - 1 + (j - i) + 1 = j by omega] at h'
+  have hle : ∑ i ∈ Finset.Icc 1 j, Γ i ≤ (∑ d ∈ Finset.range j, ε ^ d) * Γ j := by
+    rw [← schedB1_sum_Icc_pow_reflect, Finset.sum_mul]
+    exact Finset.sum_le_sum hterm
+  calc (1 - ε) * ∑ i ∈ Finset.Icc 1 j, Γ i ≤ (1 - ε) * ((∑ d ∈ Finset.range j, ε ^ d) * Γ j) :=
+        mul_le_mul_of_nonneg_left hle (by linarith)
+    _ = ((1 - ε) * ∑ d ∈ Finset.range j, ε ^ d) * Γ j := by ring
+    _ ≤ 1 * Γ j := mul_le_mul_of_nonneg_right (schedB1_geom_range_le ε hε j) hΓj
+    _ = Γ j := one_mul _
+
 /-- Beyond some `Nstar`, the clock law with the facts S3 and S5 implies the schedule fact S10. -/
 theorem sched_S10_of (W : StageWindows) (P : DesignParams) (hP : P.Admissible)
     (εs : ℝ) (hε : 0 < εs) (hε2 : εs ≤ 1 / 2) :
@@ -560,24 +582,8 @@ theorem sched_S10_of (W : StageWindows) (P : DesignParams) (hP : P.Admissible)
   intro j hj hjm
   refine ⟨hΓpos j hj hjm, ?_, ?_, ?_⟩
   · unfold rateX; exact mul_pos (hΛpos j hj hjm) (hΓpos j hj hjm)
-  · have hchain := schedB1_chain_le_pow (σ := fun i ↦ Γ (i + 1)) (n := j - 1) hε.le
-      (fun i hi ↦ (hI (i + 1) (by omega) (by omega)).1)
-    have hterm : ∀ i ∈ Finset.Icc 1 j, Γ i ≤ εs ^ (j - i) * Γ j := by
-      intro i hi
-      obtain ⟨hi1, hij⟩ := Finset.mem_Icc.1 hi
-      have h' : Γ (i - 1 + 1) ≤ εs ^ (j - i) * Γ (i - 1 + (j - i) + 1) :=
-        hchain (j - i) (i - 1) (by omega)
-      rwa [show i - 1 + 1 = i by omega, show i - 1 + (j - i) + 1 = j by omega] at h'
-    have hle : ∑ i ∈ Finset.Icc 1 j, Γ i ≤ (∑ d ∈ Finset.range j, εs ^ d) * Γ j := by
-      rw [← schedB1_sum_Icc_pow_reflect, Finset.sum_mul]
-      exact Finset.sum_le_sum hterm
-    have h1 : 0 ≤ 1 - εs := by linarith
-    calc (1 - εs) * ∑ i ∈ Finset.Icc 1 j, Γ i ≤ (1 - εs) * ((∑ d ∈ Finset.range j, εs ^ d) * Γ j) :=
-          mul_le_mul_of_nonneg_left hle h1
-      _ = ((1 - εs) * ∑ d ∈ Finset.range j, εs ^ d) * Γ j := by ring
-      _ ≤ 1 * Γ j :=
-          mul_le_mul_of_nonneg_right (schedB1_geom_range_le εs hε.le j) (hΓpos j hj hjm).le
-      _ = Γ j := one_mul _
+  · exact schedB1_weighted_sum_le hε.le hε1 (fun i hi hij ↦ (hI i hi (by omega)).1)
+      (hΓpos j hj hjm).le
   · have hterm : ∀ i ∈ Finset.Icc 2 j, s i * sig (i - 1) ≤ (1 + εs) * Γ i := by
       intro i hi
       obtain ⟨hi2, hij⟩ := Finset.mem_Icc.1 hi
@@ -598,24 +604,9 @@ theorem sched_S10_of (W : StageWindows) (P : DesignParams) (hP : P.Admissible)
               exact mul_nonneg (by linarith) (hΓpos i hi1 (by omega)).le)
         _ = (1 + εs) * ∑ i ∈ Finset.Icc 1 j, Γ i := (Finset.mul_sum _ _ _).symm
     have h1 : 0 ≤ 1 - εs := by linarith
-    have hprev : (1 - εs) * ∑ i ∈ Finset.Icc 1 j, Γ i ≤ Γ j := by
-      have hchain := schedB1_chain_le_pow (σ := fun i ↦ Γ (i + 1)) (n := j - 1) hε.le
-        (fun i hi ↦ (hI (i + 1) (by omega) (by omega)).1)
-      have hterm' : ∀ i ∈ Finset.Icc 1 j, Γ i ≤ εs ^ (j - i) * Γ j := by
-        intro i hi
-        obtain ⟨hi1, hij⟩ := Finset.mem_Icc.1 hi
-        have h' : Γ (i - 1 + 1) ≤ εs ^ (j - i) * Γ (i - 1 + (j - i) + 1) :=
-          hchain (j - i) (i - 1) (by omega)
-        rwa [show i - 1 + 1 = i by omega, show i - 1 + (j - i) + 1 = j by omega] at h'
-      have hle' : ∑ i ∈ Finset.Icc 1 j, Γ i ≤ (∑ d ∈ Finset.range j, εs ^ d) * Γ j := by
-        rw [← schedB1_sum_Icc_pow_reflect, Finset.sum_mul]
-        exact Finset.sum_le_sum hterm'
-      calc (1 - εs) * ∑ i ∈ Finset.Icc 1 j, Γ i
-          ≤ (1 - εs) * ((∑ d ∈ Finset.range j, εs ^ d) * Γ j) := mul_le_mul_of_nonneg_left hle' h1
-        _ = ((1 - εs) * ∑ d ∈ Finset.range j, εs ^ d) * Γ j := by ring
-        _ ≤ 1 * Γ j :=
-            mul_le_mul_of_nonneg_right (schedB1_geom_range_le εs hε.le j) (hΓpos j hj hjm).le
-        _ = Γ j := one_mul _
+    have hprev : (1 - εs) * ∑ i ∈ Finset.Icc 1 j, Γ i ≤ Γ j :=
+      schedB1_weighted_sum_le hε.le hε1 (fun i hi hij ↦ (hI i hi (by omega)).1)
+        (hΓpos j hj hjm).le
     calc (1 - εs) * ∑ i ∈ Finset.Icc 2 j, s i * sig (i - 1)
         ≤ (1 - εs) * ((1 + εs) * ∑ i ∈ Finset.Icc 1 j, Γ i) := mul_le_mul_of_nonneg_left hle h1
       _ = (1 + εs) * ((1 - εs) * ∑ i ∈ Finset.Icc 1 j, Γ i) := by ring

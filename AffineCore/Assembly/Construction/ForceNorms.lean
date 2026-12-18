@@ -389,11 +389,11 @@ private theorem integral_endpoint_eq_zero {T : ℝ} (hT : 0 < T) {g : ℝ × R2 
     (hsupp : ∀ t ∈ Icc 0 T, ∀ x : R2, R < ‖x‖ → g (t, x) = 0)
     (hzero : ∀ t ∈ Ico 0 T, ∫ x, g (t, x) = 0) :
     ∫ x, g (T, x) = 0 := by
-  have hcont : Continuous (Function.uncurry (fun (s : Icc (0 : ℝ) T) (y : R2) ↦ g (s.1, y))) := by
+  have hcont : Continuous (Function.uncurry (fun (s : Icc (0 : ℝ) T) (y : R2) ↦ g (s.val, y))) := by
     have h1 : Continuous (fun p : Icc (0 : ℝ) T × R2 ↦ ((p.1 : ℝ), p.2)) := by fun_prop
-    exact hg.comp_continuous h1 (fun p ↦ ⟨p.1.2, mem_univ _⟩)
+    exact hg.comp_continuous h1 (fun p ↦ ⟨p.1.property, mem_univ _⟩)
   have hpar : Continuous (fun s : Icc (0 : ℝ) T ↦
-      ∫ y in Metric.closedBall (0 : R2) R, g (s.1, y)) :=
+      ∫ y in Metric.closedBall (0 : R2) R, g (s.val, y)) :=
     continuous_parametric_integral_of_continuous hcont (isCompact_closedBall _ _)
   have hball : ∀ t ∈ Icc 0 T, ∫ y in Metric.closedBall (0 : R2) R, g (t, y) = ∫ y, g (t, y) := by
     intro t ht
@@ -402,7 +402,7 @@ private theorem integral_endpoint_eq_zero {T : ℝ} (hT : 0 < T) {g : ℝ × R2 
     rw [Metric.mem_closedBall, dist_zero_right, not_le] at hy
     exact hsupp t ht y hy
   have hclosed :
-      IsClosed {s : Icc (0 : ℝ) T | ∫ y in Metric.closedBall (0 : R2) R, g (s.1, y) = 0} :=
+      IsClosed {s : Icc (0 : ℝ) T | ∫ y in Metric.closedBall (0 : R2) R, g (s.val, y) = 0} :=
     isClosed_eq hpar continuous_const
   have hTmem : (⟨T, ⟨hT.le, le_rfl⟩⟩ : Icc (0 : ℝ) T) ∈
       closure {s : Icc (0 : ℝ) T | (s : ℝ) < T} := by
@@ -415,11 +415,11 @@ private theorem integral_endpoint_eq_zero {T : ℝ} (hT : 0 < T) {g : ℝ × R2 
     rw [Real.dist_eq, show T - (T - d) = d by ring, abs_of_pos hd0]
     exact hdε
   have hsub : {s : Icc (0 : ℝ) T | (s : ℝ) < T} ⊆
-      {s : Icc (0 : ℝ) T | ∫ y in Metric.closedBall (0 : R2) R, g (s.1, y) = 0} := by
+      {s : Icc (0 : ℝ) T | ∫ y in Metric.closedBall (0 : R2) R, g (s.val, y) = 0} := by
     intro s hs
-    change ∫ y in Metric.closedBall (0 : R2) R, g (s.1, y) = 0
-    rw [hball s.1 s.2]
-    exact hzero s.1 ⟨s.2.1, hs⟩
+    change ∫ y in Metric.closedBall (0 : R2) R, g (s.val, y) = 0
+    rw [hball s.val s.property]
+    exact hzero s.val ⟨s.property.1, hs⟩
   have hmem := (closure_minimal hsub hclosed) hTmem
   have hTmem' : (T : ℝ) ∈ Icc 0 T := ⟨hT.le, le_rfl⟩
   rw [← hball T hTmem']

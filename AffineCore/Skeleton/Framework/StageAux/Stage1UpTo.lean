@@ -454,27 +454,33 @@ private theorem dip_arith {a d b T Λ : ℝ} (ha : a < 0) (hd : d < 0) (hΛ : 0 
       mul_le_mul hlo hho_lo (by positivity) (by linarith)
     nlinarith
 
-/-- Along the first trajectory, `Theta < 0`, `|Theta|` is bounded, and after the hit
-`-Theta ≥ N1^{β - 1}`. -/
-private theorem Theta_one_facts (W : StageWindows) (P : DesignParams) (N1 : ℝ) (k : ℕ → ℕ)
-    (D : StageRunData 0) (hW : W.Valid) (hP : P.Admissible) (hPW : P.Compatible W) (hN1 : 1 ≤ N1)
+/-- On the pre-steering piece of the first trajectory, `Theta` is an explicit exponential, and
+after the hit `|Theta|` grows from `N1^{β - 1}`. -/
+private theorem Theta_one_pre (W : StageWindows) (P : DesignParams) (N1 : ℝ) (k : ℕ → ℕ)
+    (D : StageRunData 0) (hP : P.Admissible) (hN1 : 1 ≤ N1)
     (hC : StageConclusions (protocolData W.CS P N1 k).pr (protocolData W.CS P N1 k).th
-      (Readout.stageSetup (protocolData W.CS P N1 k) 0) D)
-    (hbox : Stage1Terminal.TrajPsiBox W P N1 k) :
-    ∀ t ∈ Icc (Readout.stageSetup
-      (protocolData W.CS P N1 k) 0).tin
-      ((Readout.stageSetup (protocolData W.CS P N1 k) 0).tb (protocolData W.CS P N1 k).pr
+      (Readout.stageSetup (protocolData W.CS P N1 k) 0) D) :
+    (∀ t ∈ Icc (Readout.stageSetup
+        (protocolData W.CS P N1 k) 0).tin
+      ((Readout.stageSetup (protocolData W.CS P N1 k) 0).t1 (protocolData W.CS P N1 k).pr
         (protocolData W.CS P N1 k).th),
       ((Readout.stageSetup (protocolData W.CS P N1 k) 0).traj (protocolData W.CS P N1 k).pr
-        (protocolData W.CS P N1 k).th t).Theta 0 < 0 ∧
+        (protocolData W.CS P N1 k).th t).Theta 0 =
+        -N1 ^ (-((k 1 : ℝ) + seedSlack)) * Real.exp (P.sigma0 * Real.sin P.sStar *
+          (t - (Readout.stageSetup (protocolData W.CS P N1 k) 0).tin))) ∧
+    (∀ t ∈ Icc ((Readout.stageSetup (protocolData W.CS P N1 k) 0).ta (protocolData W.CS P N1 k).pr
+        (protocolData W.CS P N1 k).th)
+      ((Readout.stageSetup (protocolData W.CS P N1 k) 0).t1 (protocolData W.CS P N1 k).pr
+        (protocolData W.CS P N1 k).th),
       |((Readout.stageSetup (protocolData W.CS P N1 k) 0).traj (protocolData W.CS P N1 k).pr
-          (protocolData W.CS P N1 k).th t).Theta 0| ≤
-          Real.exp (2 + 1 / P.Lambda1) * N1 ^ (beta - 1) ∧
-      ((Readout.stageSetup (protocolData W.CS P N1 k) 0).ta (protocolData W.CS P N1 k).pr
-          (protocolData W.CS P N1 k).th ≤ t →
-          N1 ^ (beta - 1) ≤
-          |((Readout.stageSetup (protocolData W.CS P N1 k) 0).traj (protocolData W.CS P N1 k).pr
-            (protocolData W.CS P N1 k).th t).Theta 0|) := by
+          (protocolData W.CS P N1 k).th t).Theta 0| =
+          N1 ^ (beta - 1) * Real.exp (P.sigma0 * Real.sin P.sStar *
+            (t - (Readout.stageSetup (protocolData W.CS P N1 k) 0).ta
+            (protocolData W.CS P N1 k).pr (protocolData W.CS P N1 k).th))) ∧
+    |((Readout.stageSetup (protocolData W.CS P N1 k) 0).traj (protocolData W.CS P N1 k).pr
+      (protocolData W.CS P N1 k).th
+      ((Readout.stageSetup (protocolData W.CS P N1 k) 0).t1 (protocolData W.CS P N1 k).pr
+        (protocolData W.CS P N1 k).th)).Theta 0| = N1 ^ (beta - 1) * Real.exp 1 := by
   obtain ⟨hΓ, htin, ht1, htb, hdip⟩ := times_one W P N1 k D hP hC
   set Γ := P.sigma0 * Real.sin P.sStar
   set q := N1 ^ (-((k 1 : ℝ) + seedSlack))
@@ -550,6 +556,38 @@ private theorem Theta_one_facts (W : StageWindows) (P : DesignParams) (N1 : ℝ)
       ((Readout.stageSetup (protocolData W.CS P N1 k) 0).t1 (protocolData W.CS P N1 k).pr
         (protocolData W.CS P N1 k).th)).Theta 0| = T * Real.exp 1 := by
     grind
+  exact ⟨hΘpre, hΘblend, hΘt1⟩
+
+/-- Along the first trajectory, `Theta < 0`, `|Theta|` is bounded, and after the hit
+`-Theta ≥ N1^{β - 1}`. -/
+private theorem Theta_one_facts (W : StageWindows) (P : DesignParams) (N1 : ℝ) (k : ℕ → ℕ)
+    (D : StageRunData 0) (hW : W.Valid) (hP : P.Admissible) (hPW : P.Compatible W) (hN1 : 1 ≤ N1)
+    (hC : StageConclusions (protocolData W.CS P N1 k).pr (protocolData W.CS P N1 k).th
+      (Readout.stageSetup (protocolData W.CS P N1 k) 0) D)
+    (hbox : Stage1Terminal.TrajPsiBox W P N1 k) :
+    ∀ t ∈ Icc (Readout.stageSetup
+      (protocolData W.CS P N1 k) 0).tin
+      ((Readout.stageSetup (protocolData W.CS P N1 k) 0).tb (protocolData W.CS P N1 k).pr
+        (protocolData W.CS P N1 k).th),
+      ((Readout.stageSetup (protocolData W.CS P N1 k) 0).traj (protocolData W.CS P N1 k).pr
+        (protocolData W.CS P N1 k).th t).Theta 0 < 0 ∧
+      |((Readout.stageSetup (protocolData W.CS P N1 k) 0).traj (protocolData W.CS P N1 k).pr
+          (protocolData W.CS P N1 k).th t).Theta 0| ≤
+          Real.exp (2 + 1 / P.Lambda1) * N1 ^ (beta - 1) ∧
+      ((Readout.stageSetup (protocolData W.CS P N1 k) 0).ta (protocolData W.CS P N1 k).pr
+          (protocolData W.CS P N1 k).th ≤ t →
+          N1 ^ (beta - 1) ≤
+          |((Readout.stageSetup (protocolData W.CS P N1 k) 0).traj (protocolData W.CS P N1 k).pr
+            (protocolData W.CS P N1 k).th t).Theta 0|) := by
+  obtain ⟨hΘpre, hΘblend, hΘt1⟩ := Theta_one_pre W P N1 k D hP hN1 hC
+  obtain ⟨hΓ, htin, ht1, htb, hdip⟩ := times_one W P N1 k D hP hC
+  set Γ := P.sigma0 * Real.sin P.sStar
+  set q := N1 ^ (-((k 1 : ℝ) + seedSlack))
+  set T := N1 ^ (beta - 1)
+  have hN1pos : 0 < N1 := zero_lt_one.trans_le hN1
+  have hqpos : 0 < q := Real.rpow_pos_of_pos hN1pos _
+  have hTpos : 0 < T := Real.rpow_pos_of_pos hN1pos _
+  have hΛ := hP.Lambda1_pos
   have R := Stage1Terminal.traj_steerRun W P hP hPW N1 hN1 k D hC hbox
   have hΛeq : (Readout.stageSetup (protocolData W.CS P N1 k) 0).clock.Lam = P.Lambda1 :=
     Stage1Run.inp0_Lam W P N1 k

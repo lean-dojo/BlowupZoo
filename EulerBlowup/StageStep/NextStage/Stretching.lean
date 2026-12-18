@@ -686,7 +686,7 @@ theorem mu_diff_along
       rw [Real.rpow_neg_one] at h1
       have hN : Real.exp L = N := by rw [hLdef]; exact Real.exp_log hNpos
       have h6 : (L / 6) ^ 6 ≤ N := by
-        rw [← hN, show Real.exp L = Real.exp (L / 6) ^ 6 by rw [← Real.exp_nat_mul]; congr 1; ring]
+        rw [← hN, show Real.exp L = Real.exp (L / 6) ^ 6 by rw [← exp_natCast_mul]; congr 1; ring]
         exact pow_le_pow_left₀ (by positivity) (by linarith [Real.add_one_le_exp (L / 6)]) 6
       have hL5 : (158 : ℝ) ^ 5 ≤ L ^ 5 := pow_le_pow_left₀ (by norm_num) hL158 5
       have hc : (2e5 : ℝ) ≤ 158 ^ 5 / 46656 := by norm_num

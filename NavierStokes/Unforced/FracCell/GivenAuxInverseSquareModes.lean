@@ -617,7 +617,7 @@ theorem fluxOf_locInt (P : ChartParams) (hP : IsChartParams P) (F : FluxData) (�
     LocallyIntegrable (fun y => fluxOf P F β y) volume := by
   obtain ⟨hm, C, hC⟩ := atomOf_meas_bdd P hP F β
   have hcont : Continuous (fun q : Space × Space => (innerSL ℝ q.1).smulRight q.2) :=
-    (ContinuousLinearMap.smulRightL ℝ Space Space).continuous₂.comp
+    (ContinuousLinearMap.smulRightL ℝ ℝ ℝ Space Space).continuous₂.comp
       (((innerSL ℝ : Space →L[ℝ] Space →L[ℝ] ℝ).continuous.comp continuous_fst).prodMk continuous_snd)
   have hfm : Measurable (fun y => fluxOf P F β y) := by
     have h2 := hcont.measurable.comp (radial_meas.prodMk hm)

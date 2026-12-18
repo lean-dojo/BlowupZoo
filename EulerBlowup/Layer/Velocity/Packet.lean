@@ -38,6 +38,83 @@ namespace Layer
 
 open PDE
 
+/-- Base case of `lemma42ring_size_ak_ind_aux`: the bound on the derivatives of the real and
+imaginary parts of `a_0`. -/
+private theorem lemma42ring_size_ak_ind_aux_zero (rg : RingGeom) (imax : ℕ) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∃ e : ℕ,
+    ∀ (xc : R2), rg.NodeOK xc →
+    ∀ (X : R2 → ℝ) (M : ℕ) (γ CX ℓ' : ℝ), PhaseRegimeRing rg X M γ CX ℓ' →
+    ∀ (N : ℝ), 1 ≤ N → ∀ (l : ℕ), 1 ≤ l → ∀ (g : R2 → ℝ) (G0 lam : ℝ),
+      ContDiff ℝ ∞ g → tsupport g ⊆ Metric.ball (0 : R2) ℓ' → 0 ≤ G0 → 1 ≤ lam → lam ≤ N * l →
+      (∀ i ≤ imax, Analysis.cnorm i g ≤ ENNReal.ofReal (G0 * lam ^ i)) →
+      ∀ w : List (Fin 2), w.length + 2 * 0 ≤ imax → ∀ y ∈ Metric.ball (0 : R2) (2 * ℓ'),
+        |iteratedPartialDeriv w (fun x ↦ (aRing rg xc N (Layer.phiL l X) g 0 x).re) y| ≤
+            C * (γ + CX) ^ e * (G0 / (N * l) ^ 2 * (lam / (N * l)) ^ 0) * lam ^ w.length ∧
+        |iteratedPartialDeriv w (fun x ↦ (aRing rg xc N (Layer.phiL l X) g 0 x).im) y| ≤
+            C * (γ + CX) ^ e * (G0 / (N * l) ^ 2 * (lam / (N * l)) ^ 0) * lam ^ w.length := by
+  obtain ⟨Qt, hQt0, et, hset⟩ := exists_smooth_inv_gradSq_ring rg imax
+  obtain ⟨R, hR1, hRw⟩ := exists_radN_inv_bounds rg imax
+  refine ⟨2 ^ imax * 2 ^ imax * R * Qt, by positivity, et,
+    fun xc hxc X M γ CX ℓ' h N hN l hl g G0 lam hgs hgsupp hG0 hlam1 _ hgbd w hw y _ ↦ ?_⟩
+  obtain ⟨qt, hqts, hqtV, hqtB⟩ := hset X M γ CX ℓ' h
+  have hℓ := h.ℓ'_pos
+  have hℓR : ℓ' ≤ rg.R₀ / 2 := h.ℓ'_le.trans ((min_le_right _ _).trans (min_le_left _ _))
+  obtain ⟨hrads, hradb, ri, _, _, _⟩ := hRw xc hxc ℓ' hℓ hℓR
+  have hγ := h.one_le_γ
+  have hCX := h.CX_pos
+  have hN0 : 0 < N := by linarith
+  have hNne : N ≠ 0 := hN0.ne'
+  have hl1 : (1 : ℝ) ≤ l := by exact_mod_cast hl
+  have hl0 : 0 < (l : ℝ) := by linarith
+  have hlne : (l : ℝ) ≠ 0 := hl0.ne'
+  have hR0 : 0 ≤ R := by linarith
+  obtain ⟨hXs, -⟩ := abs_iteratedPartialDeriv_phase_le_ring rg X M γ CX ℓ' h
+  have hXd : Differentiable ℝ X := hXs.differentiable (by simp)
+  set V : Set R2 := Metric.ball (0 : R2) (3 / 2 * ℓ')
+  have hTV : tsupport g ⊆ V := hgsupp.trans (Metric.ball_subset_ball (by linarith))
+  have hVS : V ⊆ Metric.ball (0 : R2) (2 * ℓ') := Metric.ball_subset_ball (by linarith)
+  have hpos := one_ninth_le_gradSq_ring rg X M γ CX ℓ' h
+  obtain ⟨-, -, hreT, -⟩ :=
+    contDiff_aRing_re_im rg xc hxc X M γ CX ℓ' h N hN l hl g hgs hgsupp 0
+  have hgsφ := Layer.gradSq_phiL hXd l
+  have hu0V : ∀ z ∈ V, (aRing rg xc N (Layer.phiL l X) g 0 z).re =
+      (1 / (N * l) ^ 2) * (qt z * (rg.radN xc z * g z)) := by
+    intro z hz
+    have hne : Layer.gradSq X z ≠ 0 := by have := hpos z (hVS hz); linarith
+    change (((rg.radN xc z * g z : ℝ) : ℂ) /
+        ((N ^ 2 * Layer.gradSq (Layer.phiL l X) z : ℝ) : ℂ)).re = _
+    rw [← Complex.ofReal_div, Complex.ofReal_re, hgsφ, hqtV z hz]
+    field_simp
+  have hv0 : (fun x ↦ (aRing rg xc N (Layer.phiL l X) g 0 x).im) = fun _ ↦ (0 : ℝ) := by
+    funext z
+    change (((rg.radN xc z * g z : ℝ) : ℂ) /
+        ((N ^ 2 * Layer.gradSq (Layer.phiL l X) z : ℝ) : ℂ)).im = 0
+    rw [← Complex.ofReal_div, Complex.ofReal_im]
+  have hgb : ∀ v : List (Fin 2), v.length ≤ imax → ∀ z ∈ V,
+      |iteratedPartialDeriv v g z| ≤ G0 * lam ^ v.length := by
+    intro v hv z _
+    have hr : 0 ≤ G0 * lam ^ v.length := by positivity
+    exact Analysis.abs_iterPartial_le_of_cnorm_le hr (hgbd v.length hv) v le_rfl z
+  have hrg := Layer.abs_iteratedPartialDeriv_mul_le_pow V imax (rg.radN xc) g R G0 lam hrads
+      hgs hR0 hG0 hlam1
+    (fun v hv z hz ↦ hradb v hv z (hVS hz)) hgb
+  have hprod := Layer.abs_iteratedPartialDeriv_mul_le_pow V imax qt (fun z ↦ rg.radN xc z * g z)
+    (Qt * (γ + CX) ^ et) (2 ^ imax * R * G0) lam hqts (hrads.mul hgs)
+    (by positivity) (by positivity) hlam1 hqtB hrg
+  have hRHS : 0 ≤ 2 ^ imax * 2 ^ imax * R * Qt * (γ + CX) ^ et *
+      (G0 / (N * l) ^ 2 * (lam / (N * l)) ^ 0) * lam ^ w.length := by positivity
+  refine ⟨Layer.abs_iterPartial_le_of_eqOn_mul Metric.isOpen_ball hu0V (hreT.trans hTV) w
+      (fun z hz ↦ ?_) hRHS y,
+    by rw [hv0, Analysis.iterPartial_zero, abs_zero]; exact hRHS⟩
+  rw [abs_of_nonneg (by positivity : (0 : ℝ) ≤ 1 / (N * l) ^ 2)]
+  calc 1 / (N * l) ^ 2 * |iteratedPartialDeriv w (fun z ↦ qt z * (rg.radN xc z * g z)) z|
+      ≤ 1 / (N * l) ^ 2 * (2 ^ imax * (Qt * (γ + CX) ^ et) *
+        (2 ^ imax * R * G0) * lam ^ w.length) :=
+        mul_le_mul_of_nonneg_left (hprod w (by omega) z hz) (by positivity)
+    _ = 2 ^ imax * 2 ^ imax * R * Qt * (γ + CX) ^ et *
+        (G0 / (N * l) ^ 2 * (lam / (N * l)) ^ 0) *
+          lam ^ w.length := by ring
+
 /-- Induction for `exists_cnormOnC_aRing_le`: the derivatives of order `|w|` of the real and
 imaginary parts of `a_k` are at most `C (γ + CX) ^ e G0 / (N l)² (λ / (N l)) ^ k λ ^ |w|`. -/
 private theorem lemma42ring_size_ak_ind_aux (rg : RingGeom) (imax : ℕ) :
@@ -52,69 +129,7 @@ private theorem lemma42ring_size_ak_ind_aux (rg : RingGeom) (imax : ℕ) :
             C * (γ + CX) ^ e * (G0 / (N * l) ^ 2 * (lam / (N * l)) ^ k) * lam ^ w.length ∧
         |iteratedPartialDeriv w (fun x ↦ (aRing rg xc N (Layer.phiL l X) g k x).im) y| ≤
             C * (γ + CX) ^ e * (G0 / (N * l) ^ 2 * (lam / (N * l)) ^ k) * lam ^ w.length
-  | 0 => by
-      obtain ⟨Qt, hQt0, et, hset⟩ := exists_smooth_inv_gradSq_ring rg imax
-      obtain ⟨R, hR1, hRw⟩ := exists_radN_inv_bounds rg imax
-      refine ⟨2 ^ imax * 2 ^ imax * R * Qt, by positivity, et,
-        fun xc hxc X M γ CX ℓ' h N hN l hl g G0 lam hgs hgsupp hG0 hlam1 _ hgbd w hw y _ ↦ ?_⟩
-      obtain ⟨qt, hqts, hqtV, hqtB⟩ := hset X M γ CX ℓ' h
-      have hℓ := h.ℓ'_pos
-      have hℓR : ℓ' ≤ rg.R₀ / 2 := h.ℓ'_le.trans ((min_le_right _ _).trans (min_le_left _ _))
-      obtain ⟨hrads, hradb, ri, _, _, _⟩ := hRw xc hxc ℓ' hℓ hℓR
-      have hγ := h.one_le_γ
-      have hCX := h.CX_pos
-      have hN0 : 0 < N := by linarith
-      have hNne : N ≠ 0 := hN0.ne'
-      have hl1 : (1 : ℝ) ≤ l := by exact_mod_cast hl
-      have hl0 : 0 < (l : ℝ) := by linarith
-      have hlne : (l : ℝ) ≠ 0 := hl0.ne'
-      have hR0 : 0 ≤ R := by linarith
-      obtain ⟨hXs, -⟩ := abs_iteratedPartialDeriv_phase_le_ring rg X M γ CX ℓ' h
-      have hXd : Differentiable ℝ X := hXs.differentiable (by simp)
-      set V : Set R2 := Metric.ball (0 : R2) (3 / 2 * ℓ')
-      have hTV : tsupport g ⊆ V := hgsupp.trans (Metric.ball_subset_ball (by linarith))
-      have hVS : V ⊆ Metric.ball (0 : R2) (2 * ℓ') := Metric.ball_subset_ball (by linarith)
-      have hpos := one_ninth_le_gradSq_ring rg X M γ CX ℓ' h
-      obtain ⟨-, -, hreT, -⟩ :=
-        contDiff_aRing_re_im rg xc hxc X M γ CX ℓ' h N hN l hl g hgs hgsupp 0
-      have hgsφ := Layer.gradSq_phiL hXd l
-      have hu0V : ∀ z ∈ V, (aRing rg xc N (Layer.phiL l X) g 0 z).re =
-          (1 / (N * l) ^ 2) * (qt z * (rg.radN xc z * g z)) := by
-        intro z hz
-        have hne : Layer.gradSq X z ≠ 0 := by have := hpos z (hVS hz); linarith
-        change (((rg.radN xc z * g z : ℝ) : ℂ) /
-            ((N ^ 2 * Layer.gradSq (Layer.phiL l X) z : ℝ) : ℂ)).re = _
-        rw [← Complex.ofReal_div, Complex.ofReal_re, hgsφ, hqtV z hz]
-        field_simp
-      have hv0 : (fun x ↦ (aRing rg xc N (Layer.phiL l X) g 0 x).im) = fun _ ↦ (0 : ℝ) := by
-        funext z
-        change (((rg.radN xc z * g z : ℝ) : ℂ) /
-            ((N ^ 2 * Layer.gradSq (Layer.phiL l X) z : ℝ) : ℂ)).im = 0
-        rw [← Complex.ofReal_div, Complex.ofReal_im]
-      have hgb : ∀ v : List (Fin 2), v.length ≤ imax → ∀ z ∈ V,
-          |iteratedPartialDeriv v g z| ≤ G0 * lam ^ v.length := by
-        intro v hv z _
-        have hr : 0 ≤ G0 * lam ^ v.length := by positivity
-        exact Analysis.abs_iterPartial_le_of_cnorm_le hr (hgbd v.length hv) v le_rfl z
-      have hrg := Layer.abs_iteratedPartialDeriv_mul_le_pow V imax (rg.radN xc) g R G0 lam hrads
-          hgs hR0 hG0 hlam1
-        (fun v hv z hz ↦ hradb v hv z (hVS hz)) hgb
-      have hprod := Layer.abs_iteratedPartialDeriv_mul_le_pow V imax qt (fun z ↦ rg.radN xc z * g z)
-        (Qt * (γ + CX) ^ et) (2 ^ imax * R * G0) lam hqts (hrads.mul hgs)
-        (by positivity) (by positivity) hlam1 hqtB hrg
-      have hRHS : 0 ≤ 2 ^ imax * 2 ^ imax * R * Qt * (γ + CX) ^ et *
-          (G0 / (N * l) ^ 2 * (lam / (N * l)) ^ 0) * lam ^ w.length := by positivity
-      refine ⟨Layer.abs_iterPartial_le_of_eqOn_mul Metric.isOpen_ball hu0V (hreT.trans hTV) w
-          (fun z hz ↦ ?_) hRHS y,
-        by rw [hv0, Analysis.iterPartial_zero, abs_zero]; exact hRHS⟩
-      rw [abs_of_nonneg (by positivity : (0 : ℝ) ≤ 1 / (N * l) ^ 2)]
-      calc 1 / (N * l) ^ 2 * |iteratedPartialDeriv w (fun z ↦ qt z * (rg.radN xc z * g z)) z|
-          ≤ 1 / (N * l) ^ 2 * (2 ^ imax * (Qt * (γ + CX) ^ et) *
-            (2 ^ imax * R * G0) * lam ^ w.length) :=
-            mul_le_mul_of_nonneg_left (hprod w (by omega) z hz) (by positivity)
-        _ = 2 ^ imax * 2 ^ imax * R * Qt * (γ + CX) ^ et *
-            (G0 / (N * l) ^ 2 * (lam / (N * l)) ^ 0) *
-              lam ^ w.length := by ring
+  | 0 => lemma42ring_size_ak_ind_aux_zero rg imax
   | k + 1 => by
       obtain ⟨Qt, hQt0, et, hset⟩ := exists_smooth_inv_gradSq_ring rg imax
       obtain ⟨R, hR1, hRw⟩ := exists_radN_inv_bounds rg imax
@@ -570,7 +585,7 @@ private theorem lemma42ring_size_conv (rg : RingGeom) (Kop : (R2 → ℝ) → R2
           ENNReal.ofReal C * Analysis.cnorm j (rKRing rg xc N (Layer.phiL l X) ϑ g K) := by
   have hR : rg.R₀ < rg.r₀ := by linarith [rg.R₀_le, rg.r₀_pos]
   obtain ⟨C, hC⟩ := hK.cbound_div rg.R₀ hR j
-  refine ⟨C, C.2, ?_⟩
+  refine ⟨C, C.val_nonneg, ?_⟩
   intro xc hxc X M γ CX ℓ' h N hN l hl g hg hsupp K ϑ
   set r := rKRing rg xc N (Layer.phiL l X) ϑ g K
   obtain ⟨hrs, hrT⟩ := contDiff_rK_ring_tsupport_subset rg xc hxc X M γ CX ℓ' h N hN l
@@ -677,8 +692,8 @@ theorem contDiff_of_phaseHypRing (X : R2 → ℝ) (M : ℕ) (γ CX ℓ' : ℝ)
   obtain ⟨G, hG⟩ := h.poly
   have hXG : X = Analysis.Poly.eval G := funext hG
   have hrepr : Analysis.Poly.eval G = fun x ↦ ∑ ij : Analysis.Idx M,
-      (G ij / ((Nat.factorial ij.1.1 : ℝ) * (Nat.factorial ij.1.2 : ℝ))) *
-        Analysis.monom ij.1.1 ij.1.2 x := by
+      (G ij / ((Nat.factorial ij.val.1 : ℝ) * (Nat.factorial ij.val.2 : ℝ))) *
+        Analysis.monom ij.val.1 ij.val.2 x := by
     funext x; unfold Analysis.Poly.eval Analysis.monom
     exact Finset.sum_congr rfl fun _ _ ↦ by ring
   rw [hXG, hrepr]; exact ContDiff.sum fun ij _ ↦ Analysis.const_mul_monom_contDiff _ _ _

@@ -247,6 +247,68 @@ private theorem rpow_neg_half_mul_rpow_half {u : ℝ} (hu : 0 < u) :
     u ^ (-(1 / 2) : ℝ) * u ^ (1 / 2 : ℝ) = 1 := by
   rw [← Real.rpow_add hu]; norm_num
 
+/-- A weighted bound at a point: `u^{-1/2} ψ v ≤ 2 K` when `ψ ≤ 2`, `0 ≤ v` and
+`v ≤ K u^{1/2}`, for `u > 0`. -/
+private theorem rpow_neg_half_mul_le {u ψ v K : ℝ} (hu : 0 < u) (hψ2 : ψ ≤ 2) (hv0 : 0 ≤ v)
+    (hv : v ≤ K * u ^ (1 / 2 : ℝ)) : u ^ (-(1 / 2) : ℝ) * ψ * v ≤ 2 * K := by
+  have hu0 : 0 ≤ u ^ (-(1 / 2) : ℝ) := Real.rpow_nonneg hu.le _
+  calc u ^ (-(1 / 2) : ℝ) * ψ * v ≤ u ^ (-(1 / 2) : ℝ) * 2 * (K * u ^ (1 / 2 : ℝ)) := by
+        gcongr
+    _ = 2 * K * (u ^ (-(1 / 2) : ℝ) * u ^ (1 / 2 : ℝ)) := by ring
+    _ = 2 * K := by rw [rpow_neg_half_mul_rpow_half hu, mul_one]
+
+/-- The weighted axis bound `|x₀|^{-1/2} ψ₁ |V(x)| ≤ (C_b + 2 C_X) M₀` at a point `x` of the
+quadrant with `|x| ≥ 2`, for a function `V` that vanishes at the foot `z = (0, x₁)`: near the
+axis (`x₀ < 1`, so `|z| ≥ 1`) from a weighted two-point bound between `x` and `z`, and away from
+the axis from a sup bound. -/
+private theorem remainder_axis_le {V : ℝ^2 → ℝ} {x : ℝ^2} {Cb CX M₀ : ℝ} (hx : x ∈ quadrant)
+    (hx2 : 2 ≤ ‖x‖) (hCb : 0 ≤ Cb) (hCX : 0 ≤ CX) (hM₀0 : 0 ≤ M₀)
+    (hVz : V (EuclideanSpace.single 1 (x 1) : ℝ^2) = 0)
+    (hhol : 1 ≤ ‖(EuclideanSpace.single 1 (x 1) : ℝ^2)‖ →
+      |holderWeight 0 x * V x - holderWeight 0 (EuclideanSpace.single 1 (x 1) : ℝ^2) *
+        V (EuclideanSpace.single 1 (x 1) : ℝ^2)| ≤
+        Cb * M₀ * ‖x - (EuclideanSpace.single 1 (x 1) : ℝ^2)‖ ^ (1 / 2 : ℝ))
+    (hsx : |V x| ≤ CX * M₀ * (1 + ‖x‖) ^ (-(1 / 32) : ℝ)) :
+    |x 0| ^ (-(1 / 2) : ℝ) * holderWeight 0 x * |V x| ≤ (Cb + 2 * CX) * M₀ := by
+  set z : ℝ^2 := EuclideanSpace.single 1 (x 1) with hzdef
+  have hx0 : 0 < x 0 := hx.1
+  have hx1 : 0 < x 1 := hx.2
+  have hxn1 : 1 ≤ ‖x‖ := by linarith
+  have hψ0 : 0 ≤ holderWeight 0 x := (holderWeight_pos 0 (ne_zero_of_mem_quadrant hx)).le
+  have hψ2 : holderWeight 0 x ≤ 2 := holderWeight_zero_le_two hxn1
+  have hax0 : 0 ≤ |x 0| ^ (-(1 / 2) : ℝ) := Real.rpow_nonneg (abs_nonneg _) _
+  have hρ1 : (1 + ‖x‖) ^ (-(1 / 32) : ℝ) ≤ 1 :=
+    Real.rpow_le_one_of_one_le_of_nonpos (by linarith [norm_nonneg x]) (by norm_num)
+  rcases lt_or_ge (x 0) 1 with hx01 | hx01
+  · -- the foot is at distance at least `1` from the origin
+    have hz1n : 1 ≤ ‖z‖ := by
+      rw [hzdef, PiLp.norm_single, Real.norm_eq_abs, abs_of_pos hx1]
+      exact one_le_apply_one hx hx2 hx01
+    have h := hhol hz1n
+    rw [hVz, mul_zero, sub_zero, norm_sub_single_one, abs_mul, abs_of_nonneg hψ0] at h
+    calc |x 0| ^ (-(1 / 2) : ℝ) * holderWeight 0 x * |V x|
+        = |x 0| ^ (-(1 / 2) : ℝ) * (holderWeight 0 x * |V x|) := by ring
+      _ ≤ |x 0| ^ (-(1 / 2) : ℝ) * (Cb * M₀ * |x 0| ^ (1 / 2 : ℝ)) :=
+          mul_le_mul_of_nonneg_left h hax0
+      _ = Cb * M₀ * (|x 0| ^ (-(1 / 2) : ℝ) * |x 0| ^ (1 / 2 : ℝ)) := by ring
+      _ = Cb * M₀ := by rw [rpow_neg_half_mul_rpow_half (abs_pos.2 hx0.ne'), mul_one]
+      _ ≤ (Cb + 2 * CX) * M₀ := by
+          have : 0 ≤ 2 * CX * M₀ := by positivity
+          linarith [show (Cb + 2 * CX) * M₀ = Cb * M₀ + 2 * CX * M₀ by ring]
+  · -- away from the axis
+    have ha1 : |x 0| ^ (-(1 / 2) : ℝ) ≤ 1 := by
+      rw [abs_of_pos hx0]
+      exact Real.rpow_le_one_of_one_le_of_nonpos hx01 (by norm_num)
+    have hv : |V x| ≤ CX * M₀ := hsx.trans (by
+      calc CX * M₀ * (1 + ‖x‖) ^ (-(1 / 32) : ℝ) ≤ CX * M₀ * 1 :=
+            mul_le_mul_of_nonneg_left hρ1 (by positivity)
+        _ = CX * M₀ := mul_one _)
+    calc |x 0| ^ (-(1 / 2) : ℝ) * holderWeight 0 x * |V x| ≤ 1 * 2 * (CX * M₀) := by
+          gcongr
+      _ ≤ (Cb + 2 * CX) * M₀ := by
+          have : 0 ≤ Cb * M₀ := by positivity
+          linarith [show (Cb + 2 * CX) * M₀ = Cb * M₀ + 2 * CX * M₀ by ring]
+
 /-- **The velocity gradients `v_x`, `v̄_x` beyond `|x| = ν/2`**, Part I, Section 6.4.8: from
 `P.Spec`, the certificate bundle and the vorticity budgets of the modes there are `A`, `H` and
 `ν₁ ≥ 4` such that under the bootstrap premise, at the points of the quadrant with `|x| ≥ ν/2`
@@ -424,47 +486,11 @@ theorem exists_velocity_far_le (hP : P.Spec) (C : Certificates P D B) {b : D.Mod
     exact ((hholW hIS₂ (hcS'm.trans_le hνmr) hfX hfL hfH 0 1).2 x z hx1 hxR4
       (by rw [hz1]; exact hx1) hzR)
   -- the remainder part
-  have hR2 : |x 0| ^ (-(1 / 2) : ℝ) * holderWeight 0 x *
-      |(∂[(0 : Fin 2)] fun y ↦ rescaledVelocity c (S.remainderStream t) y 1) x| ≤
-      (Cb + 2 * CX) * M₀ := by
-    rcases lt_or_ge (x 0) 1 with hx01 | hx01
-    · -- the foot is at distance at least `1` from the origin
-      have hz1n : 1 ≤ ‖z‖ := by
-        rw [hzdef, PiLp.norm_single, Real.norm_eq_abs, abs_of_pos hx1]
-        exact one_le_apply_one hx (by linarith) hx01
-      have h := (hholX hIS₁ (hcS'm.trans_le hνmb) hM₀0 hsn x z hx1 hxn1 hxR4
-        (by rw [hz1]; exact hx1) hz1n hzR 0 1).1
-      rw [haxis hIS₁, mul_zero, sub_zero, norm_sub_single_one, abs_mul,
-        abs_of_nonneg hψ0] at h
-      calc |x 0| ^ (-(1 / 2) : ℝ) * holderWeight 0 x *
-            |(∂[(0 : Fin 2)] fun y ↦ rescaledVelocity c (S.remainderStream t) y 1) x|
-          = |x 0| ^ (-(1 / 2) : ℝ) * (holderWeight 0 x *
-            |(∂[(0 : Fin 2)] fun y ↦ rescaledVelocity c (S.remainderStream t) y 1) x|) := by
-            ring
-        _ ≤ |x 0| ^ (-(1 / 2) : ℝ) * (Cb * M₀ * |x 0| ^ (1 / 2 : ℝ)) :=
-            mul_le_mul_of_nonneg_left h hax0
-        _ = Cb * M₀ * (|x 0| ^ (-(1 / 2) : ℝ) * |x 0| ^ (1 / 2 : ℝ)) := by ring
-        _ = Cb * M₀ := by rw [rpow_neg_half_mul_rpow_half (abs_pos.2 hx0.ne'), mul_one]
-        _ ≤ (Cb + 2 * CX) * M₀ := by
-            have : 0 ≤ 2 * CX * M₀ := by positivity
-            linarith [show (Cb + 2 * CX) * M₀ = Cb * M₀ + 2 * CX * M₀ by ring]
-    · -- away from the axis
-      have hsx := (hsupX hIS₁ (hcS'm.trans_le hνmX) hM₀0 hsn x hx1 hxR4).1 0 1
-      have ha1 : |x 0| ^ (-(1 / 2) : ℝ) ≤ 1 := by
-        rw [abs_of_pos hx0]
-        exact Real.rpow_le_one_of_one_le_of_nonpos hx01 (by norm_num)
-      have hv : |(∂[(0 : Fin 2)] fun y ↦ rescaledVelocity c (S.remainderStream t) y 1) x| ≤
-          CX * M₀ := hsx.trans (by
-            calc CX * M₀ * (1 + ‖x‖) ^ (-(1 / 32) : ℝ) ≤ CX * M₀ * 1 :=
-                  mul_le_mul_of_nonneg_left hρ1 (by positivity)
-              _ = CX * M₀ := mul_one _)
-      calc |x 0| ^ (-(1 / 2) : ℝ) * holderWeight 0 x *
-            |(∂[(0 : Fin 2)] fun y ↦ rescaledVelocity c (S.remainderStream t) y 1) x|
-          ≤ 1 * 2 * (CX * M₀) := by
-            gcongr
-        _ ≤ (Cb + 2 * CX) * M₀ := by
-            have : 0 ≤ Cb * M₀ := by positivity
-            linarith [show (Cb + 2 * CX) * M₀ = Cb * M₀ + 2 * CX * M₀ by ring]
+  have hR2 := remainder_axis_le (V := ∂[(0 : Fin 2)] fun y ↦
+      rescaledVelocity c (S.remainderStream t) y 1) hx (by linarith) hCb hCX hM₀0 (haxis hIS₁)
+    (fun hz1n ↦ (hholX hIS₁ (hcS'm.trans_le hνmb) hM₀0 hsn x z hx1 hxn1 hxR4
+      (by rw [hz1]; exact hx1) hz1n hzR 0 1).1)
+    ((hsupX hIS₁ (hcS'm.trans_le hνmX) hM₀0 hsn x hx1 hxR4).1 0 1)
   -- the split of the perturbation stream
   have hsplit : (∂[(0 : Fin 2)] fun y ↦ rescaledVelocity c (S.stream t) y 1) x =
       (∂[(0 : Fin 2)] fun y ↦ rescaledVelocity c (S.remainderStream t) y 1) x +
@@ -483,20 +509,10 @@ theorem exists_velocity_far_le (hP : P.Spec) (C : Certificates P D B) {b : D.Mod
   set vP := |(∂[(0 : Fin 2)] fun y ↦ rescaledVelocity c (S.profileStream t) y 1) x|
   have htri : |(∂[(0 : Fin 2)] fun y ↦ rescaledVelocity c (S.stream t) y 1) x| ≤ vR + vF := by
     rw [hsplit]; exact abs_add_le _ _
-  have haF : |x 0| ^ (-(1 / 2) : ℝ) * holderWeight 0 x * vF ≤ 2 * (Cr * (L₂ * MV + MV)) := by
-    calc |x 0| ^ (-(1 / 2) : ℝ) * holderWeight 0 x * vF
-        ≤ |x 0| ^ (-(1 / 2) : ℝ) * 2 * (Cr * (L₂ * MV + MV) * |x 0| ^ (1 / 2 : ℝ)) := by
-          gcongr
-      _ = 2 * (Cr * (L₂ * MV + MV)) * (|x 0| ^ (-(1 / 2) : ℝ) * |x 0| ^ (1 / 2 : ℝ)) := by ring
-      _ = 2 * (Cr * (L₂ * MV + MV)) := by
-          rw [rpow_neg_half_mul_rpow_half (abs_pos.2 hx0.ne'), mul_one]
-  have haP : |x 0| ^ (-(1 / 2) : ℝ) * holderWeight 0 x * vP ≤ 2 * (Cr * (LP + MP)) := by
-    calc |x 0| ^ (-(1 / 2) : ℝ) * holderWeight 0 x * vP
-        ≤ |x 0| ^ (-(1 / 2) : ℝ) * 2 * (Cr * (LP + MP) * |x 0| ^ (1 / 2 : ℝ)) := by
-          gcongr
-      _ = 2 * (Cr * (LP + MP)) * (|x 0| ^ (-(1 / 2) : ℝ) * |x 0| ^ (1 / 2 : ℝ)) := by ring
-      _ = 2 * (Cr * (LP + MP)) := by
-          rw [rpow_neg_half_mul_rpow_half (abs_pos.2 hx0.ne'), mul_one]
+  have haF : |x 0| ^ (-(1 / 2) : ℝ) * holderWeight 0 x * vF ≤ 2 * (Cr * (L₂ * MV + MV)) :=
+    rpow_neg_half_mul_le (abs_pos.2 hx0.ne') hψ2 (abs_nonneg _) hF2
+  have haP : |x 0| ^ (-(1 / 2) : ℝ) * holderWeight 0 x * vP ≤ 2 * (Cr * (LP + MP)) :=
+    rpow_neg_half_mul_le (abs_pos.2 hx0.ne') hψ2 (abs_nonneg _) hP2
   have hw0 : 0 ≤ |x 0| ^ (-(1 / 2) : ℝ) * holderWeight 0 x := mul_nonneg hax0 hψ0
   calc |x 0| ^ (-(1 / 2) : ℝ) * holderWeight 0 x *
         (|(∂[(0 : Fin 2)] fun y ↦ rescaledVelocity c (S.stream t) y 1) x| + vP)

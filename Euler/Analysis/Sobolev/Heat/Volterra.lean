@@ -47,8 +47,8 @@ def positiveVariance (ν : ℝ) (hν : 0 < ν) (t : {t : ℝ // 0 < t}) : {v : �
 private theorem positiveVariance_continuous (ν : ℝ) (hν : 0 < ν) :
     Continuous (positiveVariance ν hν) := by
   apply Continuous.subtype_mk
-  apply Continuous.subtype_mk
-  exact continuous_const.mul continuous_subtype_val
+  apply Continuous.nonnegMk
+  exact continuous_const.mul continuous_subtypeVal
 
 variable (period : ℝ) [Fact (0 < period)]
 
@@ -59,11 +59,11 @@ theorem heatKernel_joint_continuous (q : ℕ) (ν : ℝ) (hν : 0 < ν) :
   rw [continuousOn_iff_continuous_domRestrict]
   let P := {p : ℝ × SobolevSpace period q // p ∈ Ioi 0 ×ˢ (univ : Set (SobolevSpace period q))}
   let τ : P → {t : ℝ // 0 < t} := fun p ↦ ⟨p.val.1, p.property.1⟩
-  have hτ : Continuous τ := Continuous.subtype_mk (continuous_fst.comp continuous_subtype_val) _
+  have hτ : Continuous τ := Continuous.subtype_mk (continuous_fst.comp continuous_subtypeVal) _
   let Φ : P → {v : ℝ≥0 // 0 < v} × SobolevSpace period q :=
     fun p ↦ (positiveVariance ν hν (τ p), p.val.2)
   have hΦ : Continuous Φ := ((positiveVariance_continuous ν hν).comp hτ).prodMk
-    (continuous_snd.comp continuous_subtype_val)
+    (continuous_snd.comp continuous_subtypeVal)
   have hh := Continuous.comp
     (g := fun p : {v : ℝ≥0 // 0 < v} × SobolevSpace period q ↦
       heatGain period q p.1.val p.1.property p.2)
@@ -80,7 +80,7 @@ theorem heatKernel_joint_continuous (q : ℕ) (ν : ℝ) (hν : 0 < ν) :
     C(Icc (0 : ℝ) T, SobolevSpace period q) where
   toFun t := heatOperator period q (2 * ν * t.val).toNNReal u₀
   continuous_toFun := (heatOperator_continuous period u₀).comp
-    (continuous_real_toNNReal.comp (continuous_const.mul continuous_subtype_val))
+    (continuous_real_toNNReal.comp (continuous_const.mul continuous_subtypeVal))
 
 /-- The free heat path obeys the initial-data bound in the uniform Sobolev norm. -/
 private theorem freeHeatPath_bound (q : ℕ) (ν T : ℝ) (u₀ : SobolevSpace period q) :

@@ -645,8 +645,7 @@ theorem secondStageGrowth_of_conclusions (W : StageWindows) (P : DesignParams) (
     ReadoutDict.readout_sTilt_succ W P N1 k 1
   have hN2 : N P N1 2 = (Readout.stageSetup (protocolData W.CS P N1 k) 1).inp.Nlay := by rfl
   have hp2 : (readout W P N1 k).p 2 =
-      Mat2.unitAt (Readout.stageSetup (protocolData W.CS P N1 k) 1).inp.sAngle := by
-    rfl
+      Mat2.unitAt (Readout.stageSetup (protocolData W.CS P N1 k) 1).inp.sAngle := by rfl
   have hψ0 := x0_two_psi W P hP hPW N1 hN1 k D hC hbox
   have hζ0 := zeta_two_zero W P hP hPW N1 hN1 k D hC hbox
   have hΩ0 : (Readout.stageSetup (protocolData W.CS P N1 k) 1).x0.Omega 0 = 0 :=
@@ -722,20 +721,10 @@ theorem secondStageGrowth_of_conclusions (W : StageWindows) (P : DesignParams) (
         Readings.bcoef (Readout.stageSetup (protocolData W.CS P N1 k) 1).P
           (Readout.stageSetup (protocolData W.CS P N1 k) 1).x0 1) :=
     (Stage2GrowthExists.slope_rate_of_sqrt I.acoef_pos I.bcoef_pos.le).1
-  have hexp0 : Real.exp ((Readings.acoef (protocolData W.CS P N1 k).pr.eta
-          (Readout.stageSetup (protocolData W.CS P N1 k) 1).P
-            (Readout.tIn (protocolData W.CS P N1 k) 1)
-          (Readout.stageSetup (protocolData W.CS P N1 k) 1).x0 1 *
-        Readings.ustar (protocolData W.CS P N1 k).pr.eta
-          (Readout.stageSetup (protocolData W.CS P N1 k) 1).P
-            (Readout.tIn (protocolData W.CS P N1 k) 1)
-          (Readout.stageSetup (protocolData W.CS P N1 k) 1).x0 1) *
-        (Readout.tIn (protocolData W.CS P N1 k) 1 -
-          Readout.tIn (protocolData W.CS P N1 k) 1)) = 1 := by
-    norm_num
+  have hexp0 : ∀ r : ℝ, Real.exp (r * (Readout.tIn (protocolData W.CS P N1 k) 1 -
+      Readout.tIn (protocolData W.CS P N1 k) 1)) = 1 := fun r ↦ by simp
   obtain ⟨-, -, -, -, -, -, -, -, hT20, hO20⟩ := hF _ hmem0
-  rw [hexp0, mul_one] at hT20
-  rw [hexp0, mul_one] at hO20
+  rw [hexp0, mul_one] at hT20 hO20
   refine ⟨?_, ?_, ?_, ?_, ?_⟩
   · intro t ht
     rw [htIn2, htOne2] at ht

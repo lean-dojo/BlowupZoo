@@ -130,7 +130,7 @@ theorem spatial_derivative (ε : ℝ) (u : ℝ × E → E) (t : ℝ) (x : E)
 /-- The affine reparametrization `t ↦ t/ε` of `[0, ε]` onto `[0, 1]`, as a continuous map. -/
 @[expose] def timeMap (ε : ℝ) (hε : 0 < ε) : C(Icc (0 : ℝ) ε,Icc (0 : ℝ) 1) where
   toFun t := ⟨t/ε,div_nonneg t.property.1 hε.le,(div_le_one hε).mpr t.property.2⟩
-  continuous_toFun := (continuous_subtype_val.div_const ε).subtype_mk _
+  continuous_toFun := (continuous_subtypeVal.div_const ε).subtype_mk _
 
 /-- The reparametrization sends the open interval `(0, ε)` into `(0, 1)`. -/
 theorem scaled_time_interior (ε : ℝ) (hε : 0 < ε) (t : ℝ) (ht : t ∈ Ioo 0 ε) :

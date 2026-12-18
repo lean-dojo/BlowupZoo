@@ -79,8 +79,41 @@ private theorem sinH_lower {ψ₀ : ℝ} (hψ : 0 < ψ₀) (t : ℝ) : (1 - ψ�
   have hH3 : flatStep t ^ 3 ≤ flatStep t := by nlinarith [mul_nonneg h0 h0]
   nlinarith [mul_nonneg (sq_nonneg ψ₀) (sub_nonneg.2 hH3), hψ]
 
-set_option maxHeartbeats 800000 in
--- 249154 heartbeats: 13 `nlinarith`, 17 `linarith`; 189-line proof, 14-line statement
+/-- Lower bound of the phase: `Φ(s) ≥ 0.998 ∫₀ˢ H` on `[0, T]`, `H = flatStep`, from `Φ(0) = 0`
+and `Φ' = (1 + ε₁) sin(ψ₀ H)/ψ₀` with `|ε₁| ≤ 0.0015` and `0 < ψ₀ ≤ 1/100`. -/
+private theorem phase_lower {ψ₀ T : ℝ} (hψ : 0 < ψ₀) (hψ' : ψ₀ ≤ 1 / 100) (hT0 : 0 < T)
+    {Φ ε₁ : ℝ → ℝ} (hε : ∀ s, |ε₁ s| ≤ 0.0015) (hΦc : ContinuousOn Φ (Icc 0 T))
+    (hΦd : ∀ t ∈ Ioo (0 : ℝ) T,
+      HasDerivAt Φ ((1 + ε₁ t) * (Real.sin (ψ₀ * flatStep t) / ψ₀)) t)
+    (hΦ0 : Φ 0 = 0) : ∀ s ∈ Icc (0 : ℝ) T, 0.998 * (∫ x in (0 : ℝ)..s, flatStep x) ≤ Φ s := by
+  set F : ℝ → ℝ := fun s ↦ ∫ x in (0 : ℝ)..s, flatStep x with hF
+  have hHc : Continuous flatStep := ReducedSystem.flatStep_contDiff.continuous
+  have hFd : ∀ s, HasDerivAt F (flatStep s) s := fun s ↦
+    intervalIntegral.integral_hasDerivAt_right (hHc.intervalIntegrable _ _)
+      (hHc.stronglyMeasurableAtFilter _ _) hHc.continuousAt
+  have hF0 : F 0 = 0 := by simp [hF]
+  have hKc : ContinuousOn (fun s ↦ Φ s - 0.998 * F s) (Icc 0 T) :=
+    hΦc.sub (continuousOn_const.mul fun s _ ↦ (hFd s).continuousAt.continuousWithinAt)
+  have hKmono : MonotoneOn (fun s ↦ Φ s - 0.998 * F s) (Icc 0 T) := by
+    refine monotoneOn_of_deriv_nonneg (convex_Icc 0 T) hKc ?_ ?_
+    · rw [interior_Icc]; intro t ht
+      exact ((hΦd t ht).sub ((hFd t).const_mul _)).differentiableAt.differentiableWithinAt
+    · rw [interior_Icc]; intro t ht
+      have hd : HasDerivAt (fun s ↦ Φ s - 0.998 * F s)
+          ((1 + ε₁ t) * (Real.sin (ψ₀ * flatStep t) / ψ₀) - 0.998 * flatStep t) t :=
+        (hΦd t ht).sub ((hFd t).const_mul _)
+      rw [hd.deriv]
+      have hs := sinH_lower hψ t
+      obtain ⟨h0, -⟩ := ReducedSystem.flatRealizedControl_smooth_step_aux t
+      have h1 : 0.9985 ≤ 1 + ε₁ t := by linarith [neg_abs_le (ε₁ t), hε t]
+      have h2 : 0.9996 ≤ 1 - ψ₀ ^ 2 / 6 := by nlinarith
+      have h3 : 0 ≤ Real.sin (ψ₀ * flatStep t) / ψ₀ := le_trans (mul_nonneg (by linarith) h0) hs
+      nlinarith [mul_le_mul h1 (le_trans (mul_le_mul_of_nonneg_right h2 h0) hs)
+          (by positivity) (by linarith)]
+  intro s hs
+  have := hKmono (left_mem_Icc.2 hT0.le) hs hs.1
+  simp only [hΦ0, hF0, mul_zero, sub_zero] at this; linarith
+
 /-- Growth tail before the crossing: a dressed reduced run under the flat control, started at
 `rsInit ψ₀ c₀ Θ₀ (w Θ₀)` with dressing in the realized box, staying under tilt, with `Θ > 0` and
 `V/Θ ≤ 0.32` on `[0, T]` where `8/5 ≤ T ≤ 1.91`, satisfies `log Θ(s) ≤ log Θ(8/5) + 27/100` and
@@ -147,37 +180,10 @@ theorem preCross_tail (ψ₀ c₀ Θ₀ w T : ℝ) (hψ : 0 < ψ₀) (hψ' : ψ�
       refine mul_nonneg (by linarith [neg_abs_le (d.ε₂ t), (heps t).2.1])
           (div_nonneg (hVnn t (Ioo_subset_Icc_self ht)) ?_)
       simp only [feedDen]; positivity
-  set F : ℝ → ℝ := fun s ↦ ∫ x in (0 : ℝ)..s, flatStep x with hF
-  have hHc : Continuous flatStep := ReducedSystem.flatStep_contDiff.continuous
-  have hFd : ∀ s, HasDerivAt F (flatStep s) s := fun s ↦
-    intervalIntegral.integral_hasDerivAt_right (hHc.intervalIntegrable _ _)
-      (hHc.stronglyMeasurableAtFilter _ _) hHc.continuousAt
-  have hF0 : F 0 = 0 := by simp [hF]
-  have hF1 : F 1 = 1 / 2 := by simp only [hF]; exact ReducedSystem.flatStep_integral
-  have hΦF : ∀ s ∈ Icc (0 : ℝ) T, 0.998 * F s ≤ (g s).Φ := by
-    have hKc : ContinuousOn (fun s ↦ (g s).Φ - 0.998 * F s) (Icc 0 T) :=
-      hΦc.sub (continuousOn_const.mul fun s _ ↦ (hFd s).continuousAt.continuousWithinAt)
-    have hKmono : MonotoneOn (fun s ↦ (g s).Φ - 0.998 * F s) (Icc 0 T) := by
-      refine monotoneOn_of_deriv_nonneg (convex_Icc 0 T) hKc ?_ ?_
-      · rw [interior_Icc]; intro t ht;
-            exact ((hΦd t ht).sub ((hFd t).const_mul _)).differentiableAt.differentiableWithinAt
-      · rw [interior_Icc]; intro t ht
-        have hd : HasDerivAt (fun s ↦ (g s).Φ - 0.998 * F s)
-            ((1 + d.ε₁ t) * (Real.sin (ψ₀ * flatStep t) / ψ₀) - 0.998 * flatStep t) t :=
-          (hΦd t ht).sub ((hFd t).const_mul _)
-        rw [hd.deriv]
-        have hs := sinH_lower hψ t
-        obtain ⟨h0, -⟩ := ReducedSystem.flatRealizedControl_smooth_step_aux t
-        have h1 : 0.9985 ≤ 1 + d.ε₁ t := by linarith [neg_abs_le (d.ε₁ t), (heps t).1]
-        have h2 : 0.9996 ≤ 1 - ψ₀ ^ 2 / 6 := by nlinarith
-        have h3 : 0 ≤ Real.sin (ψ₀ * flatStep t) / ψ₀ := le_trans (mul_nonneg (by linarith) h0) hs
-        nlinarith [mul_le_mul h1 (le_trans (mul_le_mul_of_nonneg_right h2 h0) hs)
-            (by positivity) (by linarith)]
-    intro s hs
-    have := hKmono (left_mem_Icc.2 hT0.le) hs hs.1
-    simp only [hΦ0, hF0, mul_zero, sub_zero] at this; linarith
+  have hΦF := phase_lower hψ hψ' hT0 (fun s ↦ (heps s).1) hΦc hΦd hΦ0
   have h1I : (1 : ℝ) ∈ Icc (0 : ℝ) T := ⟨zero_le_one, by linarith⟩
-  have hΦ1 : 0.499 ≤ (g 1).Φ := by have := hΦF 1 h1I; rw [hF1] at this; linarith
+  have hΦ1 : 0.499 ≤ (g 1).Φ := by
+    have := hΦF 1 h1I; rw [ReducedSystem.flatStep_integral] at this; linarith
   have hC1 : -0.005 ≤ (g 1).C := by
     have hKc : ContinuousOn (fun s ↦ (g s).C + 0.005 * s) (Icc 0 1) :=
       (hCc.mono (Icc_subset_Icc_right h1I.2)).add (continuousOn_const.mul continuousOn_id)

@@ -1136,7 +1136,7 @@ theorem theoremHR_state_next (K : KOp) (hK : Ring3D.KaxiFacts g.r₀ K) (χ₀ :
             ((((T'.pl.xiN (m + 1) (T'.pl.t (m + 1)) 1 : ℝ) : ℂ)) * (starRingEnd ℂ) Complex.I) =
             (((T'.pl.xiN (m + 1) (T'.pl.t (m + 1)) 1 : ℝ) : ℂ)) *
               (T'.pl.zc m (T'.pl.t (m + 1)) * (starRingEnd ℂ) Complex.I) by ring,
-          Complex.arg_real_mul _ hW6']
+          Complex.arg_ofReal_mul hW6' _]
       rw [hτδ]
       exact ⟨by nlinarith [hW2.1], by nlinarith [hW2.2]⟩
   have f_H1own : ∀ m, 1 ≤ m → m ≤ k + 1 → ∃ C : ℝ, 0 < C ∧

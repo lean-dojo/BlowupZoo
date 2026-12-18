@@ -112,7 +112,7 @@ theorem realPrimitive_hasDerivAt_ae [CompleteSpace E] (T : ℝ) (u : TimeLp T E)
 
 /-- The continuous path on the prescribed time interval. -/
 @[expose] def primitivePath (T : ℝ) (u : TimeLp T E) : C(Icc (0 : ℝ) T, E) :=
-  ⟨fun t ↦ realPrimitive T u t, (realPrimitive_continuous T u).comp continuous_subtype_val⟩
+  ⟨fun t ↦ realPrimitive T u t, (realPrimitive_continuous T u).comp continuous_subtypeVal⟩
 
 omit [NormedSpace ℝ E] in
 /-- The squared norm of the zero extension is integrable on all of real time. -/

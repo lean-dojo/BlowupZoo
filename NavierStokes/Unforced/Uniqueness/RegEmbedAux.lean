@@ -233,7 +233,7 @@ theorem sum_freqTrInv_dmul {f : Space → Coef} (h : HasMoments f) (hs : IsSolen
 theorem memLp_two_of_le {g f : Space → Coef} (hg : AEStronglyMeasurable g volume) (m : ℕ) (c : ℝ)
     (hb : ∀ ξ, ‖g ξ‖ₑ ^ 2 ≤ ENNReal.ofReal c * (ENNReal.ofReal (hsWeight m ξ) * ‖f ξ‖ₑ ^ 2))
     (hf : hsNormSq m f < ⊤) : MemLp g 2 volume := by
-  refine memLp_iff.2 ?_
+  refine (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).2 ?_
   rw [eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top two_ne_zero ENNReal.ofNat_ne_top hg]
   simp only [ENNReal.toReal_ofNat, ENNReal.rpow_two]
   refine lt_of_le_of_lt (lintegral_mono hb) ?_

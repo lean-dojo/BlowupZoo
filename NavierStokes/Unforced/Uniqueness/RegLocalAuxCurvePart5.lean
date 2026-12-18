@@ -56,7 +56,7 @@ open Breakdown.Freq
 
 private theorem memLp_two_of {q : Space → ℂ} (hq : AEStronglyMeasurable q volume)
     (hq2 : ∫⁻ η, ‖q η‖ₑ ^ 2 ≠ ⊤) : MemLp q 2 volume := by
-  refine memLp_iff.2 ?_
+  refine (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).2 ?_
   rw [eLpNorm_two_eq hq]
   exact ENNReal.rpow_lt_top_of_nonneg (by norm_num) hq2
 

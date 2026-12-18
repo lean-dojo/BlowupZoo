@@ -184,7 +184,7 @@ theorem second_part {W : Space → Space} (hW : ContDiff ℝ 2 W) {B : ℝ} (hB 
           exact mul_le_mul' hw hv
       _ = ENNReal.ofReal (B * tailCube * ‖(velocity : X →L[ℝ] L6R)‖ * ‖h‖) := by
           rw [← ENNReal.ofReal_mul hB, ← ENNReal.ofReal_mul (mul_nonneg hB hwc0), mul_assoc _ ‖_‖]
-  exact ⟨memLp_iff.2 (hbound.trans_lt ENNReal.ofReal_lt_top), hbound⟩
+  exact ⟨(memLp_iff_eLpNorm_of_ne_zero two_ne_zero).2 (hbound.trans_lt ENNReal.ofReal_lt_top), hbound⟩
 
 theorem slice_bound_general {W : Space → Space} (hW : ContDiff ℝ 2 W) {A B : ℝ} (hA : 0 ≤ A)
     (hB : 0 ≤ B) (h0 : ∀ y, ‖W y‖ ≤ A) (h1 : ∀ y, ‖fderiv ℝ W y‖ ≤ B * tailWeight y) (h : X) :

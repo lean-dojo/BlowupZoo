@@ -381,7 +381,7 @@ theorem exists_wallPotential_bounds (hχ : IsWallCutoff χ a b) (m : ℕ) :
     · have hz := hout y (by linarith [not_lt.mp hyρ])
       rw [(hz.filter_mono nhdsWithin_le_nhds).iteratedFDerivWithin_eq hz.self_of_nhds j,
         iteratedFDerivWithin_fun_zero]
-      simp only [Pi.zero_apply, norm_zero]
+      simp only [norm_zero]
       positivity
 
 end Euler.BoundaryBlowup

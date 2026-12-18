@@ -650,13 +650,13 @@ theorem freqTrR_compLpL (L : Coef →L[ℂ] Coef) (g : Freq.L2C) :
   refine hd.induction_on g (isClosed_eq
     (Freq.freqTrR.continuous.comp (ContinuousLinearMap.continuous _))
     ((ContinuousLinearMap.continuous _).comp Freq.freqTrR.continuous)) fun f => ?_
-  have h1 : MemLp (f : Space → Coef) 1 volume := f.memLp 1 volume
-  have h2 : MemLp (f : Space → Coef) 2 volume := f.memLp 2 volume
+  have h1 : MemLp (f : Space → Coef) 1 volume := f.memLp 1 one_ne_zero volume
+  have h2 : MemLp (f : Space → Coef) 2 volume := f.memLp 2 two_ne_zero volume
   have h1' : MemLp (fun v => L (f v)) 1 volume := (L.restrictScalars ℝ).comp_memLp' h1
   have h2' : MemLp (fun v => L (f v)) 2 volume := (L.restrictScalars ℝ).comp_memLp' h2
   have eT : SchwartzMap.toLpCLM ℝ Coef 2 volume f = Freq.toLpOrZero 2 f := by
     apply Lp.ext
-    filter_upwards [SchwartzMap.coeFn_toLp f 2 volume,
+    filter_upwards [SchwartzMap.coeFn_toLp f (p := 2) two_ne_zero volume,
       Freq.toLpOrZero_ae h2] with v a b
     rw [SchwartzMap.toLpCLM_apply, a, b]
   have eC : ContinuousLinearMap.compLpL 2 volume (L.restrictScalars ℝ) (Freq.toLpOrZero 2 f) =
@@ -695,7 +695,7 @@ theorem coord_zero_of_longitudinal {ξ : Space} (hξ : ξ 1 ≠ 0) (z : Coef) (k
       Freq.longitudinal ξ (((selectC k).restrictScalars ℝ) z)) : z k = 0 := by
   have e0 := congrArg (fun v : Coef => v 0) h
   simp [selectC, Breakdown.Freq.Internal.NiceDense.longitudinal_eq, Freq.freqVec, Freq.complexifyVec,
-    EuclideanSpace.inner_single_right] at e0
+    EuclideanSpace.inner_single_right, inner_smul_right] at e0
   have hr : (‖ξ‖ ^ 2 : ℝ) = ξ 0 ^ 2 + ξ 1 ^ 2 + ξ 2 ^ 2 := by
     rw [EuclideanSpace.norm_eq, Real.sq_sqrt (Finset.sum_nonneg fun i _ => sq_nonneg _),
       Fin.sum_univ_three]

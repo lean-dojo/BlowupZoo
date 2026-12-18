@@ -150,7 +150,7 @@ private theorem uniform_of_germ_or_zero (hf : LabelSumBounds.UniformClass s w α
     · rw [(he.iteratedFDeriv ℝ j).self_of_nhds]
       exact hb i n x hx j hj
     · simp only [(he.iteratedFDeriv ℝ j).self_of_nhds,
-        iteratedFDeriv_fun_zero, Pi.zero_apply, norm_zero]
+        iteratedFDeriv_fun_zero, norm_zero]
       exact majorant_nonneg s (w i) α hC p n x (hf.weight_nonneg i n x hx)
 
 end GermBounds

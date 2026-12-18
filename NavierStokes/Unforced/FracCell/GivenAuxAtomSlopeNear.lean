@@ -420,7 +420,7 @@ private theorem near_sub_atSecond_dvd (R : MvPolynomial (Fin 2) ℂ) :
     obtain ⟨q, hq⟩ := hp
     have e : atSecond 1 (p * MvPolynomial.X i) =
         atSecond 1 p * (if i = 1 then MvPolynomial.C 1 else MvPolynomial.X 0) := by
-      simp [atSecond]
+      simp [atSecond, MvPolynomial.bind₁]
     rw [e]
     fin_cases i
     · refine ⟨q * MvPolynomial.X 0, ?_⟩

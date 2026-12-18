@@ -128,12 +128,12 @@ private theorem fourier_L1_le_sobolevNorm (d : ℕ) (s : ℝ) (hs : (d : ℝ) < 
     simp only [Pi.smul_apply', weightedFourier_apply, smul_smul, besselWeight_neg_mul, one_smul]
   have hh := eLpNorm_smul_le_mul_eLpNorm (p := 2) (q := 2) (r := 1)
     (reciprocal_weight_memLp d s hs).aestronglyMeasurable
-    ((weightedFourier d s f).memLp 2 volume).aestronglyMeasurable
+    ((weightedFourier d s f).memLp 2 two_ne_zero volume).aestronglyMeasurable
   rw [hid] at hh
   have hfin : eLpNorm (besselWeight d (-s)) 2 volume *
       eLpNorm (weightedFourier d s f) 2 volume ≠ ⊤ :=
     ENNReal.mul_ne_top (reciprocal_weight_memLp d s hs).eLpNorm_ne_top
-      ((weightedFourier d s f).memLp 2 volume).eLpNorm_ne_top
+      ((weightedFourier d s f).memLp 2 two_ne_zero volume).eLpNorm_ne_top
   have h := ENNReal.toReal_mono hfin hh
   simpa only [SchwartzMap.norm_toLp, embeddingConstant, reciprocalWeightLp,
     Lp.norm_toLp, sobolevNorm, ENNReal.toReal_mul] using h

@@ -117,7 +117,7 @@ theorem memLp_mult (k k' : ℕ) (Φ : Space → Coef → Coef)
       _ ≤ ENNReal.ofReal (C * ((1 + ‖ξ‖) ^ k' * ‖f ξ‖)) := ENNReal.ofReal_le_ofReal (hb ξ (f ξ))
       _ = ENNReal.ofReal C * (ENNReal.ofReal ((1 + ‖ξ‖) ^ k') * ‖f ξ‖ₑ) := by
           rw [ENNReal.ofReal_mul hC, ENNReal.ofReal_mul (by positivity), ofReal_norm]
-  exact ⟨memLp_iff.2 (lt_of_le_of_lt hle
+  exact ⟨(memLp_iff_eLpNorm_of_ne_zero one_ne_zero).2 (lt_of_le_of_lt hle
     (ENNReal.mul_lt_top ENNReal.ofReal_lt_top hf.eLpNorm_lt_top)), hle⟩
 
 /-- Let `Φ(ξ, z)` be jointly measurable, additive and real homogeneous in `z`, with

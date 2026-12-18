@@ -216,7 +216,7 @@ theorem second_term {W : ℝ → Space → Space} {D : ℝ} (hW : IsFirstOrderCo
       _ = ENNReal.ofReal (D * weightCube * ‖(velocity : X →L[ℝ] L6R)‖ * ‖h‖) := by
           rw [← ENNReal.ofReal_mul hD, ← ENNReal.ofReal_mul (mul_nonneg hD hwc0),
             mul_assoc _ ‖_‖]
-  exact ⟨memLp_iff.2 (hbound.trans_lt ENNReal.ofReal_lt_top), hbound⟩
+  exact ⟨(memLp_iff_eLpNorm_of_ne_zero two_ne_zero).2 (hbound.trans_lt ENNReal.ofReal_lt_top), hbound⟩
 
 /-- For `W` with `IsFirstOrderCoefficient W D`, every `σ` and `h` in `X`, `sliceConvection (W σ) h`
 is in `L²(ℝ³)` with norm at most `sliceConst D ‖h‖`. -/

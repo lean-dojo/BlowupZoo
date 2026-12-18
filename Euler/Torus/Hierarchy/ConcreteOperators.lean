@@ -175,7 +175,7 @@ theorem labelGradient_apply (hT : 0 < T) (G : VPmap) (q : SP)
 For a scalar profile `q` this is the vector profile `(∂ₛq) κ`, the term `κ ∂ₛ𝗽` of the transverse
 equation (5.15). -/
 def phaseGradient (hT : 0 < T) (κ : VP) : SP →ₗ[ℝ] VP :=
-  (applyField (map (smulRightL ℝ ℝ Vec3 (ContinuousLinearMap.id ℝ ℝ)) κ)).comp
+  (applyField (map (smulRightL ℝ ℝ ℝ ℝ Vec3 (ContinuousLinearMap.id ℝ ℝ)) κ)).comp
     (derivativeAlong hT (constant (0, 0, 1)))
 
 /-- At a point `x` of the slab, the phase gradient of `q` is the phase derivative of `q` times

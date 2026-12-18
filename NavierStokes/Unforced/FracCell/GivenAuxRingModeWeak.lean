@@ -816,7 +816,7 @@ namespace Breakdown.FracInternal.RingModeWeak
 open Breakdown.CellCert Breakdown.CellCert.CellAnalysis Breakdown.SteadyCert
 open Breakdown.CellCert.CellEnergy.Internal.CircleWeak
 
-theorem wave_mode (n : ℤ) (θ : ℝ) : fourier n (θ : AddCircle (2 * Real.pi)) = wave n θ := by
+theorem wave_mode (n : ℤ) (θ : ℝ) : AddCircle.fourier n (θ : AddCircle (2 * Real.pi)) = wave n θ := by
   rw [fourier_coe_apply]
   unfold wave
   congr 1
@@ -852,10 +852,10 @@ theorem circle_unique {g : ℝ → ℂ} (hg : IntegrableOn g (Ioo (-Real.pi) Rea
     · rw [norm_mul]; exact mul_le_mul_of_nonneg_right (φ.norm_coe_le_norm _) (norm_nonneg _)
     · rw [integral_const_mul, mul_comm]
   have hker : ∀ φ, Λc φ = 0 := by
-    have hsub : Submodule.span ℂ (range (@fourier (2 * Real.pi))) ≤ LinearMap.ker (Λc : C(AddCircle (2 * Real.pi), ℂ) →ₗ[ℂ] ℂ) := by
+    have hsub : Submodule.span ℂ (range (@AddCircle.fourier (2 * Real.pi))) ≤ LinearMap.ker (Λc : C(AddCircle (2 * Real.pi), ℂ) →ₗ[ℂ] ℂ) := by
       rw [Submodule.span_le]
       rintro _ ⟨n, rfl⟩
-      show ∫ θ in Ioo (-Real.pi) Real.pi, fourier n (θ : AddCircle (2 * Real.pi)) * g θ = 0
+      show ∫ θ in Ioo (-Real.pi) Real.pi, AddCircle.fourier n (θ : AddCircle (2 * Real.pi)) * g θ = 0
       simp only [wave_mode]
       exact h n
     have hcl := Submodule.topologicalClosure_minimal _ hsub Λc.isClosed_ker

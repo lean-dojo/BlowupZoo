@@ -19,6 +19,7 @@ import AffineCore.Skeleton.Framework.StageAux.SteerSystemBridge
 import AffineCore.Skeleton.Framework.StageAux.TopPairSign
 
 public import AffineCore.Skeleton.Framework.StageAux.BlendTrackReadback
+import AffineCore.Skeleton.Framework.StageAux.RecoverGParent
 import AffineCore.Skeleton.Framework.StageAux.RecoverGParentCore
 import Mathlib.Algebra.Order.Floor.Extended
 import Mathlib.Algebra.Order.Floor.Semifield
@@ -110,6 +111,115 @@ private theorem gain_arith {kG kT kL kBG εs y : ℝ} (hεs : 0 ≤ εs) (hε1 :
       mul_le_mul_of_nonneg_right (by linarith) (by linarith)
     nlinarith
 
+/-- In standing, the track letters of the leaf give the track letters of the blend readings at
+stage `j`. -/
+private theorem trackLetters_of_standing (d : Leaves.LeafData) (hst : Leaves.GenStanding d)
+    (hTL : Leaves.TrackLetters d.P d.cG d.cB d.L d.epsS d.pd d.j) :
+    BlendReadings.TrackLetters d.cG d.cB d.pd d.j := by
+  have hj : 1 ≤ d.j := hst.one_le
+  obtain ⟨-, hL_phiLo, hL_phiHi, -, -, -, -, -⟩ := hTL
+  have hNP : (setupAt d.pd d.j).P.Nlay (Fin.last d.j) = (setupAt d.pd d.j).inp.Nlay := by
+    have h1 := ReadoutDict.stageOut_P_Nlay_eq' d.W d.P d.N1 d.k d.j d.j (by omega)
+    rw [(Bridge.stage_times_eq (Protocol.protocolData d.W.CS d.P d.N1 d.k) d.j).2.2.2.2.2.2,
+      ← ReadoutDict.inputs_Nlay d.W d.P d.N1 d.k d.j] at h1
+    exact h1
+  have hNinp : 0 < (setupAt d.pd d.j).inp.Nlay := by rw [← hNP]; exact hst.growthFacts.nlay_pos
+  have hs0' : 0 ≤ tiltScaleAt d.pd d.j := (hst.boxFacts.scales.tilt d.j le_rfl).le
+  have hnum : 0 < (1 - d.cB.carried.aPrevTolA) * sigAt d.pd (d.j - 1) ^ 2 *
+      Real.sin ((d.cG.box.vthTopLoR - d.cB.vthTopDriftA) * tiltScaleAt d.pd d.j) -
+      |(setupAt d.pd d.j).P.A0| - RecoverBPampBoxes.oldMassB d.cB d.pd d.j := hst.initBS.rb_num_pos
+  exact
+    { aPrev_le_one := hst.initBS.rb_aPrevTolA_le_one
+      chiHi_pos := hst.hitsGap.chiHiR_pos
+      chiLo_pos := hst.initBS.s_chiLo_pos
+      ang_lo := hst.initBS.rb_angle_nonneg
+      ang_hi := hst.initBS.rb_angle_le
+      num_nonneg := hnum.le
+      aLo_pos := by
+        unfold RecoverBPampBoxes.acoefLoBlend
+        exact div_pos hnum (mul_pos hNinp (mul_pos hst.hitsGap.chiHiR_pos (Real.exp_pos _)))
+      phiLo_nonneg := hL_phiLo.le
+      phiHi_le := hL_phiHi.le
+      Nlay_pos := hNinp
+      Nlay_eq := hNP
+      scale_nonneg := hs0' }
+
+/-- The rate `a sl` of `log Pamp` along a slope window: if `a ∈ [aLo, aHi]`, `b ∈ [bLo, bHi]` with
+`aLo, bLo > 0`, `(1 - k) G ≤ √(aLo bLo)`, `√(aHi bHi) ≤ (1 + k) G` and `sl` lies within relative
+error `mu < 1` of `√(b / a)`, then `a sl ∈ [(1 - mu)(1 - k) G, (1 + mu)(1 + k) G]`. -/
+private theorem mul_slope_window {a b aLo aHi bLo bHi sl mu k G : ℝ} (haLo : 0 < aLo)
+    (hbLo : 0 < bLo) (ha : aLo ≤ a) (ha' : a ≤ aHi) (hb : bLo ≤ b) (hb' : b ≤ bHi)
+    (hglo : (1 - k) * G ≤ Real.sqrt (aLo * bLo)) (hghi : Real.sqrt (aHi * bHi) ≤ (1 + k) * G)
+    (hlo : (1 - mu) * Real.sqrt (b / a) ≤ sl) (hhi : sl ≤ (1 + mu) * Real.sqrt (b / a))
+    (hmu0 : 0 ≤ mu) (hmu1 : mu < 1) :
+    (1 - mu) * (1 - k) * G ≤ a * sl ∧ a * sl ≤ (1 + mu) * (1 + k) * G := by
+  have ha0 : 0 < a := haLo.trans_le ha
+  have hb0 : 0 < b := hbLo.trans_le hb
+  have hγ : Real.sqrt (a * b) = a * Real.sqrt (b / a) := sqrt_mul_eq_mul_sqrt_div ha0
+  have hglo' : (1 - k) * G ≤ a * Real.sqrt (b / a) := by
+    rw [← hγ]; exact hglo.trans (Real.sqrt_le_sqrt (mul_le_mul ha hb hbLo.le ha0.le))
+  have hghi' : a * Real.sqrt (b / a) ≤ (1 + k) * G := by
+    rw [← hγ]; exact (Real.sqrt_le_sqrt (mul_le_mul ha' hb' hb0.le (ha0.le.trans ha'))).trans hghi
+  constructor
+  · calc (1 - mu) * (1 - k) * G = (1 - mu) * ((1 - k) * G) := by ring
+      _ ≤ (1 - mu) * (a * Real.sqrt (b / a)) := mul_le_mul_of_nonneg_left hglo' (by linarith)
+      _ = a * ((1 - mu) * Real.sqrt (b / a)) := by ring
+      _ ≤ a * sl := mul_le_mul_of_nonneg_left hlo ha0.le
+  · calc a * sl ≤ a * ((1 + mu) * Real.sqrt (b / a)) := mul_le_mul_of_nonneg_left hhi ha0.le
+      _ = (1 + mu) * (a * Real.sqrt (b / a)) := by ring
+      _ ≤ (1 + mu) * ((1 + k) * G) := mul_le_mul_of_nonneg_left hghi' (by linarith)
+      _ = (1 + mu) * (1 + k) * G := by ring
+
+/-- Mean value step over a window of length `1 / G`: if `f' ∈ [lo G, hi G]` on `(ta, ta + 1 / G)`
+and `f` is continuous on the closed window, then `f(ta + 1 / G) - f(ta) ∈ [lo, hi]`. -/
+private theorem sub_mem_of_deriv_window {f f' : ℝ → ℝ} {ta t1 G lo hi : ℝ} (hG : 0 < G)
+    (ht1 : t1 = ta + 1 / G) (hfc : ContinuousOn f (Icc ta t1))
+    (hder : ∀ s ∈ Ioo ta t1, HasDerivAt f (f' s) s)
+    (hw : ∀ s ∈ Ioo ta t1, lo * G ≤ f' s ∧ f' s ≤ hi * G) :
+    lo ≤ f t1 - f ta ∧ f t1 - f ta ≤ hi := by
+  have hlt : ta < t1 := by rw [ht1]; linarith [one_div_pos.2 hG]
+  obtain ⟨c, hc, hslope⟩ := exists_hasDerivAt_eq_slope f f' hlt hfc hder
+  have hlen : t1 - ta = 1 / G := by rw [ht1]; ring
+  have hgain : f t1 - f ta = f' c / G := by
+    rw [hslope, hlen]; field_simp
+  rw [hgain]
+  obtain ⟨hlo, hhi⟩ := hw c hc
+  exact ⟨by rw [le_div_iff₀ hG]; linarith, by rw [div_le_iff₀ hG]; linarith⟩
+
+/-- In standing, the tilt allowance `phiPrevR s` of the layer below the newest is below `π / 2`. -/
+private theorem phiPrevR_mul_lt_pi_div_two (d : Leaves.LeafData) (hst : Leaves.GenStanding d) :
+    d.cB.phiPrevR * tiltScaleAt d.pd d.j < Real.pi / 2 := by
+  have hcb : SteerCharts.BlendChartBudgetA d.cB d.pd d.j :=
+    ChartBudgetsOfStanding.blendChartBudgetA_of_standing _ hst
+  have hs0' : 0 ≤ tiltScaleAt d.pd d.j := (hst.boxFacts.scales.tilt d.j le_rfl).le
+  have hΦPlt : d.cB.phiPrevA * tiltScaleAt d.pd d.j < Real.pi / 2 := by
+    have h := hcb.tilt_lt (prevIdx d.j) le_rfl
+    have h0 : BlendRates.oldTiltSumB d.cB d.pd d.j (prevIdx d.j) = 0 := by
+      unfold BlendRates.oldTiltSumB
+      refine Finset.sum_eq_zero fun l _ ↦ ?_
+      rw [ite_eq_right]; rintro ⟨h1, h2⟩; exact absurd (lt_of_lt_of_le h1 h2) (lt_irrefl _)
+    rw [h0, add_zero] at h; exact h
+  have hRA : d.cB.phiPrevR < d.cB.phiPrevA := hst.boxFacts.strictB.phiPrev
+  have := mul_le_mul_of_nonneg_right hRA.le hs0'
+  linarith
+
+/-- On the blend, `sin` of the newest tilt chart stays above `sin phiTopLo`, from the window of the
+newest tilt at a state in the assumed blend boxes with the tilt of the layer below in its box. -/
+private theorem sin_phiTopLo_le_sin_tiltChart (d : Leaves.LeafData) (hj : 1 ≤ d.j)
+    (hL_phiLo : 0 < BlendReadings.phiTopLoBlend d.cG d.cB d.pd d.j)
+    (hphiHi2 : BlendReadings.phiTopHiBlend d.cG d.cB d.pd d.j ≤ Real.pi / 2)
+    (hGs : (BoxesGrowth.growthBoxes d.cG.box (setupAt d.pd d.j).P
+        (BoxesGrowth.Frozen.ofStage d.cG.cap d.pd d.j)).InRecovered (blendStart d.pd d.j))
+    {y : StageState (d.j + 1)} (hA : (blendBoxes d.cB d.pd d.j).InAssumed y)
+    (hΦP : |tiltIdx (setupAt d.pd d.j).P y (prevIdx d.j)| ≤ d.cB.phiPrevR * tiltScaleAt d.pd d.j) :
+    Real.sin (BlendReadings.phiTopLoBlend d.cG d.cB d.pd d.j) ≤
+      Real.sin (BoxesGrowth.tiltChart (setupAt d.pd d.j).P y (Fin.last d.j)) := by
+  obtain ⟨hlo, hhi⟩ := BlendReadings.tiltTop_window_blend d.cG d.cB d.pd d.j hj y hGs hA hΦP
+  change Real.sin (BlendReadings.phiTopLoBlend d.cG d.cB d.pd d.j) ≤
+    Real.sin (tiltIdx (setupAt d.pd d.j).P y (Fin.last d.j))
+  exact Real.sin_le_sin_of_le_of_le_pi_div_two (by linarith [Real.pi_pos, hL_phiLo])
+      (hhi.trans hphiHi2) hlo
+
 /-- The blend gain in standing: if the pre-steer solves the pre-steer field on `[ta, t1]` from the
 blend start and stays in the recovered blend boxes, the blend start lies in the recovered growth
 boxes with the amplitude on target and the slope within its window around `ustar`, and the track
@@ -156,6 +266,7 @@ theorem gain_of_recovered (d : Leaves.LeafData) (hst : Leaves.GenStanding d)
   have hmu0 : 0 < mu := hst.hitsGap.mu_pos
   have hmu1 : mu < 1 := hst.hitsGap.mu_lt_one
   have hrLoG : 0 < d.cG.box.rLoR := hst.hitsGap.rLoR_pos
+  have hL := trackLetters_of_standing d hst hTL
   obtain ⟨hL_aOld, hL_phiLo, hL_phiHi, hL_bLo, hL_seed, hL_wlo, _, hL_budget⟩ := hTL
   have hGam : 0 < (setupAt pd d.j).inp.Gam := by
     have h : 0 < (Protocol.readout d.W d.P d.N1 d.k).Gam d.P d.N1 d.k (d.j + 1) := hst.sched.Gam_pos
@@ -173,64 +284,21 @@ theorem gain_of_recovered (d : Leaves.LeafData) (hst : Leaves.GenStanding d)
     intro s hs i
     have hR := hpre s hs
     exact ⟨(hwf.lo_strict i).le.trans (hR.2 i).1, (hR.2 i).2.trans (hwf.hi_strict i).le⟩
-  have hNP : (setupAt pd d.j).P.Nlay (Fin.last d.j) = (setupAt pd d.j).inp.Nlay := by
-    have h1 := ReadoutDict.stageOut_P_Nlay_eq' d.W d.P d.N1 d.k d.j d.j (by omega)
-    rw [(Bridge.stage_times_eq (Protocol.protocolData d.W.CS d.P d.N1 d.k) d.j).2.2.2.2.2.2,
-      ← ReadoutDict.inputs_Nlay d.W d.P d.N1 d.k d.j] at h1
-    exact h1
-  have hNinp : 0 < (setupAt pd d.j).inp.Nlay := by rw [← hNP]; exact hst.growthFacts.nlay_pos
-  have hs0' : 0 ≤ tiltScaleAt pd d.j := (hst.boxFacts.scales.tilt d.j le_rfl).le
-  have hnum : 0 < (1 - d.cB.carried.aPrevTolA) * sigAt pd (d.j - 1) ^ 2 *
-      Real.sin ((d.cG.box.vthTopLoR - d.cB.vthTopDriftA) * tiltScaleAt pd d.j) -
-      |(setupAt pd d.j).P.A0| - RecoverBPampBoxes.oldMassB d.cB pd d.j := hst.initBS.rb_num_pos
-  have hL : BlendReadings.TrackLetters d.cG d.cB pd d.j :=
-    { aPrev_le_one := hst.initBS.rb_aPrevTolA_le_one
-      chiHi_pos := hst.hitsGap.chiHiR_pos
-      chiLo_pos := hst.initBS.s_chiLo_pos
-      ang_lo := hst.initBS.rb_angle_nonneg
-      ang_hi := hst.initBS.rb_angle_le
-      num_nonneg := hnum.le
-      aLo_pos := by
-        unfold RecoverBPampBoxes.acoefLoBlend
-        exact div_pos hnum (mul_pos hNinp (mul_pos hst.hitsGap.chiHiR_pos (Real.exp_pos _)))
-      phiLo_nonneg := hL_phiLo.le
-      phiHi_le := hL_phiHi.le
-      Nlay_pos := hNinp
-      Nlay_eq := hNP
-      scale_nonneg := hs0' }
   have hUta : blendStart pd d.j ∈ StageField.Uopen pd.th (setupAt pd d.j).P := by
     rw [hbs]; exact hx.mem ta hta01
   have hcb : SteerCharts.BlendChartBudgetA d.cB pd d.j :=
     ChartBudgetsOfStanding.blendChartBudgetA_of_standing _ hst
   have hWp : ∀ s ∈ Icc ta t1, |(x s).Omega (prevIdx d.j)| ≤ d.cB.omPrevR * sigAt pd (d.j - 1) := by
     intro s hs
-    have hR' := (Boxes.ofList_inRecovered _ _ _).1 (hpre s hs)
-    have h3 := hR'.2 _ (spec_OmegaPrevB_mem d.cB pd d.j)
+    have h3 := SteerCharts.bound_of_inRecovered_blend (hpre s hs) (spec_OmegaPrevB_mem d.cB pd d.j)
     simp only [specOmegaPrevB] at h3
     exact abs_le.2 ⟨by linarith [h3.1], h3.2⟩
   have hΦP : ∀ s ∈ Icc ta t1, |tiltIdx (setupAt pd d.j).P (x s) (prevIdx d.j)| ≤
-      d.cB.phiPrevR * tiltScaleAt pd d.j := by
-    intro s hs
-    have hR' := (Boxes.ofList_inRecovered _ _ _).1 (hpre s hs)
-    have h0 := hR'.2 _ (spec_phiPrevB_mem d.cB pd d.j)
-    simp only [specPhiPrevB] at h0
-    exact abs_le.2 ⟨by linarith [h0.1], h0.2⟩
+      d.cB.phiPrevR * tiltScaleAt pd d.j := fun s hs ↦
+    abs_le.2 (SteerCharts.bound_of_inRecovered_blend (hpre s hs) (spec_phiPrevB_mem d.cB pd d.j))
   have hta_mem : (setupAt pd d.j).tin ≤ ta := (ODE.hitTime_mem hst.initBS.b_tin_le_thor).1
-  have hw : ∀ s ∈ Icc ta t1, Readings.ramp pd.pr.eta (setupAt pd d.j).P s (prevIdx d.j) = 1 := by
-    intro s hs
-    have hprev : (prevIdx d.j : Fin (d.j + 1)) = ⟨d.j - 1, by omega⟩ := Fin.ext (by simp [prevIdx])
-    rw [hprev]
-    unfold setupAt
-    rw [← (Bridge.stage_times_eq pd d.j).2.2.2.2.2.2]
-    change Readings.ramp d.P.eta (Readout.stageOut (protocolData d.W.CS d.P d.N1 d.k) d.j).P s
-        ⟨d.j - 1, by omega⟩ = 1
-    rw [← ReadoutDict.readout_ramp_succ d.W d.P d.N1 d.k d.j ⟨d.j - 1, by omega⟩ s]
-    refine SteerSystemBridge.ramp_eq_one_of_hypH hst.hH hP.eta_one ?_ (d.j - 1 + 1)
-      (Finset.mem_Ico.2 ⟨by omega, by omega⟩)
-    change (Protocol.readout d.W d.P d.N1 d.k).tIn (d.j + 1) ≤ s
-    rw [Bridge.readout_tIn_succ]
-    change (setupAt pd d.j).tin ≤ s
-    exact hta_mem.trans hs.1
+  have hw : ∀ s ∈ Icc ta t1, Readings.ramp pd.pr.eta (setupAt pd d.j).P s (prevIdx d.j) = 1 :=
+    fun s hs ↦ RecoverGParent.ramp_prev_eq_one_of d hst (hta_mem.trans hs.1)
   have hxF : ODE.SolvesOn ((setupAt pd d.j).preField pd.pr pd.th)
       ((setupAt pd d.j).U pd.th) ta t1 x := hx
   rw [RecoverBLeaves.preField_eq_fieldWith] at hxF
@@ -270,28 +338,13 @@ theorem gain_of_recovered (d : Leaves.LeafData) (hst : Leaves.GenStanding d)
   have hphiLo_lt : BlendReadings.phiTopLoBlend d.cG d.cB pd d.j < Real.pi := by linarith
   have hs0 : 0 < s0 := by rw [hs0def]; exact Real.sin_pos_of_pos_of_lt_pi hL_phiLo hphiLo_lt
   have hsin : ∀ s ∈ Ioo ta t1, s0 ≤
-      Real.sin (BoxesGrowth.tiltChart (setupAt pd d.j).P (x s) (Fin.last d.j)) := by
-    intro s hs
-    obtain ⟨hlo, hhi⟩ := BlendReadings.tiltTop_window_blend d.cG d.cB pd d.j hj (x s) hGs
-      (hA s (Ioo_subset_Icc_self hs)) (hΦP s (Ioo_subset_Icc_self hs))
-    rw [hs0def]
-    change Real.sin (BlendReadings.phiTopLoBlend d.cG d.cB pd d.j) ≤
-      Real.sin (tiltIdx (setupAt pd d.j).P (x s) (Fin.last d.j))
-    exact Real.sin_le_sin_of_le_of_le_pi_div_two (by linarith [Real.pi_pos, hL_phiLo])
-        (hhi.trans hphiHi2) hlo
+      Real.sin (BoxesGrowth.tiltChart (setupAt pd d.j).P (x s) (Fin.last d.j)) := fun s hs ↦
+    sin_phiTopLo_le_sin_tiltChart d hj hL_phiLo hphiHi2 hGs (hA s (Ioo_subset_Icc_self hs))
+      (hΦP s (Ioo_subset_Icc_self hs))
   have hcT : 0 < Real.cos (BlendReadings.phiTopHiBlend d.cG d.cB pd d.j) :=
     Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_pos, hL.phiLo_nonneg, hwin0.1, hwin0.2], hL_phiHi⟩
-  have hΦPlt : d.cB.phiPrevA * tiltScaleAt pd d.j < Real.pi / 2 := by
-    have h := hcb.tilt_lt (prevIdx d.j) le_rfl
-    have h0 : BlendRates.oldTiltSumB d.cB pd d.j (prevIdx d.j) = 0 := by
-      unfold BlendRates.oldTiltSumB
-      refine Finset.sum_eq_zero fun l _ ↦ ?_
-      rw [ite_eq_right]; rintro ⟨h1, h2⟩; exact absurd (lt_of_lt_of_le h1 h2) (lt_irrefl _)
-    rw [h0, add_zero] at h; exact h
-  have hΦRlt : d.cB.phiPrevR * tiltScaleAt pd d.j < Real.pi / 2 := by
-    have hRA : d.cB.phiPrevR < d.cB.phiPrevA := hst.boxFacts.strictB.phiPrev
-    have := mul_le_mul_of_nonneg_right hRA.le hs0'
-    linarith
+  have hΦRlt : d.cB.phiPrevR * tiltScaleAt pd d.j < Real.pi / 2 :=
+    phiPrevR_mul_lt_pi_div_two d hst
   have hΦR0 : 0 ≤ d.cB.phiPrevR * tiltScaleAt pd d.j := (abs_nonneg _).trans (hΦP ta hta01)
   have hcP : 0 < Real.cos (d.cB.phiPrevR * tiltScaleAt pd d.j) :=
     Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_pos], hΦRlt⟩
@@ -312,15 +365,12 @@ theorem gain_of_recovered (d : Leaves.LeafData) (hst : Leaves.GenStanding d)
     hra hs0 hsin hΔ hmu0.le hL_budget
   have htarget : 0 < (setupAt pd d.j).inp.target := hst.initBS.b_target_pos
   have hbc : ∀ s ∈ Ioo ta t1, 0 ≤ Readings.bcoef (setupAt pd d.j).P (x s) (Fin.last d.j) :=
-    fun s hs ↦
-    (hL_bLo.le).trans (hWin.bcoef_lo s (Ioo_subset_Icc_self hs))
+    fun s hs ↦ (hL_bLo.le).trans (hWin.bcoef_lo s (Ioo_subset_Icc_self hs))
   have hPfloor : ∀ s ∈ Icc ta t1, seedAmpAt pd d.j ≤ Readings.Pamp (x s) (Fin.last d.j) := by
     intro s hs
     have hb := bound_of_inAssumed_blend (hA s hs) (spec_PampTopB_mem d.cB pd d.j)
     simp only [specPampTopB] at hb
-    have h1 : d.cB.pTopLoA * (setupAt pd d.j).inp.target ≤ Readings.Pamp (x s) (Fin.last d.j) :=
-      (le_div_iff₀ htarget).1 hb.1
-    exact hL_seed.trans h1
+    exact hL_seed.trans ((le_div_iff₀ htarget).1 hb.1)
   have hS0 : 0 < seedAmpAt pd d.j := hst.boxFacts.scales.seedAmp_pos
   have hus0 : 0 < ustarAt pd d.j := hst.boxFacts.scales.ustar_pos
   have hΘ0 : (x ta).Theta (Fin.last d.j) < 0 := by
@@ -332,11 +382,7 @@ theorem gain_of_recovered (d : Leaves.LeafData) (hst : Leaves.GenStanding d)
       ((hPfloor ta hta01).trans_eq (by rw [← hbs, hhit])) hGs
   have hΩ0 : (x ta).Omega (Fin.last d.j) < 0 := by
     unfold Readings.slope at hslope0
-    by_contra hΩ
-    push Not at hΩ
-    have : (x ta).Omega (Fin.last d.j) / (x ta).Theta (Fin.last d.j) ≤ 0 :=
-      div_nonpos_of_nonneg_of_nonpos hΩ hΘ0.le
-    linarith
+    exact ((div_pos_iff.1 hslope0).resolve_left fun h ↦ lt_asymm hΘ0 h.2).1
   have h0 : Readings.slope (x ta) (Fin.last d.j) /
       Readings.ustar pd.pr.eta (setupAt pd d.j).P ta (x ta) (Fin.last d.j) ∈
         Icc (1 - mu) (1 + mu) := by
@@ -346,24 +392,6 @@ theorem gain_of_recovered (d : Leaves.LeafData) (hst : Leaves.GenStanding d)
     fun s hs ↦ haLo.trans_le (G.acoef_lo s hs)
   have hsg := TopPairSign.pair_neg_of_solvesOn hxF (Fin.last d.j) hac hbc hΘ0 hΩ0
   have hΘne : ∀ s ∈ Icc ta t1, (x s).Theta (Fin.last d.j) ≠ 0 := fun s hs ↦ (hsg s hs).1.ne
-  have Capos : ∀ s ∈ Icc ta t1, 0 <
-      Readings.acoef pd.pr.eta (setupAt pd d.j).P s (x s) (Fin.last d.j) :=
-    fun s hs ↦ haLo.trans_le (hWin.acoef_lo s hs)
-  have Cbpos : ∀ s ∈ Icc ta t1, 0 < Readings.bcoef (setupAt pd d.j).P (x s) (Fin.last d.j) :=
-    fun s hs ↦ hL_bLo.trans_le (hWin.bcoef_lo s hs)
-  have Cgam : ∀ s ∈ Icc ta t1,
-      (1 - d.L.kGamma * d.epsS) * (setupAt pd d.j).inp.Gam ≤
-        Real.sqrt (Readings.acoef pd.pr.eta (setupAt pd d.j).P s (x s) (Fin.last d.j) *
-          Readings.bcoef (setupAt pd d.j).P (x s) (Fin.last d.j)) ∧
-      Real.sqrt (Readings.acoef pd.pr.eta (setupAt pd d.j).P s (x s) (Fin.last d.j) *
-          Readings.bcoef (setupAt pd d.j).P (x s) (Fin.last d.j)) ≤
-        (1 + d.L.kGamma * d.epsS) * (setupAt pd d.j).inp.Gam := by
-    intro s hs
-    constructor
-    · refine hXL.gam_lo.trans (Real.sqrt_le_sqrt ?_)
-      exact mul_le_mul (hWin.acoef_lo s hs) (hWin.bcoef_lo s hs) hL_bLo.le (Capos s hs).le
-    · refine (Real.sqrt_le_sqrt ?_).trans hXL.gam_hi
-      exact mul_le_mul (hWin.acoef_hi s hs) (hWin.bcoef_hi s hs) (Cbpos s hs).le haHi0.le
   have hband := SlopeSurrogate.band_of_stepG hxF (Fin.last d.j) hmu0 hmu1 husLo G haLo hΘne hbc h0
   set f : ℝ → ℝ := fun s ↦ Real.log (Readings.Pamp (x s) (Fin.last d.j))
   set f' : ℝ → ℝ := fun s ↦ Readings.acoef pd.pr.eta (setupAt pd d.j).P s (x s) (Fin.last d.j) *
@@ -376,65 +404,24 @@ theorem gain_of_recovered (d : Leaves.LeafData) (hst : Leaves.GenStanding d)
       exact ((StageState.continuous_Theta _).comp_continuousOn hx.cont).neg
     exact hP.log (fun s hs ↦ (hsg s hs).2.2.1.ne')
   have hf'win : ∀ s ∈ Ioo ta t1,
-      (1 - mu) * ((1 - d.L.kGamma * d.epsS) * (setupAt pd d.j).inp.Gam) ≤ f' s ∧
-        f' s ≤ (1 + mu) * ((1 + d.L.kGamma * d.epsS) * (setupAt pd d.j).inp.Gam) := by
+      (1 - mu) * (1 - d.L.kGamma * d.epsS) * (setupAt pd d.j).inp.Gam ≤ f' s ∧
+        f' s ≤ (1 + mu) * (1 + d.L.kGamma * d.epsS) * (setupAt pd d.j).inp.Gam := by
     intro s hs
     have hsI := Ioo_subset_Icc_self hs
-    have ha := Capos s hsI
-    obtain ⟨hlo, hhi⟩ := hband s hsI
-    obtain ⟨hglo, hghi⟩ := Cgam s hsI
-    have hγ : Real.sqrt (Readings.acoef pd.pr.eta (setupAt pd d.j).P s (x s) (Fin.last d.j) *
-        Readings.bcoef (setupAt pd d.j).P (x s) (Fin.last d.j)) =
-        Readings.acoef pd.pr.eta (setupAt pd d.j).P s (x s) (Fin.last d.j) *
-          Readings.ustar pd.pr.eta (setupAt pd d.j).P s (x s) (Fin.last d.j) := by
-      unfold Readings.ustar
-      exact sqrt_mul_eq_mul_sqrt_div ha
     have hf's : f' s = Readings.acoef pd.pr.eta (setupAt pd d.j).P s (x s) (Fin.last d.j) *
         Readings.slope (x s) (Fin.last d.j) := by
       rw [hf']; unfold Readings.slope; ring
     rw [hf's]
-    rw [hγ] at hglo hghi
-    constructor
-    · calc (1 - mu) * ((1 - d.L.kGamma * d.epsS) * (setupAt pd d.j).inp.Gam)
-          ≤ (1 - mu) * (Readings.acoef pd.pr.eta (setupAt pd d.j).P s (x s) (Fin.last d.j) *
-              Readings.ustar pd.pr.eta (setupAt pd d.j).P s (x s) (Fin.last d.j)) :=
-            mul_le_mul_of_nonneg_left hglo (sub_nonneg.2 hmu1.le)
-        _ = Readings.acoef pd.pr.eta (setupAt pd d.j).P s (x s) (Fin.last d.j) *
-              ((1 - mu) * Readings.ustar pd.pr.eta (setupAt pd d.j).P s (x s) (Fin.last d.j)) := by
-                ring
-        _ ≤ Readings.acoef pd.pr.eta (setupAt pd d.j).P s (x s) (Fin.last d.j) *
-              Readings.slope (x s) (Fin.last d.j) := mul_le_mul_of_nonneg_left hlo ha.le
-    · calc Readings.acoef pd.pr.eta (setupAt pd d.j).P s (x s) (Fin.last d.j) *
-            Readings.slope (x s) (Fin.last d.j)
-          ≤ Readings.acoef pd.pr.eta (setupAt pd d.j).P s (x s) (Fin.last d.j) *
-              ((1 + mu) * Readings.ustar pd.pr.eta (setupAt pd d.j).P s (x s) (Fin.last d.j)) :=
-            mul_le_mul_of_nonneg_left hhi ha.le
-        _ = (1 + mu) * (Readings.acoef pd.pr.eta (setupAt pd d.j).P s (x s) (Fin.last d.j) *
-              Readings.ustar pd.pr.eta (setupAt pd d.j).P s (x s) (Fin.last d.j)) := by ring
-        _ ≤ (1 + mu) * ((1 + d.L.kGamma * d.epsS) * (setupAt pd d.j).inp.Gam) :=
-            mul_le_mul_of_nonneg_left hghi (add_nonneg zero_le_one hmu0.le)
-  obtain ⟨c, hc, hslope⟩ := exists_hasDerivAt_eq_slope f f' hta_lt hfc hder
-  have hlen : t1 - ta = 1 / (setupAt pd d.j).inp.Gam := by rw [ht1_eq]; ring
-  have hgain : f t1 - f ta = f' c / (setupAt pd d.j).inp.Gam := by
-    have hne : t1 - ta ≠ 0 := sub_ne_zero.2 hta_lt.ne'
-    field_simp [hne] at hslope
-    rw [hlen] at hslope
-    field_simp at hslope ⊢
-    linarith
+    exact mul_slope_window haLo hL_bLo (hWin.acoef_lo s hsI) (hWin.acoef_hi s hsI)
+      (hWin.bcoef_lo s hsI) (hWin.bcoef_hi s hsI) hXL.gam_lo hXL.gam_hi (hband s hsI).1
+      (hband s hsI).2 hmu0.le hmu1
   have hP1 : 0 < Readings.Pamp (x t1) (Fin.last d.j) := (hsg t1 ⟨hta_lt.le, le_rfl⟩).2.2.1
   have hP0 : 0 < Readings.Pamp (x ta) (Fin.last d.j) := (hsg ta hta01).2.2.1
   rw [hbs, Real.log_div hP1.ne' hP0.ne']
   change f t1 - f ta ∈ Icc (1 - d.L.kBlendGain * d.epsS) (1 + d.L.kBlendGain * d.epsS)
-  rw [hgain]
-  obtain ⟨hlo, hhi⟩ := hf'win c hc
   have hG1 : d.L.kGamma * d.epsS ≤ 1 := by
-    have h1 := hst.hsmall.gamma_eps
-    have h2 : d.eps ≤ 1 / 4 := hst.hεle.trans ((min_le_left _ _).trans (min_le_left _ _))
-    linarith
-  have hlo' : (1 - mu) * (1 - d.L.kGamma * d.epsS) ≤ f' c / (setupAt pd d.j).inp.Gam := by
-    rw [le_div_iff₀ hGam]; linarith
-  have hhi' : f' c / (setupAt pd d.j).inp.Gam ≤ (1 + mu) * (1 + d.L.kGamma * d.epsS) := by
-    rw [div_le_iff₀ hGam]; linarith
+    linarith [hst.hsmall.gamma_eps, hst.hεle.trans ((min_le_left _ _).trans (min_le_left _ _))]
+  obtain ⟨hlo', hhi'⟩ := sub_mem_of_deriv_window hGam ht1_eq hfc hder hf'win
   exact gain_arith hεs.le hXL.epsS_le_one hst.hL.kGamma_pos.le hst.hL.kTrack_pos.le
     hst.hDom.kLogCoef_le_kTrack hG1 hst.hDom.kBlendGain_dom hlo' hhi'
 

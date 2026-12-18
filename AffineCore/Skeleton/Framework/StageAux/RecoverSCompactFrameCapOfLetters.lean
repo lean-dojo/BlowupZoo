@@ -880,6 +880,31 @@ private theorem top_feed_sums (d : LeafData) (hst : GenStanding d) (S : ℝ) :
   · rw [Finset.sum_congr rfl (fun k _ ↦ hBS k)]
     exact sum_top_split d hst _ (fun k ↦ rfl)
 
+/-- In standing, for a tilt `0 < s ≤ π/2`, the top cell constant over `sin s` is at most
+`frameKOf / s`. -/
+private theorem topK_div_sin_le (d : LeafData) (hst : GenStanding d) {s : ℝ} (hs0 : 0 < s)
+    (hsπ : s ≤ Real.pi / 2) :
+    (40 + 18 * (d.W.CW * d.W.CS) + 48 * d.W.CWall) / Real.sin s ≤ frameKOf d.W / s := by
+  have hW := hst.hW
+  have hCW : 0 < d.W.CW := by linarith [hW.CW_gt, hW.vbar_gt]
+  have hCWall : 1 < d.W.CWall := by linarith [hst.hPW.CWall_gt, hst.hP.cLam_pos]
+  have hCS : 1 < d.W.CS := hW.CS_gt
+  have hsin' : 0 < Real.sin s := Real.sin_pos_of_pos_of_lt_pi hs0 (by linarith [Real.pi_pos])
+  have hsinlo : 2 / Real.pi * s ≤ Real.sin s := Real.mul_le_sin hs0.le hsπ
+  rw [div_le_div_iff₀ hsin' hs0]
+  have hKF : 2 * (40 + 18 * (d.W.CW * d.W.CS) + 48 * d.W.CWall) ≤ frameKOf d.W :=
+    frameKOf_ge_topK hW hst.hP hst.hPW
+  have hF0 : 0 ≤ frameKOf d.W := le_trans (by positivity) hKF
+  have h2π : (1 : ℝ) ≤ 2 * (2 / Real.pi) := by cega
+  have hK0 : 0 ≤ (40 + 18 * (d.W.CW * d.W.CS) + 48 * d.W.CWall) * s := by positivity
+  calc (40 + 18 * (d.W.CW * d.W.CS) + 48 * d.W.CWall) * s
+      = ((40 + 18 * (d.W.CW * d.W.CS) + 48 * d.W.CWall) * s) * 1 := by ring
+    _ ≤ ((40 + 18 * (d.W.CW * d.W.CS) + 48 * d.W.CWall) * s) * (2 * (2 / Real.pi)) :=
+        mul_le_mul_of_nonneg_left h2π hK0
+    _ = 2 * (40 + 18 * (d.W.CW * d.W.CS) + 48 * d.W.CWall) * (2 / Real.pi * s) := by ring
+    _ ≤ frameKOf d.W * (2 / Real.pi * s) := mul_le_mul_of_nonneg_right hKF (by positivity)
+    _ ≤ frameKOf d.W * Real.sin s := mul_le_mul_of_nonneg_left hsinlo hF0
+
 /-- In standing, for a time in the steer, the bound on the flow map norm of the newest layer is at
 most `frameK / tiltScale`. -/
 theorem topCellBound_le_cap (d : LeafData) (hst : GenStanding d) (S : ℝ) {c : ℝ}
@@ -911,7 +936,6 @@ theorem topCellBound_le_cap (d : LeafData) (hst : GenStanding d) (S : ℝ) {c : 
   have hεh : d.epsS ≤ 1 / 2 := hst.hsmall.epss_le_half
   have hπ := Real.pi_gt_three
   have hsπ : s ≤ Real.pi / 2 := by nlinarith
-  have hsinlo : 2 / Real.pi * s ≤ Real.sin s := Real.mul_le_sin hs0.le hsπ
   have hinv1 : (1 : ℝ) ≤ 1 / Real.sin s := by rw [le_div_iff₀ hsin']; linarith [Real.sin_le_one s]
   obtain ⟨hτG0, hτG, hτB0, hτB, hτS⟩ := durations_le d hst hc.2
   have hτS0 : 0 ≤ c - (Readout.stageSetup d.pd d.j).t1 d.pd.pr d.pd.th := by linarith [hc.1]
@@ -1071,19 +1095,6 @@ theorem topCellBound_le_cap (d : LeafData) (hst : GenStanding d) (S : ℝ) {c : 
     linarith
   have hframeK : d.cS.conf.frameK = frameKOf d.W := by rw [hst.hcSeq]; rfl
   rw [hframeK, hsLast]
-  refine hK.trans ?_
-  rw [div_le_div_iff₀ hsin' hs0]
-  have hKF : 2 * (40 + 18 * (d.W.CW * d.W.CS) + 48 * d.W.CWall) ≤ frameKOf d.W :=
-    frameKOf_ge_topK hW hst.hP hst.hPW
-  have hF0 : 0 ≤ frameKOf d.W := le_trans (by positivity) hKF
-  have h2π : (1 : ℝ) ≤ 2 * (2 / Real.pi) := by cega
-  have hK0 : 0 ≤ (40 + 18 * (d.W.CW * d.W.CS) + 48 * d.W.CWall) * s := by positivity
-  calc (40 + 18 * (d.W.CW * d.W.CS) + 48 * d.W.CWall) * s
-      = ((40 + 18 * (d.W.CW * d.W.CS) + 48 * d.W.CWall) * s) * 1 := by ring
-    _ ≤ ((40 + 18 * (d.W.CW * d.W.CS) + 48 * d.W.CWall) * s) * (2 * (2 / Real.pi)) :=
-        mul_le_mul_of_nonneg_left h2π hK0
-    _ = 2 * (40 + 18 * (d.W.CW * d.W.CS) + 48 * d.W.CWall) * (2 / Real.pi * s) := by ring
-    _ ≤ frameKOf d.W * (2 / Real.pi * s) := mul_le_mul_of_nonneg_right hKF (by positivity)
-    _ ≤ frameKOf d.W * Real.sin s := mul_le_mul_of_nonneg_left hsinlo hF0
+  exact hK.trans (topK_div_sin_le d hst hs0 hsπ)
 
 end AffineCore.Skeleton.StageAux.RecoverSCompactFrameCapOfLetters

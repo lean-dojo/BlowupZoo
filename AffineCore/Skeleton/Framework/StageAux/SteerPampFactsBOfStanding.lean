@@ -571,28 +571,13 @@ private theorem s11_pTop_exponent_le {d : LeafData} (hst : PreStanding d) {δ : 
       (1 - d.cS.carried.aPrevTolA) * Real.sin (d.cS.vthTopLoA * s) ≤ d.cS.vthTopLoA * s := by
     have h1 : Real.sin (d.cS.vthTopLoA * s) ≤ d.cS.vthTopLoA * s :=
       Real.sin_le (mul_nonneg hvLo hs0.le)
-    have hpos : 0 < (1 - d.cS.carried.aPrevTolA) * Real.sin (d.cS.vthTopLoA * s) := by
-      have := hfloor
-      rw [hsig, htilt] at this
-      have hσ2 : 0 < σ ^ 2 := pow_pos hσ 2
-      have h3 : 0 < (1 - d.cS.carried.aPrevTolA) * σ ^ 2 * Real.sin (d.cS.vthTopLoA * s) := by grind
-      have e : (1 - d.cS.carried.aPrevTolA) * σ ^ 2 * Real.sin (d.cS.vthTopLoA * s) =
-          σ ^ 2 * ((1 - d.cS.carried.aPrevTolA) * Real.sin (d.cS.vthTopLoA * s)) := by ring
-      rw [e] at h3
-      rcases le_or_gt ((1 - d.cS.carried.aPrevTolA) * Real.sin (d.cS.vthTopLoA * s)) 0 with h | h
-      · exact absurd h3 (not_lt.2 (mul_nonpos_of_nonneg_of_nonpos hσ2.le h))
-      · exact h
-    have hsinpos : 0 < Real.sin (d.cS.vthTopLoA * s) := by
-      rcases le_or_gt (Real.sin (d.cS.vthTopLoA * s)) 0 with h | h
-      · exfalso
-        have : (1 - d.cS.carried.aPrevTolA) * Real.sin (d.cS.vthTopLoA * s) ≤ 0 :=
-          mul_nonpos_of_nonneg_of_nonpos (by linarith) h
-        linarith
-      · exact h
-    calc (1 - d.cS.carried.aPrevTolA) * Real.sin (d.cS.vthTopLoA * s)
-        ≤ 1 * Real.sin (d.cS.vthTopLoA * s) :=
-          mul_le_mul_of_nonneg_right (by linarith) hsinpos.le
-      _ ≤ d.cS.vthTopLoA * s := by rw [one_mul]; exact h1
+    rcases le_or_gt (Real.sin (d.cS.vthTopLoA * s)) 0 with hsinpos | hsinpos
+    · exact (mul_nonpos_of_nonneg_of_nonpos (by linarith) hsinpos).trans
+        (mul_nonneg hvLo hs0.le)
+    · calc (1 - d.cS.carried.aPrevTolA) * Real.sin (d.cS.vthTopLoA * s)
+          ≤ 1 * Real.sin (d.cS.vthTopLoA * s) :=
+            mul_le_mul_of_nonneg_right (by linarith) hsinpos.le
+        _ ≤ d.cS.vthTopLoA * s := by rw [one_mul]; exact h1
   have hBle : (1 + d.cS.carried.aPrevTolA) * sigAt d.pd (d.j - 1) ^ 2 *
         Real.sin (d.cS.vthTopHiA * tiltScaleAt d.pd d.j) +
       |(setupAt d.pd d.j).P.A0| + SteerAcoefState.oldMassS d.cS d.pd d.j ≤

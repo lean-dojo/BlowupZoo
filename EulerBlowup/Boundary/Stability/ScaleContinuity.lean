@@ -223,7 +223,7 @@ theorem exists_norm_iteratedFDeriv_le_of_contDiff {f : ℝ^2 → ℝ} (hf : Cont
   have h : ∀ j : Fin 4, ∃ Q : ℝ, ∀ y ∈ closedBall (0 : ℝ^2) ρ,
       ‖iteratedFDeriv ℝ j f y‖ ≤ Q := fun j ↦
     (isCompact_closedBall 0 ρ).exists_bound_of_continuousOn
-      (hf.continuous_iteratedFDeriv (by exact_mod_cast Nat.lt_succ_iff.1 j.2)).continuousOn
+      (hf.continuous_iteratedFDeriv (by exact_mod_cast Nat.lt_succ_iff.1 j.isLt)).continuousOn
   choose Q hQ using h
   refine ⟨∑ j, |Q j|, by positivity, fun j hj y hy ↦ ?_⟩
   have h1 := hQ ⟨j, by omega⟩ y hy
@@ -462,7 +462,7 @@ theorem eventually_norm_iteratedFDeriv_sub_le (h : IsScaleFamily T₀ ν₀ c R 
   have hj : ∀ j : Fin 4, ∀ᶠ t in 𝓝[Icc 0 T₀] s, ∀ y ∈ closedBall (0 : ℝ^2) ρ,
       ‖iteratedFDeriv ℝ j (fun x ↦ f t x - f s ((c t / c s) • x)) y‖ ≤ η := by
     intro j
-    have hj3 : (j : ℕ) ≤ 3 := Nat.lt_succ_iff.1 j.2
+    have hj3 : (j : ℕ) ≤ 3 := Nat.lt_succ_iff.1 j.isLt
     have e1 := Boussinesq.BoundaryBlowup.eventually_norm_sub_le_of_continuousOn (h.jets j hj3) ρ
       hs (half_pos hη)
     have e2 := (h.tendsto_ratio hs).eventually
@@ -722,7 +722,7 @@ private theorem exists_eventually_norm_iteratedFDeriv_comp_smul_le {h : ℝ^2 �
   refine ⟨Q + 1, by linarith, ?_⟩
   have hj : ∀ j : Fin 4, ∀ᶠ l in 𝓝 (1 : ℝ), ∀ y ∈ closedBall (0 : ℝ^2) ρ,
       ‖iteratedFDeriv ℝ j (fun x ↦ h (l • x)) y - iteratedFDeriv ℝ j h y‖ ≤ 1 := fun j ↦
-    eventually_norm_iteratedFDeriv_comp_smul_sub_le hh (Nat.lt_succ_iff.1 j.2) ρ one_pos
+    eventually_norm_iteratedFDeriv_comp_smul_sub_le hh (Nat.lt_succ_iff.1 j.isLt) ρ one_pos
   filter_upwards [Filter.eventually_all.2 hj] with l hl j hj3 y hy
   have h1 := hl ⟨j, Nat.lt_succ_iff.2 hj3⟩ y hy
   have h2 := hQ j hj3 y hy

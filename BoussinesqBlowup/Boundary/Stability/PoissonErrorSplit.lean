@@ -559,7 +559,7 @@ private theorem exists_poissonError_taylor : ∃ C : ℝ, ∀ y ∈ nearHalfDisc
   · have hb := B3 0 y hy
     rw [sub_zero, show (1 + 1 : ℕ) = 2 from rfl, Real.norm_eq_abs, hGeq 0 hy.1] at hb
     rw [p0, hℓ] at hb
-    have hL0 : (0 : ℝ) ≤ L := L.2
+    have hL0 : (0 : ℝ) ≤ L := L.val_nonneg
     calc |(∂[0] P.poissonError) y - E * y 1| = |(∂[0] P.poissonError) y - (0 + E * y 1)| := by
           ring_nf
       _ ≤ 2 * L * ‖y‖ ^ 2 := hb

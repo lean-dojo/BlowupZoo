@@ -143,7 +143,7 @@ structure IsUnstableContour (Λ : Finset ℂ) (r : ℝ) : Prop where
   /-- `Λ` is the spectrum in the open right half-plane. -/
   mem_iff : ∀ z : ℂ, z ∈ Λ ↔ z ∈ (linearizedGenerator D).spectrum ∧ 0 < z.re
   /-- The closed disc around a point of `Λ` contains no other spectral value. -/
-  isolated : ∀ μ ∈ Λ, closedBall μ r \ {μ} ⊆ (linearizedGenerator D).resolventSet
+  isolated : ∀ μ ∈ Λ, closedBall μ r \ {μ} ⊆ (linearizedGenerator D).boundedResolventSet
   /-- The closed discs are disjoint. -/
   disjoint : ∀ μ ∈ Λ, ∀ ν ∈ Λ, μ ≠ ν → Disjoint (closedBall μ r) (closedBall ν r)
   /-- Every point of `Λ` is an eigenvalue. -/
@@ -229,12 +229,12 @@ variable {D}
 /-- "`Γ_j` is a suitable contour containing `λ_j` but no other spectral values": the closed
 disc inside `Γ_j` meets the spectrum only in `λ_j`. -/
 theorem closedBall_diff_subset_resolventSet {μ : ℂ} (hμ : μ ∈ unstableEigenvalues D) :
-    closedBall μ (contourRadius D) \ {μ} ⊆ (linearizedGenerator D).resolventSet :=
+    closedBall μ (contourRadius D) \ {μ} ⊆ (linearizedGenerator D).boundedResolventSet :=
   (isUnstableContour D).isolated μ hμ
 
 /-- The contour `Γ_j` lies in the resolvent set. -/
 theorem sphere_subset_resolventSet {μ : ℂ} (hμ : μ ∈ unstableEigenvalues D) :
-    sphere μ (contourRadius D) ⊆ (linearizedGenerator D).resolventSet := fun _ hz ↦
+    sphere μ (contourRadius D) ⊆ (linearizedGenerator D).boundedResolventSet := fun _ hz ↦
   closedBall_diff_subset_resolventSet hμ
     ⟨sphere_subset_closedBall hz, ne_of_mem_sphere hz (contourRadius_pos D).ne'⟩
 
@@ -307,7 +307,7 @@ variable {D}
 /-- **The projection does not depend on the contour**: every circle around `λ_j` whose closed
 disc contains no other spectral value gives `P_{λ_j}`. -/
 theorem rieszProjection_eq_unstableProjection {μ : ℂ} (hμ : μ ∈ unstableEigenvalues D) {r : ℝ}
-    (hr : 0 < r) (hiso : closedBall μ r \ {μ} ⊆ (linearizedGenerator D).resolventSet) :
+    (hr : 0 < r) (hiso : closedBall μ r \ {μ} ⊆ (linearizedGenerator D).boundedResolventSet) :
     rieszProjection (linearizedGenerator D).resolvent μ r = unstableProjection D μ := by
   have hne : ∀ {ρ : ℝ} {z : ℂ}, 0 < ρ → z ∉ ball μ ρ → z ≠ μ := fun hρ hz h ↦
     hz (h ▸ mem_ball_self hρ)

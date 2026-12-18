@@ -353,7 +353,7 @@ theorem nodeRows_dX_recipe_split_ring (g : RingGeom) (β Cg : ℝ) :
   have hLP : ∀ j' : ℕ, L ^ j' ≤ (L + K.P ^ 2) ^ j' := fun j' ↦
     pow_le_pow_left₀ hL0 (le_add_of_nonneg_right (by positivity)) j'
   have h1 : ∀ j' ≤ i + 1, ∀ t ∈ Icc t₁ B.τ, ∀ ij : Analysis.Idx p.M,
-      (ij.1.1 : ℕ) + (ij.1.2 : ℕ) = 1 →
+      (ij.val.1 : ℕ) + (ij.val.2 : ℕ) = 1 →
       |iteratedDerivWithin j' R.Xt (Icc t₁ B.τ) t ij| ≤
           Layer.rowG c j' * (L + K.P ^ 2) ^ j' * ‖Analysis.Poly.linVec (R.Xt t)‖ := by
     intro j' hj' t ht ij hij
@@ -373,22 +373,25 @@ theorem nodeRows_dX_recipe_split_ring (g : RingGeom) (β Cg : ℝ) :
     exact mul_le_mul_of_nonneg_right
         (mul_le_mul_of_nonneg_left (hLP j') (by unfold Layer.rowG; positivity)) (norm_nonneg _)
   have hd : ∀ j' ≤ i + 1, ∀ t ∈ Icc t₁ B.τ, ∀ ij : Analysis.Idx p.M, 2 ≤
-      (ij.1.1 : ℕ) + (ij.1.2 : ℕ) →
+      (ij.val.1 : ℕ) + (ij.val.2 : ℕ) →
       |iteratedDerivWithin j' R.Xt (Icc t₁ B.τ) t ij| ≤
-        Layer.rowG c j' * (L + K.P ^ 2) ^ j' * K.P ^ ((ij.1.1 : ℕ) + (ij.1.2 : ℕ) - 1) * MX := by
+        Layer.rowG c j' * (L + K.P ^ 2) ^ j' * K.P ^ ((ij.val.1 : ℕ) + (ij.val.2 : ℕ) -
+            1) * MX := by
     intro j' hj' t ht ij _
     rw [hres j' t ht]
     refine (hXrows j' hj' t (hera ht) ij).trans ?_
-    have h0 : 0 ≤ (L + K.P ^ 2) ^ j' * K.P ^ ((ij.1.1 : ℕ) + (ij.1.2 : ℕ) - 1) * MX := by positivity
-    calc Layer.rowG c₁ j' * (L + K.P ^ 2) ^ j' * K.P ^ ((ij.1.1 : ℕ) + (ij.1.2 : ℕ) - 1) * MX
+    have h0 : 0 ≤ (L + K.P ^ 2) ^ j' * K.P ^ ((ij.val.1 : ℕ) + (ij.val.2 : ℕ) -
+        1) * MX := by positivity
+    calc Layer.rowG c₁ j' * (L + K.P ^ 2) ^ j' * K.P ^ ((ij.val.1 : ℕ) + (ij.val.2 : ℕ) - 1) * MX
         = Layer.rowG c₁ j' * ((L + K.P ^ 2) ^ j' * K.P ^
-          ((ij.1.1 : ℕ) + (ij.1.2 : ℕ) - 1) * MX) := by
+          ((ij.val.1 : ℕ) + (ij.val.2 : ℕ) - 1) * MX) := by
           ring
-      _ ≤ Layer.rowG c j' * ((L + K.P ^ 2) ^ j' * K.P ^ ((ij.1.1 : ℕ) + (ij.1.2 : ℕ) - 1) * MX) :=
+      _ ≤ Layer.rowG c j' * ((L + K.P ^ 2) ^ j' * K.P ^ ((ij.val.1 : ℕ) + (ij.val.2 : ℕ) - 1) *
+          MX) :=
           mul_le_mul_of_nonneg_right (hrow1 j') h0
       _ = _ := by ring
   have h0 : ∀ j' ≤ i + 1, ∀ t ∈ Icc t₁ B.τ, ∀ ij : Analysis.Idx p.M,
-      (ij.1.1 : ℕ) + (ij.1.2 : ℕ) = 0 →
+      (ij.val.1 : ℕ) + (ij.val.2 : ℕ) = 0 →
       |iteratedDerivWithin j' R.Xt (Icc t₁ B.τ) t ij| ≤
           Layer.rowG c j' * (L + K.P ^ 2) ^ j' * MX := by
     intro j' hj' t ht ij hij
@@ -547,17 +550,20 @@ theorem nodeRows_dX_node_split_ring (g : RingGeom) (β Cg : ℝ) :
   have hA0 : ∀ j deg t, 0 ≤ A j deg t := fun j deg t ↦ by
     simp only [hA]; unfold Layer.rowG; positivity
   have hAX : ∀ j' ≤ i + 1, ∀ t ∈ Icc t₁ B.τ, ∀ ij : Analysis.Idx p.M,
-      |iteratedDerivWithin j' R.Xt (Icc t₁ B.τ) t ij| ≤ A j' ((ij.1.1 : ℕ) + (ij.1.2 : ℕ)) t := by
+      |iteratedDerivWithin j' R.Xt (Icc t₁ B.τ) t ij| ≤ A j' ((ij.val.1 : ℕ) + (ij.val.2 :
+          ℕ)) t := by
     intro j' hj' t ht ij
     rw [hres j' t ht]
     refine (hXrows j' hj' t (hera ht) ij).trans ?_
     simp only [hA]
-    have h0 : 0 ≤ (L + K.P ^ 2) ^ j' * K.P ^ ((ij.1.1 : ℕ) + (ij.1.2 : ℕ) - 1) * MX := by positivity
-    calc Layer.rowG c₁ j' * (L + K.P ^ 2) ^ j' * K.P ^ ((ij.1.1 : ℕ) + (ij.1.2 : ℕ) - 1) * MX
+    have h0 : 0 ≤ (L + K.P ^ 2) ^ j' * K.P ^ ((ij.val.1 : ℕ) + (ij.val.2 : ℕ) -
+        1) * MX := by positivity
+    calc Layer.rowG c₁ j' * (L + K.P ^ 2) ^ j' * K.P ^ ((ij.val.1 : ℕ) + (ij.val.2 : ℕ) - 1) * MX
         = Layer.rowG c₁ j' * ((L + K.P ^ 2) ^ j' * K.P ^
-          ((ij.1.1 : ℕ) + (ij.1.2 : ℕ) - 1) * MX) := by
+          ((ij.val.1 : ℕ) + (ij.val.2 : ℕ) - 1) * MX) := by
           ring
-      _ ≤ Layer.rowG c' j' * ((L + K.P ^ 2) ^ j' * K.P ^ ((ij.1.1 : ℕ) + (ij.1.2 : ℕ) - 1) * MX) :=
+      _ ≤ Layer.rowG c' j' * ((L + K.P ^ 2) ^ j' * K.P ^ ((ij.val.1 : ℕ) + (ij.val.2 : ℕ) - 1) *
+          MX) :=
           mul_le_mul_of_nonneg_right (hrow1 j') h0
       _ = _ := by ring
   have hX := Layer.nodeRows_poly ht₁τ R.Xt hXsm' hA0 hAX (mt + 1)

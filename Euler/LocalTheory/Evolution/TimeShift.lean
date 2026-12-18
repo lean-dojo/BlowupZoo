@@ -39,7 +39,7 @@ def shiftTimeMap (S T a : ℝ) (ha : 0 ≤ a) (haT : a + T ≤ S) :
     C(Icc (0 : ℝ) T, Icc (0 : ℝ) S) where
   toFun t := ⟨a + t, add_nonneg ha t.property.1,
     (add_le_add le_rfl t.property.2).trans haT⟩
-  continuous_toFun := (continuous_subtype_val.const_add a).subtype_mk _
+  continuous_toFun := (continuous_subtypeVal.const_add a).subtype_mk _
 
 /-- The shifted time is `a + t`. -/
 @[simp] theorem shiftTimeMap_val (S T a : ℝ) (ha : 0 ≤ a) (haT : a + T ≤ S)

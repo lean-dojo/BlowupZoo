@@ -336,7 +336,8 @@ private def slowAdvectionCoordinate (hT : 0 < T) (G : VPmap) (z g : VP) (i : Fin
   let g' := map (ContinuousLinearMap.apply ℝ Vec3 (coordinateDirection i, 0))
     (hierarchyTwistedSliceDerivative hT g)
   let coframeRow := map (ContinuousLinearMap.compL ℝ Vec3 Vec3 ℝ (EuclideanSpace.proj i)) G
-  applyField (map (smulRightL ℝ ℝ Vec3 (ContinuousLinearMap.id ℝ ℝ)) g') (applyField coframeRow z)
+  applyField (map (smulRightL ℝ ℝ ℝ ℝ Vec3 (ContinuousLinearMap.id ℝ ℝ)) g')
+    (applyField coframeRow z)
 
 private theorem slowAdvectionCoordinate_apply (hT : 0 < T) (G : VPmap) (z g : VP) (i : Fin 3)
     {t : ℝ} (ht : t ∈ Icc 0 T) (x : Vec3 × ℝ) :

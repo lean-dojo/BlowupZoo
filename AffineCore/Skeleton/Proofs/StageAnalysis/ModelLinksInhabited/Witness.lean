@@ -817,289 +817,217 @@ theorem wit_valid (W : StageWindows) (P : DesignParams)
     kPsiG_pos := by
       change (0 : ℝ) < modelLinksInhabitedKPsiG W; exact lt_of_lt_of_le one_pos (le_max_left _ _)
 
-/-- The witness letters dominate the windows and the design: each clause of `Dominates` holds
-because the letter is a maximum that contains the required lower bound. -/
-theorem wit_dominates (W : StageWindows) (P : DesignParams)
+/-- Part of `wit_dominates`: the blend, initial-value, older-layer and `kRed` clauses. -/
+private theorem wit_dominates_blend (W : StageWindows) (P : DesignParams)
     (κ : ModelLinksInhabitedKs) :
-    (modelLinksInhabitedWit W P κ).Dominates W P where
-    kBlendPrev_dom := by
-      change 3 * Real.exp 1 * (modelLinksInhabitedKF W) ≤ modelLinksInhabitedKBlendPrev W
-      exact le_trans (le_rfl) (le_max_right _ _)
-    kBlendDrift_dom := by
-      change ((modelLinksInhabitedKRhoRate W) + (modelLinksInhabitedKE1 W)) +
-          (4 * W.Cvth + 8 * W.Cvth ^ 2 + 1) * (modelLinksInhabitedKBlendPrev W) +
-          (modelLinksInhabitedKGrowthDrift W) ≤ modelLinksInhabitedKBlendDrift W
-      exact le_trans (le_rfl) (le_max_right _ _)
-    kBlendGain_dom := by
-      change (modelLinksInhabitedKGamma W) + (modelLinksInhabitedKTrack W P) +
-          (modelLinksInhabitedKGamma W) * (modelLinksInhabitedKTrack W P) ≤
-          modelLinksInhabitedKBlendGain W P
-      exact le_trans (le_rfl) (le_max_right _ _)
-    kChi1_dom := by
-      change 2 * ((modelLinksInhabitedKGrowthDrift W) + (modelLinksInhabitedKBlendDrift W)) ≤
-          kChi1 W
-      exact le_trans (le_rfl) (le_max_right _ _)
-    kW0_dom := by
-      change (modelLinksInhabitedKBlendPrev W) ≤ modelLinksInhabitedKW0 W
-      exact le_trans (le_rfl) (le_max_right _ _)
-    kE4_dom := by
-      change 4 * (modelLinksInhabitedKBlendPrev W) ≤ modelLinksInhabitedKE4 W
-      exact le_trans (le_max_left _ _) (le_max_right _ _)
-    kV0_dom := by
-      change (modelLinksInhabitedKTrack W P) + (modelLinksInhabitedKBlendDrift W) +
-          (modelLinksInhabitedKGyr W) + (modelLinksInhabitedKTrack W P) *
-          (modelLinksInhabitedKBlendDrift W) + (modelLinksInhabitedKTrack W P) *
-          (modelLinksInhabitedKGyr W) + (modelLinksInhabitedKBlendDrift W) *
-          (modelLinksInhabitedKGyr W) + (modelLinksInhabitedKTrack W P) *
-          (modelLinksInhabitedKBlendDrift W) * (modelLinksInhabitedKGyr W) ≤
-          modelLinksInhabitedKV0 W P
-      exact le_trans (le_max_left _ _) (le_max_right _ _)
-    kZetaLen_dom := by
-      change (modelLinksInhabitedKChi W P κ) ≤ modelLinksInhabitedKZetaLen W P κ
-      exact le_trans (le_max_left _ _) (le_max_right _ _)
-    kOmegaPrev_dom := by
-      change (modelLinksInhabitedKBlendPrev W) ≤ modelLinksInhabitedKOmegaPrev W P κ
-      exact le_trans (le_max_left _ _) (le_max_right _ _)
-    kOmegaIncr_dom := by
-      change (3 / 2) * (3 * W.Cvth) * W.CT ≤ modelLinksInhabitedKOmegaIncr W
-      exact le_trans (le_max_left _ _) (le_max_right _ _)
-    kRhoIncr_dom := by
-      change (modelLinksInhabitedKRhoRate W) * W.CT ≤ modelLinksInhabitedKRhoIncr W
-      exact le_trans (le_rfl) (le_max_right _ _)
-    kLogPHold_dom := by
-      change 2 * (modelLinksInhabitedKCalG W) *
-          max (2 * W.CW) (max (2 * W.CWall) (W.vbar + 3 / 2)) * W.CT ≤
-          modelLinksInhabitedKLogPHold W
-      exact le_trans (le_max_left _ _) (le_max_right _ _)
-    kAmpHold_dom := by
-      change (modelLinksInhabitedKClock) + 2 * (modelLinksInhabitedKRhoIncr W) +
-          2 * (modelLinksInhabitedKLogPHold W) ≤ modelLinksInhabitedKAmpHold W
-      exact le_trans (le_max_left _ _) (le_max_right _ _)
-    kVarthetaFloor_dom := by
-      change (modelLinksInhabitedKVarthetaLand W P κ) +
-          2 * (modelLinksInhabitedKVarthetaRate W) *
-          W.CT ≤ modelLinksInhabitedKVarthetaFloor W P κ
-      exact le_trans (le_max_left _ _) (le_max_right _ _)
-    kEpsA_dom := by
-      change (modelLinksInhabitedKClock) + 2 * (modelLinksInhabitedKRhoRate W) * W.CS +
-          8 * (modelLinksInhabitedKCalG W) * W.CWall * W.CS ≤ modelLinksInhabitedKEpsA W
-      exact le_trans (le_max_left _ _) (le_max_right _ _)
-    kKappa_dom := by
-      change (modelLinksInhabitedKRhoRate W) * W.CS ≤ modelLinksInhabitedKKappa W
-      exact le_trans (le_max_left _ _) (le_max_right _ _)
-    kHoldMass_dom1 := by
-      change 1 ≤ modelLinksInhabitedKHoldMass W P κ
-      exact le_trans (le_max_left _ _) (le_max_right _ _)
-    kOmRate_dom := by
-      change (9 / 2) * W.Cvth ≤ modelLinksInhabitedKOmRate W
-      exact le_trans (le_rfl) (le_max_right _ _)
-    kLogPRate_dom := by
-      change 2 * (modelLinksInhabitedKCalG W) *
-          max (2 * W.CW) (max (2 * W.CWall) (W.vbar + 3 / 2)) ≤ modelLinksInhabitedKLogPRate W
-      exact le_trans (le_rfl) (le_max_right _ _)
-    kOmegaIncr_dom2 := by
-      change (modelLinksInhabitedKOmRate W) * W.CT ≤ modelLinksInhabitedKOmegaIncr W
-      exact le_trans (le_max_of_le_right (le_rfl)) (le_max_right _ _)
-    kLogPHold_dom2 := by
-      change (modelLinksInhabitedKLogPRate W) * W.CT ≤ modelLinksInhabitedKLogPHold W
-      exact le_trans (le_max_of_le_right (le_rfl)) (le_max_right _ _)
-    kE23_dom := by
-      change 10 * W.CW * W.Cvth ≤ modelLinksInhabitedKRhoRate W
-      exact le_trans (le_rfl) (le_max_right _ _)
-    kE1_dom := by
-      change 40 * W.CW * W.Cvth ^ 2 ≤ modelLinksInhabitedKE1 W
-      exact le_trans (le_rfl) (le_max_right _ _)
-    kSigmaSum_dom := by
-      change 16 * W.Cvth ^ 2 * (W.CW + W.CWall + 1) ≤ modelLinksInhabitedKSigmaSum W P
-      exact le_trans (le_max_left _ _) (le_max_right _ _)
-    kSigmaEps_dom := by
-      change (modelLinksInhabitedKSigmaSum W P) ≤ modelLinksInhabitedKSigmaEps W P
-      exact le_trans (le_rfl) (le_max_right _ _)
-    kOldGrad_dom := by
-      change 4 * W.Cvth + 2 ≤ kOldGrad W
-      exact le_trans (le_rfl) (le_max_right _ _)
-    kF_dom := by
-      change (modelLinksInhabitedKE1 W) + 4 * (W.Cvth + 1) * (modelLinksInhabitedKRhoRate W) ≤
-          modelLinksInhabitedKF W
-      exact le_trans (le_rfl) (le_max_right _ _)
-    kD_dom := by
-      change 5 / 2 ≤ modelLinksInhabitedKD
-      exact le_trans (le_rfl) (le_max_right _ _)
-    kDsym_dom1 := by
-      change (modelLinksInhabitedKBlendPrev W) ≤ modelLinksInhabitedKDsym W P κ
-      exact le_trans (le_max_left _ _) (le_max_right _ _)
-    kRed_dom_c1 := by
-      change (modelLinksInhabitedKKappa W) * (1 + W.Cvth ^ 2) + 2 * W.Cvth ^ 2 ≤
-          modelLinksInhabitedKRed W P
-      exact le_trans (le_max_left _ _) (le_max_right _ _)
-    kRed_dom_c2 := by
-      change (modelLinksInhabitedKEpsA W) + (modelLinksInhabitedKKappa W) +
-          (modelLinksInhabitedKEpsA W) * (modelLinksInhabitedKKappa W) ≤
-          modelLinksInhabitedKRed W P
-      exact le_trans (le_max_of_le_right (le_max_left _ _)) (le_max_right _ _)
-    kRed_dom_c3 := by
-      change 2 * (modelLinksInhabitedKKappa W) ≤ modelLinksInhabitedKRed W P
-      exact le_trans (le_max_of_le_right (le_max_of_le_right (le_max_left _ _))) (le_max_right _ _)
-    kRed_dom_c4 := by
-      change (modelLinksInhabitedKKappa W) + (modelLinksInhabitedKE4 W) +
-          (modelLinksInhabitedKKappa W) * (modelLinksInhabitedKE4 W) ≤
-          modelLinksInhabitedKRed W P
-      exact le_trans (le_max_of_le_right
-          (le_max_of_le_right (le_max_of_le_right (le_max_left _ _)))) (le_max_right _ _)
-    kRed_dom_d3 := by
-      change 4 * (modelLinksInhabitedKKappa W) + (modelLinksInhabitedKE4 W) +
-          2 * (modelLinksInhabitedKKappa W) * (modelLinksInhabitedKE4 W) ≤
-          modelLinksInhabitedKRed W P
-      exact le_trans (le_max_of_le_right
-          (le_max_of_le_right (le_max_of_le_right (le_max_of_le_right (le_max_left _ _)))))
-          (le_max_right _ _)
-    kRed_dom_d1 := by
-      change 6 * (modelLinksInhabitedKRhoRate W) ≤ modelLinksInhabitedKRed W P
-      exact le_trans (le_max_of_le_right
+    3 * Real.exp 1 * (modelLinksInhabitedKF W) ≤ modelLinksInhabitedKBlendPrev W ∧
+    ((modelLinksInhabitedKRhoRate W) + (modelLinksInhabitedKE1 W)) +
+        (4 * W.Cvth + 8 * W.Cvth ^ 2 + 1) * (modelLinksInhabitedKBlendPrev W) +
+        (modelLinksInhabitedKGrowthDrift W) ≤ modelLinksInhabitedKBlendDrift W ∧
+    (modelLinksInhabitedKGamma W) + (modelLinksInhabitedKTrack W P) +
+        (modelLinksInhabitedKGamma W) * (modelLinksInhabitedKTrack W P) ≤
+        modelLinksInhabitedKBlendGain W P ∧
+    2 * ((modelLinksInhabitedKGrowthDrift W) + (modelLinksInhabitedKBlendDrift W)) ≤
+        kChi1 W ∧
+    (modelLinksInhabitedKBlendPrev W) ≤ modelLinksInhabitedKW0 W ∧
+    4 * (modelLinksInhabitedKBlendPrev W) ≤ modelLinksInhabitedKE4 W ∧
+    (modelLinksInhabitedKTrack W P) + (modelLinksInhabitedKBlendDrift W) +
+        (modelLinksInhabitedKGyr W) + (modelLinksInhabitedKTrack W P) *
+        (modelLinksInhabitedKBlendDrift W) + (modelLinksInhabitedKTrack W P) *
+        (modelLinksInhabitedKGyr W) + (modelLinksInhabitedKBlendDrift W) *
+        (modelLinksInhabitedKGyr W) + (modelLinksInhabitedKTrack W P) *
+        (modelLinksInhabitedKBlendDrift W) * (modelLinksInhabitedKGyr W) ≤
+        modelLinksInhabitedKV0 W P ∧
+    (modelLinksInhabitedKChi W P κ) ≤ modelLinksInhabitedKZetaLen W P κ ∧
+    (modelLinksInhabitedKBlendPrev W) ≤ modelLinksInhabitedKOmegaPrev W P κ ∧
+    (3 / 2) * (3 * W.Cvth) * W.CT ≤ modelLinksInhabitedKOmegaIncr W ∧
+    (modelLinksInhabitedKRhoRate W) * W.CT ≤ modelLinksInhabitedKRhoIncr W ∧
+    2 * (modelLinksInhabitedKCalG W) *
+        max (2 * W.CW) (max (2 * W.CWall) (W.vbar + 3 / 2)) * W.CT ≤
+        modelLinksInhabitedKLogPHold W ∧
+    (modelLinksInhabitedKClock) + 2 * (modelLinksInhabitedKRhoIncr W) +
+        2 * (modelLinksInhabitedKLogPHold W) ≤ modelLinksInhabitedKAmpHold W ∧
+    (modelLinksInhabitedKVarthetaLand W P κ) +
+        2 * (modelLinksInhabitedKVarthetaRate W) *
+        W.CT ≤ modelLinksInhabitedKVarthetaFloor W P κ ∧
+    (modelLinksInhabitedKClock) + 2 * (modelLinksInhabitedKRhoRate W) * W.CS +
+        8 * (modelLinksInhabitedKCalG W) * W.CWall * W.CS ≤ modelLinksInhabitedKEpsA W ∧
+    (modelLinksInhabitedKRhoRate W) * W.CS ≤ modelLinksInhabitedKKappa W ∧
+    1 ≤ modelLinksInhabitedKHoldMass W P κ ∧
+    (9 / 2) * W.Cvth ≤ modelLinksInhabitedKOmRate W ∧
+    2 * (modelLinksInhabitedKCalG W) *
+        max (2 * W.CW) (max (2 * W.CWall) (W.vbar + 3 / 2)) ≤ modelLinksInhabitedKLogPRate W ∧
+    (modelLinksInhabitedKOmRate W) * W.CT ≤ modelLinksInhabitedKOmegaIncr W ∧
+    (modelLinksInhabitedKLogPRate W) * W.CT ≤ modelLinksInhabitedKLogPHold W ∧
+    10 * W.CW * W.Cvth ≤ modelLinksInhabitedKRhoRate W ∧
+    40 * W.CW * W.Cvth ^ 2 ≤ modelLinksInhabitedKE1 W ∧
+    16 * W.Cvth ^ 2 * (W.CW + W.CWall + 1) ≤ modelLinksInhabitedKSigmaSum W P ∧
+    (modelLinksInhabitedKSigmaSum W P) ≤ modelLinksInhabitedKSigmaEps W P ∧
+    4 * W.Cvth + 2 ≤ kOldGrad W ∧
+    (modelLinksInhabitedKE1 W) + 4 * (W.Cvth + 1) * (modelLinksInhabitedKRhoRate W) ≤
+        modelLinksInhabitedKF W ∧
+    5 / 2 ≤ modelLinksInhabitedKD ∧
+    (modelLinksInhabitedKBlendPrev W) ≤ modelLinksInhabitedKDsym W P κ ∧
+    (modelLinksInhabitedKKappa W) * (1 + W.Cvth ^ 2) + 2 * W.Cvth ^ 2 ≤
+        modelLinksInhabitedKRed W P ∧
+    (modelLinksInhabitedKEpsA W) + (modelLinksInhabitedKKappa W) +
+        (modelLinksInhabitedKEpsA W) * (modelLinksInhabitedKKappa W) ≤
+        modelLinksInhabitedKRed W P ∧
+    2 * (modelLinksInhabitedKKappa W) ≤ modelLinksInhabitedKRed W P ∧
+    (modelLinksInhabitedKKappa W) + (modelLinksInhabitedKE4 W) +
+        (modelLinksInhabitedKKappa W) * (modelLinksInhabitedKE4 W) ≤
+        modelLinksInhabitedKRed W P ∧
+    4 * (modelLinksInhabitedKKappa W) + (modelLinksInhabitedKE4 W) +
+        2 * (modelLinksInhabitedKKappa W) * (modelLinksInhabitedKE4 W) ≤
+        modelLinksInhabitedKRed W P ∧
+    6 * (modelLinksInhabitedKRhoRate W) ≤ modelLinksInhabitedKRed W P ∧
+    4 * (2 * W.Cphi + 4 * W.Cvth) ^ 2 + 32 * W.Cvth ^ 2 * (1 + P.cLam * P.H2) ≤
+        modelLinksInhabitedKRed W P ∧
+    4 * (kOldGrad W) ≤ modelLinksInhabitedKRed W P := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_,
+    ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · exact le_trans (le_rfl) (le_max_right _ _)
+  · exact le_trans (le_rfl) (le_max_right _ _)
+  · exact le_trans (le_rfl) (le_max_right _ _)
+  · exact le_trans (le_rfl) (le_max_right _ _)
+  · exact le_trans (le_rfl) (le_max_right _ _)
+  · exact le_trans (le_max_left _ _) (le_max_right _ _)
+  · exact le_trans (le_max_left _ _) (le_max_right _ _)
+  · exact le_trans (le_max_left _ _) (le_max_right _ _)
+  · exact le_trans (le_max_left _ _) (le_max_right _ _)
+  · exact le_trans (le_max_left _ _) (le_max_right _ _)
+  · exact le_trans (le_rfl) (le_max_right _ _)
+  · exact le_trans (le_max_left _ _) (le_max_right _ _)
+  · exact le_trans (le_max_left _ _) (le_max_right _ _)
+  · exact le_trans (le_max_left _ _) (le_max_right _ _)
+  · exact le_trans (le_max_left _ _) (le_max_right _ _)
+  · exact le_trans (le_max_left _ _) (le_max_right _ _)
+  · exact le_trans (le_max_left _ _) (le_max_right _ _)
+  · exact le_trans (le_rfl) (le_max_right _ _)
+  · exact le_trans (le_rfl) (le_max_right _ _)
+  · exact le_trans (le_max_of_le_right (le_rfl)) (le_max_right _ _)
+  · exact le_trans (le_max_of_le_right (le_rfl)) (le_max_right _ _)
+  · exact le_trans (le_rfl) (le_max_right _ _)
+  · exact le_trans (le_rfl) (le_max_right _ _)
+  · exact le_trans (le_max_left _ _) (le_max_right _ _)
+  · exact le_trans (le_rfl) (le_max_right _ _)
+  · exact le_trans (le_rfl) (le_max_right _ _)
+  · exact le_trans (le_rfl) (le_max_right _ _)
+  · exact le_trans (le_rfl) (le_max_right _ _)
+  · exact le_trans (le_max_left _ _) (le_max_right _ _)
+  · exact le_trans (le_max_left _ _) (le_max_right _ _)
+  · exact le_trans (le_max_of_le_right (le_max_left _ _)) (le_max_right _ _)
+  · exact le_trans (le_max_of_le_right (le_max_of_le_right (le_max_left _ _))) (le_max_right _ _)
+  · exact le_trans (le_max_of_le_right
+        (le_max_of_le_right (le_max_of_le_right (le_max_left _ _)))) (le_max_right _ _)
+  · exact le_trans (le_max_of_le_right
+        (le_max_of_le_right (le_max_of_le_right (le_max_of_le_right (le_max_left _ _)))))
+        (le_max_right _ _)
+  · exact le_trans (le_max_of_le_right
+        (le_max_of_le_right (le_max_of_le_right
+          (le_max_of_le_right (le_max_of_le_right (le_max_left _ _)))))) (le_max_right _ _)
+  · exact le_trans (le_max_of_le_right
+        (le_max_of_le_right (le_max_of_le_right
+          (le_max_of_le_right (le_max_of_le_right (le_max_of_le_right (le_max_left _ _)))))))
+        (le_max_right _ _)
+  · exact le_trans (le_max_of_le_right
+        (le_max_of_le_right (le_max_of_le_right
           (le_max_of_le_right (le_max_of_le_right
-            (le_max_of_le_right (le_max_of_le_right (le_max_left _ _)))))) (le_max_right _ _)
-    kRed_dom_d2 := by
-      change 4 * (2 * W.Cphi + 4 * W.Cvth) ^ 2 + 32 * W.Cvth ^ 2 * (1 + P.cLam * P.H2) ≤
-          modelLinksInhabitedKRed W P
-      exact le_trans (le_max_of_le_right
-          (le_max_of_le_right (le_max_of_le_right
-            (le_max_of_le_right (le_max_of_le_right (le_max_of_le_right (le_max_left _ _)))))))
-          (le_max_right _ _)
-    kRed_dom_d4 := by
-      change 4 * (kOldGrad W) ≤ modelLinksInhabitedKRed W P
-      exact le_trans (le_max_of_le_right
-          (le_max_of_le_right (le_max_of_le_right
-            (le_max_of_le_right (le_max_of_le_right
-              (le_max_of_le_right (le_max_of_le_right (le_max_left _ _)))))))) (le_max_right _ _)
-    kARate_dom := by
-      change 2 * ((modelLinksInhabitedKRhoRate W) + (modelLinksInhabitedKLogPRate W)) ≤
-          modelLinksInhabitedKARate W
-      exact le_trans (le_rfl) (le_max_right _ _)
-    kCalG_dom := by
-      change 1 / 2 + 15 / 2 * W.Cvth ≤ modelLinksInhabitedKCalG W
-      exact le_trans (le_rfl) (le_max_right _ _)
-    kRhoRate_dom := by
-      change 10 * W.CW * W.Cvth ≤ modelLinksInhabitedKRhoRate W
-      exact le_trans (le_rfl) (le_max_right _ _)
-    kVarthetaRate_dom := by
-      change 20 * W.CW * W.Cvth ≤ modelLinksInhabitedKVarthetaRate W
-      exact le_trans (le_rfl) (le_max_right _ _)
-    kTail_dom := by
-      change 2 * ((5 * (1 + (modelLinksInhabitedKGyr W) / 2)) / W.zetaLo +
-          W.zetaHi * ((modelLinksInhabitedKBlendPrev W) / 2 + 3 * (P.cLam * P.H2 + 1) *
-            (1 + (modelLinksInhabitedKPhiSteer W P κ) / 2)) +
-          (4 + 2 * (modelLinksInhabitedKStageLen W P)) *
-          ((1 + (modelLinksInhabitedKGyr W) / 2) / W.zetaLo + 3 * W.zetaHi * W.Cvth)) ≤
-          modelLinksInhabitedKTail W P κ
-      exact le_trans (le_max_left _ _) (le_max_right _ _)
-    kTheta0_dom2 := by
-      change 1 + (modelLinksInhabitedKVarthetaHi W P κ) ≤ modelLinksInhabitedWit.theta0 W P κ
-      exact le_trans (le_max_left _ _) (le_max_right _ _)
-    kPsi_dom2 := by
-      change 3 / 2 + (modelLinksInhabitedKBlendPrev W) / 2 + (P.cLam * P.H2 + 1) *
-          (1 + (modelLinksInhabitedKPhiSteer W P κ) / 2) / 2 ≤ modelLinksInhabitedKPsi W P κ
-      exact le_trans (le_max_left _ _) (le_max_right _ _)
-    kTheta0_dom := by
-      change 3 / 2 ≤ modelLinksInhabitedWit.theta0 W P κ
-      exact le_trans (le_max_of_le_right (le_rfl)) (le_max_right _ _)
-    kPsi_dom := by
-      change 7 / 2 ≤ modelLinksInhabitedKPsi W P κ
-      exact le_trans (le_max_of_le_right (le_rfl)) (le_max_right _ _)
-    kRhoSteer_dom := by
-      change 8 * (modelLinksInhabitedKChi W P κ) + 4 * (kChi1 W) ≤
-          modelLinksInhabitedKRhoSteer W P κ
-      exact le_trans (le_rfl) (le_max_right _ _)
-    kZeta2_dom := by
-      change 2 * (modelLinksInhabitedKChi W P κ) + (kChi1 W) +
-          5 * (1 + P.cLam * P.H2) ^ 2 ≤ modelLinksInhabitedWit.zeta2 W P κ
-      exact le_trans (le_max_left _ _) (le_max_right _ _)
-    kVarthetaHi_dom := by
-      change 16 * (modelLinksInhabitedKChi W P κ) + 8 * (kChi1 W) + 1 ≤
-          modelLinksInhabitedKVarthetaHi W P κ
-      exact le_trans (le_max_left _ _) (le_max_right _ _)
-    kPhiSteer_dom := by
-      change (1 + 4 * (modelLinksInhabitedKChi W P κ) + 6 / (P.cLam * P.H2)) *
-          (8 + 2 * (P.cLam * P.H2) + 4 * (modelLinksInhabitedKChi W P κ) * (P.cLam * P.H2)) +
-          16 * (modelLinksInhabitedKChi W P κ) + 8 * (kChi1 W) + 1 ≤
-          modelLinksInhabitedKPhiSteer W P κ
-      exact le_trans (le_max_left _ _) (le_max_right _ _)
-    kHoldMass_dom2 := by
-      change 2 * ((modelLinksInhabitedKGyr W) + (modelLinksInhabitedKTau W P) +
-          2 * (modelLinksInhabitedKZetaLen W P κ) + 2) ≤ modelLinksInhabitedKHoldMass W P κ
-      exact le_trans (le_max_of_le_right (le_max_left _ _)) (le_max_right _ _)
-    kAmpHold_dom2 := by
-      change (modelLinksInhabitedKClock) + (modelLinksInhabitedKARate W) * W.CT ≤
-          modelLinksInhabitedKAmpHold W
-      exact le_trans (le_max_of_le_right (le_max_left _ _)) (le_max_right _ _)
-    kChi1_share := by
-      change 3 * (kChi1 W) ≤ modelLinksInhabitedKChi W P κ
-      exact le_trans (le_max_left _ _) (le_max_right _ _)
-    kRed_dom_vfloor := by
-      change 16 * (W.Cvth + 1) * P.cLam * P.H2 ≤ modelLinksInhabitedKRed W P
-      exact le_trans (le_max_of_le_right
-          (le_max_of_le_right (le_max_of_le_right
-            (le_max_of_le_right (le_max_of_le_right
-              (le_max_of_le_right (le_max_of_le_right (le_max_of_le_right (le_max_left _ _)))))))))
-          (le_max_right _ _)
-    kRed_dom_vfloor_b := by
-      change 16 * (W.Cvth + 1) * P.cLam * P.H2 + 51 ≤ modelLinksInhabitedKRed W P
-      exact le_trans (le_max_of_le_right
-          (le_max_of_le_right (le_max_of_le_right
-            (le_max_of_le_right (le_max_of_le_right
-              (le_max_of_le_right (le_max_of_le_right
-                (le_max_of_le_right (le_max_of_le_right (le_rfl)))))))))) (le_max_right _ _)
-    one_le_kClock := by
-      change 1 ≤ modelLinksInhabitedKClock
-      exact le_trans (le_max_left _ _) (le_max_right _ _)
-    kLogCoef_le_kTrack := by
-      change (modelLinksInhabitedKLogCoef W P) ≤ modelLinksInhabitedKTrack W P
-      exact le_trans (le_rfl) (le_max_right _ _)
-    kCalGsharp_dom := by
-      change (modelLinksInhabitedKAmpHold W) + 2 * (modelLinksInhabitedKVarthetaHi W P κ) +
-          (modelLinksInhabitedKSigmaEps W P) + 2 ≤ modelLinksInhabitedKCalGsharp W P κ
-      exact le_trans (le_rfl) (le_max_right _ _)
-    kGrowthDrift_dom := by
-      change 88 * W.CW * W.Cvth ^ 2 * W.CS ≤ modelLinksInhabitedKGrowthDrift W
-      exact le_trans (le_rfl) (le_max_right _ _)
-    kZetaLen_dom2 := by
-      change max (kChi1 W)
-          (3 * ((modelLinksInhabitedKRhoLand W P κ) +
-            max (modelLinksInhabitedKRhoIncr W) ((modelLinksInhabitedKRhoRate W) * W.CS))) ≤
-          modelLinksInhabitedKZetaLen W P κ
-      exact le_trans (le_max_of_le_right (le_max_left _ _)) (le_max_right _ _)
-    kKappa_dom2 := by
-      change (modelLinksInhabitedKRhoIncr W) + (modelLinksInhabitedKRhoRate W) * W.CT ≤
-          modelLinksInhabitedKKappa W
-      exact le_trans (le_max_of_le_right (le_max_left _ _)) (le_max_right _ _)
-    kGyr_dom := by
-      change (modelLinksInhabitedKEpsA W) + 2 * (modelLinksInhabitedKGrowthDrift W) + 16 ≤
-          modelLinksInhabitedKGyr W
-      exact le_trans (le_max_left _ _) (le_max_right _ _)
-    kAmpLand_chi1 := by
-      change 2 * (kChi1 W) ≤ modelLinksInhabitedKAmpLand W P κ
-      exact le_trans (le_max_left _ _) (le_max_right _ _)
-    kV0_dom2 := by
-      change (1 + (modelLinksInhabitedKLogCoef W P)) * (1 + (modelLinksInhabitedKEigen W)) *
-          (1 + 2 * (modelLinksInhabitedKGyr W)) * (1 + 2 * (kChi1 W)) ≤
-          1 + modelLinksInhabitedKV0 W P
-      have h : ((1 + (modelLinksInhabitedKLogCoef W P)) * (1 + (modelLinksInhabitedKEigen W)) *
-          (1 + 2 * (modelLinksInhabitedKGyr W)) * (1 + 2 * (kChi1 W))) - 1 ≤
-          modelLinksInhabitedKV0 W P := le_trans (le_max_of_le_right (le_rfl)) (le_max_right _ _)
-      linarith
-    kLogCoef_dom := by
-      change 16384 * W.CW * W.Cvth ^ 2 ≤ modelLinksInhabitedKLogCoef W P
-      exact le_trans (le_max_left _ _) (le_max_right _ _)
-    kOmegaPrev_dom2 := by
-      change 2 * ((modelLinksInhabitedKBlendPrev W) +
+            (le_max_of_le_right (le_max_of_le_right (le_max_left _ _)))))))) (le_max_right _ _)
+
+/-- Part of `wit_dominates`: the rate, tail, tilt and steer-tolerance clauses, from `kARate_dom` to
+`kChi_dom2`. -/
+private theorem wit_dominates_steer (W : StageWindows) (P : DesignParams)
+    (κ : ModelLinksInhabitedKs) :
+    2 * ((modelLinksInhabitedKRhoRate W) + (modelLinksInhabitedKLogPRate W)) ≤
+        modelLinksInhabitedKARate W ∧
+    1 / 2 + 15 / 2 * W.Cvth ≤ modelLinksInhabitedKCalG W ∧
+    10 * W.CW * W.Cvth ≤ modelLinksInhabitedKRhoRate W ∧
+    20 * W.CW * W.Cvth ≤ modelLinksInhabitedKVarthetaRate W ∧
+    2 * ((5 * (1 + (modelLinksInhabitedKGyr W) / 2)) / W.zetaLo +
+        W.zetaHi * ((modelLinksInhabitedKBlendPrev W) / 2 + 3 * (P.cLam * P.H2 + 1) *
+          (1 + (modelLinksInhabitedKPhiSteer W P κ) / 2)) +
+        (4 + 2 * (modelLinksInhabitedKStageLen W P)) *
+        ((1 + (modelLinksInhabitedKGyr W) / 2) / W.zetaLo + 3 * W.zetaHi * W.Cvth)) ≤
+        modelLinksInhabitedKTail W P κ ∧
+    1 + (modelLinksInhabitedKVarthetaHi W P κ) ≤ modelLinksInhabitedWit.theta0 W P κ ∧
+    3 / 2 + (modelLinksInhabitedKBlendPrev W) / 2 + (P.cLam * P.H2 + 1) *
+        (1 + (modelLinksInhabitedKPhiSteer W P κ) / 2) / 2 ≤ modelLinksInhabitedKPsi W P κ ∧
+    3 / 2 ≤ modelLinksInhabitedWit.theta0 W P κ ∧
+    7 / 2 ≤ modelLinksInhabitedKPsi W P κ ∧
+    8 * (modelLinksInhabitedKChi W P κ) + 4 * (kChi1 W) ≤
+        modelLinksInhabitedKRhoSteer W P κ ∧
+    2 * (modelLinksInhabitedKChi W P κ) + (kChi1 W) +
+        5 * (1 + P.cLam * P.H2) ^ 2 ≤ modelLinksInhabitedWit.zeta2 W P κ ∧
+    16 * (modelLinksInhabitedKChi W P κ) + 8 * (kChi1 W) + 1 ≤
+        modelLinksInhabitedKVarthetaHi W P κ ∧
+    (1 + 4 * (modelLinksInhabitedKChi W P κ) + 6 / (P.cLam * P.H2)) *
+        (8 + 2 * (P.cLam * P.H2) + 4 * (modelLinksInhabitedKChi W P κ) * (P.cLam * P.H2)) +
+        16 * (modelLinksInhabitedKChi W P κ) + 8 * (kChi1 W) + 1 ≤
+        modelLinksInhabitedKPhiSteer W P κ ∧
+    2 * ((modelLinksInhabitedKGyr W) + (modelLinksInhabitedKTau W P) +
+        2 * (modelLinksInhabitedKZetaLen W P κ) + 2) ≤ modelLinksInhabitedKHoldMass W P κ ∧
+    (modelLinksInhabitedKClock) + (modelLinksInhabitedKARate W) * W.CT ≤
+        modelLinksInhabitedKAmpHold W ∧
+    3 * (kChi1 W) ≤ modelLinksInhabitedKChi W P κ ∧
+    16 * (W.Cvth + 1) * P.cLam * P.H2 ≤ modelLinksInhabitedKRed W P ∧
+    16 * (W.Cvth + 1) * P.cLam * P.H2 + 51 ≤ modelLinksInhabitedKRed W P ∧
+    1 ≤ modelLinksInhabitedKClock ∧
+    (modelLinksInhabitedKLogCoef W P) ≤ modelLinksInhabitedKTrack W P ∧
+    (modelLinksInhabitedKAmpHold W) + 2 * (modelLinksInhabitedKVarthetaHi W P κ) +
+        (modelLinksInhabitedKSigmaEps W P) + 2 ≤ modelLinksInhabitedKCalGsharp W P κ ∧
+    88 * W.CW * W.Cvth ^ 2 * W.CS ≤ modelLinksInhabitedKGrowthDrift W ∧
+    max (kChi1 W)
+        (3 * ((modelLinksInhabitedKRhoLand W P κ) +
+          max (modelLinksInhabitedKRhoIncr W) ((modelLinksInhabitedKRhoRate W) * W.CS))) ≤
+        modelLinksInhabitedKZetaLen W P κ ∧
+    (modelLinksInhabitedKRhoIncr W) + (modelLinksInhabitedKRhoRate W) * W.CT ≤
+        modelLinksInhabitedKKappa W ∧
+    (modelLinksInhabitedKEpsA W) + 2 * (modelLinksInhabitedKGrowthDrift W) + 16 ≤
+        modelLinksInhabitedKGyr W ∧
+    2 * (kChi1 W) ≤ modelLinksInhabitedKAmpLand W P κ ∧
+    (1 + (modelLinksInhabitedKLogCoef W P)) * (1 + (modelLinksInhabitedKEigen W)) *
+        (1 + 2 * (modelLinksInhabitedKGyr W)) * (1 + 2 * (kChi1 W)) ≤
+        1 + modelLinksInhabitedKV0 W P ∧
+    16384 * W.CW * W.Cvth ^ 2 ≤ modelLinksInhabitedKLogCoef W P ∧
+    2 * ((modelLinksInhabitedKBlendPrev W) +
+        8 * ((modelLinksInhabitedKE4 W) +
+          2 * (4 * ((modelLinksInhabitedKRhoIncr W) +
+            2 * ((modelLinksInhabitedKRhoRate W) * W.CT)))) +
+        (48 * P.cLam * P.H2 * W.Cvth ^ 2 + 16 * (W.Cphi + 2 * W.Cvth) ^ 2)) ≤
+        modelLinksInhabitedKOmegaPrev W P κ ∧
+    2 * ((modelLinksInhabitedKBlendPrev W) +
+        (2 * ((modelLinksInhabitedKEpsA W) + 4 * (modelLinksInhabitedKARate W) * W.CT)) +
+        4 * (4 * ((modelLinksInhabitedKRhoIncr W) +
+          2 * ((modelLinksInhabitedKRhoRate W) * W.CT))) + (modelLinksInhabitedKE4 W) +
+        2 * (kChi1 W) +
+        4 * ((modelLinksInhabitedKBlendPrev W) +
           8 * ((modelLinksInhabitedKE4 W) +
             2 * (4 * ((modelLinksInhabitedKRhoIncr W) +
               2 * ((modelLinksInhabitedKRhoRate W) * W.CT)))) +
-          (48 * P.cLam * P.H2 * W.Cvth ^ 2 + 16 * (W.Cphi + 2 * W.Cvth) ^ 2)) ≤
-          modelLinksInhabitedKOmegaPrev W P κ
-      exact le_trans (le_max_of_le_right (le_max_left _ _)) (le_max_right _ _)
-    kOmegaPrev_dom3 := by
-      change 2 * ((modelLinksInhabitedKBlendPrev W) +
-          (2 * ((modelLinksInhabitedKEpsA W) + 4 * (modelLinksInhabitedKARate W) * W.CT)) +
+          (48 * P.cLam * P.H2 * W.Cvth ^ 2 + 16 * (W.Cphi + 2 * W.Cvth) ^ 2)) +
+        6 * (modelLinksInhabitedKRhoRate W) +
+        (48 * P.cLam * P.H2 * W.Cvth ^ 2 + 16 * (W.Cphi + 2 * W.Cvth) ^ 2) + 9 +
+        P.cLam *
+        (2 *
+          ((2 * ((modelLinksInhabitedKEpsA W) + 4 * (modelLinksInhabitedKARate W) * W.CT)) +
+            3 * (4 * ((modelLinksInhabitedKRhoIncr W) +
+              2 * ((modelLinksInhabitedKRhoRate W) * W.CT)))) +
+          12 * (((modelLinksInhabitedKBlendPrev W) +
+            8 * ((modelLinksInhabitedKE4 W) +
+              2 * (4 * ((modelLinksInhabitedKRhoIncr W) +
+                2 * ((modelLinksInhabitedKRhoRate W) * W.CT)))) +
+            (48 * P.cLam * P.H2 * W.Cvth ^ 2 + 16 * (W.Cphi + 2 * W.Cvth) ^ 2)) +
+        2 * (modelLinksInhabitedKRhoRate W)))) ≤ modelLinksInhabitedKOmegaPrev W P κ ∧
+    2 *
+        (6 * (((modelLinksInhabitedKBlendPrev W) +
+          8 * ((modelLinksInhabitedKE4 W) +
+            2 * (4 * ((modelLinksInhabitedKRhoIncr W) +
+              2 * ((modelLinksInhabitedKRhoRate W) * W.CT)))) +
+          (48 * P.cLam * P.H2 * W.Cvth ^ 2 + 16 * (W.Cphi + 2 * W.Cvth) ^ 2)) +
+        2 * (modelLinksInhabitedKRhoRate W)) + 2 * (kChi1 W) +
+        (modelLinksInhabitedKBlendPrev W) + 3 * (modelLinksInhabitedKRhoRate W) +
+        ((2 * ((modelLinksInhabitedKEpsA W) + 4 * (modelLinksInhabitedKARate W) * W.CT)) +
           4 * (4 * ((modelLinksInhabitedKRhoIncr W) +
             2 * ((modelLinksInhabitedKRhoRate W) * W.CT))) + (modelLinksInhabitedKE4 W) +
           2 * (kChi1 W) +
@@ -1108,205 +1036,208 @@ theorem wit_dominates (W : StageWindows) (P : DesignParams)
               2 * (4 * ((modelLinksInhabitedKRhoIncr W) +
                 2 * ((modelLinksInhabitedKRhoRate W) * W.CT)))) +
             (48 * P.cLam * P.H2 * W.Cvth ^ 2 + 16 * (W.Cphi + 2 * W.Cvth) ^ 2)) +
-          6 * (modelLinksInhabitedKRhoRate W) +
-          (48 * P.cLam * P.H2 * W.Cvth ^ 2 + 16 * (W.Cphi + 2 * W.Cvth) ^ 2) + 9 +
-          P.cLam *
-          (2 *
-            ((2 * ((modelLinksInhabitedKEpsA W) + 4 * (modelLinksInhabitedKARate W) * W.CT)) +
-              3 * (4 * ((modelLinksInhabitedKRhoIncr W) +
-                2 * ((modelLinksInhabitedKRhoRate W) * W.CT)))) +
-            12 * (((modelLinksInhabitedKBlendPrev W) +
-              8 * ((modelLinksInhabitedKE4 W) +
-                2 * (4 * ((modelLinksInhabitedKRhoIncr W) +
-                  2 * ((modelLinksInhabitedKRhoRate W) * W.CT)))) +
-              (48 * P.cLam * P.H2 * W.Cvth ^ 2 + 16 * (W.Cphi + 2 * W.Cvth) ^ 2)) +
-          2 * (modelLinksInhabitedKRhoRate W)))) ≤ modelLinksInhabitedKOmegaPrev W P κ
-      exact le_trans (le_max_of_le_right (le_max_of_le_right (le_max_left _ _))) (le_max_right _ _)
-    kChi_dom2 := by
-      change 2 *
-          (6 * (((modelLinksInhabitedKBlendPrev W) +
-            8 * ((modelLinksInhabitedKE4 W) +
-              2 * (4 * ((modelLinksInhabitedKRhoIncr W) +
-                2 * ((modelLinksInhabitedKRhoRate W) * W.CT)))) +
-            (48 * P.cLam * P.H2 * W.Cvth ^ 2 + 16 * (W.Cphi + 2 * W.Cvth) ^ 2)) +
-          2 * (modelLinksInhabitedKRhoRate W)) + 2 * (kChi1 W) +
-          (modelLinksInhabitedKBlendPrev W) + 3 * (modelLinksInhabitedKRhoRate W) +
-          ((2 * ((modelLinksInhabitedKEpsA W) + 4 * (modelLinksInhabitedKARate W) * W.CT)) +
-            4 * (4 * ((modelLinksInhabitedKRhoIncr W) +
-              2 * ((modelLinksInhabitedKRhoRate W) * W.CT))) + (modelLinksInhabitedKE4 W) +
-            2 * (kChi1 W) +
-            4 * ((modelLinksInhabitedKBlendPrev W) +
-              8 * ((modelLinksInhabitedKE4 W) +
-                2 * (4 * ((modelLinksInhabitedKRhoIncr W) +
-                  2 * ((modelLinksInhabitedKRhoRate W) * W.CT)))) +
-              (48 * P.cLam * P.H2 * W.Cvth ^ 2 + 16 * (W.Cphi + 2 * W.Cvth) ^ 2)) +
-            6 * (modelLinksInhabitedKRhoRate W)) / 2 +
-          (48 * P.cLam * P.H2 * W.Cvth ^ 2 + 16 * (W.Cphi + 2 * W.Cvth) ^ 2) / 2 +
-          2 * (3 + P.cLam) + W.Cvth ^ 2) ≤ modelLinksInhabitedKChi W P κ
-      exact le_trans (le_max_of_le_right (le_max_left _ _)) (le_max_right _ _)
-    one_le_kDev := by
-      change 1 ≤ modelLinksInhabitedKDev W P
-      exact le_trans (le_max_left _ _) (le_max_right _ _)
-    kDev_dom_blendPrev := by
-      change (modelLinksInhabitedKBlendPrev W) ≤ modelLinksInhabitedKDev W P
-      exact le_trans (le_max_of_le_right (le_max_left _ _)) (le_max_right _ _)
-    kDev_dom_drift := by
-      change 4 * ((modelLinksInhabitedKGrowthDrift W) +
-          (((modelLinksInhabitedKRhoRate W) + (modelLinksInhabitedKE1 W)) +
-            (4 * W.Cvth + 8 * W.Cvth ^ 2) * (modelLinksInhabitedKBlendPrev W))) ≤
-          modelLinksInhabitedKDev W P
-      exact le_trans (le_max_of_le_right (le_max_of_le_right (le_max_left _ _))) (le_max_right _ _)
-    kDev_dom_slope := by
-      change 8 * ((modelLinksInhabitedKLogCoef W P) + (modelLinksInhabitedKEigen W) +
-          (modelLinksInhabitedKGrowthDrift W) +
-          (((modelLinksInhabitedKRhoRate W) + (modelLinksInhabitedKE1 W)) +
-            (4 * W.Cvth + 8 * W.Cvth ^ 2) * (modelLinksInhabitedKBlendPrev W))) + 2 ≤
-          modelLinksInhabitedKDev W P
-      exact le_trans (le_max_of_le_right (le_max_of_le_right (le_max_of_le_right (le_rfl))))
-          (le_max_right _ _)
-    kTau_dom := by
-      change 2 * (4 * (modelLinksInhabitedKGrowthDrift W) + (modelLinksInhabitedKLogCoef W P) +
-          (modelLinksInhabitedKEigen W) + (modelLinksInhabitedKEpsA W) + 26) ≤
-          modelLinksInhabitedKTau W P
-      exact le_trans (le_max_left _ _) (le_max_right _ _)
-    kEpsA_dom2 := by
-      change (modelLinksInhabitedKClock) + 4 * (modelLinksInhabitedKRhoIncr W) +
-          4 * (modelLinksInhabitedKARate W) * W.CT ≤ modelLinksInhabitedKEpsA W
-      exact le_trans (le_max_of_le_right (le_rfl)) (le_max_right _ _)
-    kZeta2_dom3 := by
-      change (modelLinksInhabitedKZetaLen W P κ) +
-          (((modelLinksInhabitedWit.theta0 W P κ) + (modelLinksInhabitedKPsi W P κ)) * P.sStar) ^
-          2 + 5 * W.Cvth ≤ modelLinksInhabitedWit.zeta2 W P κ
-      exact le_trans (le_max_of_le_right (le_rfl)) (le_max_right _ _)
-    kAmpHold_dom3 := by
-      change (modelLinksInhabitedKEpsA W) ≤ modelLinksInhabitedKAmpHold W
-      exact le_trans (le_max_of_le_right (le_max_of_le_right (le_rfl))) (le_max_right _ _)
-    kKappa_dom3 := by
-      change (modelLinksInhabitedKRhoIncr W) + 2 * ((modelLinksInhabitedKRhoRate W) * W.CT) ≤
-          modelLinksInhabitedKKappa W
-      exact le_trans (le_max_of_le_right (le_max_of_le_right (le_rfl))) (le_max_right _ _)
-    kE4_dom2 := by
-      change 2 * ((kChi1 W) + (modelLinksInhabitedKBlendDrift W)) ≤
-          modelLinksInhabitedKE4 W
-      exact le_trans (le_max_of_le_right (le_rfl)) (le_max_right _ _)
-    kLogCoef_domB := by
-      change 16000 * W.CW + 1600 * (modelLinksInhabitedKBlendPrev W) + 720 * P.H1p +
-          9000 * W.CW * W.Cvth ≤ modelLinksInhabitedKLogCoef W P
-      exact le_trans (le_max_of_le_right (le_rfl)) (le_max_right _ _)
-    kEigen_domB := by
-      change 2 * (modelLinksInhabitedKEpsA W) + 4 * (modelLinksInhabitedKGrowthDrift W) +
-          8 * (((modelLinksInhabitedKRhoRate W) + (modelLinksInhabitedKE1 W)) +
-            (4 * W.Cvth + 8 * W.Cvth ^ 2) * (modelLinksInhabitedKBlendPrev W)) +
-          3 * (modelLinksInhabitedKF W) + 8 ≤ modelLinksInhabitedKEigen W
-      exact le_trans (le_max_left _ _) (le_max_right _ _)
-    kSigmaSum_dom2 := by
-      change 60 * W.CW * W.Cvth ^ 2 + 16 * W.CWall * W.Cvth * (W.Cphi + W.Cvth) +
-          16 * P.H1p * (W.Cphi + 2 * W.Cvth) + 8 * P.cLam * P.H2p ≤
-          modelLinksInhabitedKSigmaSum W P
-      exact le_trans (le_max_of_le_right (le_rfl)) (le_max_right _ _)
-    kChi1_le_kVsteer := by
-      change (kChi1 W) ≤ modelLinksInhabitedKVsteer W P κ
-      exact le_trans (le_max_left _ _) (le_max_right _ _)
-    kHoldMass_dom3 := by
-      change 2 * ((modelLinksInhabitedKCalGsharp W P κ) + (modelLinksInhabitedKTau W P) +
-          2 * (modelLinksInhabitedKZetaLen W P κ) + 2) ≤ modelLinksInhabitedKHoldMass W P κ
-      exact le_trans (le_max_of_le_right (le_max_of_le_right (le_rfl))) (le_max_right _ _)
-    kTail_dom2 := by
-      change 2 * ((5 * (1 + (modelLinksInhabitedKCalGsharp W P κ) / 2)) / W.zetaLo +
-          W.zetaHi * ((modelLinksInhabitedKBlendPrev W) / 2 + 3 * (P.cLam * P.H2 + 1) *
-            (1 + (modelLinksInhabitedKPhiSteer W P κ) / 2)) +
-          (4 + 2 * (modelLinksInhabitedKStageLen W P)) *
-          ((1 + (modelLinksInhabitedKCalGsharp W P κ) / 2) / W.zetaLo + 3 * W.zetaHi * W.Cvth)) ≤
-          modelLinksInhabitedKTail W P κ
-      exact le_trans (le_max_of_le_right (le_rfl)) (le_max_right _ _)
-    kGyr_domG := by
-      change 2 * (modelLinksInhabitedKEpsA W) + 4 * (modelLinksInhabitedKRhoIncr W) +
-          6 * (modelLinksInhabitedKGrowthDrift W) + 32 * W.Cvth + 6 ≤ modelLinksInhabitedKGyr W
-      exact le_trans (le_max_of_le_right (le_rfl)) (le_max_right _ _)
-    kGamma_domG := by
-      change (modelLinksInhabitedKEpsA W) + 3 * (modelLinksInhabitedKGrowthDrift W) +
-          16 * W.Cvth + 3 ≤ modelLinksInhabitedKGamma W
-      exact le_trans (le_max_left _ _) (le_max_right _ _)
-    kEigen_domG := by
-      change 16 * (modelLinksInhabitedKEpsA W) + 48 * (modelLinksInhabitedKRhoIncr W) +
-          64 * (modelLinksInhabitedKGrowthDrift W) + 256 * W.Cvth + 40 ≤
-          modelLinksInhabitedKEigen W
-      exact le_trans (le_max_of_le_right (le_rfl)) (le_max_right _ _)
-    au_dom := by
-      change 2 * (modelLinksInhabitedKGamma W) + 4 * (modelLinksInhabitedKLogCoef W P) + 1 ≤
-          modelLinksInhabitedKGrowthRate W P
-      exact le_trans (le_rfl) (le_max_right _ _)
-    kStageLen_domG := by
-      change 4 * (modelLinksInhabitedKGrowthRate W P) + 8 ≤ modelLinksInhabitedKStageLen W P
-      exact le_trans (le_max_left _ _) (le_max_right _ _)
-    kGamma_domB := by
-      change 5 * (modelLinksInhabitedKGrowthDrift W) +
-          8 * (((modelLinksInhabitedKRhoRate W) + (modelLinksInhabitedKE1 W)) +
-            (4 * W.Cvth + 8 * W.Cvth ^ 2) * (modelLinksInhabitedKBlendPrev W)) +
-          3 * (modelLinksInhabitedKF W) + 2 * (modelLinksInhabitedKEpsA W) + 6 ≤
-          modelLinksInhabitedKGamma W
-      exact le_trans (le_max_of_le_right (le_rfl)) (le_max_right _ _)
-    kTopPair_domB := by
-      change 2 * (modelLinksInhabitedKLogCoef W P) + 5 * (modelLinksInhabitedKGrowthDrift W) +
-          8 * (((modelLinksInhabitedKRhoRate W) + (modelLinksInhabitedKE1 W)) +
-            (4 * W.Cvth + 8 * W.Cvth ^ 2) * (modelLinksInhabitedKBlendPrev W)) +
-          4 * (modelLinksInhabitedKF W) + 2 * (modelLinksInhabitedKEpsA W) + 6 ≤
-          modelLinksInhabitedKTopPair W P
-      exact le_trans (le_max_left _ _) (le_max_right _ _)
-    kStageLen_dom2 := by
-      change 2 * (modelLinksInhabitedKTau W P) + 2 ≤ modelLinksInhabitedKStageLen W P
-      exact le_trans (le_max_of_le_right (le_rfl)) (le_max_right _ _)
-    kTopPair_domP := by
-      change (1 + (modelLinksInhabitedKLogCoef W P)) * (1 + (modelLinksInhabitedKEigen W)) *
-          (1 + (modelLinksInhabitedKGyr W)) ≤ 1 + modelLinksInhabitedKTopPair W P
-      have h : ((1 + (modelLinksInhabitedKLogCoef W P)) * (1 + (modelLinksInhabitedKEigen W)) *
-          (1 + (modelLinksInhabitedKGyr W))) - 1 ≤ modelLinksInhabitedKTopPair W P :=
-        le_trans (le_max_of_le_right (le_max_left _ _)) (le_max_right _ _)
-      linarith
-    kTopPair_dom := by
-      change 8 * (modelLinksInhabitedKLogCoef W P) + 2 * (modelLinksInhabitedKEigen W) +
-          4 * (modelLinksInhabitedKGyr W) + 6 * (modelLinksInhabitedKEpsA W) +
-          24 * (modelLinksInhabitedKGrowthDrift W) + 12 * (modelLinksInhabitedKRhoIncr W) +
-          96 * W.Cvth + 16 ≤ modelLinksInhabitedKTopPair W P
-      exact le_trans (le_max_of_le_right (le_max_of_le_right (le_rfl))) (le_max_right _ _)
-    kOldAmp_dom := by
-      change 2 ≤ (max 1 (2))
-      exact le_trans (le_rfl) (le_max_right _ _)
-    kTau_domG := by
-      change 2 * (modelLinksInhabitedKGrowthRate W P) ≤ modelLinksInhabitedKTau W P
-      exact le_trans (le_max_of_le_right (le_rfl)) (le_max_right _ _)
-    kPsiG_dom := by
-      change 168 * W.CW * W.zetaHi * W.CS ≤ modelLinksInhabitedKPsiG W
-      exact le_trans (le_max_left _ _) (le_max_right _ _)
-    kClock_domOld := by
-      change ((max 1 (2))) ≤ modelLinksInhabitedKClock
-      exact le_trans (le_max_of_le_right (le_rfl)) (le_max_right _ _)
-    kZetaLen_dom3 := by
-      change 4 * (modelLinksInhabitedKChi W P κ) ≤ modelLinksInhabitedKZetaLen W P κ
-      exact le_trans (le_max_of_le_right (le_max_of_le_right (le_rfl))) (le_max_right _ _)
-    kAmpLand_dom := by
-      change (modelLinksInhabitedKRhoLand W P κ) + (modelLinksInhabitedKGain W P κ) ≤
-          modelLinksInhabitedKAmpLand W P κ
-      exact le_trans (le_max_of_le_right (le_max_left _ _)) (le_max_right _ _)
-    kVarthetaHi_dom2 := by
-      change 2 * (4 * ((modelLinksInhabitedKRhoIncr W) +
-          2 * (modelLinksInhabitedKRhoRate W) * W.CT) +
-          2 * (((modelLinksInhabitedKRhoRate W) + (modelLinksInhabitedKE1 W)) +
-            (4 * W.Cvth + 8 * W.Cvth ^ 2) * (modelLinksInhabitedKBlendPrev W)) +
-          4 * (modelLinksInhabitedKChi W P κ) + 2 * (modelLinksInhabitedKGrowthDrift W)) + 2 ≤
-          modelLinksInhabitedKVarthetaHi W P κ
-      exact le_trans (le_max_of_le_right (le_max_left _ _)) (le_max_right _ _)
-    kVarthetaFloor_dom2 := by
-      change 2 * ((modelLinksInhabitedKRhoIncr W) +
-          2 * (modelLinksInhabitedKRhoRate W) * W.CT) +
-          (((modelLinksInhabitedKRhoRate W) + (modelLinksInhabitedKE1 W)) +
-            (4 * W.Cvth + 8 * W.Cvth ^ 2) * (modelLinksInhabitedKBlendPrev W)) +
-          2 * (modelLinksInhabitedKChi W P κ) + 2 * (modelLinksInhabitedKGrowthDrift W) + 2 ≤
-          modelLinksInhabitedKVarthetaFloor W P κ
-      exact le_trans (le_max_of_le_right (le_max_left _ _)) (le_max_right _ _)
-    kPsiG_dom2 := by
-      change 336 * W.CW * W.CS ≤ modelLinksInhabitedKPsiG W
-      exact le_trans (le_max_of_le_right (le_rfl)) (le_max_right _ _)
+          6 * (modelLinksInhabitedKRhoRate W)) / 2 +
+        (48 * P.cLam * P.H2 * W.Cvth ^ 2 + 16 * (W.Cphi + 2 * W.Cvth) ^ 2) / 2 +
+        2 * (3 + P.cLam) + W.Cvth ^ 2) ≤ modelLinksInhabitedKChi W P κ := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_,
+    ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · exact le_trans (le_rfl) (le_max_right _ _)
+  · exact le_trans (le_rfl) (le_max_right _ _)
+  · exact le_trans (le_rfl) (le_max_right _ _)
+  · exact le_trans (le_rfl) (le_max_right _ _)
+  · exact le_trans (le_max_left _ _) (le_max_right _ _)
+  · exact le_trans (le_max_left _ _) (le_max_right _ _)
+  · exact le_trans (le_max_left _ _) (le_max_right _ _)
+  · exact le_trans (le_max_of_le_right (le_rfl)) (le_max_right _ _)
+  · exact le_trans (le_max_of_le_right (le_rfl)) (le_max_right _ _)
+  · exact le_trans (le_rfl) (le_max_right _ _)
+  · exact le_trans (le_max_left _ _) (le_max_right _ _)
+  · exact le_trans (le_max_left _ _) (le_max_right _ _)
+  · exact le_trans (le_max_left _ _) (le_max_right _ _)
+  · exact le_trans (le_max_of_le_right (le_max_left _ _)) (le_max_right _ _)
+  · exact le_trans (le_max_of_le_right (le_max_left _ _)) (le_max_right _ _)
+  · exact le_trans (le_max_left _ _) (le_max_right _ _)
+  · exact le_trans (le_max_of_le_right
+        (le_max_of_le_right (le_max_of_le_right
+          (le_max_of_le_right (le_max_of_le_right
+            (le_max_of_le_right (le_max_of_le_right (le_max_of_le_right (le_max_left _ _)))))))))
+        (le_max_right _ _)
+  · exact le_trans (le_max_of_le_right
+        (le_max_of_le_right (le_max_of_le_right
+          (le_max_of_le_right (le_max_of_le_right
+            (le_max_of_le_right (le_max_of_le_right
+              (le_max_of_le_right (le_max_of_le_right (le_rfl)))))))))) (le_max_right _ _)
+  · exact le_trans (le_max_left _ _) (le_max_right _ _)
+  · exact le_trans (le_rfl) (le_max_right _ _)
+  · exact le_trans (le_rfl) (le_max_right _ _)
+  · exact le_trans (le_rfl) (le_max_right _ _)
+  · exact le_trans (le_max_of_le_right (le_max_left _ _)) (le_max_right _ _)
+  · exact le_trans (le_max_of_le_right (le_max_left _ _)) (le_max_right _ _)
+  · exact le_trans (le_max_left _ _) (le_max_right _ _)
+  · exact le_trans (le_max_left _ _) (le_max_right _ _)
+  · have h : ((1 + (modelLinksInhabitedKLogCoef W P)) * (1 + (modelLinksInhabitedKEigen W)) *
+        (1 + 2 * (modelLinksInhabitedKGyr W)) * (1 + 2 * (kChi1 W))) - 1 ≤
+        modelLinksInhabitedKV0 W P := le_trans (le_max_of_le_right (le_rfl)) (le_max_right _ _)
+    linarith
+  · exact le_trans (le_max_left _ _) (le_max_right _ _)
+  · exact le_trans (le_max_of_le_right (le_max_left _ _)) (le_max_right _ _)
+  · exact le_trans (le_max_of_le_right (le_max_of_le_right (le_max_left _ _))) (le_max_right _ _)
+  · exact le_trans (le_max_of_le_right (le_max_left _ _)) (le_max_right _ _)
+
+/-- Part of `wit_dominates`: the deviation, growth-rate, stage-length and top-pair clauses, from
+`one_le_kDev` to `kPsiG_dom2`. -/
+private theorem wit_dominates_growth (W : StageWindows) (P : DesignParams)
+    (κ : ModelLinksInhabitedKs) :
+    1 ≤ modelLinksInhabitedKDev W P ∧
+    (modelLinksInhabitedKBlendPrev W) ≤ modelLinksInhabitedKDev W P ∧
+    4 * ((modelLinksInhabitedKGrowthDrift W) +
+        (((modelLinksInhabitedKRhoRate W) + (modelLinksInhabitedKE1 W)) +
+          (4 * W.Cvth + 8 * W.Cvth ^ 2) * (modelLinksInhabitedKBlendPrev W))) ≤
+        modelLinksInhabitedKDev W P ∧
+    8 * ((modelLinksInhabitedKLogCoef W P) + (modelLinksInhabitedKEigen W) +
+        (modelLinksInhabitedKGrowthDrift W) +
+        (((modelLinksInhabitedKRhoRate W) + (modelLinksInhabitedKE1 W)) +
+          (4 * W.Cvth + 8 * W.Cvth ^ 2) * (modelLinksInhabitedKBlendPrev W))) + 2 ≤
+        modelLinksInhabitedKDev W P ∧
+    2 * (4 * (modelLinksInhabitedKGrowthDrift W) + (modelLinksInhabitedKLogCoef W P) +
+        (modelLinksInhabitedKEigen W) + (modelLinksInhabitedKEpsA W) + 26) ≤
+        modelLinksInhabitedKTau W P ∧
+    (modelLinksInhabitedKClock) + 4 * (modelLinksInhabitedKRhoIncr W) +
+        4 * (modelLinksInhabitedKARate W) * W.CT ≤ modelLinksInhabitedKEpsA W ∧
+    (modelLinksInhabitedKZetaLen W P κ) +
+        (((modelLinksInhabitedWit.theta0 W P κ) + (modelLinksInhabitedKPsi W P κ)) * P.sStar) ^
+        2 + 5 * W.Cvth ≤ modelLinksInhabitedWit.zeta2 W P κ ∧
+    (modelLinksInhabitedKEpsA W) ≤ modelLinksInhabitedKAmpHold W ∧
+    (modelLinksInhabitedKRhoIncr W) + 2 * ((modelLinksInhabitedKRhoRate W) * W.CT) ≤
+        modelLinksInhabitedKKappa W ∧
+    2 * ((kChi1 W) + (modelLinksInhabitedKBlendDrift W)) ≤
+        modelLinksInhabitedKE4 W ∧
+    16000 * W.CW + 1600 * (modelLinksInhabitedKBlendPrev W) + 720 * P.H1p +
+        9000 * W.CW * W.Cvth ≤ modelLinksInhabitedKLogCoef W P ∧
+    2 * (modelLinksInhabitedKEpsA W) + 4 * (modelLinksInhabitedKGrowthDrift W) +
+        8 * (((modelLinksInhabitedKRhoRate W) + (modelLinksInhabitedKE1 W)) +
+          (4 * W.Cvth + 8 * W.Cvth ^ 2) * (modelLinksInhabitedKBlendPrev W)) +
+        3 * (modelLinksInhabitedKF W) + 8 ≤ modelLinksInhabitedKEigen W ∧
+    60 * W.CW * W.Cvth ^ 2 + 16 * W.CWall * W.Cvth * (W.Cphi + W.Cvth) +
+        16 * P.H1p * (W.Cphi + 2 * W.Cvth) + 8 * P.cLam * P.H2p ≤
+        modelLinksInhabitedKSigmaSum W P ∧
+    (kChi1 W) ≤ modelLinksInhabitedKVsteer W P κ ∧
+    2 * ((modelLinksInhabitedKCalGsharp W P κ) + (modelLinksInhabitedKTau W P) +
+        2 * (modelLinksInhabitedKZetaLen W P κ) + 2) ≤ modelLinksInhabitedKHoldMass W P κ ∧
+    2 * ((5 * (1 + (modelLinksInhabitedKCalGsharp W P κ) / 2)) / W.zetaLo +
+        W.zetaHi * ((modelLinksInhabitedKBlendPrev W) / 2 + 3 * (P.cLam * P.H2 + 1) *
+          (1 + (modelLinksInhabitedKPhiSteer W P κ) / 2)) +
+        (4 + 2 * (modelLinksInhabitedKStageLen W P)) *
+        ((1 + (modelLinksInhabitedKCalGsharp W P κ) / 2) / W.zetaLo + 3 * W.zetaHi * W.Cvth)) ≤
+        modelLinksInhabitedKTail W P κ ∧
+    2 * (modelLinksInhabitedKEpsA W) + 4 * (modelLinksInhabitedKRhoIncr W) +
+        6 * (modelLinksInhabitedKGrowthDrift W) + 32 * W.Cvth + 6 ≤ modelLinksInhabitedKGyr W ∧
+    (modelLinksInhabitedKEpsA W) + 3 * (modelLinksInhabitedKGrowthDrift W) +
+        16 * W.Cvth + 3 ≤ modelLinksInhabitedKGamma W ∧
+    16 * (modelLinksInhabitedKEpsA W) + 48 * (modelLinksInhabitedKRhoIncr W) +
+        64 * (modelLinksInhabitedKGrowthDrift W) + 256 * W.Cvth + 40 ≤
+        modelLinksInhabitedKEigen W ∧
+    2 * (modelLinksInhabitedKGamma W) + 4 * (modelLinksInhabitedKLogCoef W P) + 1 ≤
+        modelLinksInhabitedKGrowthRate W P ∧
+    4 * (modelLinksInhabitedKGrowthRate W P) + 8 ≤ modelLinksInhabitedKStageLen W P ∧
+    5 * (modelLinksInhabitedKGrowthDrift W) +
+        8 * (((modelLinksInhabitedKRhoRate W) + (modelLinksInhabitedKE1 W)) +
+          (4 * W.Cvth + 8 * W.Cvth ^ 2) * (modelLinksInhabitedKBlendPrev W)) +
+        3 * (modelLinksInhabitedKF W) + 2 * (modelLinksInhabitedKEpsA W) + 6 ≤
+        modelLinksInhabitedKGamma W ∧
+    2 * (modelLinksInhabitedKLogCoef W P) + 5 * (modelLinksInhabitedKGrowthDrift W) +
+        8 * (((modelLinksInhabitedKRhoRate W) + (modelLinksInhabitedKE1 W)) +
+          (4 * W.Cvth + 8 * W.Cvth ^ 2) * (modelLinksInhabitedKBlendPrev W)) +
+        4 * (modelLinksInhabitedKF W) + 2 * (modelLinksInhabitedKEpsA W) + 6 ≤
+        modelLinksInhabitedKTopPair W P ∧
+    2 * (modelLinksInhabitedKTau W P) + 2 ≤ modelLinksInhabitedKStageLen W P ∧
+    (1 + (modelLinksInhabitedKLogCoef W P)) * (1 + (modelLinksInhabitedKEigen W)) *
+        (1 + (modelLinksInhabitedKGyr W)) ≤ 1 + modelLinksInhabitedKTopPair W P ∧
+    8 * (modelLinksInhabitedKLogCoef W P) + 2 * (modelLinksInhabitedKEigen W) +
+        4 * (modelLinksInhabitedKGyr W) + 6 * (modelLinksInhabitedKEpsA W) +
+        24 * (modelLinksInhabitedKGrowthDrift W) + 12 * (modelLinksInhabitedKRhoIncr W) +
+        96 * W.Cvth + 16 ≤ modelLinksInhabitedKTopPair W P ∧
+    (2 : ℝ) ≤ (max 1 (2)) ∧
+    2 * (modelLinksInhabitedKGrowthRate W P) ≤ modelLinksInhabitedKTau W P ∧
+    168 * W.CW * W.zetaHi * W.CS ≤ modelLinksInhabitedKPsiG W ∧
+    ((max 1 (2))) ≤ modelLinksInhabitedKClock ∧
+    4 * (modelLinksInhabitedKChi W P κ) ≤ modelLinksInhabitedKZetaLen W P κ ∧
+    (modelLinksInhabitedKRhoLand W P κ) + (modelLinksInhabitedKGain W P κ) ≤
+        modelLinksInhabitedKAmpLand W P κ ∧
+    2 * (4 * ((modelLinksInhabitedKRhoIncr W) +
+        2 * (modelLinksInhabitedKRhoRate W) * W.CT) +
+        2 * (((modelLinksInhabitedKRhoRate W) + (modelLinksInhabitedKE1 W)) +
+          (4 * W.Cvth + 8 * W.Cvth ^ 2) * (modelLinksInhabitedKBlendPrev W)) +
+        4 * (modelLinksInhabitedKChi W P κ) + 2 * (modelLinksInhabitedKGrowthDrift W)) + 2 ≤
+        modelLinksInhabitedKVarthetaHi W P κ ∧
+    2 * ((modelLinksInhabitedKRhoIncr W) +
+        2 * (modelLinksInhabitedKRhoRate W) * W.CT) +
+        (((modelLinksInhabitedKRhoRate W) + (modelLinksInhabitedKE1 W)) +
+          (4 * W.Cvth + 8 * W.Cvth ^ 2) * (modelLinksInhabitedKBlendPrev W)) +
+        2 * (modelLinksInhabitedKChi W P κ) + 2 * (modelLinksInhabitedKGrowthDrift W) + 2 ≤
+        modelLinksInhabitedKVarthetaFloor W P κ ∧
+    336 * W.CW * W.CS ≤ modelLinksInhabitedKPsiG W := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_,
+    ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · exact le_trans (le_max_left _ _) (le_max_right _ _)
+  · exact le_trans (le_max_of_le_right (le_max_left _ _)) (le_max_right _ _)
+  · exact le_trans (le_max_of_le_right (le_max_of_le_right (le_max_left _ _))) (le_max_right _ _)
+  · exact le_trans (le_max_of_le_right (le_max_of_le_right (le_max_of_le_right (le_rfl))))
+        (le_max_right _ _)
+  · exact le_trans (le_max_left _ _) (le_max_right _ _)
+  · exact le_trans (le_max_of_le_right (le_rfl)) (le_max_right _ _)
+  · exact le_trans (le_max_of_le_right (le_rfl)) (le_max_right _ _)
+  · exact le_trans (le_max_of_le_right (le_max_of_le_right (le_rfl))) (le_max_right _ _)
+  · exact le_trans (le_max_of_le_right (le_max_of_le_right (le_rfl))) (le_max_right _ _)
+  · exact le_trans (le_max_of_le_right (le_rfl)) (le_max_right _ _)
+  · exact le_trans (le_max_of_le_right (le_rfl)) (le_max_right _ _)
+  · exact le_trans (le_max_left _ _) (le_max_right _ _)
+  · exact le_trans (le_max_of_le_right (le_rfl)) (le_max_right _ _)
+  · exact le_trans (le_max_left _ _) (le_max_right _ _)
+  · exact le_trans (le_max_of_le_right (le_max_of_le_right (le_rfl))) (le_max_right _ _)
+  · exact le_trans (le_max_of_le_right (le_rfl)) (le_max_right _ _)
+  · exact le_trans (le_max_of_le_right (le_rfl)) (le_max_right _ _)
+  · exact le_trans (le_max_left _ _) (le_max_right _ _)
+  · exact le_trans (le_max_of_le_right (le_rfl)) (le_max_right _ _)
+  · exact le_trans (le_rfl) (le_max_right _ _)
+  · exact le_trans (le_max_left _ _) (le_max_right _ _)
+  · exact le_trans (le_max_of_le_right (le_rfl)) (le_max_right _ _)
+  · exact le_trans (le_max_left _ _) (le_max_right _ _)
+  · exact le_trans (le_max_of_le_right (le_rfl)) (le_max_right _ _)
+  · have h : ((1 + (modelLinksInhabitedKLogCoef W P)) * (1 + (modelLinksInhabitedKEigen W)) *
+        (1 + (modelLinksInhabitedKGyr W))) - 1 ≤ modelLinksInhabitedKTopPair W P :=
+      le_trans (le_max_of_le_right (le_max_left _ _)) (le_max_right _ _)
+    linarith
+  · exact le_trans (le_max_of_le_right (le_max_of_le_right (le_rfl))) (le_max_right _ _)
+  · exact le_trans (le_rfl) (le_max_right _ _)
+  · exact le_trans (le_max_of_le_right (le_rfl)) (le_max_right _ _)
+  · exact le_trans (le_max_left _ _) (le_max_right _ _)
+  · exact le_trans (le_max_of_le_right (le_rfl)) (le_max_right _ _)
+  · exact le_trans (le_max_of_le_right (le_max_of_le_right (le_rfl))) (le_max_right _ _)
+  · exact le_trans (le_max_of_le_right (le_max_left _ _)) (le_max_right _ _)
+  · exact le_trans (le_max_of_le_right (le_max_left _ _)) (le_max_right _ _)
+  · exact le_trans (le_max_of_le_right (le_max_left _ _)) (le_max_right _ _)
+  · exact le_trans (le_max_of_le_right (le_rfl)) (le_max_right _ _)
+
+/-- The witness letters dominate the windows and the design: each clause of `Dominates` holds
+because the letter is a maximum that contains the required lower bound. -/
+theorem wit_dominates (W : StageWindows) (P : DesignParams)
+    (κ : ModelLinksInhabitedKs) :
+    (modelLinksInhabitedWit W P κ).Dominates W P := by
+  obtain ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15, h16, h17, h18, h19, h20,
+    h21, h22, h23, h24, h25, h26, h27, h28, h29, h30, h31, h32, h33, h34, h35, h36, h37⟩ :=
+    wit_dominates_blend W P κ
+  obtain ⟨h38, h39, h40, h41, h42, h43, h44, h45, h46, h47, h48, h49, h50, h51, h52, h53, h54, h55,
+    h56, h57, h58, h59, h60, h61, h62, h63, h64, h65, h66, h67, h68⟩ := wit_dominates_steer W P κ
+  obtain ⟨h69, h70, h71, h72, h73, h74, h75, h76, h77, h78, h79, h80, h81, h82, h83, h84, h85, h86,
+    h87, h88, h89, h90, h91, h92, h93, h94, h95, h96, h97, h98, h99, h100, h101, h102, h103⟩ :=
+    wit_dominates_growth W P κ
+  exact ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15, h16, h17, h18, h19, h20,
+    h21, h22, h23, h24, h25, h26, h27, h28, h29, h30, h31, h32, h33, h34, h35, h36, h37, h38, h39,
+    h40, h41, h42, h43, h44, h45, h46, h47, h48, h49, h50, h51, h52, h53, h54, h55, h56, h57, h58,
+    h59, h60, h61, h62, h63, h64, h65, h66, h67, h68, h69, h70, h71, h72, h73, h74, h75, h76, h77,
+    h78, h79, h80, h81, h82, h83, h84, h85, h86, h87, h88, h89, h90, h91, h92, h93, h94, h95, h96,
+    h97, h98, h99, h100, h101, h102, h103⟩
 
 /-- The witness value of `kEpsA` is at least `1`. -/
 theorem kEpsA_ge (W : StageWindows) : 1 ≤ modelLinksInhabitedKEpsA W :=

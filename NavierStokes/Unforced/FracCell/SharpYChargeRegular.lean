@@ -105,7 +105,7 @@ def coefAt (m : ℕ) (n : ℤ) (f : ℝ → ℝ) : ℂ :=
 theorem neg_pi_lt : -π < π := by linarith [Real.pi_pos]
 
 theorem coefAt_eq (m : ℕ) (n : ℤ) (f : ℝ → ℝ) :
-    coefAt m n f = fourierCoeffOn neg_pi_lt (fun θ => (f θ : ℂ)) (n * (m : ℤ)) := by
+    coefAt m n f = AddCircle.fourierCoeffOn neg_pi_lt (fun θ => (f θ : ℂ)) (n * (m : ℤ)) := by
   rw [fourierCoeffOn_eq_integral _ _ neg_pi_lt, coefAt, Complex.real_smul,
     intervalIntegral.integral_of_le neg_pi_lt.le, integral_Ioc_eq_integral_Ioo]
   congr 1
@@ -124,7 +124,7 @@ theorem coef_sq_sum (m : ℕ) (hm : 0 < m) (f : ℝ → ℝ) (hf : MemLp f 2 (vo
     Summable (fun n : ℤ => ‖coefAt m n f‖ ^ 2) ∧
       ∑' n : ℤ, ‖coefAt m n f‖ ^ 2 ≤ (2 * π)⁻¹ * ∫ θ in Ioc (-π) π, f θ ^ 2 := by
   have H2 := hasSum_sq_fourierCoeffOn neg_pi_lt hf.ofReal
-  replace H2 : HasSum (fun i => ‖fourierCoeffOn neg_pi_lt (fun x => ((f x : ℝ) : ℂ)) i‖ ^ 2)
+  replace H2 : HasSum (fun i => ‖AddCircle.fourierCoeffOn neg_pi_lt (fun x => ((f x : ℝ) : ℂ)) i‖ ^ 2)
       ((2 * π)⁻¹ * ∫ θ in Ioc (-π) π, f θ ^ 2) := by
     convert H2 using 1
     · rw [intervalIntegral.integral_of_le neg_pi_lt.le, smul_eq_mul]
@@ -137,7 +137,7 @@ theorem coef_sq_sum (m : ℕ) (hm : 0 < m) (f : ℝ → ℝ) (hf : MemLp f 2 (vo
     have hm' : (m : ℤ) ≠ 0 := by exact_mod_cast hm.ne'
     exact mul_right_cancel₀ hm' hab
   have e4 : (fun n : ℤ => ‖coefAt m n f‖ ^ 2) =
-      (fun k => ‖fourierCoeffOn neg_pi_lt (fun θ => (f θ : ℂ)) k‖ ^ 2) ∘ (fun n : ℤ => n * (m : ℤ)) := by
+      (fun k => ‖AddCircle.fourierCoeffOn neg_pi_lt (fun θ => (f θ : ℂ)) k‖ ^ 2) ∘ (fun n : ℤ => n * (m : ℤ)) := by
     funext n; simp only [Function.comp_apply, coefAt_eq]
   rw [e4]
   refine ⟨H2.summable.comp_injective hinj, ?_⟩

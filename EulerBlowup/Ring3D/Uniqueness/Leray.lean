@@ -589,83 +589,13 @@ private theorem s_unq_4_aux_transport_aux3 (f g : R3 → ℝ) (C D : NNReal) (hf
     ring
   rw [← h1, hibp, h2]
 
-/-- Transport by a divergence-free field conserves `L²` mass: for Lipschitz, square integrable `b`
-and `v` with `div b = 0`, `∫ (b · ∇v) v = 0`. -/
-theorem s_unq_4_aux_transport (b : R3 → R3) (v : R3 → ℝ) (Lb Lv : NNReal)
-    (hb : LipschitzWith Lb b) (hv : LipschitzWith Lv v) (hb2 : MemLp b 2 volume)
-    (hv2 : MemLp v 2 volume) (hdiv : ∀ᵐ x ∂(volume : Measure R3), div3 b x = 0) :
-    ∫ x, ((b x) 0 * pd3 0 v x + (b x) 1 * pd3 1 v x + (b x) 2 * pd3 2 v x) * v x = 0 := by
-  obtain ⟨Cv, hCv⟩ := uniq_lip_L2_bounded3 v Lv hv hv2
-  obtain ⟨Cb, hCb⟩ := uniq_lip_L2_bounded3 b Lb hb hb2
-  have hCv0 : 0 ≤ Cv := (norm_nonneg _).trans (hCv 0)
-  have hCb0 : 0 ≤ Cb := (norm_nonneg _).trans (hCb 0)
-  have hCv' : ∀ x, |v x| ≤ Cv := fun x ↦ by rw [← Real.norm_eq_abs]; exact hCv x
-  have hbj : ∀ j : Fin 3, LipschitzWith (‖(EuclideanSpace.proj j : R3 →L[ℝ] ℝ)‖₊ * Lb)
-      (fun y ↦ (b y) j) :=
-    fun j ↦ (EuclideanSpace.proj j : R3 →L[ℝ] ℝ).lipschitzWith.comp hb
-  have hbjb : ∀ (j : Fin 3) (x : R3), |(b x) j| ≤ Cb := fun j x ↦
-    (s_cyl_0_aux_coord_le (b x) j).trans (hCb x)
-  have hbjn : ∀ (j : Fin 3) (x : R3), |(b x) j| ≤ ‖b x‖ := fun j x ↦
-    s_cyl_0_aux_coord_le (b x) j
-  have hbjc : ∀ j : Fin 3, Continuous (fun y ↦ (b y) j) := fun j ↦ (hbj j).continuous
-  set w : R3 → ℝ := fun x ↦ v x * v x / 2 with hw_def
-  have hwb : ∀ x, |w x| ≤ Cv * Cv / 2 := fun x ↦ by
-    rw [hw_def]
-    simp only
-    rw [abs_div, abs_mul, abs_two]
-    gcongr
-    · exact hCv' x
-    · exact hCv' x
-  have hwv : ∀ x, |w x| ≤ Cv / 2 * ‖v x‖ := fun x ↦ by
-    rw [hw_def]
-    simp only
-    rw [abs_div, abs_mul, abs_two, Real.norm_eq_abs]
-    nlinarith [hCv' x, abs_nonneg (v x)]
-  have hw : LipschitzWith (NNReal.mk Cv hCv0 * Lv) w := by
-    refine LipschitzWith.of_dist_le_mul fun x y ↦ ?_
-    have h1 := hv.dist_le_mul x y
-    rw [Real.dist_eq] at h1 ⊢
-    have key : w x - w y = (v x + v y) / 2 * (v x - v y) := by rw [hw_def]; ring
-    rw [key, abs_mul, abs_div, abs_two]
-    simp only [NNReal.coe_mul, NNReal.coe_mk]
-    have h3 : |v x + v y| / 2 ≤ Cv := by grind
-    calc |v x + v y| / 2 * |v x - v y| ≤ Cv * (Lv * dist x y) :=
-          mul_le_mul h3 h1 (abs_nonneg _) hCv0
-      _ = Cv * Lv * dist x y := by ring
-  have hwd : ∀ᵐ x ∂(volume : Measure R3), ∀ j : Fin 3, pd3 j w x = v x * pd3 j v x := by
-    filter_upwards [hv.ae_differentiableAt_of_real] with x hx
-    intro j
-    have h := (hx.hasFDerivAt.mul hx.hasFDerivAt).const_smul (2⁻¹ : ℝ)
-    have hfun : ((2⁻¹ : ℝ) • (v * v)) = w := by
-      funext y
-      rw [hw_def]
-      simp only [Pi.smul_apply, Pi.mul_apply, smul_eq_mul]
-      ring
-    rw [hfun] at h
-    change fderiv ℝ w x (e3 j) = v x * fderiv ℝ v x (e3 j)
-    rw [h.fderiv]
-    simp only [add_apply, FunLike.coe_smul, Pi.smul_apply, smul_eq_mul]
-    ring
-  have hbv : Integrable (fun x ↦ ‖b x‖ * ‖v x‖) volume := hb2.norm.integrable_mul hv2.norm
-  set I : R3 → ℝ := fun x ↦ ((b x) 0 * pd3 0 v x + (b x) 1 * pd3 1 v x + (b x) 2 * pd3 2 v x) *
-      v x with hI_def
-  have hpm : ∀ (g : R3 → ℝ) (j : Fin 3), Measurable (pd3 j g) := fun g j ↦
-    measurable_fderiv_apply_const ℝ g (e3 j)
-  have hImeas : AEStronglyMeasurable I volume :=
-    (((((hbjc 0).measurable.mul (hpm v 0)).add ((hbjc 1).measurable.mul (hpm v 1))).add
-      ((hbjc 2).measurable.mul (hpm v 2))).mul hv.continuous.measurable).aestronglyMeasurable
-  have hIbound : ∀ x, ‖I x‖ ≤ (3 * Lv) * (‖b x‖ * ‖v x‖) := by
-    intro x
-    rw [Real.norm_eq_abs, hI_def]
-    simp only
-    rw [abs_mul, ← Real.norm_eq_abs (v x)]
-    have hs : |(b x) 0 * pd3 0 v x + (b x) 1 * pd3 1 v x + (b x) 2 * pd3 2 v x| ≤ 3 * Lv * ‖b x‖ :=
-      s_unq_4_auxAdvBound (b x) v hv x
-    calc |(b x) 0 * pd3 0 v x + (b x) 1 * pd3 1 v x + (b x) 2 * pd3 2 v x| * ‖v x‖
-        ≤ (3 * Lv * ‖b x‖) * ‖v x‖ := by gcongr
-      _ = 3 * Lv * (‖b x‖ * ‖v x‖) := by ring
-  have hIint : Integrable I volume :=
-    Integrable.mono' (hbv.const_mul (3 * Lv)) hImeas (Eventually.of_forall hIbound)
+/-- Smooth cutoffs `χ (x / (n + 1))`, for a bump `χ` equal to `1` on the unit ball: smooth,
+compactly supported, equal to `1` on the ball of radius `n + 1`, bounded by `1`, and with partial
+derivatives at most `M / (n + 1)`. -/
+private theorem s_unq_4_aux_cutoffs : ∃ (χR : ℕ → R3 → ℝ) (Mχ : ℝ),
+    (∀ n, ContDiff ℝ ∞ (χR n)) ∧ (∀ n, HasCompactSupport (χR n)) ∧
+    (∀ (n : ℕ) (x : R3), ‖x‖ ≤ (n : ℝ) + 1 → χR n x = 1) ∧ (∀ (n : ℕ) (x : R3), |χR n x| ≤ 1) ∧
+    ∀ (n : ℕ) (x : R3) (j : Fin 3), |pd3 j (χR n) x| ≤ ((n : ℝ) + 1)⁻¹ * Mχ := by
   let χ : ContDiffBump (0 : R3) := ⟨1, 2, one_pos, one_lt_two⟩
   obtain ⟨Mχ, hMχ⟩ : ∃ M, ∀ x, ‖fderiv ℝ (χ : R3 → ℝ) x‖ ≤ M :=
     (χ.hasCompactSupport.fderiv ℝ).exists_bound_of_continuous
@@ -722,6 +652,100 @@ theorem s_unq_4_aux_transport (b : R3 → R3) (v : R3 → ℝ) (Lb Lv : NNReal)
     have := (ContinuousLinearMap.le_opNorm (fderiv ℝ (χ : R3 → ℝ) (((n : ℝ) + 1)⁻¹ • x)) (e3 j))
     rw [s_cyl_0_aux_e3_norm, mul_one, Real.norm_eq_abs] at this
     exact this.trans (hMχ _)
+  exact ⟨χR, Mχ, hχR_smooth, hχR_supp, hχR_one, hχR_bound, hχR_dbound⟩
+
+/-- Half the square `v ^ 2 / 2` of a bounded Lipschitz function `v` is Lipschitz, and its partial
+derivatives are `v ∂_j v` almost everywhere. -/
+private theorem s_unq_4_aux_halfSq (v : R3 → ℝ) {Lv : NNReal} (hv : LipschitzWith Lv v) {Cv : ℝ}
+    (hCv0 : 0 ≤ Cv) (hCv' : ∀ x, |v x| ≤ Cv) :
+    LipschitzWith (NNReal.mk Cv hCv0 * Lv) (fun x ↦ v x * v x / 2) ∧
+      ∀ᵐ x ∂(volume : Measure R3), ∀ j : Fin 3,
+        pd3 j (fun x ↦ v x * v x / 2) x = v x * pd3 j v x := by
+  set w : R3 → ℝ := fun x ↦ v x * v x / 2 with hw_def
+  have hw : LipschitzWith (NNReal.mk Cv hCv0 * Lv) w := by
+    refine LipschitzWith.of_dist_le_mul fun x y ↦ ?_
+    have h1 := hv.dist_le_mul x y
+    rw [Real.dist_eq] at h1 ⊢
+    have key : w x - w y = (v x + v y) / 2 * (v x - v y) := by rw [hw_def]; ring
+    rw [key, abs_mul, abs_div, abs_two]
+    simp only [NNReal.coe_mul, NNReal.coe_mk]
+    have h3 : |v x + v y| / 2 ≤ Cv := by grind
+    calc |v x + v y| / 2 * |v x - v y| ≤ Cv * (Lv * dist x y) :=
+          mul_le_mul h3 h1 (abs_nonneg _) hCv0
+      _ = Cv * Lv * dist x y := by ring
+  have hwd : ∀ᵐ x ∂(volume : Measure R3), ∀ j : Fin 3, pd3 j w x = v x * pd3 j v x := by
+    filter_upwards [hv.ae_differentiableAt_of_real] with x hx
+    intro j
+    have h := (hx.hasFDerivAt.mul hx.hasFDerivAt).const_smul (2⁻¹ : ℝ)
+    have hfun : ((2⁻¹ : ℝ) • (v * v)) = w := by
+      funext y
+      rw [hw_def]
+      simp only [Pi.smul_apply, Pi.mul_apply, smul_eq_mul]
+      ring
+    rw [hfun] at h
+    change fderiv ℝ w x (e3 j) = v x * fderiv ℝ v x (e3 j)
+    rw [h.fderiv]
+    simp only [add_apply, FunLike.coe_smul, Pi.smul_apply, smul_eq_mul]
+    ring
+  exact ⟨hw, hwd⟩
+
+/-- Transport by a divergence-free field conserves `L²` mass: for Lipschitz, square integrable `b`
+and `v` with `div b = 0`, `∫ (b · ∇v) v = 0`. -/
+theorem s_unq_4_aux_transport (b : R3 → R3) (v : R3 → ℝ) (Lb Lv : NNReal)
+    (hb : LipschitzWith Lb b) (hv : LipschitzWith Lv v) (hb2 : MemLp b 2 volume)
+    (hv2 : MemLp v 2 volume) (hdiv : ∀ᵐ x ∂(volume : Measure R3), div3 b x = 0) :
+    ∫ x, ((b x) 0 * pd3 0 v x + (b x) 1 * pd3 1 v x + (b x) 2 * pd3 2 v x) * v x = 0 := by
+  obtain ⟨Cv, hCv⟩ := uniq_lip_L2_bounded3 v Lv hv hv2
+  obtain ⟨Cb, hCb⟩ := uniq_lip_L2_bounded3 b Lb hb hb2
+  have hCv0 : 0 ≤ Cv := (norm_nonneg _).trans (hCv 0)
+  have hCb0 : 0 ≤ Cb := (norm_nonneg _).trans (hCb 0)
+  have hCv' : ∀ x, |v x| ≤ Cv := fun x ↦ by rw [← Real.norm_eq_abs]; exact hCv x
+  have hbj : ∀ j : Fin 3, LipschitzWith (‖(EuclideanSpace.proj j : R3 →L[ℝ] ℝ)‖₊ * Lb)
+      (fun y ↦ (b y) j) :=
+    fun j ↦ (EuclideanSpace.proj j : R3 →L[ℝ] ℝ).lipschitzWith.comp hb
+  have hbjb : ∀ (j : Fin 3) (x : R3), |(b x) j| ≤ Cb := fun j x ↦
+    (s_cyl_0_aux_coord_le (b x) j).trans (hCb x)
+  have hbjn : ∀ (j : Fin 3) (x : R3), |(b x) j| ≤ ‖b x‖ := fun j x ↦
+    s_cyl_0_aux_coord_le (b x) j
+  have hbjc : ∀ j : Fin 3, Continuous (fun y ↦ (b y) j) := fun j ↦ (hbj j).continuous
+  set w : R3 → ℝ := fun x ↦ v x * v x / 2 with hw_def
+  have hwb : ∀ x, |w x| ≤ Cv * Cv / 2 := fun x ↦ by
+    rw [hw_def]
+    simp only
+    rw [abs_div, abs_mul, abs_two]
+    gcongr
+    · exact hCv' x
+    · exact hCv' x
+  have hwv : ∀ x, |w x| ≤ Cv / 2 * ‖v x‖ := fun x ↦ by
+    rw [hw_def]
+    simp only
+    rw [abs_div, abs_mul, abs_two, Real.norm_eq_abs]
+    nlinarith [hCv' x, abs_nonneg (v x)]
+  have hw : LipschitzWith (NNReal.mk Cv hCv0 * Lv) w := (s_unq_4_aux_halfSq v hv hCv0 hCv').1
+  have hwd : ∀ᵐ x ∂(volume : Measure R3), ∀ j : Fin 3, pd3 j w x = v x * pd3 j v x :=
+    (s_unq_4_aux_halfSq v hv hCv0 hCv').2
+  have hbv : Integrable (fun x ↦ ‖b x‖ * ‖v x‖) volume := hb2.norm.integrable_mul hv2.norm
+  set I : R3 → ℝ := fun x ↦ ((b x) 0 * pd3 0 v x + (b x) 1 * pd3 1 v x + (b x) 2 * pd3 2 v x) *
+      v x with hI_def
+  have hpm : ∀ (g : R3 → ℝ) (j : Fin 3), Measurable (pd3 j g) := fun g j ↦
+    measurable_fderiv_apply_const ℝ g (e3 j)
+  have hImeas : AEStronglyMeasurable I volume :=
+    (((((hbjc 0).measurable.mul (hpm v 0)).add ((hbjc 1).measurable.mul (hpm v 1))).add
+      ((hbjc 2).measurable.mul (hpm v 2))).mul hv.continuous.measurable).aestronglyMeasurable
+  have hIbound : ∀ x, ‖I x‖ ≤ (3 * Lv) * (‖b x‖ * ‖v x‖) := by
+    intro x
+    rw [Real.norm_eq_abs, hI_def]
+    simp only
+    rw [abs_mul, ← Real.norm_eq_abs (v x)]
+    have hs : |(b x) 0 * pd3 0 v x + (b x) 1 * pd3 1 v x + (b x) 2 * pd3 2 v x| ≤ 3 * Lv * ‖b x‖ :=
+      s_unq_4_auxAdvBound (b x) v hv x
+    calc |(b x) 0 * pd3 0 v x + (b x) 1 * pd3 1 v x + (b x) 2 * pd3 2 v x| * ‖v x‖
+        ≤ (3 * Lv * ‖b x‖) * ‖v x‖ := by gcongr
+      _ = 3 * Lv * (‖b x‖ * ‖v x‖) := by ring
+  have hIint : Integrable I volume :=
+    Integrable.mono' (hbv.const_mul (3 * Lv)) hImeas (Eventually.of_forall hIbound)
+  obtain ⟨χR, Mχ, hχR_smooth, hχR_supp, hχR_one, hχR_bound, hχR_dbound⟩ :=
+    s_unq_4_aux_cutoffs
   have hχR_lip : ∀ n, ∃ K, LipschitzWith K (χR n) := fun n ↦
     (hχR_smooth n).lipschitzWith_of_hasCompactSupport (hχR_supp n) (by simp)
   have hA : Tendsto (fun n ↦ ∫ x, χR n x * I x) atTop (𝓝 (∫ x, I x)) := by

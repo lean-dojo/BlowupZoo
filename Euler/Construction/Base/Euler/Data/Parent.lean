@@ -216,7 +216,7 @@ private theorem parent_position (ell : ℝ) (hell : 0 < ell) (hell1 : ell ≤ 1)
     exact (flowData I.T I.T_pos.le I.field).forward_backward t x
   continuous := by
     have hc : Continuous (fun q : Icc (0 : ℝ) I.T × ℝ^3 ↦ ((q.1 : ℝ),q.2)) :=
-      (continuous_subtype_val.comp continuous_fst).prodMk continuous_snd
+      (continuous_subtypeVal.comp continuous_fst).prodMk continuous_snd
     exact (flowData I.T I.T_pos.le I.field).backward_joint_continuous.comp hc
 
 /-- The parent velocity is the base field evaluated at the particle position. -/

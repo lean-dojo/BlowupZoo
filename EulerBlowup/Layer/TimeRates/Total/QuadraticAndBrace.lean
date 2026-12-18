@@ -206,14 +206,14 @@ theorem time_rates_force_good_quad_ring (g : RingGeom) (Kop : (R2 → ℝ) → R
   rw [hΩfun]
   have hCKle : ((CK (p.m0 - j') : ℝ≥0) : ℝ) ≤ CKS := by
     have h1 : ((CK (p.m0 - j') : ℝ≥0) : ℝ) ≤ ∑ m ∈ Finset.range (k + 1), (CK m : ℝ) :=
-      Finset.single_le_sum (fun m _ ↦ (CK m).2) (Finset.mem_range.mpr (by omega))
+      Finset.single_le_sum (fun m _ ↦ (CK m).val_nonneg) (Finset.mem_range.mpr (by omega))
     rw [hCKS]; linarith only [h1]
   have hCKN : CKS ≤ p.N ^ (1 / 28 : ℝ) := by
     have h := hN₄f p.N hN₄
     rw [Real.rpow_zero, mul_one] at h
     exact h
   have hN28 : 0 < p.N ^ (1 / 28 : ℝ) := Real.rpow_pos_of_pos hNpos _
-  have hCK0 : 0 ≤ ((CK (p.m0 - j') : ℝ≥0) : ℝ) := (CK (p.m0 - j')).2
+  have hCK0 : 0 ≤ ((CK (p.m0 - j') : ℝ≥0) : ℝ) := (CK (p.m0 - j')).val_nonneg
   have hA12 : ((CK (p.m0 - j') : ℝ≥0) : ℝ) *
       (L ^ j' * p.N ^ (-(1 / 4 : ℝ)) * p.N ^ (-(1 / 28 : ℝ)) / 64) ≤
       L ^ j' * p.N ^ (-(1 / 4 : ℝ)) / 64 := by
@@ -911,7 +911,7 @@ private theorem time_rates_force_good_brace_ring_s_unq_1_aux_budget
       ((1 + 2 * CKs) * Kt * (2 + Cb) ^ mβ + (1 + CKs * (1 + 2 ^ mβ * Cr)) * (2 ^ (mβ + 1) * Cl)) =
       ((1 + 2 * CKs) * Kt * (2 + Cb) ^ mβ + (1 + CKs * (1 + 2 ^ mβ * Cr)) *
         (2 ^ (mβ + 1) * CD * (2 ^ Mβ + 1) ^ eD * cG * (2 + Cb) ^ mβ)) := by
-    grind
+    rw [hCl]; ring
   have habs' :
       8 *
       (((1 + 2 * CKs) * Kt * (2 + Cb) ^ mβ + (1 + CKs * (1 + 2 ^ mβ * Cr)) * (2 ^ (mβ + 1) * Cl)) *

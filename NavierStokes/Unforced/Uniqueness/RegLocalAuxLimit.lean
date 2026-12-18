@@ -115,7 +115,7 @@ private theorem eLpNorm_le_sqrt (m : ℕ) {f : Space → Coef} {X : ℝ}
 private theorem memLp_hsMeasure (m : ℕ) {f : Space → Coef}
     (hf : AEStronglyMeasurable f volume) (h : hsNormSq m f < ⊤) :
     MemLp f 2 (hsMeasure m) := by
-  refine memLp_iff.2 ?_
+  refine (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).2 ?_
   rw [eLpNorm_hsMeasure m f (AEStronglyMeasurable.mono_ac (hsMeasure_ac m) hf)]
   exact ENNReal.rpow_lt_top_of_nonneg (by norm_num) h.ne
 

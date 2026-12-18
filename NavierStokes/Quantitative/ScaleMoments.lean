@@ -492,7 +492,7 @@ theorem exists_log_pow_le (k : ℕ) {δ : ℝ} (hδ : 0 < δ) :
   have h2 : 1 + δ * -Real.log q / m ≤ Real.exp (δ * -Real.log q / m) := by
     linarith [Real.add_one_le_exp (δ * -Real.log q / m)]
   have h3 : Real.exp (δ * -Real.log q / m) ^ (k + 1) = q ^ (-δ) := by
-    rw [← Real.exp_nat_mul, Real.rpow_def_of_pos hq, ← hm]
+    rw [← Real.exp_natCast_mul, Real.rpow_def_of_pos hq, ← hm]
     congr 1
     field_simp
   calc
@@ -618,7 +618,7 @@ theorem memLp_restrict_prod_iff {α β E : Type*} [MeasurableSpace α] [Measurab
     have hiff := eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top
       (ENNReal.ofReal_pos.2 hp).ne' ENNReal.ofReal_ne_top hm
     rw [ENNReal.toReal_ofReal hp.le, hint] at hiff
-    exact hiff
+    exact (memLp_iff_eLpNorm_of_ne_zero (ENNReal.ofReal_pos.2 hp).ne').trans hiff
   exact ⟨fun h ↦ ⟨h.aestronglyMeasurable, (key h.aestronglyMeasurable).1 h⟩,
     fun h ↦ (key h.1).2 h.2⟩
 

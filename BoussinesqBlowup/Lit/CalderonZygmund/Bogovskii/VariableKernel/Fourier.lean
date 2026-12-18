@@ -500,7 +500,7 @@ private theorem VarKernel.continuousOn_xFourier {L R : ℝ} {N : En n → En n �
     · have hev : ∀ᶠ p : En n × En n in 𝓝 q, p.2 ≠ 0 :=
         (continuous_snd.tendsto q).eventually (isOpen_ne.mem_nhds hz0)
       filter_upwards [hev] with p hp
-      exact ((continuous_subtype_val.comp (Real.continuous_fourierChar.comp
+      exact ((continuous_subtypeVal.comp (Real.continuous_fourierChar.comp
         ((continuous_id.inner continuous_const).neg))).mul
         (hN.contDiff_left p.2 hp).1.continuous).aestronglyMeasurable
     · have hev : ∀ᶠ p : En n × En n in 𝓝 q, p.2 ∈ closedBall q.2 (‖q.2‖ / 2) :=
@@ -518,7 +518,7 @@ private theorem VarKernel.continuousOn_xFourier {L R : ℝ} {N : En n → En n �
         (integrableOn_const (hs := measure_closedBall_lt_top.ne))
     · refine ae_of_all _ (fun x ↦ ?_)
       refine ContinuousAt.mul ?_ ?_
-      · exact (continuous_subtype_val.comp (Real.continuous_fourierChar.comp
+      · exact (continuous_subtypeVal.comp (Real.continuous_fourierChar.comp
           ((continuous_const.inner continuous_fst).neg))).continuousAt
       · have h1 : ContinuousAt (Function.uncurry N) (x, q.2) :=
           hN.smooth.continuousOn.continuousAt (hopen.mem_nhds ⟨mem_univ _, hz0⟩)
@@ -593,7 +593,7 @@ private theorem VarKernel.hasFDerivAt_xFourier_aux_dsec {L R : ℝ} {N : En n �
     rw [mem_closedBall_zero_iff, not_le] at hx
     exact VarKernel.hasFDerivAt_xFourier_aux_dzero hN x z hx
   have he : Continuous (fun x : En n ↦ (𝐞 (-⟪x, ξ⟫) : ℂ)) :=
-    continuous_subtype_val.comp (Real.continuous_fourierChar.comp
+    continuous_subtypeVal.comp (Real.continuous_fourierChar.comp
       ((continuous_id.inner continuous_const).neg))
   refine ⟨hc, ?_⟩
   exact (hc.integrable_of_hasCompactSupport hsupp).bdd_smul 1 he.aestronglyMeasurable
@@ -616,7 +616,7 @@ private theorem VarKernel.hasFDerivAt_xFourier_aux_key {L R : ℝ} {N : En n →
     linarith
   obtain ⟨M, _, hM⟩ := VarKernel.hasFDerivAt_xFourier_aux_dbound hN _ hZc hZ0
   have he : Continuous (fun x : En n ↦ (𝐞 (-⟪x, ξ⟫) : ℂ)) :=
-    continuous_subtype_val.comp (Real.continuous_fourierChar.comp
+    continuous_subtypeVal.comp (Real.continuous_fourierChar.comp
       ((continuous_id.inner continuous_const).neg))
   have hbdint : Integrable ((closedBall (0:En n) R).indicator (fun _ ↦ M))
       (volume : Measure (En n)) :=
@@ -726,7 +726,7 @@ private theorem VarKernel.shellMean_xFourier_aux_meas {L R : ℝ} {N : En n → 
   rw [aestronglyMeasurable_indicator_iff (hS.prod MeasurableSet.univ)]
   refine ContinuousOn.aestronglyMeasurable ?_ (hS.prod MeasurableSet.univ)
   refine ContinuousOn.mul ?_ ?_
-  · exact (continuous_subtype_val.comp (Real.continuous_fourierChar.comp
+  · exact (continuous_subtypeVal.comp (Real.continuous_fourierChar.comp
       ((continuous_snd.inner continuous_const).neg))).continuousOn
   · exact hN.smooth.continuousOn.comp continuous_swap.continuousOn
       (fun p hp ↦ ⟨mem_univ _, hS0 p.1 hp.1⟩)
@@ -1047,7 +1047,7 @@ private theorem VarKernel.varTrunc_eq_fourierInv {L R : ℝ} {N : En n → En n 
       (𝐞 ⟪ξ, x⟫ : ℂ) * (xFourierTrunc N ε Rout ξ z * g (x - z)))
         ((volume : Measure (En n)).prod volume) := by
     have h1 : Continuous (fun p : En n × En n ↦ (𝐞 ⟪p.1, x⟫ : ℂ)) :=
-      continuous_subtype_val.comp
+      continuous_subtypeVal.comp
         (Real.continuous_fourierChar.comp (continuous_fst.inner continuous_const))
     have h2 : AEStronglyMeasurable (fun p : En n × En n ↦ xFourierTrunc N ε Rout p.1 p.2)
         ((volume : Measure (En n)).prod volume) := by
@@ -1223,7 +1223,7 @@ private theorem VarKernel.minkowski_hyps {L R : ℝ} {N : En n → En n → ℂ}
     rw [Real.rpow_neg (by positivity), show ((n : ℝ) + 1) = ((n + 1 : ℕ) : ℝ) by push_cast; ring,
       Real.rpow_natCast]
   have he : Continuous (fun w : En n × En n ↦ (𝐞 ⟪w.1, w.2⟫ : ℂ)) :=
-    continuous_subtype_val.comp
+    continuous_subtypeVal.comp
       (Real.continuous_fourierChar.comp (continuous_fst.inner continuous_snd))
   have hkop := hN.minkowski_hyps_aux2 ε Rout hg
   have hΦ : AEStronglyMeasurable
@@ -1318,7 +1318,7 @@ theorem varKernel_Lp (n : ℕ) (hn : 0 < n) (L R p : ℝ) (hp : 1 < p) :
       (aestronglyMeasurable_homKer hA).mul hc.aestronglyMeasurable
     have hkm := kop_aestronglyMeasurable_of_aesm hKm hg.aesm
     have hem : Continuous fun x : En n ↦ (𝐞 ⟪ξ, x⟫ : ℂ) :=
-      continuous_subtype_val.comp (Real.continuous_fourierChar.comp
+      continuous_subtypeVal.comp (Real.continuous_fourierChar.comp
         (continuous_const.inner continuous_id))
     have hn' : eLpNorm (fun x ↦ (𝐞 ⟪ξ, x⟫ : ℂ) * kop (xFourierTrunc N ε (4 * (|R| + 1)) ξ) g x)
         (ENNReal.ofReal p) volume

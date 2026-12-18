@@ -94,6 +94,353 @@ theorem _root_.Boussinesq.BoundaryBlowup.FrozenProfile.Spec.tendsto_third_temper
   exact ⟨h.congr' (eventuallyEq_nhdsWithin_of_eqOn e2.symm),
     h.congr' (eventuallyEq_nhdsWithin_of_eqOn e3.symm)⟩
 
+/-- The third derivatives `∂ₓ∂ᵧ∂ₓθ̄`, `∂ₓ∂ₓ∂ᵧθ̄`, `∂ᵧ∂ₓ∂ₓθ̄` are within `C |x|` of `θ̄_xxy(0)`
+near the origin. -/
+private theorem temperatureBrackets_lim (hP : P.Spec) {C : ℝ}
+    (hf : ∀ x : ℝ^2, 0 ≤ x 0 → 0 < x 1 → ‖x‖ ≤ 3 / 2 →
+      (∀ w : List (Fin 2), w.length ≤ 3 → |PDE.iteratedPartialDeriv w P.vorticity x| ≤ C) ∧
+      (∀ w : List (Fin 2), w.length ≤ 4 → |PDE.iteratedPartialDeriv w P.temperature x| ≤ C) ∧
+      (∀ w : List (Fin 2), w.length ≤ 2 →
+        DifferentiableAt ℝ (PDE.iteratedPartialDeriv w P.vorticity) x ∧
+          ‖fderiv ℝ (PDE.iteratedPartialDeriv w P.vorticity) x‖ ≤ C) ∧
+      (∀ w : List (Fin 2), w.length ≤ 3 →
+        DifferentiableAt ℝ (PDE.iteratedPartialDeriv w P.temperature) x ∧
+          ‖fderiv ℝ (PDE.iteratedPartialDeriv w P.temperature) x‖ ≤ C) ∧
+      (∀ w : List (Fin 2), w.length ≤ 2 → Even (w.count 0) →
+        |PDE.iteratedPartialDeriv w P.vorticity x| ≤ C * x 0) ∧
+      (∀ w : List (Fin 2), w.length ≤ 3 → Odd (w.count 0) →
+        |PDE.iteratedPartialDeriv w P.temperature x| ≤ C * x 0) ∧
+      (∀ k ≤ 3, |PDE.iteratedPartialDeriv (List.replicate k 1) P.temperature x| ≤ C * x 0)) :
+    ∀ y : ℝ^2, 0 ≤ y 0 → 0 < y 1 → ‖y‖ ≤ 3 / 2 →
+      |(∂[0] (∂[1] (∂[0] P.temperature))) y - mixedDerivAtOrigin P.state.eta| ≤ C * ‖y‖ ∧
+      |(∂[0] (∂[0] (∂[1] P.temperature))) y - mixedDerivAtOrigin P.state.eta| ≤ C * ‖y‖ ∧
+      |(∂[1] (∂[0] (∂[0] P.temperature))) y - mixedDerivAtOrigin P.state.eta| ≤ C * ‖y‖ := by
+  obtain ⟨hl001, hl100⟩ := hP.tendsto_third_temperature
+  set L := mixedDerivAtOrigin P.state.eta
+  set θ := P.temperature
+  intro y a0 a1 a2
+  refine ⟨abs_sub_le_of_tendsto (g := ∂[0] (∂[1] (∂[0] θ)))
+    (fun z b0 b1 b2 ↦ ((hf z b0 b1 b2).2.2.2.1 [0, 1, 0] (by simp)).1)
+    (fun z b0 b1 b2 ↦ ((hf z b0 b1 b2).2.2.2.1 [0, 1, 0] (by simp)).2)
+    hP.tendsto_mixedDeriv_eta a0 a1 a2,
+    abs_sub_le_of_tendsto (g := ∂[0] (∂[0] (∂[1] θ)))
+    (fun z b0 b1 b2 ↦ ((hf z b0 b1 b2).2.2.2.1 [0, 0, 1] (by simp)).1)
+    (fun z b0 b1 b2 ↦ ((hf z b0 b1 b2).2.2.2.1 [0, 0, 1] (by simp)).2) hl001 a0 a1 a2,
+    abs_sub_le_of_tendsto (g := ∂[1] (∂[0] (∂[0] θ)))
+    (fun z b0 b1 b2 ↦ ((hf z b0 b1 b2).2.2.2.1 [1, 0, 0] (by simp)).1)
+    (fun z b0 b1 b2 ↦ ((hf z b0 b1 b2).2.2.2.1 [1, 0, 0] (by simp)).2) hl100 a0 a1 a2⟩
+
+/-- The derivatives of `θ̄` of order at most `3` are differentiable near the origin. -/
+private theorem temperatureBrackets_pt {C : ℝ}
+    (hf : ∀ x : ℝ^2, 0 ≤ x 0 → 0 < x 1 → ‖x‖ ≤ 3 / 2 →
+      (∀ w : List (Fin 2), w.length ≤ 3 → |PDE.iteratedPartialDeriv w P.vorticity x| ≤ C) ∧
+      (∀ w : List (Fin 2), w.length ≤ 4 → |PDE.iteratedPartialDeriv w P.temperature x| ≤ C) ∧
+      (∀ w : List (Fin 2), w.length ≤ 2 →
+        DifferentiableAt ℝ (PDE.iteratedPartialDeriv w P.vorticity) x ∧
+          ‖fderiv ℝ (PDE.iteratedPartialDeriv w P.vorticity) x‖ ≤ C) ∧
+      (∀ w : List (Fin 2), w.length ≤ 3 →
+        DifferentiableAt ℝ (PDE.iteratedPartialDeriv w P.temperature) x ∧
+          ‖fderiv ℝ (PDE.iteratedPartialDeriv w P.temperature) x‖ ≤ C) ∧
+      (∀ w : List (Fin 2), w.length ≤ 2 → Even (w.count 0) →
+        |PDE.iteratedPartialDeriv w P.vorticity x| ≤ C * x 0) ∧
+      (∀ w : List (Fin 2), w.length ≤ 3 → Odd (w.count 0) →
+        |PDE.iteratedPartialDeriv w P.temperature x| ≤ C * x 0) ∧
+      (∀ k ≤ 3, |PDE.iteratedPartialDeriv (List.replicate k 1) P.temperature x| ≤ C * x 0)) :
+    ∀ z : ℝ^2, 0 ≤ z 0 → 0 < z 1 → ‖z‖ ≤ 3 / 2 →
+      DifferentiableAt ℝ (∂[0] P.temperature) z ∧
+      DifferentiableAt ℝ (∂[1] P.temperature) z ∧
+      DifferentiableAt ℝ (∂[0] (∂[0] P.temperature)) z ∧
+      DifferentiableAt ℝ (∂[0] (∂[1] P.temperature)) z ∧
+      DifferentiableAt ℝ (∂[1] (∂[0] P.temperature)) z ∧
+      DifferentiableAt ℝ (∂[1] (∂[1] P.temperature)) z ∧
+      DifferentiableAt ℝ (∂[1] (∂[0] (∂[0] P.temperature))) z ∧
+      DifferentiableAt ℝ (∂[1] (∂[0] (∂[1] P.temperature))) z ∧
+      DifferentiableAt ℝ (∂[0] (∂[1] (∂[0] P.temperature))) z ∧
+      DifferentiableAt ℝ (∂[0] (∂[1] (∂[1] P.temperature))) z ∧
+      DifferentiableAt ℝ (∂[1] (∂[1] (∂[0] P.temperature))) z ∧
+      DifferentiableAt ℝ (∂[1] (∂[1] (∂[1] P.temperature))) z := by
+  set θ := P.temperature
+  intro z b0 b1 b2
+  obtain ⟨-, -, -, hd, -⟩ := hf z b0 b1 b2
+  exact ⟨(hd [0] (by simp)).1, (hd [1] (by simp)).1, (hd [0, 0] (by simp)).1,
+    (hd [0, 1] (by simp)).1, (hd [1, 0] (by simp)).1, (hd [1, 1] (by simp)).1,
+    (hd [1, 0, 0] (by simp)).1, (hd [1, 0, 1] (by simp)).1, (hd [0, 1, 0] (by simp)).1,
+    (hd [0, 1, 1] (by simp)).1, (hd [1, 1, 0] (by simp)).1, (hd [1, 1, 1] (by simp)).1⟩
+
+/-- The `∂ᵧ` of the `η` bracket is at most `10 C |x| x₀` near the origin. -/
+private theorem temperatureBrackets_A1 (hP : P.Spec) {C : ℝ} (hC : 0 ≤ C)
+    (hf : ∀ x : ℝ^2, 0 ≤ x 0 → 0 < x 1 → ‖x‖ ≤ 3 / 2 →
+      (∀ w : List (Fin 2), w.length ≤ 3 → |PDE.iteratedPartialDeriv w P.vorticity x| ≤ C) ∧
+      (∀ w : List (Fin 2), w.length ≤ 4 → |PDE.iteratedPartialDeriv w P.temperature x| ≤ C) ∧
+      (∀ w : List (Fin 2), w.length ≤ 2 →
+        DifferentiableAt ℝ (PDE.iteratedPartialDeriv w P.vorticity) x ∧
+          ‖fderiv ℝ (PDE.iteratedPartialDeriv w P.vorticity) x‖ ≤ C) ∧
+      (∀ w : List (Fin 2), w.length ≤ 3 →
+        DifferentiableAt ℝ (PDE.iteratedPartialDeriv w P.temperature) x ∧
+          ‖fderiv ℝ (PDE.iteratedPartialDeriv w P.temperature) x‖ ≤ C) ∧
+      (∀ w : List (Fin 2), w.length ≤ 2 → Even (w.count 0) →
+        |PDE.iteratedPartialDeriv w P.vorticity x| ≤ C * x 0) ∧
+      (∀ w : List (Fin 2), w.length ≤ 3 → Odd (w.count 0) →
+        |PDE.iteratedPartialDeriv w P.temperature x| ≤ C * x 0) ∧
+      (∀ k ≤ 3, |PDE.iteratedPartialDeriv (List.replicate k 1) P.temperature x| ≤ C * x 0)) :
+    ∀ y : ℝ^2, 0 ≤ y 0 → 0 < y 1 → ‖y‖ ≤ 3 / 2 →
+      |(∂[1] (∂[0] P.temperature)) y + (∂[0] (∂[1] P.temperature)) y -
+        y 0 * (∂[1] (∂[0] (∂[0] P.temperature))) y + y 1 * (∂[1] (∂[0] (∂[1] P.temperature))) y -
+        y 0 * mixedDerivAtOrigin P.state.eta| ≤ 10 * C * ‖y‖ ^ (1 : ℝ) * y 0 := by
+  have hpt := temperatureBrackets_pt hf
+  have hlim := temperatureBrackets_lim hP hf
+  set L := mixedDerivAtOrigin P.state.eta
+  set θ := P.temperature
+  set A1 : ℝ^2 → ℝ := fun z ↦ (∂[1] (∂[0] θ)) z + (∂[0] (∂[1] θ)) z -
+    z 0 * (∂[1] (∂[0] (∂[0] θ))) z + z 1 * (∂[1] (∂[0] (∂[1] θ))) z - z 0 * L with hA1
+  intro y a0 a1 a2
+  change |A1 y| ≤ _
+  refine abs_le_mul_of_axis_of_partialDeriv (g := A1) (K := 10 * C) (by positivity) zero_le_one
+    (fun z b0 b1 b2 ↦ ?_) (fun z b0 b1 b2 ↦ ?_) (fun z b0 b1 _ ↦ ?_) a0 a1 a2
+  · obtain ⟨d0, d1, d00, d01, d10, d11, d100, d101, d010, d011, d110, d111⟩ := hpt z b0 b1 b2
+    have c0 := differentiableAt_apply_coord 0 z
+    have c1 := differentiableAt_apply_coord 1 z
+    rw [hA1]; fun_prop
+  · obtain ⟨d0, d1, d00, d01, d10, d11, d100, d101, d010, d011, d110, d111⟩ := hpt z b0 b1 b2
+    have c0 := differentiableAt_apply_coord 0 z
+    have c1 := differentiableAt_apply_coord 1 z
+    obtain ⟨-, hθ4, -, -, -, hθax, -⟩ := hf z b0 b1 b2
+    obtain ⟨l010, l001, l100⟩ := hlim z b0 b1 b2
+    have e0 : (∂[0] A1) z = ((∂[0] (∂[1] (∂[0] θ))) z - L) + ((∂[0] (∂[0] (∂[1] θ))) z - L) -
+        ((∂[1] (∂[0] (∂[0] θ))) z - L) - z 0 * (∂[0] (∂[1] (∂[0] (∂[0] θ)))) z +
+        z 1 * (∂[0] (∂[1] (∂[0] (∂[1] θ)))) z := by
+      rw [hA1]
+      simp (disch := fun_prop) only [partialDeriv_sub, partialDeriv_add, partialDeriv_mul,
+        partialDeriv_coord, partialDeriv_const]
+      simp
+      ring
+    have e1 : (∂[1] A1) z = (∂[1] (∂[1] (∂[0] θ))) z + 2 * (∂[1] (∂[0] (∂[1] θ))) z -
+        z 0 * (∂[1] (∂[1] (∂[0] (∂[0] θ)))) z + z 1 * (∂[1] (∂[1] (∂[0] (∂[1] θ)))) z := by
+      rw [hA1]
+      simp (disch := fun_prop) only [partialDeriv_sub, partialDeriv_add, partialDeriv_mul,
+        partialDeriv_coord, partialDeriv_const]
+      simp
+      ring
+    have p1 : |z 0 * (∂[0] (∂[1] (∂[0] (∂[0] θ)))) z| ≤ C * z 0 :=
+      abs_coord_mul_le b0 (hθ4 [0, 1, 0, 0] (by simp))
+    have p2 : |z 1 * (∂[0] (∂[1] (∂[0] (∂[1] θ)))) z| ≤ C * z 1 :=
+      abs_coord_mul_le b1.le (hθ4 [0, 1, 0, 1] (by simp))
+    have p3 : |z 0 * (∂[1] (∂[1] (∂[0] (∂[0] θ)))) z| ≤ C * z 0 :=
+      abs_coord_mul_le b0 (hθ4 [1, 1, 0, 0] (by simp))
+    have p4 : |z 1 * (∂[1] (∂[1] (∂[0] (∂[1] θ)))) z| ≤ C * z 1 :=
+      abs_coord_mul_le b1.le (hθ4 [1, 1, 0, 1] (by simp))
+    have t110 : |(∂[1] (∂[1] (∂[0] θ))) z| ≤ C * z 0 := hθax [1, 1, 0] (by simp) (by decide)
+    have t101 : |(∂[1] (∂[0] (∂[1] θ))) z| ≤ C * z 0 := hθax [1, 0, 1] (by simp) (by decide)
+    have hz0 := apply_le_norm_of_nonneg (j := 0) b0
+    have hz1 := apply_le_norm_of_nonneg (j := 1) b1.le
+    rw [e0, e1, Real.rpow_one]
+    have k0 : C * z 0 ≤ C * ‖z‖ := mul_le_mul_of_nonneg_left hz0 hC
+    have k1 : C * z 1 ≤ C * ‖z‖ := mul_le_mul_of_nonneg_left hz1 hC
+    have q0 : |((∂[0] (∂[1] (∂[0] θ))) z - L) + ((∂[0] (∂[0] (∂[1] θ))) z - L) -
+        ((∂[1] (∂[0] (∂[0] θ))) z - L) - z 0 * (∂[0] (∂[1] (∂[0] (∂[0] θ)))) z +
+        z 1 * (∂[0] (∂[1] (∂[0] (∂[1] θ)))) z| ≤ 5 * C * ‖z‖ := by
+      rw [abs_le]
+      constructor <;> linarith [(abs_le.1 l010).1, (abs_le.1 l010).2, (abs_le.1 l001).1,
+        (abs_le.1 l001).2, (abs_le.1 l100).1, (abs_le.1 l100).2, (abs_le.1 p1).1,
+        (abs_le.1 p1).2, (abs_le.1 p2).1, (abs_le.1 p2).2]
+    have q1 : |(∂[1] (∂[1] (∂[0] θ))) z + 2 * (∂[1] (∂[0] (∂[1] θ))) z -
+        z 0 * (∂[1] (∂[1] (∂[0] (∂[0] θ)))) z + z 1 * (∂[1] (∂[1] (∂[0] (∂[1] θ)))) z| ≤
+        5 * C * ‖z‖ := by
+      rw [abs_le]
+      constructor <;> linarith [(abs_le.1 t110).1, (abs_le.1 t110).2, (abs_le.1 t101).1,
+        (abs_le.1 t101).2, (abs_le.1 p3).1, (abs_le.1 p3).2, (abs_le.1 p4).1, (abs_le.1 p4).2]
+    linarith
+  · have h10 : (∂[1] (∂[0] θ)) z = 0 :=
+      (hP.iteratedPartialDeriv_axis [1, 0] (by simp) b0 b1).2 (by decide)
+    have h01 : (∂[0] (∂[1] θ)) z = 0 :=
+      (hP.iteratedPartialDeriv_axis [0, 1] (by simp) b0 b1).2 (by decide)
+    have h101 : (∂[1] (∂[0] (∂[1] θ))) z = 0 :=
+      (hP.iteratedPartialDeriv_axis [1, 0, 1] (by simp) b0 b1).2 (by decide)
+    rw [hA1]
+    simp only [h10, h01, h101, b0]
+    ring
+
+/-- The `∂ₓ` of the `ξ` bracket is at most `14 C |x| x₀` near the origin. -/
+private theorem temperatureBrackets_A2 (hP : P.Spec) {C : ℝ} (hC : 0 ≤ C)
+    (hf : ∀ x : ℝ^2, 0 ≤ x 0 → 0 < x 1 → ‖x‖ ≤ 3 / 2 →
+      (∀ w : List (Fin 2), w.length ≤ 3 → |PDE.iteratedPartialDeriv w P.vorticity x| ≤ C) ∧
+      (∀ w : List (Fin 2), w.length ≤ 4 → |PDE.iteratedPartialDeriv w P.temperature x| ≤ C) ∧
+      (∀ w : List (Fin 2), w.length ≤ 2 →
+        DifferentiableAt ℝ (PDE.iteratedPartialDeriv w P.vorticity) x ∧
+          ‖fderiv ℝ (PDE.iteratedPartialDeriv w P.vorticity) x‖ ≤ C) ∧
+      (∀ w : List (Fin 2), w.length ≤ 3 →
+        DifferentiableAt ℝ (PDE.iteratedPartialDeriv w P.temperature) x ∧
+          ‖fderiv ℝ (PDE.iteratedPartialDeriv w P.temperature) x‖ ≤ C) ∧
+      (∀ w : List (Fin 2), w.length ≤ 2 → Even (w.count 0) →
+        |PDE.iteratedPartialDeriv w P.vorticity x| ≤ C * x 0) ∧
+      (∀ w : List (Fin 2), w.length ≤ 3 → Odd (w.count 0) →
+        |PDE.iteratedPartialDeriv w P.temperature x| ≤ C * x 0) ∧
+      (∀ k ≤ 3, |PDE.iteratedPartialDeriv (List.replicate k 1) P.temperature x| ≤ C * x 0)) :
+    ∀ y : ℝ^2, 0 ≤ y 0 → 0 < y 1 → ‖y‖ ≤ 3 / 2 →
+      |3 * (∂[0] (∂[1] P.temperature)) y - (∂[1] (∂[0] P.temperature)) y -
+        y 0 * (∂[0] (∂[1] (∂[0] P.temperature))) y + y 1 * (∂[0] (∂[1] (∂[1] P.temperature))) y -
+        y 0 * mixedDerivAtOrigin P.state.eta| ≤ 14 * C * ‖y‖ ^ (1 : ℝ) * y 0 := by
+  have hpt := temperatureBrackets_pt hf
+  have hlim := temperatureBrackets_lim hP hf
+  set L := mixedDerivAtOrigin P.state.eta
+  set θ := P.temperature
+  set A2 : ℝ^2 → ℝ := fun z ↦ 3 * (∂[0] (∂[1] θ)) z - (∂[1] (∂[0] θ)) z -
+    z 0 * (∂[0] (∂[1] (∂[0] θ))) z + z 1 * (∂[0] (∂[1] (∂[1] θ))) z - z 0 * L with hA2
+  intro y a0 a1 a2
+  change |A2 y| ≤ _
+  refine abs_le_mul_of_axis_of_partialDeriv (g := A2) (K := 14 * C) (by positivity) zero_le_one
+    (fun z b0 b1 b2 ↦ ?_) (fun z b0 b1 b2 ↦ ?_) (fun z b0 b1 _ ↦ ?_) a0 a1 a2
+  · obtain ⟨d0, d1, d00, d01, d10, d11, d100, d101, d010, d011, d110, d111⟩ := hpt z b0 b1 b2
+    have c0 := differentiableAt_apply_coord 0 z
+    have c1 := differentiableAt_apply_coord 1 z
+    rw [hA2]; fun_prop
+  · obtain ⟨d0, d1, d00, d01, d10, d11, d100, d101, d010, d011, d110, d111⟩ := hpt z b0 b1 b2
+    have c0 := differentiableAt_apply_coord 0 z
+    have c1 := differentiableAt_apply_coord 1 z
+    obtain ⟨-, hθ4, -, -, -, hθax, -⟩ := hf z b0 b1 b2
+    obtain ⟨l010, l001, -⟩ := hlim z b0 b1 b2
+    have e0 : (∂[0] A2) z = 3 * ((∂[0] (∂[0] (∂[1] θ))) z - L) -
+        2 * ((∂[0] (∂[1] (∂[0] θ))) z - L) - z 0 * (∂[0] (∂[0] (∂[1] (∂[0] θ)))) z +
+        z 1 * (∂[0] (∂[0] (∂[1] (∂[1] θ)))) z := by
+      rw [hA2]
+      simp (disch := fun_prop) only [partialDeriv_sub, partialDeriv_add, partialDeriv_mul,
+        partialDeriv_coord, partialDeriv_const]
+      simp
+      ring
+    have e1 : (∂[1] A2) z = 3 * (∂[1] (∂[0] (∂[1] θ))) z - (∂[1] (∂[1] (∂[0] θ))) z -
+        z 0 * (∂[1] (∂[0] (∂[1] (∂[0] θ)))) z + (∂[0] (∂[1] (∂[1] θ))) z +
+        z 1 * (∂[1] (∂[0] (∂[1] (∂[1] θ)))) z := by
+      rw [hA2]
+      simp (disch := fun_prop) only [partialDeriv_sub, partialDeriv_add, partialDeriv_mul,
+        partialDeriv_coord, partialDeriv_const]
+      simp
+      ring
+    have p1 : |z 0 * (∂[0] (∂[0] (∂[1] (∂[0] θ)))) z| ≤ C * z 0 :=
+      abs_coord_mul_le b0 (hθ4 [0, 0, 1, 0] (by simp))
+    have p2 : |z 1 * (∂[0] (∂[0] (∂[1] (∂[1] θ)))) z| ≤ C * z 1 :=
+      abs_coord_mul_le b1.le (hθ4 [0, 0, 1, 1] (by simp))
+    have p3 : |z 0 * (∂[1] (∂[0] (∂[1] (∂[0] θ)))) z| ≤ C * z 0 :=
+      abs_coord_mul_le b0 (hθ4 [1, 0, 1, 0] (by simp))
+    have p4 : |z 1 * (∂[1] (∂[0] (∂[1] (∂[1] θ)))) z| ≤ C * z 1 :=
+      abs_coord_mul_le b1.le (hθ4 [1, 0, 1, 1] (by simp))
+    have t110 : |(∂[1] (∂[1] (∂[0] θ))) z| ≤ C * z 0 := hθax [1, 1, 0] (by simp) (by decide)
+    have t101 : |(∂[1] (∂[0] (∂[1] θ))) z| ≤ C * z 0 := hθax [1, 0, 1] (by simp) (by decide)
+    have t011 : |(∂[0] (∂[1] (∂[1] θ))) z| ≤ C * z 0 := hθax [0, 1, 1] (by simp) (by decide)
+    have hz0 := apply_le_norm_of_nonneg (j := 0) b0
+    have hz1 := apply_le_norm_of_nonneg (j := 1) b1.le
+    have k0 : C * z 0 ≤ C * ‖z‖ := mul_le_mul_of_nonneg_left hz0 hC
+    have k1 : C * z 1 ≤ C * ‖z‖ := mul_le_mul_of_nonneg_left hz1 hC
+    rw [e0, e1, Real.rpow_one]
+    have q0 : |3 * ((∂[0] (∂[0] (∂[1] θ))) z - L) - 2 * ((∂[0] (∂[1] (∂[0] θ))) z - L) -
+        z 0 * (∂[0] (∂[0] (∂[1] (∂[0] θ)))) z + z 1 * (∂[0] (∂[0] (∂[1] (∂[1] θ)))) z| ≤
+        7 * C * ‖z‖ := by
+      rw [abs_le]
+      constructor <;> linarith [(abs_le.1 l010).1, (abs_le.1 l010).2, (abs_le.1 l001).1,
+        (abs_le.1 l001).2, (abs_le.1 p1).1, (abs_le.1 p1).2, (abs_le.1 p2).1, (abs_le.1 p2).2]
+    have q1 : |3 * (∂[1] (∂[0] (∂[1] θ))) z - (∂[1] (∂[1] (∂[0] θ))) z -
+        z 0 * (∂[1] (∂[0] (∂[1] (∂[0] θ)))) z + (∂[0] (∂[1] (∂[1] θ))) z +
+        z 1 * (∂[1] (∂[0] (∂[1] (∂[1] θ)))) z| ≤ 7 * C * ‖z‖ := by
+      rw [abs_le]
+      constructor <;> linarith [(abs_le.1 t110).1, (abs_le.1 t110).2, (abs_le.1 t101).1,
+        (abs_le.1 t101).2, (abs_le.1 t011).1, (abs_le.1 t011).2, (abs_le.1 p3).1,
+        (abs_le.1 p3).2, (abs_le.1 p4).1, (abs_le.1 p4).2]
+    linarith
+  · have h10 : (∂[1] (∂[0] θ)) z = 0 :=
+      (hP.iteratedPartialDeriv_axis [1, 0] (by simp) b0 b1).2 (by decide)
+    have h01 : (∂[0] (∂[1] θ)) z = 0 :=
+      (hP.iteratedPartialDeriv_axis [0, 1] (by simp) b0 b1).2 (by decide)
+    have h011 : (∂[0] (∂[1] (∂[1] θ))) z = 0 :=
+      (hP.iteratedPartialDeriv_axis [0, 1, 1] (by simp) b0 b1).2 (by decide)
+    rw [hA2]
+    simp only [h10, h01, h011, b0]
+    ring
+
+/-- The `∂ᵧ` of the `ξ` bracket is at most `14 C |x| x₀` near the origin. -/
+private theorem temperatureBrackets_A3 (hP : P.Spec) {C : ℝ} (hC : 0 ≤ C)
+    (hf : ∀ x : ℝ^2, 0 ≤ x 0 → 0 < x 1 → ‖x‖ ≤ 3 / 2 →
+      (∀ w : List (Fin 2), w.length ≤ 3 → |PDE.iteratedPartialDeriv w P.vorticity x| ≤ C) ∧
+      (∀ w : List (Fin 2), w.length ≤ 4 → |PDE.iteratedPartialDeriv w P.temperature x| ≤ C) ∧
+      (∀ w : List (Fin 2), w.length ≤ 2 →
+        DifferentiableAt ℝ (PDE.iteratedPartialDeriv w P.vorticity) x ∧
+          ‖fderiv ℝ (PDE.iteratedPartialDeriv w P.vorticity) x‖ ≤ C) ∧
+      (∀ w : List (Fin 2), w.length ≤ 3 →
+        DifferentiableAt ℝ (PDE.iteratedPartialDeriv w P.temperature) x ∧
+          ‖fderiv ℝ (PDE.iteratedPartialDeriv w P.temperature) x‖ ≤ C) ∧
+      (∀ w : List (Fin 2), w.length ≤ 2 → Even (w.count 0) →
+        |PDE.iteratedPartialDeriv w P.vorticity x| ≤ C * x 0) ∧
+      (∀ w : List (Fin 2), w.length ≤ 3 → Odd (w.count 0) →
+        |PDE.iteratedPartialDeriv w P.temperature x| ≤ C * x 0) ∧
+      (∀ k ≤ 3, |PDE.iteratedPartialDeriv (List.replicate k 1) P.temperature x| ≤ C * x 0)) :
+    ∀ y : ℝ^2, 0 ≤ y 0 → 0 < y 1 → ‖y‖ ≤ 3 / 2 →
+      |4 * (∂[1] (∂[1] P.temperature)) y - y 0 * (∂[1] (∂[1] (∂[0] P.temperature))) y +
+        y 1 * (∂[1] (∂[1] (∂[1] P.temperature))) y| ≤ 14 * C * ‖y‖ ^ (1 : ℝ) * y 0 := by
+  have hpt := temperatureBrackets_pt hf
+  set L := mixedDerivAtOrigin P.state.eta
+  set θ := P.temperature
+  set A3 : ℝ^2 → ℝ := fun z ↦ 4 * (∂[1] (∂[1] θ)) z - z 0 * (∂[1] (∂[1] (∂[0] θ))) z +
+    z 1 * (∂[1] (∂[1] (∂[1] θ))) z with hA3
+  intro y a0 a1 a2
+  change |A3 y| ≤ _
+  refine abs_le_mul_of_axis_of_partialDeriv (g := A3) (K := 14 * C) (by positivity) zero_le_one
+    (fun z b0 b1 b2 ↦ ?_) (fun z b0 b1 b2 ↦ ?_) (fun z b0 b1 _ ↦ ?_) a0 a1 a2
+  · obtain ⟨d0, d1, d00, d01, d10, d11, d100, d101, d010, d011, d110, d111⟩ := hpt z b0 b1 b2
+    have c0 := differentiableAt_apply_coord 0 z
+    have c1 := differentiableAt_apply_coord 1 z
+    rw [hA3]; fun_prop
+  · obtain ⟨d0, d1, d00, d01, d10, d11, d100, d101, d010, d011, d110, d111⟩ := hpt z b0 b1 b2
+    have c0 := differentiableAt_apply_coord 0 z
+    have c1 := differentiableAt_apply_coord 1 z
+    obtain ⟨-, hθ4, -, -, -, hθax, hθrep⟩ := hf z b0 b1 b2
+    have e0 : (∂[0] A3) z = 4 * (∂[0] (∂[1] (∂[1] θ))) z - (∂[1] (∂[1] (∂[0] θ))) z -
+        z 0 * (∂[0] (∂[1] (∂[1] (∂[0] θ)))) z + z 1 * (∂[0] (∂[1] (∂[1] (∂[1] θ)))) z := by
+      rw [hA3]
+      simp (disch := fun_prop) only [partialDeriv_sub, partialDeriv_add, partialDeriv_mul,
+        partialDeriv_coord, partialDeriv_const]
+      simp
+      ring
+    have e1 : (∂[1] A3) z = 5 * (∂[1] (∂[1] (∂[1] θ))) z -
+        z 0 * (∂[1] (∂[1] (∂[1] (∂[0] θ)))) z + z 1 * (∂[1] (∂[1] (∂[1] (∂[1] θ)))) z := by
+      rw [hA3]
+      simp (disch := fun_prop) only [partialDeriv_sub, partialDeriv_add, partialDeriv_mul,
+        partialDeriv_coord, partialDeriv_const]
+      simp
+      ring
+    have p1 : |z 0 * (∂[0] (∂[1] (∂[1] (∂[0] θ)))) z| ≤ C * z 0 :=
+      abs_coord_mul_le b0 (hθ4 [0, 1, 1, 0] (by simp))
+    have p2 : |z 1 * (∂[0] (∂[1] (∂[1] (∂[1] θ)))) z| ≤ C * z 1 :=
+      abs_coord_mul_le b1.le (hθ4 [0, 1, 1, 1] (by simp))
+    have p3 : |z 0 * (∂[1] (∂[1] (∂[1] (∂[0] θ)))) z| ≤ C * z 0 :=
+      abs_coord_mul_le b0 (hθ4 [1, 1, 1, 0] (by simp))
+    have p4 : |z 1 * (∂[1] (∂[1] (∂[1] (∂[1] θ)))) z| ≤ C * z 1 :=
+      abs_coord_mul_le b1.le (hθ4 [1, 1, 1, 1] (by simp))
+    have t110 : |(∂[1] (∂[1] (∂[0] θ))) z| ≤ C * z 0 := hθax [1, 1, 0] (by simp) (by decide)
+    have t011 : |(∂[0] (∂[1] (∂[1] θ))) z| ≤ C * z 0 := hθax [0, 1, 1] (by simp) (by decide)
+    have t111 : |(∂[1] (∂[1] (∂[1] θ))) z| ≤ C * z 0 := hθrep 3 le_rfl
+    have hz0 := apply_le_norm_of_nonneg (j := 0) b0
+    have hz1 := apply_le_norm_of_nonneg (j := 1) b1.le
+    have k0 : C * z 0 ≤ C * ‖z‖ := mul_le_mul_of_nonneg_left hz0 hC
+    have k1 : C * z 1 ≤ C * ‖z‖ := mul_le_mul_of_nonneg_left hz1 hC
+    rw [e0, e1, Real.rpow_one]
+    have q0 : |4 * (∂[0] (∂[1] (∂[1] θ))) z - (∂[1] (∂[1] (∂[0] θ))) z -
+        z 0 * (∂[0] (∂[1] (∂[1] (∂[0] θ)))) z + z 1 * (∂[0] (∂[1] (∂[1] (∂[1] θ)))) z| ≤
+        7 * C * ‖z‖ := by
+      rw [abs_le]
+      constructor <;> linarith [(abs_le.1 t110).1, (abs_le.1 t110).2, (abs_le.1 t011).1,
+        (abs_le.1 t011).2, (abs_le.1 p1).1, (abs_le.1 p1).2, (abs_le.1 p2).1, (abs_le.1 p2).2]
+    have q1 : |5 * (∂[1] (∂[1] (∂[1] θ))) z - z 0 * (∂[1] (∂[1] (∂[1] (∂[0] θ)))) z +
+        z 1 * (∂[1] (∂[1] (∂[1] (∂[1] θ)))) z| ≤ 7 * C * ‖z‖ := by
+      rw [abs_le]
+      constructor <;> linarith [(abs_le.1 t111).1, (abs_le.1 t111).2, (abs_le.1 p3).1,
+        (abs_le.1 p3).2, (abs_le.1 p4).1, (abs_le.1 p4).2]
+    linarith
+  · have h11 : (∂[1] (∂[1] θ)) z = 0 :=
+      hP.iteratedPartialDeriv_temperature_axis 2 (by norm_num) b0 b1
+    have h111 : (∂[1] (∂[1] (∂[1] θ))) z = 0 :=
+      hP.iteratedPartialDeriv_temperature_axis 3 (by norm_num) b0 b1
+    rw [hA3]
+    simp only [h11, h111, b0]
+    ring
+
 /-- **The temperature brackets of the residual near the origin**, with `L = θ̄_xxy(0)`:
 `∂ₓθ̄ - x₀ ∂ₓ∂ₓθ̄ + x₁ ∂ₓ∂ᵧθ̄ - L x₀x₁` and `3 ∂ᵧθ̄ - x₀ ∂ᵧ∂ₓθ̄ + x₁ ∂ᵧ∂ᵧθ̄ - (L/2) x₀²` (the
 `η` and `ξ` components of the strain range minus their jets) have near bounds of order `5/2`,
@@ -112,248 +459,24 @@ theorem _root_.Boussinesq.BoundaryBlowup.FrozenProfile.Spec.exists_isNearBound_t
       IsNearBound (3 / 2) C (fun y ↦ (∂[0] P.temperature) y -
         y 0 * xxDerivAtOrigin P.temperature) := by
   obtain ⟨C, hC, hf⟩ := hP.exists_near_word_facts
-  obtain ⟨hl001, hl100⟩ := hP.tendsto_third_temperature
+  have hlim := temperatureBrackets_lim hP hf
+  have hpt := temperatureBrackets_pt hf
   set L := mixedDerivAtOrigin P.state.eta with hL
   set θ := P.temperature with hθ
-  -- the distances of the third derivatives to `L`
-  have hlim : ∀ y : ℝ^2, 0 ≤ y 0 → 0 < y 1 → ‖y‖ ≤ 3 / 2 →
-      |(∂[0] (∂[1] (∂[0] θ))) y - L| ≤ C * ‖y‖ ∧
-      |(∂[0] (∂[0] (∂[1] θ))) y - L| ≤ C * ‖y‖ ∧
-      |(∂[1] (∂[0] (∂[0] θ))) y - L| ≤ C * ‖y‖ := by
-    intro y a0 a1 a2
-    refine ⟨abs_sub_le_of_tendsto (g := ∂[0] (∂[1] (∂[0] θ)))
-      (fun z b0 b1 b2 ↦ ((hf z b0 b1 b2).2.2.2.1 [0, 1, 0] (by simp)).1)
-      (fun z b0 b1 b2 ↦ ((hf z b0 b1 b2).2.2.2.1 [0, 1, 0] (by simp)).2)
-      hP.tendsto_mixedDeriv_eta a0 a1 a2,
-      abs_sub_le_of_tendsto (g := ∂[0] (∂[0] (∂[1] θ)))
-      (fun z b0 b1 b2 ↦ ((hf z b0 b1 b2).2.2.2.1 [0, 0, 1] (by simp)).1)
-      (fun z b0 b1 b2 ↦ ((hf z b0 b1 b2).2.2.2.1 [0, 0, 1] (by simp)).2) hl001 a0 a1 a2,
-      abs_sub_le_of_tendsto (g := ∂[1] (∂[0] (∂[0] θ)))
-      (fun z b0 b1 b2 ↦ ((hf z b0 b1 b2).2.2.2.1 [1, 0, 0] (by simp)).1)
-      (fun z b0 b1 b2 ↦ ((hf z b0 b1 b2).2.2.2.1 [1, 0, 0] (by simp)).2) hl100 a0 a1 a2⟩
-  -- the derivatives used, at a point of the near region
-  have hpt : ∀ z : ℝ^2, 0 ≤ z 0 → 0 < z 1 → ‖z‖ ≤ 3 / 2 →
-      DifferentiableAt ℝ (∂[0] θ) z ∧ DifferentiableAt ℝ (∂[1] θ) z ∧
-      DifferentiableAt ℝ (∂[0] (∂[0] θ)) z ∧ DifferentiableAt ℝ (∂[0] (∂[1] θ)) z ∧
-      DifferentiableAt ℝ (∂[1] (∂[0] θ)) z ∧ DifferentiableAt ℝ (∂[1] (∂[1] θ)) z ∧
-      DifferentiableAt ℝ (∂[1] (∂[0] (∂[0] θ))) z ∧ DifferentiableAt ℝ (∂[1] (∂[0] (∂[1] θ))) z ∧
-      DifferentiableAt ℝ (∂[0] (∂[1] (∂[0] θ))) z ∧ DifferentiableAt ℝ (∂[0] (∂[1] (∂[1] θ))) z ∧
-      DifferentiableAt ℝ (∂[1] (∂[1] (∂[0] θ))) z ∧
-      DifferentiableAt ℝ (∂[1] (∂[1] (∂[1] θ))) z := by
-    intro z b0 b1 b2
-    obtain ⟨-, -, -, hd, -⟩ := hf z b0 b1 b2
-    exact ⟨(hd [0] (by simp)).1, (hd [1] (by simp)).1, (hd [0, 0] (by simp)).1,
-      (hd [0, 1] (by simp)).1, (hd [1, 0] (by simp)).1, (hd [1, 1] (by simp)).1,
-      (hd [1, 0, 0] (by simp)).1, (hd [1, 0, 1] (by simp)).1, (hd [0, 1, 0] (by simp)).1,
-      (hd [0, 1, 1] (by simp)).1, (hd [1, 1, 0] (by simp)).1, (hd [1, 1, 1] (by simp)).1⟩
-  have hsimp : ∀ {a b : ℝ}, a = b → a = b := fun h ↦ h
-  clear hsimp
   -- the auxiliary function of `∂ᵧ` of the `η` bracket
   set A1 : ℝ^2 → ℝ := fun z ↦ (∂[1] (∂[0] θ)) z + (∂[0] (∂[1] θ)) z -
     z 0 * (∂[1] (∂[0] (∂[0] θ))) z + z 1 * (∂[1] (∂[0] (∂[1] θ))) z - z 0 * L with hA1
   have bA1 : ∀ y : ℝ^2, 0 ≤ y 0 → 0 < y 1 → ‖y‖ ≤ 3 / 2 →
-      |A1 y| ≤ 10 * C * ‖y‖ ^ (1 : ℝ) * y 0 := by
-    intro y a0 a1 a2
-    refine abs_le_mul_of_axis_of_partialDeriv (g := A1) (K := 10 * C) (by positivity) zero_le_one
-      (fun z b0 b1 b2 ↦ ?_) (fun z b0 b1 b2 ↦ ?_) (fun z b0 b1 _ ↦ ?_) a0 a1 a2
-    · obtain ⟨d0, d1, d00, d01, d10, d11, d100, d101, d010, d011, d110, d111⟩ := hpt z b0 b1 b2
-      have c0 := differentiableAt_apply_coord 0 z
-      have c1 := differentiableAt_apply_coord 1 z
-      rw [hA1]; fun_prop
-    · obtain ⟨d0, d1, d00, d01, d10, d11, d100, d101, d010, d011, d110, d111⟩ := hpt z b0 b1 b2
-      have c0 := differentiableAt_apply_coord 0 z
-      have c1 := differentiableAt_apply_coord 1 z
-      obtain ⟨-, hθ4, -, -, -, hθax, -⟩ := hf z b0 b1 b2
-      obtain ⟨l010, l001, l100⟩ := hlim z b0 b1 b2
-      have e0 : (∂[0] A1) z = ((∂[0] (∂[1] (∂[0] θ))) z - L) + ((∂[0] (∂[0] (∂[1] θ))) z - L) -
-          ((∂[1] (∂[0] (∂[0] θ))) z - L) - z 0 * (∂[0] (∂[1] (∂[0] (∂[0] θ)))) z +
-          z 1 * (∂[0] (∂[1] (∂[0] (∂[1] θ)))) z := by
-        rw [hA1]
-        simp (disch := fun_prop) only [partialDeriv_sub, partialDeriv_add, partialDeriv_mul,
-          partialDeriv_coord, partialDeriv_const]
-        simp
-        ring
-      have e1 : (∂[1] A1) z = (∂[1] (∂[1] (∂[0] θ))) z + 2 * (∂[1] (∂[0] (∂[1] θ))) z -
-          z 0 * (∂[1] (∂[1] (∂[0] (∂[0] θ)))) z + z 1 * (∂[1] (∂[1] (∂[0] (∂[1] θ)))) z := by
-        rw [hA1]
-        simp (disch := fun_prop) only [partialDeriv_sub, partialDeriv_add, partialDeriv_mul,
-          partialDeriv_coord, partialDeriv_const]
-        simp
-        ring
-      have p1 : |z 0 * (∂[0] (∂[1] (∂[0] (∂[0] θ)))) z| ≤ C * z 0 :=
-        abs_coord_mul_le b0 (hθ4 [0, 1, 0, 0] (by simp))
-      have p2 : |z 1 * (∂[0] (∂[1] (∂[0] (∂[1] θ)))) z| ≤ C * z 1 :=
-        abs_coord_mul_le b1.le (hθ4 [0, 1, 0, 1] (by simp))
-      have p3 : |z 0 * (∂[1] (∂[1] (∂[0] (∂[0] θ)))) z| ≤ C * z 0 :=
-        abs_coord_mul_le b0 (hθ4 [1, 1, 0, 0] (by simp))
-      have p4 : |z 1 * (∂[1] (∂[1] (∂[0] (∂[1] θ)))) z| ≤ C * z 1 :=
-        abs_coord_mul_le b1.le (hθ4 [1, 1, 0, 1] (by simp))
-      have t110 : |(∂[1] (∂[1] (∂[0] θ))) z| ≤ C * z 0 := hθax [1, 1, 0] (by simp) (by decide)
-      have t101 : |(∂[1] (∂[0] (∂[1] θ))) z| ≤ C * z 0 := hθax [1, 0, 1] (by simp) (by decide)
-      have hz0 := apply_le_norm_of_nonneg (j := 0) b0
-      have hz1 := apply_le_norm_of_nonneg (j := 1) b1.le
-      rw [e0, e1, Real.rpow_one]
-      have k0 : C * z 0 ≤ C * ‖z‖ := mul_le_mul_of_nonneg_left hz0 hC
-      have k1 : C * z 1 ≤ C * ‖z‖ := mul_le_mul_of_nonneg_left hz1 hC
-      have q0 : |((∂[0] (∂[1] (∂[0] θ))) z - L) + ((∂[0] (∂[0] (∂[1] θ))) z - L) -
-          ((∂[1] (∂[0] (∂[0] θ))) z - L) - z 0 * (∂[0] (∂[1] (∂[0] (∂[0] θ)))) z +
-          z 1 * (∂[0] (∂[1] (∂[0] (∂[1] θ)))) z| ≤ 5 * C * ‖z‖ := by
-        rw [abs_le]
-        constructor <;> linarith [(abs_le.1 l010).1, (abs_le.1 l010).2, (abs_le.1 l001).1,
-          (abs_le.1 l001).2, (abs_le.1 l100).1, (abs_le.1 l100).2, (abs_le.1 p1).1,
-          (abs_le.1 p1).2, (abs_le.1 p2).1, (abs_le.1 p2).2]
-      have q1 : |(∂[1] (∂[1] (∂[0] θ))) z + 2 * (∂[1] (∂[0] (∂[1] θ))) z -
-          z 0 * (∂[1] (∂[1] (∂[0] (∂[0] θ)))) z + z 1 * (∂[1] (∂[1] (∂[0] (∂[1] θ)))) z| ≤
-          5 * C * ‖z‖ := by
-        rw [abs_le]
-        constructor <;> linarith [(abs_le.1 t110).1, (abs_le.1 t110).2, (abs_le.1 t101).1,
-          (abs_le.1 t101).2, (abs_le.1 p3).1, (abs_le.1 p3).2, (abs_le.1 p4).1, (abs_le.1 p4).2]
-      linarith
-    · have h10 : (∂[1] (∂[0] θ)) z = 0 :=
-        (hP.iteratedPartialDeriv_axis [1, 0] (by simp) b0 b1).2 (by decide)
-      have h01 : (∂[0] (∂[1] θ)) z = 0 :=
-        (hP.iteratedPartialDeriv_axis [0, 1] (by simp) b0 b1).2 (by decide)
-      have h101 : (∂[1] (∂[0] (∂[1] θ))) z = 0 :=
-        (hP.iteratedPartialDeriv_axis [1, 0, 1] (by simp) b0 b1).2 (by decide)
-      rw [hA1]
-      simp only [h10, h01, h101, b0]
-      ring
+      |A1 y| ≤ 10 * C * ‖y‖ ^ (1 : ℝ) * y 0 := temperatureBrackets_A1 hP hC hf
   -- the auxiliary functions of the `ξ` bracket
   set A2 : ℝ^2 → ℝ := fun z ↦ 3 * (∂[0] (∂[1] θ)) z - (∂[1] (∂[0] θ)) z -
     z 0 * (∂[0] (∂[1] (∂[0] θ))) z + z 1 * (∂[0] (∂[1] (∂[1] θ))) z - z 0 * L with hA2
   set A3 : ℝ^2 → ℝ := fun z ↦ 4 * (∂[1] (∂[1] θ)) z - z 0 * (∂[1] (∂[1] (∂[0] θ))) z +
     z 1 * (∂[1] (∂[1] (∂[1] θ))) z with hA3
   have bA2 : ∀ y : ℝ^2, 0 ≤ y 0 → 0 < y 1 → ‖y‖ ≤ 3 / 2 →
-      |A2 y| ≤ 14 * C * ‖y‖ ^ (1 : ℝ) * y 0 := by
-    intro y a0 a1 a2
-    refine abs_le_mul_of_axis_of_partialDeriv (g := A2) (K := 14 * C) (by positivity) zero_le_one
-      (fun z b0 b1 b2 ↦ ?_) (fun z b0 b1 b2 ↦ ?_) (fun z b0 b1 _ ↦ ?_) a0 a1 a2
-    · obtain ⟨d0, d1, d00, d01, d10, d11, d100, d101, d010, d011, d110, d111⟩ := hpt z b0 b1 b2
-      have c0 := differentiableAt_apply_coord 0 z
-      have c1 := differentiableAt_apply_coord 1 z
-      rw [hA2]; fun_prop
-    · obtain ⟨d0, d1, d00, d01, d10, d11, d100, d101, d010, d011, d110, d111⟩ := hpt z b0 b1 b2
-      have c0 := differentiableAt_apply_coord 0 z
-      have c1 := differentiableAt_apply_coord 1 z
-      obtain ⟨-, hθ4, -, -, -, hθax, -⟩ := hf z b0 b1 b2
-      obtain ⟨l010, l001, -⟩ := hlim z b0 b1 b2
-      have e0 : (∂[0] A2) z = 3 * ((∂[0] (∂[0] (∂[1] θ))) z - L) -
-          2 * ((∂[0] (∂[1] (∂[0] θ))) z - L) - z 0 * (∂[0] (∂[0] (∂[1] (∂[0] θ)))) z +
-          z 1 * (∂[0] (∂[0] (∂[1] (∂[1] θ)))) z := by
-        rw [hA2]
-        simp (disch := fun_prop) only [partialDeriv_sub, partialDeriv_add, partialDeriv_mul,
-          partialDeriv_coord, partialDeriv_const]
-        simp
-        ring
-      have e1 : (∂[1] A2) z = 3 * (∂[1] (∂[0] (∂[1] θ))) z - (∂[1] (∂[1] (∂[0] θ))) z -
-          z 0 * (∂[1] (∂[0] (∂[1] (∂[0] θ)))) z + (∂[0] (∂[1] (∂[1] θ))) z +
-          z 1 * (∂[1] (∂[0] (∂[1] (∂[1] θ)))) z := by
-        rw [hA2]
-        simp (disch := fun_prop) only [partialDeriv_sub, partialDeriv_add, partialDeriv_mul,
-          partialDeriv_coord, partialDeriv_const]
-        simp
-        ring
-      have p1 : |z 0 * (∂[0] (∂[0] (∂[1] (∂[0] θ)))) z| ≤ C * z 0 :=
-        abs_coord_mul_le b0 (hθ4 [0, 0, 1, 0] (by simp))
-      have p2 : |z 1 * (∂[0] (∂[0] (∂[1] (∂[1] θ)))) z| ≤ C * z 1 :=
-        abs_coord_mul_le b1.le (hθ4 [0, 0, 1, 1] (by simp))
-      have p3 : |z 0 * (∂[1] (∂[0] (∂[1] (∂[0] θ)))) z| ≤ C * z 0 :=
-        abs_coord_mul_le b0 (hθ4 [1, 0, 1, 0] (by simp))
-      have p4 : |z 1 * (∂[1] (∂[0] (∂[1] (∂[1] θ)))) z| ≤ C * z 1 :=
-        abs_coord_mul_le b1.le (hθ4 [1, 0, 1, 1] (by simp))
-      have t110 : |(∂[1] (∂[1] (∂[0] θ))) z| ≤ C * z 0 := hθax [1, 1, 0] (by simp) (by decide)
-      have t101 : |(∂[1] (∂[0] (∂[1] θ))) z| ≤ C * z 0 := hθax [1, 0, 1] (by simp) (by decide)
-      have t011 : |(∂[0] (∂[1] (∂[1] θ))) z| ≤ C * z 0 := hθax [0, 1, 1] (by simp) (by decide)
-      have hz0 := apply_le_norm_of_nonneg (j := 0) b0
-      have hz1 := apply_le_norm_of_nonneg (j := 1) b1.le
-      have k0 : C * z 0 ≤ C * ‖z‖ := mul_le_mul_of_nonneg_left hz0 hC
-      have k1 : C * z 1 ≤ C * ‖z‖ := mul_le_mul_of_nonneg_left hz1 hC
-      rw [e0, e1, Real.rpow_one]
-      have q0 : |3 * ((∂[0] (∂[0] (∂[1] θ))) z - L) - 2 * ((∂[0] (∂[1] (∂[0] θ))) z - L) -
-          z 0 * (∂[0] (∂[0] (∂[1] (∂[0] θ)))) z + z 1 * (∂[0] (∂[0] (∂[1] (∂[1] θ)))) z| ≤
-          7 * C * ‖z‖ := by
-        rw [abs_le]
-        constructor <;> linarith [(abs_le.1 l010).1, (abs_le.1 l010).2, (abs_le.1 l001).1,
-          (abs_le.1 l001).2, (abs_le.1 p1).1, (abs_le.1 p1).2, (abs_le.1 p2).1, (abs_le.1 p2).2]
-      have q1 : |3 * (∂[1] (∂[0] (∂[1] θ))) z - (∂[1] (∂[1] (∂[0] θ))) z -
-          z 0 * (∂[1] (∂[0] (∂[1] (∂[0] θ)))) z + (∂[0] (∂[1] (∂[1] θ))) z +
-          z 1 * (∂[1] (∂[0] (∂[1] (∂[1] θ)))) z| ≤ 7 * C * ‖z‖ := by
-        rw [abs_le]
-        constructor <;> linarith [(abs_le.1 t110).1, (abs_le.1 t110).2, (abs_le.1 t101).1,
-          (abs_le.1 t101).2, (abs_le.1 t011).1, (abs_le.1 t011).2, (abs_le.1 p3).1,
-          (abs_le.1 p3).2, (abs_le.1 p4).1, (abs_le.1 p4).2]
-      linarith
-    · have h10 : (∂[1] (∂[0] θ)) z = 0 :=
-        (hP.iteratedPartialDeriv_axis [1, 0] (by simp) b0 b1).2 (by decide)
-      have h01 : (∂[0] (∂[1] θ)) z = 0 :=
-        (hP.iteratedPartialDeriv_axis [0, 1] (by simp) b0 b1).2 (by decide)
-      have h011 : (∂[0] (∂[1] (∂[1] θ))) z = 0 :=
-        (hP.iteratedPartialDeriv_axis [0, 1, 1] (by simp) b0 b1).2 (by decide)
-      rw [hA2]
-      simp only [h10, h01, h011, b0]
-      ring
+      |A2 y| ≤ 14 * C * ‖y‖ ^ (1 : ℝ) * y 0 := temperatureBrackets_A2 hP hC hf
   have bA3 : ∀ y : ℝ^2, 0 ≤ y 0 → 0 < y 1 → ‖y‖ ≤ 3 / 2 →
-      |A3 y| ≤ 14 * C * ‖y‖ ^ (1 : ℝ) * y 0 := by
-    intro y a0 a1 a2
-    refine abs_le_mul_of_axis_of_partialDeriv (g := A3) (K := 14 * C) (by positivity) zero_le_one
-      (fun z b0 b1 b2 ↦ ?_) (fun z b0 b1 b2 ↦ ?_) (fun z b0 b1 _ ↦ ?_) a0 a1 a2
-    · obtain ⟨d0, d1, d00, d01, d10, d11, d100, d101, d010, d011, d110, d111⟩ := hpt z b0 b1 b2
-      have c0 := differentiableAt_apply_coord 0 z
-      have c1 := differentiableAt_apply_coord 1 z
-      rw [hA3]; fun_prop
-    · obtain ⟨d0, d1, d00, d01, d10, d11, d100, d101, d010, d011, d110, d111⟩ := hpt z b0 b1 b2
-      have c0 := differentiableAt_apply_coord 0 z
-      have c1 := differentiableAt_apply_coord 1 z
-      obtain ⟨-, hθ4, -, -, -, hθax, hθrep⟩ := hf z b0 b1 b2
-      have e0 : (∂[0] A3) z = 4 * (∂[0] (∂[1] (∂[1] θ))) z - (∂[1] (∂[1] (∂[0] θ))) z -
-          z 0 * (∂[0] (∂[1] (∂[1] (∂[0] θ)))) z + z 1 * (∂[0] (∂[1] (∂[1] (∂[1] θ)))) z := by
-        rw [hA3]
-        simp (disch := fun_prop) only [partialDeriv_sub, partialDeriv_add, partialDeriv_mul,
-          partialDeriv_coord, partialDeriv_const]
-        simp
-        ring
-      have e1 : (∂[1] A3) z = 5 * (∂[1] (∂[1] (∂[1] θ))) z -
-          z 0 * (∂[1] (∂[1] (∂[1] (∂[0] θ)))) z + z 1 * (∂[1] (∂[1] (∂[1] (∂[1] θ)))) z := by
-        rw [hA3]
-        simp (disch := fun_prop) only [partialDeriv_sub, partialDeriv_add, partialDeriv_mul,
-          partialDeriv_coord, partialDeriv_const]
-        simp
-        ring
-      have p1 : |z 0 * (∂[0] (∂[1] (∂[1] (∂[0] θ)))) z| ≤ C * z 0 :=
-        abs_coord_mul_le b0 (hθ4 [0, 1, 1, 0] (by simp))
-      have p2 : |z 1 * (∂[0] (∂[1] (∂[1] (∂[1] θ)))) z| ≤ C * z 1 :=
-        abs_coord_mul_le b1.le (hθ4 [0, 1, 1, 1] (by simp))
-      have p3 : |z 0 * (∂[1] (∂[1] (∂[1] (∂[0] θ)))) z| ≤ C * z 0 :=
-        abs_coord_mul_le b0 (hθ4 [1, 1, 1, 0] (by simp))
-      have p4 : |z 1 * (∂[1] (∂[1] (∂[1] (∂[1] θ)))) z| ≤ C * z 1 :=
-        abs_coord_mul_le b1.le (hθ4 [1, 1, 1, 1] (by simp))
-      have t110 : |(∂[1] (∂[1] (∂[0] θ))) z| ≤ C * z 0 := hθax [1, 1, 0] (by simp) (by decide)
-      have t011 : |(∂[0] (∂[1] (∂[1] θ))) z| ≤ C * z 0 := hθax [0, 1, 1] (by simp) (by decide)
-      have t111 : |(∂[1] (∂[1] (∂[1] θ))) z| ≤ C * z 0 := hθrep 3 le_rfl
-      have hz0 := apply_le_norm_of_nonneg (j := 0) b0
-      have hz1 := apply_le_norm_of_nonneg (j := 1) b1.le
-      have k0 : C * z 0 ≤ C * ‖z‖ := mul_le_mul_of_nonneg_left hz0 hC
-      have k1 : C * z 1 ≤ C * ‖z‖ := mul_le_mul_of_nonneg_left hz1 hC
-      rw [e0, e1, Real.rpow_one]
-      have q0 : |4 * (∂[0] (∂[1] (∂[1] θ))) z - (∂[1] (∂[1] (∂[0] θ))) z -
-          z 0 * (∂[0] (∂[1] (∂[1] (∂[0] θ)))) z + z 1 * (∂[0] (∂[1] (∂[1] (∂[1] θ)))) z| ≤
-          7 * C * ‖z‖ := by
-        rw [abs_le]
-        constructor <;> linarith [(abs_le.1 t110).1, (abs_le.1 t110).2, (abs_le.1 t011).1,
-          (abs_le.1 t011).2, (abs_le.1 p1).1, (abs_le.1 p1).2, (abs_le.1 p2).1, (abs_le.1 p2).2]
-      have q1 : |5 * (∂[1] (∂[1] (∂[1] θ))) z - z 0 * (∂[1] (∂[1] (∂[1] (∂[0] θ)))) z +
-          z 1 * (∂[1] (∂[1] (∂[1] (∂[1] θ)))) z| ≤ 7 * C * ‖z‖ := by
-        rw [abs_le]
-        constructor <;> linarith [(abs_le.1 t111).1, (abs_le.1 t111).2, (abs_le.1 p3).1,
-          (abs_le.1 p3).2, (abs_le.1 p4).1, (abs_le.1 p4).2]
-      linarith
-    · have h11 : (∂[1] (∂[1] θ)) z = 0 :=
-        hP.iteratedPartialDeriv_temperature_axis 2 (by norm_num) b0 b1
-      have h111 : (∂[1] (∂[1] (∂[1] θ))) z = 0 :=
-        hP.iteratedPartialDeriv_temperature_axis 3 (by norm_num) b0 b1
-      rw [hA3]
-      simp only [h11, h111, b0]
-      ring
+      |A3 y| ≤ 14 * C * ‖y‖ ^ (1 : ℝ) * y 0 := temperatureBrackets_A3 hP hC hf
   refine ⟨2 ^ |(5 / 2 : ℝ) - 1 / 2| * (12 * C) + 2 ^ |(5 / 2 : ℝ) - 1 / 2| * (28 * C) +
     2 ^ |(3 / 2 : ℝ) - 1 / 2| * (2 * C), by positivity, ?_, ?_, ?_⟩
   · -- the `η` bracket

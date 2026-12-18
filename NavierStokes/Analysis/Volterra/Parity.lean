@@ -258,14 +258,14 @@ abbrev SymmetricCoefficientPath (R : ℝ) := SymmetricPath R (Vec →L[ℂ] Vec)
 /-- The inclusion `[0, R] → [-R, R]`. -/
 noncomputable def positiveEmbedding {R : ℝ} (hR : 0 ≤ R) :
     C(Icc (0 : ℝ) R, Icc (-R) R) :=
-  ⟨fun x ↦ ⟨x.1, ⟨(neg_nonpos.mpr hR).trans x.2.1, x.2.2⟩⟩,
-    continuous_subtype_val.subtype_mk _⟩
+  ⟨fun x ↦ ⟨x.val, ⟨(neg_nonpos.mpr hR).trans x.property.1, x.property.2⟩⟩,
+    continuous_subtypeVal.subtype_mk _⟩
 
 /-- The reflected inclusion `r ↦ -r` from `[0, R]` to `[-R, R]`. -/
 noncomputable def negativeEmbedding {R : ℝ} (hR : 0 ≤ R) :
     C(Icc (0 : ℝ) R, Icc (-R) R) :=
-  ⟨fun x ↦ ⟨-x.1, ⟨neg_le_neg x.2.2, (neg_nonpos.mpr x.2.1).trans hR⟩⟩,
-    continuous_subtype_val.neg.subtype_mk _⟩
+  ⟨fun x ↦ ⟨-x.val, ⟨neg_le_neg x.property.2, (neg_nonpos.mpr x.property.1).trans hR⟩⟩,
+    continuous_subtypeVal.neg.subtype_mk _⟩
 
 /-- The positive embedding for `false` and the negative one for `true`. -/
 noncomputable def sideEmbedding {R : ℝ} (hR : 0 ≤ R) (b : Bool) :
@@ -369,9 +369,9 @@ private theorem side_shape {R : ℝ} (hR : 0 ≤ R)
     simp only [NilpotentVolterra.rawCoefficient, s, projIcc_val]
   rw [hs]
   cases b with
-  | false => rw [sideRawCoefficient_pos hR A s.2 z]; exact hA s z i j hij
+  | false => rw [sideRawCoefficient_pos hR A s.property z]; exact hA s z i j hij
   | true =>
-      rw [sideRawCoefficient_neg hR A s.2 z]
+      rw [sideRawCoefficient_neg hR A s.property z]
       change -symmetricRawCoefficient hR A (-s) z i j = 0
       rw [hA (-s) z i j hij, neg_zero]
 
@@ -533,8 +533,8 @@ private theorem sideData_coefficient_parity {R : ℝ} (hR : 0 ≤ R)
     (hA : CoefficientParityOn (Icc 0 R) U (symmetricRawCoefficient hR A))
     {z : ℂ} (hz : z ∈ U) (r : Icc (0 : ℝ) R) (v : Vec) :
     sideData hR true A z r (parityVec v) = parityVec (sideData hR false A z r v) := by
-  have hh := reflected_matrix_parity hA r.2 hz v
-  rw [← sideRawCoefficient_neg hR A r.2 z, ← sideRawCoefficient_pos hR A r.2 z] at hh
+  have hh := reflected_matrix_parity hA r.property hz v
+  rw [← sideRawCoefficient_neg hR A r.property z, ← sideRawCoefficient_pos hR A r.property z] at hh
   simpa only [NilpotentVolterra.rawCoefficient_mulVec, projIcc_val] using hh
 
 /-- Forcing parity makes the negative side forcing `parityVec` of the positive one. -/
@@ -543,8 +543,8 @@ private theorem sideData_forcing_parity {R : ℝ} (hR : 0 ≤ R)
     (hf : ForcingParityOn (Icc 0 R) U (symmetricRawField hR f))
     {z : ℂ} (hz : z ∈ U) (r : Icc (0 : ℝ) R) :
     sideData hR true f z r = parityVec (sideData hR false f z r) := by
-  have hh := reflected_forcing_parity hf r.2 hz
-  rw [← sideRawField_neg hR f r.2 z, ← sideRawField_pos hR f r.2 z] at hh
+  have hh := reflected_forcing_parity hf r.property hz
+  rw [← sideRawField_neg hR f r.property z, ← sideRawField_pos hR f r.property z] at hh
   simpa only [NilpotentVolterra.rawField, NilpotentVolterra.extendPath, projIcc_val] using hh
 
 /-- Parity carries the positive right side at `W` to the negative right side at `parityPath W`. -/

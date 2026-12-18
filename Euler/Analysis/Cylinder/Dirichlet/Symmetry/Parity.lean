@@ -98,7 +98,7 @@ theorem velocityPath_odd (f : C(Icc (0 : ℝ) T, CylinderL2 P E))
   rw [← D.continuousVelocity_reflection P hQ hQ₁ hH f t,he]
   have hn : pathLp T D.time_pos.le (-f) = -(pathLp T D.time_pos.le f) :=
     map_neg (pathLpOperator T D.time_pos.le) f
-  rw [hn,map_neg,ContinuousMap.neg_apply]
+  rw [hn,map_neg,neg_apply]
 
 /-- Odd forcing gives an odd physical velocity. -/
 theorem physicalVelocity_odd (f : C(Icc (0 : ℝ) T, CylinderL2 P E))

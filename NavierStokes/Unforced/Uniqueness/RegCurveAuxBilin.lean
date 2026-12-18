@@ -89,7 +89,7 @@ private theorem bilin_memLp_iff (m : ℕ) (f : Space → Coef) :
     refine ⟨h3, ?_⟩
     rwa [eLpNorm_one_eq_lintegral_eNorm h1, lintegral_weighted (k := m) h3.eNorm] at h2
   · rintro ⟨h1, h2⟩
-    refine memLp_iff.2 ?_
+    refine (memLp_iff_eLpNorm_of_ne_zero one_ne_zero).2 ?_
     rwa [eLpNorm_one_eq_lintegral_eNorm (h1.mono_ac (weighted_ac m)),
       lintegral_weighted (k := m) h1.eNorm]
 

@@ -107,7 +107,7 @@ theorem fan_bookkeeping_aux_arg (z w : ℂ) (hz : z ≠ 0) (hw : w ≠ 0)
     rw [mul_assoc z, hcw]; push_cast; field_simp
   calc Complex.arg z = Complex.arg
         (z * (starRingEnd ℂ) w * w * (((Complex.normSq w)⁻¹ : ℝ) : ℂ)) := by rw [hid]
-    _ = Complex.arg (z * (starRingEnd ℂ) w * w) := Complex.arg_mul_real (inv_pos.2 hn) _
+    _ = Complex.arg (z * (starRingEnd ℂ) w * w) := Complex.arg_mul_ofReal _ (inv_pos.2 hn)
     _ = Complex.arg (z * (starRingEnd ℂ) w) + Complex.arg w :=
       (Complex.arg_mul_eq_add_arg_iff hzw hw).2 hmem
 

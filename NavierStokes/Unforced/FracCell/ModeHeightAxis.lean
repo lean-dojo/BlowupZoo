@@ -423,7 +423,7 @@ theorem cut_memLp {m : ℕ} {v : Space → Space} {G : Space → (Space →L[ℝ
     integrable_finsetSum _ fun j _ => (memLp_two_iff_integrable_sq_norm (hcm j).aestronglyMeasurable).1 (hcm j)
   have hb := Breakdown.SteadyCert.ModeHeightAxisInternal.six_bound_of_compact (fun y => χ y • G y axialUnit) c (fun y => ∑ j : Fin 3, ‖c j y‖ ^ 2)
     hg2 hgc hE (fun z => le_rfl) (fun ψ hψ j => cut_weak hs hχ ψ hψ j)
-  exact memLp_iff.2 (lt_of_le_of_lt hb (ENNReal.mul_lt_top ENNReal.coe_lt_top ENNReal.ofReal_lt_top))
+  exact (memLp_iff_eLpNorm_of_ne_zero (by norm_num)).2 (lt_of_le_of_lt hb (ENNReal.mul_lt_top ENNReal.coe_lt_top ENNReal.ofReal_lt_top))
 
 theorem kernel_axial (m : ℕ) (n : ℤ) (a : Fin 3) (θ : ℝ) (M : Space →L[ℝ] Space) :
     gradKernel m n a 2 θ M = velKernel m n a θ (M axialUnit) := by
@@ -509,6 +509,6 @@ theorem col_six {m : ℕ} {v : Breakdown.Space → Breakdown.Space} {G : Breakdo
   have hb := ModeHeightAxisInternal.six_bound_of_compact
     (fun y => χ y • G y (unitVector i)) c (fun y => ∑ j : Fin 3, ‖c j y‖ ^ 2)
     hg2 hgc hE (fun z => le_rfl) (fun ψ hψ j => col_weak hs hχ i ψ hψ j)
-  exact memLp_iff.2 (lt_of_le_of_lt hb (ENNReal.mul_lt_top ENNReal.coe_lt_top ENNReal.ofReal_lt_top))
+  exact (memLp_iff_eLpNorm_of_ne_zero (by norm_num)).2 (lt_of_le_of_lt hb (ENNReal.mul_lt_top ENNReal.coe_lt_top ENNReal.ofReal_lt_top))
 
 end Breakdown.SteadyCert

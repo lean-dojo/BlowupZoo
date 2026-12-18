@@ -260,7 +260,7 @@ theorem memLp_two_convC {a b : Space → ℂ} (ha : Integrable a volume) (hb : M
   rw [hc]
   generalize ha1.mk a = a' at ham hA
   generalize hb1.mk b = b' at hbm hB
-  refine memLp_iff.2 ?_
+  refine (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).2 ?_
   rw [eLpNorm_lt_top_iff_lintegral_rpow_eNorm_lt_top two_ne_zero ENNReal.ofNat_ne_top
     (SmoothFlow.Internal.stronglyMeasurable_convC ham hbm).aestronglyMeasurable]
   have hα : Measurable fun η => ‖a' η‖ₑ := ham.measurable.eNorm

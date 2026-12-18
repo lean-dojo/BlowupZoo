@@ -217,7 +217,8 @@ theorem exists_affineWave_transverse_equiv_Icc [CompleteSpace E] {D : ℝ → E 
       (hEvaluate F hF (G s v)) (hEvaluate G hG (v : E))
       (by rw [hFs, ContinuousLinearMap.id_apply]) ht
     simpa only [hGt, ContinuousLinearMap.id_apply] using h
-  refine ⟨ContinuousLinearEquiv.equivOfInverse f g hLeft hRight, fun v =>
+  refine ⟨ContinuousLinearEquiv.ofContinuousLinearMap f g (ContinuousLinearMap.ext hRight)
+    (ContinuousLinearMap.ext hLeft), fun v =>
     ⟨fun q => F q v, by simp only [hFs, ContinuousLinearMap.id_apply], rfl,
       hEvaluate F hF (v : E), ?_⟩⟩
   exact fun q hq => mem_transversePlane.mp (hFperp v v.property q hq)

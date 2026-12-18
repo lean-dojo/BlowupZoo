@@ -283,7 +283,7 @@ private theorem exists_fixedPoint_of_controlled [CompleteSpace E]
       (hmaps.restrict F (closedBall x₀ 1) (closedBall x₀ 1)) := by
     refine ⟨one_half_lt_one, LipschitzWith.of_dist_le_mul ?_⟩
     intro x y
-    change dist (F x.1) (F y.1) ≤ (↑(1 / 2 : ℝ≥0) : ℝ) * dist x.1 y.1
+    change dist (F x.val) (F y.val) ≤ (↑(1 / 2 : ℝ≥0) : ℝ) * dist x.val y.val
     simpa only [dist_eq_norm, NNReal.coe_div, NNReal.coe_one, NNReal.coe_ofNat] using
       hdiff x.property y.property
   obtain ⟨x, hx, hfix, _, _⟩ :=

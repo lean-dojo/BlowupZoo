@@ -87,7 +87,7 @@ private theorem tin_le_of_stageIndex_pos (pd : Protocol.ProtocolData) {t : ℝ} 
     exact not_le.2 hlt
   have : Protocol.Readout.stageIndex pd t = 0 := by
     unfold Protocol.Readout.stageIndex Protocol.stageIndex
-    rw [hset, csSup_empty]
+    rw [hset, sSup_empty]
     rfl
   omega
 

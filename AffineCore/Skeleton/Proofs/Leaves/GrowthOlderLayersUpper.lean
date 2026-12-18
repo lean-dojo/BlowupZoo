@@ -628,6 +628,15 @@ private theorem v9t_A0_eq (d : LeafData) (hst : GenStanding d) :
   unfold DesignParams.sigma0
   rw [Real.sq_sqrt (by linarith [hst.hP.one_le_A0])]
 
+/-- In standing, the growth tilt sum between two layers is nonnegative. -/
+private theorem v9t_tsb_nonneg (d : LeafData) (hst : GenStanding d) (k i : Fin (d.j + 1)) :
+    0 ≤ tiltSumBetween d.cG d.pd d.j k i := by
+  unfold tiltSumBetween
+  refine Finset.sum_nonneg fun l' _ ↦ ?_
+  split_ifs
+  · exact mul_nonneg hst.hcG.b1_vthOldHi_nonneg ((frozen_pos_of_standing hst d.cG.cap).s_pos l').le
+  · exact le_rfl
+
 /-- The rate `v9tLogPRateFine` is at most `kLogPRate σ_i^2 s_{i+1} / σ_{i+1}`. -/
 theorem v9t_logPRateFine_le (d : LeafData) (hst : GenStanding d) (i : Fin (d.j + 1))
     (hi : i.val + 2 ≤ d.j) :
@@ -718,13 +727,7 @@ theorem v9t_logPRateFine_le (d : LeafData) (hst : GenStanding d) (i : Fin (d.j +
           have hσl : 0 ≤ d.S.sigma (l.val + 1) := (hst.sigma_pos (i := l.val + 1) (by omega)).le
           have hmono := Construction.StageAnalysis.RecoverBCompactSchedAux.rbcs_sigma_mono d hst
             (p := l.val + 1) (q := i.val) hlv (by omega)
-          have htsb0 : 0 ≤ tiltSumBetween d.cG d.pd d.j l i := by
-            unfold tiltSumBetween
-            exact Finset.sum_nonneg fun l' _ ↦ by
-              split_ifs
-              · exact mul_nonneg hst.hcG.b1_vthOldHi_nonneg
-                    ((frozen_pos_of_standing hst d.cG.cap).s_pos l').le
-              · exact le_rfl
+          have htsb0 : 0 ≤ tiltSumBetween d.cG d.pd d.j l i := v9t_tsb_nonneg d hst l i
           calc (1 + d.cG.box.aOldA) * d.S.sigma (l.val + 1) ^ 2 * tiltSumBetween d.cG d.pd d.j l i
               ≤ (3 / 2) * (d.S.sigma (l.val + 1) * d.S.sigma i.val) *
                   (2 * d.W.Cvth * (1 + d.epsS) * d.S.sTilt d.P d.N1 d.k (l.val + 2)) := by
@@ -767,13 +770,7 @@ theorem v9t_logPRateFine_le (d : LeafData) (hst : GenStanding d) (i : Fin (d.j +
         have hZ' : 0 ≤ d.W.Cvth * (d.S.sigma i.val ^ 2 * d.S.sTilt d.P d.N1 d.k (i.val + 1)) := by
           positivity
         nlinarith
-      have htsb00 : 0 ≤ tiltSumBetween d.cG d.pd d.j 0 i := by
-        unfold tiltSumBetween
-        refine Finset.sum_nonneg fun l' _ ↦ ?_
-        split_ifs
-        · exact mul_nonneg hst.hcG.b1_vthOldHi_nonneg
-              ((frozen_pos_of_standing hst d.cG.cap).s_pos l').le
-        · exact le_rfl
+      have htsb00 : 0 ≤ tiltSumBetween d.cG d.pd d.j 0 i := v9t_tsb_nonneg d hst 0 i
       have hbase0 : 0 ≤ d.cG.box.vthOldHiA * Readout.tiltS d.pd 0 +
           tiltSumBetween d.cG d.pd d.j 0 i :=
         add_nonneg (mul_nonneg hst.hcG.b1_vthOldHi_nonneg
@@ -805,12 +802,8 @@ theorem v9t_logPRateFine_le (d : LeafData) (hst : GenStanding d) (i : Fin (d.j +
             i else 0) := by
     have hs := fun l' : Fin (d.j + 1) ↦ ((frozen_pos_of_standing hst d.cG.cap).s_pos l').le
     have hvth := hst.hcG.b1_vthOldHi_nonneg
-    have htsb : ∀ k' : Fin (d.j + 1), 0 ≤ tiltSumBetween d.cG d.pd d.j k' i := fun k' ↦ by
-      unfold tiltSumBetween
-      exact Finset.sum_nonneg fun l' _ ↦ by
-        split_ifs
-        · exact mul_nonneg hvth (hs l')
-        · exact le_rfl
+    have htsb : ∀ k' : Fin (d.j + 1), 0 ≤ tiltSumBetween d.cG d.pd d.j k' i := fun k' ↦
+      v9t_tsb_nonneg d hst k' i
     have hA0nn : 0 ≤ (Readout.stageSetup d.pd d.j).P.A0 := by
       rw [v9t_A0_eq d hst]; exact sq_nonneg _
     refine add_nonneg (mul_nonneg hA0nn (add_nonneg (mul_nonneg hvth (hs 0)) (htsb 0)))

@@ -258,6 +258,76 @@ private theorem mixedCorrector_jets :
 
 /-! ### The functionals are Lipschitz on odd jets -/
 
+/-- The weighted far-field bound on the corrected function `g = f - c q` of
+`VelocityCertificates.exists_abs_functional_le`, from the bounds on the ball and the support. -/
+private theorem exists_abs_functional_le_aux_far {f g : ℝ^2 → ℝ} {c η ρ Q0 Q1 : ℝ}
+    (hη : 0 ≤ η) (hf : ContDiff ℝ 3 f) (hc : |c| ≤ η)
+    (hsupp : ∀ x : ℝ^2, 0 ≤ x 1 → ρ < ‖x‖ → f x = 0)
+    (hbd0 : ∀ y ∈ Metric.closedBall (0 : ℝ^2) (max ρ 20), ‖f y‖ ≤ η)
+    (hbd1 : ∀ y ∈ Metric.closedBall (0 : ℝ^2) (max ρ 20), ‖iteratedFDeriv ℝ 1 f y‖ ≤ η)
+    (hQ0' : ∀ y ∈ Metric.closedBall (0 : ℝ^2) (max ρ 20), |mixedCorrector y| ≤ max Q0 0)
+    (hQ1' : ∀ y ∈ Metric.closedBall (0 : ℝ^2) (max ρ 20),
+      ‖fderiv ℝ mixedCorrector y‖ ≤ max Q1 0)
+    (hg_def : g = fun y ↦ f y - c * mixedCorrector y) :
+    ∀ x ∈ upperHalfPlane, 1 ≤ ‖x‖ → jetWeight (1 / 4) x * (|g x| + ‖x‖ * ‖fderiv ℝ g x‖) ≤
+      η * (2 * max ρ 20 ^ (1 / 4 : ℝ) * ((1 + max Q0 0) + max ρ 20 * (1 + max Q1 0))) := by
+  set R₀ := max ρ 20 with hR₀
+  have hR₀20 : (20 : ℝ) ≤ R₀ := le_max_right _ _
+  set q := mixedCorrector
+  have hq3 : ContDiff ℝ 3 q := contDiff_mixedCorrector.of_le (by simp)
+  set Q0' := max Q0 0
+  set Q1' := max Q1 0
+  have hd1 : ∀ y, DifferentiableAt ℝ f y := fun y ↦ (hf.differentiable (by norm_num)) y
+  have hqd : ∀ y, DifferentiableAt ℝ q y := fun y ↦ (hq3.differentiable (by norm_num)) y
+  set e' : ℝ := η * (2 * R₀ ^ (1 / 4 : ℝ) * ((1 + Q0') + R₀ * (1 + Q1'))) with he'_def
+  have he' : 0 ≤ e' := by positivity
+  intro x hx hx1
+  rcases le_or_gt ‖x‖ R₀ with hxR | hxR
+  · have hxB : x ∈ Metric.closedBall (0 : ℝ^2) R₀ := by simpa using hxR
+    have hw : jetWeight (1 / 4) x ≤ 2 * R₀ ^ (1 / 4 : ℝ) :=
+      (jetWeight_le_of_one_le (by norm_num) hx1).trans (by
+        gcongr)
+    have hgx : |g x| ≤ η * (1 + Q0') := by
+      calc |g x| ≤ |f x| + |c| * |q x| := by
+            simp only [hg_def]
+            refine (abs_sub _ _).trans ?_
+            rw [abs_mul]
+        _ ≤ η + η * Q0' := by
+            gcongr
+            · exact (Real.norm_eq_abs _).symm.le.trans (hbd0 x hxB)
+            · exact hQ0' x hxB
+        _ = η * (1 + Q0') := by ring
+    have hfd : fderiv ℝ g x = fderiv ℝ f x - c • fderiv ℝ q x := by
+      rw [hg_def, fderiv_fun_sub (hd1 x) ((hqd x).const_mul c), fderiv_const_mul (hqd x) c]
+    have hgdx : ‖fderiv ℝ g x‖ ≤ η * (1 + Q1') := by
+      rw [hfd]
+      calc ‖fderiv ℝ f x - c • fderiv ℝ q x‖ ≤ ‖fderiv ℝ f x‖ + |c| * ‖fderiv ℝ q x‖ := by
+            refine (norm_sub_le _ _).trans ?_
+            rw [norm_smul, Real.norm_eq_abs]
+        _ ≤ η + η * Q1' := by
+            gcongr
+            · rw [← norm_iteratedFDeriv_one]; exact hbd1 x hxB
+            · exact hQ1' x hxB
+        _ = η * (1 + Q1') := by ring
+    have hw0 : 0 ≤ jetWeight (1 / 4) x := (jetWeight_pos _ (by linarith)).le
+    calc jetWeight (1 / 4) x * (|g x| + ‖x‖ * ‖fderiv ℝ g x‖)
+        ≤ (2 * R₀ ^ (1 / 4 : ℝ)) * (η * (1 + Q0') + R₀ * (η * (1 + Q1'))) := by
+          gcongr
+    _ = e' := by rw [he'_def]; ring
+  · have hU : ∀ᶠ y in 𝓝 x, g y = 0 := by
+      filter_upwards [isOpen_upperHalfPlane.mem_nhds hx,
+        (isOpen_lt continuous_const continuous_norm).mem_nhds hxR] with y hy hyR
+      have hy0 : f y = 0 := hsupp y (le_of_lt (show 0 < y 1 from hy))
+        (lt_of_le_of_lt (le_max_left _ _) hyR)
+      have hyq : q y = 0 := mixedCorrector_eq_zero (by linarith [hR₀20])
+      simp only [hg_def, hy0, hyq, mul_zero, sub_zero]
+    have hgx : g x = 0 := hU.self_of_nhds
+    have hfx : fderiv ℝ g x = 0 := by
+      rw [Filter.EventuallyEq.fderiv_eq (hU : g =ᶠ[𝓝 x] fun _ ↦ 0)]
+      exact fderiv_const_apply 0
+    rw [hgx, hfx, abs_zero, norm_zero, mul_zero, add_zero, mul_zero]
+    exact he'
+
 /-- **The velocity functionals are Lipschitz for the `C³` norm on a ball** on odd functions with
 `∂ₓf(0) = 0` vanishing outside the ball of radius `ρ`: there is `K` with `|aᵢ(f)| ≤ K η` when `f`
 and its derivatives up to order three are at most `η` on the ball of radius `max ρ 20`. -/
@@ -389,53 +459,9 @@ theorem VelocityCertificates.exists_abs_functional_le {A : VelocityApproximation
           · exact hQ3' y hyR
       _ = e := by rw [he_def]; ring
   have hfar : ∀ x ∈ upperHalfPlane, 1 ≤ ‖x‖ →
-      jetWeight (1 / 4) x * (|g x| + ‖x‖ * ‖fderiv ℝ g x‖) ≤ e' := by
-    intro x hx hx1
-    rcases le_or_gt ‖x‖ R₀ with hxR | hxR
-    · have hxB : x ∈ Metric.closedBall (0 : ℝ^2) R₀ := by simpa using hxR
-      have hw : jetWeight (1 / 4) x ≤ 2 * R₀ ^ (1 / 4 : ℝ) :=
-        (jetWeight_le_of_one_le (by norm_num) hx1).trans (by
-          gcongr)
-      have hgx : |g x| ≤ η * (1 + Q0') := by
-        calc |g x| ≤ |f x| + |c| * |q x| := by
-              simp only [hg_def]
-              refine (abs_sub _ _).trans ?_
-              rw [abs_mul]
-          _ ≤ η + η * Q0' := by
-              gcongr
-              · exact (Real.norm_eq_abs _).symm.le.trans (hbd x hxB).1
-              · exact hQ0' x hxB
-          _ = η * (1 + Q0') := by ring
-      have hfd : fderiv ℝ g x = fderiv ℝ f x - c • fderiv ℝ q x := by
-        rw [hg_def, fderiv_fun_sub (hd1 x) ((hqd x).const_mul c), fderiv_const_mul (hqd x) c]
-      have hgdx : ‖fderiv ℝ g x‖ ≤ η * (1 + Q1') := by
-        rw [hfd]
-        calc ‖fderiv ℝ f x - c • fderiv ℝ q x‖ ≤ ‖fderiv ℝ f x‖ + |c| * ‖fderiv ℝ q x‖ := by
-              refine (norm_sub_le _ _).trans ?_
-              rw [norm_smul, Real.norm_eq_abs]
-          _ ≤ η + η * Q1' := by
-              gcongr
-              · rw [← norm_iteratedFDeriv_one]; exact (hbd x hxB).2.1
-              · exact hQ1' x hxB
-          _ = η * (1 + Q1') := by ring
-      have hw0 : 0 ≤ jetWeight (1 / 4) x := (jetWeight_pos _ (by linarith)).le
-      calc jetWeight (1 / 4) x * (|g x| + ‖x‖ * ‖fderiv ℝ g x‖)
-          ≤ (2 * R₀ ^ (1 / 4 : ℝ)) * (η * (1 + Q0') + R₀ * (η * (1 + Q1'))) := by
-            gcongr
-      _ = e' := by rw [he'_def]; ring
-    · have hU : ∀ᶠ y in 𝓝 x, g y = 0 := by
-        filter_upwards [isOpen_upperHalfPlane.mem_nhds hx,
-          (isOpen_lt continuous_const continuous_norm).mem_nhds hxR] with y hy hyR
-        have hy0 : f y = 0 := hsupp y (le_of_lt (show 0 < y 1 from hy))
-          (lt_of_le_of_lt (le_max_left _ _) hyR)
-        have hyq : q y = 0 := mixedCorrector_eq_zero (by linarith [hR₀20])
-        simp only [hg_def, hy0, hyq, mul_zero, sub_zero]
-      have hgx : g x = 0 := hU.self_of_nhds
-      have hfx : fderiv ℝ g x = 0 := by
-        rw [Filter.EventuallyEq.fderiv_eq (hU : g =ᶠ[𝓝 x] fun _ ↦ 0)]
-        exact fderiv_const_apply 0
-      rw [hgx, hfx, abs_zero, norm_zero, mul_zero, add_zero, mul_zero]
-      exact he'
+      jetWeight (1 / 4) x * (|g x| + ‖x‖ * ‖fderiv ℝ g x‖) ≤ e' :=
+    exists_abs_functional_le_aux_far hη hf hc hsupp (fun y hy ↦ (hbd y hy).1)
+      (fun y hy ↦ (hbd y hy).2.1) hQ0' hQ1' hg_def
   have haxis : ∀ x : ℝ^2, x 0 = 0 → 0 < x 1 → g x = 0 := fun x hx0 hx1 ↦
     hgodd.apply_eq_zero hx0 hx1.le
   have hsj : IsSmallJet (1 / 4) (32 * e + e') g :=

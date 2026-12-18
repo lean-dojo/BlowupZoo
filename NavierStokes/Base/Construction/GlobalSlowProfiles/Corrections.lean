@@ -81,14 +81,14 @@ noncomputable def regularAlgebra (S : Set ℝ) : Subalgebra ℝ Field where
 abbrev EvenProfile (S : Set ℝ) := ↥(regularAlgebra S)
 
 /-- An even profile is a field. -/
-instance {S : Set ℝ} : CoeFun (EvenProfile S) (fun _ ↦ Field) := ⟨fun f ↦ f.1⟩
+instance {S : Set ℝ} : CoeFun (EvenProfile S) (fun _ ↦ Field) := ⟨fun f ↦ f.val⟩
 
 /-- An even profile is smooth. -/
-theorem EvenProfile.smooth {S : Set ℝ} (f : EvenProfile S) : Smooth S f := f.2.smooth
+theorem EvenProfile.smooth {S : Set ℝ} (f : EvenProfile S) : Smooth S f := f.property.smooth
 
 /-- An even profile is even in `R`. -/
 theorem EvenProfile.even {S : Set ℝ} (f : EvenProfile S) {eta : ℝ} (heta : eta ∈ S)
-    (R : ℝ) : f (-R, eta) = f (R, eta) := f.2.even eta heta R
+    (R : ℝ) : f (-R, eta) = f (R, eta) := f.property.even eta heta R
 
 /-- Each `η`-slice of a smooth field is smooth. -/
 theorem slice_smooth {S : Set ℝ} {f : Field} (hf : Smooth S f)

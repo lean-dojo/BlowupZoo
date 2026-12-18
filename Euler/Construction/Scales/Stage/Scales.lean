@@ -120,7 +120,7 @@ theorem polynomial_source_scale_summable
   apply hh.congr
   intro n
   have hj : (0 : ℝ) < (J + n : ℕ) := by exact_mod_cast (show 0 < J + n by omega)
-  simp only [exp_add, exp_log hC, exp_nat_mul, exp_log hj, exp_log (hxp n)]
+  simp only [exp_add, exp_log hC, exp_natCast_mul, exp_log hj, exp_log (hxp n)]
   ring
 
 /-- The shear and older-gradient product has an explicit decaying

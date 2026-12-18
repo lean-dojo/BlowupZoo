@@ -464,15 +464,16 @@ theorem Xt_le_gauge {κ : ℝ} {B : Background} (p : LayerParams) (R : RecipeKin
         (by unfold LayerParams.N; exact Real.exp_pos _) _
   have hg1 : 1 ≤ p.gauge C := K.P_one.trans hG.P
   have hg0 : 0 ≤ p.gauge C := zero_le_one.trans hg1
-  have hentry : ∀ ij : Analysis.Idx p.M, R.Xt t ij = Analysis.mixedPartial ij.1.1 ij.1.2 X 0 := by
+  have hentry : ∀ ij : Analysis.Idx p.M,
+      R.Xt t ij = Analysis.mixedPartial ij.val.1 ij.val.2 X 0 := by
     intro ij
     have h := congrFun (Analysis.D3_1_jet_eval p.M (R.Xt t)) ij
     rw [← h]; rfl
   have hXs : ContDiff ℝ ∞ X := uLayer_decay_X_aux R t
   refine (pi_norm_le_iff_of_nonneg (by positivity)).2 fun ij ↦ ?_
   rw [hentry, Real.norm_eq_abs]
-  set a : ℕ := (ij.1.1 : ℕ)
-  set b : ℕ := (ij.1.2 : ℕ)
+  set a : ℕ := (ij.val.1 : ℕ)
+  set b : ℕ := (ij.val.2 : ℕ)
   rcases Nat.lt_or_ge (a + b) 2 with hlt | hge
   · rcases Nat.eq_zero_or_pos (a + b) with h0 | h1
     · have ha0 : a = 0 := by omega
@@ -504,7 +505,7 @@ theorem Xt_le_gauge {κ : ℝ} {B : Background} (p : LayerParams) (R : RecipeKin
         calc |Analysis.mixedPartial 0 1 X 0| = |pd 1 X 0| := rfl
           _ ≤ p.gammaStar := hpd 1
           _ ≤ p.gauge C ^ 2 := hG.gammaStar.trans (by nlinarith)
-  · have hj : a + b ≤ p.M + 2 := by have := ij.2; omega
+  · have hj : a + b ≤ p.M + 2 := by have := ij.property; omega
     have hnl := hX.nonlin (a + b) hj
     set Y : R2 → ℝ := fun x ↦ X x - Analysis.taylorTrunc 1 X x with hYdef
     have hT1s : ContDiff ℝ ∞ (Analysis.taylorTrunc 1 X) := brace_split_aux_taylor 1 X
@@ -659,21 +660,21 @@ private theorem timeRows_Xt_aux_E (k l : ℕ) :
       (κ : Fin 2 × Analysis.Idx l × Fin (l + 1) × Fin (l + 1) → ℝ),
       (∀ θ, |κ θ| ≤ 2 ^ l) ∧
       (∀ θ (G : Analysis.Poly l) (ij' : Analysis.Idx l), E θ G ij' =
-        if ij' = θ.2.1 ∧ (θ.2.2.1 : ℕ) ≤ θ.2.1.1.1 ∧ (θ.2.2.2 : ℕ) ≤ θ.2.1.1.2 then
-          κ θ * G.coeff ((θ.2.1.1.1 : ℕ) - θ.2.2.1 + (1 - (θ.1 : ℕ)))
-              ((θ.2.1.1.2 : ℕ) - θ.2.2.2 + (θ.1 : ℕ))
+        if ij' = θ.2.1 ∧ (θ.2.2.1 : ℕ) ≤ θ.2.1.val.1 ∧ (θ.2.2.2 : ℕ) ≤ θ.2.1.val.2 then
+          κ θ * G.coeff ((θ.2.1.val.1 : ℕ) - θ.2.2.1 + (1 - (θ.1 : ℕ)))
+              ((θ.2.1.val.2 : ℕ) - θ.2.2.2 + (θ.1 : ℕ))
         else 0) ∧
       (∀ (u : ℝ → R2 → R2) (s : ℝ) (G : Analysis.Poly l),
         Analysis.truncField k l u s G = ∑ θ,
               Analysis.truncJet k (u s) θ.1 θ.2.2.1 θ.2.2.2 • E θ G) := by
   classical
   let κ : Fin 2 × Analysis.Idx l × Fin (l + 1) × Fin (l + 1) → ℝ := fun θ ↦
-    -((((θ.2.1.1.1 : ℕ).choose θ.2.2.1 : ℕ) : ℝ) * (((θ.2.1.1.2 : ℕ).choose θ.2.2.2 : ℕ) : ℝ))
+    -((((θ.2.1.val.1 : ℕ).choose θ.2.2.1 : ℕ) : ℝ) * (((θ.2.1.val.2 : ℕ).choose θ.2.2.2 : ℕ) : ℝ))
   let Ef : Fin 2 × Analysis.Idx l × Fin (l + 1) × Fin (l + 1) → Analysis.Poly l →
       Analysis.Poly l := fun θ G ij' ↦
-    if ij' = θ.2.1 ∧ (θ.2.2.1 : ℕ) ≤ θ.2.1.1.1 ∧ (θ.2.2.2 : ℕ) ≤ θ.2.1.1.2 then
-      κ θ * G.coeff ((θ.2.1.1.1 : ℕ) - θ.2.2.1 + (1 - (θ.1 : ℕ)))
-          ((θ.2.1.1.2 : ℕ) - θ.2.2.2 + (θ.1 : ℕ))
+    if ij' = θ.2.1 ∧ (θ.2.2.1 : ℕ) ≤ θ.2.1.val.1 ∧ (θ.2.2.2 : ℕ) ≤ θ.2.1.val.2 then
+      κ θ * G.coeff ((θ.2.1.val.1 : ℕ) - θ.2.2.1 + (1 - (θ.1 : ℕ)))
+          ((θ.2.1.val.2 : ℕ) - θ.2.2.2 + (θ.1 : ℕ))
     else 0
   have hlin : ∀ θ, IsLinearMap ℝ (Ef θ) := fun θ ↦
     ⟨fun G G' ↦ by
@@ -722,9 +723,10 @@ private theorem timeRows_Xt_aux_E (k l : ℕ) :
       field_simp
     have hcollapse : ∀ m : Fin 2, ∑ ij : Analysis.Idx l, ∑ a : Fin (l + 1), ∑ b : Fin (l + 1),
         Analysis.truncJet k (u s) m a b *
-          (if (⟨(i', j'), hij'⟩ : Analysis.Idx l) = ij ∧ (a : ℕ) ≤ ij.1.1 ∧ (b : ℕ) ≤ ij.1.2 then
-            κ (m, ij, a, b) * G.coeff ((ij.1.1 : ℕ) - a + (1 - (m : ℕ)))
-                ((ij.1.2 : ℕ) - b + (m : ℕ)) else 0) =
+          (if (⟨(i', j'), hij'⟩ : Analysis.Idx l) = ij ∧
+              (a : ℕ) ≤ ij.val.1 ∧ (b : ℕ) ≤ ij.val.2 then
+            κ (m, ij, a, b) * G.coeff ((ij.val.1 : ℕ) - a + (1 - (m : ℕ)))
+                ((ij.val.2 : ℕ) - b + (m : ℕ)) else 0) =
         ∑ a ∈ Finset.range (i' + 1), ∑ b ∈ Finset.range (j' + 1),
           Analysis.truncJet k (u s) m a b *
                 (-((((i' : ℕ).choose a : ℕ) : ℝ) * (((j' : ℕ).choose b : ℕ) : ℝ)) *
@@ -795,9 +797,9 @@ private theorem timeRows_Xt_aux_matrix {M : ℕ} {tIn τ : ℝ} (hab : tIn < τ)
       (A : ℝ → (Analysis.Poly M →L[ℝ] Analysis.Poly M)),
       (∀ θ, |κ θ| ≤ 2 ^ M) ∧
       (∀ θ (G : Analysis.Poly M) (ij' : Analysis.Idx M), E θ G ij' =
-        if ij' = θ.2.1 ∧ (θ.2.2.1 : ℕ) ≤ θ.2.1.1.1 ∧ (θ.2.2.2 : ℕ) ≤ θ.2.1.1.2 then
-          κ θ * G.coeff ((θ.2.1.1.1 : ℕ) - θ.2.2.1 + (1 - (θ.1 : ℕ)))
-              ((θ.2.1.1.2 : ℕ) - θ.2.2.2 + (θ.1 : ℕ))
+        if ij' = θ.2.1 ∧ (θ.2.2.1 : ℕ) ≤ θ.2.1.val.1 ∧ (θ.2.2.2 : ℕ) ≤ θ.2.1.val.2 then
+          κ θ * G.coeff ((θ.2.1.val.1 : ℕ) - θ.2.2.1 + (1 - (θ.1 : ℕ)))
+              ((θ.2.1.val.2 : ℕ) - θ.2.2.2 + (θ.1 : ℕ))
         else 0) ∧
       (∀ s G, A s G = Analysis.truncField M M U s G) ∧ ContDiffOn ℝ ∞ A (Icc tIn τ) ∧
       ∀ (n : ℕ), ∀ t ∈ Icc tIn τ, iteratedDerivWithin n A (Icc tIn τ) t =
@@ -856,7 +858,7 @@ private theorem timeRows_Xt_aux_weighted {M : ℕ} {tIn τ : ℝ} (hab : tIn < �
     (MX : ℝ) (hMX : ∀ s ∈ Icc tIn τ, ‖Xt s‖ ≤ MX) :
     ∀ j' ≤ j + 1, ∀ t ∈ Icc tIn τ, ∀ ij : Analysis.Idx M,
       |iteratedDerivWithin j' Xt (Icc tIn τ) t ij| ≤
-        rowG (3 * (α₀ + 1)) j' * Λ ^ j' * w ((ij.1.1 : ℕ) + (ij.1.2 : ℕ)) * MX := by
+        rowG (3 * (α₀ + 1)) j' * Λ ^ j' * w ((ij.val.1 : ℕ) + (ij.val.2 : ℕ)) * MX := by
   have hα₀0 : 0 ≤ α₀ := by rw [hα₀]; positivity
   have hc2 : (2 : ℝ) ≤ 3 * (α₀ + 1) := by linarith
   have hU := uniqueDiffOn_Icc hab
@@ -920,7 +922,7 @@ private theorem timeRows_Xt_aux_weighted {M : ℕ} {tIn τ : ℝ} (hab : tIn < �
   have hw0 : ∀ d, 0 < w d := fun d ↦ zero_lt_one.trans_le (hw d)
   have hcoef : ∀ θ (d d' : ℕ), 0 ≤ (w d)⁻¹ * |κ θ| * w d' := fun θ d d' ↦
     mul_nonneg (mul_nonneg (inv_nonneg.2 (hw0 d).le) (abs_nonneg _)) (hw0 d').le
-  let dg : Analysis.Idx M → ℕ := fun ij ↦ (ij.1.1 : ℕ) + (ij.1.2 : ℕ)
+  let dg : Analysis.Idx M → ℕ := fun ij ↦ (ij.val.1 : ℕ) + (ij.val.2 : ℕ)
   let W : Analysis.Poly M →L[ℝ] Analysis.Poly M :=
     ContinuousLinearMap.pi fun ij ↦ (w (dg ij)) • ContinuousLinearMap.proj ij
   let Wi : Analysis.Poly M →L[ℝ] Analysis.Poly M :=
@@ -945,9 +947,9 @@ private theorem timeRows_Xt_aux_weighted {M : ℕ} {tIn τ : ℝ} (hab : tIn < �
   let Aw : ℝ → (Analysis.Poly M →L[ℝ] Analysis.Poly M) := fun s ↦ Lm (A s)
   have hAw : ContDiffOn ℝ ∞ Aw (Icc tIn τ) := Lm.contDiff.comp_contDiffOn hA
   have hLmE : ∀ θ : Fin 2 × Analysis.Idx M × Fin (M + 1) × Fin (M + 1),
-      ((θ.2.2.1 : ℕ) ≤ θ.2.1.1.1 ∧ (θ.2.2.2 : ℕ) ≤ θ.2.1.1.2 →
+      ((θ.2.2.1 : ℕ) ≤ θ.2.1.val.1 ∧ (θ.2.2.2 : ℕ) ≤ θ.2.1.val.2 →
         ‖Lm (E θ)‖ ≤ (w (dg θ.2.1))⁻¹ * |κ θ| * w (dg θ.2.1 + 1 - ((θ.2.2.1 : ℕ) + θ.2.2.2))) ∧
-      (¬((θ.2.2.1 : ℕ) ≤ θ.2.1.1.1 ∧ (θ.2.2.2 : ℕ) ≤ θ.2.1.1.2) → Lm (E θ) = 0) := by
+      (¬((θ.2.2.1 : ℕ) ≤ θ.2.1.val.1 ∧ (θ.2.2.2 : ℕ) ≤ θ.2.1.val.2) → Lm (E θ) = 0) := by
     intro θ
     obtain ⟨m, ij, a, b⟩ := θ
     constructor
@@ -961,17 +963,18 @@ private theorem timeRows_Xt_aux_weighted {M : ℕ} {tIn τ : ℝ} (hab : tIn < �
       split_ifs with h
       · rw [h.1, hWcoeff, abs_mul, abs_mul, abs_mul,
             abs_of_pos (inv_pos.2 (hw0 _)), abs_of_pos (hw0 _)]
-        have hsrc : (ij.1.1 : ℕ) - a + (1 - (m : ℕ)) + ((ij.1.2 : ℕ) - b + (m : ℕ)) =
+        have hsrc : (ij.val.1 : ℕ) - a + (1 - (m : ℕ)) + ((ij.val.2 : ℕ) - b + (m : ℕ)) =
             dg ij + 1 - ((a : ℕ) + b) := by
           have hm : (m : ℕ) ≤ 1 := by omega
           simp only [dg]; omega
         rw [hsrc]
-        have hc := timeRows_Xt_aux_abs_coeff G ((ij.1.1 : ℕ) - a + (1 - (m : ℕ)))
-            ((ij.1.2 : ℕ) - b + (m : ℕ))
+        have hc := timeRows_Xt_aux_abs_coeff G ((ij.val.1 : ℕ) - a + (1 - (m : ℕ)))
+            ((ij.val.2 : ℕ) - b + (m : ℕ))
         calc (w (dg ij))⁻¹ * (|κ (m, ij, a, b)| * (w (dg ij + 1 - ((a : ℕ) + b)) *
-              |G.coeff ((ij.1.1 : ℕ) - a + (1 - (m : ℕ))) ((ij.1.2 : ℕ) - b + (m : ℕ))|))
+              |G.coeff ((ij.val.1 : ℕ) - a + (1 - (m : ℕ))) ((ij.val.2 : ℕ) - b + (m : ℕ))|))
             = ((w (dg ij))⁻¹ * |κ (m, ij, a, b)| * w (dg ij + 1 - ((a : ℕ) + b))) *
-              |G.coeff ((ij.1.1 : ℕ) - a + (1 - (m : ℕ))) ((ij.1.2 : ℕ) - b + (m : ℕ))| := by ring
+              |G.coeff ((ij.val.1 : ℕ) - a + (1 - (m : ℕ))) ((ij.val.2 : ℕ) - b + (m : ℕ))|
+                := by ring
           _ ≤ ((w (dg ij))⁻¹ * |κ (m, ij, a, b)| * w (dg ij + 1 - ((a : ℕ) + b))) * ‖G‖ :=
               mul_le_mul_of_nonneg_left hc hb0
       · rw [mul_zero, abs_zero]; exact mul_nonneg hb0 (norm_nonneg G)
@@ -981,13 +984,13 @@ private theorem timeRows_Xt_aux_weighted {M : ℕ} {tIn τ : ℝ} (hab : tIn < �
         rw [hE, ite_eq_right (fun h ↦ hcond h.2), zero_apply, Pi.zero_apply]
       rw [hE0, map_zero]
   have hwrow : ∀ θ : Fin 2 × Analysis.Idx M × Fin (M + 1) × Fin (M + 1), ∀ n ≤ j, ∀ t ∈ Icc tIn τ,
-      (θ.2.2.1 : ℕ) ≤ θ.2.1.1.1 ∧ (θ.2.2.2 : ℕ) ≤ θ.2.1.1.2 →
+      (θ.2.2.1 : ℕ) ≤ θ.2.1.val.1 ∧ (θ.2.2.2 : ℕ) ≤ θ.2.1.val.2 →
       |iteratedDerivWithin n (fun s ↦ cv s θ) (Icc tIn τ) t| *
           w (dg θ.2.1 + 1 - ((θ.2.2.1 : ℕ) + θ.2.2.2)) ≤ r n * w (dg θ.2.1) := by
     intro θ n hn t ht hcond
     obtain ⟨m, ij, a, b⟩ := θ
     have hd : (a : ℕ) + b ≤ dg ij := by simp only [dg]; simp only at hcond; omega
-    have hdM : dg ij ≤ M := ij.2
+    have hdM : dg ij ≤ M := ij.property
     rcases Nat.lt_or_ge ((a : ℕ) + b) 2 with hr | hr
     · rcases Nat.lt_or_ge ((a : ℕ) + b) 1 with hr0 | hr1
       · rw [hrow0 (m, ij, a, b) n t ht (by simp only; omega), abs_zero, zero_mul]
@@ -1012,7 +1015,7 @@ private theorem timeRows_Xt_aux_weighted {M : ℕ} {tIn τ : ℝ} (hab : tIn < �
         ‖iteratedDerivWithin n (fun s ↦ cv s θ) (Icc tIn τ) t • Lm (E θ)‖ ≤ 2 ^ M * r n := by
       intro θ
       rw [norm_smul, Real.norm_eq_abs]
-      by_cases hcond : (θ.2.2.1 : ℕ) ≤ θ.2.1.1.1 ∧ (θ.2.2.2 : ℕ) ≤ θ.2.1.1.2
+      by_cases hcond : (θ.2.2.1 : ℕ) ≤ θ.2.1.val.1 ∧ (θ.2.2.2 : ℕ) ≤ θ.2.1.val.2
       · have h2 := (hLmE θ).1 hcond
         have h3 := hwrow θ n hn t ht hcond
         calc |iteratedDerivWithin n (fun s ↦ cv s θ) (Icc tIn τ) t| * ‖Lm (E θ)‖
@@ -1101,7 +1104,8 @@ theorem timeRows_Xt_of_jets {M : ℕ} {tIn τ : ℝ} (hab : tIn < τ) (U : ℝ �
     ContDiffOn ℝ ∞ Xt (Icc tIn τ) ∧
       ∀ j' ≤ j + 1, ∀ t ∈ Icc tIn τ,
         (∀ ij : Analysis.Idx M, |iteratedDerivWithin j' Xt (Icc tIn τ) t ij| ≤
-            rowG (3 * (α₀ + 1)) j' * L ^ j' * L ^ (2 * ((ij.1.1 : ℕ) + (ij.1.2 : ℕ) - 1)) * MX) ∧
+            rowG (3 * (α₀ + 1)) j' * L ^ j' * L ^ (2 * ((ij.val.1 : ℕ) + (ij.val.2 : ℕ) - 1))
+              * MX) ∧
         ‖iteratedDerivWithin j' Xt (Icc tIn τ) t‖ ≤
           rowG (3 * (α₀ + 1)) j' * L ^ ((M + 1) * j') * MX := by
   have hα₀0 : 0 ≤ α₀ := by rw [hα₀]; positivity
@@ -1161,7 +1165,8 @@ theorem timeRows_Xt_split_of_jets {M : ℕ} {tIn τ : ℝ} (hab : tIn < τ) (U :
     (MX : ℝ) (hMX : ∀ s ∈ Icc tIn τ, ‖Xt s‖ ≤ MX) :
     ∀ j' ≤ j + 1, ∀ t ∈ Icc tIn τ, ∀ ij : Analysis.Idx M,
       |iteratedDerivWithin j' Xt (Icc tIn τ) t ij| ≤
-        rowG (3 * (α₀ + 1)) j' * (L + P ^ 2) ^ j' * P ^ ((ij.1.1 : ℕ) + (ij.1.2 : ℕ) - 1) * MX := by
+        rowG (3 * (α₀ + 1)) j' * (L + P ^ 2) ^ j' * P ^ ((ij.val.1 : ℕ) + (ij.val.2 : ℕ) - 1)
+          * MX := by
   have hL0 : 0 ≤ L := zero_le_one.trans hL1
   have hLΛ : L ≤ L + P ^ 2 := le_add_of_nonneg_right (sq_nonneg P)
   intro j' hj' t ht ij

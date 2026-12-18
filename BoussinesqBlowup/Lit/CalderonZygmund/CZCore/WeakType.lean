@@ -432,19 +432,20 @@ private theorem volume_czStar_le {f : En n → ℂ} {t : ℝ} (ht : 0 < t) :
         (ENNReal.ofReal t⁻¹ * ∫⁻ x, ‖f x‖ₑ) := by
   have hcount : (czCubes f t).Countable := Set.to_countable _
   calc volume (czStar f t)
-      ≤ ∑' i : czCubes f t, volume (closedBall (dcubeCenter i.1.1 i.1.2)
-          (Real.sqrt n * (2 : ℝ) ^ (-(i.1.1)))) := measure_biUnion_le volume hcount _
+      ≤ ∑' i : czCubes f t, volume (closedBall (dcubeCenter i.val.1 i.val.2)
+          (Real.sqrt n * (2 : ℝ) ^ (-(i.val.1)))) := measure_biUnion_le volume hcount _
     _ = ∑' i : czCubes f t, ENNReal.ofReal (Real.sqrt n ^ n) * volume (closedBall (0 : En n) 1) *
-          volume (dcube i.1.1 i.1.2) := by
+          volume (dcube i.val.1 i.val.2) := by
         congr 1 with i
         rw [Measure.addHaar_closedBall' volume _ (by positivity), finrank_euclideanSpace_fin,
-          volume_dcube, mul_pow, ← Real.rpow_natCast ((2 : ℝ) ^ (-(i.1.1))),
+          volume_dcube, mul_pow, ← Real.rpow_natCast ((2 : ℝ) ^ (-(i.val.1))),
           ← Real.rpow_intCast_mul (by norm_num), ENNReal.ofReal_mul (by positivity)]
-        have e : ((-(i.1.1) : ℤ) : ℝ) * (n : ℝ) = ((-(n : ℤ) * i.1.1 : ℤ) : ℝ) := by push_cast; ring
+        have e : ((-(i.val.1) : ℤ) : ℝ) * (n : ℝ) = ((-(n : ℤ) * i.val.1 : ℤ) : ℝ) := by
+          push_cast; ring
         rw [e, Real.rpow_intCast]
         ring
     _ = ENNReal.ofReal (Real.sqrt n ^ n) * volume (closedBall (0 : En n) 1) *
-          ∑' i : czCubes f t, volume (dcube i.1.1 i.1.2) := by
+          ∑' i : czCubes f t, volume (dcube i.val.1 i.val.2) := by
         rw [ENNReal.tsum_mul_left]
     _ ≤ _ := by gcongr; exact czCubes_tsum_volume ht
 
@@ -645,23 +646,23 @@ private theorem tendsto_eLpNorm_bad_sub_partial {f : En n → ℂ} (hf : Bounded
   classical
   set b : En n → ℂ := f - czGood f t with hbdef
   have hb : BoundedCompactSupport b := czBad_sum_bcs hf ht
-  have hval1 : ∀ (i : czCubes f t) (x : En n), x ∈ dcube i.1.1 i.1.2 → czBad f t i x = b x := by
+  have hval1 : ∀ (i : czCubes f t) (x : En n), x ∈ dcube i.val.1 i.val.2 → czBad f t i x = b x := by
     intro i x hx
-    rw [czBad, ite_eq_left i.2, Set.indicator_of_mem hx]
-  have hval0 : ∀ (i : czCubes f t) (x : En n), x ∉ dcube i.1.1 i.1.2 → czBad f t i x = 0 := by
+    rw [czBad, ite_eq_left i.property, Set.indicator_of_mem hx]
+  have hval0 : ∀ (i : czCubes f t) (x : En n), x ∉ dcube i.val.1 i.val.2 → czBad f t i x = 0 := by
     intro i x hx
-    rw [czBad, ite_eq_left i.2, Set.indicator_of_notMem hx]
+    rw [czBad, ite_eq_left i.property, Set.indicator_of_notMem hx]
   have key : ∀ x : En n,
       (∀ F : Finset (czCubes f t), (b - ∑ i ∈ F, czBad f t i) x = 0 ∨
         (b - ∑ i ∈ F, czBad f t i) x = b x) ∧
       ∀ᶠ F : Finset (czCubes f t) in atTop, (b - ∑ i ∈ F, czBad f t i) x = 0 := by
     intro x
-    by_cases hx : ∃ j : czCubes f t, x ∈ dcube j.1.1 j.1.2
+    by_cases hx : ∃ j : czCubes f t, x ∈ dcube j.val.1 j.val.2
     · obtain ⟨j, hj⟩ := hx
       have hother : ∀ i : czCubes f t, i ≠ j → czBad f t i x = 0 := by
         intro i hij
         refine hval0 i x fun hxi ↦ ?_
-        have hd := czCubes_disjoint i.2 j.2 (fun h ↦ hij (Subtype.ext h))
+        have hd := czCubes_disjoint i.property j.property (fun h ↦ hij (Subtype.ext h))
         exact Set.disjoint_left.mp hd hxi hj
       have hsum : ∀ F : Finset (czCubes f t),
           (∑ i ∈ F, czBad f t i) x = if j ∈ F then b x else 0 := by
@@ -788,13 +789,14 @@ private theorem lintegral_czPair_bad_compl_le {A B : ℝ} {T : (En n → ℂ) �
       ENNReal.ofReal A * ∫⁻ y, ‖czBad f t i y‖ₑ := by
     intro i
     calc ∫⁻ x in (czStar f t)ᶜ, ‖T (czBad f t i) x‖ₑ
-        ≤ ∫⁻ x in (closedBall (dcubeCenter i.1.1 i.1.2) (Real.sqrt n * (2 : ℝ) ^ (-(i.1.1))))ᶜ,
+        ≤ ∫⁻ x in (closedBall (dcubeCenter i.val.1 i.val.2)
+            (Real.sqrt n * (2 : ℝ) ^ (-(i.val.1))))ᶜ,
             ‖T (czBad f t i) x‖ₑ := by
           refine lintegral_mono_set (compl_subset_compl.mpr ?_)
           intro x hx
           simp only [czStar, mem_iUnion]
-          exact ⟨i.1, i.2, hx⟩
-      _ ≤ ENNReal.ofReal A * ∫⁻ y, ‖czBad f t i y‖ₑ := lintegral_czBad_compl_le hT hf ht i.2
+          exact ⟨i.val, i.property, hx⟩
+      _ ≤ ENNReal.ofReal A * ∫⁻ y, ‖czBad f t i y‖ₑ := lintegral_czBad_compl_le hT hf ht i.property
   calc ∑' i : czCubes f t, ∫⁻ x in (czStar f t)ᶜ, ‖T (czBad f t i) x‖ₑ
       ≤ ∑' i : czCubes f t, ENNReal.ofReal A * ∫⁻ y, ‖czBad f t i y‖ₑ := tsum_le_tsum h2
     _ = ENNReal.ofReal A * ∑' i : czCubes f t, ∫⁻ y, ‖czBad f t i y‖ₑ := ENNReal.tsum_mul_left

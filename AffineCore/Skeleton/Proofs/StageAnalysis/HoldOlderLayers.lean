@@ -522,6 +522,299 @@ private theorem transport (W : StageWindows) (L : StageLetters) (P : DesignParam
     rw [eϑ 1 le_rfl (by omega) t ht] at this
     exact this
 
+/-- Along a solution of the stage field with kick `l` whose covectors keep a positive vertical
+component, the family readout `S` has continuous `Ω_j`, `ρ_j` and `ϑ_j` on the stage window,
+with the derivative laws inside it. -/
+private theorem fam_rates (W : StageWindows) (P : DesignParams) (N1 : ℝ) (k : ℕ → ℕ) {n : ℕ}
+    (l : ℝ) (S : SkeletonReadout) (hS : S = Protocol.familyReadout W P N1 k (n + 1) l)
+    (hsol : ODE.SolvesOn
+      ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) n).fieldAt
+        (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th l)
+      ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) n).U
+        (Protocol.protocolData W.CS P N1 k).th)
+        (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) n).tin
+        ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) n).tb
+          (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th)
+      ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) n).family
+        (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th l))
+    (hchart : ∀ t ∈ Icc (Protocol.Readout.tIn (Protocol.protocolData W.CS P N1 k) n)
+        (Protocol.Readout.tB (Protocol.protocolData W.CS P N1 k) n), ∀ a : Fin (n + 1),
+      0 < S.zeta (a.val + 1) t 1) :
+    (∀ j : ℕ, 1 ≤ j → j ≤ n + 1 - 2 → ContinuousOn (S.Omega j) (S.Wwin (n + 1))) ∧
+    (∀ j : ℕ, 1 ≤ j → j ≤ n + 1 - 2 → ∀ t ∈ Ioo (S.tIn (n + 1)) (S.tB (n + 1)),
+      HasDerivAt (S.Omega j) (-(S.Aamp P N1 j t * Real.sin (S.phi j t))) t) ∧
+    (∀ j : ℕ, 1 ≤ j → j ≤ n + 1 - 1 → ContinuousOn (S.rho j) (S.Wwin (n + 1))) ∧
+    (∀ j : ℕ, 1 ≤ j → j ≤ n + 1 - 1 → ∀ t ∈ Ioo (S.tIn (n + 1)) (S.tB (n + 1)),
+      HasDerivAt (S.rho j) (S.rhoDotExpr P N1 k j t) t) ∧
+    (∀ j : ℕ, 2 ≤ j → j ≤ n + 1 - 1 → ContinuousOn (S.vartheta j) (S.Wwin (n + 1))) ∧
+    (∀ j : ℕ, 2 ≤ j → j ≤ n + 1 - 1 → ∀ t ∈ Ioo (S.tIn (n + 1)) (S.tB (n + 1)),
+      HasDerivAt (S.vartheta j) (S.SigmaK P N1 k (j - 1) t - S.SigmaK P N1 k j t) t) := by
+  subst hS
+  obtain ⟨e1, e2⟩ := window_eq W P N1 k n
+  have hWin :
+      (Protocol.familyReadout W P N1 k (n + 1) l).Wwin
+      (n + 1) = (Icc (Protocol.Readout.tIn (Protocol.protocolData W.CS P N1 k) n)
+        (Protocol.Readout.tB (Protocol.protocolData W.CS P N1 k) n)) := by
+    rfl
+  have hIoo :
+      ∀ t, t ∈
+      Ioo ((Protocol.familyReadout W P N1 k (n + 1) l).tIn
+        (n + 1))
+      ((Protocol.familyReadout W P N1 k (n + 1) l).tB
+        (n + 1)) →
+      t ∈ (Ioo (Protocol.Readout.tIn (Protocol.protocolData W.CS P N1 k) n)
+        (Protocol.Readout.tB (Protocol.protocolData W.CS P N1 k) n)) := by
+    intro t ht
+    have ht' : t ∈ Ioo ((Protocol.readout W P N1 k).tIn (n + 1))
+        ((Protocol.readout W P N1 k).tB (n + 1)) := ht
+    rw [e1, e2] at ht'; exact ht'
+  have hΩc : ∀ j : ℕ, 1 ≤ j → j ≤ n + 1 - 2 →
+      ContinuousOn
+      ((Protocol.familyReadout W P N1 k (n + 1) l).Omega j)
+      ((Protocol.familyReadout W P N1 k (n + 1) l).Wwin (n + 1)) := by
+    intro j hj hjm
+    obtain ⟨i, rfl⟩ : ∃ i, j = i + 1 := ⟨j - 1, by omega⟩
+    rw [hWin]
+    exact (ReadoutAlong.familyReadout_continuousOn_Omega W P N1 k _ hsol ⟨i, by omega⟩).1
+  have hΩd : ∀ j : ℕ, 1 ≤ j → j ≤ n + 1 - 2 →
+      ∀ t ∈ Ioo ((Protocol.familyReadout W P N1 k (n + 1) l).tIn (n + 1))
+      ((Protocol.familyReadout W P N1 k (n + 1) l).tB (n + 1)),
+      HasDerivAt
+        ((Protocol.familyReadout W P N1 k (n + 1) l).Omega
+          j)
+        (-((Protocol.familyReadout W P N1 k (n + 1) l).Aamp
+          P N1 j t *
+          Real.sin
+          ((Protocol.familyReadout W P N1 k (n + 1) l).phi j t))) t := by
+    intro j hj hjm t ht
+    obtain ⟨i, rfl⟩ : ∃ i, j = i + 1 := ⟨j - 1, by omega⟩
+    exact fam_hasDerivAt_Omega W P N1 k _ hsol ⟨i, by omega⟩ (hIoo t ht)
+      (hchart t (Ioo_subset_Icc_self (hIoo t ht)) ⟨i, by omega⟩)
+  have hρc : ∀ j : ℕ, 1 ≤ j → j ≤ n + 1 - 1 →
+      ContinuousOn
+      ((Protocol.familyReadout W P N1 k (n + 1) l).rho j)
+      ((Protocol.familyReadout W P N1 k (n + 1) l).Wwin (n + 1)) := by
+    intro j hj hjm
+    obtain ⟨i, rfl⟩ : ∃ i, j = i + 1 := ⟨j - 1, by omega⟩
+    rw [hWin]
+    exact fam_continuousOn_rho W P N1 k _ hsol ⟨i, by omega⟩
+  have hρd : ∀ j : ℕ, 1 ≤ j → j ≤ n + 1 - 1 →
+      ∀ t ∈ Ioo ((Protocol.familyReadout W P N1 k (n + 1) l).tIn (n + 1))
+      ((Protocol.familyReadout W P N1 k (n + 1) l).tB (n + 1)),
+      HasDerivAt
+        ((Protocol.familyReadout W P N1 k (n + 1) l).rho j)
+        ((Protocol.familyReadout W P N1 k (n + 1) l).rhoDotExpr P N1 k j t) t := by
+    intro j hj hjm t ht
+    obtain ⟨i, rfl⟩ : ∃ i, j = i + 1 := ⟨j - 1, by omega⟩
+    exact ReadoutRates.hasDerivAt_rho W P N1 k _ hsol ⟨i, by omega⟩ (hIoo t ht)
+      (hchart t (Ioo_subset_Icc_self (hIoo t ht)))
+  have hφc : ∀ j : ℕ, 1 ≤ j → j ≤ n + 1 →
+      ContinuousOn
+      ((Protocol.familyReadout W P N1 k (n + 1) l).phi j)
+      ((Protocol.familyReadout W P N1 k (n + 1) l).Wwin (n + 1)) := by
+    intro j hj hjm
+    obtain ⟨i, rfl⟩ : ∃ i, j = i + 1 := ⟨j - 1, by omega⟩
+    rw [hWin]
+    exact fam_continuousOn_phi W P N1 k _ hsol ⟨i, by omega⟩
+  have hϑc : ∀ j : ℕ, 2 ≤ j → j ≤ n + 1 - 1 →
+      ContinuousOn
+      ((Protocol.familyReadout W P N1 k (n + 1) l).vartheta
+        j)
+      ((Protocol.familyReadout W P N1 k (n + 1) l).Wwin (n + 1)) := by
+    intro j hj hjm
+    refine ((hφc j (by omega) (by omega)).sub (hφc (j - 1) (by omega) (by omega))).congr ?_
+    intro t _
+    exact ReadoutAlong.readout_vartheta_eq_phi_sub _ hj t
+  have hϑd : ∀ j : ℕ, 2 ≤ j → j ≤ n + 1 - 1 →
+      ∀ t ∈ Ioo ((Protocol.familyReadout W P N1 k (n + 1) l).tIn (n + 1))
+      ((Protocol.familyReadout W P N1 k (n + 1) l).tB (n + 1)),
+      HasDerivAt
+        ((Protocol.familyReadout W P N1 k (n + 1) l).vartheta j)
+        ((Protocol.familyReadout W P N1 k (n + 1) l).SigmaK
+          P N1 k (j - 1) t - (Protocol.familyReadout W P N1 k (n + 1) l).SigmaK P N1 k j t) t := by
+    intro j hj hjm t ht
+    obtain ⟨i, rfl⟩ : ∃ i, j = i + 2 := ⟨j - 2, by omega⟩
+    have h := ReadoutRates.hasDerivAt_vartheta W P N1 k _ hsol ⟨i, by omega⟩ (by simp; omega)
+      (hIoo t ht) (hchart t (Ioo_subset_Icc_self (hIoo t ht)))
+    rw [show i + 2 - 1 = i + 1 by omega]
+    exact h
+  exact ⟨hΩc, hΩd, hρc, hρd, hϑc, hϑd⟩
+
+/-- Along a solution of the stage field with kick `l`, the log length `ρ_1` of the family
+readout `S` keeps its value at `t_b(1)` on the stage window. -/
+private theorem fam_rho_one_eq
+    (W : StageWindows) (L : StageLetters) (P : DesignParams) (εs N1 : ℝ) (k : ℕ → ℕ) {n : ℕ}
+    (hn : 1 ≤ n)
+    (l : ℝ) (S : SkeletonReadout) (hS : S = Protocol.familyReadout W P N1 k (n + 1) l)
+    (hsol : ODE.SolvesOn
+      ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) n).fieldAt
+        (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th l)
+      ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) n).U
+        (Protocol.protocolData W.CS P N1 k).th)
+        (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) n).tin
+        ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) n).tb
+          (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th)
+      ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) n).family
+        (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th l))
+    (hchart : ∀ t ∈ Icc (Protocol.Readout.tIn (Protocol.protocolData W.CS P N1 k) n)
+        (Protocol.Readout.tB (Protocol.protocolData W.CS P N1 k) n), ∀ a : Fin (n + 1),
+      0 < S.zeta (a.val + 1) t 1)
+    (HHR : HypH (HypConsts.ofLetters W L P εs) P N1 k S (n + 1)) :
+    ∀ t ∈ S.Wwin (n + 1), S.rho 1 t = S.rho 1 (S.tB 1) := by
+  obtain ⟨-, -, hρc, hρd, -, -⟩ := fam_rates W P N1 k l S hS hsol hchart
+  subst hS
+  have htIn1 :
+      (Protocol.familyReadout W P N1 k (n + 1) l).tIn 1 ≤
+      (Protocol.familyReadout W P N1 k (n + 1) l).tIn
+      (n + 1) := CloseCarry.tIn_le_tIn HHR 1 (n + 1) le_rfl (by omega) le_rfl
+  have hρ1c := hρc 1 le_rfl (by omega)
+  have hρ1d :
+      ∀ t ∈ Ioo ((Protocol.familyReadout W P N1 k (n + 1) l).tIn (n + 1))
+      ((Protocol.familyReadout W P N1 k (n + 1) l).tB
+        (n + 1)),
+      HasDerivAt
+      ((Protocol.familyReadout W P N1 k (n + 1) l).rho 1)
+      0 t := by
+    intro t ht
+    have h := hρd 1 le_rfl (by omega) t ht
+    have h0 :
+        (Protocol.familyReadout W P N1 k (n + 1) l).rhoDotExpr P N1 k 1 t = 0 := by
+      rfl
+    rw [h0] at h; exact h
+  have hρ1 :
+      ∀ t ∈ (Protocol.familyReadout W P N1 k (n + 1) l).Wwin (n + 1),
+      (Protocol.familyReadout W P N1 k (n + 1) l).rho 1 t =
+      (Protocol.familyReadout W P N1 k (n + 1) l).rho 1
+      ((Protocol.familyReadout W P N1 k (n + 1) l).tB 1) := by
+    intro t ht
+    have hc := ODE.eq_of_hasDerivAt_zero hρ1c hρ1d t ht
+    have hB :
+        (Protocol.familyReadout W P N1 k (n + 1) l).rho 1
+        ((Protocol.familyReadout W P N1 k (n + 1) l).tB 1) =
+        0 := by
+      unfold SkeletonReadout.rho
+      rw [HHR.rigid_base _ ⟨(HHR.times 1 le_rfl (by omega)).1.le.trans
+        (((HHR.times 1 le_rfl (by omega)).2.1.le).trans (HHR.times 1 le_rfl (by omega)).2.2.1.le),
+        CloseCarry.tB_le_tIn HHR 1 le_rfl (by omega)⟩, Real.log_one]
+    have hI :
+        (Protocol.familyReadout W P N1 k (n + 1) l).rho 1
+        ((Protocol.familyReadout W P N1 k (n + 1) l).tIn
+          (n + 1)) = 0 := by
+      unfold SkeletonReadout.rho
+      rw [HHR.rigid_base _ ⟨htIn1, le_rfl⟩, Real.log_one]
+    rw [hc, hI, hB]
+  exact hρ1
+
+/-- Along a solution of the stage field with kick `l`, the base tilt `ϑ_1` of the family
+readout `S` stays `s_*` on the stage window. -/
+private theorem fam_vartheta_one_eq
+    (W : StageWindows) (L : StageLetters) (P : DesignParams) (εs N1 : ℝ) (k : ℕ → ℕ) {n : ℕ}
+    (hn : 1 ≤ n)
+    (l : ℝ) (S : SkeletonReadout) (hS : S = Protocol.familyReadout W P N1 k (n + 1) l)
+    (hsol : ODE.SolvesOn
+      ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) n).fieldAt
+        (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th l)
+      ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) n).U
+        (Protocol.protocolData W.CS P N1 k).th)
+        (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) n).tin
+        ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) n).tb
+          (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th)
+      ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) n).family
+        (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th l))
+    (hchart : ∀ t ∈ Icc (Protocol.Readout.tIn (Protocol.protocolData W.CS P N1 k) n)
+        (Protocol.Readout.tB (Protocol.protocolData W.CS P N1 k) n), ∀ a : Fin (n + 1),
+      0 < S.zeta (a.val + 1) t 1)
+    (HHR : HypH (HypConsts.ofLetters W L P εs) P N1 k S (n + 1)) :
+    ∀ t ∈ S.Wwin (n + 1), S.vartheta 1 t = P.sStar := by
+  subst hS
+  obtain ⟨e1, e2⟩ := window_eq W P N1 k n
+  have hWin :
+      (Protocol.familyReadout W P N1 k (n + 1) l).Wwin
+      (n + 1) = (Icc (Protocol.Readout.tIn (Protocol.protocolData W.CS P N1 k) n)
+        (Protocol.Readout.tB (Protocol.protocolData W.CS P N1 k) n)) := by
+    rfl
+  have hIoo :
+      ∀ t, t ∈
+      Ioo ((Protocol.familyReadout W P N1 k (n + 1) l).tIn
+        (n + 1))
+      ((Protocol.familyReadout W P N1 k (n + 1) l).tB
+        (n + 1)) →
+      t ∈ (Ioo (Protocol.Readout.tIn (Protocol.protocolData W.CS P N1 k) n)
+        (Protocol.Readout.tB (Protocol.protocolData W.CS P N1 k) n)) := by
+    intro t ht
+    have ht' : t ∈ Ioo ((Protocol.readout W P N1 k).tIn (n + 1))
+        ((Protocol.readout W P N1 k).tB (n + 1)) := ht
+    rw [e1, e2] at ht'; exact ht'
+  have htIn1 :
+      (Protocol.familyReadout W P N1 k (n + 1) l).tIn 1 ≤
+      (Protocol.familyReadout W P N1 k (n + 1) l).tIn
+      (n + 1) := CloseCarry.tIn_le_tIn HHR 1 (n + 1) le_rfl (by omega) le_rfl
+  have hc1 :
+      ContinuousOn
+      ((Protocol.familyReadout W P N1 k (n + 1) l).vartheta 1)
+      ((Protocol.familyReadout W P N1 k (n + 1) l).Wwin (n + 1)) := by
+    rw [hWin]
+    have hψ := (ReadoutAlong.familyReadout_continuousOn_zeta W P N1 k _ hsol ⟨0, by omega⟩).2.2
+    have hφ := fam_continuousOn_phi W P N1 k _ hsol ⟨0, by omega⟩
+    refine (hφ.add hψ).congr fun t _ ↦ ?_
+    exact Bridge.vartheta_one _ t
+  have hd1 :
+      ∀ t ∈ Ioo ((Protocol.familyReadout W P N1 k (n + 1) l).tIn (n + 1))
+      ((Protocol.familyReadout W P N1 k (n + 1) l).tB
+        (n + 1)),
+      HasDerivAt
+      ((Protocol.familyReadout W P N1 k (n + 1) l).vartheta 1) 0 t := by
+    intro t ht
+    have ht' := hIoo t ht
+    set a : Fin (n + 1) := ⟨0, by omega⟩ with ha
+    have h2 :
+        0 < Readings.zeta (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) n).P
+        ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) n).family
+          (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th
+          l t) a 1 := by
+      rw [← ReadoutRates.zeta_state_eq W P N1 k _ (Ioo_subset_Icc_self ht') a]
+      exact hchart t (Ioo_subset_Icc_self ht') a
+    have hφ' := Along.hasDerivAt_tilt hsol ht' a h2
+    have hψ' := Along.hasDerivAt_psi hsol ht'
+    have hsum : Readings.SigmaIdx (Protocol.protocolData W.CS P N1 k).pr.eta
+        (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) n).P t
+        ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) n).family
+          (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th
+          l t) a = 0 := by
+      unfold Readings.SigmaIdx
+      refine Finset.sum_eq_zero fun c _ ↦ ?_
+      rw [ite_eq_right (by rw [ha]; exact fun h ↦ (Nat.not_lt_zero _ (Fin.lt_def.1 h)))]
+    have hsum' : HasDerivAt (fun s ↦
+        Real.arcsin (Readings.ehat
+          (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) n).P
+          ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) n).family
+            (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th
+            l s) a 0) +
+          ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) n).family
+            (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th
+            l s).psi) 0 t := by
+      refine (hφ'.add hψ').congr_deriv ?_
+      rw [hsum]; ring
+    have heq :
+        ∀ τ ∈ (Icc (Protocol.Readout.tIn (Protocol.protocolData W.CS P N1 k) n)
+          (Protocol.Readout.tB (Protocol.protocolData W.CS P N1 k) n)),
+        (Protocol.familyReadout W P N1 k (n + 1) l).vartheta 1 τ =
+        Real.arcsin (Readings.ehat
+          (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) n).P
+          ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) n).family
+            (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th
+            l τ) a 0) +
+          ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) n).family
+            (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th
+            l τ).psi := by
+      intro τ hτ
+      rw [Bridge.vartheta_one, ReadoutRates.phi_state_eq W P N1 k _ hτ a,
+        Bridge.familyReadout_psi_eq W P N1 k _ hτ]
+    exact ReadoutAlong.hasDerivAt_of_eqOn_Icc heq ht' hsum'
+  intro t ht
+  rw [ODE.eq_of_hasDerivAt_zero hc1 hd1 t ht]
+  exact HHR.vartheta_one _ ⟨htIn1, le_rfl⟩
+
 /-- Step H (ii) at a stage `m ≥ 2` of the protocol of record, from the standing hypotheses, the
 schedule facts, no default, (H), the stage index, Lemma 4.13 along the kick family, the closure, the
 landing root, the landing values and Step H (iv). -/
@@ -618,23 +911,6 @@ theorem main (W : StageWindows) (L : StageLetters) (P : DesignParams)
   have hsol :=
     hsol W hP N1 k n (StageAnalysis.HoldTimelineStatement.N_ne_zero P hN1) hΓ'
         hΛ' hbl' hnd hlam
-  have hWin :
-      (Protocol.familyReadout W P N1 k (n + 1) ((Protocol.readout W P N1 k).lam (n + 1))).Wwin
-      (n + 1) = (Icc (Protocol.Readout.tIn (Protocol.protocolData W.CS P N1 k) n)
-        (Protocol.Readout.tB (Protocol.protocolData W.CS P N1 k) n)) := by
-    rfl
-  have hIoo :
-      ∀ t, t ∈
-      Ioo ((Protocol.familyReadout W P N1 k (n + 1) ((Protocol.readout W P N1 k).lam (n + 1))).tIn
-        (n + 1))
-      ((Protocol.familyReadout W P N1 k (n + 1) ((Protocol.readout W P N1 k).lam (n + 1))).tB
-        (n + 1)) →
-      t ∈ (Ioo (Protocol.Readout.tIn (Protocol.protocolData W.CS P N1 k) n)
-        (Protocol.Readout.tB (Protocol.protocolData W.CS P N1 k) n)) := by
-    intro t ht
-    have ht' : t ∈ Ioo ((Protocol.readout W P N1 k).tIn (n + 1))
-        ((Protocol.readout W P N1 k).tB (n + 1)) := ht
-    rw [e1, e2] at ht'; exact ht'
   have hIcc :
       ∀ t, t ∈ (Icc (Protocol.Readout.tIn (Protocol.protocolData W.CS P N1 k) n)
         (Protocol.Readout.tB (Protocol.protocolData W.CS P N1 k) n)) →
@@ -662,209 +938,9 @@ theorem main (W : StageWindows) (L : StageLetters) (P : DesignParams)
             W.CS P N1 k).z2
       rw [ReadoutRates.zeta_state_eq W P N1 k _ ht a]
       exact lt_of_le_of_lt hth (((hsol.mem t ht) a).2.2 (by omega))
-  have hΩc : ∀ j : ℕ, 1 ≤ j → j ≤ n + 1 - 2 →
-      ContinuousOn
-      ((Protocol.familyReadout W P N1 k (n + 1) ((Protocol.readout W P N1 k).lam (n + 1))).Omega j)
-      ((Protocol.familyReadout W P N1 k (n + 1)
-        ((Protocol.readout W P N1 k).lam (n + 1))).Wwin (n + 1)) := by
-    intro j hj hjm
-    obtain ⟨i, rfl⟩ : ∃ i, j = i + 1 := ⟨j - 1, by omega⟩
-    rw [hWin]
-    exact (ReadoutAlong.familyReadout_continuousOn_Omega W P N1 k _ hsol ⟨i, by omega⟩).1
-  have hΩd : ∀ j : ℕ, 1 ≤ j → j ≤ n + 1 - 2 →
-      ∀ t ∈ Ioo ((Protocol.familyReadout W P N1 k (n + 1)
-        ((Protocol.readout W P N1 k).lam (n + 1))).tIn (n + 1))
-      ((Protocol.familyReadout W P N1 k (n + 1)
-        ((Protocol.readout W P N1 k).lam (n + 1))).tB (n + 1)),
-      HasDerivAt
-        ((Protocol.familyReadout W P N1 k (n + 1) ((Protocol.readout W P N1 k).lam (n + 1))).Omega
-          j)
-        (-((Protocol.familyReadout W P N1 k (n + 1) ((Protocol.readout W P N1 k).lam (n + 1))).Aamp
-          P N1 j t *
-          Real.sin
-          ((Protocol.familyReadout W P N1 k (n + 1)
-            ((Protocol.readout W P N1 k).lam (n + 1))).phi j t))) t := by
-    intro j hj hjm t ht
-    obtain ⟨i, rfl⟩ : ∃ i, j = i + 1 := ⟨j - 1, by omega⟩
-    exact fam_hasDerivAt_Omega W P N1 k _ hsol ⟨i, by omega⟩ (hIoo t ht)
-      (hchart t (Ioo_subset_Icc_self (hIoo t ht)) ⟨i, by omega⟩)
-  have hρc : ∀ j : ℕ, 1 ≤ j → j ≤ n + 1 - 1 →
-      ContinuousOn
-      ((Protocol.familyReadout W P N1 k (n + 1) ((Protocol.readout W P N1 k).lam (n + 1))).rho j)
-      ((Protocol.familyReadout W P N1 k (n + 1)
-        ((Protocol.readout W P N1 k).lam (n + 1))).Wwin (n + 1)) := by
-    intro j hj hjm
-    obtain ⟨i, rfl⟩ : ∃ i, j = i + 1 := ⟨j - 1, by omega⟩
-    rw [hWin]
-    exact fam_continuousOn_rho W P N1 k _ hsol ⟨i, by omega⟩
-  have hρd : ∀ j : ℕ, 1 ≤ j → j ≤ n + 1 - 1 →
-      ∀ t ∈ Ioo ((Protocol.familyReadout W P N1 k (n + 1)
-        ((Protocol.readout W P N1 k).lam (n + 1))).tIn (n + 1))
-      ((Protocol.familyReadout W P N1 k (n + 1)
-        ((Protocol.readout W P N1 k).lam (n + 1))).tB (n + 1)),
-      HasDerivAt
-        ((Protocol.familyReadout W P N1 k (n + 1) ((Protocol.readout W P N1 k).lam (n + 1))).rho j)
-        ((Protocol.familyReadout W P N1 k (n + 1)
-          ((Protocol.readout W P N1 k).lam (n + 1))).rhoDotExpr P N1 k j t) t := by
-    intro j hj hjm t ht
-    obtain ⟨i, rfl⟩ : ∃ i, j = i + 1 := ⟨j - 1, by omega⟩
-    exact ReadoutRates.hasDerivAt_rho W P N1 k _ hsol ⟨i, by omega⟩ (hIoo t ht)
-      (hchart t (Ioo_subset_Icc_self (hIoo t ht)))
-  have hφc : ∀ j : ℕ, 1 ≤ j → j ≤ n + 1 →
-      ContinuousOn
-      ((Protocol.familyReadout W P N1 k (n + 1) ((Protocol.readout W P N1 k).lam (n + 1))).phi j)
-      ((Protocol.familyReadout W P N1 k (n + 1)
-        ((Protocol.readout W P N1 k).lam (n + 1))).Wwin (n + 1)) := by
-    intro j hj hjm
-    obtain ⟨i, rfl⟩ : ∃ i, j = i + 1 := ⟨j - 1, by omega⟩
-    rw [hWin]
-    exact fam_continuousOn_phi W P N1 k _ hsol ⟨i, by omega⟩
-  have hϑc : ∀ j : ℕ, 2 ≤ j → j ≤ n + 1 - 1 →
-      ContinuousOn
-      ((Protocol.familyReadout W P N1 k (n + 1) ((Protocol.readout W P N1 k).lam (n + 1))).vartheta
-        j)
-      ((Protocol.familyReadout W P N1 k (n + 1)
-        ((Protocol.readout W P N1 k).lam (n + 1))).Wwin (n + 1)) := by
-    intro j hj hjm
-    refine ((hφc j (by omega) (by omega)).sub (hφc (j - 1) (by omega) (by omega))).congr ?_
-    intro t _
-    exact ReadoutAlong.readout_vartheta_eq_phi_sub _ hj t
-  have hϑd : ∀ j : ℕ, 2 ≤ j → j ≤ n + 1 - 1 →
-      ∀ t ∈ Ioo ((Protocol.familyReadout W P N1 k (n + 1)
-        ((Protocol.readout W P N1 k).lam (n + 1))).tIn (n + 1))
-      ((Protocol.familyReadout W P N1 k (n + 1)
-        ((Protocol.readout W P N1 k).lam (n + 1))).tB (n + 1)),
-      HasDerivAt
-        ((Protocol.familyReadout W P N1 k (n + 1)
-          ((Protocol.readout W P N1 k).lam (n + 1))).vartheta j)
-        ((Protocol.familyReadout W P N1 k (n + 1) ((Protocol.readout W P N1 k).lam (n + 1))).SigmaK
-          P N1 k (j - 1) t - (Protocol.familyReadout W P N1 k (n + 1)
-            ((Protocol.readout W P N1 k).lam (n + 1))).SigmaK P N1 k j t) t := by
-    intro j hj hjm t ht
-    obtain ⟨i, rfl⟩ : ∃ i, j = i + 2 := ⟨j - 2, by omega⟩
-    have h := ReadoutRates.hasDerivAt_vartheta W P N1 k _ hsol ⟨i, by omega⟩ (by simp; omega)
-      (hIoo t ht) (hchart t (Ioo_subset_Icc_self (hIoo t ht)))
-    rw [show i + 2 - 1 = i + 1 by omega]
-    exact h
-  have htIn1 :
-      (Protocol.familyReadout W P N1 k (n + 1) ((Protocol.readout W P N1 k).lam (n + 1))).tIn 1 ≤
-      (Protocol.familyReadout W P N1 k (n + 1) ((Protocol.readout W P N1 k).lam (n + 1))).tIn
-      (n + 1) := CloseCarry.tIn_le_tIn HHR 1 (n + 1) le_rfl (by omega) le_rfl
-  have hρ1c := hρc 1 le_rfl (by omega)
-  have hρ1d :
-      ∀ t ∈ Ioo ((Protocol.familyReadout W P N1 k (n + 1)
-        ((Protocol.readout W P N1 k).lam (n + 1))).tIn (n + 1))
-      ((Protocol.familyReadout W P N1 k (n + 1) ((Protocol.readout W P N1 k).lam (n + 1))).tB
-        (n + 1)),
-      HasDerivAt
-      ((Protocol.familyReadout W P N1 k (n + 1) ((Protocol.readout W P N1 k).lam (n + 1))).rho 1)
-      0 t := by
-    intro t ht
-    have h := hρd 1 le_rfl (by omega) t ht
-    have h0 :
-        (Protocol.familyReadout W P N1 k (n + 1)
-          ((Protocol.readout W P N1 k).lam (n + 1))).rhoDotExpr P N1 k 1 t = 0 := by
-      rfl
-    rw [h0] at h; exact h
-  have hρ1 :
-      ∀ t ∈ (Protocol.familyReadout W P N1 k (n + 1)
-        ((Protocol.readout W P N1 k).lam (n + 1))).Wwin (n + 1),
-      (Protocol.familyReadout W P N1 k (n + 1) ((Protocol.readout W P N1 k).lam (n + 1))).rho 1 t =
-      (Protocol.familyReadout W P N1 k (n + 1) ((Protocol.readout W P N1 k).lam (n + 1))).rho 1
-      ((Protocol.familyReadout W P N1 k (n + 1)
-        ((Protocol.readout W P N1 k).lam (n + 1))).tB 1) := by
-    intro t ht
-    have hc := ODE.eq_of_hasDerivAt_zero hρ1c hρ1d t ht
-    have hB :
-        (Protocol.familyReadout W P N1 k (n + 1) ((Protocol.readout W P N1 k).lam (n + 1))).rho 1
-        ((Protocol.familyReadout W P N1 k (n + 1) ((Protocol.readout W P N1 k).lam (n + 1))).tB 1) =
-        0 := by
-      unfold SkeletonReadout.rho
-      rw [HHR.rigid_base _ ⟨(HHR.times 1 le_rfl (by omega)).1.le.trans
-        (((HHR.times 1 le_rfl (by omega)).2.1.le).trans (HHR.times 1 le_rfl (by omega)).2.2.1.le),
-        CloseCarry.tB_le_tIn HHR 1 le_rfl (by omega)⟩, Real.log_one]
-    have hI :
-        (Protocol.familyReadout W P N1 k (n + 1) ((Protocol.readout W P N1 k).lam (n + 1))).rho 1
-        ((Protocol.familyReadout W P N1 k (n + 1) ((Protocol.readout W P N1 k).lam (n + 1))).tIn
-          (n + 1)) = 0 := by
-      unfold SkeletonReadout.rho
-      rw [HHR.rigid_base _ ⟨htIn1, le_rfl⟩, Real.log_one]
-    rw [hc, hI, hB]
-  have hbase :
-      ∀ t ∈ (Protocol.familyReadout W P N1 k (n + 1)
-        ((Protocol.readout W P N1 k).lam (n + 1))).Wwin (n + 1),
-      (Protocol.familyReadout W P N1 k (n + 1) ((Protocol.readout W P N1 k).lam (n + 1))).vartheta 1
-      t = P.sStar := by
-    have hc1 :
-        ContinuousOn
-        ((Protocol.familyReadout W P N1 k (n + 1)
-          ((Protocol.readout W P N1 k).lam (n + 1))).vartheta 1)
-        ((Protocol.familyReadout W P N1 k (n + 1)
-          ((Protocol.readout W P N1 k).lam (n + 1))).Wwin (n + 1)) := by
-      rw [hWin]
-      have hψ := (ReadoutAlong.familyReadout_continuousOn_zeta W P N1 k _ hsol ⟨0, by omega⟩).2.2
-      have hφ := fam_continuousOn_phi W P N1 k _ hsol ⟨0, by omega⟩
-      refine (hφ.add hψ).congr fun t _ ↦ ?_
-      exact Bridge.vartheta_one _ t
-    have hd1 :
-        ∀ t ∈ Ioo ((Protocol.familyReadout W P N1 k (n + 1)
-          ((Protocol.readout W P N1 k).lam (n + 1))).tIn (n + 1))
-        ((Protocol.familyReadout W P N1 k (n + 1) ((Protocol.readout W P N1 k).lam (n + 1))).tB
-          (n + 1)),
-        HasDerivAt
-        ((Protocol.familyReadout W P N1 k (n + 1)
-          ((Protocol.readout W P N1 k).lam (n + 1))).vartheta 1) 0 t := by
-      intro t ht
-      have ht' := hIoo t ht
-      set a : Fin (n + 1) := ⟨0, by omega⟩ with ha
-      have h2 :
-          0 < Readings.zeta (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) n).P
-          ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) n).family
-            (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th
-            ((Protocol.readout W P N1 k).lam (n + 1)) t) a 1 := by
-        rw [← ReadoutRates.zeta_state_eq W P N1 k _ (Ioo_subset_Icc_self ht') a]
-        exact hchart t (Ioo_subset_Icc_self ht') a
-      have hφ' := Along.hasDerivAt_tilt hsol ht' a h2
-      have hψ' := Along.hasDerivAt_psi hsol ht'
-      have hsum : Readings.SigmaIdx (Protocol.protocolData W.CS P N1 k).pr.eta
-          (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) n).P t
-          ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) n).family
-            (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th
-            ((Protocol.readout W P N1 k).lam (n + 1)) t) a = 0 := by
-        unfold Readings.SigmaIdx
-        refine Finset.sum_eq_zero fun c _ ↦ ?_
-        rw [ite_eq_right (by rw [ha]; exact fun h ↦ (Nat.not_lt_zero _ (Fin.lt_def.1 h)))]
-      have hsum' : HasDerivAt (fun s ↦
-          Real.arcsin (Readings.ehat
-            (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) n).P
-            ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) n).family
-              (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th
-              ((Protocol.readout W P N1 k).lam (n + 1)) s) a 0) +
-            ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) n).family
-              (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th
-              ((Protocol.readout W P N1 k).lam (n + 1)) s).psi) 0 t := by
-        refine (hφ'.add hψ').congr_deriv ?_
-        rw [hsum]; ring
-      have heq :
-          ∀ τ ∈ (Icc (Protocol.Readout.tIn (Protocol.protocolData W.CS P N1 k) n)
-            (Protocol.Readout.tB (Protocol.protocolData W.CS P N1 k) n)),
-          (Protocol.familyReadout W P N1 k (n + 1)
-            ((Protocol.readout W P N1 k).lam (n + 1))).vartheta 1 τ =
-          Real.arcsin (Readings.ehat
-            (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) n).P
-            ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) n).family
-              (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th
-              ((Protocol.readout W P N1 k).lam (n + 1)) τ) a 0) +
-            ((Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) n).family
-              (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th
-              ((Protocol.readout W P N1 k).lam (n + 1)) τ).psi := by
-        intro τ hτ
-        rw [Bridge.vartheta_one, ReadoutRates.phi_state_eq W P N1 k _ hτ a,
-          Bridge.familyReadout_psi_eq W P N1 k _ hτ]
-      exact ReadoutAlong.hasDerivAt_of_eqOn_Icc heq ht' hsum'
-    intro t ht
-    rw [ODE.eq_of_hasDerivAt_zero hc1 hd1 t ht]
-    exact HHR.vartheta_one _ ⟨htIn1, le_rfl⟩
+  obtain ⟨hΩc, hΩd, hρc, hρd, hϑc, hϑd⟩ := fam_rates W P N1 k _ _ rfl hsol hchart
+  have hρ1 := fam_rho_one_eq W L P εs N1 k (by omega) _ _ rfl hsol hchart HHR
+  have hbase := fam_vartheta_one_eq W L P εs N1 k (by omega) _ _ rfl hsol hchart HHR
   have htop :
       ∀ t ∈ (Protocol.familyReadout W P N1 k (n + 1)
         ((Protocol.readout W P N1 k).lam (n + 1))).Wwin (n + 1),

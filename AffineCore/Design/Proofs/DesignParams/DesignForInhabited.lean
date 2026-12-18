@@ -75,6 +75,7 @@ theorem DesignForInhabited.proof : DesignForInhabited := by
             Real.norm_of_nonneg hcpos.le, inv_mul_lt_iff₀ hcpos] at hmem
           rw [Metric.mem_closedBall, dist_zero_right]
           exact hmem.le }
-  · exact ⟨hC.1, hC.2, hC.3, hC.4, hC.5, hC.6, hC.7, hC.8, hC.9, hC.10⟩
+  · exact ⟨hC.vbar_lt_cLam, hC.Lambda1_ge, hC.sStar_le, hC.zPlus_le, hC.Cphi_gt, hC.CWall_gt,
+      hC.cv_gt, hC.COmHat_gt, hC.Cst_gt, hC.Ch_gt⟩
 
 end AffineCore.DesignParams

@@ -703,6 +703,78 @@ theorem c3s_elapsed {W : StageWindows} {L : StageLetters} {P : DesignParams} {ε
     calc c - S.tIn (n + 1) ≤ 2 * (W.CS / S.sigma (n - 1)) := hlen
       _ = W.CT / S.sigma (n - 1) := by change _ = 2 * W.CS / S.sigma (n - 1); ring
 
+/-- The vorticity bounds of an older layer `j` from the rate bounds of the recovery. With
+`t - t_b(j+1) ≤ CT/σ_j` the rate increment `kOmRate σ_j² s_{j+1} (t - t_b(j+1))` is at most
+`kOmegaIncr s_{j+1} σ_j`, which gives the increments over `t_in` and `t_b(j+1)` and the upper edge
+of the band. -/
+private theorem omega_old_bounds {W : StageWindows} {L : StageLetters} {P : DesignParams} {εs : ℝ}
+    (hW : W.Valid) (hDom : L.Dominates W P) {Ω Ω0 ΩB σ s t tb : ℝ} (hσj : 0 < σ) (hsj : 0 < s)
+    (hspan : t - tb ≤ W.CT / σ) (q1 : Ω0 ≤ Ω) (q2 : Ω - ΩB ≤ L.kOmRate * σ ^ 2 * s * (t - tb))
+    (q3 : (1 / 3 - L.kOmegaLand * εs) * σ ≤ Ω)
+    (q4 : Ω ≤ (1 + W.vbar + L.kOmegaLand * εs) * σ + L.kOmRate * σ ^ 2 * s * (t - tb))
+    (hmono : ΩB ≤ Ω0) :
+    Ω0 ≤ Ω ∧ Ω - ΩB ≤ L.kOmRate * σ ^ 2 * s * (t - tb) ∧ Ω ≤ Ω0 + L.kOmegaIncr * s * σ ∧
+      Ω - ΩB ≤ L.kOmegaIncr * s * σ ∧ (1 / 3 - L.kOmegaLand * εs) * σ ≤ Ω ∧
+      Ω ≤ (1 + W.vbar + L.kOmegaLand * εs + L.kOmegaIncr * s) * σ := by
+  have hkR : 0 ≤ L.kOmRate := by have h1 := hDom.kOmRate_dom; have h2 := hW.Cvth_gt; linarith
+  have hdom := hDom.kOmegaIncr_dom2
+  have hincr : L.kOmRate * σ ^ 2 * s * (t - tb) ≤ L.kOmegaIncr * s * σ := by
+    have h1 : σ * (t - tb) ≤ W.CT := by
+      have := (le_div_iff₀ hσj).1 hspan; linarith [mul_comm σ (t - tb)]
+    have hc0 : 0 ≤ L.kOmRate * σ * s := mul_nonneg (mul_nonneg hkR hσj.le) hsj.le
+    calc L.kOmRate * σ ^ 2 * s * (t - tb) = (L.kOmRate * σ * s) * (σ * (t - tb)) := by ring
+      _ ≤ (L.kOmRate * σ * s) * W.CT := mul_le_mul_of_nonneg_left h1 hc0
+      _ = (L.kOmRate * W.CT) * s * σ := by ring
+      _ ≤ L.kOmegaIncr * s * σ :=
+        mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hdom hsj.le) hσj.le
+  refine ⟨q1, q2, ?_, q2.trans hincr, q3, ?_⟩
+  · linarith [q2.trans hincr]
+  · calc Ω ≤ (1 + W.vbar + L.kOmegaLand * εs) * σ + L.kOmRate * σ ^ 2 * s * (t - tb) := q4
+      _ ≤ (1 + W.vbar + L.kOmegaLand * εs) * σ + L.kOmegaIncr * s * σ := by linarith
+      _ = (1 + W.vbar + L.kOmegaLand * εs + L.kOmegaIncr * s) * σ := by ring
+
+/-- The hold increments of an older layer `j` from the rate bounds of the recovery. With
+`t - t_b(j) ≤ CT/σ_{j-1}` and `σ_{j-1} ≤ εs σ_j`, the rise of `log |ζ_j|` since `t_b(j)` is at most
+`kRhoIncr s_j` and the log amplitude moves by at most `kLogPHold εs s_j`. -/
+private theorem rho_logP_hold {W : StageWindows} {L : StageLetters} {P : DesignParams} {εs : ℝ}
+    (hW : W.Valid) (hL : L.Valid) (hDom : L.Dominates W P) {ρ ρB p pB σ1 σ s t tb : ℝ}
+    (hσ1 : 0 < σ1) (hσj : 0 < σ) (hsj : 0 < s) (hsep : σ1 ≤ εs * σ)
+    (hspan : t - tb ≤ W.CT / σ1) (r2 : ρ - ρB ≤ L.kRhoRate * s * σ1 * (t - tb))
+    (r4 : |Real.log (p / pB)| ≤ L.kLogPRate * (σ1 ^ 2 * s / σ) * (t - tb)) :
+    ρ - ρB ≤ L.kRhoIncr * s ∧ |Real.log (p / pB)| ≤ L.kLogPHold * εs * s := by
+  have hCT0 : 0 ≤ W.CT := by change 0 ≤ 2 * W.CS; linarith [hW.CS_gt]
+  have h1 : σ1 * (t - tb) ≤ W.CT := by
+    have := (le_div_iff₀ hσ1).1 hspan; linarith [mul_comm σ1 (t - tb)]
+  have hkρ : 0 ≤ L.kRhoRate := by
+    have h := hDom.kRhoRate_dom
+    have hCW : 0 ≤ W.CW := by linarith [hW.CW_gt, hW.vbar_gt]
+    have hCv : 0 ≤ W.Cvth := by linarith [hW.Cvth_gt]
+    have : 0 ≤ 10 * W.CW * W.Cvth := by positivity
+    linarith
+  have hkP : 0 ≤ L.kLogPRate := by
+    have h := hDom.kLogPRate_dom
+    have hG : 0 ≤ L.kCalG := hL.kCalG_pos.le
+    have hM : 0 ≤ max (2 * W.CW) (max (2 * W.CWall) (W.vbar + 3 / 2)) :=
+      le_trans (by linarith [hW.CW_gt, hW.vbar_gt]) (le_max_left _ _)
+    have : 0 ≤ 2 * L.kCalG * max (2 * W.CW) (max (2 * W.CWall) (W.vbar + 3 / 2)) := by positivity
+    linarith
+  refine ⟨?_, ?_⟩
+  · calc ρ - ρB ≤ L.kRhoRate * s * σ1 * (t - tb) := r2
+      _ = (L.kRhoRate * s) * (σ1 * (t - tb)) := by ring
+      _ ≤ (L.kRhoRate * s) * W.CT := mul_le_mul_of_nonneg_left h1 (mul_nonneg hkρ hsj.le)
+      _ = (L.kRhoRate * W.CT) * s := by ring
+      _ ≤ L.kRhoIncr * s := mul_le_mul_of_nonneg_right hDom.kRhoIncr_dom hsj.le
+  · calc |Real.log (p / pB)| ≤ L.kLogPRate * (σ1 ^ 2 * s / σ) * (t - tb) := r4
+      _ = (L.kLogPRate * s * (σ1 / σ)) * (σ1 * (t - tb)) := by ring
+      _ ≤ (L.kLogPRate * s * (σ1 / σ)) * W.CT :=
+        mul_le_mul_of_nonneg_left h1 (mul_nonneg (mul_nonneg hkP hsj.le) (div_nonneg hσ1.le hσj.le))
+      _ = (L.kLogPRate * W.CT) * (σ1 / σ) * s := by ring
+      _ ≤ L.kLogPHold * εs * s := by
+        have hq : σ1 / σ ≤ εs := by rw [div_le_iff₀ hσj]; exact hsep
+        have hq0 : 0 ≤ σ1 / σ := div_nonneg hσ1.le hσj.le
+        have hH0 : 0 ≤ L.kLogPHold := le_trans (mul_nonneg hkP hCT0) hDom.kLogPHold_dom2
+        exact mul_le_mul_of_nonneg_right (mul_le_mul hDom.kLogPHold_dom2 hq hq0 hH0) hsj.le
+
 /-- Part (d) of Lemma 4.13 on the family readout of stage `n + 1` with kick `λ`, given
 `OldStrainDriftAlongStatement`. The family trajectory solves the stage field and starts at the
 planted state, (H) passes to the protocol readout and the boxes to the readout of the trajectory,
@@ -730,8 +802,7 @@ theorem c3_closed_main (hrec : OldStrainDriftAlongStatement)
   have hHH := hHF.1
   have h2 : 2 ≤ n + 1 := hHH.two_le
   have hn : 1 ≤ n := by omega
-  have hσpos : ∀ j : ℕ, j < n + 1 → 0 < S.sigma j := fun j hj ↦ by
-    have h := hHH.sigma_pos j hj; exact h
+  have hσpos : ∀ j : ℕ, j < n + 1 → 0 < S.sigma j := fun j hj ↦ hHH.sigma_pos j hj
   have hclk : SchedClockLaw W P N1 S.sigma n := by
     have h := HoldMassLetters.clockLaw_of_hypH hHF; exact h
   obtain ⟨-, -, hS3, -, hS5, -⟩ := hsched (n + 1) hclk
@@ -817,14 +888,15 @@ theorem c3_closed_main (hrec : OldStrainDriftAlongStatement)
     c3_anchor_fields W P N1 k n lam hidx' h1
       (c3_tB_le_tIn W L P ε εs N1 k n lam hHF (j + 1) (by omega) hjn).2 j
   have hlenS : t' - S.tIn (n + 1) ≤ 2 * (W.CS / S.sigma (n + 1 - 2)) := by
-    have h := hJ.2.2
-    have hpos : 0 ≤ W.CS / S.sigma (n + 1 - 2) :=
-      div_nonneg (by linarith [hW.CS_gt]) (hσpos (n + 1 - 2) (by omega)).le
-    have h' : t' - S.tIn (n + 1) ≤ W.CS / S.sigma (n + 1 - 2) := h
-    linarith
+    have h' : t' - S.tIn (n + 1) ≤ W.CS / S.sigma (n + 1 - 2) := hJ.2.2
+    linarith [div_nonneg (by linarith [hW.CS_gt] : 0 ≤ W.CS) (hσpos (n + 1 - 2) (by omega)).le]
   have hel : ∀ a : ℕ, 2 ≤ a → a ≤ n + 1 → t - S.tIn a ≤ W.CT / S.sigma (a - 2) := fun a ha han ↦
     le_trans (by linarith [ht.2]) (c3s_elapsed hHS hsched hW hεs hsmall hεle hlenS a ha han)
-  have hCT0 : 0 ≤ W.CT := by change 0 ≤ 2 * W.CS; linarith [hW.CS_gt]
+  have eκ : kappa F (n + 1) t = kappa (readoutOfCurve (frameOf P pd) Sn.P x) (n + 1) t := by
+    unfold kappa
+    rw [c3_fam_rho W P N1 k n lam hfa (by omega) le_rfl,
+        c3_fam_vartheta W P N1 k n lam hfa le_rfl]
+  have eS : sinTilt P N1 k F (n + 1) = sinTilt P N1 k S (n + 1) := rfl
   refine ⟨fun j hj hjn ↦ ?_, fun j hj hjn ↦ ?_, fun j hj hjn ↦ ?_, fun j hj hjn ↦
       ?_, fun j hj hjn ↦ ?_, ?_, ?_, ?_, ?_⟩
   · have hjn' : j + 1 ≤ n := by omega
@@ -833,45 +905,16 @@ theorem c3_closed_main (hrec : OldStrainDriftAlongStatement)
       c3_fam_Omega' W P N1 k n lam hfa hj (by omega)
     have eΩ0 : F.Omega j (F.tIn (n + 1)) = S.Omega j (S.tIn (n + 1)) := (hA0 j).1
     have eΩB : F.Omega j (F.tB (j + 1)) = S.Omega j (S.tB (j + 1)) := (hABs j hj hjn').1
-    have eσ : F.sigma j = S.sigma j := rfl
-    have es : F.sTilt P N1 k (j + 1) = S.sTilt P N1 k (j + 1) := rfl
-    have etB : F.tB (j + 1) = S.tB (j + 1) := rfl
-    rw [eΩ, eΩ0, eΩB, eσ, es, etB]
-    have htBeq := (c3_tB_le_tIn W L P ε εs N1 k n lam hHF (j + 1) (by omega) hjn').1
+    rw [eΩ, eΩ0, eΩB]
+    have htBeq := (c3_tB_le_tIn W L P ε εs N1 k n lam hHF (j + 1) (by omega) hjn')
     have hspan : t - S.tB (j + 1) ≤ W.CT / S.sigma j := by
       have := hel (j + 2) (by omega) (by omega)
       rw [show j + 2 - 2 = j by omega] at this
-      rw [htBeq]; exact this
-    have hσj : 0 < S.sigma j := hσpos j (by omega)
-    have hsj := hS3.1 (j + 1) (by omega) (by omega)
-    have hkR : 0 ≤ L.kOmRate := by have h1 := hDom.kOmRate_dom; have h2 := hW.Cvth_gt; linarith
-    have hdom := hDom.kOmegaIncr_dom2
-    have hincr : L.kOmRate * S.sigma j ^ 2 * S.sTilt P N1 k (j + 1) * (t - S.tB (j + 1)) ≤
-        L.kOmegaIncr * S.sTilt P N1 k (j + 1) * S.sigma j := by
-      have h1 : S.sigma j * (t - S.tB (j + 1)) ≤ W.CT := by
-        have := (le_div_iff₀ hσj).1 hspan; linarith [mul_comm (S.sigma j) (t - S.tB (j + 1))]
-      have hc0 : 0 ≤ L.kOmRate * S.sigma j * S.sTilt P N1 k (j + 1) :=
-        mul_nonneg (mul_nonneg hkR hσj.le) hsj.1.le
-      calc L.kOmRate * S.sigma j ^ 2 * S.sTilt P N1 k (j + 1) * (t - S.tB (j + 1))
-          = (L.kOmRate * S.sigma j * S.sTilt P N1 k (j + 1)) *
-            (S.sigma j * (t - S.tB (j + 1))) := by ring
-        _ ≤ (L.kOmRate * S.sigma j * S.sTilt P N1 k (j + 1)) * W.CT :=
-          mul_le_mul_of_nonneg_left h1 hc0
-        _ = (L.kOmRate * W.CT) * S.sTilt P N1 k (j + 1) * S.sigma j := by ring
-        _ ≤ L.kOmegaIncr * S.sTilt P N1 k (j + 1) * S.sigma j :=
-          mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hdom hsj.1.le) hσj.le
-    have hmono : S.Omega j (S.tB (j + 1)) ≤ S.Omega j (S.tIn (n + 1)) := by
-      have hle := (c3_tB_le_tIn W L P ε εs N1 k n lam hHF (j + 1) (by omega) hjn').2
-      exact hHS.1.Omega_monotone j hj (by omega) ⟨le_rfl, hle⟩ ⟨hle, le_rfl⟩ hle
-    refine ⟨q1, q2, ?_, q2.trans hincr, q3, ?_⟩
-    · linarith [q2.trans hincr]
-    · calc (readoutOfCurve (frameOf P pd) Sn.P x).Omega j t
-          ≤ (1 + W.vbar + L.kOmegaLand * εs) * S.sigma j + L.kOmRate * S.sigma j ^ 2 *
-            S.sTilt P N1 k (j + 1) * (t - S.tB (j + 1)) := q4
-        _ ≤ (1 + W.vbar + L.kOmegaLand * εs) * S.sigma j + L.kOmegaIncr * S.sTilt P N1 k (j + 1) *
-            S.sigma j := by linarith
-        _ = (1 + W.vbar + L.kOmegaLand * εs + L.kOmegaIncr * S.sTilt P N1 k (j + 1)) *
-            S.sigma j := by ring
+      rw [htBeq.1]; exact this
+    have hmono : S.Omega j (S.tB (j + 1)) ≤ S.Omega j (S.tIn (n + 1)) :=
+      hHS.1.Omega_monotone j hj (by omega) ⟨le_rfl, htBeq.2⟩ ⟨htBeq.2, le_rfl⟩ htBeq.2
+    exact omega_old_bounds hW hDom (hσpos j (by omega)) (hS3.1 (j + 1) (by omega) (by omega)).1
+      hspan q1 q2 q3 q4 hmono
   · obtain ⟨r1, r6, r2, r3, r4, r5⟩ := hρc j hj hjn
     have eρ : F.rho j t = (readoutOfCurve (frameOf P pd) Sn.P x).rho j t :=
       c3_fam_rho W P N1 k n lam hfa hj (by omega)
@@ -883,11 +926,7 @@ theorem c3_closed_main (hrec : OldStrainDriftAlongStatement)
     have eρB : F.rho j (F.tB j) = S.rho j (S.tB j) := (hDB j hj hjn).1
     have ePB : F.Pamp j (F.tB j) = S.Pamp j (S.tB j) := (hDB j hj hjn).2.1
     have eAB : F.Aamp P N1 j (F.tB j) = S.Aamp P N1 j (S.tB j) := (hDB j hj hjn).2.2.1
-    have eσ : ∀ q, F.sigma q = S.sigma q := fun q ↦ rfl
-    have es : F.sTilt P N1 k j = S.sTilt P N1 k j := rfl
-    have etB : F.tB j = S.tB j := rfl
-    have etI : F.tIn (n + 1) = S.tIn (n + 1) := rfl
-    rw [eρ, eP, eA, eρ0, eρB, ePB, eAB, eσ, eσ, es, etB, etI]
+    rw [eρ, eP, eA, eρ0, eρB, ePB, eAB]
     exact ⟨r1, r6, r2, r3, r4, r5⟩
   · have hjn' : j ≤ n := by omega
     obtain ⟨-, -, r2, -, r4, -⟩ := hρc j hj hjn'
@@ -900,61 +939,20 @@ theorem c3_closed_main (hrec : OldStrainDriftAlongStatement)
       c3_fam_Aamp W P N1 k n lam hfa hj (by omega)
     have eρB : F.rho j (F.tB j) = S.rho j (S.tB j) := (hDB j hj hjn').1
     have ePB : F.Pamp j (F.tB j) = S.Pamp j (S.tB j) := (hDB j hj hjn').2.1
-    have eσ : F.sigma j = S.sigma j := rfl
-    have es : F.sTilt P N1 k j = S.sTilt P N1 k j := rfl
-    rw [eρ, eP, eA, eρB, ePB, eσ, es]
+    rw [eρ, eP, eA, eρB, ePB]
     have htBeq := (c3_tB_le_tIn W L P ε εs N1 k n lam hHF j hj hjn').1
     have hspan : t - S.tB j ≤ W.CT / S.sigma (j - 1) := by
       have := hel (j + 1) (by omega) (by omega)
       rw [show j + 1 - 2 = j - 1 by omega] at this
       rw [htBeq]; exact this
-    have hσ1 : 0 < S.sigma (j - 1) := hσpos (j - 1) (by omega)
-    have hσj : 0 < S.sigma j := hσpos j (by omega)
     have hsj : 0 < S.sTilt P N1 k j := by
       rcases Nat.lt_or_ge j 2 with hj1 | hj2
-      · have : j = 1 := by omega
-        subst this
-        have e1 : S.sTilt P N1 k 1 = P.sStar := c3s_sTilt_one S
-        rw [e1]; exact hP.sStar_pos
+      · obtain rfl : j = 1 := by omega
+        exact hP.sStar_pos
       · exact (hS3.1 j hj2 (by omega)).1
-    have h1 : S.sigma (j - 1) * (t - S.tB j) ≤ W.CT := by
-      have := (le_div_iff₀ hσ1).1 hspan; linarith [mul_comm (S.sigma (j - 1)) (t - S.tB j)]
-    have hkρ : 0 ≤ L.kRhoRate := by
-      have h := hDom.kRhoRate_dom
-      have hCW : 0 ≤ W.CW := by linarith [hW.CW_gt, hW.vbar_gt]
-      have hCv : 0 ≤ W.Cvth := by linarith [hW.Cvth_gt]
-      have : 0 ≤ 10 * W.CW * W.Cvth := by positivity
-      linarith
-    have hkP : 0 ≤ L.kLogPRate := by
-      have h := hDom.kLogPRate_dom
-      have hG : 0 ≤ L.kCalG := hL.kCalG_pos.le
-      have hM : 0 ≤ max (2 * W.CW) (max (2 * W.CWall) (W.vbar + 3 / 2)) :=
-        le_trans (by linarith [hW.CW_gt, hW.vbar_gt]) (le_max_left _ _)
-      have : 0 ≤ 2 * L.kCalG * max (2 * W.CW) (max (2 * W.CWall) (W.vbar + 3 / 2)) := by positivity
-      linarith
-    refine ⟨?_, ?_, a1, a2⟩
-    · calc (readoutOfCurve (frameOf P pd) Sn.P x).rho j t - S.rho j (S.tB j)
-          ≤ L.kRhoRate * S.sTilt P N1 k j * S.sigma (j - 1) * (t - S.tB j) := r2
-        _ = (L.kRhoRate * S.sTilt P N1 k j) * (S.sigma (j - 1) * (t - S.tB j)) := by ring
-        _ ≤ (L.kRhoRate * S.sTilt P N1 k j) * W.CT :=
-          mul_le_mul_of_nonneg_left h1 (mul_nonneg hkρ hsj.le)
-        _ = (L.kRhoRate * W.CT) * S.sTilt P N1 k j := by ring
-        _ ≤ L.kRhoIncr * S.sTilt P N1 k j := mul_le_mul_of_nonneg_right hDom.kRhoIncr_dom hsj.le
-    · have hsep : S.sigma (j - 1) ≤ εs * S.sigma j := c3s_sigma_sep hHS hsched j hj hjn'
-      calc |Real.log ((readoutOfCurve (frameOf P pd) Sn.P x).Pamp j t / S.Pamp j (S.tB j))|
-          ≤ L.kLogPRate * (S.sigma (j - 1) ^ 2 * S.sTilt P N1 k j / S.sigma j) * (t - S.tB j) := r4
-        _ = (L.kLogPRate * S.sTilt P N1 k j * (S.sigma (j - 1) / S.sigma j)) *
-            (S.sigma (j - 1) * (t - S.tB j)) := by
-          ring
-        _ ≤ (L.kLogPRate * S.sTilt P N1 k j * (S.sigma (j - 1) / S.sigma j)) * W.CT :=
-          mul_le_mul_of_nonneg_left h1
-            (mul_nonneg (mul_nonneg hkP hsj.le) (div_nonneg hσ1.le hσj.le))
-        _ = (L.kLogPRate * W.CT) * (S.sigma (j - 1) / S.sigma j) * S.sTilt P N1 k j := by ring
-        _ ≤ L.kLogPHold * εs * S.sTilt P N1 k j := by
-          have hq : S.sigma (j - 1) / S.sigma j ≤ εs := by rw [div_le_iff₀ hσj]; exact hsep
-          have hq0 : 0 ≤ S.sigma (j - 1) / S.sigma j := div_nonneg hσ1.le hσj.le
-          have hH0 : 0 ≤ L.kLogPHold := le_trans (mul_nonneg hkP hCT0) hDom.kLogPHold_dom2
-          exact mul_le_mul_of_nonneg_right (mul_le_mul hDom.kLogPHold_dom2 hq hq0 hH0) hsj.le
+    obtain ⟨b1, b2⟩ := rho_logP_hold hW hL hDom (hσpos (j - 1) (by omega)) (hσpos j (by omega))
+      hsj (c3s_sigma_sep hHS hsched j hj hjn') hspan r2 r4
+    exact ⟨b1, b2, a1, a2⟩
   · have eϑ : F.vartheta j t =
         (readoutOfCurve (frameOf P pd) Sn.P x).vartheta j t := c3_fam_vartheta W P N1 k n
         lam hfa (by omega)
@@ -972,18 +970,8 @@ theorem c3_closed_main (hrec : OldStrainDriftAlongStatement)
       rw [Nat.add_sub_cancel]; exact c3_fam_Aamp W P N1 k n lam hfa hn (by omega)
     have eσ : F.sigma (n + 1 - 1) = S.sigma n := by rw [Nat.add_sub_cancel]; rfl
     rw [eA, eσ]; exact hεA
-  · have eκ : kappa F (n + 1) t = kappa (readoutOfCurve (frameOf P pd) Sn.P x) (n + 1) t := by
-      unfold kappa
-      rw [c3_fam_rho W P N1 k n lam hfa (by omega) le_rfl,
-          c3_fam_vartheta W P N1 k n lam hfa le_rfl]
-    have eS : sinTilt P N1 k F (n + 1) = sinTilt P N1 k S (n + 1) := rfl
-    rw [eκ, eS]; exact hκ1
-  · have eκ : kappa F (n + 1) t = kappa (readoutOfCurve (frameOf P pd) Sn.P x) (n + 1) t := by
-      unfold kappa
-      rw [c3_fam_rho W P N1 k n lam hfa (by omega) le_rfl,
-          c3_fam_vartheta W P N1 k n lam hfa le_rfl]
-    have eS : sinTilt P N1 k F (n + 1) = sinTilt P N1 k S (n + 1) := rfl
-    rw [eκ, eS]; exact hκ2
+  · rw [eκ, eS]; exact hκ1
+  · rw [eκ, eS]; exact hκ2
 
 end OldStrainDriftStatement
 

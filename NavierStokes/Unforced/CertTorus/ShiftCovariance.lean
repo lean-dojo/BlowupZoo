@@ -233,8 +233,8 @@ theorem fourier_translate (h : Space) (f : Space → Coef) (ξ : Space) :
 theorem transL2_toLp (h : Space) (f : 𝓢(Space, Coef)) :
     transL2 h (f.toLp 2) = (f.compSubConstCLM ℝ h).toLp 2 := by
   apply Lp.ext
-  filter_upwards [transL2_ae h (f.toLp 2), ae_comp_sub h (f.coeFn_toLp 2 volume),
-    (f.compSubConstCLM ℝ h).coeFn_toLp 2 volume] with y e1 e2 e3
+  filter_upwards [transL2_ae h (f.toLp 2), ae_comp_sub h (f.coeFn_toLp (p := 2) two_ne_zero volume),
+    (f.compSubConstCLM ℝ h).coeFn_toLp (p := 2) two_ne_zero volume] with y e1 e2 e3
   rw [e1, e3, e2, SchwartzMap.compSubConstCLM_apply]
 
 theorem fourier_transL2 (h : Space) (g : L2C) : freqTrL2 (transL2 h g) = modL2 h (freqTrL2 g) := by
@@ -249,8 +249,8 @@ theorem fourier_transL2 (h : Space) (g : L2C) : freqTrL2 (transL2 h g) = modL2 h
   simp only [Function.comp_apply, SchwartzMap.toLpCLM_apply]
   rw [transL2_toLp, Breakdown.Freq.Internal.VelocityInvert.ofgrad_freqTr_toLp, Breakdown.Freq.Internal.VelocityInvert.ofgrad_freqTr_toLp]
   apply Lp.ext
-  filter_upwards [(𝓕 (f.compSubConstCLM ℝ h)).coeFn_toLp 2 volume, modL2_ae h ((𝓕 f).toLp 2),
-    (𝓕 f).coeFn_toLp 2 volume] with ξ e1 e2 e3
+  filter_upwards [(𝓕 (f.compSubConstCLM ℝ h)).coeFn_toLp (p := 2) two_ne_zero volume, modL2_ae h ((𝓕 f).toLp 2),
+    (𝓕 f).coeFn_toLp (p := 2) two_ne_zero volume] with ξ e1 e2 e3
   rw [e1, e2, e3, SchwartzMap.fourier_coe, SchwartzMap.fourier_coe]
   exact fourier_translate h f ξ
 

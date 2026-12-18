@@ -124,7 +124,6 @@ theorem iteratedFDeriv_eq_zero_of_ball {f : Space → Space} {c : Space} {R : �
   have hev : f =ᶠ[𝓝 y] fun _ => (0 : Space) :=
     Filter.eventually_of_mem (isOpen_ball.mem_nhds hy) fun w hw => h w (ball_subset_closedBall hw)
   rw [(hev.iteratedFDeriv (𝕜 := ℝ) j).eq_of_nhds, iteratedFDeriv_fun_zero]
-  rfl
 
 theorem iteratedFDeriv_eq_zero_closedBall {f : Space → Space} (hf : ContDiff ℝ ∞ f) {c : Space}
     {R : ℝ} (hR : 0 < R) (h : ∀ y ∈ closedBall c R, f y = 0) {x : Space} (hx : x ∈ closedBall c R)

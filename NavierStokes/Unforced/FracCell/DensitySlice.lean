@@ -99,7 +99,7 @@ def circleCoeff (t : ℝ) (h : ℝ → ℂ) : ℂ :=
   (1 / (2 * π) : ℂ) * ∫ θ in (0 : ℝ)..(2 * π), Complex.exp (-(t * θ : ℝ) * Complex.I) * h θ
 
 theorem circleCoeff_eq (k : ℤ) (h : ℝ → ℂ) :
-    circleCoeff k h = fourierCoeffOn Real.two_pi_pos h k := by
+    circleCoeff k h = AddCircle.fourierCoeffOn Real.two_pi_pos h k := by
   rw [fourierCoeffOn_eq_integral _ _ Real.two_pi_pos, circleCoeff, Complex.real_smul]
   congr 1
   · push_cast; ring
@@ -178,7 +178,7 @@ theorem circle_modes {m : ℕ} (hm : 0 < m) {f g : ℝ → ℂ}
     have hm' : (m : ℤ) ≠ 0 := by exact_mod_cast hm.ne'
     exact mul_right_cancel₀ hm' hab
   have hvan : ∀ x ∉ Set.range (fun n : ℤ => n * (m : ℤ)),
-      conj (fourierCoeffOn Real.two_pi_pos g x) * fourierCoeffOn Real.two_pi_pos f x = 0 := by
+      conj (AddCircle.fourierCoeffOn Real.two_pi_pos g x) * AddCircle.fourierCoeffOn Real.two_pi_pos f x = 0 := by
     intro x hx
     have hd : ¬ (m : ℤ) ∣ x := by
       rintro ⟨q, rfl⟩

@@ -991,6 +991,19 @@ end CoefficientControl
 
 open TimeRegularity.CoefficientControl
 
+/-- For `ε ≤ 1/2` the scales below stage `m` sum to at most twice the last one:
+`Σ_{1 ≤ j < m} σ_j ≤ 2 σ_{m-1}`. -/
+private theorem sigma_sum_le_two_sigma {W : StageWindows} {P : DesignParams} {ε N1 : ℝ}
+    {k : ℕ → ℕ} {S : SkeletonReadout} (hSF : ScheduleFacts W P ε N1 k S.sigma)
+    (hS : ReadoutFacts W P ε N1 k S) (hε : ε ≤ 1 / 2) (m : ℕ) (hm : 1 ≤ m) :
+    ∑ j ∈ Finset.Ico 1 m, S.sigma j ≤ 2 * S.sigma (m - 1) := by
+  have hK : TimeRegularity.StrainFrameControl.thmAA1Ksigma ε ≤ 2 := by
+    unfold TimeRegularity.StrainFrameControl.thmAA1Ksigma
+    rw [inv_eq_one_div, div_le_iff₀ (by linarith)]
+    linarith
+  exact (TimeRegularity.StrainFrameControl.sigma_sum W P ε N1 k S hSF hS (by linarith) m hm).trans
+    (mul_le_mul_of_nonneg_right hK (hS.sigma_pos _).le)
+
 /-- Part A2 at stage `m` from the items, the standing hypotheses and the schedule facts. -/
 private theorem CoefficientControl.of_relations (W : StageWindows) (A : Letters) (P : DesignParams)
     (B : ProfileBounds) (ε N1 : ℝ) (k : ℕ → ℕ) (S : SkeletonReadout) (h : StdHypS W P B ε N1 k S)
@@ -1021,13 +1034,8 @@ private theorem CoefficientControl.of_relations (W : StageWindows) (A : Letters)
   have hσ0 : 0 ≤ S.sigma (m - 1) := (hS.sigma_pos _).le
   have hσpos : 0 < S.sigma (m - 1) := hS.sigma_pos _
   obtain ⟨hPi1, hPi2, hPi3, hPi4, hPi5, hPi6, hPi7, hPi8⟩ := hPi
-  have hσsum : ∑ j ∈ Finset.Ico 1 m, S.sigma j ≤ 2 * S.sigma (m - 1) := by
-    have hK : TimeRegularity.StrainFrameControl.thmAA1Ksigma ε ≤ 2 := by
-      unfold TimeRegularity.StrainFrameControl.thmAA1Ksigma
-      rw [inv_eq_one_div, div_le_iff₀ (by linarith)]
-      linarith
-    exact (TimeRegularity.StrainFrameControl.sigma_sum W P ε N1 k S hSF hS hε1 m hm).trans
-      (mul_le_mul_of_nonneg_right hK hσ0)
+  have hσsum : ∑ j ∈ Finset.Ico 1 m, S.sigma j ≤ 2 * S.sigma (m - 1) :=
+    sigma_sum_le_two_sigma hSF hS (by linarith) m hm
   have hσsumPi : ∑ j ∈ Finset.Ico 1 m, S.sigma j ≤ 2 * gaugePi P N1 m := by
     rcases Nat.lt_or_ge m 2 with hm1 | hm2
     · have : m = 1 := by omega

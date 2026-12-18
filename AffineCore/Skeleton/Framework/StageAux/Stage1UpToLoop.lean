@@ -271,40 +271,42 @@ theorem steering_laws {W : StageWindows} {L : StageLetters} {P : DesignParams}
         exact h.trans (Stage2Growth.feedback_one_eq_zero_allStages _ _ _ _)
       rw [e1, hZtb, hF1tb, zero_div, sub_zero]
 
-/-- In standing, on `[tIn 1, tIn 2)` the flow map and amplitudes of layer `1` obey the layer
-laws. -/
-theorem layer_laws {W : StageWindows} {L : StageLetters} {P : DesignParams}
-    {ε εs N1 : ℝ} {k : ℕ → ℕ} (s : Stage1Closed.Standing W L P ε εs N1 k)
-    (t : ℝ) (ht : t ∈ Ico ((readout W P N1 k).tIn 1) ((readout W P N1 k).tIn 2)) :
-    HasDerivWithinAt ((readout W P N1 k).M 1)
-      (((readout W P N1 k).Dbelow P N1 k 1 t).comp ((readout W P N1 k).M 1 t))
-        (Ico ((readout W P N1 k).tIn 1) ((readout W P N1 k).tIn 2)) t ∧
-      (readout W P N1 k).zeta 1 t =
-        Mat2.transpose ((readout W P N1 k).Minv 1 t) ((readout W P N1 k).p 1) ∧
-      HasDerivWithinAt ((readout W P N1 k).Theta 1)
-        ((readout W P N1 k).acoef P N1 k 1 t * (readout W P N1 k).Omega 1 t)
-        (Ico ((readout W P N1 k).tIn 1) ((readout W P N1 k).tIn 2)) t ∧
-      HasDerivWithinAt ((readout W P N1 k).Omega 1)
-        ((readout W P N1 k).bcoef P N1 1 t * (readout W P N1 k).Theta 1 t)
-        (Ico ((readout W P N1 k).tIn 1) ((readout W P N1 k).tIn 2)) t := by
-  obtain ⟨D, hC, _, hidxB, hΓ', hΛ', hh'⟩ := stage_one_data s
-  have hP := s.hP
-  have hG := s.growthHyps
-  have hreg : RegularInputs (protocolData W.CS P N1 k).pr (protocolData W.CS P N1 k).th
-      (Readout.stageSetup (protocolData W.CS P N1 k) 0) := hG.regularInputs
-  have hidx0 := Stage1Closed.hidx0_of_local W P N1 k
-  obtain ⟨h1, h2⟩ := Stage1UpTo.mem_window_of_mem_cut W P N1 k ht
-  have hidx := hidx0 t ⟨h1, h2⟩
-  obtain ⟨_, -, -, _, etIn2, -, -⟩ := Stage1UpTo.readout_times_one W P N1 k
-  obtain ⟨-, -, -, -, -, etraj, eP⟩ := Bridge.stage_times_eq (protocolData W.CS P N1 k) 0
-  obtain ⟨hp0, -, -⟩ := Stage1Run.P0_facts W P N1 k
-  have hpr : Regularity.ProfileFacts (protocolData W.CS P N1 k).pr := profileFacts_of_admissible hP
-  have hsol := traj_solves hC
-  have htI : t ∈ Icc (Readout.stageSetup (protocolData W.CS P N1 k) 0).tin
+/-- On `[tin, tb]` of the first stage, `Theta 0` and `Omega 0` of the trajectory have the
+matching field components as derivatives. -/
+private theorem traj_one_hasDerivWithinAt (W : StageWindows) (P : DesignParams) (N1 : ℝ)
+    (k : ℕ → ℕ) (D : StageRunData 0)
+    (hC : StageConclusions (protocolData W.CS P N1 k).pr (protocolData W.CS P N1 k).th
+      (Readout.stageSetup (protocolData W.CS P N1 k) 0) D)
+    (hreg : RegularInputs (protocolData W.CS P N1 k).pr (protocolData W.CS P N1 k).th
+      (Readout.stageSetup (protocolData W.CS P N1 k) 0)) {t : ℝ}
+    (htI : t ∈ Icc (Readout.stageSetup (protocolData W.CS P N1 k) 0).tin
       ((Readout.stageSetup (protocolData W.CS P N1 k) 0).tb (protocolData W.CS P N1 k).pr
-        (protocolData W.CS P N1 k).th) := ⟨h1, h2.le⟩
-  have eT : (readout W P N1 k).tIn 2 = (readout W P N1 k).tB 1 := etIn2
-  have hHt : (protocolData W.CS P N1 k).H0.tin ≤ t := Stage1Readout.H0_tin_le W P N1 k ht.1
+        (protocolData W.CS P N1 k).th)) :
+    HasDerivWithinAt (fun u ↦
+        ((Readout.stageSetup (protocolData W.CS P N1 k) 0).traj (protocolData W.CS P N1 k).pr
+          (protocolData W.CS P N1 k).th u).Theta 0)
+        (((Readout.stageSetup (protocolData W.CS P N1 k) 0).fieldAt (protocolData W.CS P N1 k).pr
+          (protocolData W.CS P N1 k).th
+          ((Readout.stageSetup (protocolData W.CS P N1 k) 0).lam (protocolData W.CS P N1 k).pr
+            (protocolData W.CS P N1 k).th) t
+          ((Readout.stageSetup (protocolData W.CS P N1 k) 0).traj (protocolData W.CS P N1 k).pr
+            (protocolData W.CS P N1 k).th t)).Theta 0)
+        (Icc (Readout.stageSetup (protocolData W.CS P N1 k) 0).tin
+          ((Readout.stageSetup (protocolData W.CS P N1 k) 0).tb (protocolData W.CS P N1 k).pr
+            (protocolData W.CS P N1 k).th)) t ∧
+    HasDerivWithinAt (fun u ↦
+        ((Readout.stageSetup (protocolData W.CS P N1 k) 0).traj (protocolData W.CS P N1 k).pr
+          (protocolData W.CS P N1 k).th u).Omega 0)
+        (((Readout.stageSetup (protocolData W.CS P N1 k) 0).fieldAt (protocolData W.CS P N1 k).pr
+          (protocolData W.CS P N1 k).th
+          ((Readout.stageSetup (protocolData W.CS P N1 k) 0).lam (protocolData W.CS P N1 k).pr
+            (protocolData W.CS P N1 k).th) t
+          ((Readout.stageSetup (protocolData W.CS P N1 k) 0).traj (protocolData W.CS P N1 k).pr
+            (protocolData W.CS P N1 k).th t)).Omega 0)
+        (Icc (Readout.stageSetup (protocolData W.CS P N1 k) 0).tin
+          ((Readout.stageSetup (protocolData W.CS P N1 k) 0).tb (protocolData W.CS P N1 k).pr
+            (protocolData W.CS P N1 k).th)) t := by
+  have hsol := traj_solves hC
   have hfc : ContinuousOn (fun u : ℝ ↦
       (Readout.stageSetup (protocolData W.CS P N1 k) 0).fieldAt (protocolData W.CS P N1 k).pr
       (protocolData W.CS P N1 k).th
@@ -342,6 +344,110 @@ theorem layer_laws {W : StageWindows} {L : StageLetters} {P : DesignParams}
       (f := fun u : ℝ ↦
         (u, (Readout.stageSetup (protocolData W.CS P N1 k) 0).traj (protocolData W.CS P N1 k).pr
           (protocolData W.CS P N1 k).th u)) hF hpair hmaps
+  constructor
+  · have hgc : ContinuousOn (fun u ↦
+        ((Readout.stageSetup (protocolData W.CS P N1 k) 0).traj (protocolData W.CS P N1 k).pr
+          (protocolData W.CS P N1 k).th u).Theta 0)
+        (Icc (Readout.stageSetup (protocolData W.CS P N1 k) 0).tin
+          ((Readout.stageSetup (protocolData W.CS P N1 k) 0).tb (protocolData W.CS P N1 k).pr
+            (protocolData W.CS P N1 k).th)) :=
+      (StageState.continuous_Theta (0 : Fin 1)).comp_continuousOn hsol.cont
+    have hgd :
+        ∀ u ∈ Ioo (Readout.stageSetup
+          (protocolData W.CS P N1 k) 0).tin
+        ((Readout.stageSetup (protocolData W.CS P N1 k) 0).tb (protocolData W.CS P N1 k).pr
+          (protocolData W.CS P N1 k).th),
+        HasDerivAt (fun u ↦
+          ((Readout.stageSetup (protocolData W.CS P N1 k) 0).traj (protocolData W.CS P N1 k).pr
+            (protocolData W.CS P N1 k).th u).Theta 0)
+        (((Readout.stageSetup (protocolData W.CS P N1 k) 0).fieldAt (protocolData W.CS P N1 k).pr
+          (protocolData W.CS P N1 k).th
+          ((Readout.stageSetup (protocolData W.CS P N1 k) 0).lam (protocolData W.CS P N1 k).pr
+            (protocolData W.CS P N1 k).th) u
+          ((Readout.stageSetup (protocolData W.CS P N1 k) 0).traj (protocolData W.CS P N1 k).pr
+            (protocolData W.CS P N1 k).th u)).Theta 0) u :=
+      fun u hu ↦ StageState.hasDerivAt_Theta (hsol.derivAt u hu) 0
+    have hg'c : ContinuousOn (fun u ↦
+        ((Readout.stageSetup (protocolData W.CS P N1 k) 0).fieldAt (protocolData W.CS P N1 k).pr
+          (protocolData W.CS P N1 k).th
+          ((Readout.stageSetup (protocolData W.CS P N1 k) 0).lam (protocolData W.CS P N1 k).pr
+            (protocolData W.CS P N1 k).th) u
+          ((Readout.stageSetup (protocolData W.CS P N1 k) 0).traj (protocolData W.CS P N1 k).pr
+            (protocolData W.CS P N1 k).th u)).Theta 0)
+        (Icc (Readout.stageSetup (protocolData W.CS P N1 k) 0).tin
+          ((Readout.stageSetup (protocolData W.CS P N1 k) 0).tb (protocolData W.CS P N1 k).pr
+            (protocolData W.CS P N1 k).th)) :=
+      (StageState.continuous_Theta (0 : Fin 1)).comp_continuousOn hfc
+    exact ReadoutDict.hasDerivWithinAt_Icc_of_continuousOn_deriv hgc hgd hg'c t htI
+  · have hgc : ContinuousOn (fun u ↦
+        ((Readout.stageSetup (protocolData W.CS P N1 k) 0).traj (protocolData W.CS P N1 k).pr
+          (protocolData W.CS P N1 k).th u).Omega 0)
+        (Icc (Readout.stageSetup (protocolData W.CS P N1 k) 0).tin
+          ((Readout.stageSetup (protocolData W.CS P N1 k) 0).tb (protocolData W.CS P N1 k).pr
+            (protocolData W.CS P N1 k).th)) :=
+      (StageState.continuous_Omega (0 : Fin 1)).comp_continuousOn hsol.cont
+    have hgd :
+        ∀ u ∈ Ioo (Readout.stageSetup
+          (protocolData W.CS P N1 k) 0).tin
+        ((Readout.stageSetup (protocolData W.CS P N1 k) 0).tb (protocolData W.CS P N1 k).pr
+          (protocolData W.CS P N1 k).th),
+        HasDerivAt (fun u ↦
+          ((Readout.stageSetup (protocolData W.CS P N1 k) 0).traj (protocolData W.CS P N1 k).pr
+            (protocolData W.CS P N1 k).th u).Omega 0)
+        (((Readout.stageSetup (protocolData W.CS P N1 k) 0).fieldAt (protocolData W.CS P N1 k).pr
+          (protocolData W.CS P N1 k).th
+          ((Readout.stageSetup (protocolData W.CS P N1 k) 0).lam (protocolData W.CS P N1 k).pr
+            (protocolData W.CS P N1 k).th) u
+          ((Readout.stageSetup (protocolData W.CS P N1 k) 0).traj (protocolData W.CS P N1 k).pr
+            (protocolData W.CS P N1 k).th u)).Omega 0) u :=
+      fun u hu ↦ StageState.hasDerivAt_Omega (hsol.derivAt u hu) 0
+    have hg'c : ContinuousOn (fun u ↦
+        ((Readout.stageSetup (protocolData W.CS P N1 k) 0).fieldAt (protocolData W.CS P N1 k).pr
+          (protocolData W.CS P N1 k).th
+          ((Readout.stageSetup (protocolData W.CS P N1 k) 0).lam (protocolData W.CS P N1 k).pr
+            (protocolData W.CS P N1 k).th) u
+          ((Readout.stageSetup (protocolData W.CS P N1 k) 0).traj (protocolData W.CS P N1 k).pr
+            (protocolData W.CS P N1 k).th u)).Omega 0)
+        (Icc (Readout.stageSetup (protocolData W.CS P N1 k) 0).tin
+          ((Readout.stageSetup (protocolData W.CS P N1 k) 0).tb (protocolData W.CS P N1 k).pr
+            (protocolData W.CS P N1 k).th)) :=
+      (StageState.continuous_Omega (0 : Fin 1)).comp_continuousOn hfc
+    exact ReadoutDict.hasDerivWithinAt_Icc_of_continuousOn_deriv hgc hgd hg'c t htI
+
+/-- In standing, on `[tIn 1, tIn 2)` the flow map and amplitudes of layer `1` obey the layer
+laws. -/
+theorem layer_laws {W : StageWindows} {L : StageLetters} {P : DesignParams}
+    {ε εs N1 : ℝ} {k : ℕ → ℕ} (s : Stage1Closed.Standing W L P ε εs N1 k)
+    (t : ℝ) (ht : t ∈ Ico ((readout W P N1 k).tIn 1) ((readout W P N1 k).tIn 2)) :
+    HasDerivWithinAt ((readout W P N1 k).M 1)
+      (((readout W P N1 k).Dbelow P N1 k 1 t).comp ((readout W P N1 k).M 1 t))
+        (Ico ((readout W P N1 k).tIn 1) ((readout W P N1 k).tIn 2)) t ∧
+      (readout W P N1 k).zeta 1 t =
+        Mat2.transpose ((readout W P N1 k).Minv 1 t) ((readout W P N1 k).p 1) ∧
+      HasDerivWithinAt ((readout W P N1 k).Theta 1)
+        ((readout W P N1 k).acoef P N1 k 1 t * (readout W P N1 k).Omega 1 t)
+        (Ico ((readout W P N1 k).tIn 1) ((readout W P N1 k).tIn 2)) t ∧
+      HasDerivWithinAt ((readout W P N1 k).Omega 1)
+        ((readout W P N1 k).bcoef P N1 1 t * (readout W P N1 k).Theta 1 t)
+        (Ico ((readout W P N1 k).tIn 1) ((readout W P N1 k).tIn 2)) t := by
+  obtain ⟨D, hC, _, hidxB, hΓ', hΛ', hh'⟩ := stage_one_data s
+  have hP := s.hP
+  have hG := s.growthHyps
+  have hreg : RegularInputs (protocolData W.CS P N1 k).pr (protocolData W.CS P N1 k).th
+      (Readout.stageSetup (protocolData W.CS P N1 k) 0) := hG.regularInputs
+  have hidx0 := Stage1Closed.hidx0_of_local W P N1 k
+  obtain ⟨h1, h2⟩ := Stage1UpTo.mem_window_of_mem_cut W P N1 k ht
+  have hidx := hidx0 t ⟨h1, h2⟩
+  obtain ⟨_, -, -, _, etIn2, -, -⟩ := Stage1UpTo.readout_times_one W P N1 k
+  obtain ⟨-, -, -, -, -, etraj, eP⟩ := Bridge.stage_times_eq (protocolData W.CS P N1 k) 0
+  obtain ⟨hp0, -, -⟩ := Stage1Run.P0_facts W P N1 k
+  have hpr : Regularity.ProfileFacts (protocolData W.CS P N1 k).pr := profileFacts_of_admissible hP
+  have htI : t ∈ Icc (Readout.stageSetup (protocolData W.CS P N1 k) 0).tin
+      ((Readout.stageSetup (protocolData W.CS P N1 k) 0).tb (protocolData W.CS P N1 k).pr
+        (protocolData W.CS P N1 k).th) := ⟨h1, h2.le⟩
+  have eT : (readout W P N1 k).tIn 2 = (readout W P N1 k).tB 1 := etIn2
+  have hHt : (protocolData W.CS P N1 k).H0.tin ≤ t := Stage1Readout.H0_tin_le W P N1 k ht.1
+  obtain ⟨hwΘ, hwΩ⟩ := traj_one_hasDerivWithinAt W P N1 k D hC hreg htI
   have hle : (protocolData W.CS P N1 k).H0.tin ≤ Readout.tIn (protocolData W.CS P N1 k) 1 :=
     Stage1Readout.H0_tin_le W P N1 k (ht.1.trans h2.le)
   obtain ⟨hlay, -⟩ :=
@@ -408,41 +514,7 @@ theorem layer_laws {W : StageWindows} {L : StageLetters} {P : DesignParams}
         transpose_transpose,
       Stage1Readout.p_one, ← hp0]
     rfl
-  · have hgc : ContinuousOn (fun u ↦
-        ((Readout.stageSetup (protocolData W.CS P N1 k) 0).traj (protocolData W.CS P N1 k).pr
-          (protocolData W.CS P N1 k).th u).Theta 0)
-        (Icc (Readout.stageSetup (protocolData W.CS P N1 k) 0).tin
-          ((Readout.stageSetup (protocolData W.CS P N1 k) 0).tb (protocolData W.CS P N1 k).pr
-            (protocolData W.CS P N1 k).th)) :=
-      (StageState.continuous_Theta (0 : Fin 1)).comp_continuousOn hsol.cont
-    have hgd :
-        ∀ u ∈ Ioo (Readout.stageSetup
-          (protocolData W.CS P N1 k) 0).tin
-        ((Readout.stageSetup (protocolData W.CS P N1 k) 0).tb (protocolData W.CS P N1 k).pr
-          (protocolData W.CS P N1 k).th),
-        HasDerivAt (fun u ↦
-          ((Readout.stageSetup (protocolData W.CS P N1 k) 0).traj (protocolData W.CS P N1 k).pr
-            (protocolData W.CS P N1 k).th u).Theta 0)
-        (((Readout.stageSetup (protocolData W.CS P N1 k) 0).fieldAt (protocolData W.CS P N1 k).pr
-          (protocolData W.CS P N1 k).th
-          ((Readout.stageSetup (protocolData W.CS P N1 k) 0).lam (protocolData W.CS P N1 k).pr
-            (protocolData W.CS P N1 k).th) u
-          ((Readout.stageSetup (protocolData W.CS P N1 k) 0).traj (protocolData W.CS P N1 k).pr
-            (protocolData W.CS P N1 k).th u)).Theta 0) u :=
-      fun u hu ↦ StageState.hasDerivAt_Theta (hsol.derivAt u hu) 0
-    have hg'c : ContinuousOn (fun u ↦
-        ((Readout.stageSetup (protocolData W.CS P N1 k) 0).fieldAt (protocolData W.CS P N1 k).pr
-          (protocolData W.CS P N1 k).th
-          ((Readout.stageSetup (protocolData W.CS P N1 k) 0).lam (protocolData W.CS P N1 k).pr
-            (protocolData W.CS P N1 k).th) u
-          ((Readout.stageSetup (protocolData W.CS P N1 k) 0).traj (protocolData W.CS P N1 k).pr
-            (protocolData W.CS P N1 k).th u)).Theta 0)
-        (Icc (Readout.stageSetup (protocolData W.CS P N1 k) 0).tin
-          ((Readout.stageSetup (protocolData W.CS P N1 k) 0).tb (protocolData W.CS P N1 k).pr
-            (protocolData W.CS P N1 k).th)) :=
-      (StageState.continuous_Theta (0 : Fin 1)).comp_continuousOn hfc
-    have hw := ReadoutDict.hasDerivWithinAt_Icc_of_continuousOn_deriv hgc hgd hg'c t htI
-    have hw' : HasDerivWithinAt ((readout W P N1 k).Theta 1)
+  · have hw' : HasDerivWithinAt ((readout W P N1 k).Theta 1)
         (((Readout.stageSetup (protocolData W.CS P N1 k) 0).fieldAt (protocolData W.CS P N1 k).pr
           (protocolData W.CS P N1 k).th
           ((Readout.stageSetup (protocolData W.CS P N1 k) 0).lam (protocolData W.CS P N1 k).pr
@@ -451,7 +523,7 @@ theorem layer_laws {W : StageWindows} {L : StageLetters} {P : DesignParams}
             (protocolData W.CS P N1 k).th t)).Theta 0)
         (Icc (Readout.stageSetup (protocolData W.CS P N1 k) 0).tin
           ((Readout.stageSetup (protocolData W.CS P N1 k) 0).tb (protocolData W.CS P N1 k).pr
-            (protocolData W.CS P N1 k).th)) t := hw.congr_of_mem eqΘ htI
+            (protocolData W.CS P N1 k).th)) t := hwΘ.congr_of_mem eqΘ htI
     have hval :
         ((Readout.stageSetup (protocolData W.CS P N1 k) 0).fieldAt (protocolData W.CS P N1 k).pr
           (protocolData W.CS P N1 k).th
@@ -466,41 +538,7 @@ theorem layer_laws {W : StageWindows} {L : StageLetters} {P : DesignParams}
         (Ico (Readout.stageSetup (protocolData W.CS P N1 k) 0).tin ((readout W P N1 k).tIn 2)) t
     rw [eT]
     exact hw'.mono Ico_subset_Icc_self
-  · have hgc : ContinuousOn (fun u ↦
-        ((Readout.stageSetup (protocolData W.CS P N1 k) 0).traj (protocolData W.CS P N1 k).pr
-          (protocolData W.CS P N1 k).th u).Omega 0)
-        (Icc (Readout.stageSetup (protocolData W.CS P N1 k) 0).tin
-          ((Readout.stageSetup (protocolData W.CS P N1 k) 0).tb (protocolData W.CS P N1 k).pr
-            (protocolData W.CS P N1 k).th)) :=
-      (StageState.continuous_Omega (0 : Fin 1)).comp_continuousOn hsol.cont
-    have hgd :
-        ∀ u ∈ Ioo (Readout.stageSetup
-          (protocolData W.CS P N1 k) 0).tin
-        ((Readout.stageSetup (protocolData W.CS P N1 k) 0).tb (protocolData W.CS P N1 k).pr
-          (protocolData W.CS P N1 k).th),
-        HasDerivAt (fun u ↦
-          ((Readout.stageSetup (protocolData W.CS P N1 k) 0).traj (protocolData W.CS P N1 k).pr
-            (protocolData W.CS P N1 k).th u).Omega 0)
-        (((Readout.stageSetup (protocolData W.CS P N1 k) 0).fieldAt (protocolData W.CS P N1 k).pr
-          (protocolData W.CS P N1 k).th
-          ((Readout.stageSetup (protocolData W.CS P N1 k) 0).lam (protocolData W.CS P N1 k).pr
-            (protocolData W.CS P N1 k).th) u
-          ((Readout.stageSetup (protocolData W.CS P N1 k) 0).traj (protocolData W.CS P N1 k).pr
-            (protocolData W.CS P N1 k).th u)).Omega 0) u :=
-      fun u hu ↦ StageState.hasDerivAt_Omega (hsol.derivAt u hu) 0
-    have hg'c : ContinuousOn (fun u ↦
-        ((Readout.stageSetup (protocolData W.CS P N1 k) 0).fieldAt (protocolData W.CS P N1 k).pr
-          (protocolData W.CS P N1 k).th
-          ((Readout.stageSetup (protocolData W.CS P N1 k) 0).lam (protocolData W.CS P N1 k).pr
-            (protocolData W.CS P N1 k).th) u
-          ((Readout.stageSetup (protocolData W.CS P N1 k) 0).traj (protocolData W.CS P N1 k).pr
-            (protocolData W.CS P N1 k).th u)).Omega 0)
-        (Icc (Readout.stageSetup (protocolData W.CS P N1 k) 0).tin
-          ((Readout.stageSetup (protocolData W.CS P N1 k) 0).tb (protocolData W.CS P N1 k).pr
-            (protocolData W.CS P N1 k).th)) :=
-      (StageState.continuous_Omega (0 : Fin 1)).comp_continuousOn hfc
-    have hw := ReadoutDict.hasDerivWithinAt_Icc_of_continuousOn_deriv hgc hgd hg'c t htI
-    have hw' : HasDerivWithinAt ((readout W P N1 k).Omega 1)
+  · have hw' : HasDerivWithinAt ((readout W P N1 k).Omega 1)
         (((Readout.stageSetup (protocolData W.CS P N1 k) 0).fieldAt (protocolData W.CS P N1 k).pr
           (protocolData W.CS P N1 k).th
           ((Readout.stageSetup (protocolData W.CS P N1 k) 0).lam (protocolData W.CS P N1 k).pr
@@ -509,7 +547,7 @@ theorem layer_laws {W : StageWindows} {L : StageLetters} {P : DesignParams}
             (protocolData W.CS P N1 k).th t)).Omega 0)
         (Icc (Readout.stageSetup (protocolData W.CS P N1 k) 0).tin
           ((Readout.stageSetup (protocolData W.CS P N1 k) 0).tb (protocolData W.CS P N1 k).pr
-            (protocolData W.CS P N1 k).th)) t := hw.congr_of_mem eqΩ htI
+            (protocolData W.CS P N1 k).th)) t := hwΩ.congr_of_mem eqΩ htI
     have hval :
         ((Readout.stageSetup (protocolData W.CS P N1 k) 0).fieldAt (protocolData W.CS P N1 k).pr
           (protocolData W.CS P N1 k).th

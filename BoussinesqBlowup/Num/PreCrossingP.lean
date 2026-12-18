@@ -500,6 +500,209 @@ of `C` reaches `1` at `sHi`. -/
    | some hC, some lC => decide (hC * Thi < ONE * ONE) && decide (ONE * ONE ≤ lC * ONE)
    | _, _ => false)
 
+/-- Phase B starts inside `initB`: if `initBPOK A initB` holds, phase A covers `[0, 1/2]` and its
+tube contains the run at `1/2`, and `0 ≤ r(1/2) ≤ 0.075`, then the phase B state at `1/2` lies in
+`initB`. -/
+private theorem initB_mem_of_tube {ψ₀ c₀ Θ₀ w : ℝ} {d : Dressing}
+    (R : DressedPreCrossingRun ψ₀ c₀ Θ₀ w flatControl d) (A : List PieceCert)
+    (initB : Array FixedInterval) (hinitB : initBPOK A initB = true)
+    (hAcov : covers A 0 (ONE / 2) = true) (hInA : InTube 2 A (xAP R) (1 / 2))
+    (hr0 : 0 ≤ (R.x (1 / 2)).V / (R.x (1 / 2)).Θ)
+    (hr01 : (R.x (1 / 2)).V / (R.x (1 / 2)).Θ ≤ 0.075) :
+    ∀ i : Fin 3, FixedInterval.mem (xBP R i (1 / 2)) (initB.getD i.val ⟨0, 0⟩) := by
+  have h2pos : (0 : ℝ) < 2 ^ 60 := by positivity
+  have hhalf : ((ONE / 2 : ℤ) : ℝ) = 1 / 2 * 2 ^ 60 := by norm_num [ONE]
+  have hc8 := pre_rows_of_cert_const_aux 0.075
+  have hq8 : ((0.075 : ℚ) : ℝ) = (0.075 : ℝ) := by norm_num
+  rw [hq8] at hc8
+  have hinitB' := hinitB
+  simp only [initBPOK, Bool.and_eq_true, decide_eq_true_eq] at hinitB'
+  obtain ⟨-, hmatchB⟩ := hinitB'
+  split at hmatchB
+  swap
+  · exact absurd hmatchB Bool.false_ne_true
+  rename_i lC0 hC0 lΦ0 hΦ0 f1 f2 f3 f4
+  simp only [decide_eq_true_eq] at hmatchB
+  obtain ⟨hiC1, hiC2, hiΦ1, hiΦ2, hir1, hir2⟩ := hmatchB
+  have hmemHalf : FixedInterval.mem (1 / 2 : ℝ) ⟨ONE / 2, ONE / 2⟩ := by
+    change ((ONE / 2 : ℤ) : ℝ) ≤ 1 / 2 * 2 ^ 60 ∧ 1 / 2 * 2 ^ 60 ≤ ((ONE / 2 : ℤ) : ℝ)
+    rw [hhalf]; exact ⟨le_rfl, le_rfl⟩
+  have h0half : (0 : ℤ) ≤ ONE / 2 := by norm_num [ONE]
+  have hAcov' : covers A (ONE / 2) (ONE / 2) = true :=
+    pre_rows_of_cert_covers_mono_aux h0half le_rfl hAcov
+  obtain ⟨hsomeA, hsupA0, hinfA0⟩ :=
+    supHi_infLo_sound A 0 (ONE / 2) (ONE / 2) hAcov' (1 / 2) hmemHalf
+  obtain ⟨-, hsupA1, hinfA1⟩ := supHi_infLo_sound A 1 (ONE / 2) (ONE / 2) hAcov' (1 / 2) hmemHalf
+  have hbC : tubeLo A 0 (1 / 2) ≤ (R.x (1 / 2)).C ∧ (R.x (1 / 2)).C ≤ tubeHi A 0 (1 / 2) :=
+    tube_bounds_of_InTube A (xAP R) (1 / 2) hInA hsomeA 0
+  have hbΦ : tubeLo A 1 (1 / 2) ≤ (R.x (1 / 2)).Φ ∧ (R.x (1 / 2)).Φ ≤ tubeHi A 1 (1 / 2) :=
+    tube_bounds_of_InTube A (xAP R) (1 / 2) hInA hsomeA 1
+  intro i
+  fin_cases i
+  · change (((initB.getD 0 ⟨0, 0⟩).lo : ℤ) : ℝ) ≤ (R.x (1 / 2)).C * 2 ^ 60 ∧
+      (R.x (1 / 2)).C * 2 ^ 60 ≤ (((initB.getD 0 ⟨0, 0⟩).hi : ℤ) : ℝ)
+    have h1 := (div_le_iff₀ h2pos).1 (hinfA0 lC0 f1)
+    have h2 := (le_div_iff₀ h2pos).1 (hsupA0 hC0 f2)
+    have h3 : (((initB.getD 0 ⟨0, 0⟩).lo : ℤ) : ℝ) ≤ (lC0 : ℝ) := by exact_mod_cast hiC1
+    have h4 : (hC0 : ℝ) ≤ (((initB.getD 0 ⟨0, 0⟩).hi : ℤ) : ℝ) := by exact_mod_cast hiC2
+    have m1 := mul_le_mul_of_nonneg_right hbC.1 h2pos.le
+    have m2 := mul_le_mul_of_nonneg_right hbC.2 h2pos.le
+    exact ⟨(h3.trans h1).trans m1, (m2.trans h2).trans h4⟩
+  · change (((initB.getD 1 ⟨0, 0⟩).lo : ℤ) : ℝ) ≤ (R.x (1 / 2)).Φ * 2 ^ 60 ∧
+      (R.x (1 / 2)).Φ * 2 ^ 60 ≤ (((initB.getD 1 ⟨0, 0⟩).hi : ℤ) : ℝ)
+    have h1 := (div_le_iff₀ h2pos).1 (hinfA1 lΦ0 f3)
+    have h2 := (le_div_iff₀ h2pos).1 (hsupA1 hΦ0 f4)
+    have h3 : (((initB.getD 1 ⟨0, 0⟩).lo : ℤ) : ℝ) ≤ (lΦ0 : ℝ) := by exact_mod_cast hiΦ1
+    have h4 : (hΦ0 : ℝ) ≤ (((initB.getD 1 ⟨0, 0⟩).hi : ℤ) : ℝ) := by exact_mod_cast hiΦ2
+    have m1 := mul_le_mul_of_nonneg_right hbΦ.1 h2pos.le
+    have m2 := mul_le_mul_of_nonneg_right hbΦ.2 h2pos.le
+    exact ⟨(h3.trans h1).trans m1, (m2.trans h2).trans h4⟩
+  · change (((initB.getD 2 ⟨0, 0⟩).lo : ℤ) : ℝ) ≤ (R.x (1 / 2)).V / (R.x (1 / 2)).Θ * 2 ^ 60 ∧
+      (R.x (1 / 2)).V / (R.x (1 / 2)).Θ * 2 ^ 60 ≤ (((initB.getD 2 ⟨0, 0⟩).hi : ℤ) : ℝ)
+    have h3 : (((initB.getD 2 ⟨0, 0⟩).lo : ℤ) : ℝ) ≤ ((0 : ℤ) : ℝ) := by exact_mod_cast hir1
+    have h4 : (((FixedInterval.const 0.075).hi : ℤ) : ℝ) ≤
+        (((initB.getD 2 ⟨0, 0⟩).hi : ℤ) : ℝ) := by
+      exact_mod_cast hir2
+    have m1 : 0 ≤ (R.x (1 / 2)).V / (R.x (1 / 2)).Θ * 2 ^ 60 := mul_nonneg hr0 h2pos.le
+    have m2 := mul_le_mul_of_nonneg_right hr01 h2pos.le
+    push_cast at h3
+    exact ⟨h3.trans m1, (m2.trans hc8.2).trans h4⟩
+
+/-- The energy bound at the crossing: from the coast energy bound at `s_v`, the phase B tube at
+`s = 1` read off by `supHi B 1 ONE ONE` and `infLo B 0 ONE ONE`, `Φ(1) ≥ 0`,
+`C(s_v) = ψ₀ / tan ψ₀` and `s_v ≤ sHi`, `Φ(s_v)²` is at most `Φ(1)²` plus the energy gain. -/
+private theorem energy_at_sv {ψ₀ c₀ Θ₀ w : ℝ} {d : Dressing}
+    (R : DressedPreCrossingRun ψ₀ c₀ Θ₀ w flatControl d) (B : List PieceCert)
+    {sHi hΦ1 lC1 : ℤ} {ε₁b Λb ηb : ℝ}
+    (hE : (R.x R.sv).Φ ^ 2 - (R.x 1).Φ ^ 2 ≤
+      2 * (1 + ε₁b) * (((R.x R.sv).C - (R.x 1).C) + (Λb + ηb) * (R.sv - 1)))
+    (hε₁0 : 0 ≤ ε₁b) (hΛ0 : 0 ≤ Λb) (hη0 : 0 ≤ ηb)
+    (hIn1 : InTube 3 B (xBP R) 1) (hcov4 : covers B ONE ONE = true)
+    (hhΦ1 : supHi B 1 ONE ONE = some hΦ1) (hlC1 : infLo B 0 ONE ONE = some lC1)
+    (hΦ1nn : 0 ≤ (R.x 1).Φ) (hCsv : (R.x R.sv).C = ψ₀ / tan ψ₀)
+    (hhi' : R.sv ≤ (sHi : ℝ) / 2 ^ 60) :
+    (R.x R.sv).Φ ^ 2 ≤ ((hΦ1 : ℝ) / 2 ^ 60) ^ 2 +
+      2 * (1 + ε₁b) * ((ψ₀ / tan ψ₀ - (lC1 : ℝ) / 2 ^ 60) + (Λb + ηb) *
+        ((sHi : ℝ) / 2 ^ 60 - 1)) := by
+  have hONE : ((ONE : ℤ) : ℝ) = 2 ^ 60 := ONE_eq
+  have hmem1 : FixedInterval.mem (1 : ℝ) ⟨ONE, ONE⟩ := by
+    change ((ONE : ℤ) : ℝ) ≤ 1 * 2 ^ 60 ∧ 1 * 2 ^ 60 ≤ ((ONE : ℤ) : ℝ)
+    rw [hONE, one_mul]; exact ⟨le_rfl, le_rfl⟩
+  obtain ⟨hsome4, hsup4, -⟩ := supHi_infLo_sound B 1 ONE ONE hcov4 1 hmem1
+  obtain ⟨-, -, hinf4⟩ := supHi_infLo_sound B 0 ONE ONE hcov4 1 hmem1
+  have hbΦ1 : tubeLo B 1 1 ≤ (R.x 1).Φ ∧ (R.x 1).Φ ≤ tubeHi B 1 1 :=
+    tube_bounds_of_InTube B (xBP R) 1 hIn1 hsome4 1
+  have hbC1 : tubeLo B 0 1 ≤ (R.x 1).C ∧ (R.x 1).C ≤ tubeHi B 0 1 :=
+    tube_bounds_of_InTube B (xBP R) 1 hIn1 hsome4 0
+  have hΦat1 : (R.x 1).Φ ≤ (hΦ1 : ℝ) / 2 ^ 60 := hbΦ1.2.trans (hsup4 hΦ1 hhΦ1)
+  have hCat1 : (lC1 : ℝ) / 2 ^ 60 ≤ (R.x 1).C := (hinf4 lC1 hlC1).trans hbC1.1
+  have hΦ1sq : (R.x 1).Φ ^ 2 ≤ ((hΦ1 : ℝ) / 2 ^ 60) ^ 2 := pow_le_pow_left₀ hΦ1nn hΦat1 2
+  rw [hCsv] at hE
+  have hk : 0 ≤ 2 * (1 + (ε₁b : ℝ)) := by linarith
+  have hmono : (ψ₀ / tan ψ₀ - (R.x 1).C) + ((Λb : ℝ) + (ηb : ℝ)) * (R.sv - 1) ≤
+      (ψ₀ / tan ψ₀ - (lC1 : ℝ) / 2 ^ 60) + ((Λb : ℝ) + (ηb : ℝ)) * ((sHi : ℝ) / 2 ^ 60 - 1) := by
+    have := mul_le_mul_of_nonneg_left (show R.sv - 1 ≤ (sHi : ℝ) / 2 ^ 60 - 1 by linarith)
+        (add_nonneg hΛ0 hη0)
+    linarith
+  have := mul_le_mul_of_nonneg_left hmono hk
+  linarith
+
+/-- The crossing time from the phase B tube: if the tube covers `[1/2, sHi]`, the upper wall of `C`
+times `Thi` stays below `1` on `[1, sLo]` and the lower wall of `C` reaches `1` at `sHi`, then
+`sLo < s_v ≤ sHi`. -/
+private theorem sv_mem_of_tube {ψ₀ c₀ Θ₀ w : ℝ} (hbox : IsBoxPoint ψ₀ c₀ Θ₀ w) (d : Dressing)
+    (hd : d.IsC1) (heps : ∀ s, |d.ε₁ s| ≤ 0.0015 ∧ |d.ε₂ s| ≤ 0.0015 ∧ |d.ε₃ s| ≤ 0.0015)
+    (hΛ : ∀ s, |d.Λ s| ≤ 0.00032) (hη : ∀ s, |d.ηadd s| ≤ 0.002)
+    (R : DressedPreCrossingRun ψ₀ c₀ Θ₀ w flatControl d) (B : List PieceCert) {sLo sHi hC lC : ℤ}
+    (hTubeB : ∀ s ∈ Icc (1 / 2 : ℝ) R.sv, InTube 3 B (xBP R) s)
+    (hBcov : covers B (ONE / 2) sHi = true) (hONEsLo : ONE ≤ sLo) (hsLosHi : sLo ≤ sHi)
+    (e1 : supHi B 0 ONE sLo = some hC) (e2 : infLo B 0 sHi sHi = some lC)
+    (hsub : hC * ThiM < ONE * ONE) (hsup : ONE * ONE ≤ lC * ONE) :
+    (sLo : ℝ) / 2 ^ 60 < R.sv ∧ R.sv ≤ (sHi : ℝ) / 2 ^ 60 := by
+  obtain ⟨hIB, hΘ₀⟩ := hbox
+  have hψ := hIB.ψ₀_pos
+  have hψ1 := hIB.ψ₀_le
+  have h2pos : (0 : ℝ) < 2 ^ 60 := by positivity
+  have hhalf : ((ONE / 2 : ℤ) : ℝ) = 1 / 2 * 2 ^ 60 := by norm_num [ONE]
+  have hONE : ((ONE : ℤ) : ℝ) = 2 ^ 60 := ONE_eq
+  have hψsq : ψ₀ ^ 2 ≤ 1 / 10000 :=
+    calc ψ₀ ^ 2 ≤ (1 / 100) ^ 2 := pow_le_pow_left₀ hψ.le hψ1 2
+      _ = 1 / 10000 := by norm_num
+  have hsubR : (hC : ℝ) * (ThiM : ℝ) < 2 ^ 60 * 2 ^ 60 := by
+    have h := (Int.cast_lt (R := ℝ)).2 hsub
+    push_cast at h; rw [hONE] at h; exact h
+  have hsupR : (2 : ℝ) ^ 60 * 2 ^ 60 ≤ (lC : ℝ) * 2 ^ 60 := by
+    have h := (Int.cast_le (R := ℝ)).2 hsup
+    push_cast at h; rw [hONE] at h; exact h
+  have hONEsLoR : (2 : ℝ) ^ 60 ≤ (sLo : ℝ) := by rw [← hONE]; exact_mod_cast hONEsLo
+  have hsLosHiR : (sLo : ℝ) ≤ (sHi : ℝ) := by exact_mod_cast hsLosHi
+  have hcT := pre_rows_of_cert_const_aux (1 + 1 / 30000 + 14 / 10000000000)
+  have hqT : ((1 + 1 / 30000 + 14 / 10000000000 : ℚ) : ℝ) =
+      (1 + 1 / 30000 + 14 / 10000000000 : ℝ) := by
+    norm_num
+  rw [hqT] at hcT
+  have hThi_ge : (1 : ℝ) + 1 / 30000 + 14 / 10000000000 ≤ (ThiM : ℝ) / 2 ^ 60 := by
+    rw [le_div_iff₀ h2pos]; unfold ThiM; exact hcT.2
+  have hT : tan ψ₀ / ψ₀ ≤ (ThiM : ℝ) / 2 ^ 60 := by
+    have ht := (tan_ratio_bounds hψ hψ1).2
+    have h4 : ψ₀ ^ 4 ≤ 1 / 100000000 := by
+      have := mul_le_mul hψsq hψsq (sq_nonneg ψ₀) (by norm_num)
+      rw [show ψ₀ ^ 4 = ψ₀ ^ 2 * ψ₀ ^ 2 by ring]; linarith only [this]
+    linarith only [ht, h4, hψsq, hThi_ge]
+  have hThi_pos : 0 < (ThiM : ℝ) / 2 ^ 60 := by linarith only [hThi_ge]
+  have hTpos : 0 < tan ψ₀ / ψ₀ := by
+    obtain ⟨-, hT1, -⟩ := ReducedSystem.flat_E1g_smallD_tau_aux hψ hψ1
+    linarith
+  have hhalfONE : ONE / 2 ≤ ONE := by norm_num [ONE]
+  have hcov1 : covers B ONE sLo = true := pre_rows_of_cert_covers_mono_aux hhalfONE hsLosHi hBcov
+  have hcov2 : covers B sHi sHi = true :=
+    pre_rows_of_cert_covers_mono_aux (hhalfONE.trans (hONEsLo.trans hsLosHi)) le_rfl hBcov
+  have hmemB : ∀ s : ℝ, 1 / 2 ≤ s → s ≤ (sHi : ℝ) / 2 ^ 60 →
+      FixedInterval.mem s ⟨ONE / 2, sHi⟩ := by
+    intro s h1 h2
+    change ((ONE / 2 : ℤ) : ℝ) ≤ s * 2 ^ 60 ∧ s * 2 ^ 60 ≤ ((sHi : ℤ) : ℝ)
+    rw [hhalf]
+    exact ⟨mul_le_mul_of_nonneg_right h1 h2pos.le, (le_div_iff₀ h2pos).1 h2⟩
+  have h1sLo : (1 : ℝ) ≤ (sLo : ℝ) / 2 ^ 60 := by rw [le_div_iff₀ h2pos, one_mul]; exact hONEsLoR
+  have hsLosHi' : (sLo : ℝ) / 2 ^ 60 ≤ (sHi : ℝ) / 2 ^ 60 :=
+    (div_le_div_iff_of_pos_right h2pos).2 hsLosHiR
+  have hlo' : (sLo : ℝ) / 2 ^ 60 < R.sv := by
+    refine svP_gt_of_subcritical ⟨hIB, hΘ₀⟩ d hd heps hΛ hη R (fun s hs hsv ↦ ?_)
+    have h12 : (1 / 2 : ℝ) ≤ s := by linarith only [hs.1]
+    have hsE : s ≤ (sHi : ℝ) / 2 ^ 60 := hs.2.trans hsLosHi'
+    obtain ⟨hsome, -, -⟩ := supHi_infLo_sound B 0 (ONE / 2) sHi hBcov s (hmemB s h12 hsE)
+    have hbC : tubeLo B 0 s ≤ (R.x s).C ∧ (R.x s).C ≤ tubeHi B 0 s :=
+      tube_bounds_of_InTube B (xBP R) s (hTubeB s ⟨h12, hsv⟩) hsome 0
+    have hmem : FixedInterval.mem s ⟨ONE, sLo⟩ := by
+      change ((ONE : ℤ) : ℝ) ≤ s * 2 ^ 60 ∧ s * 2 ^ 60 ≤ ((sLo : ℤ) : ℝ)
+      rw [hONE]
+      exact ⟨by have := mul_le_mul_of_nonneg_right hs.1 h2pos.le; linarith only [this],
+        (le_div_iff₀ h2pos).1 hs.2⟩
+    obtain ⟨-, hsup', -⟩ := supHi_infLo_sound B 0 ONE sLo hcov1 s hmem
+    have h1 := hsup' hC e1
+    by_cases hCnn : 0 ≤ (R.x s).C
+    · calc (R.x s).C * (tan ψ₀ / ψ₀) ≤ (R.x s).C * ((ThiM : ℝ) / 2 ^ 60) :=
+            mul_le_mul_of_nonneg_left hT hCnn
+        _ ≤ tubeHi B 0 s * ((ThiM : ℝ) / 2 ^ 60) := mul_le_mul_of_nonneg_right hbC.2 hThi_pos.le
+        _ ≤ (hC : ℝ) / 2 ^ 60 * ((ThiM : ℝ) / 2 ^ 60) := mul_le_mul_of_nonneg_right h1 hThi_pos.le
+        _ = (hC : ℝ) * (ThiM : ℝ) / (2 ^ 60 * 2 ^ 60) := by ring
+        _ < 1 := by rw [div_lt_one (by positivity)]; exact hsubR
+    · have : (R.x s).C * (tan ψ₀ / ψ₀) ≤
+          0 := mul_nonpos_of_nonpos_of_nonneg (le_of_not_ge hCnn) hTpos.le
+      linarith
+  have hhi' : R.sv ≤ (sHi : ℝ) / 2 ^ 60 := by
+    have h12 : (1 / 2 : ℝ) ≤ (sHi : ℝ) / 2 ^ 60 := by linarith only [h1sLo, hsLosHi']
+    refine svP_le_of_one_le_C ⟨hIB, hΘ₀⟩ d R (h1sLo.trans hsLosHi') (fun hlt ↦ ?_)
+    obtain ⟨hsome, -, hinf'⟩ := supHi_infLo_sound B 0 sHi sHi hcov2 _ (FixedInterval.mem_exact sHi)
+    have hbC : tubeLo B 0 ((sHi : ℝ) / 2 ^ 60) ≤ (R.x ((sHi : ℝ) / 2 ^ 60)).C ∧
+        (R.x ((sHi : ℝ) / 2 ^ 60)).C ≤ tubeHi B 0 ((sHi : ℝ) / 2 ^ 60) :=
+      tube_bounds_of_InTube B (xBP R) _ (hTubeB _ ⟨h12, hlt.le⟩) hsome 0
+    have h1 := hinf' lC e2
+    have h2 : (1 : ℝ) ≤ (lC : ℝ) / 2 ^ 60 := by
+      rw [le_div_iff₀ h2pos, one_mul]; exact le_of_mul_le_mul_right hsupR h2pos
+    exact (h2.trans h1).trans hbC.1
+  exact ⟨hlo', hhi'⟩
+
 /-- The crossing state of a dressed run from checked dressed tubes. With perturbation boxes that
 contain the bounds `ε₁b, ε₂b, ε₃b, Λb, ηb` (small enough), checked chains and pieces for both
 phases, `initBPOK` and `preRowsPOK`, every dressed run from the sub-box has `s_v ∈ [sLo, sHi]`,
@@ -569,32 +772,9 @@ theorem preP_tight_of_cert (tab : List HCell) (hs : TableSound tab) (A B : List 
   rename_i hC lC e1 e2
   simp only [Bool.and_eq_true, decide_eq_true_eq] at hmatch
   obtain ⟨hsub, hsup⟩ := hmatch
-  have hinitB' := hinitB
-  simp only [initBPOK, Bool.and_eq_true, decide_eq_true_eq] at hinitB'
-  obtain ⟨-, hmatchB⟩ := hinitB'
-  split at hmatchB
-  swap
-  · exact absurd hmatchB Bool.false_ne_true
-  rename_i lC0 hC0 lΦ0 hΦ0 f1 f2 f3 f4
-  simp only [decide_eq_true_eq] at hmatchB
-  obtain ⟨hiC1, hiC2, hiΦ1, hiΦ2, hir1, hir2⟩ := hmatchB
-  have hsubR : (hC : ℝ) * (ThiM : ℝ) < 2 ^ 60 * 2 ^ 60 := by
-    have h := (Int.cast_lt (R := ℝ)).2 hsub
-    push_cast at h; rw [hONE] at h; exact h
-  have hsupR : (2 : ℝ) ^ 60 * 2 ^ 60 ≤ (lC : ℝ) * 2 ^ 60 := by
-    have h := (Int.cast_le (R := ℝ)).2 hsup
-    push_cast at h; rw [hONE] at h; exact h
-  have hONEsLoR : (2 : ℝ) ^ 60 ≤ (sLo : ℝ) := by rw [← hONE]; exact_mod_cast hONEsLo
-  have hsLosHiR : (sLo : ℝ) ≤ (sHi : ℝ) := by exact_mod_cast hsLosHi
-  have hc8 := pre_rows_of_cert_const_aux 0.075
   have hc9 := pre_rows_of_cert_const_aux (1 / 10000)
-  have hcT := pre_rows_of_cert_const_aux (1 + 1 / 30000 + 14 / 10000000000)
-  have hq8 : ((0.075 : ℚ) : ℝ) = (0.075 : ℝ) := by norm_num
   have hq9 : ((1 / 10000 : ℚ) : ℝ) = (1 / 10000 : ℝ) := by norm_num
-  have hqT : ((1 + 1 / 30000 + 14 / 10000000000 : ℚ) : ℝ) =
-      (1 + 1 / 30000 + 14 / 10000000000 : ℝ) := by
-    norm_num
-  rw [hq8] at hc8; rw [hq9] at hc9; rw [hqT] at hcT
+  rw [hq9] at hc9
   have hψsq : ψ₀ ^ 2 ≤ 1 / 10000 :=
     calc ψ₀ ^ 2 ≤ (1 / 100) ^ 2 := pow_le_pow_left₀ hψ.le hψ1 2
       _ = 1 / 10000 := by norm_num
@@ -617,18 +797,6 @@ theorem preP_tight_of_cert (tab : List HCell) (hs : TableSound tab) (A B : List 
   obtain ⟨g0', g1', g2'⟩ := omPOKA_sound OmA ε₁b Λb ηb hOmA
   obtain ⟨hωB, hωA⟩ := ωP_mem d ε₁b ε₂b ε₃b Λb ηb hε₁ hε₂ hε₃ hΛb hηb OmB g0 g1 g2 g3 g4
       OmA g0' g1' g2'
-  have hThi_ge : (1 : ℝ) + 1 / 30000 + 14 / 10000000000 ≤ (ThiM : ℝ) / 2 ^ 60 := by
-    rw [le_div_iff₀ h2pos]; unfold ThiM; exact hcT.2
-  have hT : tan ψ₀ / ψ₀ ≤ (ThiM : ℝ) / 2 ^ 60 := by
-    have ht := (tan_ratio_bounds hψ hψ1).2
-    have h4 : ψ₀ ^ 4 ≤ 1 / 100000000 := by
-      have := mul_le_mul hψsq hψsq (sq_nonneg ψ₀) (by norm_num)
-      rw [show ψ₀ ^ 4 = ψ₀ ^ 2 * ψ₀ ^ 2 by ring]; linarith only [this]
-    linarith only [ht, h4, hψsq, hThi_ge]
-  have hThi_pos : 0 < (ThiM : ℝ) / 2 ^ 60 := by linarith only [hThi_ge]
-  have hTpos : 0 < tan ψ₀ / ψ₀ := by
-    obtain ⟨-, hT1, -⟩ := ReducedSystem.flat_E1g_smallD_tau_aux hψ hψ1
-    linarith
   obtain ⟨-, -, -, -, -, -, hCzero, hΦzero, -, hΘpos, hVpos, hbnd, -, h1sv, hCsv, -⟩ :=
     preRunP_components ⟨hIB, hΘ₀⟩ d hd heps hΛ hη R
   obtain ⟨hxcA, hxdA⟩ := preRunP_solvesA tab hs ⟨hIB, hΘ₀⟩ d hd heps hΛ hη R
@@ -648,51 +816,8 @@ theorem preP_tight_of_cert (tab : List HCell) (hs : TableSound tab) (A B : List 
       (fun _ ↦ ψ₀ ^ 2) hpOKA hPmem
     (ωAP d) hωA 0 hs0A R.sv (xAP R) hxcA hxdA hinitA'
   obtain ⟨hhalf_sv, hr0, hr01⟩ := preRunP_half ⟨hIB, hΘ₀⟩ d hd heps hΛ hη Λb ηb hΛb hηb hm6 R
-  have hmemHalf : FixedInterval.mem (1 / 2 : ℝ) ⟨ONE / 2, ONE / 2⟩ := by
-    change ((ONE / 2 : ℤ) : ℝ) ≤ 1 / 2 * 2 ^ 60 ∧ 1 / 2 * 2 ^ 60 ≤ ((ONE / 2 : ℤ) : ℝ)
-    rw [hhalf]; exact ⟨le_rfl, le_rfl⟩
-  have h0half : (0 : ℤ) ≤ ONE / 2 := by norm_num [ONE]
-  have hAcov' : covers A (ONE / 2) (ONE / 2) = true :=
-    pre_rows_of_cert_covers_mono_aux h0half le_rfl hAcov
   have hInA : InTube 2 A (xAP R) (1 / 2) := hTubeA (1 / 2) ⟨by norm_num, hhalf_sv.le⟩
-  obtain ⟨hsomeA, hsupA0, hinfA0⟩ :=
-    supHi_infLo_sound A 0 (ONE / 2) (ONE / 2) hAcov' (1 / 2) hmemHalf
-  obtain ⟨-, hsupA1, hinfA1⟩ := supHi_infLo_sound A 1 (ONE / 2) (ONE / 2) hAcov' (1 / 2) hmemHalf
-  have hbC : tubeLo A 0 (1 / 2) ≤ (R.x (1 / 2)).C ∧ (R.x (1 / 2)).C ≤ tubeHi A 0 (1 / 2) :=
-    tube_bounds_of_InTube A (xAP R) (1 / 2) hInA hsomeA 0
-  have hbΦ : tubeLo A 1 (1 / 2) ≤ (R.x (1 / 2)).Φ ∧ (R.x (1 / 2)).Φ ≤ tubeHi A 1 (1 / 2) :=
-    tube_bounds_of_InTube A (xAP R) (1 / 2) hInA hsomeA 1
-  have hinitB' : ∀ i : Fin 3, FixedInterval.mem (xBP R i (1 / 2)) (initB.getD i.val ⟨0, 0⟩) := by
-    intro i
-    fin_cases i
-    · change (((initB.getD 0 ⟨0, 0⟩).lo : ℤ) : ℝ) ≤ (R.x (1 / 2)).C * 2 ^ 60 ∧
-        (R.x (1 / 2)).C * 2 ^ 60 ≤ (((initB.getD 0 ⟨0, 0⟩).hi : ℤ) : ℝ)
-      have h1 := (div_le_iff₀ h2pos).1 (hinfA0 lC0 f1)
-      have h2 := (le_div_iff₀ h2pos).1 (hsupA0 hC0 f2)
-      have h3 : (((initB.getD 0 ⟨0, 0⟩).lo : ℤ) : ℝ) ≤ (lC0 : ℝ) := by exact_mod_cast hiC1
-      have h4 : (hC0 : ℝ) ≤ (((initB.getD 0 ⟨0, 0⟩).hi : ℤ) : ℝ) := by exact_mod_cast hiC2
-      have m1 := mul_le_mul_of_nonneg_right hbC.1 h2pos.le
-      have m2 := mul_le_mul_of_nonneg_right hbC.2 h2pos.le
-      exact ⟨(h3.trans h1).trans m1, (m2.trans h2).trans h4⟩
-    · change (((initB.getD 1 ⟨0, 0⟩).lo : ℤ) : ℝ) ≤ (R.x (1 / 2)).Φ * 2 ^ 60 ∧
-        (R.x (1 / 2)).Φ * 2 ^ 60 ≤ (((initB.getD 1 ⟨0, 0⟩).hi : ℤ) : ℝ)
-      have h1 := (div_le_iff₀ h2pos).1 (hinfA1 lΦ0 f3)
-      have h2 := (le_div_iff₀ h2pos).1 (hsupA1 hΦ0 f4)
-      have h3 : (((initB.getD 1 ⟨0, 0⟩).lo : ℤ) : ℝ) ≤ (lΦ0 : ℝ) := by exact_mod_cast hiΦ1
-      have h4 : (hΦ0 : ℝ) ≤ (((initB.getD 1 ⟨0, 0⟩).hi : ℤ) : ℝ) := by exact_mod_cast hiΦ2
-      have m1 := mul_le_mul_of_nonneg_right hbΦ.1 h2pos.le
-      have m2 := mul_le_mul_of_nonneg_right hbΦ.2 h2pos.le
-      exact ⟨(h3.trans h1).trans m1, (m2.trans h2).trans h4⟩
-    · change (((initB.getD 2 ⟨0, 0⟩).lo : ℤ) : ℝ) ≤ (R.x (1 / 2)).V / (R.x (1 / 2)).Θ * 2 ^ 60 ∧
-        (R.x (1 / 2)).V / (R.x (1 / 2)).Θ * 2 ^ 60 ≤ (((initB.getD 2 ⟨0, 0⟩).hi : ℤ) : ℝ)
-      have h3 : (((initB.getD 2 ⟨0, 0⟩).lo : ℤ) : ℝ) ≤ ((0 : ℤ) : ℝ) := by exact_mod_cast hir1
-      have h4 : (((FixedInterval.const 0.075).hi : ℤ) : ℝ) ≤
-          (((initB.getD 2 ⟨0, 0⟩).hi : ℤ) : ℝ) := by
-        exact_mod_cast hir2
-      have m1 : 0 ≤ (R.x (1 / 2)).V / (R.x (1 / 2)).Θ * 2 ^ 60 := mul_nonneg hr0 h2pos.le
-      have m2 := mul_le_mul_of_nonneg_right hr01 h2pos.le
-      push_cast at h3
-      exact ⟨h3.trans m1, (m2.trans hc8.2).trans h4⟩
+  have hinitB' := initB_mem_of_tube R A initB hinitB hAcov hInA hr0 hr01
   obtain ⟨hxcB, hxdB⟩ := preRunP_solvesB tab hs ⟨hIB, hΘ₀⟩ d hd heps hΛ hη R
   have hs0B : ∀ pc, B.head? = some pc → (1 / 2 : ℝ) = ((pc.u0 : ℤ) : ℝ) / 2 ^ 60 := by
     intro pc hpc
@@ -703,9 +828,6 @@ theorem preP_tight_of_cert (tab : List HCell) (hs : TableSound tab) (A B : List 
       (hxcB i).mono (Icc_subset_Icc_left (by norm_num)))
     (fun i u hu ↦ hxdB i u ⟨lt_trans (by norm_num) hu.1, hu.2⟩) hinitB'
   have hhalfONE : ONE / 2 ≤ ONE := by norm_num [ONE]
-  have hcov1 : covers B ONE sLo = true := pre_rows_of_cert_covers_mono_aux hhalfONE hsLosHi hBcov
-  have hcov2 : covers B sHi sHi = true :=
-    pre_rows_of_cert_covers_mono_aux (hhalfONE.trans (hONEsLo.trans hsLosHi)) le_rfl hBcov
   have hcov3 : covers B sLo sHi = true :=
     pre_rows_of_cert_covers_mono_aux (hhalfONE.trans hONEsLo) le_rfl hBcov
   have hcov4 : covers B ONE ONE = true :=
@@ -716,44 +838,8 @@ theorem preP_tight_of_cert (tab : List HCell) (hs : TableSound tab) (A B : List 
     change ((ONE / 2 : ℤ) : ℝ) ≤ s * 2 ^ 60 ∧ s * 2 ^ 60 ≤ ((sHi : ℤ) : ℝ)
     rw [hhalf]
     exact ⟨mul_le_mul_of_nonneg_right h1 h2pos.le, (le_div_iff₀ h2pos).1 h2⟩
-  have h1sLo : (1 : ℝ) ≤ (sLo : ℝ) / 2 ^ 60 := by rw [le_div_iff₀ h2pos, one_mul]; exact hONEsLoR
-  have hsLosHi' : (sLo : ℝ) / 2 ^ 60 ≤ (sHi : ℝ) / 2 ^ 60 :=
-    (div_le_div_iff_of_pos_right h2pos).2 hsLosHiR
-  have hlo' : (sLo : ℝ) / 2 ^ 60 < R.sv := by
-    refine svP_gt_of_subcritical ⟨hIB, hΘ₀⟩ d hd heps hΛ hη R (fun s hs hsv ↦ ?_)
-    have h12 : (1 / 2 : ℝ) ≤ s := by linarith only [hs.1]
-    have hsE : s ≤ (sHi : ℝ) / 2 ^ 60 := hs.2.trans hsLosHi'
-    obtain ⟨hsome, -, -⟩ := supHi_infLo_sound B 0 (ONE / 2) sHi hBcov s (hmemB s h12 hsE)
-    have hbC : tubeLo B 0 s ≤ (R.x s).C ∧ (R.x s).C ≤ tubeHi B 0 s :=
-      tube_bounds_of_InTube B (xBP R) s (hTubeB s ⟨h12, hsv⟩) hsome 0
-    have hmem : FixedInterval.mem s ⟨ONE, sLo⟩ := by
-      change ((ONE : ℤ) : ℝ) ≤ s * 2 ^ 60 ∧ s * 2 ^ 60 ≤ ((sLo : ℤ) : ℝ)
-      rw [hONE]
-      exact ⟨by have := mul_le_mul_of_nonneg_right hs.1 h2pos.le; linarith only [this],
-        (le_div_iff₀ h2pos).1 hs.2⟩
-    obtain ⟨-, hsup', -⟩ := supHi_infLo_sound B 0 ONE sLo hcov1 s hmem
-    have h1 := hsup' hC e1
-    by_cases hCnn : 0 ≤ (R.x s).C
-    · calc (R.x s).C * (tan ψ₀ / ψ₀) ≤ (R.x s).C * ((ThiM : ℝ) / 2 ^ 60) :=
-            mul_le_mul_of_nonneg_left hT hCnn
-        _ ≤ tubeHi B 0 s * ((ThiM : ℝ) / 2 ^ 60) := mul_le_mul_of_nonneg_right hbC.2 hThi_pos.le
-        _ ≤ (hC : ℝ) / 2 ^ 60 * ((ThiM : ℝ) / 2 ^ 60) := mul_le_mul_of_nonneg_right h1 hThi_pos.le
-        _ = (hC : ℝ) * (ThiM : ℝ) / (2 ^ 60 * 2 ^ 60) := by ring
-        _ < 1 := by rw [div_lt_one (by positivity)]; exact hsubR
-    · have : (R.x s).C * (tan ψ₀ / ψ₀) ≤
-          0 := mul_nonpos_of_nonpos_of_nonneg (le_of_not_ge hCnn) hTpos.le
-      linarith
-  have hhi' : R.sv ≤ (sHi : ℝ) / 2 ^ 60 := by
-    have h12 : (1 / 2 : ℝ) ≤ (sHi : ℝ) / 2 ^ 60 := by linarith only [h1sLo, hsLosHi']
-    refine svP_le_of_one_le_C ⟨hIB, hΘ₀⟩ d R (h1sLo.trans hsLosHi') (fun hlt ↦ ?_)
-    obtain ⟨hsome, -, hinf'⟩ := supHi_infLo_sound B 0 sHi sHi hcov2 _ (FixedInterval.mem_exact sHi)
-    have hbC : tubeLo B 0 ((sHi : ℝ) / 2 ^ 60) ≤ (R.x ((sHi : ℝ) / 2 ^ 60)).C ∧
-        (R.x ((sHi : ℝ) / 2 ^ 60)).C ≤ tubeHi B 0 ((sHi : ℝ) / 2 ^ 60) :=
-      tube_bounds_of_InTube B (xBP R) _ (hTubeB _ ⟨h12, hlt.le⟩) hsome 0
-    have h1 := hinf' lC e2
-    have h2 : (1 : ℝ) ≤ (lC : ℝ) / 2 ^ 60 := by
-      rw [le_div_iff₀ h2pos, one_mul]; exact le_of_mul_le_mul_right hsupR h2pos
-    exact (h2.trans h1).trans hbC.1
+  obtain ⟨hlo', hhi'⟩ := sv_mem_of_tube ⟨hIB, hΘ₀⟩ d hd heps hΛ hη R B hTubeB hBcov hONEsLo
+    hsLosHi e1 e2 hsub hsup
   have h12sv : (1 / 2 : ℝ) ≤ R.sv := by linarith only [h1sv]
   have hInB := hTubeB R.sv ⟨h12sv, le_rfl⟩
   have hmemsv : FixedInterval.mem R.sv ⟨sLo, sHi⟩ := by
@@ -784,32 +870,8 @@ theorem preP_tight_of_cert (tab : List HCell) (hs : TableSound tab) (A B : List 
       _ = (Λb : ℝ) + (ηb : ℝ) := by ring
   have hE := coast_energy_bound ⟨hIB, hΘ₀⟩ d hd (ε₁b : ℝ) (Λb : ℝ)
       (ηb : ℝ) hε₁ hΛb hηb heps hΛ hη R R.sv ⟨h1sv.le, le_rfl⟩
-  have hIn1 := hTubeB 1 ⟨by norm_num, h1sv.le⟩
-  have hmem1 : FixedInterval.mem (1 : ℝ) ⟨ONE, ONE⟩ := by
-    change ((ONE : ℤ) : ℝ) ≤ 1 * 2 ^ 60 ∧ 1 * 2 ^ 60 ≤ ((ONE : ℤ) : ℝ)
-    rw [hONE, one_mul]; exact ⟨le_rfl, le_rfl⟩
-  obtain ⟨hsome4, hsup4, -⟩ := supHi_infLo_sound B 1 ONE ONE hcov4 1 hmem1
-  obtain ⟨-, -, hinf4⟩ := supHi_infLo_sound B 0 ONE ONE hcov4 1 hmem1
-  have hbΦ1 : tubeLo B 1 1 ≤ (R.x 1).Φ ∧ (R.x 1).Φ ≤ tubeHi B 1 1 :=
-    tube_bounds_of_InTube B (xBP R) 1 hIn1 hsome4 1
-  have hbC1 : tubeLo B 0 1 ≤ (R.x 1).C ∧ (R.x 1).C ≤ tubeHi B 0 1 :=
-    tube_bounds_of_InTube B (xBP R) 1 hIn1 hsome4 0
-  have hΦat1 : (R.x 1).Φ ≤ (hΦ1 : ℝ) / 2 ^ 60 := hbΦ1.2.trans (hsup4 hΦ1 hhΦ1)
-  have hCat1 : (lC1 : ℝ) / 2 ^ 60 ≤ (R.x 1).C := (hinf4 lC1 hlC1).trans hbC1.1
-  have hΦ1nn : 0 ≤ (R.x 1).Φ := (hbnd 1 ⟨by norm_num, h1sv.le⟩).2.1
-  have hΦ1sq : (R.x 1).Φ ^ 2 ≤ ((hΦ1 : ℝ) / 2 ^ 60) ^ 2 := pow_le_pow_left₀ hΦ1nn hΦat1 2
-  have henergy : (R.x R.sv).Φ ^ 2 ≤ ((hΦ1 : ℝ) / 2 ^ 60) ^ 2 +
-      2 * (1 + (ε₁b : ℝ)) * ((ψ₀ / tan ψ₀ - (lC1 : ℝ) / 2 ^ 60) + ((Λb : ℝ) + (ηb : ℝ)) *
-        ((sHi : ℝ) / 2 ^ 60 - 1)) := by
-    rw [hCsv] at hE
-    have hk : 0 ≤ 2 * (1 + (ε₁b : ℝ)) := by linarith
-    have hmono : (ψ₀ / tan ψ₀ - (R.x 1).C) + ((Λb : ℝ) + (ηb : ℝ)) * (R.sv - 1) ≤
-        (ψ₀ / tan ψ₀ - (lC1 : ℝ) / 2 ^ 60) + ((Λb : ℝ) + (ηb : ℝ)) * ((sHi : ℝ) / 2 ^ 60 - 1) := by
-      have := mul_le_mul_of_nonneg_left (show R.sv - 1 ≤ (sHi : ℝ) / 2 ^ 60 - 1 by linarith)
-          (add_nonneg hΛ0 hη0)
-      linarith
-    have := mul_le_mul_of_nonneg_left hmono hk
-    linarith
+  have henergy := energy_at_sv R B hE hε₁0 hΛ0 hη0 (hTubeB 1 ⟨by norm_num, h1sv.le⟩) hcov4 hhΦ1
+    hlC1 (hbnd 1 ⟨by norm_num, h1sv.le⟩).2.1 hCsv hhi'
   refine ⟨hlo'.le, hhi', h1sv, hCsv, (hinf1 lΦ hlΦ).trans hbΦv.1, hbΦv.2.trans (hsup1 hΦ hhΦ),
     (hinf2 lr hlr).trans hbr.1, hbr.2.trans (hsup2 hr hhr), hsupr, hΘsv, hVsv, hηv, henergy⟩
 

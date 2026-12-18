@@ -213,7 +213,7 @@ open AxisCoefficientSpace AxisWeightEstimates
 
 /-- Radial order in the compatible coefficient space. -/
 private def AxisVanishesBelow (I : Window) (ε : ℝ) (A : AxisSpace I ε) (k : ℕ) : Prop :=
-  ∀ x : I.interval, JetVanishesBelow (fun n m ↦ jet I (weight ε) A.1 n m x) k
+  ∀ x : I.interval, JetVanishesBelow (fun n m ↦ jet I (weight ε) A.val n m x) k
 
 /-- The concrete jet identity for `(1/2) J₂ Mχ`. This records the operation,
 not any inverse or spectral property. It allows the estimate to be applied to
@@ -221,10 +221,10 @@ any compatible construction of the two bounded operators. -/
 def IsAxisLinearOperator (I : Window) (ε : ℝ) (χ : AxisSpace I ε)
     (Q : AxisSpace I ε →L[ℝ] AxisSpace I ε) : Prop :=
   ∀ A n m (x : I.interval),
-    jet I (weight ε) (Q A).1 n m x = (1 / 2 : ℝ) *
+    jet I (weight ε) (Q A).val n m x = (1 / 2 : ℝ) *
       regularInverseJet 2
-        (jetProduct (fun i j ↦ jet I (weight ε) χ.1 i j x)
-          (fun i j ↦ jet I (weight ε) A.1 i j x)) n m
+        (jetProduct (fun i j ↦ jet I (weight ε) χ.val i j x)
+          (fun i j ↦ jet I (weight ε) A.val i j x)) n m
 
 /-- The weighted radial estimate: any operator with the stated
 `(1/2) J₂ Mχ` coefficients has factorial-decaying powers: it raises the radial vanishing degree
@@ -239,7 +239,7 @@ private theorem axisLinearOperator_pow_bound (I : Window) {ε : ℝ} (hε : 0 < 
   · intro A x n hn
     omega
   · intro k A hA x n hn m
-    change jet I (weight ε) (Q A).1 n m x = 0
+    change jet I (weight ε) (Q A).val n m x = 0
     rw [hQ A n m x]
     cases n with
     | zero => exact mul_eq_zero_of_right _ rfl
@@ -251,8 +251,8 @@ private theorem axisLinearOperator_pow_bound (I : Window) {ε : ℝ} (hε : 0 < 
     have hnorm : ‖Q A‖ ≤ (2560 * ‖χ‖ / radialDivisor 2 k) * ‖A‖ := by
       apply norm_le_of_jet_bound I (weight ε) (weight_pos hε) (Q A) (by positivity)
       intro n m x
-      let f : ℕ → ℕ → ℝ := fun i j ↦ jet I (weight ε) χ.1 i j x
-      let g : ℕ → ℕ → ℝ := fun i j ↦ jet I (weight ε) A.1 i j x
+      let f : ℕ → ℕ → ℝ := fun i j ↦ jet I (weight ε) χ.val i j x
+      let g : ℕ → ℕ → ℝ := fun i j ↦ jet I (weight ε) A.val i j x
       have hp : ∀ i j, |jetProduct f g i j| ≤ (64 * ‖χ‖ * ‖A‖) * weight ε i j :=
         jetProduct_bound hε (norm_nonneg χ) (norm_nonneg A) f g
           (fun i j ↦ AxisOperators.inputJet_bound I hε χ i j x)

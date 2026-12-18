@@ -45,7 +45,7 @@ omit [FiniteDimensional ℝ E] in
 /-- The linear equivalence `(s, y) ↦ (s, s v + J y)` of `R × E`, the derivative of the space-
 time flow. -/
 @[expose] def timeLiftEquiv (J : E ≃L[ℝ] E) (v : E) : (ℝ × E) ≃L[ℝ] (ℝ × E) :=
-  ContinuousLinearEquiv.equivOfInverse
+  ContinuousLinearEquiv.ofContinuousLinearMap
     ((ContinuousLinearMap.fst ℝ ℝ E).prod
       (((ContinuousLinearMap.toSpanSingleton ℝ v).comp (ContinuousLinearMap.fst ℝ ℝ E)) +
         J.toContinuousLinearMap.comp (ContinuousLinearMap.snd ℝ ℝ E)))
@@ -53,7 +53,7 @@ time flow. -/
       (J.symm.toContinuousLinearMap.comp
         ((ContinuousLinearMap.snd ℝ ℝ E) -
           (ContinuousLinearMap.toSpanSingleton ℝ v).comp (ContinuousLinearMap.fst ℝ ℝ E))))
-    (by intro p; ext <;> simp)
-    (by intro p; ext <;> simp)
+    (ContinuousLinearMap.ext fun p ↦ by ext <;> simp)
+    (ContinuousLinearMap.ext fun p ↦ by ext <;> simp)
 
 end Euler.SmoothBanachFlow

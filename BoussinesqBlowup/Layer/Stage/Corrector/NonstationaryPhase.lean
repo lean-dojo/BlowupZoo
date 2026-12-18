@@ -1131,11 +1131,11 @@ theorem corrector_small_aux_envA_PMU {B : Background} {P : ℝ} (hP1 : 1 ≤ P) 
   rw [hPMU]
   refine ⟨hs, fun v x hx ↦ ?_⟩
   refine abs_deriv_poly_le G (P ^ (M + 1)) (by positivity) (fun ij ↦ ?_) v x hx
-  change |Analysis.mixedPartial ij.1.1 ij.1.2 (fun z ↦ B.U t z i) 0| ≤ P ^ (M + 1)
-  have hab : (ij.1.1 : ℕ) + ij.1.2 ≤ M := ij.2
+  change |Analysis.mixedPartial ij.val.1 ij.val.2 (fun z ↦ B.U t z i) 0| ≤ P ^ (M + 1)
+  have hab : (ij.val.1 : ℕ) + ij.val.2 ≤ M := ij.property
   unfold Analysis.mixedPartial
-  set w := List.replicate (ij.1.1 : ℕ) (0 : Fin 2) ++ List.replicate (ij.1.2 : ℕ) 1 with hw
-  have hwl : w.length = (ij.1.1 : ℕ) + ij.1.2 := by simp [hw]
+  set w := List.replicate (ij.val.1 : ℕ) (0 : Fin 2) ++ List.replicate (ij.val.2 : ℕ) 1 with hw
+  have hwl : w.length = (ij.val.1 : ℕ) + ij.val.2 := by simp [hw]
   have h1 := hU t ht i w.length (by rw [hwl]; nlinarith)
   have h2 := Analysis.abs_iteratedPartialDeriv_le_of_cnormOn (by positivity) h1 w le_rfl 0
     (Metric.mem_ball_self (by norm_num))

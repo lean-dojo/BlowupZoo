@@ -121,7 +121,7 @@ private theorem solutionReal_continuous (f : C(Icc (0 : ℝ) T, E)) (a₀ : E) :
 /-- The continuous forced solution on the time interval. -/
 @[expose] def solution (f : C(Icc (0 : ℝ) T, E)) (a₀ : E) : C(Icc (0 : ℝ) T, E) :=
   ⟨fun t ↦ U.solutionReal f a₀ t, by
-    exact (U.solutionReal_continuous f a₀).comp continuous_subtype_val⟩
+    exact (U.solutionReal_continuous f a₀).comp continuous_subtypeVal⟩
 
 /-- Duhamel's formula attains the prescribed initial data. -/
 @[simp] theorem solution_initial (f : C(Icc (0 : ℝ) T, E)) (a₀ : E) :
@@ -181,7 +181,7 @@ theorem solution_unique (f : C(Icc (0 : ℝ) T, E)) (a₀ : E) (a : ℝ → E)
     ⟨0, le_rfl, hT⟩).eqOn_of_hasDerivWithinAt (fun s hs ↦ (ha ⟨s, hs⟩).continuousWithinAt)
     (fun s hs ↦ (U.solution_derivative f a₀ ⟨s, hs⟩).continuousWithinAt)
     (extendPath_continuous T hT f).continuousOn (hd a ha) (hd _ (U.solution_derivative f a₀))
-    (h₀.trans (U.solution_initial f a₀).symm) t.2
+    (h₀.trans (U.solution_initial f a₀).symm) t.property
 
 /-- A relative homogeneous propagator bound yields the forced bound with the
 same profile. No exponential in the coefficient norm is introduced. -/

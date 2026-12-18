@@ -180,6 +180,24 @@ private theorem exists_cutoff {a b : ℝ} (ha : 0 < a) (hab : a < b) :
   · rw [mem_closedBall_zero_iff]; exact hy
   · rw [dist_zero_right]; exact hy
 
+/-- The pointwise bound of the boundary term of the integration by parts in
+`exists_abs_strainPairing_fderiv_le`. -/
+private theorem abs_strainPairing_boundary_le {q : ℝ^2 → ℝ} (hq : IsStrainWeight q)
+    (g : ℝ^2 → ℝ) (W : ℝ^2 → ℝ^2) (j : Fin 2) {y : ℝ^2} (hy : y ∈ quadrant) :
+    |g y * (q y * strainKernel y) * W y j| ≤ y j * (|g y| * ‖W y‖ / ‖y‖ ^ 3) := by
+  have hk := abs_strainKernel_le_div hy j
+  have hWj : |W y j| ≤ ‖W y‖ := by simpa using PiLp.norm_apply_le (W y) j
+  have hyj : 0 < y j := by fin_cases j; exacts [hy.1, hy.2]
+  have ht : 0 < ‖y‖ := norm_pos_iff.2 (ne_zero_of_mem_quadrant hy)
+  rw [abs_mul, abs_mul, abs_mul]
+  calc |g y| * (|q y| * |strainKernel y|) * |W y j|
+      ≤ |g y| * (1 * (y j / ‖y‖ ^ 3)) * ‖W y‖ :=
+        mul_le_mul (mul_le_mul_of_nonneg_left
+          (mul_le_mul (hq.abs_le y) hk (abs_nonneg _) zero_le_one) (abs_nonneg _)) hWj
+          (abs_nonneg _) (mul_nonneg (abs_nonneg _)
+            (mul_nonneg zero_le_one (div_nonneg hyj.le (by positivity))))
+    _ = y j * (|g y| * ‖W y‖ / ‖y‖ ^ 3) := by ring
+
 /-- **The transport term of a strain pairing, by parts**, Part I, (5.69) and Section 6.4.9. For
 a weight `q` of the strain pairings there is `C` such that for every `g` that is `C¹` on the
 quadrant, vanishes there beyond `r ≥ 0`, lies below `M e` and has a bounded derivative, and every
@@ -365,20 +383,8 @@ theorem exists_abs_strainPairing_fderiv_le {q : ℝ^2 → ℝ} (hq : IsStrainWei
       _ = 2 * ε * M * ((‖y‖ ^ 2)⁻¹ * strainEnvelope y) * ‖y‖ ^ 3 := by
           field_simp
   have hbound : ∀ j, ∀ y ∈ quadrant,
-      |g y * (q y * strainKernel y) * W y j| ≤ y j * (|g y| * ‖W y‖ / ‖y‖ ^ 3) := by
-    intro j y hy
-    have hk := abs_strainKernel_le_div hy j
-    have hWj : |W y j| ≤ ‖W y‖ := by simpa using PiLp.norm_apply_le (W y) j
-    have hyj : 0 < y j := by fin_cases j; exacts [hy.1, hy.2]
-    have ht : 0 < ‖y‖ := norm_pos_iff.2 (ne_zero_of_mem_quadrant hy)
-    rw [abs_mul, abs_mul, abs_mul]
-    calc |g y| * (|q y| * |strainKernel y|) * |W y j|
-        ≤ |g y| * (1 * (y j / ‖y‖ ^ 3)) * ‖W y‖ :=
-          mul_le_mul (mul_le_mul_of_nonneg_left
-            (mul_le_mul (hq.abs_le y) hk (abs_nonneg _) zero_le_one) (abs_nonneg _)) hWj
-            (abs_nonneg _) (mul_nonneg (abs_nonneg _)
-              (mul_nonneg zero_le_one (div_nonneg hyj.le (by positivity))))
-      _ = y j * (|g y| * ‖W y‖ / ‖y‖ ^ 3) := by ring
+      |g y * (q y * strainKernel y) * W y j| ≤ y j * (|g y| * ‖W y‖ / ‖y‖ ^ 3) :=
+    fun j _ hy ↦ abs_strainPairing_boundary_le hq g W j hy
   -- the integration by parts
   have hibp : ∫ y in quadrant, (q y * strainKernel y) * advectiveDerivative W g y =
       -∫ y in quadrant, g y * divergence (fun z ↦ (q z * strainKernel z) • W z) y :=

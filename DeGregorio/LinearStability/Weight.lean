@@ -78,7 +78,7 @@ theorem energyWeight_pos
     (hprofile :
       profileCombination L chiOrigin chiRight omegaBar omegaBarX x < 0) :
     0 < energyWeight L e f chiOrigin chiRight omegaBar omegaBarX x := by
-  exact mul_pos_of_neg_of_neg hkernel (inv_neg''.mpr hprofile)
+  exact mul_pos_of_neg_of_neg hkernel (inv_neg_iff.mpr hprofile)
 
 /-- Measurability of the explicit singular kernel. -/
 private theorem measurable_singularKernel (L e f : ℝ) :

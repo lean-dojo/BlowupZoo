@@ -256,6 +256,33 @@ theorem _root_.Boussinesq.BoundaryBlowup.PerturbationState.partialDeriv_jetRemai
 
 variable {P : FrozenProfile} {D : FiniteRankData} {B : Budgets D} {χ : ℝ → ℝ} {ν₂ : ℝ}
 
+/-- The quadratic jet `D²_j G(0)` of a state with `C⁴` components is at most `K₄` when the second
+derivatives `D²G_i(0)` of all components are. -/
+private theorem abs_originJet_le {G : PerturbationState} {K₄ : ℝ}
+    (hC4 : ∀ j, ContDiff ℝ 4 (G.component j))
+    (h2bd : ∀ i, ‖iteratedFDeriv ℝ 2 (G.component i) 0‖ ≤ K₄) (j : Fin 3) :
+    |G.originJet j| ≤ K₄ := by
+  have h2 : ∀ (i : Fin 3) (a b : Fin 2), |(∂[a] (∂[b] (G.component i))) 0| ≤ K₄ := by
+    intro i a b
+    have h := norm_iteratedPartialDeriv_le_norm_iteratedFDeriv [a, b] (f := G.component i)
+      (x := 0) ((hC4 i).of_le (by norm_num)).contDiffAt
+    change ‖(∂[a] (∂[b] (G.component i))) 0‖ ≤ _ at h
+    rw [Real.norm_eq_abs] at h
+    exact h.trans (h2bd i)
+  have hc2 : ∀ (i : Fin 3) (a b : Fin 2), ContinuousAt (∂[a] (∂[b] (G.component i))) 0 :=
+    fun i a b ↦ ((contDiff_partialDeriv (n := 0) (contDiff_partialDeriv (n := 1)
+      ((hC4 i).of_le (by norm_num)) b) a).continuous).continuousAt
+  fin_cases j
+  · change |mixedDerivAtOrigin G.omega| ≤ K₄
+    rw [mixedDerivAtOrigin, originLimit_eq (g := ∂[0] (∂[1] G.omega)) (hc2 0 0 1)]
+    exact h2 0 0 1
+  · change |mixedDerivAtOrigin G.eta| ≤ K₄
+    rw [mixedDerivAtOrigin, originLimit_eq (g := ∂[0] (∂[1] G.eta)) (hc2 1 0 1)]
+    exact h2 1 0 1
+  · change |xxDerivAtOrigin G.xi| ≤ K₄
+    rw [xxDerivAtOrigin, originLimit_eq (g := ∂[0] (∂[0] G.xi)) (hc2 2 0 0)]
+    exact h2 2 0 0
+
 /-- **The finite-rank part near the origin**: for every radius `R` there are `K ≥ 0` and `ν₁ ≥ 1`
 such that for `ν ≥ ν₁`, `δ ≤ ν₁⁻¹`, every history and every time of the bootstrap premise, and
 for every component `j` of `Ŵ₂`: the jet `D²_j Ŵ₂(0)` is at most `K`, and on
@@ -370,27 +397,8 @@ theorem SplitHistory.exists_finiteRankPart_jet_le (hP : P.Spec) (C : Certificate
     (fun j ↦ ((hC4 j).of_le (by norm_num)).contDiffOn) (hodd 0 (by decide)) (hodd 1 (by decide))
     (fun x hx ↦ by simpa [componentParity] using hpar 2 x hx) hξax (hpw0 0) (hpw0 1) j
   -- the jet is at most `K₄`
-  have ha₄ : |G.originJet j| ≤ K₄ := by
-    have h2 : ∀ (i : Fin 3) (a b : Fin 2), |(∂[a] (∂[b] (G.component i))) 0| ≤ K₄ := by
-      intro i a b
-      have h := norm_iteratedPartialDeriv_le_norm_iteratedFDeriv [a, b] (f := G.component i)
-        (x := 0) ((hC4 i).of_le (by norm_num)).contDiffAt
-      change ‖(∂[a] (∂[b] (G.component i))) 0‖ ≤ _ at h
-      rw [Real.norm_eq_abs] at h
-      exact h.trans ((hbd i).2.1 2 (by norm_num) 0 (by simp))
-    have hc2 : ∀ (i : Fin 3) (a b : Fin 2), ContinuousAt (∂[a] (∂[b] (G.component i))) 0 :=
-      fun i a b ↦ ((contDiff_partialDeriv (n := 0) (contDiff_partialDeriv (n := 1)
-        ((hC4 i).of_le (by norm_num)) b) a).continuous).continuousAt
-    fin_cases j
-    · change |mixedDerivAtOrigin G.omega| ≤ K₄
-      rw [mixedDerivAtOrigin, originLimit_eq (g := ∂[0] (∂[1] G.omega)) (hc2 0 0 1)]
-      exact h2 0 0 1
-    · change |mixedDerivAtOrigin G.eta| ≤ K₄
-      rw [mixedDerivAtOrigin, originLimit_eq (g := ∂[0] (∂[1] G.eta)) (hc2 1 0 1)]
-      exact h2 1 0 1
-    · change |xxDerivAtOrigin G.xi| ≤ K₄
-      rw [xxDerivAtOrigin, originLimit_eq (g := ∂[0] (∂[0] G.xi)) (hc2 2 0 0)]
-      exact h2 2 0 0
+  have ha₄ : |G.originJet j| ≤ K₄ :=
+    abs_originJet_le hC4 (fun i ↦ (hbd i).2.1 2 (by norm_num) 0 (by simp)) j
   have ha : |G.originJet j| ≤ K := ha₄.trans hK₄K
   -- the jet remainder
   set h := G.jetRemainder j with hhdef

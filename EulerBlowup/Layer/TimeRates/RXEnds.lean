@@ -241,9 +241,9 @@ private theorem time_rates_force_good_RX_ring_s_cyl_0_aux_pos (g : RingGeom)
   obtain ⟨CA, hCA0, eA, cA, hcA1, N₅, hdt⟩ := time_rates_force_good_RX_ring_s_cyl_0_aux_dtRX g β Cg
   choose CKf hCKf using fun m ↦ vM_ring_s_cyl_4_aux_p9_KN_cbound hK m
   obtain ⟨CKs, hCKs⟩ : ∃ C : ℝ, C = ∑ m ∈ Finset.range (k + 1), (CKf m : ℝ) := ⟨_, rfl⟩
-  have hCKs0 : 0 ≤ CKs := by rw [hCKs]; exact Finset.sum_nonneg fun m _ ↦ (CKf m).2
+  have hCKs0 : 0 ≤ CKs := by rw [hCKs]; exact Finset.sum_nonneg fun m _ ↦ (CKf m).val_nonneg
   have hCKle : ∀ m ≤ k, (CKf m : ℝ) ≤ CKs := fun m hm ↦ by
-    rw [hCKs]; exact Finset.single_le_sum (f := fun m ↦ (CKf m : ℝ)) (fun m _ ↦ (CKf m).2)
+    rw [hCKs]; exact Finset.single_le_sum (f := fun m ↦ (CKf m : ℝ)) (fun m _ ↦ (CKf m).val_nonneg)
         (Finset.mem_range.mpr (by omega))
   obtain ⟨CωS, hCωS⟩ : ∃ C : ℝ, C = ∑ a ∈ Finset.range (k + 1), Cω a := ⟨_, rfl⟩
   have hCωS0 : 0 ≤ CωS := by rw [hCωS]; exact Finset.sum_nonneg fun a _ ↦ hCω0 a

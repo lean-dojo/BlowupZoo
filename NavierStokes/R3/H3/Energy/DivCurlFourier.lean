@@ -71,7 +71,7 @@ private theorem multiplier_apply (i : Fin 3) (f : ComplexL2) (ψ : Comparison.Co
 private theorem integrable_coordinate_test (i : Fin 3) (f : ComplexL2)
     (ψ : Comparison.ComplexTest) :
     Integrable (fun ξ : ℝ^3 ↦ coordinate i ξ * f ξ * ψ ξ) := by
-  have ht := (SchwartzMap.smulLeftCLM ℂ (coordinate i) ψ).memLp (p := 2) (μ := volume)
+  have ht := (SchwartzMap.smulLeftCLM ℂ (coordinate i) ψ).memLp 2 two_ne_zero volume
   have hi := ht.integrable_mul (Lp.memLp f)
   convert hi using 1
   ext ξ

@@ -267,7 +267,7 @@ theorem tendsto_homSob_dilX (k : ℕ) {μ : ℝ} (hμ : 0 < μ) (x : X) (hx : ho
     Tendsto (fun ν => homSob k (dilX ν x - dilX μ x)) (𝓝 μ) (𝓝 0) := by
   have hm : AEStronglyMeasurable (symX x) volume := Lp.aestronglyMeasurable _
   have hmem : MemLp (fun ξ => (‖ξ‖ ^ k : ℝ) • symX x ξ) 2 volume := by
-    refine memLp_iff.2 ?_
+    refine (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).2 ?_
     unfold homSob at hx
     rw [homNormSq_eq_eLpNorm_sq _ _ hm] at hx
     exact lt_top_iff_ne_top.2 fun h => hx (by rw [h]; simp)

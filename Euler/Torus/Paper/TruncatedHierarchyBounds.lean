@@ -176,6 +176,104 @@ theorem exists_velocityJetBounds :
     rw [data.velocity_lift t ht]
     exact data.velocity_gradient_le t ht x
 
+open InductiveEulerStage in
+/-- The two advection costs of the recurrence from one coefficient cost. Let `D ≥ 1`,
+`freq ≥ 0`, `a + 1 ≤ b`, `2 ≤ b`, `C j ≥ 0`, `stageSourceCoefficientCost C m ≤ K` and `X ≥ 0`.
+The slow advection cost, twice three times the square of the product constant times
+`stageCoefficientOrderConstant C m * D ^ (a + 1)`, is at most `K * D ^ b`; and if `X` is at most
+`stageCoefficientOrderConstant C m * D ^ 2 * freq ^ (3/2)`, the fast advection cost, twice the
+square of the product constant times `X`, is at most `K * D ^ b * freq ^ (3/2)`. The last two
+parts are the same bounds without the factor `2`. -/
+private theorem advectionCosts_le {D freq K X : ℝ} {C : ℕ → ℝ} {a b m : ℕ} (hD : 1 ≤ D)
+    (hfreq : 0 ≤ freq) (hab : a + 1 ≤ b) (hb : 2 ≤ b) (hC : ∀ j, 0 ≤ C j)
+    (hK : stageSourceCoefficientCost C m ≤ K) (hX₀ : 0 ≤ X)
+    (hX : X ≤ stageCoefficientOrderConstant C m * D ^ (2 : ℕ) * freq ^ (3 / 2 : ℝ)) :
+    2 * (3 * hierarchyQuadraticConstant (Fin 4) m ^ 2 *
+      (stageCoefficientOrderConstant C m * D ^ (a + 1))) ≤ K * D ^ b ∧
+    (2 * hierarchyQuadraticConstant (Fin 4) m ^ 2) * X ≤ K * D ^ b * freq ^ (3 / 2 : ℝ) ∧
+    3 * hierarchyQuadraticConstant (Fin 4) m ^ 2 *
+      (stageCoefficientOrderConstant C m * D ^ (a + 1)) ≤ K * D ^ b ∧
+    hierarchyQuadraticConstant (Fin 4) m ^ 2 * X ≤ K * D ^ b * freq ^ (3 / 2 : ℝ) := by
+  let Q := hierarchyQuadraticConstant (Fin 4) m
+  have hJ := stageCoefficientOrderConstant_nonneg C hC m
+  suffices h : 2 * (3 * Q ^ 2 * (stageCoefficientOrderConstant C m * D ^ (a + 1))) ≤ K * D ^ b ∧
+      (2 * Q ^ 2) * X ≤ K * D ^ b * freq ^ (3 / 2 : ℝ) by
+    refine ⟨h.1, h.2, (le_mul_of_one_le_left (by positivity) one_le_two).trans h.1,
+      (le_mul_of_one_le_left (mul_nonneg (sq_nonneg Q) hX₀) one_le_two).trans ?_⟩
+    simpa only [mul_assoc] using h.2
+  have hA : 2 * Q ^ 2 * stageCoefficientOrderConstant C m ≤ K :=
+    (mul_le_mul_of_nonneg_right
+      (mul_le_mul_of_nonneg_right (show (2 : ℝ) ≤ 6 by norm_num) (sq_nonneg Q)) hJ).trans hK
+  constructor
+  · calc
+      _ = stageSourceCoefficientCost C m * D ^ (a + 1) := by
+        dsimp [stageSourceCoefficientCost]; ring
+      _ ≤ _ := ordered_power hD (stageSourceCoefficientCost_nonneg C hC m) hK hab
+  · calc
+      _ ≤ (2 * Q ^ 2) * (stageCoefficientOrderConstant C m * D ^ (2 : ℕ) * freq ^ (3 / 2 : ℝ)) :=
+        mul_le_mul_of_nonneg_left hX (by positivity)
+      _ = (2 * Q ^ 2 * stageCoefficientOrderConstant C m) * D ^ (2 : ℕ) * freq ^ (3 / 2 : ℝ) := by
+        ring
+      _ ≤ _ := mul_le_mul_of_nonneg_right (ordered_power hD (by positivity) hA hb)
+        (Real.rpow_nonneg hfreq _)
+
+/-- A relay coefficient squared: if `c * (2 * B) ^ 2 ≤ K` with `0 ≤ c * (2 * B) ^ 2`, `D ≥ 1` and
+`(15 + a) * 2 ≤ b`, then `c * (2 * B * D ^ (15 + a)) ^ 2 ≤ K * D ^ b`. -/
+private theorem relayCost_sq_le {D c B K : ℝ} {a b : ℕ} (hD : 1 ≤ D) (hc : 0 ≤ c * (2 * B) ^ 2)
+    (hK : c * (2 * B) ^ 2 ≤ K) (hb : (15 + a) * 2 ≤ b) :
+    c * (2 * B * D ^ (15 + a)) ^ 2 ≤ K * D ^ b := by
+  calc
+    _ = c * (2 * B) ^ 2 * D ^ ((15 + a) * 2) := by rw [mul_pow (2 * B), ← pow_mul]; ring
+    _ ≤ _ := ordered_power hD hc hK hb
+
+open InductiveEulerStage in
+/-- The row `i` of a coframe profile `G` divided by `ℓ`, for `ℓ⁻¹ = D ^ a` with `ℓ * D ^ 7 ≤ 1`:
+if the label jets of `G` of order `j` are at most `C j * D ^ (7 j + 1)`, its norm of order `r` is
+at most `stageCoefficientOrderConstant C r * D ^ (a + 1)`. -/
+private theorem scaledCoframeRow_le_of_jets {T : ℝ} {k : Vec3} (hT : 0 < T)
+    (G : HierarchyTwistedProfile T k (Vec3 →L[ℝ] Vec3))
+    (hphase : HierarchyPeriodicProfile.PhaseIndependent G.val.val) {ℓ h D : ℝ} {a : ℕ}
+    {C : ℕ → ℝ} (hℓ : ℓ⁻¹ = D ^ a) (hℓ₀ : 0 ≤ ℓ) (hD : 0 ≤ D) (hscale : ℓ * D ^ 7 ≤ 1)
+    (hC : ∀ j, 0 ≤ C j)
+    (hjets : ∀ t ∈ Icc 0 T, ∀ j x,
+      ‖iteratedFDeriv ℝ j (fun b => G.val.val.val (t, b, 0)) x‖ ≤ C j * D ^ (7 * j + 1))
+    (r : ℕ) (i : Fin 3) :
+    unweightedSeminorm False ℓ h r hT (scaledCoframeRowProfile ℓ G i) ≤
+      stageCoefficientOrderConstant C r * D ^ (a + 1) := by
+  refine (unweightedSeminorm_scaledCoframeRowProfile_le_of_parent_power_bound
+    (n := r) (h := h) (D := D) (L := 1) (q := 7) (p := 1) (C := C) hT G hphase hℓ₀ hD zero_le_one
+    hscale (fun j _ => hC j) ?_ i).trans_eq ?_
+  · intro t ht j _ x
+    simpa only [mul_one] using hjets t ht j x
+  · rw [hℓ, Real.norm_eq_abs, abs_of_nonneg (pow_nonneg hD _), mul_one, pow_one,
+      stageCoefficientOrderConstant, pow_succ]
+    ring
+
+/-- The residual of the parent in labels, (5.10): if the residual of the parent, read in labels
+through the torus field of `data`, is smooth with label jets of order `j` at most
+`J j * A * D ^ (6 j)`, and `ℓ * D ^ 6 ≤ 1`, then its norm of order `r` is at most the number of
+words of order `r` times `(∑ j ≤ r, J j) * A`. -/
+private theorem parentResidual_seminorm_le {d : ParentGeometry hT U X k} {D freq ℓ h A : ℝ}
+    {depth : ℕ} (data : TruncatedHierarchyParent d p D freq)
+    (cfg : PhysicalApproximationData d p depth) {J : ℕ → ℝ} (hJ : ∀ j, 0 ≤ J j) (hℓ : 0 ≤ ℓ)
+    (hD : 0 ≤ D) (hA : 0 ≤ A) (hscale : ℓ * D ^ 6 ≤ 1)
+    (hRaw : ∀ t ∈ Icc 0 T,
+      ContDiff ℝ ∞ (fun a => data.torusResidual t (toUnitTorus (X 0 t a))) ∧
+      ∀ m : ℕ, ∀ a : Vec3,
+        ‖iteratedFDeriv ℝ m (fun b => data.torusResidual t (toUnitTorus (X 0 t b))) a‖ ≤
+          J m * A * D ^ (6 * m)) (r : ℕ) :
+    unweightedSeminorm False ℓ h r hT cfg.parentResidual ≤
+      (hierarchyAdmissibleWords (Fin 4) r).card * ((∑ j ∈ Finset.range (r + 1), J j) * A) := by
+  let R (t : Icc (0 : ℝ) T) (a : Vec3) := data.torusResidual t (toUnitTorus (X 0 t a))
+  have hval (t : Icc (0 : ℝ) T) (x : Vec3 × ℝ) :
+      cfg.parentResidual.val.val.val (t,x) = R t x.1 :=
+    (cfg.parentResidual_value (t,x) ⟨t.property, mem_univ _⟩).trans
+      (data.residual_lift t t.property (X 0 t x.1)).symm
+  have hcap := HierarchyRelayCoefficientJets.of_parent_power_bound (h := h) (q := 6) (n := r)
+    (c := R) hℓ hD hA hscale (fun t => (hRaw t t.property).1)
+    (fun j _ => hJ j) (fun t j _ x => (hRaw t t.property).2 j x)
+  exact unweightedSeminorm_le_of_labelCoefficientJets hT ℓ h r cfg.parentResidual R hval hcap
+
 set_option maxHeartbeats 10000000 in
 /-- The actual selected hierarchy has its measured recurrence and the
 all-order tail for the physical assumptions of §5.1. The analytic costs
@@ -264,11 +362,9 @@ theorem exists_profileBounds_at_order :
   have hCR (r : ℕ) : 0 ≤ CR r :=
     mul_nonneg (Nat.cast_nonneg _) (Finset.sum_nonneg fun j _ => hJR j)
   have hCompletionCost (r : ℕ) : 0 ≤ completionCost r := by
-    dsimp [completionCost, completionOrderConstant]
-    positivity
+    dsimp [completionCost, completionOrderConstant]; positivity
   have hRelayCost (r : ℕ) : 0 ≤ relayCost r := by
-    dsimp [relayCost, waveRelayOrderConstant]
-    positivity
+    dsimp [relayCost, waveRelayOrderConstant]; positivity
   have hOrderCost (r : ℕ) : 0 ≤ orderCost r :=
     add_nonneg (add_nonneg (add_nonneg (add_nonneg (add_nonneg (add_nonneg (hCT r) (hCM r)
       ) (hCR r)) (InductiveEulerStage.stageSourceCoefficientCost_nonneg CC hCC r)) (hCompletionCost r))
@@ -289,13 +385,11 @@ theorem exists_profileBounds_at_order :
   have haT' : aT ≤ a := (le_max_left _ _).trans ha
   have haM' : aM ≤ a := (le_max_right _ _).trans ha
   have ha₃₀ : 30 ≤ a := haT.trans haT'
-  have hRadius : ℓ ≤ (D ^ aT)⁻¹ :=
-    inv_anti₀ (pow_pos hDpos _) (pow_le_pow_right₀ hD₁ haT')
+  have hRadius : ℓ ≤ (D ^ aT)⁻¹ := inv_anti₀ (pow_pos hDpos _) (pow_le_pow_right₀ hD₁ haT')
   have hScale {j : ℕ} (hj : j ≤ a) : ℓ * D ^ j ≤ 1 :=
     (mul_le_mul_of_nonneg_left (pow_le_pow_right₀ hD₁ hj) hℓ.le).trans
       (inv_mul_cancel₀ (pow_ne_zero _ hDpos.ne')).le
   have hSquareExp : (15 + a) * 2 ≤ 2 * a + b₀ := by dsimp only [b₀]; omega
-  have hMeanExp : pM + 2 + 2 * a ≤ 2 * a + b₀ := by dsimp only [b₀]; omega
   have hOscExp : 20 ≤ 2 * a + b₀ := by dsimp only [b₀]; omega
   have hH (r : ℕ) (hr : r ≤ H) :
       CT r ≤ K H ∧ CM r ≤ K H ∧ CR r ≤ K H ∧ advCost r ≤ K H ∧
@@ -303,15 +397,10 @@ theorem exists_profileBounds_at_order :
     have ht : orderCost r ≤ K H :=
       (Finset.single_le_sum (fun i _ => hOrderCost i) (Finset.mem_range.mpr (Nat.lt_succ_of_le hr))).trans
         (le_add_of_nonneg_left zero_le_one)
-    have h₁ := hCT r
-    have h₂ := hCM r
-    have h₃ := hCR r
-    have h₄ := InductiveEulerStage.stageSourceCoefficientCost_nonneg CC hCC r
-    have h₅ := hCompletionCost r
-    have h₆ := hRelayCost r
-    have h₇ := hSeedCost r
+    have := hCT r; have := hCM r; have := hCR r; have := hCompletionCost r; have := hRelayCost r
+    have := InductiveEulerStage.stageSourceCoefficientCost_nonneg CC hCC r; have := hSeedCost r
     dsimp only [orderCost, advCost] at ht ⊢
-    exact ⟨by linarith, by linarith, by linarith, by linarith, by linarith, by linarith, by linarith⟩
+    refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> linarith
   have hVel := hVelocity data
   have hG (t : ℝ) (ht : t ∈ Icc 0 T) (x : Vec3) :
       d.inverse.val.val.val (t,x,0) = fderiv ℝ (X t 0) (X 0 t x) :=
@@ -324,51 +413,19 @@ theorem exists_profileBounds_at_order :
   let rowCap (r : ℕ) := rowCost r * D ^ (a + 1)
   let relayCap (r : ℕ) := 2 * CL r * D ^ (15 + a)
   -- the coefficient of a label derivative in an advection: the rows of `(D_aX)⁻¹` over `ℓ`
-  have hRow (r : ℕ) (i : Fin 3) : unweightedSeminorm False ℓ h r hT
-      (scaledCoframeRowProfile ℓ d.inverse i) ≤ rowCap r := by
-    refine (unweightedSeminorm_scaledCoframeRowProfile_le_of_parent_power_bound
-      (n := r) (h := h) (D := D) (L := 1) (q := 7) (p := 1) (C := CC) hT d.inverse
-      d.mean.inverse_independent hℓ.le hDpos.le zero_le_one (hScale (by omega : 7 ≤ a))
-      (fun j _ => hCC j) ?_ i).trans_eq ?_
-    · intro t ht j _ x
-      simpa only [hG t ht, mul_one] using (hJets j t ht x).2.1
-    · have he : ℓ⁻¹ = D ^ a := inv_inv _
-      dsimp only [rowCap, rowCost, InductiveEulerStage.stageCoefficientOrderConstant]
-      rw [he, Real.norm_eq_abs, abs_of_nonneg (pow_nonneg hDpos.le _), mul_one, pow_one, pow_succ]
-      ring
+  have hRow (r : ℕ) (i : Fin 3) :=
+    scaledCoframeRow_le_of_jets (h := h) hT d.inverse d.mean.inverse_independent (inv_inv _) hℓ.le
+      hDpos.le (hScale (by omega : 7 ≤ a)) hCC
+      (fun t ht j x => by simpa only [hG t ht] using (hJets j t ht x).2.1) r i
   -- the coefficient of a phase derivative in an advection: `κ / h`, of size `D² λ^(3/2)`
-  have hFast (r : ℕ) : unweightedSeminorm False ℓ h r hT (scaledPhaseCoefficientProfile h d.covector) ≤
-      rowCost r * D ^ (2 : ℕ) * freq ^ (3 / 2 : ℝ) := by
-    refine unweightedSeminorm_scaledPhaseCoefficient_le_of_normalizedJets hT d.covector
-      d.oscillation.covector_independent hℓ.le hDpos.le (hScale (by omega : 7 ≤ a)) hfpos rfl
-      r CC (fun j _ => hCC j) ?_
-    intro j _ t ht x
-    simpa only [hκ t ht] using (hJets j t ht x).2.2.2.2.1
-  have hSource (r : ℕ) (hr : r ≤ H) :
-      2 * (3 * hierarchyQuadraticConstant (Fin 4) r ^ 2 * rowCap r) ≤ K H * L ∧
-      (2 * hierarchyQuadraticConstant (Fin 4) r ^ 2) *
-          unweightedSeminorm False ℓ h r hT (scaledPhaseCoefficientProfile h d.covector) ≤
-        K H * L * freq ^ (3 / 2 : ℝ) := by
-    let Q := hierarchyQuadraticConstant (Fin 4) r
-    have hRowCost : 0 ≤ rowCost r := InductiveEulerStage.stageCoefficientOrderConstant_nonneg CC hCC r
-    have hAdv := InductiveEulerStage.stageSourceCoefficientCost_nonneg CC hCC r
-    have hAdvK := (hH r hr).2.2.2.1
-    constructor
-    · calc
-        _ = advCost r * D ^ (a + 1) := by dsimp [advCost, rowCap, rowCost, InductiveEulerStage.stageSourceCoefficientCost]; ring
-        _ ≤ _ := ordered_power hD₁ hAdv hAdvK (by omega)
-    · have hA : 2 * Q ^ 2 * rowCost r ≤ K H := by
-        refine (mul_le_mul_of_nonneg_right
-          (mul_le_mul_of_nonneg_right (show (2 : ℝ) ≤ 6 by norm_num) (sq_nonneg Q)) hRowCost).trans ?_
-        exact hAdvK
-      calc
-        _ ≤ (2 * Q ^ 2) * (rowCost r * D ^ (2 : ℕ) * freq ^ (3 / 2 : ℝ)) :=
-          mul_le_mul_of_nonneg_left (hFast r) (by positivity)
-        _ = (2 * Q ^ 2 * rowCost r) * D ^ (2 : ℕ) * freq ^ (3 / 2 : ℝ) := by ring
-        _ ≤ _ := mul_le_mul_of_nonneg_right (ordered_power hD₁ (by positivity) hA (by omega))
-          (Real.rpow_nonneg hfpos.le _)
-  have hWidth : ‖ℓ⁻¹‖ ≤ D ^ a := by
-    rw [show ℓ⁻¹ = D ^ a from inv_inv _, Real.norm_eq_abs, abs_of_nonneg (pow_nonneg hDpos.le _)]
+  have hSource (r : ℕ) (hr : r ≤ H) :=
+    advectionCosts_le (a := a) (b := 2 * a + b₀) (m := r) hD₁ hfpos.le (by omega) (by omega) hCC
+      (hH r hr).2.2.2.1 (apply_nonneg _ _)
+      (unweightedSeminorm_scaledPhaseCoefficient_le_of_normalizedJets hT d.covector
+        d.oscillation.covector_independent hℓ.le hDpos.le (hScale (by omega : 7 ≤ a)) hfpos rfl
+        r CC (fun j _ => hCC j) fun j _ t ht x => by
+          simpa only [hκ t ht] using (hJets j t ht x).2.2.2.2.1)
+  have hWidth : ‖ℓ⁻¹‖ ≤ D ^ a := (Real.norm_of_nonneg (inv_nonneg.2 hℓ.le)).trans_le (inv_inv _).le
   -- the coefficients of the divergence correction and of its linear term, (5.31) and (5.32)
   have hCoefficient (r : ℕ) :=
     (hRelay hT data.time_le_one hD₁ data.flow data.velocity_smooth data.velocity_periodic
@@ -377,44 +434,21 @@ theorem exists_profileBounds_at_order :
       (fun t ht x => d.strain_value (t,x,0) ⟨ht, mem_univ _⟩) hκ
       (Icc_subset_Icc_left ht₀) (h := h) hℓ.le (hScale (by omega : 16 ≤ a)) r).absorb_inverse_width
         hD₁ (hCL r) hWidth
-  have hComplete (r : ℕ) (hr : r ≤ H) : completionOrderConstant r * relayCap r ^ 2 ≤ K H * L := by
-    calc
-      _ = completionCost r * D ^ ((15 + a) * 2) := by
-        dsimp only [relayCap]
-        rw [mul_pow, ← pow_mul]
-        simp only [completionCost, mul_assoc]
-      _ ≤ _ := ordered_power hD₁ (hCompletionCost r) (hH r hr).2.2.2.2.1 hSquareExp
-  have hRelayCap (r : ℕ) (hr : r ≤ H) : waveRelayOrderConstant r * relayCap r ^ 2 ≤ K H * L := by
-    calc
-      _ = relayCost r * D ^ ((15 + a) * 2) := by
-        dsimp only [relayCap]
-        rw [mul_pow, ← pow_mul]
-        simp only [relayCost, mul_assoc]
-      _ ≤ _ := ordered_power hD₁ (hRelayCost r) (hH r hr).2.2.2.2.2.1 hSquareExp
+  have hComplete (r : ℕ) (hr : r ≤ H) : completionOrderConstant r * relayCap r ^ 2 ≤ K H * L :=
+    relayCost_sq_le hD₁ (hCompletionCost r) (hH r hr).2.2.2.2.1 hSquareExp
+  have hRelayCap (r : ℕ) (hr : r ≤ H) : waveRelayOrderConstant r * relayCap r ^ 2 ≤ K H * L :=
+    relayCost_sq_le hD₁ (hRelayCost r) (hH r hr).2.2.2.2.2.1 hSquareExp
   -- the residual of the parent in labels, (5.10)
+  have hA : 0 ≤ freq ^ (-5 / 2 : ℝ) := Real.rpow_nonneg hfpos.le _
+  have hRaw := hResidual hT data.time_le_one hD₁ hA data.flow data.velocity_smooth
+    data.velocity_periodic data.deformation_le data.inverse_deformation_le
+    (fun n _ j hj => hVel n j (by omega)) data.torusResidual data.residual_size data.residual_band
   have hRes (r : ℕ) (hr : r ≤ H) :
-      unweightedSeminorm False ℓ h r hT cfg.parentResidual ≤ K H * freq ^ hierarchyMeanExponent 2 := by
-    let A := freq ^ (-5 / 2 : ℝ)
-    have hA : 0 ≤ A := Real.rpow_nonneg hfpos.le _
-    let R (t : Icc (0 : ℝ) T) (a : Vec3) := data.torusResidual t (toUnitTorus (X 0 t a))
-    have hRaw := hResidual hT data.time_le_one hD₁ hA data.flow data.velocity_smooth data.velocity_periodic
-      data.deformation_le data.inverse_deformation_le
-      (fun n _ j hj => hVel n j (by omega)) data.torusResidual data.residual_size data.residual_band
-    have hval (t : Icc (0 : ℝ) T) (x : Vec3 × ℝ) :
-        cfg.parentResidual.val.val.val (t,x) = R t x.1 :=
-      (cfg.parentResidual_value (t,x) ⟨t.property, mem_univ _⟩).trans
-        (data.residual_lift t t.property (X 0 t x.1)).symm
-    have hSmooth (t : Icc (0 : ℝ) T) : ContDiff ℝ ∞ (R t) := (hRaw t t.property).1
-    have hcap := HierarchyRelayCoefficientJets.of_parent_power_bound (h := h) (q := 6) (n := r)
-      hℓ.le hDpos.le hA (hScale (by omega : 6 ≤ a)) hSmooth
-      (fun j _ => hJR j) (fun t j _ x => (hRaw t t.property).2 j x)
-    calc
-      _ ≤ CR r * A := (unweightedSeminorm_le_of_labelCoefficientJets hT ℓ h r cfg.parentResidual
-        R hval hcap).trans_eq (by simp only [CR, mul_assoc])
-      _ ≤ _ := by
-        have he : hierarchyMeanExponent 2 = -5 / 2 := by norm_num [hierarchyMeanExponent]
-        rw [he]
-        exact mul_le_mul_of_nonneg_right (hH r hr).2.2.1 hA
+      unweightedSeminorm False ℓ h r hT cfg.parentResidual ≤ K H * freq ^ hierarchyMeanExponent 2 :=
+    (parentResidual_seminorm_le data cfg hJR hℓ.le hDpos.le hA (hScale (by omega : 6 ≤ a)) hRaw
+      r).trans (by
+        rw [show hierarchyMeanExponent 2 = -5 / 2 by norm_num [hierarchyMeanExponent], ← mul_assoc]
+        exact mul_le_mul_of_nonneg_right (hH r hr).2.2.1 hA)
   -- level one, (5.22), with the constants of the recurrence
   have hSeed' (r : ℕ) (hr : r ≤ H) :
       amplitudeSeminorm False ℓ h r hT ht₀ htT.le γ hγ hpos cfg.leading.output.V +
@@ -428,13 +462,13 @@ theorem exists_profileBounds_at_order :
       (hF : cfg.operators.average F = F) :
       unweightedSeminorm False ℓ h r hT (cfg.solvers.solveMean F hF).val.B ≤
         K H * L * unweightedSeminorm False ℓ h (r + 1) hT F := by
-    have hv := hMean hT cfg.time_le_one hD data.flow data.velocity_smooth data.velocity_periodic
+    refine (hMean hT cfg.time_le_one hD data.flow data.velocity_smooth data.velocity_periodic
       data.deformation_le data.inverse_deformation_le hVel d.inverse d.strain d.covector d.mean
       data.mean_inverse_le data.mean_strain_le (fun _ ht x => d.deformation_value _ ht x)
       (fun t ht x => (d.mean.strain_value (t,x,0) ⟨ht,mem_univ _⟩).symm.trans
-        (d.strain_value (t,x,0) ⟨ht,mem_univ _⟩)) d.oscillation a haM' h r F hF
-    exact hv.trans (mul_le_mul_of_nonneg_right
-      (ordered_power hD₁ (hCM r) (hH r hr).2.1 hMeanExp) (apply_nonneg _ _))
+        (d.strain_value (t,x,0) ⟨ht,mem_univ _⟩)) d.oscillation a haM' h r F hF).trans ?_
+    exact mul_le_mul_of_nonneg_right (ordered_power hD₁ (hCM r) (hH r hr).2.1
+      (by dsimp only [b₀]; omega)) (apply_nonneg _ _)
   have hDepth₁ : 1 ≤ depth := by omega
   have hγraw : ContinuousOn (fun t => ‖center t‖) (Icc t₀ T) :=
     (HasDerivWithinAt.continuousOn hCenter.amplitude).norm
@@ -451,12 +485,11 @@ theorem exists_profileBounds_at_order :
       cfg.leading.completionSwitch cfg.parentResidual freq hfpos.le ℓ h hT ht₀ htT.le
       (fun t => ‖center t‖) hγraw hγraw₀ hc hγ hpos r i
     dsimp only at he
-    have hb : s.osc r i ≤ CT r * D ^ (20 : ℕ) * s.oscSource r i := by
-      dsimp only [s]
-      rw [he.1, he.2]
-      simpa only [mul_left_comm] using mul_le_mul_of_nonneg_left (hTransverse r i hi) (inv_nonneg.mpr hc.le)
-    exact hb.trans (mul_le_mul_of_nonneg_right
+    refine le_trans ?_ (mul_le_mul_of_nonneg_right
       (ordered_power hD₁ (hCT r) (hH r hr).1 hOscExp) (s.nonneg r i).1)
+    dsimp only [s]; rw [he.1, he.2]
+    simpa only [mul_left_comm] using
+      mul_le_mul_of_nonneg_left (hTransverse r i hi) (inv_nonneg.mpr hc.le)
   have hEnvelope := isClosed_tsupport (periodizeCentered (radialEnvelope ℓ))
   -- the recurrence between the norms of the levels
   have hrec : HierarchyNormRecurrence s freq L (K H) depth H :=
@@ -465,7 +498,7 @@ theorem exists_profileBounds_at_order :
       (zero_le_one.trans hL) (zero_le_one.trans (hK H)) rowCap relayCap
       (fun r _ i => hRow r i)
       (fun r hr => (hSource r (Nat.le_of_succ_le hr)).1)
-      (fun r hr => (hSource r (Nat.le_of_succ_le hr)).2)
+      (fun r hr => (hSource r (Nat.le_of_succ_le hr)).2.1)
       (fun r _ => hCoefficient r)
       (fun r hr => hComplete r (Nat.le_of_succ_le hr))
       (fun r hr => hRelayCap r (Nat.le_of_succ_le hr))
@@ -474,26 +507,15 @@ theorem exists_profileBounds_at_order :
   refine ⟨hrec, fun n hn => ?_⟩
   -- the remainder, from the level bounds at the order `n + 1`
   have hHn : n ≤ H := by omega
-  have hRowNonneg : 0 ≤ rowCap n := (apply_nonneg _ _).trans (hRow n 0)
-  have hRowCap : 3 * hierarchyQuadraticConstant (Fin 4) n ^ 2 * rowCap n ≤ K H * L :=
-    (le_mul_of_one_le_left (by positivity : 0 ≤ 3 * hierarchyQuadraticConstant (Fin 4) n ^ 2 * rowCap n)
-      (by norm_num : (1 : ℝ) ≤ 2)).trans (hSource n hHn).1
-  have hFastCap : hierarchyQuadraticConstant (Fin 4) n ^ 2 *
-      unweightedSeminorm False ℓ h n hT (scaledPhaseCoefficientProfile h d.covector) ≤
-      K H * L * freq ^ (3 / 2 : ℝ) := by
-    refine (le_mul_of_one_le_left (by positivity) (by norm_num : (1 : ℝ) ≤ 2)).trans ?_
-    simpa only [mul_assoc] using (hSource n hHn).2
-  have hC : 0 ≤ C :=
-    zero_le_one.trans (hierarchyLevelConstant_one_le (P := depth) (zero_le_one.trans (hK H)) depth)
-  have hlevels (i : ℕ) (hi : i ∈ Finset.Icc 1 depth) :
-      HierarchyLevelBound s freq L C (n + 1) i := by
-    obtain ⟨hlo, hhi⟩ := Finset.mem_Icc.mp hi
-    exact (hierarchy_level_bounds hrec hf hL (hK H) hsmall i hlo hhi (n + 1) (by omega)).mono hf hL
-      (hierarchyLevelConstant_monotone (zero_le_one.trans (hK H)) hhi)
   exact cfg.unweightedSeminorm_remainder_le hDepth data.flow (data.velocity_smooth.of_le (by simp))
-    data.velocity_periodic ℓ h hℓ.ne' hh.ne' n hf hL (zero_le_one.trans (hK H)) hC
-    hsmall ht₀ htT.le γ hγ hpos hγle hEnvelope inactive (hRow n) hRowCap hFastCap
-    (hCoefficient n) (hRelayCap n hHn) hlevels
+    data.velocity_periodic ℓ h hℓ.ne' hh.ne' n hf hL (zero_le_one.trans (hK H))
+    (zero_le_one.trans (hierarchyLevelConstant_one_le (zero_le_one.trans (hK H)) depth))
+    hsmall ht₀ htT.le γ hγ hpos hγle hEnvelope inactive (hRow n)
+    (hSource n hHn).2.2.1 (hSource n hHn).2.2.2
+    (hCoefficient n) (hRelayCap n hHn) fun i hi => by
+      obtain ⟨hlo, hhi⟩ := Finset.mem_Icc.mp hi
+      exact (hierarchy_level_bounds hrec hf hL (hK H) hsmall i hlo hhi (n + 1) (by omega)).mono
+        hf hL (hierarchyLevelConstant_monotone (zero_le_one.trans (hK H)) hhi)
 
 end TruncatedHierarchyParent
 end

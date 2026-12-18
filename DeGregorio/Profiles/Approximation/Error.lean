@@ -115,7 +115,7 @@ theorem lipschitzWith_profileError :
       (⟨2 * slopeError, by positivity [slopeError_pos]⟩ : ℝ≥0) +
         ⟨2 * slopeError, by positivity [slopeError_pos]⟩ =
         ⟨4 * slopeError, by positivity [slopeError_pos]⟩ := by
-    apply Subtype.ext
+    apply Nonneg.ext
     change 2 * slopeError + 2 * slopeError = 4 * slopeError
     cas
   rw [← heq]

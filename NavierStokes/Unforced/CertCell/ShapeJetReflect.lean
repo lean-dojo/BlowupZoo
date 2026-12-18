@@ -103,13 +103,13 @@ namespace Internal
 theorem reflectPoly_embedFirst (P : Polynomial ℂ) : reflectPoly (embedFirst P) = embedFirst P := by
   unfold reflectPoly embedFirst
   rw [← Polynomial.aeval_algHom_apply]
-  simp
+  simp [MvPolynomial.bind₁]
 
 theorem reflectPoly_embedSecond (Q : Polynomial ℂ) :
     reflectPoly (embedSecond Q) = embedSecond (Q.comp (-Polynomial.X)) := by
   unfold reflectPoly embedSecond
   rw [← Polynomial.aeval_algHom_apply, Polynomial.aeval_comp]
-  simp
+  simp [MvPolynomial.bind₁]
 
 theorem reflectPoly_C (c : ℂ) : reflectPoly (MvPolynomial.C c) = MvPolynomial.C c := by
   unfold reflectPoly

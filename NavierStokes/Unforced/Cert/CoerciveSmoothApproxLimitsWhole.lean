@@ -375,7 +375,7 @@ theorem period_indicator_memLp {E : Type*} [NormedAddCommGroup E] {w : ℝ → S
     MemLp ((Set.Icc (-2 : ℝ) 3 ×ˢ Set.univ).indicator (joint w)) 2 volume := by
   have hAm : MeasurableSet (Set.Icc (-2 : ℝ) 3 ×ˢ (Set.univ : Set Space)) :=
     measurableSet_Icc.prod MeasurableSet.univ
-  refine memLp_iff.2 (lt_top_iff_ne_top.2 fun htop => ?_)
+  refine (memLp_iff_eLpNorm_of_ne_zero two_ne_zero).2 (lt_top_iff_ne_top.2 fun htop => ?_)
   have e1 : (fun z => ‖(Set.Icc (-2 : ℝ) 3 ×ˢ Set.univ).indicator (joint w) z‖ₑ ^ 2) =
       (Set.Icc (-2 : ℝ) 3 ×ˢ Set.univ).indicator (fun z => ‖joint w z‖ₑ ^ 2) := by
     funext z

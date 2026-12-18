@@ -59,13 +59,13 @@ structure FundamentalPath where
   { forward := ⟨_, S.continuousOn_forward.domRestrict⟩
     backward := ⟨_, S.continuousOn_backward.domRestrict⟩
     forward_initial := S.forward_initial
-    forward_backward := fun t ↦ S.forward_mul_backward t t.2
-    backward_forward := fun t ↦ S.backward_mul_forward t t.2
+    forward_backward := fun t ↦ S.forward_mul_backward t t.property
+    backward_forward := fun t ↦ S.backward_mul_forward t t.property
     derivative := fun t ↦ by
-      have hd := S.forward_hasDerivWithinAt t t.2
-      simp only [extendPath, projIcc_of_mem hT t.2] at hd
+      have hd := S.forward_hasDerivWithinAt t t.property
+      simp only [extendPath, projIcc_of_mem hT t.property] at hd
       exact hd.congr_of_mem (fun s hs ↦ by simp only [extendPath, projIcc_of_mem hT hs]; rfl)
-        t.2 }
+        t.property }
 
 end Euler.LinearFundamentalExistence
 
@@ -99,7 +99,7 @@ theorem homogeneous_unique (f g : ℝ → E)
       HasDerivWithinAt a (B t (a t)) (Icc (0 : ℝ) T) t) :
       a t = (constructedEvolution T hT B).solution 0 (a 0) t :=
     (constructedEvolution T hT B).solution_unique 0 (a 0) a
-      (fun s ↦ by simpa only [ContinuousMap.zero_apply, add_zero] using ha s) rfl t
+      (fun s ↦ by simpa only [zero_apply, add_zero] using ha s) rfl t
   rw [he f hf, he g hg, h0]
 
 end Euler.LinearDuhamel

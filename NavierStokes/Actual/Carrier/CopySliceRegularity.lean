@@ -100,7 +100,7 @@ private theorem transported_slices (t : TangentData P ℝ^3) (φ : Q → P)
     ⟨rate * s, mul_nonneg hrate.le s.property.1,
       by simpa only [mul_comm] using (le_div_iff₀ hrate).mp s.property.2⟩
   have hc : Continuous clock :=
-    Continuous.subtype_mk (continuous_const.mul continuous_subtype_val) _
+    Continuous.subtype_mk (continuous_const.mul continuous_subtypeVal) _
   constructor
   · apply ((hA.comp hc).fun_const_smul rate).congr
     intro s

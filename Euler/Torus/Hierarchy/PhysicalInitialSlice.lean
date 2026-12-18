@@ -114,7 +114,7 @@ theorem profileCompletion_eq_zero_on_time_slice {T t : ℝ} (hT : 0 < T)
     exact wavePotential_zero_of_profile_zero (hV b) s
   change (profileSlowCurl hT G Q).val (t, a, s) = 0
   rw [profileSlowCurl_apply hT G Q ht, hQ]
-  simp only [fderiv_fun_const, Pi.zero_apply, zero_comp]
+  simp only [fderiv_fun_const, zero_comp]
   exact curlOfDerivativeCLM.map_zero
 
 end HierarchySmoothProfile

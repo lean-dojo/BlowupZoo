@@ -236,7 +236,8 @@ def pinCLM {k : ℕ} (cp : Fin k → Fin 3 → Lp (α := UnitAddCircle) L2R 2) :
 theorem pinCLM_apply {k : ℕ} (cp : Fin k → Fin 3 → Lp (α := UnitAddCircle) L2R 2) (u : XX) (i : Fin k) :
     pinCLM cp u i = ∑ j : Fin 3,
       inner ℝ (cp i j) (ContinuousLinearMap.compLpL 2 volume (partialX j ∘L gradPart) u) := by
-  simp [pinCLM]
+  unfold pinCLM
+  simp
 
 theorem pinSpec_pinCLM {k : ℕ} (d : CertificateData k)
     (cp : Fin k → Fin 3 → Lp (α := UnitAddCircle) L2R 2)

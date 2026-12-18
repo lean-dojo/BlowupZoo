@@ -136,7 +136,7 @@ private theorem div_mul_rpow_le_exp_neg {x Q Lg s2 s1 a A θ : ℝ} {b : ℕ}
   have hLg : Lg ^ (2 * b + 2) ≤ Real.exp ((8 * b + 8) * y) := by
     calc Lg ^ (2 * b + 2) ≤ (x ^ 4) ^ (2 * b + 2) := pow_le_pow_left₀ hL0 hL _
       _ = Real.exp ((8 * b + 8) * y) := by
-          rw [← hxexp, ← Real.exp_nat_mul, ← Real.exp_nat_mul]
+          rw [← hxexp, ← exp_natCast_mul, ← exp_natCast_mul]
           congr 1
           push_cast
           ring
@@ -263,7 +263,7 @@ private theorem middle_stage_term_le {y Qn Qm2 q3 mR Lg s2 s1 a A : ℝ} {b : �
   have hs1pos : 0 < s1 := lt_of_lt_of_le (by positivity) hs1
   have hexp : s2 ^ (b + 1) ≤ A ^ (b + 1) * Real.exp (Qn * y / 16) := by
     calc s2 ^ (b + 1) ≤ (A * Real.exp (y / 16)) ^ (b + 1) := pow_le_pow_left₀ hs2.le hs2A _
-      _ = A ^ (b + 1) * Real.exp ((b + 1 : ℕ) * (y / 16)) := by rw [mul_pow, ← Real.exp_nat_mul]
+      _ = A ^ (b + 1) * Real.exp ((b + 1 : ℕ) * (y / 16)) := by rw [mul_pow, ← exp_natCast_mul]
       _ ≤ A ^ (b + 1) * Real.exp (Qn * y / 16) := by cas
   have hfrac : s2 ^ (b + 1) / s1 ≤ A ^ (b + 1) / a := by
     rw [div_le_div_iff₀ hs1pos ha]
@@ -514,6 +514,143 @@ theorem gaugePi_nonneg (P : DesignParams) (N1 : ℝ) (m : ℕ) : 0 ≤ gaugePi P
     rw [Skeleton.StageAux.ScheduleItemsS2c.gaugePi_succ]
     exact mul_nonneg (by positivity) (by positivity)
 
+/-- The middle stage `m + 2` of the steering sum of order `b ≤ Q_m` is at most
+`(q₃^12 A² / a)^b Π_m^b`. -/
+private theorem steeringSum_mid_le {W : StageWindows} {P : DesignParams} {ε N1 : ℝ}
+    {k : ℕ → ℕ} {S : SkeletonReadout} (hP : P.Admissible) (hS : ReadoutFacts W P ε N1 k S)
+    {a A q3 : ℝ} (ha : 0 < a) (haA : a ≤ A) (hq3_def : q3 = (P.q0 : ℝ) + 3) {m b : ℕ}
+    (hm : 1 ≤ m) (hb : 1 ≤ b) (hbQ : b ≤ Q P m) (hN1lt : ∀ j, 1 ≤ j → 1 < N P N1 j)
+    (hym : ((m : ℕ) : ℝ) ^ 2 ≤ Real.log (N P N1 m))
+    (hL3m : (Q P (m + 2) : ℝ) ≤ Real.log (N P N1 (m + 2 - 1)) ∧
+      logGain P N1 k (m + 2) ≤ (Q P (m + 2) : ℝ) ^ 2 * Real.log (N P N1 (m + 2 - 1)))
+    (hL0 : 0 < logGain P N1 k (m + 2))
+    (hX0 : 0 ≤ rateX (S.Gam P N1 k) (SkeletonReadout.Lam P N1 k) (m + 2))
+    (hsigU : S.sigma m ≤ A * Real.exp (Real.log (N P N1 m) / 16))
+    (hsigL : a * Real.exp (Real.log (N P N1 (m + 1)) / 16) ≤ S.sigma (m + 1)) :
+    steerWeight P.cLam P.sStar (S.varpi P N1 k) (m + 2) *
+        rateX (S.Gam P N1 k) (SkeletonReadout.Lam P N1 k) (m + 2) ^ b ≤
+      (q3 ^ 12 * (A ^ 2 / a)) ^ b * gaugePi P N1 m ^ b := by
+  have hq3 : 0 ≤ q3 := by rw [hq3_def]; positivity
+  have hterm := steerWeight_mul_rateX_pow_le P N1 k S (l := m + 2) (by omega)
+    hL0.le (hS.sigma_pos _).le (hS.sigma_pos _) hX0 b
+  rw [show m + 2 - 2 = m from by omega, show m + 2 - 1 = m + 1 from by omega] at hterm
+  have hm1 : (1 : ℝ) ≤ (m : ℝ) := by exact_mod_cast hm
+  have hy1 : 1 ≤ Real.log (N P N1 m) := le_trans (by cas) hym
+  have hsucc : Real.log (N P N1 (m + 1)) = (Q P (m + 1) : ℝ) * Real.log (N P N1 m) :=
+    lem418a_log_N_succ' P N1 hm
+  rw [show m + 2 - 1 = m + 1 from by omega] at hL3m
+  have hL : logGain P N1 k (m + 2) ≤ (Q P (m + 2) : ℝ) ^ 3 * Real.log (N P N1 m) := by
+    have hQQ : ((Q P (m + 1)) : ℝ) ≤ (Q P (m + 2) : ℝ) := by
+      have : Q P (m + 1) ≤ Q P (m + 2) := by unfold Q; omega
+      exact_mod_cast this
+    calc logGain P N1 k (m + 2) ≤ (Q P (m + 2) : ℝ) ^ 2 * Real.log (N P N1 (m + 1)) := hL3m.2
+      _ = (Q P (m + 2) : ℝ) ^ 2 * ((Q P (m + 1) : ℝ) * Real.log (N P N1 m)) := by rw [hsucc]
+      _ ≤ (Q P (m + 2) : ℝ) ^ 2 * ((Q P (m + 2) : ℝ) * Real.log (N P N1 m)) :=
+          mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right hQQ (by linarith))
+            (by positivity)
+      _ = (Q P (m + 2) : ℝ) ^ 3 * Real.log (N P N1 m) := by ring
+  have hQm2 : (1 : ℝ) ≤ (Q P (m + 2) : ℝ) := by
+    have : 1 ≤ Q P (m + 2) := by unfold Q; omega
+    exact_mod_cast this
+  have hQq : (Q P (m + 2) : ℝ) ≤ q3 * (m : ℝ) := by
+    have e : (Q P (m + 2) : ℝ) = (P.q0 : ℝ) + (m : ℝ) + 2 := by unfold Q; push_cast; ring
+    have e2 : q3 * (m : ℝ) = (P.q0 : ℝ) * (m : ℝ) + 3 * (m : ℝ) := by rw [hq3_def]; ring
+    have hqm : (P.q0 : ℝ) * 1 ≤ (P.q0 : ℝ) * (m : ℝ) :=
+      mul_le_mul_of_nonneg_left hm1 (by positivity)
+    rw [e, e2]; linarith
+  have hbQ' : (b : ℝ) + 1 ≤ (Q P (m + 1) : ℝ) := by
+    have : b + 1 ≤ Q P (m + 1) := by unfold Q at hbQ ⊢; omega
+    exact_mod_cast this
+  have hs1 : a * Real.exp ((Q P (m + 1) : ℝ) * Real.log (N P N1 m) / 16) ≤ S.sigma (m + 1) := by
+    have := hsigL; rwa [hsucc] at this
+  have hmid0 := middle_stage_term_le hb hy1 hbQ' ha haA hL0.le hL
+    hQm2 hQq hq3 hym (hS.sigma_pos _) hsigU hs1
+  have hyPi : Real.log (N P N1 m) ^ 10 ≤ gaugePi P N1 m := by
+    obtain ⟨m', rfl⟩ : ∃ m', m = m' + 1 := ⟨m - 1, by omega⟩
+    rw [Skeleton.StageAux.ScheduleItemsS2c.gaugePi_succ]
+    have hN : 1 ≤ N P N1 m' := by
+      rcases Nat.eq_zero_or_pos m' with h | h
+      · subst h; exact one_le_N_zero P N1 hP
+      · exact (hN1lt m' h).le
+    have h4 : 1 ≤ N P N1 m' ^ 4 := one_le_pow₀ hN
+    have h10 : 0 ≤ Real.log (N P N1 (m' + 1)) ^ 10 := pow_nonneg (zero_le_one.trans hy1) 10
+    calc Real.log (N P N1 (m' + 1)) ^ 10 =
+          1 * Real.log (N P N1 (m' + 1)) ^ 10 := (one_mul _).symm
+      _ ≤ N P N1 m' ^ 4 * Real.log (N P N1 (m' + 1)) ^ 10 := mul_le_mul_of_nonneg_right h4 h10
+  calc steerWeight P.cLam P.sStar (S.varpi P N1 k) (m + 2) *
+          rateX (S.Gam P N1 k) (SkeletonReadout.Lam P N1 k) (m + 2) ^ b
+      ≤ logGain P N1 k (m + 2) ^ (2 * b + 2) * S.sigma m ^ (b + 1) / S.sigma (m + 1) := hterm
+    _ ≤ (q3 ^ 12 * (A ^ 2 / a)) ^ b * Real.log (N P N1 m) ^ (10 * b) := hmid0
+    _ ≤ (q3 ^ 12 * (A ^ 2 / a)) ^ b * gaugePi P N1 m ^ b := by
+        rw [pow_mul]
+        exact mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (by positivity) hyPi b)
+            (by positivity)
+
+/-- The steering sum of order `b ≤ Q_m` from the stages up to `m + 1`, the middle stage `m + 2`
+and the decaying tail: it converges and is at most `(u + w + 3)^b Π^b`. -/
+private theorem steeringSum_split_le {P : DesignParams} {N1 : ℝ} (hP : P.Admissible)
+    {lam X σ : ℕ → ℝ} {m b : ℕ} {u w Pi : ℝ} (hb : 1 ≤ b) (hbQ : b ≤ Q P m)
+    (hlam0 : ∀ l, 1 ≤ l → 0 ≤ lam l) (hX0 : ∀ l, 1 ≤ l → 0 ≤ X l)
+    (hdecay : ∀ l, 3 ≤ l → ∀ (b : ℕ) (θ : ℝ), 0 ≤ θ → (b : ℝ) + 1 + θ + 1 / 2 ≤
+      (Q P (l - 1) : ℝ) →
+      lam l * X l ^ b * σ (l - 2) ^ θ ≤ Real.exp (-(Real.log (N P N1 (l - 2)) / 64)))
+    (hlogNj : ∀ j, 1 ≤ j → Real.log N1 ≤ Real.log (N P N1 j)) (h32 : 32 ≤ Real.log N1)
+    (hnear : (∑ l ∈ Finset.Icc 1 (m + 1), lam l * X l ^ b) ≤ (w + 1) * Pi ^ b)
+    (hmid : lam (m + 2) * X (m + 2) ^ b ≤ u ^ b * Pi ^ b) (hPi1 : 1 ≤ Pi) (hu0 : 0 ≤ u)
+    (hw : 0 ≤ w) :
+    CrossSummable lam X b ∧ crossSum lam X b ≤ (u + (w + 1 + 2)) ^ b * Pi ^ b := by
+  set f : ℕ → ℝ := fun l ↦ crossTerm lam X b l with hf_def
+  set x : ℕ → ℝ := fun l ↦ Real.log (N P N1 (l - 2)) with hx_def
+  have hf0 : ∀ l, 0 ≤ f l := by
+    intro l
+    rcases Nat.eq_zero_or_pos l with h | h
+    · subst h; simp only [hf_def, crossTerm_zero]; exact le_rfl
+    · simp only [hf_def, crossTerm_of_one_le _ _ _ h]
+      exact mul_nonneg (hlam0 l h) (pow_nonneg (hX0 l h) _)
+  have hfx : ∀ l, m + 3 ≤ l → f l ≤ Real.exp (-(x l / 64)) := by
+    intro l hl
+    simp only [hf_def, hx_def, crossTerm_of_one_le _ _ _ (show 1 ≤ l by omega)]
+    have hbQ' : (b : ℝ) + 1 + 0 + 1 / 2 ≤ (Q P (l - 1) : ℝ) := by
+      have h2 : b + 2 ≤ Q P (l - 1) := by unfold Q at hbQ ⊢; omega
+      have : ((b + 2 : ℕ) : ℝ) ≤ (Q P (l - 1) : ℝ) := by exact_mod_cast h2
+      push_cast at this; linarith
+    have h := hdecay l (by omega) b 0 le_rfl hbQ'
+    rw [Real.rpow_zero, mul_one] at h
+    exact h
+  have hgrow : ∀ l, m + 3 ≤ l → x l + 64 ≤ x (l + 1) := by
+    intro l hl
+    simp only [hx_def]
+    rw [show l + 1 - 2 = l - 2 + 1 from by omega,
+        lem418a_log_N_succ' P N1 (show 1 ≤ l - 2 by omega)]
+    have hQ3r : (3 : ℝ) ≤ (Q P (l - 2 + 1) : ℝ) := by
+      have : 3 ≤ Q P (l - 2 + 1) := by unfold Q; have := hP.q0_large; omega
+      exact_mod_cast this
+    have hx32 : 32 ≤ Real.log (N P N1 (l - 2)) :=
+      le_trans h32 (hlogNj (l - 2) (by omega))
+    have h3x : 3 * Real.log (N P N1 (l - 2)) ≤
+        (Q P (l - 2 + 1) : ℝ) * Real.log (N P N1 (l - 2)) :=
+      mul_le_mul_of_nonneg_right hQ3r (by linarith)
+    linarith
+  have hx0' : 0 ≤ x (m + 3) := by grind
+  obtain ⟨hsumT, htail⟩ := summable_tail_of_le_exp_neg (L0 := m + 3) hf0 hfx hgrow
+  obtain ⟨hsumAll, hsplit⟩ := tsum_split_of_summable_tail hsumT
+  refine ⟨hsumAll, ?_⟩
+  change (∑' l, f l) ≤ (u + (w + 1 + 2)) ^ b * Pi ^ b
+  have e3 : m + 3 = (m + 2) + 1 := rfl
+  rw [hsplit, e3, sum_range_crossTerm, Finset.sum_Icc_succ_top (show 1 ≤ m + 2 by omega)]
+  have htail1 : (∑' l, f (l + (m + 2 + 1))) ≤ 2 := by
+    refine htail.trans ?_
+    have : Real.exp (-(x (m + 2 + 1) / 64)) ≤ 1 := Real.exp_le_one_iff.2 (by linarith)
+    linarith
+  have hPib : 1 ≤ Pi ^ b := one_le_pow₀ hPi1
+  calc (∑ l ∈ Finset.Icc 1 (m + 1), lam l * X l ^ b) + lam (m + 1 + 1) * X (m + 1 + 1) ^ b +
+        ∑' l, f (l + (m + 2 + 1))
+      ≤ (w + 1) * Pi ^ b + u ^ b * Pi ^ b + 2 * Pi ^ b := by linarith
+    _ = (u ^ b + (w + 1 + 2)) * Pi ^ b := by ring
+    _ ≤ (u + (w + 1 + 2)) ^ b * Pi ^ b :=
+        mul_le_mul_of_nonneg_right (pow_add_le_add_pow hu0 (by linarith) hb)
+          (pow_nonneg (zero_le_one.trans hPi1) b)
+
 /-- Lemma 4.18 (a) with an explicit constant: there is `1 ≤ C ≤ 2 (q₀ + 3)^12 ζ_hi e^(G_hi - G_lo/2)
 + c_Λ Λ₁ s_* + 3` and a threshold beyond which every readout with the facts of Lemma S has, at every
 stage, summable steering sums of order `b ≤ Q_m` bounded by `C^b Π_m^b`, and the tail decay. -/
@@ -542,7 +679,6 @@ theorem exists_steeringSum_bound (W : StageWindows) (P : DesignParams) (ε : ℝ
   set c : ℝ := 2 ^ 9 * (1 + |Real.log A| + |Real.log a|)
   have hc0 : 0 ≤ c := by positivity
   set q3 : ℝ := (P.q0 : ℝ) + 3 with hq3_def
-  have hq3 : 0 ≤ q3 := by positivity
   have hw1 : 0 ≤ P.cLam * P.Lambda1 * P.sStar :=
     mul_nonneg (mul_nonneg hP.cLam_pos.le hP.Lambda1_pos.le) hP.sStar_pos.le
   set C : ℝ := q3 ^ 12 * (A ^ 2 / a) + (P.cLam * P.Lambda1 * P.sStar + 1 + 2) with hC_def
@@ -682,115 +818,12 @@ theorem exists_steeringSum_bound (W : StageWindows) (P : DesignParams) (ε : ℝ
       sum_Icc_mul_pow_le (lam := lam) (X := X) (steerWeight_one P N1 k S) hw1
         (fun l hl hlM ↦ (hlam_small (m + 1) l hl hlM).2.trans (by norm_num))
         (fun l hl _ ↦ hX0 l hl) (hsumX b hb)
-    have hmid : lam (m + 2) * X (m + 2) ^ b ≤ (q3 ^ 12 * (A ^ 2 / a)) ^ b * gaugePi P N1 m ^ b := by
-      have hterm := steerWeight_mul_rateX_pow_le P N1 k S (l := m + 2) (by omega)
-        (hL0 (m + 2) (by omega)).le (hS.sigma_pos _).le (hS.sigma_pos _) (hX0 _ (by omega)) b
-      rw [show m + 2 - 2 = m from by omega, show m + 2 - 1 = m + 1 from by omega] at hterm
-      have hym : ((m : ℕ) : ℝ) ^ 2 ≤ Real.log (N P N1 m) := (hS15 m hm).2.2.1
-      have hm1 : (1 : ℝ) ≤ (m : ℝ) := by exact_mod_cast hm
-      have hy1 : 1 ≤ Real.log (N P N1 m) := le_trans (by cas) hym
-      have hsucc : Real.log (N P N1 (m + 1)) = (Q P (m + 1) : ℝ) * Real.log (N P N1 m) :=
-        lem418a_log_N_succ' P N1 hm
-      have hL3m := hL3 (m + 2) (by omega)
-      rw [show m + 2 - 1 = m + 1 from by omega] at hL3m
-      have hL : logGain P N1 k (m + 2) ≤ (Q P (m + 2) : ℝ) ^ 3 * Real.log (N P N1 m) := by
-        have hQQ : ((Q P (m + 1)) : ℝ) ≤ (Q P (m + 2) : ℝ) := by
-          have : Q P (m + 1) ≤ Q P (m + 2) := by unfold Q; omega
-          exact_mod_cast this
-        calc logGain P N1 k (m + 2) ≤ (Q P (m + 2) : ℝ) ^ 2 * Real.log (N P N1 (m + 1)) := hL3m.2
-          _ = (Q P (m + 2) : ℝ) ^ 2 * ((Q P (m + 1) : ℝ) * Real.log (N P N1 m)) := by rw [hsucc]
-          _ ≤ (Q P (m + 2) : ℝ) ^ 2 * ((Q P (m + 2) : ℝ) * Real.log (N P N1 m)) :=
-              mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right hQQ (by linarith))
-                (by positivity)
-          _ = (Q P (m + 2) : ℝ) ^ 3 * Real.log (N P N1 m) := by ring
-      have hQm2 : (1 : ℝ) ≤ (Q P (m + 2) : ℝ) := by
-        have : 1 ≤ Q P (m + 2) := by unfold Q; omega
-        exact_mod_cast this
-      have hQq : (Q P (m + 2) : ℝ) ≤ q3 * (m : ℝ) := by
-        have e : (Q P (m + 2) : ℝ) = (P.q0 : ℝ) + (m : ℝ) + 2 := by unfold Q; push_cast; ring
-        have e2 : q3 * (m : ℝ) = (P.q0 : ℝ) * (m : ℝ) + 3 * (m : ℝ) := by rw [hq3_def]; ring
-        have hqm : (P.q0 : ℝ) * 1 ≤ (P.q0 : ℝ) * (m : ℝ) :=
-          mul_le_mul_of_nonneg_left hm1 (by positivity)
-        rw [e, e2]; linarith
-      have hbQ' : (b : ℝ) + 1 ≤ (Q P (m + 1) : ℝ) := by
-        have : b + 1 ≤ Q P (m + 1) := by unfold Q at hbQ ⊢; omega
-        exact_mod_cast this
-      have hs1 : a * Real.exp ((Q P (m + 1) : ℝ) * Real.log (N P N1 m) / 16) ≤ S.sigma (m + 1) := by
-        have := hsigL (m + 1) (by omega); rwa [hsucc] at this
-      have hmid0 := middle_stage_term_le hb hy1 hbQ' ha haA (hL0 (m + 2) (by omega)).le hL
-        hQm2 hQq hq3 hym (hS.sigma_pos _) (hsigU m hm) hs1
-      have hyPi : Real.log (N P N1 m) ^ 10 ≤ gaugePi P N1 m := by
-        obtain ⟨m', rfl⟩ : ∃ m', m = m' + 1 := ⟨m - 1, by omega⟩
-        rw [Skeleton.StageAux.ScheduleItemsS2c.gaugePi_succ]
-        have hN : 1 ≤ N P N1 m' := by
-          rcases Nat.eq_zero_or_pos m' with h | h
-          · subst h; exact one_le_N_zero P N1 hP
-          · exact (hN1lt m' h).le
-        have h4 : 1 ≤ N P N1 m' ^ 4 := one_le_pow₀ hN
-        have h10 : 0 ≤ Real.log (N P N1 (m' + 1)) ^ 10 := pow_nonneg (zero_le_one.trans hy1) 10
-        calc Real.log (N P N1 (m' + 1)) ^ 10 =
-              1 * Real.log (N P N1 (m' + 1)) ^ 10 := (one_mul _).symm
-          _ ≤ N P N1 m' ^ 4 * Real.log (N P N1 (m' + 1)) ^ 10 := mul_le_mul_of_nonneg_right h4 h10
-      calc lam (m + 2) * X (m + 2) ^ b
-          ≤ logGain P N1 k (m + 2) ^ (2 * b + 2) * S.sigma m ^ (b + 1) / S.sigma (m + 1) := hterm
-        _ ≤ (q3 ^ 12 * (A ^ 2 / a)) ^ b * Real.log (N P N1 m) ^ (10 * b) := hmid0
-        _ ≤ (q3 ^ 12 * (A ^ 2 / a)) ^ b * gaugePi P N1 m ^ b := by
-            rw [pow_mul]
-            exact mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (by positivity) hyPi b)
-                (by positivity)
-    set f : ℕ → ℝ := fun l ↦ crossTerm lam X b l with hf_def
-    set x : ℕ → ℝ := fun l ↦ Real.log (N P N1 (l - 2)) with hx_def
-    have hf0 : ∀ l, 0 ≤ f l := by
-      intro l
-      rcases Nat.eq_zero_or_pos l with h | h
-      · subst h; simp only [hf_def, crossTerm_zero]; exact le_rfl
-      · simp only [hf_def, crossTerm_of_one_le _ _ _ h]
-        exact mul_nonneg (hlam0 l h) (pow_nonneg (hX0 l h) _)
-    have hfx : ∀ l, m + 3 ≤ l → f l ≤ Real.exp (-(x l / 64)) := by
-      intro l hl
-      simp only [hf_def, hx_def, crossTerm_of_one_le _ _ _ (show 1 ≤ l by omega)]
-      have hbQ' : (b : ℝ) + 1 + 0 + 1 / 2 ≤ (Q P (l - 1) : ℝ) := by
-        have h2 : b + 2 ≤ Q P (l - 1) := by unfold Q at hbQ ⊢; omega
-        have : ((b + 2 : ℕ) : ℝ) ≤ (Q P (l - 1) : ℝ) := by exact_mod_cast h2
-        push_cast at this; linarith
-      have h := hdecay l (by omega) b 0 le_rfl hbQ'
-      rw [Real.rpow_zero, mul_one] at h
-      exact h
-    have hgrow : ∀ l, m + 3 ≤ l → x l + 64 ≤ x (l + 1) := by
-      intro l hl
-      simp only [hx_def]
-      rw [show l + 1 - 2 = l - 2 + 1 from by omega,
-          lem418a_log_N_succ' P N1 (show 1 ≤ l - 2 by omega)]
-      have hQ3r : (3 : ℝ) ≤ (Q P (l - 2 + 1) : ℝ) := by
-        have : 3 ≤ Q P (l - 2 + 1) := by unfold Q; have := hP.q0_large; omega
-        exact_mod_cast this
-      have hx32 : 32 ≤ Real.log (N P N1 (l - 2)) :=
-        le_trans (by linarith) (hlogNj (l - 2) (by omega))
-      have h3x : 3 * Real.log (N P N1 (l - 2)) ≤
-          (Q P (l - 2 + 1) : ℝ) * Real.log (N P N1 (l - 2)) :=
-        mul_le_mul_of_nonneg_right hQ3r (by linarith)
-      linarith
-    have hx0' : 0 ≤ x (m + 3) := by grind
-    obtain ⟨hsumT, htail⟩ := summable_tail_of_le_exp_neg (L0 := m + 3) hf0 hfx hgrow
-    obtain ⟨hsumAll, hsplit⟩ := tsum_split_of_summable_tail hsumT
-    refine ⟨hsumAll, ?_⟩
-    change (∑' l, f l) ≤ C ^ b * gaugePi P N1 m ^ b
-    have e3 : m + 3 = (m + 2) + 1 := rfl
-    rw [hsplit, e3, sum_range_crossTerm, Finset.sum_Icc_succ_top (show 1 ≤ m + 2 by omega)]
-    have htail1 : (∑' l, f (l + (m + 2 + 1))) ≤ 2 := by
-      refine htail.trans ?_
-      have : Real.exp (-(x (m + 2 + 1) / 64)) ≤ 1 := Real.exp_le_one_iff.2 (by linarith)
-      linarith
-    have hPib : 1 ≤ gaugePi P N1 m ^ b := one_le_pow₀ hPi1
-    calc (∑ l ∈ Finset.Icc 1 (m + 1), lam l * X l ^ b) + lam (m + 1 + 1) * X (m + 1 + 1) ^ b +
-          ∑' l, f (l + (m + 2 + 1))
-        ≤ (P.cLam * P.Lambda1 * P.sStar + 1) * gaugePi P N1 m ^ b + (q3 ^ 12 * (A ^ 2 / a)) ^ b *
-          gaugePi P N1 m ^ b +
-            2 * gaugePi P N1 m ^ b := by linarith
-      _ = ((q3 ^ 12 * (A ^ 2 / a)) ^ b + (P.cLam * P.Lambda1 * P.sStar + 1 + 2)) *
-          gaugePi P N1 m ^ b := by ring
-      _ ≤ C ^ b * gaugePi P N1 m ^ b :=
-          mul_le_mul_of_nonneg_right (pow_add_le_add_pow hu0 (by linarith) hb) (by positivity)
+    have hmid : lam (m + 2) * X (m + 2) ^ b ≤ (q3 ^ 12 * (A ^ 2 / a)) ^ b * gaugePi P N1 m ^ b :=
+      steeringSum_mid_le hP hS ha haA hq3_def hm hb hbQ hN1lt (hS15 m hm).2.2.1
+        (hL3 (m + 2) (by omega)) (hL0 _ (by omega)) (hX0 _ (by omega)) (hsigU m hm)
+        (hsigL (m + 1) (by omega))
+    exact steeringSum_split_le hP hb hbQ hlam0 hX0 hdecay hlogNj (by linarith) hnear hmid hPi1
+      hu0 hw1
 
 end SteeringSumsStatement
 

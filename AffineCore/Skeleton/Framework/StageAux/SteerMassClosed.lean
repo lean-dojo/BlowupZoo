@@ -135,192 +135,64 @@ private theorem calG_split_of_ramps {P : DesignParams} {N1 : ℝ} {k : ℕ → �
     rw [Nat.add_sub_cancel]
   rw [e1, e2, add_comm]
 
-/-- The steer masses of stage `n + 1` in the closed standing, given for every kick the model
-hypotheses of the read-off model with its end at `tB` and `chiOne > 0`, the hypotheses of Lemma 4.14
-up to `tB`, the mass links, and the model row bounding `∫ |ksteer|` by `1 + K δ` and `∫ |W|` by
-`1/2 + K δ` for every model at size `δ ≤ δ₀`, with the model size of the letters below `δ₀`. -/
-theorem steerMasses_of_standing {W : StageWindows} {L : StageAnalysis.StageLetters}
-    {P : DesignParams} {ε εs N1 : ℝ} {k : ℕ → ℕ} {n : ℕ}
-    (s : GenSlots.GenClosedStanding W L P ε εs N1 k n)
-    (hM : ∀ lam ∈ Icc 0 ((Protocol.readout W P N1 k).lamMax P N1 k (n + 1)),
-      (steerSystemOf P N1 k (Protocol.familyReadout W P N1 k (n + 1) lam) (n + 1) lam
-        ((Protocol.readout W P N1 k).tB (n + 1))).ModelHyp
-          (⟨P.eta, P.eta2⟩ : SteerProfiles) P.cLam ((1 + L.kRed + L.kChi1 + L.kW0 + L.kV0) * εs) ∧
-        (steerSystemOf P N1 k (Protocol.familyReadout W P N1 k (n + 1) lam) (n + 1) lam
-          ((Protocol.readout W P N1 k).tB (n + 1))).tauEnd =
-          (steerSystemOf P N1 k (Protocol.familyReadout W P N1 k (n + 1) lam) (n + 1) lam
-            ((Protocol.readout W P N1 k).tB (n + 1))).steerEnd ∧
-        0 < chiOne (Protocol.familyReadout W P N1 k (n + 1) lam) (n + 1))
-    (hH : ∀ lam ∈ Icc 0 ((Protocol.readout W P N1 k).lamMax P N1 k (n + 1)),
-      StageAnalysis.SteerReductionHyp W L P ε εs N1 k
-        (Protocol.familyReadout W P N1 k (n + 1) lam) (n + 1) lam
-        ((Protocol.readout W P N1 k).tB (n + 1)))
-    {K δ₀ : ℝ} (ml : MassLinks L εs K)
-    (hrow : ∀ δ : ℝ, 0 < δ → δ ≤ δ₀ →
-      ∀ M : SteerSystem, M.ModelHyp (⟨P.eta, P.eta2⟩ : SteerProfiles) P.cLam δ →
-      (∫ τ in (0 : ℝ)..M.tauEnd, |M.ksteer τ|) ≤ 1 + K * δ ∧
-      (∫ τ in (0 : ℝ)..M.tauEnd, |M.W τ|) ≤ 1 / 2 + K * δ)
-    (hsm : (1 + L.kRed + L.kChi1 + L.kW0 + L.kV0) * εs ≤ δ₀) :
-    StageAnalysis.SteerMasses W L P εs N1 k (n + 1) := by
-  intro lam hlam
-  obtain ⟨hMH, _, hχ1pos⟩ := hM lam hlam
-  have hhyp := hH lam hlam
-  have htInA : (Protocol.readout W P N1 k).tIn (n + 1) ≤
-      (Protocol.readout W P N1 k).tA (n + 1) := by
-    rw [Bridge.readout_tIn_succ, Bridge.readout_tA_succ];
-        exact (GenDict.times_order_of_standing s).1
-  obtain ⟨Hreg, -⟩ := GenDict.genDictSlot_of _ _ _ _ _ _ _ _ s
-  have hF := SteerClosedFacts.facts_of_hyp s.hW s.hP s.hsmall s.hschedF s.noDefault hhyp
-  obtain ⟨-, h2m, hHyp, hB, hBJ, _, _, -, _, _, hsteer, hχ1, -, -, hκ1, _, he4, -, -, hwin⟩ := hhyp
+/-- The blend of stage `n + 1` of the family readout lasts `1/Γ`: `tOne - tA = 1/Γ`. -/
+private theorem family_tOne_sub_tA (W : StageWindows) (P : DesignParams) (N1 : ℝ)
+    (k : ℕ → ℕ) (n : ℕ) (lam : ℝ) :
+    (Protocol.familyReadout W P N1 k (n + 1) lam).tOne (n + 1) -
+      (Protocol.familyReadout W P N1 k (n + 1) lam).tA (n + 1) =
+      1 / (Protocol.familyReadout W P N1 k (n + 1) lam).Gam P N1 k (n + 1) := by
   have hT := Protocol.familyReadout_times W P N1 k (n + 1) lam
   have htA : (Protocol.familyReadout W P N1 k (n + 1) lam).tA (n + 1) =
       (Protocol.readout W P N1 k).tA (n + 1) := by rw [hT.2.2.1]
   have htOne : (Protocol.familyReadout W P N1 k (n + 1) lam).tOne (n + 1) =
       (Protocol.readout W P N1 k).tOne (n + 1) := by rw [hT.2.2.2.1]
-  have htB : (Protocol.familyReadout W P N1 k (n + 1) lam).tB (n + 1) =
-      (Protocol.readout W P N1 k).tB (n + 1) := by rw [hT.2.2.2.2.1]
   have hσR : (Protocol.familyReadout W P N1 k (n + 1) lam).sigma =
       (Protocol.readout W P N1 k).sigma := hT.2.2.2.2.2.2
-  have hsTilt : (Protocol.familyReadout W P N1 k (n + 1) lam).sTilt P N1 k (n + 1) =
-      (Protocol.readout W P N1 k).sTilt P N1 k (n + 1) := by
-    unfold SkeletonReadout.sTilt; rw [hσR]
-  have hn1 : n + 1 - 1 = n := Nat.add_sub_cancel n 1
-  have hGboxRow : ∀ lam ∈ Icc 0 ((Protocol.readout W P N1 k).lamMax P N1 k (n + 1)), ∀ t' : ℝ,
-      StageAnalysis.GrowthBox W L P ε εs N1 k
-          (Protocol.familyReadout W P N1 k (n + 1) lam) (n + 1) t' :=
-    fun lam hlam t' ↦ (s.stepG lam hlam t').2
-  have hBdriftRow : ∀ lam ∈ Icc 0 ((Protocol.readout W P N1 k).lamMax P N1 k (n + 1)), ∀ t' : ℝ,
-      StageAnalysis.BlendDrift W L P ε εs N1 k
-          (Protocol.familyReadout W P N1 k (n + 1) lam) (n + 1) t' :=
-    fun lam hlam t' ↦ (s.stepB lam hlam t').2.1
-  have hcontrol :
-      ∀ t ∈ Icc ((Protocol.readout W P N1 k).tIn (n + 1)) ((Protocol.readout W P N1 k).tA (n + 1)),
-      (Protocol.familyReadout W P N1 k (n + 1) lam).psidot t =
-        (Protocol.familyReadout W P N1 k (n + 1) lam).feedback P N1 k (n + 1 - 1) t := by
-    intro t ht
-    rw [hn1]
-    rw [Bridge.readout_tIn_succ, Bridge.readout_tA_succ] at ht
-    have hB' : StageAnalysis.BootB W P ε N1 k (Protocol.familyReadout W P N1 k (n + 1) lam) (n + 1)
-        (Protocol.Readout.tB (Protocol.protocolData W.CS P N1 k) n) := by
-      rw [← Bridge.readout_tB_succ]; exact hB
-    exact FamilyDict.fam_growth_control_of_bootB W P ε N1 k lam s.hn Hreg le_rfl hB'
-      ⟨ht.1,
-        ht.2.trans ((GenDict.times_order_of_standing s).2.1.trans
-          (GenDict.times_order_of_standing s).2.2)⟩ ht.2
-  have hBpos : 0 < 1 + L.kRed + L.kChi1 + L.kW0 + L.kV0 := by
-    have := s.hL.kRed_pos; have := s.hL.kChi1_pos; have := s.hL.kW0_pos; have := s.hL.kV0_pos
-    linarith
-  have hδpos : 0 < (1 + L.kRed + L.kChi1 + L.kW0 + L.kV0) * εs := mul_pos hBpos s.hεs
-  obtain ⟨hk, hWm⟩ := hrow _ hδpos hsm _ hMH
-  have hσ : 0 < (Protocol.familyReadout W P N1 k (n + 1) lam).sigma (n + 1 - 1) := by
-    rw [hn1]; exact hF.sigma_pos
-  have hsin := hF.sinTilt_pos
-  have hΓ : (Protocol.familyReadout W P N1 k (n + 1) lam).Gam P N1 k (n + 1) =
-      (Protocol.familyReadout W P N1 k (n + 1) lam).sigma (n + 1 - 1) *
-      sinTilt P N1 k (Protocol.familyReadout W P N1 k (n + 1) lam) (n + 1) := by
-    rw [hn1]; exact hF.Gam_eq
-  have hΓ0 := hF.Gam_pos
-  have hΛ := hF.Lam_pos
-  have hN : N P N1 (n + 1) ≠ 0 := hF.N_ne (n + 1) (by omega)
-  have hχlo : 1 - L.kChi1 * εs ≤
-      chiOne (Protocol.familyReadout W P N1 k (n + 1) lam) (n + 1) := hχ1.1
-  have hχhi : chiOne (Protocol.familyReadout W P N1 k (n + 1) lam) (n + 1) ≤
-      1 + L.kChi1 * εs := hχ1.2
-  have hδ' : L.kChi1 * εs < 1 := by linarith [ml.small_chi1]
-  have htIn : (Protocol.familyReadout W P N1 k (n + 1) lam).tIn (n + 1) =
-      Protocol.Readout.tIn (Protocol.protocolData W.CS P N1 k) n := hF.tIn_eq
-  have htOneR : (Protocol.familyReadout W P N1 k (n + 1) lam).tOne (n + 1) =
-      Protocol.Readout.tOne (Protocol.protocolData W.CS P N1 k) n := hF.tOne_eq
-  have htBR : (Protocol.familyReadout W P N1 k (n + 1) lam).tB (n + 1) =
-      Protocol.Readout.tB (Protocol.protocolData W.CS P N1 k) n := hF.tB_eq
-  have ht1b : (Protocol.familyReadout W P N1 k (n + 1) lam).tOne (n + 1) ≤
-      (Protocol.familyReadout W P N1 k (n + 1) lam).tB (n + 1) := by
-    rw [htOneR, htBR]; exact hF.tOne_le.trans hF.le_tB
-  have htb1 : 1 ≤ (Protocol.familyReadout W P N1 k (n + 1) lam).Gam P N1 k (n + 1) *
-      ((Protocol.familyReadout W P N1 k (n + 1) lam).tB (n + 1) -
-        (Protocol.familyReadout W P N1 k (n + 1) lam).tOne (n + 1)) := by
-    rw [hF.tB_eq_tOne]
-    have : (Protocol.familyReadout W P N1 k (n + 1) lam).Gam P N1 k (n + 1) *
-        ((Protocol.familyReadout W P N1 k (n + 1) lam).tOne (n + 1) +
-          (1 + (SkeletonReadout.Lam P N1 k (n + 1))⁻¹) /
-          (Protocol.familyReadout W P N1 k (n + 1) lam).Gam P N1 k (n + 1) -
-        (Protocol.familyReadout W P N1 k (n + 1) lam).tOne (n + 1)) =
-          1 + (SkeletonReadout.Lam P N1 k (n + 1))⁻¹ := by
-      field_simp
-      ring
-    rw [this]
-    have : 0 ≤ (SkeletonReadout.Lam P N1 k (n + 1))⁻¹ := inv_nonneg.2 hΛ.le
-    linarith
   have hGamRS : (Protocol.familyReadout W P N1 k (n + 1) lam).Gam P N1 k (n + 1) =
       (Protocol.readout W P N1 k).Gam P N1 k (n + 1) := by
     unfold SkeletonReadout.Gam; rw [hσR]
-  have hlen : (Protocol.familyReadout W P N1 k (n + 1) lam).tOne (n + 1) -
-      (Protocol.familyReadout W P N1 k (n + 1) lam).tA (n + 1) =
-      1 / (Protocol.familyReadout W P N1 k (n + 1) lam).Gam P N1 k (n + 1) := by
-    rw [htOne, htA, hGamRS, Bridge.readout_tOne_succ, Bridge.readout_tA_succ,
-        ReadoutDict.readout_Gam_succ,
-      (Bridge.stage_times_eq (Protocol.protocolData W.CS P N1 k) n).2.1,
-        (Bridge.stage_times_eq (Protocol.protocolData W.CS P N1 k) n).2.2.1]
-    change (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) n).ta
-        (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th +
-        (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) n).inp.blendLen /
-        (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) n).inp.Gam -
-          (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) n).ta
-          (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th =
-      1 / (Protocol.Readout.inputs (Protocol.protocolData W.CS P N1 k) n).Gam
-    rw [show (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) n).inp =
-        Protocol.Readout.inputs (Protocol.protocolData W.CS P N1 k) n from rfl,
-      ReadoutDict.inputs_blendLen]
-    ring
-  have htAle : (Protocol.familyReadout W P N1 k (n + 1) lam).tA (n + 1) ≤
-      (Protocol.familyReadout W P N1 k (n + 1) lam).tOne (n + 1) := by
-    have : 0 < 1 / (Protocol.familyReadout W P N1 k (n + 1) lam).Gam P N1 k (n + 1) := by positivity
-    linarith
-  have hsteer' :
-      ∀ t ∈ Icc ((Protocol.familyReadout W P N1 k (n + 1) lam).tOne (n + 1))
-      ((Protocol.familyReadout W P N1 k (n + 1) lam).tB (n + 1)),
-      ((Protocol.familyReadout W P N1 k (n + 1) lam).zeta (n + 1) t) 0 =
-        (Protocol.familyReadout W P N1 k (n + 1) lam).ZsteerAt P N1 k (n + 1) lam t := by
-    rw [htB]; exact hsteer
-  have hRin :
+  rw [htOne, htA, hGamRS, Bridge.readout_tOne_succ, Bridge.readout_tA_succ,
+      ReadoutDict.readout_Gam_succ,
+    (Bridge.stage_times_eq (Protocol.protocolData W.CS P N1 k) n).2.1,
+      (Bridge.stage_times_eq (Protocol.protocolData W.CS P N1 k) n).2.2.1]
+  change (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) n).ta
+      (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th +
+      (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) n).inp.blendLen /
+      (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) n).inp.Gam -
+        (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) n).ta
+        (Protocol.protocolData W.CS P N1 k).pr (Protocol.protocolData W.CS P N1 k).th =
+    1 / (Protocol.Readout.inputs (Protocol.protocolData W.CS P N1 k) n).Gam
+  rw [show (Protocol.Readout.stageSetup (Protocol.protocolData W.CS P N1 k) n).inp =
+      Protocol.Readout.inputs (Protocol.protocolData W.CS P N1 k) n from rfl,
+    ReadoutDict.inputs_blendLen]
+  ring
+
+/-- On the window `[tA, tB]` of stage `n + 1`, the top coefficient of the family readout is
+`calG / (N ‖ζ‖)`, and its rescaled form `ahat` is continuous there. -/
+private theorem acoef_window {W : StageWindows} {P : DesignParams} {εs N1 : ℝ} {k : ℕ → ℕ}
+    {n : ℕ} {lam : ℝ} (hP : P.Admissible)
+    (hF : SteerClosedFacts.SteerFacts W P εs N1 k n lam ((Protocol.readout W P N1 k).tB (n + 1)))
+    (hRin :
       ∀ t ∈ Icc ((Protocol.familyReadout W P N1 k (n + 1) lam).tA (n + 1)) ((Protocol.familyReadout
         W P N1 k (n + 1) lam).tB (n + 1)),
       (Protocol.familyReadout W P N1 k (n + 1) lam).tIn (n + 1) ≤ t ∧
-      t ≤ (Protocol.readout W P N1 k).tB (n + 1) := by
-    intro t ht
-    refine ⟨?_, by rw [← htB]; exact ht.2⟩
-    rw [show (Protocol.familyReadout W P N1 k (n + 1) lam).tIn =
-        (Protocol.readout W P N1 k).tIn from hT.2.1]; rw [htA] at ht; exact htInA.trans ht.1
-  have hwin' :
-      ∀ t ∈ Icc ((Protocol.familyReadout W P N1 k (n + 1) lam).tA (n + 1)) ((Protocol.familyReadout
-        W P N1 k (n + 1) lam).tB (n + 1)),
-      0 ≤ kappa (Protocol.familyReadout W P N1 k (n + 1) lam) (n + 1) t ∧
-      kappa (Protocol.familyReadout W P N1 k (n + 1) lam) (n + 1) t ≤
-      sinTilt P N1 k (Protocol.familyReadout W P N1 k (n + 1) lam) (n + 1) ∧
-        |epsA P N1 (Protocol.familyReadout W P N1 k (n + 1) lam) (n + 1) t| ≤ L.kEpsA * εs := by
-    intro t ht
-    have h := hwin t (hRin t ht)
-    refine ⟨?_, h.2.1, h.2.2⟩
-    have hk : L.kKappa * εs ≤ 1 / 2 := s.hsmall.halfKappa
-    have : 0 ≤ (1 - L.kKappa * εs) * sinTilt P N1 k (Protocol.familyReadout W P N1 k (n + 1) lam)
-        (n + 1) := mul_nonneg (by linarith) hsin.le
-    exact this.trans h.1
-  have hpr := Stage1SteerMass.ProfileFacts.of_admissible s.hP
-  have h413b := (s.oldStrain lam hlam ((Protocol.readout W P N1 k).tB (n + 1))).2.1 h2m hBJ hHyp hB
-  have hold :
-      ∀ t ∈ Icc ((Protocol.familyReadout W P N1 k (n + 1) lam).tA (n + 1)) ((Protocol.familyReadout
-        W P N1 k (n + 1) lam).tB (n + 1)),
-      |(Protocol.familyReadout W P N1 k (n + 1) lam).calG P N1 k (n + 1) t -
-          (Protocol.familyReadout W P N1 k (n + 1) lam).Aamp P N1 (n + 1 - 1) t *
-          Real.sin ((Protocol.familyReadout W P N1 k (n + 1) lam).vartheta (n + 1) t)| ≤
-        L.kOldGrad * εs * (Protocol.familyReadout W P N1 k (n + 1) lam).sigma (n + 1 - 1) ^ 2 *
-          (Protocol.familyReadout W P N1 k (n + 1) lam).sTilt P N1 k (n + 1) := by
-    intro t ht
-    obtain ⟨h1, h2⟩ := hRin t ht
-    have hcl := (h413b t ⟨h1, h2⟩).2.2.2.2.2.2.1
-    have hramp := SteerSystemBridge.ramp_eq_one_of_hypH hHyp.1 hpr.eta_one h1
-    rw [calG_split_of_ramps (by omega) hramp, add_sub_cancel_left]
-    exact hcl
+      t ≤ (Protocol.readout W P N1 k).tB (n + 1)) :
+    (∀ t ∈ Icc ((Protocol.readout W P N1 k).tA (n + 1)) ((Protocol.readout W P N1 k).tB (n + 1)),
+      (Protocol.familyReadout W P N1 k (n + 1) lam).acoef P N1 k (n + 1) t =
+        (Protocol.familyReadout W P N1 k (n + 1) lam).calG P N1 k (n + 1) t /
+        (N P N1 (n + 1) * ‖(Protocol.familyReadout W P N1 k (n + 1) lam).zeta (n + 1) t‖)) ∧
+    ContinuousOn (fun t ↦
+      (Protocol.familyReadout W P N1 k (n + 1) lam).ahat P N1 k (n + 1) t)
+      (Icc ((Protocol.readout W P N1 k).tA (n + 1)) ((Protocol.readout W P N1 k).tB (n + 1))) := by
+  have hT := Protocol.familyReadout_times W P N1 k (n + 1) lam
+  have htA : (Protocol.familyReadout W P N1 k (n + 1) lam).tA (n + 1) =
+      (Protocol.readout W P N1 k).tA (n + 1) := by rw [hT.2.2.1]
+  have htB : (Protocol.familyReadout W P N1 k (n + 1) lam).tB (n + 1) =
+      (Protocol.readout W P N1 k).tB (n + 1) := by rw [hT.2.2.2.2.1]
+  have hN : N P N1 (n + 1) ≠ 0 := hF.N_ne (n + 1) (by omega)
+  have htIn : (Protocol.familyReadout W P N1 k (n + 1) lam).tIn (n + 1) =
+      Protocol.Readout.tIn (Protocol.protocolData W.CS P N1 k) n := hF.tIn_eq
+  have hpr := Stage1SteerMass.ProfileFacts.of_admissible hP
   have hthN : (Protocol.protocolData W.CS P N1 k).th.Nonneg := Protocol.thresholdsOfRecord_nonneg
   have hth3 : 0 ≤ (Protocol.protocolData W.CS P N1 k).th.detLo ∧
       0 ≤ (Protocol.protocolData W.CS P N1 k).th.lenLo ∧
@@ -440,6 +312,79 @@ theorem steerMasses_of_standing {W : StageWindows} {L : StageAnalysis.StageLette
         (Protocol.familyReadout W P N1 k (n + 1) lam).sigma (n + 1 - 1)
     rw [hac]
     field_simp
+  exact ⟨hacoef, hacont⟩
+
+/-- In the closed standing, on the blend `[tA, tOne]` of stage `n + 1` the exponential of the
+family readout rate `rho` stays in `[1 - (2 kGrowthDrift + kBlendDrift) εs, 23/12]`. -/
+private theorem blend_exp_window
+    {W : StageWindows} {L : StageAnalysis.StageLetters} {P : DesignParams} {ε εs N1 : ℝ}
+    {k : ℕ → ℕ} {n : ℕ} (s : GenSlots.GenClosedStanding W L P ε εs N1 k n) {K : ℝ}
+    (ml : MassLinks L εs K) {lam : ℝ}
+    (hlam : lam ∈ Icc 0 ((Protocol.readout W P N1 k).lamMax P N1 k (n + 1)))
+    (hhyp : StageAnalysis.SteerReductionHyp W L P ε εs N1 k
+      (Protocol.familyReadout W P N1 k (n + 1) lam) (n + 1) lam
+      ((Protocol.readout W P N1 k).tB (n + 1))) :
+    ∀ t ∈ Icc ((Protocol.readout W P N1 k).tA (n + 1)) ((Protocol.readout W P N1 k).tOne (n + 1)),
+      1 - (2 * L.kGrowthDrift + L.kBlendDrift) * εs ≤
+        Real.exp ((Protocol.familyReadout W P N1 k (n + 1) lam).rho (n + 1) t) ∧
+        Real.exp ((Protocol.familyReadout W P N1 k (n + 1) lam).rho (n + 1) t) ≤ 23 / 12 := by
+  have htInA : (Protocol.readout W P N1 k).tIn (n + 1) ≤
+      (Protocol.readout W P N1 k).tA (n + 1) := by
+    rw [Bridge.readout_tIn_succ, Bridge.readout_tA_succ];
+        exact (GenDict.times_order_of_standing s).1
+  obtain ⟨Hreg, -⟩ := GenDict.genDictSlot_of _ _ _ _ _ _ _ _ s
+  have hF := SteerClosedFacts.facts_of_hyp s.hW s.hP s.hsmall s.hschedF s.noDefault hhyp
+  obtain ⟨-, h2m, hHyp, hB, hBJ, -⟩ := hhyp
+  have hT := Protocol.familyReadout_times W P N1 k (n + 1) lam
+  have htA : (Protocol.familyReadout W P N1 k (n + 1) lam).tA (n + 1) =
+      (Protocol.readout W P N1 k).tA (n + 1) := by rw [hT.2.2.1]
+  have htOne : (Protocol.familyReadout W P N1 k (n + 1) lam).tOne (n + 1) =
+      (Protocol.readout W P N1 k).tOne (n + 1) := by rw [hT.2.2.2.1]
+  have htB : (Protocol.familyReadout W P N1 k (n + 1) lam).tB (n + 1) =
+      (Protocol.readout W P N1 k).tB (n + 1) := by rw [hT.2.2.2.2.1]
+  have hσR : (Protocol.familyReadout W P N1 k (n + 1) lam).sigma =
+      (Protocol.readout W P N1 k).sigma := hT.2.2.2.2.2.2
+  have hsTilt : (Protocol.familyReadout W P N1 k (n + 1) lam).sTilt P N1 k (n + 1) =
+      (Protocol.readout W P N1 k).sTilt P N1 k (n + 1) := by
+    unfold SkeletonReadout.sTilt; rw [hσR]
+  have hn1 : n + 1 - 1 = n := Nat.add_sub_cancel n 1
+  have hGboxRow : ∀ lam ∈ Icc 0 ((Protocol.readout W P N1 k).lamMax P N1 k (n + 1)), ∀ t' : ℝ,
+      StageAnalysis.GrowthBox W L P ε εs N1 k
+          (Protocol.familyReadout W P N1 k (n + 1) lam) (n + 1) t' :=
+    fun lam hlam t' ↦ (s.stepG lam hlam t').2
+  have hBdriftRow : ∀ lam ∈ Icc 0 ((Protocol.readout W P N1 k).lamMax P N1 k (n + 1)), ∀ t' : ℝ,
+      StageAnalysis.BlendDrift W L P ε εs N1 k
+          (Protocol.familyReadout W P N1 k (n + 1) lam) (n + 1) t' :=
+    fun lam hlam t' ↦ (s.stepB lam hlam t').2.1
+  have hcontrol :
+      ∀ t ∈ Icc ((Protocol.readout W P N1 k).tIn (n + 1)) ((Protocol.readout W P N1 k).tA (n + 1)),
+      (Protocol.familyReadout W P N1 k (n + 1) lam).psidot t =
+        (Protocol.familyReadout W P N1 k (n + 1) lam).feedback P N1 k (n + 1 - 1) t := by
+    intro t ht
+    rw [hn1]
+    rw [Bridge.readout_tIn_succ, Bridge.readout_tA_succ] at ht
+    have hB' : StageAnalysis.BootB W P ε N1 k (Protocol.familyReadout W P N1 k (n + 1) lam) (n + 1)
+        (Protocol.Readout.tB (Protocol.protocolData W.CS P N1 k) n) := by
+      rw [← Bridge.readout_tB_succ]; exact hB
+    exact FamilyDict.fam_growth_control_of_bootB W P ε N1 k lam s.hn Hreg le_rfl hB'
+      ⟨ht.1,
+        ht.2.trans ((GenDict.times_order_of_standing s).2.1.trans
+          (GenDict.times_order_of_standing s).2.2)⟩ ht.2
+  have hσ : 0 < (Protocol.familyReadout W P N1 k (n + 1) lam).sigma (n + 1 - 1) := by
+    rw [hn1]; exact hF.sigma_pos
+  have hΓ0 := hF.Gam_pos
+  have htOneR : (Protocol.familyReadout W P N1 k (n + 1) lam).tOne (n + 1) =
+      Protocol.Readout.tOne (Protocol.protocolData W.CS P N1 k) n := hF.tOne_eq
+  have htBR : (Protocol.familyReadout W P N1 k (n + 1) lam).tB (n + 1) =
+      Protocol.Readout.tB (Protocol.protocolData W.CS P N1 k) n := hF.tB_eq
+  have ht1b : (Protocol.familyReadout W P N1 k (n + 1) lam).tOne (n + 1) ≤
+      (Protocol.familyReadout W P N1 k (n + 1) lam).tB (n + 1) := by
+    rw [htOneR, htBR]; exact hF.tOne_le.trans hF.le_tB
+  have hlen := family_tOne_sub_tA W P N1 k n lam
+  have htAle : (Protocol.familyReadout W P N1 k (n + 1) lam).tA (n + 1) ≤
+      (Protocol.familyReadout W P N1 k (n + 1) lam).tOne (n + 1) := by
+    have : 0 < 1 / (Protocol.familyReadout W P N1 k (n + 1) lam).Gam P N1 k (n + 1) := by positivity
+    linarith
   have hclos := s.clos lam hlam
   have hs0' : 0 < (Protocol.familyReadout W P N1 k (n + 1) lam).sTilt P N1 k (n + 1) := hF.sTilt_pos
   have hbootB : ∀ t', t' ≤ (Protocol.readout W P N1 k).tB (n + 1) →
@@ -507,6 +452,101 @@ theorem steerMasses_of_standing {W : StageWindows} {L : StageAnalysis.StageLette
     have : 1 - (2 * L.kGrowthDrift + L.kBlendDrift) * εs =
         1 - (2 * (L.kGrowthDrift * εs) + L.kBlendDrift * εs) := by ring
     rw [this]; exact h.1
+  exact hblend
+
+/-- In the closed standing, the letters give the blend bounds of stage `n + 1` of the family
+readout. -/
+private theorem blendBounds_of_closed
+    {W : StageWindows} {L : StageAnalysis.StageLetters} {P : DesignParams} {ε εs N1 : ℝ}
+    {k : ℕ → ℕ} {n : ℕ} (s : GenSlots.GenClosedStanding W L P ε εs N1 k n) {K : ℝ}
+    (ml : MassLinks L εs K) {lam : ℝ}
+    (hlam : lam ∈ Icc 0 ((Protocol.readout W P N1 k).lamMax P N1 k (n + 1)))
+    (hhyp : StageAnalysis.SteerReductionHyp W L P ε εs N1 k
+      (Protocol.familyReadout W P N1 k (n + 1) lam) (n + 1) lam
+      ((Protocol.readout W P N1 k).tB (n + 1))) :
+    BlendBounds P N1 k (Protocol.familyReadout W P N1 k (n + 1) lam) (n + 1)
+      (2 * L.kEpsA + 9 * (2 * L.kGrowthDrift + L.kBlendDrift) + 3 * L.kOldGrad)
+        (2 * L.kBlendPrev) εs := by
+  have hblend := blend_exp_window s ml hlam hhyp
+  have htInA : (Protocol.readout W P N1 k).tIn (n + 1) ≤
+      (Protocol.readout W P N1 k).tA (n + 1) := by
+    rw [Bridge.readout_tIn_succ, Bridge.readout_tA_succ];
+        exact (GenDict.times_order_of_standing s).1
+  have hF := SteerClosedFacts.facts_of_hyp s.hW s.hP s.hsmall s.hschedF s.noDefault hhyp
+  obtain ⟨-, h2m, hHyp, hB, hBJ, -, -, -, -, -, -, -, -, -, -, -, -, -, -, hwin⟩ := hhyp
+  have hT := Protocol.familyReadout_times W P N1 k (n + 1) lam
+  have htA : (Protocol.familyReadout W P N1 k (n + 1) lam).tA (n + 1) =
+      (Protocol.readout W P N1 k).tA (n + 1) := by rw [hT.2.2.1]
+  have htOne : (Protocol.familyReadout W P N1 k (n + 1) lam).tOne (n + 1) =
+      (Protocol.readout W P N1 k).tOne (n + 1) := by rw [hT.2.2.2.1]
+  have htB : (Protocol.familyReadout W P N1 k (n + 1) lam).tB (n + 1) =
+      (Protocol.readout W P N1 k).tB (n + 1) := by rw [hT.2.2.2.2.1]
+  have hσR : (Protocol.familyReadout W P N1 k (n + 1) lam).sigma =
+      (Protocol.readout W P N1 k).sigma := hT.2.2.2.2.2.2
+  have hsTilt : (Protocol.familyReadout W P N1 k (n + 1) lam).sTilt P N1 k (n + 1) =
+      (Protocol.readout W P N1 k).sTilt P N1 k (n + 1) := by
+    unfold SkeletonReadout.sTilt; rw [hσR]
+  have hn1 : n + 1 - 1 = n := Nat.add_sub_cancel n 1
+  have hσ : 0 < (Protocol.familyReadout W P N1 k (n + 1) lam).sigma (n + 1 - 1) := by
+    rw [hn1]; exact hF.sigma_pos
+  have hsin := hF.sinTilt_pos
+  have hΓ0 := hF.Gam_pos
+  have htIn : (Protocol.familyReadout W P N1 k (n + 1) lam).tIn (n + 1) =
+      Protocol.Readout.tIn (Protocol.protocolData W.CS P N1 k) n := hF.tIn_eq
+  have htOneR : (Protocol.familyReadout W P N1 k (n + 1) lam).tOne (n + 1) =
+      Protocol.Readout.tOne (Protocol.protocolData W.CS P N1 k) n := hF.tOne_eq
+  have htBR : (Protocol.familyReadout W P N1 k (n + 1) lam).tB (n + 1) =
+      Protocol.Readout.tB (Protocol.protocolData W.CS P N1 k) n := hF.tB_eq
+  have ht1b : (Protocol.familyReadout W P N1 k (n + 1) lam).tOne (n + 1) ≤
+      (Protocol.familyReadout W P N1 k (n + 1) lam).tB (n + 1) := by
+    rw [htOneR, htBR]; exact hF.tOne_le.trans hF.le_tB
+  have hlen := family_tOne_sub_tA W P N1 k n lam
+  have htAle : (Protocol.familyReadout W P N1 k (n + 1) lam).tA (n + 1) ≤
+      (Protocol.familyReadout W P N1 k (n + 1) lam).tOne (n + 1) := by
+    have : 0 < 1 / (Protocol.familyReadout W P N1 k (n + 1) lam).Gam P N1 k (n + 1) := by positivity
+    linarith
+  have hRin :
+      ∀ t ∈ Icc ((Protocol.familyReadout W P N1 k (n + 1) lam).tA (n + 1)) ((Protocol.familyReadout
+        W P N1 k (n + 1) lam).tB (n + 1)),
+      (Protocol.familyReadout W P N1 k (n + 1) lam).tIn (n + 1) ≤ t ∧
+      t ≤ (Protocol.readout W P N1 k).tB (n + 1) := by
+    intro t ht
+    refine ⟨?_, by rw [← htB]; exact ht.2⟩
+    rw [show (Protocol.familyReadout W P N1 k (n + 1) lam).tIn =
+        (Protocol.readout W P N1 k).tIn from hT.2.1]; rw [htA] at ht; exact htInA.trans ht.1
+  have hwin' :
+      ∀ t ∈ Icc ((Protocol.familyReadout W P N1 k (n + 1) lam).tA (n + 1)) ((Protocol.familyReadout
+        W P N1 k (n + 1) lam).tB (n + 1)),
+      0 ≤ kappa (Protocol.familyReadout W P N1 k (n + 1) lam) (n + 1) t ∧
+      kappa (Protocol.familyReadout W P N1 k (n + 1) lam) (n + 1) t ≤
+      sinTilt P N1 k (Protocol.familyReadout W P N1 k (n + 1) lam) (n + 1) ∧
+        |epsA P N1 (Protocol.familyReadout W P N1 k (n + 1) lam) (n + 1) t| ≤ L.kEpsA * εs := by
+    intro t ht
+    have h := hwin t (hRin t ht)
+    refine ⟨?_, h.2.1, h.2.2⟩
+    have hk : L.kKappa * εs ≤ 1 / 2 := s.hsmall.halfKappa
+    have : 0 ≤ (1 - L.kKappa * εs) * sinTilt P N1 k (Protocol.familyReadout W P N1 k (n + 1) lam)
+        (n + 1) := mul_nonneg (by linarith) hsin.le
+    exact this.trans h.1
+  have hpr := Stage1SteerMass.ProfileFacts.of_admissible s.hP
+  have h413b := (s.oldStrain lam hlam ((Protocol.readout W P N1 k).tB (n + 1))).2.1 h2m hBJ hHyp hB
+  have hold :
+      ∀ t ∈ Icc ((Protocol.familyReadout W P N1 k (n + 1) lam).tA (n + 1)) ((Protocol.familyReadout
+        W P N1 k (n + 1) lam).tB (n + 1)),
+      |(Protocol.familyReadout W P N1 k (n + 1) lam).calG P N1 k (n + 1) t -
+          (Protocol.familyReadout W P N1 k (n + 1) lam).Aamp P N1 (n + 1 - 1) t *
+          Real.sin ((Protocol.familyReadout W P N1 k (n + 1) lam).vartheta (n + 1) t)| ≤
+        L.kOldGrad * εs * (Protocol.familyReadout W P N1 k (n + 1) lam).sigma (n + 1 - 1) ^ 2 *
+          (Protocol.familyReadout W P N1 k (n + 1) lam).sTilt P N1 k (n + 1) := by
+    intro t ht
+    obtain ⟨h1, h2⟩ := hRin t ht
+    have hcl := (h413b t ⟨h1, h2⟩).2.2.2.2.2.2.1
+    have hramp := SteerSystemBridge.ramp_eq_one_of_hypH hHyp.1 hpr.eta_one h1
+    rw [calG_split_of_ramps (by omega) hramp, add_sub_cancel_left]
+    exact hcl
+  have hacont := (acoef_window s.hP hF hRin).2
+  have hclos := s.clos lam hlam
+  have hs0' : 0 < (Protocol.familyReadout W P N1 k (n + 1) lam).sTilt P N1 k (n + 1) := hF.sTilt_pos
   have hkA0 : 0 ≤ L.kEpsA * εs := mul_nonneg ml.kEpsA_nonneg ml.εs_nonneg
   have hkρ0 : 0 ≤ (2 * L.kGrowthDrift + L.kBlendDrift) * εs :=
     mul_nonneg ml.kDrift_nonneg ml.εs_nonneg
@@ -580,6 +620,120 @@ theorem steerMasses_of_standing {W : StageWindows} {L : StageAnalysis.StageLette
       rw [← htIn, ← htBR, show (Protocol.familyReadout W P N1 k (n + 1) lam).tIn =
           (Protocol.readout W P N1 k).tIn from hT.2.1]
       exact Icc_subset_Icc (by rw [htA]; exact htInA) ht1b
+  exact hBB
+
+/-- The steer masses of stage `n + 1` in the closed standing, given for every kick the model
+hypotheses of the read-off model with its end at `tB` and `chiOne > 0`, the hypotheses of Lemma 4.14
+up to `tB`, the mass links, and the model row bounding `∫ |ksteer|` by `1 + K δ` and `∫ |W|` by
+`1/2 + K δ` for every model at size `δ ≤ δ₀`, with the model size of the letters below `δ₀`. -/
+theorem steerMasses_of_standing {W : StageWindows} {L : StageAnalysis.StageLetters}
+    {P : DesignParams} {ε εs N1 : ℝ} {k : ℕ → ℕ} {n : ℕ}
+    (s : GenSlots.GenClosedStanding W L P ε εs N1 k n)
+    (hM : ∀ lam ∈ Icc 0 ((Protocol.readout W P N1 k).lamMax P N1 k (n + 1)),
+      (steerSystemOf P N1 k (Protocol.familyReadout W P N1 k (n + 1) lam) (n + 1) lam
+        ((Protocol.readout W P N1 k).tB (n + 1))).ModelHyp
+          (⟨P.eta, P.eta2⟩ : SteerProfiles) P.cLam ((1 + L.kRed + L.kChi1 + L.kW0 + L.kV0) * εs) ∧
+        (steerSystemOf P N1 k (Protocol.familyReadout W P N1 k (n + 1) lam) (n + 1) lam
+          ((Protocol.readout W P N1 k).tB (n + 1))).tauEnd =
+          (steerSystemOf P N1 k (Protocol.familyReadout W P N1 k (n + 1) lam) (n + 1) lam
+            ((Protocol.readout W P N1 k).tB (n + 1))).steerEnd ∧
+        0 < chiOne (Protocol.familyReadout W P N1 k (n + 1) lam) (n + 1))
+    (hH : ∀ lam ∈ Icc 0 ((Protocol.readout W P N1 k).lamMax P N1 k (n + 1)),
+      StageAnalysis.SteerReductionHyp W L P ε εs N1 k
+        (Protocol.familyReadout W P N1 k (n + 1) lam) (n + 1) lam
+        ((Protocol.readout W P N1 k).tB (n + 1)))
+    {K δ₀ : ℝ} (ml : MassLinks L εs K)
+    (hrow : ∀ δ : ℝ, 0 < δ → δ ≤ δ₀ →
+      ∀ M : SteerSystem, M.ModelHyp (⟨P.eta, P.eta2⟩ : SteerProfiles) P.cLam δ →
+      (∫ τ in (0 : ℝ)..M.tauEnd, |M.ksteer τ|) ≤ 1 + K * δ ∧
+      (∫ τ in (0 : ℝ)..M.tauEnd, |M.W τ|) ≤ 1 / 2 + K * δ)
+    (hsm : (1 + L.kRed + L.kChi1 + L.kW0 + L.kV0) * εs ≤ δ₀) :
+    StageAnalysis.SteerMasses W L P εs N1 k (n + 1) := by
+  intro lam hlam
+  obtain ⟨hMH, _, hχ1pos⟩ := hM lam hlam
+  have hhyp := hH lam hlam
+  have htInA : (Protocol.readout W P N1 k).tIn (n + 1) ≤
+      (Protocol.readout W P N1 k).tA (n + 1) := by
+    rw [Bridge.readout_tIn_succ, Bridge.readout_tA_succ];
+        exact (GenDict.times_order_of_standing s).1
+  obtain ⟨Hreg, -⟩ := GenDict.genDictSlot_of _ _ _ _ _ _ _ _ s
+  have hF := SteerClosedFacts.facts_of_hyp s.hW s.hP s.hsmall s.hschedF s.noDefault hhyp
+  have hBB := blendBounds_of_closed s ml hlam hhyp
+  obtain ⟨-, -, -, -, -, -, -, -, -, -, hsteer, hχ1, -, -, hκ1, -, he4, -, -, hwin⟩ := hhyp
+  have hT := Protocol.familyReadout_times W P N1 k (n + 1) lam
+  have htA : (Protocol.familyReadout W P N1 k (n + 1) lam).tA (n + 1) =
+      (Protocol.readout W P N1 k).tA (n + 1) := by rw [hT.2.2.1]
+  have htOne : (Protocol.familyReadout W P N1 k (n + 1) lam).tOne (n + 1) =
+      (Protocol.readout W P N1 k).tOne (n + 1) := by rw [hT.2.2.2.1]
+  have htB : (Protocol.familyReadout W P N1 k (n + 1) lam).tB (n + 1) =
+      (Protocol.readout W P N1 k).tB (n + 1) := by rw [hT.2.2.2.2.1]
+  have hσR : (Protocol.familyReadout W P N1 k (n + 1) lam).sigma =
+      (Protocol.readout W P N1 k).sigma := hT.2.2.2.2.2.2
+  have hsTilt : (Protocol.familyReadout W P N1 k (n + 1) lam).sTilt P N1 k (n + 1) =
+      (Protocol.readout W P N1 k).sTilt P N1 k (n + 1) := by
+    unfold SkeletonReadout.sTilt; rw [hσR]
+  have hn1 : n + 1 - 1 = n := Nat.add_sub_cancel n 1
+  have hBpos : 0 < 1 + L.kRed + L.kChi1 + L.kW0 + L.kV0 := by
+    have := s.hL.kRed_pos; have := s.hL.kChi1_pos; have := s.hL.kW0_pos; have := s.hL.kV0_pos
+    linarith
+  have hδpos : 0 < (1 + L.kRed + L.kChi1 + L.kW0 + L.kV0) * εs := mul_pos hBpos s.hεs
+  obtain ⟨hk, hWm⟩ := hrow _ hδpos hsm _ hMH
+  have hσ : 0 < (Protocol.familyReadout W P N1 k (n + 1) lam).sigma (n + 1 - 1) := by
+    rw [hn1]; exact hF.sigma_pos
+  have hsin := hF.sinTilt_pos
+  have hΓ0 := hF.Gam_pos
+  have hΛ := hF.Lam_pos
+  have hN : N P N1 (n + 1) ≠ 0 := hF.N_ne (n + 1) (by omega)
+  have hχlo : 1 - L.kChi1 * εs ≤
+      chiOne (Protocol.familyReadout W P N1 k (n + 1) lam) (n + 1) := hχ1.1
+  have hχhi : chiOne (Protocol.familyReadout W P N1 k (n + 1) lam) (n + 1) ≤
+      1 + L.kChi1 * εs := hχ1.2
+  have hδ' : L.kChi1 * εs < 1 := by linarith [ml.small_chi1]
+  have htIn : (Protocol.familyReadout W P N1 k (n + 1) lam).tIn (n + 1) =
+      Protocol.Readout.tIn (Protocol.protocolData W.CS P N1 k) n := hF.tIn_eq
+  have htOneR : (Protocol.familyReadout W P N1 k (n + 1) lam).tOne (n + 1) =
+      Protocol.Readout.tOne (Protocol.protocolData W.CS P N1 k) n := hF.tOne_eq
+  have htBR : (Protocol.familyReadout W P N1 k (n + 1) lam).tB (n + 1) =
+      Protocol.Readout.tB (Protocol.protocolData W.CS P N1 k) n := hF.tB_eq
+  have ht1b : (Protocol.familyReadout W P N1 k (n + 1) lam).tOne (n + 1) ≤
+      (Protocol.familyReadout W P N1 k (n + 1) lam).tB (n + 1) := by
+    rw [htOneR, htBR]; exact hF.tOne_le.trans hF.le_tB
+  have htb1 : 1 ≤ (Protocol.familyReadout W P N1 k (n + 1) lam).Gam P N1 k (n + 1) *
+      ((Protocol.familyReadout W P N1 k (n + 1) lam).tB (n + 1) -
+        (Protocol.familyReadout W P N1 k (n + 1) lam).tOne (n + 1)) := by
+    rw [hF.tB_eq_tOne]
+    have : (Protocol.familyReadout W P N1 k (n + 1) lam).Gam P N1 k (n + 1) *
+        ((Protocol.familyReadout W P N1 k (n + 1) lam).tOne (n + 1) +
+          (1 + (SkeletonReadout.Lam P N1 k (n + 1))⁻¹) /
+          (Protocol.familyReadout W P N1 k (n + 1) lam).Gam P N1 k (n + 1) -
+        (Protocol.familyReadout W P N1 k (n + 1) lam).tOne (n + 1)) =
+          1 + (SkeletonReadout.Lam P N1 k (n + 1))⁻¹ := by
+      field_simp
+      ring
+    rw [this]
+    have : 0 ≤ (SkeletonReadout.Lam P N1 k (n + 1))⁻¹ := inv_nonneg.2 hΛ.le
+    linarith
+  have hlen := family_tOne_sub_tA W P N1 k n lam
+  have htAle : (Protocol.familyReadout W P N1 k (n + 1) lam).tA (n + 1) ≤
+      (Protocol.familyReadout W P N1 k (n + 1) lam).tOne (n + 1) := by
+    have : 0 < 1 / (Protocol.familyReadout W P N1 k (n + 1) lam).Gam P N1 k (n + 1) := by positivity
+    linarith
+  have hsteer' :
+      ∀ t ∈ Icc ((Protocol.familyReadout W P N1 k (n + 1) lam).tOne (n + 1))
+      ((Protocol.familyReadout W P N1 k (n + 1) lam).tB (n + 1)),
+      ((Protocol.familyReadout W P N1 k (n + 1) lam).zeta (n + 1) t) 0 =
+        (Protocol.familyReadout W P N1 k (n + 1) lam).ZsteerAt P N1 k (n + 1) lam t := by
+    rw [htB]; exact hsteer
+  have hRin :
+      ∀ t ∈ Icc ((Protocol.familyReadout W P N1 k (n + 1) lam).tA (n + 1)) ((Protocol.familyReadout
+        W P N1 k (n + 1) lam).tB (n + 1)),
+      (Protocol.familyReadout W P N1 k (n + 1) lam).tIn (n + 1) ≤ t ∧
+      t ≤ (Protocol.readout W P N1 k).tB (n + 1) := by
+    intro t ht
+    refine ⟨?_, by rw [← htB]; exact ht.2⟩
+    rw [show (Protocol.familyReadout W P N1 k (n + 1) lam).tIn =
+        (Protocol.readout W P N1 k).tIn from hT.2.1]; rw [htA] at ht; exact htInA.trans ht.1
+  obtain ⟨hacoef, hacont⟩ := acoef_window s.hP hF hRin
   obtain ⟨hintW, hintB⟩ := integrable_Omega_bhat hF s.hn
   rw [← htOneR, ← htB] at hintW hintB
   have hintA : IntervalIntegrable (fun t ↦
@@ -614,8 +768,7 @@ theorem steerMasses_of_standing {W : StageWindows} {L : StageAnalysis.StageLette
       ((Protocol.familyReadout W P N1 k (n + 1) lam).tOne (n + 1)) *
       (1 + e4 (Protocol.familyReadout W P N1 k (n + 1) lam) (n + 1))| ≤
       sinTilt P N1 k (Protocol.familyReadout W P N1 k (n + 1) lam) (n + 1) * (1 + L.kE4 * εs) := by
-    have hκle :=
-      (hwin' ((Protocol.familyReadout W P N1 k (n + 1) lam).tOne (n + 1)) ⟨htAle, ht1b⟩).2.1
+    have hκle := (hwin _ (hRin _ ⟨htAle, ht1b⟩)).2.1
     rw [abs_mul, abs_of_pos hκ1]
     have h1 : |1 + e4 (Protocol.familyReadout W P N1 k (n + 1) lam) (n + 1)| ≤ 1 + L.kE4 * εs :=
       (abs_add_le 1 _).trans (by rw [abs_one]; linarith [he4])

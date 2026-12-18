@@ -476,9 +476,9 @@ theorem exists_forall_outflowField_pos {c ν σ₀ : ℝ}
   set G : ℝ → ℝ^2 → ℝ := fun σ x ↦ wallOutflow P v J C₀ c (projIcc 0 σ₂ h0σ₂ σ) x with hG
   have hGc : Continuous fun p : ℝ × ℝ^2 ↦ G p.1 p.2 := by
     have hpr : Continuous fun p : ℝ × ℝ^2 ↦ ((projIcc 0 σ₂ h0σ₂ p.1 : ℝ), p.2) :=
-      (continuous_subtype_val.comp (continuous_projIcc.comp continuous_fst)).prodMk
+      (continuous_subtypeVal.comp (continuous_projIcc.comp continuous_fst)).prodMk
         continuous_snd
-    exact hcont.comp_continuous hpr fun p ↦ ⟨(projIcc 0 σ₂ h0σ₂ p.1).2, mem_univ _⟩
+    exact hcont.comp_continuous hpr fun p ↦ ⟨(projIcc 0 σ₂ h0σ₂ p.1).property, mem_univ _⟩
   have hev : ∀ᶠ σ in 𝓝 σ₀, ∀ x ∈ {x : ℝ^2 | 0 ≤ x 1 ∧ ‖x‖ = ν / 2}, 0 < G σ x := by
     refine (isCompact_halfCircle ν).eventually_forall_of_forall_eventually fun x hx ↦ ?_
     have h0 : 0 < G σ₀ x := by

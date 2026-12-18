@@ -120,6 +120,105 @@ theorem V5_Sl_sum2_erase (T : Fin 2 → ℝ) (a : Fin 2 → ℕ → ℝ) (j : �
   have h1 : (Finset.univ : Finset (Fin 2)).erase 1 = {0} := by decide
   simp [Fin.sum_univ_two, h0, h1]
 
+/-- The diagonal entry `j = l` of the splice inequality of the steer tilt. -/
+private theorem V5_Sl_diag (run : MasterRun) (H : run.Facts) {l : ℕ} (hl : 2 ≤ l)
+    (hTz0 : 0 ≤ hatS run.W.zetaLo⁻¹ (Ladder.ofFn run.X (run.ampE2 l) l)) :
+    hatS run.W.zetaLo⁻¹ (Ladder.ofFn run.X (run.ampE2 l) l) *
+          ((1 + run.P.cLam * run.W.zetaHi * run.P.H2) * steerWeight run.P.cLam
+            run.P.sStar run.varpi l) +
+        hatS (run.W.zetaHi * (run.W.Cvth + run.eps) * run.s l + run.P.cLam * run.W.zetaHi *
+          run.P.H2 * steerWeight run.P.cLam run.P.sStar run.varpi l)
+          (Ladder.ofFn run.X (ampAt l ((1 + run.P.cLam * run.W.zetaHi * run.P.H2) *
+            steerWeight run.P.cLam run.P.sStar run.varpi l)) l) *
+          (run.Gam l / run.X l) ≤
+      V5_Sl_ratio run.phiEnv * steerWeight run.P.cLam run.P.sStar run.varpi l := by
+  have hsw0 : 0 ≤ steerWeight run.P.cLam run.P.sStar run.varpi l := run.steerWeight_nonneg H l
+  obtain ⟨hH2, hcL, hzL, hzH, hCv⟩ := V5_Sl_letters_le run
+  have hg2 : 2 ≤ MasterPhi.gauge run.phiEnv := two_le_gauge run.phiEnv
+  have heps0 := H.eps_nonneg
+  have heps1 := H.eps_le_one
+  have hGX : run.Gam l / run.X l ≤ run.eps := by
+    rw [div_le_iff₀ (H.X_pos l)]; exact H.Gam_le_eps_X l hl
+  have hGX0 : 0 ≤ run.Gam l / run.X l := div_nonneg (H.Gam_nonneg l) (H.X_pos l).le
+  have hs : run.s l ≤ run.eps * steerWeight run.P.cLam run.P.sStar run.varpi l :=
+    H.s_le_eps_steer l hl
+  have hs0 : 0 ≤ run.s l := H.s_nonneg l
+  have hcH : run.P.cLam * run.W.zetaHi * run.P.H2 ≤ MasterPhi.gauge run.phiEnv ^ 3 := by
+    refine (le_abs_self _).trans ?_
+    rw [abs_mul, abs_mul, pow_succ, sq]
+    exact mul_le_mul (mul_le_mul hcL hzH (abs_nonneg _) (by linarith)) hH2 (abs_nonneg _)
+        (by positivity)
+  have hTz : hatS run.W.zetaLo⁻¹ (Ladder.ofFn run.X (run.ampE2 l) l) ≤
+      MasterPhi.gauge run.phiEnv + 1 := by
+    refine max_le ((le_abs_self _).trans hzL |>.trans (by linarith)) ?_
+    rw [Ladder.ampSum_ofFn]
+    have := H.ampE2_sum_small l l hl le_rfl
+    unfold MasterRun.ampE2
+    linarith
+  have hA :
+      (Ladder.ofFn run.X (ampAt l ((1 + run.P.cLam * run.W.zetaHi * run.P.H2) *
+        steerWeight run.P.cLam run.P.sStar run.varpi l)) l).ampSum
+      = (1 + run.P.cLam * run.W.zetaHi * run.P.H2) * steerWeight run.P.cLam run.P.sStar
+        run.varpi l := by
+    rw [Ladder.ampSum_ofFn]; unfold ampAt
+    rw [Finset.sum_ite_eq' (Finset.range (l + 1)) l,
+        ite_eq_left (Finset.mem_range.2 (Nat.lt_succ_self l))]
+  have hzc : |run.W.zetaHi * (run.W.Cvth + run.eps)| ≤ MasterPhi.gauge run.phiEnv ^ 3 := by
+    rw [abs_mul]
+    have hce : |run.W.Cvth + run.eps| ≤ MasterPhi.gauge run.phiEnv + 1 :=
+      (abs_add_le _ _).trans (by rw [abs_of_nonneg heps0]; linarith)
+    have hgg : MasterPhi.gauge run.phiEnv * (MasterPhi.gauge run.phiEnv + 1) ≤
+        MasterPhi.gauge run.phiEnv ^ 3 :=
+      calc MasterPhi.gauge run.phiEnv * (MasterPhi.gauge run.phiEnv + 1)
+          ≤ MasterPhi.gauge run.phiEnv * (2 * MasterPhi.gauge run.phiEnv) :=
+            mul_le_mul_of_nonneg_left (by linarith) (by linarith)
+        _ = 2 * MasterPhi.gauge run.phiEnv ^ 2 := by ring
+        _ ≤ MasterPhi.gauge run.phiEnv * MasterPhi.gauge run.phiEnv ^ 2 :=
+            mul_le_mul_of_nonneg_right hg2 (by positivity)
+        _ = MasterPhi.gauge run.phiEnv ^ 3 := by ring
+    exact (mul_le_mul hzH hce (abs_nonneg _) (by linarith)).trans hgg
+  have hs1 : run.s l ≤ steerWeight run.P.cLam run.P.sStar run.varpi l :=
+    hs.trans (mul_le_of_le_one_left hsw0 heps1)
+  have t1 : run.W.zetaHi * (run.W.Cvth + run.eps) * run.s l ≤
+      MasterPhi.gauge run.phiEnv ^ 3 * steerWeight run.P.cLam run.P.sStar run.varpi l :=
+    ((le_abs_self _).trans (by rw [abs_mul, abs_of_nonneg hs0])).trans
+      (mul_le_mul hzc hs1 hs0 (by positivity))
+  have t2 : run.P.cLam * run.W.zetaHi * run.P.H2 * steerWeight run.P.cLam
+      run.P.sStar run.varpi l ≤
+      MasterPhi.gauge run.phiEnv ^ 3 * steerWeight run.P.cLam run.P.sStar run.varpi l :=
+    mul_le_mul_of_nonneg_right hcH hsw0
+  have t3 : (1 + run.P.cLam * run.W.zetaHi * run.P.H2) * steerWeight run.P.cLam
+      run.P.sStar run.varpi l ≤
+      (1 + MasterPhi.gauge run.phiEnv ^ 3) * steerWeight run.P.cLam run.P.sStar run.varpi l :=
+    mul_le_mul_of_nonneg_right (by linarith) hsw0
+  have hTZ : hatS (run.W.zetaHi * (run.W.Cvth + run.eps) * run.s l + run.P.cLam * run.W.zetaHi *
+      run.P.H2 * steerWeight run.P.cLam run.P.sStar run.varpi l)
+      (Ladder.ofFn run.X (ampAt l ((1 + run.P.cLam * run.W.zetaHi * run.P.H2) *
+        steerWeight run.P.cLam run.P.sStar run.varpi l)) l) ≤
+      (2 * MasterPhi.gauge run.phiEnv ^ 3) * steerWeight run.P.cLam run.P.sStar
+        run.varpi l := by
+    have hg31 : 1 ≤ MasterPhi.gauge run.phiEnv ^ 3 := one_le_pow₀ (by linarith)
+    refine max_le ?_ ?_
+    · linarith
+    · rw [hA]; nlinarith
+  unfold V5_Sl_ratio
+  have u1 : hatS run.W.zetaLo⁻¹ (Ladder.ofFn run.X (run.ampE2 l) l) *
+      ((1 + run.P.cLam * run.W.zetaHi * run.P.H2) * steerWeight run.P.cLam
+        run.P.sStar run.varpi l) ≤
+      (MasterPhi.gauge run.phiEnv + 1) *
+        ((1 + MasterPhi.gauge run.phiEnv ^ 3) * steerWeight run.P.cLam
+          run.P.sStar run.varpi l) :=
+    (mul_le_mul_of_nonneg_left t3 hTz0).trans (mul_le_mul_of_nonneg_right hTz (by positivity))
+  have u2 : hatS (run.W.zetaHi * (run.W.Cvth + run.eps) * run.s l + run.P.cLam * run.W.zetaHi *
+      run.P.H2 * steerWeight run.P.cLam run.P.sStar run.varpi l)
+        (Ladder.ofFn run.X (ampAt l ((1 + run.P.cLam * run.W.zetaHi * run.P.H2) *
+          steerWeight run.P.cLam run.P.sStar run.varpi l)) l) *
+        (run.Gam l / run.X l) ≤
+      (2 * MasterPhi.gauge run.phiEnv ^ 3) * steerWeight run.P.cLam run.P.sStar
+        run.varpi l * 1 :=
+    mul_le_mul hTZ (hGX.trans heps1) hGX0 (by positivity)
+  nlinarith [u1, u2]
+
 /-- `V5SlStmt` at fixed `n`, `l`. -/
 private theorem V5_Sl_main (run : MasterRun) (H : run.Facts) (C : CSeq) (n l : ℕ) :
     run.V5SlStmt H C n l := by
@@ -206,7 +305,8 @@ private theorem V5_Sl_main (run : MasterRun) (H : run.Facts) (C : CSeq) (n l : �
               steerWeight run.P.cLam run.P.sStar run.varpi l)) l) *
           hatS run.W.zetaLo⁻¹ (Ladder.ofFn run.X (run.ampE2 l) l) :=
           mul_le_mul (le_hatS_left _ _) (le_hatS_left _ _) hzLo0 hTZ0
-      _ ≤ 1 / 2 := by linarith
+      _ ≤ 1 / 2 := (le_mul_of_one_le_left (mul_nonneg hTZ0 hTz0) one_le_two).trans
+          ((mul_assoc _ _ _).symm.le.trans hsmall)
   have hTP : (Ladder.ofFn run.X (fun j ↦ hatS run.W.zetaLo⁻¹ (Ladder.ofFn run.X (run.ampE2 l) l) *
           ampAt l ((1 + run.P.cLam * run.W.zetaHi * run.P.H2) * steerWeight run.P.cLam
             run.P.sStar run.varpi l) j +
@@ -227,7 +327,8 @@ private theorem V5_Sl_main (run : MasterRun) (H : run.Facts) (C : CSeq) (n l : �
     have hb := le_hatS_right run.W.zetaLo⁻¹ (Ladder.ofFn run.X (run.ampE2 l) l)
     rw [Ladder.ampSum_ofFn, Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum,
       ← Ladder.ampSum_ofFn, ← Ladder.ampSum_ofFn]
-    nlinarith
+    exact (add_le_add (mul_le_mul_of_nonneg_left ha hTz0) (mul_le_mul_of_nonneg_left hb hTZ0)).trans
+      (le_of_eq (by ring))
   have hTP0 : 0 ≤ 2 * hatS (run.W.zetaHi * (run.W.Cvth + run.eps) * run.s l +
       run.P.cLam * run.W.zetaHi * run.P.H2 * steerWeight run.P.cLam run.P.sStar run.varpi l)
           (Ladder.ofFn run.X (ampAt l ((1 + run.P.cLam * run.W.zetaHi * run.P.H2) *
@@ -238,17 +339,14 @@ private theorem V5_Sl_main (run : MasterRun) (H : run.Facts) (C : CSeq) (n l : �
         run.P.H2 * steerWeight run.P.cLam run.P.sStar run.varpi l)
           (Ladder.ofFn run.X (ampAt l ((1 + run.P.cLam * run.W.zetaHi * run.P.H2) *
             steerWeight run.P.cLam run.P.sStar run.varpi l)) l) *
-        hatS run.W.zetaLo⁻¹ (Ladder.ofFn run.X (run.ampE2 l) l)) ≤ 1 := by linarith
+        hatS run.W.zetaLo⁻¹ (Ladder.ofFn run.X (run.ampE2 l) l)) ≤ 1 :=
+    (mul_le_mul_of_nonneg_left hsmall zero_le_two).trans (by norm_num)
   have hphi : ∀ t ∈ Icc (run.t1 l) (run.tB l),
       run.phi l t = Real.arcsin (run.Zl l t * (run.zetaAbs l t)⁻¹) := fun t ht ↦ by
     rw [H.zetaAbs_eq_exp l l hl le_rfl t (hsub t ht), ← Real.exp_neg]; exact H.phi_S l hl t ht
   have harc := hprod.arcsin (rad := 1 / 2) (by norm_num) hfr hTP (SF := run.W.Cphi * run.varpi l)
     fun t ht ↦ by rw [← hphi t ht]; exact h5n.size_abs ht
   have hhigh := harc.congr (g := run.phi l) hphi
-  obtain ⟨hH2, hcL, hzL, hzH, hCv⟩ := V5_Sl_letters_le run
-  have hg2 : 2 ≤ MasterPhi.gauge run.phiEnv := two_le_gauge run.phiEnv
-  have heps0 := H.eps_nonneg
-  have heps1 := H.eps_le_one
   refine IsLaddered.of_ladderMem (h5n.splice hhigh (rho := V5_Sl_ratio run.phiEnv) ?_ (fun k _ hkn ↦
       (stepSeq_apply_of_le C _ hkn).ge) ?_)
   · rw [← Ladder.L_ofFn_const_mul]
@@ -259,97 +357,8 @@ private theorem V5_Sl_main (run : MasterRun) (H : run.Facts) (C : CSeq) (n l : �
         unfold clockQuot; exact div_self (H.sig_pos _).ne'
       have hE2 : run.ampE2 j j = run.Gam j / run.X j := by
         unfold MasterRun.ampE2; rw [ite_eq_left le_rfl, hq, mul_one]
-      have hGX : run.Gam j / run.X j ≤ run.eps := by
-        rw [div_le_iff₀ (H.X_pos j)]; exact H.Gam_le_eps_X j hl
-      have hGX0 : 0 ≤ run.Gam j / run.X j := div_nonneg (H.Gam_nonneg j) (H.X_pos j).le
-      have hs : run.s j ≤ run.eps * steerWeight run.P.cLam run.P.sStar run.varpi j :=
-        H.s_le_eps_steer j hl
-      have hs0 : 0 ≤ run.s j := H.s_nonneg j
-      have hcH : run.P.cLam * run.W.zetaHi * run.P.H2 ≤ MasterPhi.gauge run.phiEnv ^ 3 := by
-        refine (le_abs_self _).trans ?_
-        rw [abs_mul, abs_mul, pow_succ, sq]
-        exact mul_le_mul (mul_le_mul hcL hzH (abs_nonneg _) (by linarith)) hH2 (abs_nonneg _)
-            (by positivity)
-      have hTz : hatS run.W.zetaLo⁻¹ (Ladder.ofFn run.X (run.ampE2 j) j) ≤
-          MasterPhi.gauge run.phiEnv + 1 := by
-        refine max_le ((le_abs_self _).trans hzL |>.trans (by linarith)) ?_
-        rw [Ladder.ampSum_ofFn]
-        have := H.ampE2_sum_small j j hl le_rfl
-        unfold MasterRun.ampE2
-        linarith
-      have hA :
-          (Ladder.ofFn run.X (ampAt j ((1 + run.P.cLam * run.W.zetaHi * run.P.H2) *
-            steerWeight run.P.cLam run.P.sStar run.varpi j)) j).ampSum
-          = (1 + run.P.cLam * run.W.zetaHi * run.P.H2) * steerWeight run.P.cLam run.P.sStar
-            run.varpi j := by
-        rw [Ladder.ampSum_ofFn]; unfold ampAt
-        rw [Finset.sum_ite_eq' (Finset.range (j + 1)) j,
-            ite_eq_left (Finset.mem_range.2 (Nat.lt_succ_self j))]
-      have hzc : |run.W.zetaHi * (run.W.Cvth + run.eps)| ≤ MasterPhi.gauge run.phiEnv ^ 3 := by
-        rw [abs_mul]
-        have hce : |run.W.Cvth + run.eps| ≤ MasterPhi.gauge run.phiEnv + 1 :=
-          (abs_add_le _ _).trans (by rw [abs_of_nonneg heps0]; linarith)
-        have hgg : MasterPhi.gauge run.phiEnv * (MasterPhi.gauge run.phiEnv + 1) ≤
-            MasterPhi.gauge run.phiEnv ^ 3 :=
-          calc MasterPhi.gauge run.phiEnv * (MasterPhi.gauge run.phiEnv + 1)
-              ≤ MasterPhi.gauge run.phiEnv * (2 * MasterPhi.gauge run.phiEnv) :=
-                mul_le_mul_of_nonneg_left (by linarith) (by linarith)
-            _ = 2 * MasterPhi.gauge run.phiEnv ^ 2 := by ring
-            _ ≤ MasterPhi.gauge run.phiEnv * MasterPhi.gauge run.phiEnv ^ 2 :=
-                mul_le_mul_of_nonneg_right hg2 (by positivity)
-            _ = MasterPhi.gauge run.phiEnv ^ 3 := by ring
-        exact (mul_le_mul hzH hce (abs_nonneg _) (by linarith)).trans hgg
-      have hs1 : run.s j ≤ steerWeight run.P.cLam run.P.sStar run.varpi j :=
-        hs.trans (mul_le_of_le_one_left hsw0 heps1)
-      have t1 : run.W.zetaHi * (run.W.Cvth + run.eps) * run.s j ≤
-          MasterPhi.gauge run.phiEnv ^ 3 * steerWeight run.P.cLam run.P.sStar run.varpi j :=
-        ((le_abs_self _).trans (by rw [abs_mul, abs_of_nonneg hs0])).trans
-          (mul_le_mul hzc hs1 hs0 (by positivity))
-      have t2 : run.P.cLam * run.W.zetaHi * run.P.H2 * steerWeight run.P.cLam
-          run.P.sStar run.varpi j ≤
-          MasterPhi.gauge run.phiEnv ^ 3 * steerWeight run.P.cLam run.P.sStar run.varpi j :=
-        mul_le_mul_of_nonneg_right hcH hsw0
-      have t3 : (1 + run.P.cLam * run.W.zetaHi * run.P.H2) * steerWeight run.P.cLam
-          run.P.sStar run.varpi j ≤
-          (1 + MasterPhi.gauge run.phiEnv ^ 3) * steerWeight run.P.cLam run.P.sStar run.varpi j :=
-        mul_le_mul_of_nonneg_right (by linarith) hsw0
-      have hTZ : hatS (run.W.zetaHi * (run.W.Cvth + run.eps) * run.s j + run.P.cLam * run.W.zetaHi *
-          run.P.H2 * steerWeight run.P.cLam run.P.sStar run.varpi j)
-          (Ladder.ofFn run.X (ampAt j ((1 + run.P.cLam * run.W.zetaHi * run.P.H2) *
-            steerWeight run.P.cLam run.P.sStar run.varpi j)) j) ≤
-          (2 * MasterPhi.gauge run.phiEnv ^ 3) * steerWeight run.P.cLam run.P.sStar
-            run.varpi j := by
-        have hg31 : 1 ≤ MasterPhi.gauge run.phiEnv ^ 3 := one_le_pow₀ (by linarith)
-        refine max_le ?_ ?_
-        · linarith
-        · rw [hA]; nlinarith
       simp only [ampAt, hE2]
-      change hatS run.W.zetaLo⁻¹ (Ladder.ofFn run.X (run.ampE2 j) j) *
-            ((1 + run.P.cLam * run.W.zetaHi * run.P.H2) * steerWeight run.P.cLam
-              run.P.sStar run.varpi j) +
-          hatS (run.W.zetaHi * (run.W.Cvth + run.eps) * run.s j + run.P.cLam * run.W.zetaHi *
-            run.P.H2 * steerWeight run.P.cLam run.P.sStar run.varpi j)
-            (Ladder.ofFn run.X (ampAt j ((1 + run.P.cLam * run.W.zetaHi * run.P.H2) *
-              steerWeight run.P.cLam run.P.sStar run.varpi j)) j) *
-            (run.Gam j / run.X j) ≤
-        V5_Sl_ratio run.phiEnv * steerWeight run.P.cLam run.P.sStar run.varpi j
-      unfold V5_Sl_ratio
-      have u1 : hatS run.W.zetaLo⁻¹ (Ladder.ofFn run.X (run.ampE2 j) j) *
-          ((1 + run.P.cLam * run.W.zetaHi * run.P.H2) * steerWeight run.P.cLam
-            run.P.sStar run.varpi j) ≤
-          (MasterPhi.gauge run.phiEnv + 1) *
-            ((1 + MasterPhi.gauge run.phiEnv ^ 3) * steerWeight run.P.cLam
-              run.P.sStar run.varpi j) :=
-        (mul_le_mul_of_nonneg_left t3 hTz0).trans (mul_le_mul_of_nonneg_right hTz (by positivity))
-      have u2 : hatS (run.W.zetaHi * (run.W.Cvth + run.eps) * run.s j + run.P.cLam * run.W.zetaHi *
-          run.P.H2 * steerWeight run.P.cLam run.P.sStar run.varpi j)
-            (Ladder.ofFn run.X (ampAt j ((1 + run.P.cLam * run.W.zetaHi * run.P.H2) *
-              steerWeight run.P.cLam run.P.sStar run.varpi j)) j) *
-            (run.Gam j / run.X j) ≤
-          (2 * MasterPhi.gauge run.phiEnv ^ 3) * steerWeight run.P.cLam run.P.sStar
-            run.varpi j * 1 :=
-        mul_le_mul hTZ (hGX.trans heps1) hGX0 (by positivity)
-      nlinarith [u1, u2]
+      exact V5_Sl_diag run H hl hTz0
     · have hjl' : j < l := lt_of_le_of_ne hj hjl
       have h1 :
           ampAt l ((1 + run.P.cLam * run.W.zetaHi * run.P.H2) * steerWeight run.P.cLam

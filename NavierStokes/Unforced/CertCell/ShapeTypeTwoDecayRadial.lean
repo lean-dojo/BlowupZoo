@@ -125,7 +125,7 @@ theorem farBound_radial {ρ ρ1 ρ2 : ℝ → E} {a : ℕ} {R0 C : ℝ} (hR0 : 1
   have hρ1 : ∀ z ∈ Metric.ball y 1, ‖ρ1 ‖z‖‖ ≤ 2 ^ (a + 1) * C / ‖y‖ ^ (a + 1) := fun z hz' =>
     kb z hz' _ _ (hb _ (hz z hz').1).2.1
   have hD : ∀ z ∈ Metric.ball y 1, fderiv ℝ (fun x : Space => ρ ‖x‖) z =
-      ContinuousLinearMap.smulRightL ℝ Space E (‖z‖⁻¹ • innerSL ℝ z) (ρ1 ‖z‖) := fun z hz' => (hg z hz').fderiv
+      ContinuousLinearMap.smulRightL ℝ ℝ ℝ Space E (‖z‖⁻¹ • innerSL ℝ z) (ρ1 ‖z‖) := fun z hz' => (hg z hz').fderiv
   refine ⟨fun z hz' => (hg z hz').differentiableAt, fun z hz' => ?_, fun z hz' => ?_, ?_⟩
   · refine (kb z hz' _ _ (hb _ (hz z hz').1).1).trans ?_
     rw [div_le_div_iff_of_pos_right (by positivity)]
@@ -140,7 +140,7 @@ theorem farBound_radial {ρ ρ1 ρ2 : ℝ → E} {a : ℕ} {R0 C : ℝ} (hR0 : 1
       mul_le_mul_of_nonneg_right (pow_le_pow_right₀ (by norm_num) (by omega)) hC
     have h4 : 0 ≤ (2 : ℝ) ^ (a + 2) * C := by positivity
     linarith
-  · have hB : ∀ (u : Space →L[ℝ] ℝ) (v : E), ‖ContinuousLinearMap.smulRightL ℝ Space E u v‖ ≤ ‖u‖ * ‖v‖ :=
+  · have hB : ∀ (u : Space →L[ℝ] ℝ) (v : E), ‖ContinuousLinearMap.smulRightL ℝ ℝ ℝ Space E u v‖ ≤ ‖u‖ * ‖v‖ :=
       fun u v => (ContinuousLinearMap.norm_smulRight_apply u v).le
     have sN : SlopeBoundOn (fun z : Space => ‖z‖⁻¹ • innerSL ℝ z) (4 / ‖y‖) (Metric.ball y 1) := by
       intro z hz' w hw'
@@ -157,7 +157,7 @@ theorem farBound_radial {ρ ρ1 ρ2 : ℝ → E} {a : ℕ} {R0 C : ℝ} (hR0 : 1
       refine slopeOn_of_fderiv (fun z hz' => (hg' z hz').differentiableAt) fun z hz' => ?_
       rw [(hg' z hz').fderiv, ContinuousLinearMap.norm_smulRight_apply, normMap_norm (hz z hz').2.2, one_mul]
       exact kb z hz' _ _ (hb _ (hz z hz').1).2.2
-    have s := SlopeBoundOn.bilin (ContinuousLinearMap.smulRightL ℝ Space E) hB sN s1
+    have s := SlopeBoundOn.bilin (ContinuousLinearMap.smulRightL ℝ ℝ ℝ Space E) hB sN s1
       (fun z hz' => (normMap_norm (hz z hz').2.2).le) hρ1
     refine (s.congr hD).mono (le_of_eq ?_)
     field_simp

@@ -31,6 +31,7 @@ import AffineCore.Skeleton.Framework.StageAux.SteerCharts
 import AffineCore.Skeleton.Framework.StageAux.ChartBudgetsOfStanding
 import AffineCore.Skeleton.Framework.StageAux.SteerSystemBridge
 public import AffineCore.Skeleton.Framework.StageAux.BlendTrackLetters
+import AffineCore.Skeleton.Framework.StageAux.RecoverGParent
 import AffineCore.Skeleton.Framework.StageAux.RecoverGParentCore
 import Mathlib.Algebra.Order.Floor.Extended
 import Mathlib.Algebra.Order.Floor.Semifield
@@ -160,11 +161,330 @@ private theorem hasDerivWithinAt_reading_along {E : Type*} [NormedAddCommGroup E
 open AffineCore.Protocol AffineCore.Protocol.StageSetup AffineCore.Skeleton.StageAux.BoxesGeneric
   AffineCore.Skeleton.StageAux.BlendRates
 
-/-- The tracking clause `BlendTrack` of step B for every kick in `[0, lamMax]` and every `t'`, in
-standing, when the pre-steer solves the pre-steer field from the blend start in the recovered blend
-boxes, the blend start is in the recovered growth boxes on target with the slope near `ustar`, the
-family equals the pre-steer up to `t1`, and the track letters, `Letters` and `RateSharp` hold. -/
-theorem blendTrack_of_recovered (d : Leaves.LeafData) (hst : Leaves.GenStanding d)
+/-- Along a solution of the pre-steer field on `[ta, t1]`, `acoef` and `bcoef` of the newest layer
+have derivatives `gA`, `gB` within `[ta, t1]`, and for `j ≥ 2` the sharp rates on `(ta, t1)` give
+`|gA| ≤ kLogCoef frakS acoef` and `|gB| ≤ kLogCoef frakS bcoef` on all of `[ta, t1]`. -/
+private theorem coef_derivs_along (d : Leaves.LeafData) (hst : Leaves.GenStanding d) {ta t1 : ℝ}
+    {x : ℝ → StageState (d.j + 1)} (hta_lt : ta < t1)
+    (hx : ODE.SolvesOn ((setupAt d.pd d.j).preField d.pd.pr d.pd.th) ((setupAt d.pd d.j).U d.pd.th)
+      ta t1 x)
+    (hNall : ∀ kk : Fin (d.j + 1), 0 < (setupAt d.pd d.j).P.Nlay kk)
+    (hRate' : 2 ≤ d.j → (∀ s ∈ Ioo ta t1, ∃ a' : ℝ,
+        HasDerivAt (fun r ↦ Readings.acoef d.pd.pr.eta (setupAt d.pd d.j).P r (x r) (Fin.last d.j))
+          a' s ∧
+        |a'| ≤ d.L.kLogCoef * frakSAt d.pd d.j *
+          Readings.acoef d.pd.pr.eta (setupAt d.pd d.j).P s (x s) (Fin.last d.j)) ∧
+      (∀ s ∈ Ioo ta t1, ∃ b' : ℝ,
+        HasDerivAt (fun r ↦ Readings.bcoef (setupAt d.pd d.j).P (x r) (Fin.last d.j)) b' s ∧
+        |b'| ≤ d.L.kLogCoef * frakSAt d.pd d.j *
+          Readings.bcoef (setupAt d.pd d.j).P (x s) (Fin.last d.j))) :
+    ∃ gA gB : ℝ → ℝ,
+      (∀ s ∈ Icc ta t1, HasDerivWithinAt
+        (fun r ↦ Readings.acoef d.pd.pr.eta (setupAt d.pd d.j).P r (x r) (Fin.last d.j))
+        (gA s) (Icc ta t1) s) ∧
+      (∀ s ∈ Icc ta t1, HasDerivWithinAt
+        (fun r ↦ Readings.bcoef (setupAt d.pd d.j).P (x r) (Fin.last d.j)) (gB s) (Icc ta t1) s) ∧
+      (2 ≤ d.j → ∀ s ∈ Icc ta t1, |gA s| ≤ d.L.kLogCoef * frakSAt d.pd d.j *
+        Readings.acoef d.pd.pr.eta (setupAt d.pd d.j).P s (x s) (Fin.last d.j)) ∧
+      (2 ≤ d.j → ∀ s ∈ Icc ta t1, |gB s| ≤ d.L.kLogCoef * frakSAt d.pd d.j *
+        Readings.bcoef (setupAt d.pd d.j).P (x s) (Fin.last d.j)) := by
+  have hP : d.P.Admissible := hst.hP
+  set pd := d.pd
+  have hO : IsOpen (Regularity.W (setupAt pd d.j).P pd.th) :=
+    isOpen_univ.prod (Regularity.isOpen_Uopen hst.thNonneg)
+  have hNne : ∀ i, (setupAt pd d.j).P.Nlay i ≠ 0 := fun i ↦ (hNall i).ne'
+  have hηC : ContDiff ℝ ∞ pd.pr.eta := hP.eta_smooth
+  have hη2C : ContDiff ℝ ∞ pd.pr.eta2 := hP.eta2_smooth
+  have hAcd : ContDiffOn ℝ 1 (fun p : ℝ × StageState (d.j + 1) ↦
+      Readings.acoef pd.pr.eta (setupAt pd d.j).P p.1 p.2 (Fin.last d.j)) (Regularity.W
+        (setupAt pd d.j).P pd.th) :=
+    (Regularity.contDiffOn_acoef hst.thNonneg hηC hNne (Fin.last d.j)).of_le
+      (by exact_mod_cast le_top)
+  have hBcd : ContDiffOn ℝ 1 (fun p : ℝ × StageState (d.j + 1) ↦
+      Readings.bcoef (setupAt pd d.j).P p.2 (Fin.last d.j)) (Regularity.W
+        (setupAt pd d.j).P pd.th) :=
+    (Regularity.contDiffOn_bcoef hst.thNonneg (Fin.last d.j)).of_le (by exact_mod_cast le_top)
+  have hFcd : ContDiffOn ℝ ∞ (fun p : ℝ × StageState (d.j + 1) ↦
+      (setupAt pd d.j).preField pd.pr pd.th p.1 p.2)
+      (Regularity.W (setupAt pd d.j).P pd.th) := by
+    unfold Protocol.StageSetup.preField
+    exact Regularity.contDiffOn_field _ _ hst.thNonneg hηC hη2C hNne
+  have hγmem : ∀ s ∈ Icc ta t1, (s, x s) ∈ Regularity.W (setupAt pd d.j).P pd.th :=
+    fun s hs ↦ Regularity.mem_W.2 (hx.mem s hs)
+  have hFc : ContinuousOn (fun p : ℝ × StageState (d.j + 1) ↦
+      (setupAt pd d.j).preField pd.pr pd.th p.1 p.2)
+      (Icc ta t1 ×ˢ (setupAt pd d.j).U pd.th) :=
+    hFcd.continuousOn.mono (Set.prod_mono (subset_univ _) le_rfl)
+  have hxw : ∀ s ∈ Icc ta t1, HasDerivWithinAt x ((setupAt pd d.j).preField pd.pr pd.th s (x s))
+      (Icc ta t1) s :=
+    hx.hasDerivWithinAt_Icc hFc
+  have hγc : ContinuousOn (fun s ↦ (s, x s)) (Icc ta t1) := continuousOn_id.prodMk hx.cont
+  have hγmaps : MapsTo (fun s ↦ (s, x s)) (Icc ta t1)
+      (Regularity.W (setupAt pd d.j).P pd.th) := hγmem
+  have hvF := hFc.comp hγc (fun s hs ↦ Set.mk_mem_prod hs (hx.mem s hs))
+  have hvc := (continuousOn_const (c := (1 : ℝ))).prodMk hvF
+  set fA : ℝ → ℝ := fun s ↦
+      Readings.acoef pd.pr.eta (setupAt pd d.j).P s (x s) (Fin.last d.j) with hfA
+  set fB : ℝ → ℝ := fun s ↦ Readings.bcoef (setupAt pd d.j).P (x s) (Fin.last d.j) with hfB
+  set gA : ℝ → ℝ := fun s ↦ (fderiv ℝ (fun p : ℝ × StageState (d.j + 1) ↦
+      Readings.acoef pd.pr.eta (setupAt pd d.j).P p.1 p.2 (Fin.last d.j)) (s, x s))
+        ((1 : ℝ), (setupAt pd d.j).preField pd.pr pd.th s (x s))
+  set gB : ℝ → ℝ := fun s ↦ (fderiv ℝ (fun p : ℝ × StageState (d.j + 1) ↦
+      Readings.bcoef (setupAt pd d.j).P p.2 (Fin.last d.j)) (s, x s))
+        ((1 : ℝ), (setupAt pd d.j).preField pd.pr pd.th s (x s))
+  have hdA : ∀ s ∈ Icc ta t1, HasDerivWithinAt fA (gA s) (Icc ta t1) s :=
+    fun s hs ↦ hasDerivWithinAt_reading_along hO hAcd (hxw s hs) (hγmem s hs)
+  have hdB : ∀ s ∈ Icc ta t1, HasDerivWithinAt fB (gB s) (Icc ta t1) s :=
+    fun s hs ↦ hasDerivWithinAt_reading_along hO hBcd (hxw s hs) (hγmem s hs)
+  have hgAc : ContinuousOn gA (Icc ta t1) := by
+    have h := ((hAcd.continuousOn_fderiv_of_isOpen hO le_rfl).comp hγc hγmaps).clm_apply hvc
+    exact h.congr (fun s _ ↦ rfl)
+  have hgBc : ContinuousOn gB (Icc ta t1) := by
+    have h := ((hBcd.continuousOn_fderiv_of_isOpen hO le_rfl).comp hγc hγmaps).clm_apply hvc
+    exact h.congr (fun s _ ↦ rfl)
+  have hfAc : ContinuousOn fA (Icc ta t1) := fun s hs ↦ (hdA s hs).continuousWithinAt
+  have hfBc : ContinuousOn fB (Icc ta t1) := fun s hs ↦ (hdB s hs).continuousWithinAt
+  have hrateA : 2 ≤ d.j → ∀ s ∈ Icc ta t1, |gA s| ≤ d.L.kLogCoef * frakSAt pd d.j * fA s := by
+    intro hj2
+    refine ODE.le_on_Icc_of_Ioo hta_lt (continuous_abs.comp_continuousOn hgAc)
+        (continuousOn_const.mul hfAc) ?_
+    intro s hs
+    show |gA s| ≤ _ * fA s
+    obtain ⟨a', ha', hb'⟩ := (hRate' hj2).1 s hs
+    have h1 : HasDerivAt fA (gA s) s :=
+      (hdA s (Ioo_subset_Icc_self hs)).hasDerivAt (Icc_mem_nhds hs.1 hs.2)
+    rw [h1.unique ha']
+    exact hb'
+  have hrateB : 2 ≤ d.j → ∀ s ∈ Icc ta t1, |gB s| ≤ d.L.kLogCoef * frakSAt pd d.j * fB s := by
+    intro hj2
+    refine ODE.le_on_Icc_of_Ioo hta_lt (continuous_abs.comp_continuousOn hgBc)
+        (continuousOn_const.mul hfBc) ?_
+    intro s hs
+    show |gB s| ≤ _ * fB s
+    obtain ⟨b', hb', hbb'⟩ := (hRate' hj2).2 s hs
+    have h1 : HasDerivAt fB (gB s) s :=
+      (hdB s (Ioo_subset_Icc_self hs)).hasDerivAt (Icc_mem_nhds hs.1 hs.2)
+    rw [h1.unique hb']
+    exact hbb'
+  exact ⟨gA, gB, hdA, hdB, hrateA, hrateB⟩
+
+/-- On a window where the family of kick `l` equals `x`, the family readout of the newest layer
+agrees with the readings of `x`: `Theta`, `Omega`, `bcoef` and (with positive vertical components of
+the covectors) `acoef`. -/
+private theorem familyReadout_eq_along (d : Leaves.LeafData) {l ta t1 : ℝ}
+    {x : ℝ → StageState (d.j + 1)}
+    (hfx : ∀ s ∈ Icc ta t1, (setupAt d.pd d.j).family d.pd.pr d.pd.th l s = x s)
+    (hwin : ∀ s ∈ Icc ta t1, Readout.tIn d.pd d.j ≤ s ∧ s ≤ Readout.tB d.pd d.j)
+    (hcharts : ∀ t ∈ Icc ta t1, ∀ k : Fin (d.j + 1),
+      0 < Readings.zeta (setupAt d.pd d.j).P (x t) k 1) :
+    ∀ s ∈ Icc ta t1,
+      (Protocol.familyReadout d.W d.P d.N1 d.k (d.j + 1) l).Theta (d.j + 1) s =
+          (x s).Theta (Fin.last d.j) ∧
+        (Protocol.familyReadout d.W d.P d.N1 d.k (d.j + 1) l).Omega (d.j + 1) s =
+          (x s).Omega (Fin.last d.j) ∧
+        (Protocol.familyReadout d.W d.P d.N1 d.k (d.j + 1) l).bcoef d.P d.N1 (d.j + 1) s =
+          Readings.bcoef (setupAt d.pd d.j).P (x s) (Fin.last d.j) ∧
+        (Protocol.familyReadout d.W d.P d.N1 d.k (d.j + 1) l).acoef d.P d.N1 d.k (d.j + 1) s =
+          Readings.acoef d.pd.pr.eta (setupAt d.pd d.j).P s (x s) (Fin.last d.j) := by
+  intro s hs
+  set pd := d.pd
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · have h := Bridge.familyReadout_Theta_eq d.W d.P d.N1 d.k l (hwin s hs) (Fin.last d.j)
+    simp only [Fin.val_last] at h
+    rw [h]
+    change ((setupAt pd d.j).family pd.pr pd.th l s).Theta (Fin.last d.j) = _
+    rw [hfx s hs]
+  · have h := Bridge.familyReadout_Omega_eq d.W d.P d.N1 d.k l (hwin s hs) (Fin.last d.j)
+    simp only [Fin.val_last] at h
+    rw [h]
+    change ((setupAt pd d.j).family pd.pr pd.th l s).Omega (Fin.last d.j) = _
+    rw [hfx s hs]
+  · have h := ReadoutAlong.familyReadout_bcoef_eq d.W d.P d.N1 d.k l (hwin s hs) (Fin.last d.j)
+    simp only [Fin.val_last] at h
+    rw [h]
+    change Readings.bcoef (setupAt pd d.j).P ((setupAt pd d.j).family pd.pr pd.th l s)
+        (Fin.last d.j) =
+      Readings.bcoef (setupAt pd d.j).P (x s) (Fin.last d.j)
+    rw [hfx s hs]
+  · have hch : ∀ i' : Fin (d.j + 1), i'.val + 1 < (Fin.last d.j).val + 1 →
+        0 < (Protocol.familyReadout d.W d.P d.N1 d.k (d.j + 1) l).zeta (i'.val + 1) s 1 := by
+      intro i' _
+      rw [Bridge.familyReadout_zeta_eq d.W d.P d.N1 d.k l (hwin s hs) i',
+        (Bridge.stage_times_eq (Protocol.protocolData d.W.CS d.P d.N1 d.k) d.j).2.2.2.2.2.2]
+      change 0 < Readings.zeta (setupAt pd d.j).P ((setupAt pd d.j).family pd.pr pd.th l s) i' 1
+      rw [hfx s hs]
+      exact hcharts s hs i'
+    have h := ReadoutAlong.familyReadout_acoef_eq d.W d.P d.N1 d.k l (hwin s hs) (Fin.last d.j) hch
+    simp only [Fin.val_last] at h
+    rw [h]
+    change Readings.acoef pd.pr.eta (setupAt pd d.j).P s ((setupAt pd d.j).family pd.pr pd.th l s)
+        (Fin.last d.j) =
+      Readings.acoef pd.pr.eta (setupAt pd d.j).P s (x s) (Fin.last d.j)
+    rw [hfx s hs]
+
+/-- The tracking clause `BlendTrack` for the kick `l` from facts along the pre-steer `x` on
+`[ta, t1]`: the family equals `x` up to `t1`, the coefficients are positive with the sharp rates
+(`j ≥ 2`) or constant (`j = 1`), `sqrt(a b)` is within `kGamma εs` of `Γ`, the slope tracks
+`sqrt(b / a)`, the top pair is negative with `|Omega| ≤ K Pamp`, and the gain holds. -/
+private theorem blendTrack_of_preSteer (d : Leaves.LeafData) (hst : Leaves.GenStanding d)
+    {ta t1 l : ℝ} {x : ℝ → StageState (d.j + 1)}
+    (hta_def : ta = (setupAt d.pd d.j).ta d.pd.pr d.pd.th)
+    (ht1_def : t1 = (setupAt d.pd d.j).t1 d.pd.pr d.pd.th)
+    (hx : ODE.SolvesOn ((setupAt d.pd d.j).preField d.pd.pr d.pd.th) ((setupAt d.pd d.j).U d.pd.th)
+      ta t1 x)
+    (hta_lt : ta < t1) (hbs : blendStart d.pd d.j = x ta)
+    (hfam : EqOn ((setupAt d.pd d.j).family d.pd.pr d.pd.th l) x
+      (Icc (setupAt d.pd d.j).tin t1))
+    (hta : (setupAt d.pd d.j).tin ≤ ta) (ht1 : t1 ≤ Readout.tB d.pd d.j)
+    (hS2 : d.j = 1 → ∀ t ∈ Icc ta t1,
+      (Protocol.familyReadout d.W d.P d.N1 d.k (d.j + 1) l).acoef d.P d.N1 d.k (d.j + 1) t =
+          (Protocol.familyReadout d.W d.P d.N1 d.k (d.j + 1) l).acoef d.P d.N1 d.k (d.j + 1) ta ∧
+        (Protocol.familyReadout d.W d.P d.N1 d.k (d.j + 1) l).bcoef d.P d.N1 (d.j + 1) t =
+          (Protocol.familyReadout d.W d.P d.N1 d.k (d.j + 1) l).bcoef d.P d.N1 (d.j + 1) ta)
+    (hGain : Real.log (Readings.Pamp (x t1) (Fin.last d.j) /
+        Readings.Pamp (blendStart d.pd d.j) (Fin.last d.j)) ∈
+      Icc (1 - d.L.kBlendGain * d.epsS) (1 + d.L.kBlendGain * d.epsS))
+    (hRate' : 2 ≤ d.j → (∀ s ∈ Ioo ta t1, ∃ a' : ℝ,
+        HasDerivAt (fun r ↦ Readings.acoef d.pd.pr.eta (setupAt d.pd d.j).P r (x r) (Fin.last d.j))
+          a' s ∧
+        |a'| ≤ d.L.kLogCoef * frakSAt d.pd d.j *
+          Readings.acoef d.pd.pr.eta (setupAt d.pd d.j).P s (x s) (Fin.last d.j)) ∧
+      (∀ s ∈ Ioo ta t1, ∃ b' : ℝ,
+        HasDerivAt (fun r ↦ Readings.bcoef (setupAt d.pd d.j).P (x r) (Fin.last d.j)) b' s ∧
+        |b'| ≤ d.L.kLogCoef * frakSAt d.pd d.j *
+          Readings.bcoef (setupAt d.pd d.j).P (x s) (Fin.last d.j)))
+    (hcharts : ∀ t ∈ Icc ta t1, ∀ k : Fin (d.j + 1),
+      0 < Readings.zeta (setupAt d.pd d.j).P (x t) k 1)
+    (hNall : ∀ kk : Fin (d.j + 1), 0 < (setupAt d.pd d.j).P.Nlay kk)
+    (hΘ : ∀ t ∈ Icc ta t1, (x t).Theta (Fin.last d.j) < 0)
+    (hΩ : ∀ t ∈ Icc ta t1, (x t).Omega (Fin.last d.j) < 0)
+    (Capos : ∀ s ∈ Icc ta t1,
+      0 < Readings.acoef d.pd.pr.eta (setupAt d.pd d.j).P s (x s) (Fin.last d.j))
+    (Cbpos : ∀ s ∈ Icc ta t1, 0 < Readings.bcoef (setupAt d.pd d.j).P (x s) (Fin.last d.j))
+    (Cgam : ∀ s ∈ Icc ta t1,
+      (1 - d.L.kGamma * d.epsS) * (setupAt d.pd d.j).inp.Gam ≤
+        Real.sqrt (Readings.acoef d.pd.pr.eta (setupAt d.pd d.j).P s (x s) (Fin.last d.j) *
+          Readings.bcoef (setupAt d.pd d.j).P (x s) (Fin.last d.j)) ∧
+      Real.sqrt (Readings.acoef d.pd.pr.eta (setupAt d.pd d.j).P s (x s) (Fin.last d.j) *
+          Readings.bcoef (setupAt d.pd d.j).P (x s) (Fin.last d.j)) ≤
+        (1 + d.L.kGamma * d.epsS) * (setupAt d.pd d.j).inp.Gam)
+    (Ctrack : ∀ t ∈ Icc ta t1, (Window.relTol (d.L.kTrack * d.epsS)).Mem
+      (Readings.slope (x t) (Fin.last d.j) / Real.sqrt (Readings.bcoef (setupAt d.pd d.j).P (x t)
+        (Fin.last d.j) / Readings.acoef d.pd.pr.eta (setupAt d.pd d.j).P t (x t) (Fin.last d.j))))
+    (Comega : ∀ t ∈ Icc ta t1, |(x t).Omega (Fin.last d.j)| ≤
+      (1 + d.L.kTopPair * d.epsS) * (setupAt d.pd d.j).inp.Nlay / sigAt d.pd (d.j - 1) *
+        Readings.Pamp (x t) (Fin.last d.j))
+    (t' : ℝ) :
+    AffineCore.StageAnalysis.BlendTrack d.W d.L d.P d.eps d.epsS d.N1 d.k
+      (Protocol.familyReadout d.W d.P d.N1 d.k (d.j + 1) l) (d.j + 1) t' := by
+  intro hm _ _ _ _ ht1' _
+  have hj : 1 ≤ d.j := hst.one_le
+  set pd := d.pd
+  have eA' : (Protocol.familyReadout d.W d.P d.N1 d.k (d.j + 1) l).tA (d.j + 1) = ta := by
+    rw [hta_def]; exact Bridge.readout_tA_succ d.W d.P d.N1 d.k d.j
+  have e1' : (Protocol.familyReadout d.W d.P d.N1 d.k (d.j + 1) l).tOne (d.j + 1) = t1 := by
+    rw [ht1_def]; exact Bridge.readout_tOne_succ d.W d.P d.N1 d.k d.j
+  have ht'1 : t' ≤ t1 := by rw [← e1']; exact ht1'
+  have hta01 : ta ∈ Icc ta t1 := ⟨le_rfl, hta_lt.le⟩
+  obtain ⟨gA, gB, hdA, hdB, hrateA, hrateB⟩ := coef_derivs_along d hst hta_lt hx hNall hRate'
+  have hfx : ∀ s ∈ Icc ta t1, (setupAt pd d.j).family pd.pr pd.th l s = x s :=
+    fun s hs ↦ hfam ⟨hta.trans hs.1, hs.2⟩
+  have hwin : ∀ s ∈ Icc ta t1, Readout.tIn pd d.j ≤ s ∧ s ≤ Readout.tB pd d.j :=
+    fun s hs ↦ ⟨by rw [(Bridge.stage_times_eq pd d.j).1]; exact hta.trans hs.1, hs.2.trans ht1⟩
+  have hF := familyReadout_eq_along d hfx hwin hcharts
+  have eΘ := fun s (hs : s ∈ Icc ta t1) ↦ (hF s hs).1
+  have eΩ := fun s (hs : s ∈ Icc ta t1) ↦ (hF s hs).2.1
+  have eb := fun s (hs : s ∈ Icc ta t1) ↦ (hF s hs).2.2.1
+  have ea := fun s (hs : s ∈ Icc ta t1) ↦ (hF s hs).2.2.2
+  have eN : N d.P d.N1 (d.j + 1) = (setupAt pd d.j).inp.Nlay :=
+    (ReadoutDict.inputs_Nlay d.W d.P d.N1 d.k d.j).symm
+  have eσ : (Protocol.familyReadout d.W d.P d.N1 d.k (d.j + 1) l).sigma (d.j + 1 - 1) =
+      sigAt pd (d.j - 1) := by
+    obtain ⟨j', hj'⟩ : ∃ j', d.j = j' + 1 := ⟨d.j - 1, by omega⟩
+    rw [hj', show j' + 1 + 1 - 1 = j' + 1 from rfl, show j' + 1 - 1 = j' from rfl]
+    exact Bridge.readout_sigma_succ d.W d.P d.N1 d.k j'
+  have eGam : (Protocol.familyReadout d.W d.P d.N1 d.k (d.j + 1) l).Gam d.P d.N1 d.k (d.j + 1) =
+      (setupAt pd d.j).inp.Gam := ReadoutDict.readout_Gam_succ d.W d.P d.N1 d.k d.j
+  have eS : StageAnalysis.frakS d.P d.N1 d.k
+      (Protocol.familyReadout d.W d.P d.N1 d.k (d.j + 1) l) (d.j + 1) =
+      frakSAt pd d.j := by
+    unfold StageAnalysis.frakS frakSAt
+    by_cases h2 : d.j + 1 ≤ 2
+    · rw [ite_eq_left h2, ite_eq_left h2]
+    · rw [ite_eq_right h2, ite_eq_right h2]
+      obtain ⟨j', hj'⟩ : ∃ j', d.j = j' + 2 := ⟨d.j - 2, by omega⟩
+      have e1 : (Protocol.familyReadout d.W d.P d.N1 d.k (d.j + 1) l).sTilt d.P d.N1 d.k
+          (d.j + 1 - 1) =
+          tiltScaleAt pd (d.j - 1) := by
+        rw [show d.j + 1 - 1 = (j' + 1) + 1 by omega, show d.j - 1 = j' + 1 by omega]
+        exact ReadoutDict.readout_sTilt_succ d.W d.P d.N1 d.k (j' + 1)
+      have e2 : (Protocol.familyReadout d.W d.P d.N1 d.k (d.j + 1) l).sigma (d.j + 1 - 2) =
+          sigAt pd (d.j - 2) := by
+        rw [show d.j + 1 - 2 = j' + 1 by omega, show d.j - 2 = j' by omega]
+        exact Bridge.readout_sigma_succ d.W d.P d.N1 d.k j'
+      rw [e1, e2]
+  have hfrak0 : 0 ≤ frakSAt pd d.j := by
+    unfold frakSAt
+    split_ifs with h
+    · exact le_rfl
+    · exact mul_nonneg (hst.boxFacts.scales.tilt (d.j - 1) (by omega)).le
+        (hst.boxFacts.scales.sig (d.j - 2) (by omega)).le
+  rw [eA']
+  refine ⟨fun t ht ↦ ?_, fun _ ↦ ?_⟩
+  · have ht1I : t ∈ Icc ta t1 := ⟨ht.1, ht.2.trans ht'1⟩
+    have hΘt := hΘ t ht1I
+    have hΩt := hΩ t ht1I
+    refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+    · rw [ea t ht1I]; exact Capos t ht1I
+    · rw [eb t ht1I]; exact Cbpos t ht1I
+    · rcases Nat.lt_or_ge d.j 2 with hj1 | hj2
+      · have hj1' : d.j = 1 := by omega
+        refine ⟨0, 0, ?_, ?_, ?_, ?_⟩
+        · exact (hasDerivWithinAt_const t _ _).congr_of_mem
+            (fun s hs ↦ (hS2 hj1' s ⟨hs.1, hs.2.trans ht'1⟩).1) ht
+        · exact (hasDerivWithinAt_const t _ _).congr_of_mem
+            (fun s hs ↦ (hS2 hj1' s ⟨hs.1, hs.2.trans ht'1⟩).2) ht
+        · rw [zero_div, abs_zero, eS]; exact mul_nonneg hst.hL.kLogCoef_pos.le hfrak0
+        · rw [zero_div, abs_zero, eS]; exact mul_nonneg hst.hL.kLogCoef_pos.le hfrak0
+      · refine ⟨gA t, gB t, ?_, ?_, ?_, ?_⟩
+        · exact ((hdA t ht1I).mono (Icc_subset_Icc_right ht'1)).congr_of_mem
+            (fun s hs ↦ ea s ⟨hs.1, hs.2.trans ht'1⟩) ht
+        · exact ((hdB t ht1I).mono (Icc_subset_Icc_right ht'1)).congr_of_mem
+            (fun s hs ↦ eb s ⟨hs.1, hs.2.trans ht'1⟩) ht
+        · rw [ea t ht1I, eS, abs_div, abs_of_pos (Capos t ht1I), div_le_iff₀ (Capos t ht1I)]
+          exact hrateA hj2 t ht1I
+        · rw [eb t ht1I, eS, abs_div, abs_of_pos (Cbpos t ht1I), div_le_iff₀ (Cbpos t ht1I)]
+          exact hrateB hj2 t ht1I
+    · rw [ea t ht1I, eb t ht1I, eGam]
+      change (1 - d.L.kGamma * d.epsS) * (setupAt pd d.j).inp.Gam ≤ _ ∧
+        _ ≤ (1 + d.L.kGamma * d.epsS) * (setupAt pd d.j).inp.Gam
+      exact Cgam t ht1I
+    · change 1 - d.L.kTrack * d.epsS ≤ _ ∧ _ ≤ 1 + d.L.kTrack * d.epsS
+      unfold SkeletonReadout.slope
+      rw [ea t ht1I, eb t ht1I, eΘ t ht1I, eΩ t ht1I]
+      exact Ctrack t ht1I
+    · rw [eΘ t ht1I]; exact hΘt
+    · rw [eΩ t ht1I]; exact hΩt
+    · unfold SkeletonReadout.Pamp
+      rw [eΩ t ht1I, eΘ t ht1I, eσ, eN]
+      have h := Comega t ht1I
+      unfold Readings.Pamp at h
+      calc |(x t).Omega (Fin.last d.j)|
+          ≤ (1 + d.L.kTopPair * d.epsS) * (setupAt pd d.j).inp.Nlay / sigAt pd (d.j - 1) *
+              -(x t).Theta (Fin.last d.j) := h
+        _ = (1 + d.L.kTopPair * d.epsS) * (setupAt pd d.j).inp.Nlay * -(x t).Theta (Fin.last d.j) /
+              sigAt pd (d.j - 1) := by ring
+  · change 1 - d.L.kBlendGain * d.epsS ≤ _ ∧ _ ≤ 1 + d.L.kBlendGain * d.epsS
+    unfold SkeletonReadout.Pamp
+    rw [e1', eΘ t1 ⟨hta_lt.le, le_rfl⟩, eΘ ta hta01, ← hbs]
+    exact hGain
+
+/-- The blend readings in standing: if the pre-steer solves the pre-steer field on `[ta, t1]` from
+the blend start and stays in the recovered blend boxes, the blend start is in the recovered growth
+boxes and the track letters hold, then along the pre-steer the windows `BlendWindows` and the slope
+readings `SlopeReadings` of the newest layer hold, the covectors keep positive vertical components,
+every layer count is positive and the floor `acoefLoBlend` is positive. -/
+private theorem blendReadings_of_recovered (d : Leaves.LeafData) (hst : Leaves.GenStanding d)
     (hsol : ODE.SolvesOn ((setupAt d.pd d.j).preField d.pd.pr d.pd.th)
       ((setupAt d.pd d.j).U d.pd.th)
       ((setupAt d.pd d.j).ta d.pd.pr d.pd.th) ((setupAt d.pd d.j).t1 d.pd.pr d.pd.th)
@@ -176,52 +496,31 @@ theorem blendTrack_of_recovered (d : Leaves.LeafData) (hst : Leaves.GenStanding 
       (blendBoxes d.cB d.pd d.j).InRecovered ((setupAt d.pd d.j).preSteer d.pd.pr d.pd.th t))
     (hGs : (BoxesGrowth.growthBoxes d.cG.box (setupAt d.pd d.j).P
         (BoxesGrowth.Frozen.ofStage d.cG.cap d.pd d.j)).InRecovered (blendStart d.pd d.j))
-    (hhit : Readings.Pamp (blendStart d.pd d.j) (Fin.last d.j) = (setupAt d.pd d.j).inp.target)
-    (hSB : Readings.slope (blendStart d.pd d.j) (Fin.last d.j) /
-        Readings.ustar d.pd.pr.eta (setupAt d.pd d.j).P ((setupAt d.pd d.j).ta d.pd.pr d.pd.th)
-          (blendStart d.pd d.j) (Fin.last d.j) ∈
-      Icc (1 - d.L.kLogCoef * d.epsS) (1 + d.L.kLogCoef * d.epsS))
-    (hfam : ∀ l ∈ Icc 0 (setupAt d.pd d.j).inp.lamMax,
-      EqOn ((setupAt d.pd d.j).family d.pd.pr d.pd.th l)
-        ((setupAt d.pd d.j).preSteer d.pd.pr d.pd.th)
-        (Icc (setupAt d.pd d.j).tin ((setupAt d.pd d.j).t1 d.pd.pr d.pd.th)))
     (hta : (setupAt d.pd d.j).tin ≤ (setupAt d.pd d.j).ta d.pd.pr d.pd.th)
-    (ht1 : (setupAt d.pd d.j).t1 d.pd.pr d.pd.th ≤ Readout.tB d.pd d.j)
-    (hS2 : d.j = 1 → ∀ l ∈ Icc 0 (setupAt d.pd d.j).inp.lamMax,
-      ∀ t ∈ Icc ((setupAt d.pd d.j).ta d.pd.pr d.pd.th) ((setupAt d.pd d.j).t1 d.pd.pr d.pd.th),
-        (Protocol.familyReadout d.W d.P d.N1 d.k (d.j + 1) l).acoef d.P d.N1 d.k (d.j + 1) t =
-            (Protocol.familyReadout d.W d.P d.N1 d.k (d.j + 1) l).acoef d.P d.N1 d.k (d.j + 1)
-              ((setupAt d.pd d.j).ta d.pd.pr d.pd.th) ∧
-          (Protocol.familyReadout d.W d.P d.N1 d.k (d.j + 1) l).bcoef d.P d.N1 (d.j + 1) t =
-            (Protocol.familyReadout d.W d.P d.N1 d.k (d.j + 1) l).bcoef d.P d.N1 (d.j + 1)
-              ((setupAt d.pd d.j).ta d.pd.pr d.pd.th))
-    (hGain : Real.log (Readings.Pamp ((setupAt d.pd d.j).preSteer d.pd.pr d.pd.th
-          ((setupAt d.pd d.j).t1 d.pd.pr d.pd.th)) (Fin.last d.j) /
-        Readings.Pamp (blendStart d.pd d.j) (Fin.last d.j)) ∈
-      Icc (1 - d.L.kBlendGain * d.epsS) (1 + d.L.kBlendGain * d.epsS))
-    (hTL : Leaves.TrackLetters d.P d.cG d.cB d.L d.epsS d.pd d.j)
-    (hXL : Letters d) (hRate : RateSharp d) :
-    ∀ l ∈ Icc 0 (setupAt d.pd d.j).inp.lamMax, ∀ t' : ℝ,
-      AffineCore.StageAnalysis.BlendTrack d.W d.L d.P d.eps d.epsS d.N1 d.k
-        (Protocol.familyReadout d.W d.P d.N1 d.k (d.j + 1) l) (d.j + 1) t' := by
-  intro l hl t' hm _ _ _ _ ht1' _
-  have hRate' := hRate hsol hpre0 hpre hGs hhit hSB hTL hXL
+    (hTL : Leaves.TrackLetters d.P d.cG d.cB d.L d.epsS d.pd d.j) :
+    BlendReadings.BlendWindows d.cG d.cB d.pd d.j
+        (RecoverBPampBoxes.acoefHiBlend d.cG d.cB d.pd d.j) ((setupAt d.pd d.j).t1 d.pd.pr d.pd.th)
+        ((setupAt d.pd d.j).preSteer d.pd.pr d.pd.th) ∧
+      HitsGrowth.SlopeReadings d.pd.pr.eta (setupAt d.pd d.j).P
+        ((setupAt d.pd d.j).preSteer d.pd.pr d.pd.th) (Fin.last d.j)
+        ((setupAt d.pd d.j).ta d.pd.pr d.pd.th) ((setupAt d.pd d.j).t1 d.pd.pr d.pd.th)
+        (d.L.kLogCoef * d.epsS) (RecoverBPampBoxes.acoefLoBlend d.cG d.cB d.pd d.j)
+        (RecoverBPampBoxes.acoefHiBlend d.cG d.cB d.pd d.j)
+        (BlendReadings.usLoBlend d.cG d.cB d.pd d.j
+          (RecoverBPampBoxes.acoefHiBlend d.cG d.cB d.pd d.j))
+        (BlendReadings.usHiBlend d.cG d.cB d.pd d.j)
+        (BlendReadings.ellB d.pd d.j ((setupAt d.pd d.j).preSteer d.pd.pr d.pd.th)) ∧
+      (∀ t ∈ Icc ((setupAt d.pd d.j).ta d.pd.pr d.pd.th) ((setupAt d.pd d.j).t1 d.pd.pr d.pd.th),
+        ∀ k : Fin (d.j + 1), 0 < Readings.zeta (setupAt d.pd d.j).P
+          ((setupAt d.pd d.j).preSteer d.pd.pr d.pd.th t) k 1) ∧
+      (∀ kk : Fin (d.j + 1), 0 < (setupAt d.pd d.j).P.Nlay kk) ∧
+      0 < RecoverBPampBoxes.acoefLoBlend d.cG d.cB d.pd d.j := by
   have hj : 1 ≤ d.j := hst.one_le
-  have hεs : 0 < d.epsS := hst.hεs
   have hP : d.P.Admissible := hst.hP
   set pd := d.pd
-  have eA : (Protocol.readout d.W d.P d.N1 d.k).tA (d.j + 1) = (setupAt pd d.j).ta pd.pr pd.th :=
-    Bridge.readout_tA_succ d.W d.P d.N1 d.k d.j
-  have e1 : (Protocol.readout d.W d.P d.N1 d.k).tOne (d.j + 1) = (setupAt pd d.j).t1 pd.pr pd.th :=
-    Bridge.readout_tOne_succ d.W d.P d.N1 d.k d.j
-  have eA' : (Protocol.familyReadout d.W d.P d.N1 d.k (d.j + 1) l).tA (d.j + 1) =
-      (setupAt pd d.j).ta pd.pr pd.th := eA
-  have e1' : (Protocol.familyReadout d.W d.P d.N1 d.k (d.j + 1) l).tOne (d.j + 1) =
-      (setupAt pd d.j).t1 pd.pr pd.th := e1
   set ta : ℝ := (setupAt pd d.j).ta pd.pr pd.th with hta_def
   set t1 : ℝ := (setupAt pd d.j).t1 pd.pr pd.th with ht1_def
   set x : ℝ → StageState (d.j + 1) := (setupAt pd d.j).preSteer pd.pr pd.th
-  have ht'1 : t' ≤ t1 := by rw [← e1']; exact ht1'
   have hthz : 0 ≤ pd.th.z2Lo := hst.thNonneg.z2
   have hthl : 0 ≤ pd.th.lenLo := hst.thNonneg.len
   have hthd : 0 ≤ pd.th.detLo := hst.thNonneg.det
@@ -231,9 +530,7 @@ theorem blendTrack_of_recovered (d : Leaves.LeafData) (hst : Leaves.GenStanding 
     hst.boxFacts.scales.sig kk.val hkk
   set mu : ℝ := d.L.kLogCoef * d.epsS
   have hmu0 : 0 < mu := hst.hitsGap.mu_pos
-  have hmu1 : mu < 1 := hst.hitsGap.mu_lt_one
-  have hrLoG : 0 < d.cG.box.rLoR := hst.hitsGap.rLoR_pos
-  obtain ⟨hL_aOld, hL_phiLo, hL_phiHi, hL_bLo, hL_seed, hL_wlo, _, hL_budget⟩ := hTL
+  obtain ⟨hL_aOld, hL_phiLo, hL_phiHi, hL_bLo, -, -, -, hL_budget⟩ := hTL
   have hGam : 0 < (setupAt pd d.j).inp.Gam := by
     have h : 0 < (Protocol.readout d.W d.P d.N1 d.k).Gam d.P d.N1 d.k (d.j + 1) := hst.sched.Gam_pos
     rw [ReadoutDict.readout_Gam_succ] at h
@@ -281,33 +578,15 @@ theorem blendTrack_of_recovered (d : Leaves.LeafData) (hst : Leaves.GenStanding 
     ChartBudgetsOfStanding.blendChartBudgetA_of_standing _ hst
   have hWp : ∀ s ∈ Icc ta t1, |(x s).Omega (prevIdx d.j)| ≤ d.cB.omPrevR * sigAt pd (d.j - 1) := by
     intro s hs
-    have hR' := (Boxes.ofList_inRecovered _ _ _).1 (hpre s hs)
-    have h3 := hR'.2 _ (spec_OmegaPrevB_mem d.cB pd d.j)
+    have h3 := SteerCharts.bound_of_inRecovered_blend (hpre s hs) (spec_OmegaPrevB_mem d.cB pd d.j)
     simp only [specOmegaPrevB] at h3
     exact abs_le.2 ⟨by linarith [h3.1], h3.2⟩
   have hΦP : ∀ s ∈ Icc ta t1, |tiltIdx (setupAt pd d.j).P (x s) (prevIdx d.j)| ≤
-      d.cB.phiPrevR * tiltScaleAt pd d.j := by
-    intro s hs
-    have hR' := (Boxes.ofList_inRecovered _ _ _).1 (hpre s hs)
-    have h0 := hR'.2 _ (spec_phiPrevB_mem d.cB pd d.j)
-    simp only [specPhiPrevB] at h0
-    exact abs_le.2 ⟨by linarith [h0.1], h0.2⟩
+      d.cB.phiPrevR * tiltScaleAt pd d.j := fun s hs ↦
+    abs_le.2 (SteerCharts.bound_of_inRecovered_blend (hpre s hs) (spec_phiPrevB_mem d.cB pd d.j))
   have hta_mem : (setupAt pd d.j).tin ≤ ta := hta
-  have hw : ∀ s ∈ Icc ta t1, Readings.ramp pd.pr.eta (setupAt pd d.j).P s (prevIdx d.j) = 1 := by
-    intro s hs
-    have hprev : (prevIdx d.j : Fin (d.j + 1)) = ⟨d.j - 1, by omega⟩ := Fin.ext (by simp [prevIdx])
-    rw [hprev]
-    unfold setupAt
-    rw [← (Bridge.stage_times_eq pd d.j).2.2.2.2.2.2]
-    change Readings.ramp d.P.eta (Readout.stageOut (protocolData d.W.CS d.P d.N1 d.k) d.j).P s
-        ⟨d.j - 1, by omega⟩ = 1
-    rw [← ReadoutDict.readout_ramp_succ d.W d.P d.N1 d.k d.j ⟨d.j - 1, by omega⟩ s]
-    refine SteerSystemBridge.ramp_eq_one_of_hypH hst.hH hP.eta_one ?_ (d.j - 1 + 1)
-      (Finset.mem_Ico.2 ⟨by omega, by omega⟩)
-    change (Protocol.readout d.W d.P d.N1 d.k).tIn (d.j + 1) ≤ s
-    rw [Bridge.readout_tIn_succ]
-    change (setupAt pd d.j).tin ≤ s
-    exact hta_mem.trans hs.1
+  have hw : ∀ s ∈ Icc ta t1, Readings.ramp pd.pr.eta (setupAt pd d.j).P s (prevIdx d.j) = 1 :=
+    fun s hs ↦ RecoverGParent.ramp_prev_eq_one_of d hst (hta_mem.trans hs.1)
   have hxF : ODE.SolvesOn ((setupAt pd d.j).preField pd.pr pd.th)
       ((setupAt pd d.j).U pd.th) ta t1 x := hx
   rw [RecoverBLeaves.preField_eq_fieldWith] at hxF
@@ -387,33 +666,116 @@ theorem blendTrack_of_recovered (d : Leaves.LeafData) (hst : Leaves.GenStanding 
   have G := BlendReadings.blendReadings_of_windows hP d.W d.N1 d.k d.cG d.cB d.j hj hWin hx
       haLo hL_bLo hNtop
     hra hs0 hsin hΔ hmu0.le hL_budget
-  have htarget : 0 < (setupAt pd d.j).inp.target := hst.initBS.b_target_pos
-  have hbc : ∀ s ∈ Ioo ta t1, 0 ≤ Readings.bcoef (setupAt pd d.j).P (x s) (Fin.last d.j) :=
-    fun s hs ↦
-    (hL_bLo.le).trans (hWin.bcoef_lo s (Ioo_subset_Icc_self hs))
-  have hPfloor : ∀ s ∈ Icc ta t1, seedAmpAt pd d.j ≤ Readings.Pamp (x s) (Fin.last d.j) := by
-    intro s hs
-    have hb := bound_of_inAssumed_blend (hA s hs) (spec_PampTopB_mem d.cB pd d.j)
+  exact ⟨hWin, G, hcharts, hNall, haLo⟩
+
+/-- In standing, at a blend start in the recovered growth and blend boxes with the amplitude on
+target, `Theta` and `Omega` of the newest layer are negative. -/
+private theorem theta_omega_neg_at_blendStart (d : Leaves.LeafData) (hst : Leaves.GenStanding d)
+    (hGs : (BoxesGrowth.growthBoxes d.cG.box (setupAt d.pd d.j).P
+        (BoxesGrowth.Frozen.ofStage d.cG.cap d.pd d.j)).InRecovered (blendStart d.pd d.j))
+    (hhit : Readings.Pamp (blendStart d.pd d.j) (Fin.last d.j) = (setupAt d.pd d.j).inp.target)
+    (hR : (blendBoxes d.cB d.pd d.j).InRecovered (blendStart d.pd d.j))
+    (hL_seed : seedAmpAt d.pd d.j ≤ d.cB.pTopLoA * (setupAt d.pd d.j).inp.target) :
+    (blendStart d.pd d.j).Theta (Fin.last d.j) < 0 ∧
+      (blendStart d.pd d.j).Omega (Fin.last d.j) < 0 := by
+  have hwf := BoxesGenericWF.blendBoxes_wellFormed d.cB d.pd d.j hst.one_le hst.thNonneg
+    hst.boxFacts.insideB hst.boxFacts.strictB hst.boxFacts.scales
+  have hA : (blendBoxes d.cB d.pd d.j).InAssumed (blendStart d.pd d.j) := fun i ↦
+    ⟨(hwf.lo_strict i).le.trans (hR.2 i).1, (hR.2 i).2.trans (hwf.hi_strict i).le⟩
+  have htarget : 0 < (setupAt d.pd d.j).inp.target := hst.initBS.b_target_pos
+  have hPfloor : seedAmpAt d.pd d.j ≤ Readings.Pamp (blendStart d.pd d.j) (Fin.last d.j) := by
+    have hb := bound_of_inAssumed_blend hA (spec_PampTopB_mem d.cB d.pd d.j)
     simp only [specPampTopB] at hb
-    have h1 : d.cB.pTopLoA * (setupAt pd d.j).inp.target ≤ Readings.Pamp (x s) (Fin.last d.j) :=
-      (le_div_iff₀ htarget).1 hb.1
-    exact hL_seed.trans h1
-  have hS0 : 0 < seedAmpAt pd d.j := hst.boxFacts.scales.seedAmp_pos
-  have hus0 : 0 < ustarAt pd d.j := hst.boxFacts.scales.ustar_pos
-  have hΘ0 : (x ta).Theta (Fin.last d.j) < 0 := by
-    have : 0 < Readings.Pamp (x ta) (Fin.last d.j) := by rw [← hbs, hhit]; exact htarget
+    exact hL_seed.trans ((le_div_iff₀ htarget).1 hb.1)
+  have hΘ0 : (blendStart d.pd d.j).Theta (Fin.last d.j) < 0 := by
+    have : 0 < Readings.Pamp (blendStart d.pd d.j) (Fin.last d.j) := by rw [hhit]; exact htarget
     unfold Readings.Pamp at this; linarith
-  have hslope0 : 0 < Readings.slope (x ta) (Fin.last d.j) := by
-    rw [← hbs]
-    exact RecoverBPampBoxes.slope_blendStart_pos d.cG pd d.j hrLoG hus0 hS0 hhit
-      ((hPfloor ta hta01).trans_eq (by rw [← hbs, hhit])) hGs
-  have hΩ0 : (x ta).Omega (Fin.last d.j) < 0 := by
-    unfold Readings.slope at hslope0
-    by_contra hΩ
-    push Not at hΩ
-    have : (x ta).Omega (Fin.last d.j) / (x ta).Theta (Fin.last d.j) ≤ 0 :=
-      div_nonpos_of_nonneg_of_nonpos hΩ hΘ0.le
-    linarith
+  have hslope0 : 0 < Readings.slope (blendStart d.pd d.j) (Fin.last d.j) :=
+    RecoverBPampBoxes.slope_blendStart_pos d.cG d.pd d.j hst.hitsGap.rLoR_pos
+      hst.boxFacts.scales.ustar_pos hst.boxFacts.scales.seedAmp_pos hhit (hPfloor.trans_eq hhit) hGs
+  unfold Readings.slope at hslope0
+  exact ⟨hΘ0, ((div_pos_iff.1 hslope0).resolve_left fun h ↦ lt_asymm hΘ0 h.2).1⟩
+
+/-- The tracking clause `BlendTrack` of step B for every kick in `[0, lamMax]` and every `t'`, in
+standing, when the pre-steer solves the pre-steer field from the blend start in the recovered blend
+boxes, the blend start is in the recovered growth boxes on target with the slope near `ustar`, the
+family equals the pre-steer up to `t1`, and the track letters, `Letters` and `RateSharp` hold. -/
+theorem blendTrack_of_recovered (d : Leaves.LeafData) (hst : Leaves.GenStanding d)
+    (hsol : ODE.SolvesOn ((setupAt d.pd d.j).preField d.pd.pr d.pd.th)
+      ((setupAt d.pd d.j).U d.pd.th)
+      ((setupAt d.pd d.j).ta d.pd.pr d.pd.th) ((setupAt d.pd d.j).t1 d.pd.pr d.pd.th)
+      ((setupAt d.pd d.j).preSteer d.pd.pr d.pd.th))
+    (hpre0 : (setupAt d.pd d.j).preSteer d.pd.pr d.pd.th ((setupAt d.pd d.j).ta d.pd.pr d.pd.th) =
+      blendStart d.pd d.j)
+    (hpre : ∀ t ∈ Icc ((setupAt d.pd d.j).ta d.pd.pr d.pd.th)
+      ((setupAt d.pd d.j).t1 d.pd.pr d.pd.th),
+      (blendBoxes d.cB d.pd d.j).InRecovered ((setupAt d.pd d.j).preSteer d.pd.pr d.pd.th t))
+    (hGs : (BoxesGrowth.growthBoxes d.cG.box (setupAt d.pd d.j).P
+        (BoxesGrowth.Frozen.ofStage d.cG.cap d.pd d.j)).InRecovered (blendStart d.pd d.j))
+    (hhit : Readings.Pamp (blendStart d.pd d.j) (Fin.last d.j) = (setupAt d.pd d.j).inp.target)
+    (hSB : Readings.slope (blendStart d.pd d.j) (Fin.last d.j) /
+        Readings.ustar d.pd.pr.eta (setupAt d.pd d.j).P ((setupAt d.pd d.j).ta d.pd.pr d.pd.th)
+          (blendStart d.pd d.j) (Fin.last d.j) ∈
+      Icc (1 - d.L.kLogCoef * d.epsS) (1 + d.L.kLogCoef * d.epsS))
+    (hfam : ∀ l ∈ Icc 0 (setupAt d.pd d.j).inp.lamMax,
+      EqOn ((setupAt d.pd d.j).family d.pd.pr d.pd.th l)
+        ((setupAt d.pd d.j).preSteer d.pd.pr d.pd.th)
+        (Icc (setupAt d.pd d.j).tin ((setupAt d.pd d.j).t1 d.pd.pr d.pd.th)))
+    (hta : (setupAt d.pd d.j).tin ≤ (setupAt d.pd d.j).ta d.pd.pr d.pd.th)
+    (ht1 : (setupAt d.pd d.j).t1 d.pd.pr d.pd.th ≤ Readout.tB d.pd d.j)
+    (hS2 : d.j = 1 → ∀ l ∈ Icc 0 (setupAt d.pd d.j).inp.lamMax,
+      ∀ t ∈ Icc ((setupAt d.pd d.j).ta d.pd.pr d.pd.th) ((setupAt d.pd d.j).t1 d.pd.pr d.pd.th),
+        (Protocol.familyReadout d.W d.P d.N1 d.k (d.j + 1) l).acoef d.P d.N1 d.k (d.j + 1) t =
+            (Protocol.familyReadout d.W d.P d.N1 d.k (d.j + 1) l).acoef d.P d.N1 d.k (d.j + 1)
+              ((setupAt d.pd d.j).ta d.pd.pr d.pd.th) ∧
+          (Protocol.familyReadout d.W d.P d.N1 d.k (d.j + 1) l).bcoef d.P d.N1 (d.j + 1) t =
+            (Protocol.familyReadout d.W d.P d.N1 d.k (d.j + 1) l).bcoef d.P d.N1 (d.j + 1)
+              ((setupAt d.pd d.j).ta d.pd.pr d.pd.th))
+    (hGain : Real.log (Readings.Pamp ((setupAt d.pd d.j).preSteer d.pd.pr d.pd.th
+          ((setupAt d.pd d.j).t1 d.pd.pr d.pd.th)) (Fin.last d.j) /
+        Readings.Pamp (blendStart d.pd d.j) (Fin.last d.j)) ∈
+      Icc (1 - d.L.kBlendGain * d.epsS) (1 + d.L.kBlendGain * d.epsS))
+    (hTL : Leaves.TrackLetters d.P d.cG d.cB d.L d.epsS d.pd d.j)
+    (hXL : Letters d) (hRate : RateSharp d) :
+    ∀ l ∈ Icc 0 (setupAt d.pd d.j).inp.lamMax, ∀ t' : ℝ,
+      AffineCore.StageAnalysis.BlendTrack d.W d.L d.P d.eps d.epsS d.N1 d.k
+        (Protocol.familyReadout d.W d.P d.N1 d.k (d.j + 1) l) (d.j + 1) t' := by
+  intro l hl t'
+  have hRate' := hRate hsol hpre0 hpre hGs hhit hSB hTL hXL
+  obtain ⟨hWin, G, hcharts, hNall, haLo⟩ :=
+    blendReadings_of_recovered d hst hsol hpre0 hpre hGs hta hTL
+  have hj : 1 ≤ d.j := hst.one_le
+  have hεs : 0 < d.epsS := hst.hεs
+  set pd := d.pd
+  set ta : ℝ := (setupAt pd d.j).ta pd.pr pd.th with hta_def
+  set t1 : ℝ := (setupAt pd d.j).t1 pd.pr pd.th with ht1_def
+  set x : ℝ → StageState (d.j + 1) := (setupAt pd d.j).preSteer pd.pr pd.th
+  set mu : ℝ := d.L.kLogCoef * d.epsS
+  have hmu0 : 0 < mu := hst.hitsGap.mu_pos
+  have hmu1 : mu < 1 := hst.hitsGap.mu_lt_one
+  obtain ⟨-, -, -, hL_bLo, hL_seed, -, -, -⟩ := hTL
+  have hGam : 0 < (setupAt pd d.j).inp.Gam := by
+    have h : 0 < (Protocol.readout d.W d.P d.N1 d.k).Gam d.P d.N1 d.k (d.j + 1) := hst.sched.Gam_pos
+    rw [ReadoutDict.readout_Gam_succ] at h
+    exact h
+  have ht1_eq : t1 = ta + 1 / (setupAt pd d.j).inp.Gam := by rfl
+  have hta_lt : ta < t1 := by rw [ht1_eq]; linarith [one_div_pos.2 hGam]
+  have hta01 : ta ∈ Icc ta t1 := ⟨le_rfl, hta_lt.le⟩
+  have hx : ODE.SolvesOn ((setupAt pd d.j).preField pd.pr pd.th) ((setupAt pd d.j).U pd.th)
+      ta t1 x := hsol
+  have hbs : blendStart pd d.j = x ta := hpre0.symm
+  have hxF : ODE.SolvesOn ((setupAt pd d.j).preField pd.pr pd.th)
+      ((setupAt pd d.j).U pd.th) ta t1 x := hx
+  rw [RecoverBLeaves.preField_eq_fieldWith] at hxF
+  set aHi := RecoverBPampBoxes.acoefHiBlend d.cG d.cB pd d.j
+  have haHi0 : 0 < aHi := haLo.trans_le ((hWin.acoef_lo ta hta01).trans (hWin.acoef_hi ta hta01))
+  have husLo : 0 < BlendReadings.usLoBlend d.cG d.cB pd d.j aHi := by
+    unfold BlendReadings.usLoBlend; exact Real.sqrt_pos.2 (div_pos hL_bLo haHi0)
+  have hbc : ∀ s ∈ Ioo ta t1, 0 ≤ Readings.bcoef (setupAt pd d.j).P (x s) (Fin.last d.j) :=
+    fun s hs ↦ (hL_bLo.le).trans (hWin.bcoef_lo s (Ioo_subset_Icc_self hs))
+  obtain ⟨hΘ0, hΩ0⟩ := theta_omega_neg_at_blendStart d hst hGs hhit
+    (by rw [hbs]; exact hpre ta hta01) hL_seed
+  rw [hbs] at hΘ0 hΩ0
   have h0 : Readings.slope (x ta) (Fin.last d.j) /
       Readings.ustar pd.pr.eta (setupAt pd d.j).P ta (x ta) (Fin.last d.j) ∈
         Icc (1 - mu) (1 + mu) := by
@@ -446,216 +808,9 @@ theorem blendTrack_of_recovered (d : Leaves.LeafData) (hst : Leaves.GenStanding 
       exact mul_le_mul (hWin.acoef_lo s hs) (hWin.bcoef_lo s hs) hL_bLo.le (Capos s hs).le
     · refine (Real.sqrt_le_sqrt ?_).trans hXL.gam_hi
       exact mul_le_mul (hWin.acoef_hi s hs) (hWin.bcoef_hi s hs) (Cbpos s hs).le haHi0.le
-  have hO : IsOpen (Regularity.W (setupAt pd d.j).P pd.th) :=
-    isOpen_univ.prod (Regularity.isOpen_Uopen hst.thNonneg)
-  have hNne : ∀ i, (setupAt pd d.j).P.Nlay i ≠ 0 := fun i ↦ (hNall i).ne'
-  have hηC : ContDiff ℝ ∞ pd.pr.eta := hP.eta_smooth
-  have hη2C : ContDiff ℝ ∞ pd.pr.eta2 := hP.eta2_smooth
-  have hAcd : ContDiffOn ℝ 1 (fun p : ℝ × StageState (d.j + 1) ↦
-      Readings.acoef pd.pr.eta (setupAt pd d.j).P p.1 p.2 (Fin.last d.j)) (Regularity.W
-        (setupAt pd d.j).P pd.th) :=
-    (Regularity.contDiffOn_acoef hst.thNonneg hηC hNne (Fin.last d.j)).of_le
-      (by exact_mod_cast le_top)
-  have hBcd : ContDiffOn ℝ 1 (fun p : ℝ × StageState (d.j + 1) ↦
-      Readings.bcoef (setupAt pd d.j).P p.2 (Fin.last d.j)) (Regularity.W
-        (setupAt pd d.j).P pd.th) :=
-    (Regularity.contDiffOn_bcoef hst.thNonneg (Fin.last d.j)).of_le (by exact_mod_cast le_top)
-  have hFcd : ContDiffOn ℝ ∞ (fun p : ℝ × StageState (d.j + 1) ↦
-      (setupAt pd d.j).preField pd.pr pd.th p.1 p.2)
-      (Regularity.W (setupAt pd d.j).P pd.th) := by
-    unfold Protocol.StageSetup.preField
-    exact Regularity.contDiffOn_field _ _ hst.thNonneg hηC hη2C hNne
-  have hγmem : ∀ s ∈ Icc ta t1, (s, x s) ∈ Regularity.W (setupAt pd d.j).P pd.th :=
-    fun s hs ↦ Regularity.mem_W.2 (hx.mem s hs)
-  have hFc : ContinuousOn (fun p : ℝ × StageState (d.j + 1) ↦
-      (setupAt pd d.j).preField pd.pr pd.th p.1 p.2)
-      (Icc ta t1 ×ˢ (setupAt pd d.j).U pd.th) :=
-    hFcd.continuousOn.mono (Set.prod_mono (subset_univ _) le_rfl)
-  have hxw : ∀ s ∈ Icc ta t1, HasDerivWithinAt x ((setupAt pd d.j).preField pd.pr pd.th s (x s))
-      (Icc ta t1) s :=
-    hx.hasDerivWithinAt_Icc hFc
-  have hγc : ContinuousOn (fun s ↦ (s, x s)) (Icc ta t1) := continuousOn_id.prodMk hx.cont
-  have hγmaps : MapsTo (fun s ↦ (s, x s)) (Icc ta t1)
-      (Regularity.W (setupAt pd d.j).P pd.th) := hγmem
-  have hvF := hFc.comp hγc (fun s hs ↦ Set.mk_mem_prod hs (hx.mem s hs))
-  have hvc := (continuousOn_const (c := (1 : ℝ))).prodMk hvF
-  set fA : ℝ → ℝ := fun s ↦
-      Readings.acoef pd.pr.eta (setupAt pd d.j).P s (x s) (Fin.last d.j) with hfA
-  set fB : ℝ → ℝ := fun s ↦ Readings.bcoef (setupAt pd d.j).P (x s) (Fin.last d.j) with hfB
-  set gA : ℝ → ℝ := fun s ↦ (fderiv ℝ (fun p : ℝ × StageState (d.j + 1) ↦
-      Readings.acoef pd.pr.eta (setupAt pd d.j).P p.1 p.2 (Fin.last d.j)) (s, x s))
-        ((1 : ℝ), (setupAt pd d.j).preField pd.pr pd.th s (x s))
-  set gB : ℝ → ℝ := fun s ↦ (fderiv ℝ (fun p : ℝ × StageState (d.j + 1) ↦
-      Readings.bcoef (setupAt pd d.j).P p.2 (Fin.last d.j)) (s, x s))
-        ((1 : ℝ), (setupAt pd d.j).preField pd.pr pd.th s (x s))
-  have hdA : ∀ s ∈ Icc ta t1, HasDerivWithinAt fA (gA s) (Icc ta t1) s :=
-    fun s hs ↦ hasDerivWithinAt_reading_along hO hAcd (hxw s hs) (hγmem s hs)
-  have hdB : ∀ s ∈ Icc ta t1, HasDerivWithinAt fB (gB s) (Icc ta t1) s :=
-    fun s hs ↦ hasDerivWithinAt_reading_along hO hBcd (hxw s hs) (hγmem s hs)
-  have hgAc : ContinuousOn gA (Icc ta t1) := by
-    have h := ((hAcd.continuousOn_fderiv_of_isOpen hO le_rfl).comp hγc hγmaps).clm_apply hvc
-    exact h.congr (fun s _ ↦ rfl)
-  have hgBc : ContinuousOn gB (Icc ta t1) := by
-    have h := ((hBcd.continuousOn_fderiv_of_isOpen hO le_rfl).comp hγc hγmaps).clm_apply hvc
-    exact h.congr (fun s _ ↦ rfl)
-  have hfAc : ContinuousOn fA (Icc ta t1) := fun s hs ↦ (hdA s hs).continuousWithinAt
-  have hfBc : ContinuousOn fB (Icc ta t1) := fun s hs ↦ (hdB s hs).continuousWithinAt
-  have hrateA : 2 ≤ d.j → ∀ s ∈ Icc ta t1, |gA s| ≤ d.L.kLogCoef * frakSAt pd d.j * fA s := by
-    intro hj2
-    refine ODE.le_on_Icc_of_Ioo hta_lt (continuous_abs.comp_continuousOn hgAc)
-        (continuousOn_const.mul hfAc) ?_
-    intro s hs
-    show |gA s| ≤ _ * fA s
-    obtain ⟨a', ha', hb'⟩ := (hRate' hj2).1 s hs
-    have h1 : HasDerivAt fA (gA s) s :=
-      (hdA s (Ioo_subset_Icc_self hs)).hasDerivAt (Icc_mem_nhds hs.1 hs.2)
-    rw [h1.unique ha']
-    exact hb'
-  have hrateB : 2 ≤ d.j → ∀ s ∈ Icc ta t1, |gB s| ≤ d.L.kLogCoef * frakSAt pd d.j * fB s := by
-    intro hj2
-    refine ODE.le_on_Icc_of_Ioo hta_lt (continuous_abs.comp_continuousOn hgBc)
-        (continuousOn_const.mul hfBc) ?_
-    intro s hs
-    show |gB s| ≤ _ * fB s
-    obtain ⟨b', hb', hbb'⟩ := (hRate' hj2).2 s hs
-    have h1 : HasDerivAt fB (gB s) s :=
-      (hdB s (Ioo_subset_Icc_self hs)).hasDerivAt (Icc_mem_nhds hs.1 hs.2)
-    rw [h1.unique hb']
-    exact hbb'
-  have hfx : ∀ s ∈ Icc ta t1, (setupAt pd d.j).family pd.pr pd.th l s = x s :=
-    fun s hs ↦ hfam l hl ⟨hta_mem.trans hs.1, hs.2⟩
-  have hwin : ∀ s ∈ Icc ta t1, Readout.tIn pd d.j ≤ s ∧ s ≤ Readout.tB pd d.j :=
-    fun s hs ↦ ⟨by rw [(Bridge.stage_times_eq pd d.j).1]; exact hta_mem.trans hs.1, hs.2.trans ht1⟩
-  have eΘ : ∀ s ∈ Icc ta t1,
-      (Protocol.familyReadout d.W d.P d.N1 d.k (d.j + 1) l).Theta (d.j + 1) s =
-      (x s).Theta (Fin.last d.j) := by
-    intro s hs
-    have h := Bridge.familyReadout_Theta_eq d.W d.P d.N1 d.k l (hwin s hs) (Fin.last d.j)
-    simp only [Fin.val_last] at h
-    rw [h]
-    change ((setupAt pd d.j).family pd.pr pd.th l s).Theta (Fin.last d.j) = _
-    rw [hfx s hs]
-  have eΩ : ∀ s ∈ Icc ta t1,
-      (Protocol.familyReadout d.W d.P d.N1 d.k (d.j + 1) l).Omega (d.j + 1) s =
-      (x s).Omega (Fin.last d.j) := by
-    intro s hs
-    have h := Bridge.familyReadout_Omega_eq d.W d.P d.N1 d.k l (hwin s hs) (Fin.last d.j)
-    simp only [Fin.val_last] at h
-    rw [h]
-    change ((setupAt pd d.j).family pd.pr pd.th l s).Omega (Fin.last d.j) = _
-    rw [hfx s hs]
-  have eb : ∀ s ∈ Icc ta t1, (Protocol.familyReadout d.W d.P d.N1 d.k (d.j + 1) l).bcoef d.P
-      d.N1 (d.j + 1) s =
-      fB s := by
-    intro s hs
-    have h := ReadoutAlong.familyReadout_bcoef_eq d.W d.P d.N1 d.k l (hwin s hs) (Fin.last d.j)
-    simp only [Fin.val_last] at h
-    rw [h, hfB]
-    change Readings.bcoef (setupAt pd d.j).P ((setupAt pd d.j).family pd.pr pd.th l s)
-        (Fin.last d.j) =
-      Readings.bcoef (setupAt pd d.j).P (x s) (Fin.last d.j)
-    rw [hfx s hs]
-  have ea : ∀ s ∈ Icc ta t1, (Protocol.familyReadout d.W d.P d.N1 d.k (d.j + 1) l).acoef d.P d.N1
-      d.k (d.j + 1) s =
-      fA s := by
-    intro s hs
-    have hch : ∀ i' : Fin (d.j + 1), i'.val + 1 < (Fin.last d.j).val + 1 →
-        0 < (Protocol.familyReadout d.W d.P d.N1 d.k (d.j + 1) l).zeta (i'.val + 1) s 1 := by
-      intro i' _
-      rw [Bridge.familyReadout_zeta_eq d.W d.P d.N1 d.k l (hwin s hs) i',
-        (Bridge.stage_times_eq (Protocol.protocolData d.W.CS d.P d.N1 d.k) d.j).2.2.2.2.2.2]
-      change 0 < Readings.zeta (setupAt pd d.j).P ((setupAt pd d.j).family pd.pr pd.th l s) i' 1
-      rw [hfx s hs]
-      exact hcharts s hs i'
-    have h := ReadoutAlong.familyReadout_acoef_eq d.W d.P d.N1 d.k l (hwin s hs) (Fin.last d.j) hch
-    simp only [Fin.val_last] at h
-    rw [h, hfA]
-    change Readings.acoef pd.pr.eta (setupAt pd d.j).P s ((setupAt pd d.j).family pd.pr pd.th l s)
-        (Fin.last d.j) =
-      Readings.acoef pd.pr.eta (setupAt pd d.j).P s (x s) (Fin.last d.j)
-    rw [hfx s hs]
-  have eN : N d.P d.N1 (d.j + 1) = (setupAt pd d.j).inp.Nlay :=
-    (ReadoutDict.inputs_Nlay d.W d.P d.N1 d.k d.j).symm
-  have eσ : (Protocol.familyReadout d.W d.P d.N1 d.k (d.j + 1) l).sigma (d.j + 1 - 1) =
-      sigAt pd (d.j - 1) := by
-    obtain ⟨j', hj'⟩ : ∃ j', d.j = j' + 1 := ⟨d.j - 1, by omega⟩
-    rw [hj', show j' + 1 + 1 - 1 = j' + 1 from rfl, show j' + 1 - 1 = j' from rfl]
-    exact Bridge.readout_sigma_succ d.W d.P d.N1 d.k j'
-  have eGam : (Protocol.familyReadout d.W d.P d.N1 d.k (d.j + 1) l).Gam d.P d.N1 d.k (d.j + 1) =
-      (setupAt pd d.j).inp.Gam := ReadoutDict.readout_Gam_succ d.W d.P d.N1 d.k d.j
-  have eS : StageAnalysis.frakS d.P d.N1 d.k
-      (Protocol.familyReadout d.W d.P d.N1 d.k (d.j + 1) l) (d.j + 1) =
-      frakSAt pd d.j := by
-    unfold StageAnalysis.frakS frakSAt
-    by_cases h2 : d.j + 1 ≤ 2
-    · rw [ite_eq_left h2, ite_eq_left h2]
-    · rw [ite_eq_right h2, ite_eq_right h2]
-      obtain ⟨j', hj'⟩ : ∃ j', d.j = j' + 2 := ⟨d.j - 2, by omega⟩
-      have e1 : (Protocol.familyReadout d.W d.P d.N1 d.k (d.j + 1) l).sTilt d.P d.N1 d.k
-          (d.j + 1 - 1) =
-          tiltScaleAt pd (d.j - 1) := by
-        rw [show d.j + 1 - 1 = (j' + 1) + 1 by omega, show d.j - 1 = j' + 1 by omega]
-        exact ReadoutDict.readout_sTilt_succ d.W d.P d.N1 d.k (j' + 1)
-      have e2 : (Protocol.familyReadout d.W d.P d.N1 d.k (d.j + 1) l).sigma (d.j + 1 - 2) =
-          sigAt pd (d.j - 2) := by
-        rw [show d.j + 1 - 2 = j' + 1 by omega, show d.j - 2 = j' by omega]
-        exact Bridge.readout_sigma_succ d.W d.P d.N1 d.k j'
-      rw [e1, e2]
-  have hfrak0 : 0 ≤ frakSAt pd d.j := by
-    unfold frakSAt
-    split_ifs with h
-    · exact le_rfl
-    · exact mul_nonneg (hst.boxFacts.scales.tilt (d.j - 1) (by omega)).le
-        (hst.boxFacts.scales.sig (d.j - 2) (by omega)).le
-  rw [eA']
-  refine ⟨fun t ht ↦ ?_, fun _ ↦ ?_⟩
-  · have ht1I : t ∈ Icc ta t1 := ⟨ht.1, ht.2.trans ht'1⟩
-    have hΘt := (hsg t ht1I).1
-    have hΩt := (hsg t ht1I).2.1
-    refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-    · rw [ea t ht1I]; exact Capos t ht1I
-    · rw [eb t ht1I]; exact Cbpos t ht1I
-    · rcases Nat.lt_or_ge d.j 2 with hj1 | hj2
-      · have hj1' : d.j = 1 := by omega
-        refine ⟨0, 0, ?_, ?_, ?_, ?_⟩
-        · exact (hasDerivWithinAt_const t _ _).congr_of_mem
-            (fun s hs ↦ (hS2 hj1' l hl s ⟨hs.1, hs.2.trans ht'1⟩).1) ht
-        · exact (hasDerivWithinAt_const t _ _).congr_of_mem
-            (fun s hs ↦ (hS2 hj1' l hl s ⟨hs.1, hs.2.trans ht'1⟩).2) ht
-        · rw [zero_div, abs_zero, eS]; exact mul_nonneg hst.hL.kLogCoef_pos.le hfrak0
-        · rw [zero_div, abs_zero, eS]; exact mul_nonneg hst.hL.kLogCoef_pos.le hfrak0
-      · refine ⟨gA t, gB t, ?_, ?_, ?_, ?_⟩
-        · exact ((hdA t ht1I).mono (Icc_subset_Icc_right ht'1)).congr_of_mem
-            (fun s hs ↦ ea s ⟨hs.1, hs.2.trans ht'1⟩) ht
-        · exact ((hdB t ht1I).mono (Icc_subset_Icc_right ht'1)).congr_of_mem
-            (fun s hs ↦ eb s ⟨hs.1, hs.2.trans ht'1⟩) ht
-        · rw [ea t ht1I, eS, abs_div, abs_of_pos (Capos t ht1I), div_le_iff₀ (Capos t ht1I)]
-          exact hrateA hj2 t ht1I
-        · rw [eb t ht1I, eS, abs_div, abs_of_pos (Cbpos t ht1I), div_le_iff₀ (Cbpos t ht1I)]
-          exact hrateB hj2 t ht1I
-    · rw [ea t ht1I, eb t ht1I, eGam]
-      change (1 - d.L.kGamma * d.epsS) * (setupAt pd d.j).inp.Gam ≤ _ ∧
-        _ ≤ (1 + d.L.kGamma * d.epsS) * (setupAt pd d.j).inp.Gam
-      exact Cgam t ht1I
-    · change 1 - d.L.kTrack * d.epsS ≤ _ ∧ _ ≤ 1 + d.L.kTrack * d.epsS
-      unfold SkeletonReadout.slope
-      rw [ea t ht1I, eb t ht1I, eΘ t ht1I, eΩ t ht1I]
-      exact Ctrack t ht1I
-    · rw [eΘ t ht1I]; exact hΘt
-    · rw [eΩ t ht1I]; exact hΩt
-    · unfold SkeletonReadout.Pamp
-      rw [eΩ t ht1I, eΘ t ht1I, eσ, eN]
-      have h := Comega t ht1I
-      unfold Readings.Pamp at h
-      calc |(x t).Omega (Fin.last d.j)|
-          ≤ (1 + d.L.kTopPair * d.epsS) * (setupAt pd d.j).inp.Nlay / sigAt pd (d.j - 1) *
-              -(x t).Theta (Fin.last d.j) := h
-        _ = (1 + d.L.kTopPair * d.epsS) * (setupAt pd d.j).inp.Nlay * -(x t).Theta (Fin.last d.j) /
-              sigAt pd (d.j - 1) := by ring
-  · change 1 - d.L.kBlendGain * d.epsS ≤ _ ∧ _ ≤ 1 + d.L.kBlendGain * d.epsS
-    unfold SkeletonReadout.Pamp
-    rw [e1', eΘ t1 ⟨hta_lt.le, le_rfl⟩, eΘ ta hta01, ← hbs]
-    exact hGain
+  exact blendTrack_of_preSteer d hst rfl rfl hx hta_lt hbs (hfam l hl) hta ht1
+    (fun h ↦ hS2 h l hl) hGain hRate' hcharts hNall (fun t ht ↦ (hsg t ht).1)
+    (fun t ht ↦ (hsg t ht).2.1) Capos Cbpos Cgam Ctrack Comega t'
 
 end AffineCore.Skeleton.StageAux.BlendTrackReadback
 

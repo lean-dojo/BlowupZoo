@@ -614,6 +614,26 @@ theorem exists_envBoundUpTo_uniform (Pr : Profiles) (β Cg : ℝ) :
   rw [hdiv, hmod] at key
   exact key
 
+/-- A sum of `j` smooth functions supported in a ball, each of `C^k` norm at most `A`, is smooth,
+supported in the ball and of `C^k` norm at most `T` once `j A ≤ T`. -/
+private theorem sum_range_contDiff_tsupport_cnorm_le {k j : ℕ} {r A T : ℝ} (F : ℕ → R2 → ℝ)
+    (hF : ∀ i, ContDiff ℝ ∞ (F i) ∧ tsupport (F i) ⊆ Metric.ball (0 : R2) r)
+    (hFb : ∀ i < j, Analysis.cnorm k (F i) ≤ ENNReal.ofReal A) (hT : (j : ℝ) * A ≤ T) :
+    ContDiff ℝ ∞ (fun x ↦ ∑ i ∈ Finset.range j, F i x) ∧
+      tsupport (fun x ↦ ∑ i ∈ Finset.range j, F i x) ⊆ Metric.ball (0 : R2) r ∧
+      Analysis.cnorm k (fun x ↦ ∑ i ∈ Finset.range j, F i x) ≤ ENNReal.ofReal T := by
+  have hkle : (k : WithTop ℕ∞) ≤ ((⊤ : ℕ∞) : WithTop ℕ∞) := by exact_mod_cast le_top
+  refine ⟨ContDiff.sum fun i _ ↦ (hF i).1,
+    tsupport_finset_sum_subset _ _ _ fun i _ ↦ (hF i).2, ?_⟩
+  calc _ ≤ ∑ i ∈ Finset.range j, Analysis.cnorm k (F i) :=
+        Analysis.cnorm_finset_sum_le k F j fun i _ ↦ (hF i).1.of_le hkle
+    _ ≤ ∑ _ ∈ Finset.range j, ENNReal.ofReal A :=
+        Finset.sum_le_sum fun i hi ↦ hFb i (Finset.mem_range.1 hi)
+    _ ≤ _ := by
+        rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul, ← ENNReal.ofReal_natCast,
+          ← ENNReal.ofReal_mul (Nat.cast_nonneg j)]
+        exact ENNReal.ofReal_le_ofReal hT
+
 /-- Above a threshold, for each `k` and `jmax` one constant `T ≥ 1` bounds, for every piece
 `1 ≤ j ≤ jmax`, the realised temperature and vorticity: smooth, supported in the ball of radius
 `γ* ℓ`, with `C^k` norms at most `T (log N) ^ T` times their natural sizes. -/
@@ -777,13 +797,8 @@ theorem exists_piece_cnorm_targets (Pr : Profiles) (β Cg : ℝ) :
           apply mul_le_mul_of_nonneg_right _ hs
           exact mul_le_mul_of_nonneg_left h1 (by nlinarith)
   have h1T : ∀ s : ℝ, 0 ≤ s → C * Real.log p.N ^ C * s ≤
-      ((jmax : ℝ) + 1) * C * Real.log p.N ^ (((jmax : ℝ) + 1) * C) * s := by
-    intro s hs
-    have := hjT s hs
-    have hj1' : (1 : ℝ) ≤ j := by exact_mod_cast hj1
-    have h2 : 0 ≤ C * Real.log p.N ^ C * s :=
-      mul_nonneg (mul_nonneg (by linarith) (Real.rpow_nonneg (by linarith) _)) hs
-    nlinarith
+      ((jmax : ℝ) + 1) * C * Real.log p.N ^ (((jmax : ℝ) + 1) * C) * s :=
+    fun s hs ↦ mul_rpow_mul_mono_of_one_le _ _ _ s hC1 hCT hlog hs
   have hsumTh : Pres2.realTh R.X p.N (Def46.sumTo (pieceFam Pr p R Nprev j) j) t =
       fun x ↦ ∑ i ∈ Finset.range j, Pres2.realTh R.X p.N (piece Pr p R Nprev (i + 1)) t x := by
     funext x
@@ -800,42 +815,22 @@ theorem exists_piece_cnorm_targets (Pr : Profiles) (β Cg : ℝ) :
     apply Finset.sum_congr rfl
     intro i hi
     rw [((pieceFam_stable Pr p R Nprev j (i + 1)).1 (by simp at hi; omega))]
-  have hkle : (k : WithTop ℕ∞) ≤ ((⊤ : ℕ∞) : WithTop ℕ∞) := by exact_mod_cast le_top
-  -- A sum of `j` smooth functions supported in the ball, each of `C^k` norm at most
-  -- `C (log N)^C b`, is smooth, supported in the ball and of `C^k` norm at most `T (log N)^T b`.
-  have hsumBound : ∀ (F : ℕ → R2 → ℝ) (b : ℝ), 0 ≤ b →
-      (∀ i, ContDiff ℝ ∞ (F i) ∧ tsupport (F i) ⊆ Metric.ball (0 : R2) (p.gammaStar * p.ell)) →
-      (∀ i < j, Analysis.cnorm k (F i) ≤ ENNReal.ofReal (C * Real.log p.N ^ C * b)) →
-      ContDiff ℝ ∞ (fun x ↦ ∑ i ∈ Finset.range j, F i x) ∧
-        tsupport (fun x ↦ ∑ i ∈ Finset.range j, F i x) ⊆
-          Metric.ball (0 : R2) (p.gammaStar * p.ell) ∧
-        Analysis.cnorm k (fun x ↦ ∑ i ∈ Finset.range j, F i x) ≤
-          ENNReal.ofReal (((jmax : ℝ) + 1) * C * Real.log p.N ^ (((jmax : ℝ) + 1) * C) * b) := by
-    intro F b hb hF hFb
-    refine ⟨ContDiff.sum fun i _ ↦ (hF i).1,
-      tsupport_finset_sum_subset _ _ _ fun i _ ↦ (hF i).2, ?_⟩
-    calc _ ≤ ∑ i ∈ Finset.range j, Analysis.cnorm k (F i) :=
-          Analysis.cnorm_finset_sum_le k F j fun i _ ↦ (hF i).1.of_le hkle
-      _ ≤ ∑ _ ∈ Finset.range j, ENNReal.ofReal (C * Real.log p.N ^ C * b) :=
-          Finset.sum_le_sum fun i hi ↦ hFb i (Finset.mem_range.1 hi)
-      _ ≤ _ := by
-          rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul, ← ENNReal.ofReal_natCast,
-            ← ENNReal.ofReal_mul (Nat.cast_nonneg j)]
-          exact ENNReal.ofReal_le_ofReal (hjT _ hb)
   refine ⟨⟨(hreg j hj1).1.1, (hreg j hj1).1.2.1, (hsize j hj1 (by omega)).1.trans
       (ENNReal.ofReal_le_ofReal (h1T _ hsT))⟩,
     ⟨(hreg j hj1).2.1, (hreg j hj1).2.2.1, (hsize j hj1 (by omega)).2.trans
       (ENNReal.ofReal_le_ofReal (h1T _ hsO))⟩, ?_, ?_⟩
   · rw [hsumTh]
-    exact hsumBound (fun i ↦ Pres2.realTh R.X p.N (piece Pr p R Nprev (i + 1)) t) _ hsT
+    exact sum_range_contDiff_tsupport_cnorm_le
+      (fun i ↦ Pres2.realTh R.X p.N (piece Pr p R Nprev (i + 1)) t)
       (fun i ↦ ⟨(hreg (i + 1) (Nat.le_add_left 1 i)).1.1,
         (hreg (i + 1) (Nat.le_add_left 1 i)).1.2.1⟩)
-      fun i hi ↦ (hsize (i + 1) (Nat.le_add_left 1 i) (by omega)).1
+      (fun i hi ↦ (hsize (i + 1) (Nat.le_add_left 1 i) (by omega)).1) (hjT _ hsT)
   · rw [hsumOm]
-    exact hsumBound (fun i ↦ Pres2.realOm R.X p.N (piece Pr p R Nprev (i + 1)) t) _ hsO
+    exact sum_range_contDiff_tsupport_cnorm_le
+      (fun i ↦ Pres2.realOm R.X p.N (piece Pr p R Nprev (i + 1)) t)
       (fun i ↦ ⟨(hreg (i + 1) (Nat.le_add_left 1 i)).2.1,
         (hreg (i + 1) (Nat.le_add_left 1 i)).2.2.1⟩)
-      fun i hi ↦ (hsize (i + 1) (Nat.le_add_left 1 i) (by omega)).2
+      (fun i hi ↦ (hsize (i + 1) (Nat.le_add_left 1 i) (by omega)).2) (hjT _ hsO)
 
 /-- For `0 < β ≤ 1/80`, `m₀ ≤ 1/(8β)` and `M + 1 ≥ 1/β²`, the exponent
 `2m₀ + 1 + 2β - (1 - 2β)(M + 1)` is at most `-3`. -/
@@ -1311,18 +1306,15 @@ theorem cnorm_leak_brace_le (Pr : Profiles) (β Cg : ℝ) :
   have hNβ : p.N ^ (-1 + p.β) * p.N ^ (((mβ + 1 : ℕ) : ℝ)) ≤ p.N ^ (p.β + mβ + 1) := by
     rw [← Real.rpow_add hNpos]; push_cast
     apply Real.rpow_le_rpow_of_exponent_le hN1'; linarith
-  have hGT : Real.log p.N ^ T ≤ Real.log p.N ^ T' := Real.rpow_le_rpow_of_exponent_le hlog hTT'
-  have hTGT : T * Real.log p.N ^ T ≤ T' * Real.log p.N ^ T' :=
-    mul_le_mul hTT' hGT (Real.rpow_nonneg hGpos.le _) (le_trans zero_le_one hT'1)
   have hTgTh : T * Real.log p.N ^ T * (p.N ^ (-1 + p.β) * p.N ^ (((mβ + 1 : ℕ) : ℝ))) ≤
       T' * Real.log p.N ^ T' * p.N ^ (p.β + mβ + 1) :=
-    mul_le_mul hTGT hNβ (mul_nonneg (Real.rpow_nonneg hNpos.le _) (Real.rpow_nonneg hNpos.le _))
-      (mul_nonneg (le_trans zero_le_one hT'1) hGT')
+    (mul_rpow_mul_mono_of_one_le T T' _ _ hT1 hTT' hlog (by positivity)).trans
+      (mul_le_mul_of_nonneg_left hNβ (mul_nonneg (le_trans zero_le_one hT'1) hGT'))
   have hTgOm : T * Real.log p.N ^ T * p.N ^ (p.β + ((mβ + 1 : ℕ) : ℝ)) ≤
       T' * Real.log p.N ^ T' * p.N ^ (p.β + mβ + 1) := by
     have : p.N ^ (p.β + ((mβ + 1 : ℕ) : ℝ)) = p.N ^ (p.β + mβ + 1) := by push_cast; ring_nf
     rw [this]
-    exact mul_le_mul_of_nonneg_right hTGT (Real.rpow_nonneg hNpos.le _)
+    exact mul_rpow_mul_mono_of_one_le T T' _ _ hT1 hTT' hlog (Real.rpow_nonneg hNpos.le _)
   have hkmax : mβ + 1 ≤ p.m0 + 2 + (p.M + 1) * (2 * p.M + 2) := by omega
   have hT'k : max Cg 0 * ((mβ + 1 + 1 : ℕ) : ℝ) + 1 ≤ T' := by
     have : ((mβ + 1 + 1 : ℕ) : ℝ) = (mβ : ℝ) + 2 := by push_cast; ring

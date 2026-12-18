@@ -9,6 +9,7 @@ This file has been modified from its original form in fluid_lean
 module
 
 import BoussinesqBlowup.CurlInversion.Basic
+import Mathlib.Analysis.Calculus.TangentCone.Prod
 import Mathlib.Analysis.Calculus.Deriv.Prod
 import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 import Mathlib.Analysis.Normed.Module.Connected

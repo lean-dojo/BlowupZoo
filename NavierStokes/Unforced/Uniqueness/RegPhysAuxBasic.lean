@@ -142,7 +142,7 @@ theorem lintegral_weight (k : ℕ) {g : Space → ℝ≥0∞} (hg : AEMeasurable
 (`weightL1Measure k`) if and only if `∫ (1 + |ξ|)ᵏ |f| dξ` is finite. -/
 theorem memLp_weight_iff {f : Space → Coef} {k : ℕ} (hf : AEStronglyMeasurable f volume) :
     MemLp f 1 (weightL1Measure k) ↔ ∫⁻ ξ, ENNReal.ofReal ((1 + ‖ξ‖) ^ k) * ‖f ξ‖ₑ < ⊤ := by
-  rw [MemLp, eLpNorm_one_eq_lintegral_eNorm, lintegral_weight k hf.eNorm]
+  rw [memLp_iff_eLpNorm_of_ne_zero one_ne_zero, eLpNorm_one_eq_lintegral_eNorm, lintegral_weight k hf.eNorm]
   exact hf.mono_ac (weight_ac_volume k)
 
 /-- Along a curve `F` that is continuous in every `Hᵐ` on `[0, T]`, each `F(t)` with `t` in `[0, T]`

@@ -465,7 +465,7 @@ theorem fan_kit_aux_dyad_smooth : ContDiff ℝ ∞ (fun τ : ℝ ↦
         (Real.contDiff_sin.neg.smul contDiff_const)
   have hL : ContDiff ℝ ∞ (fun τ : ℝ ↦ innerSL ℝ ((-Real.sin τ) • e 0 + Real.cos τ • e 1 : R2)) :=
     (innerSL ℝ : R2 →L[ℝ] R2 →L[ℝ] ℝ).contDiff.comp hu
-  exact (ContinuousLinearMap.smulRightL ℝ R2 R2).isBoundedBilinearMap.contDiff.comp₂ hL hp
+  exact (ContinuousLinearMap.smulRightL ℝ ℝ ℝ R2 R2).isBoundedBilinearMap.contDiff.comp₂ hL hp
 
 /-- A bilinear form in coordinates. -/
 theorem fan_kit_aux_quad (E : R2 →L[ℝ] R2) (v w : R2) :

@@ -299,6 +299,31 @@ private theorem tIn_one_le_tIn (S : SkeletonReadout) {m : ℕ} (hm : 1 ≤ m)
       have := ih hn (fun n' h1' h2' ↦ htimes n' h1' (by omega))
       linarith
 
+/-- The tail condition of `oldStrainAngles_of_windows` on the family readout: if `ϖ ≤ εs sc_n`
+(when `2 ≤ n`) and the tilts `sc` are nonnegative with small tails, then `C ϖ ≤ C εs sc_{kk+1}`
+for every `1 ≤ kk ≤ n - 1`. -/
+private theorem oldStrainAngles_familyReadout_tail (sc : ℕ → ℝ) {n : ℕ} {ϖ εs C : ℝ}
+    (hεs : 0 < εs) (hεs1 : εs ≤ 1) (hC : 0 ≤ C) (hϖn : 2 ≤ n → ϖ ≤ εs * sc n)
+    (hsc : ∀ l : ℕ, 1 ≤ l → l ≤ n + 1 → 0 ≤ sc l)
+    (htail : ∀ j m : ℕ, 1 ≤ j → j ≤ m → m ≤ n + 1 → (∑ l ∈ Finset.Ioc j m, sc l) ≤ εs * sc j) :
+    ∀ kk : ℕ, 1 ≤ kk → kk ≤ n + 1 - 2 → C * ϖ ≤ C * εs * sc (kk + 1) := by
+  intro kk hkk hkk2
+  have hsn : sc n ≤ sc (kk + 1) := by
+    rcases Nat.lt_or_ge (kk + 1) n with h | h
+    · have ht' := htail (kk + 1) n (by omega) h.le (by omega)
+      have hmem : n ∈ Finset.Ioc (kk + 1) n := by simp [Finset.mem_Ioc]; omega
+      have hle := Finset.single_le_sum (f := sc)
+        (fun l hl ↦ hsc l (by simp [Finset.mem_Ioc] at hl; omega)
+          (by simp [Finset.mem_Ioc] at hl; omega)) hmem
+      have hk1 := hsc (kk + 1) (by omega) (by omega)
+      have : εs * sc (kk + 1) ≤ sc (kk + 1) := by nlinarith
+      exact le_trans (le_trans hle ht') this
+    · have : kk + 1 = n := by omega
+      rw [this]
+  calc C * ϖ ≤ C * (εs * sc (kk + 1)) :=
+        mul_le_mul_of_nonneg_left ((hϖn (by omega)).trans (mul_le_mul_of_nonneg_left hsn hεs.le)) hC
+    _ = C * εs * sc (kk + 1) := by ring
+
 /-- Lemma 4.13 (a) on the family readout of layer `n + 1` with kick `lam`, up to `t'`, in standing
 and under the dominations `3/2 ≤ kTheta0`, `7/2 ≤ kPsi` and `8 (Cphi + Cvth) εs ≤ cvth`. -/
 theorem oldStrainAngles_familyReadout (W : StageWindows) (L : StageLetters) (P : DesignParams)
@@ -465,38 +490,13 @@ theorem oldStrainAngles_familyReadout (W : StageWindows) (L : StageLetters) (P :
       2 * (W.Cphi + W.Cvth) * tiltAmpAlong P N1 k (Protocol.readout W P N1 k).sigma (n + 1) := by
     grind
   have core4 := core3 hφn' hδφ (2 * (W.Cphi + W.Cvth) * εs) (by linarith) (by linarith)
-  have core5 := core4
-    (by
-      intro kk hkk hkk2
-      have hkk2' : kk ≤ n - 1 := by omega
-      have hϖn : tiltAmpAlong P N1 k (Protocol.readout W P N1 k).sigma (n + 1) ≤
-          εs * tiltAlong P N1 k (Protocol.readout W P N1 k).sigma n := by
-        have := hS3.2.1 (n + 1) (by omega) le_rfl
-        simpa only [Nat.add_sub_cancel] using this
-      have hsn : tiltAlong P N1 k (Protocol.readout W P N1 k).sigma n ≤
-          tiltAlong P N1 k (Protocol.readout W P N1 k).sigma (kk + 1) := by
-        rcases Nat.lt_or_ge (kk + 1) n with h | h
-        · have ht' := hS4 (kk + 1) n (by omega) h.le (by omega)
-          have hmem : n ∈ Finset.Ioc (kk + 1) n := by simp [Finset.mem_Ioc]; omega
-          have hle := Finset.single_le_sum
-            (f := fun l ↦ tiltAlong P N1 k (Protocol.readout W P N1 k).sigma l)
-            (fun l hl ↦ hsc l (by simp [Finset.mem_Ioc] at hl; omega)
-              (by simp [Finset.mem_Ioc] at hl; omega)) hmem
-          have hk1 := hsc (kk + 1) (by omega) (by omega)
-          have : εs * tiltAlong P N1 k (Protocol.readout W P N1 k).sigma (kk + 1) ≤
-              tiltAlong P N1 k (Protocol.readout W P N1 k).sigma (kk + 1) := by nlinarith
-          exact le_trans (le_trans hle ht') this
-        · have : kk + 1 = n := by omega
-          rw [this]
-      have h1 : tiltAmpAlong P N1 k (Protocol.readout W P N1 k).sigma (n + 1) ≤
-          εs * tiltAlong P N1 k (Protocol.readout W P N1 k).sigma (kk + 1) :=
-        hϖn.trans (mul_le_mul_of_nonneg_left hsn hεs.le)
-      calc 2 * (W.Cphi + W.Cvth) * tiltAmpAlong P N1 k (Protocol.readout W P N1 k).sigma (n + 1)
-          ≤ 2 * (W.Cphi + W.Cvth) *
-              (εs * tiltAlong P N1 k (Protocol.readout W P N1 k).sigma (kk + 1)) :=
-            mul_le_mul_of_nonneg_left h1 (by linarith)
-        _ = 2 * (W.Cphi + W.Cvth) * εs *
-              tiltAlong P N1 k (Protocol.readout W P N1 k).sigma (kk + 1) := by linarith)
+  have hϖn : 2 ≤ n → tiltAmpAlong P N1 k (Protocol.readout W P N1 k).sigma (n + 1) ≤
+      εs * tiltAlong P N1 k (Protocol.readout W P N1 k).sigma n := fun hn2 ↦ by
+    have := hS3.2.1 (n + 1) (by omega) le_rfl
+    simpa only [Nat.add_sub_cancel] using this
+  have core5 := core4 (oldStrainAngles_familyReadout_tail
+    (tiltAlong P N1 k (Protocol.readout W P N1 k).sigma) hεs (by linarith) (by linarith) hϖn hsc
+    hS4)
   have hθ0' : 3 / 2 * εs ≤ ε := (mul_le_mul_of_nonneg_right hdom1 hεs.le).trans hSm.theta0_eps
   have hψ' : 7 / 2 * εs ≤ ε := (mul_le_mul_of_nonneg_right hdom2 hεs.le).trans hSm.psi_eps
   have hclo' : (0 : ℝ) < 1 / 2 * W.cvth := by positivity

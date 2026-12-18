@@ -575,7 +575,7 @@ theorem chainR_drive_window_aux_facts (c : Tower.ControlMember Tower.flatScheme)
           (⟨T'.pl.xiN (k - 1) t 0, T'.pl.xiN (k - 1) t 1⟩ : ℂ) := by
       apply Complex.ext <;> simp
     rw [hce, mul_assoc]
-    exact Complex.arg_real_mul _ hc
+    exact Complex.arg_ofReal_mul hc _
   rw [harg] at htrig
   have hX : Tower.TowerData.entryXOf (k + 1) = 1 := by
     unfold Tower.TowerData.entryXOf; rw [ite_eq_right (by omega)]
@@ -637,7 +637,7 @@ theorem chainR_drive_window_aux_entry (c : Tower.ControlMember Tower.flatScheme)
     have : (⟨0, T'.pl.xiN k (T.pl.t k) 1⟩ : ℂ) =
         ((T'.pl.xiN k (T.pl.t k) 1 : ℝ) : ℂ) * Complex.I := by
       apply Complex.ext <;> simp
-    rw [this, Complex.arg_real_mul _ hy0, Complex.arg_I]; ring
+    rw [this, Complex.arg_ofReal_mul hy0 _, Complex.arg_I]; ring
   have hX : Tower.TowerData.entryXOf (k + 1) = 1 := by
     unfold Tower.TowerData.entryXOf; rw [ite_eq_right (by omega)]
   change (Layer.Background.seedDir (T'.nbg (k + 1) t₁).toBackground) 0 = 1

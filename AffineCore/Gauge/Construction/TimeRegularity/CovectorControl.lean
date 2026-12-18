@@ -136,6 +136,52 @@ theorem convSeq_nonneg {C C' : ℕ → ℝ} (hC : ∀ j, 0 ≤ C j) (hC' : ∀ j
   unfold convSeq
   exact Finset.sum_nonneg fun j _ ↦ mul_nonneg (mul_nonneg (Nat.cast_nonneg _) (hC j)) (hC' _)
 
+/-- A clock sum with nonnegative rates and positive clocks is nonnegative. -/
+private theorem clockSum_nonneg {X sig : ℕ → ℝ} {i κ : ℕ} (hX : ∀ j, 1 ≤ j → 0 ≤ X j)
+    (hsig : ∀ j, 0 < sig j) : 0 ≤ clockSum sig X i κ := by
+  unfold clockSum
+  refine tsum_nonneg fun j ↦ ?_
+  unfold clockTerm clockQuot
+  split_ifs with h
+  · exact mul_nonneg (div_nonneg (hsig _).le (hsig _).le) (pow_nonneg (hX j (by omega)) _)
+  · exact le_rfl
+
+/-- The core `C j (c_unit + c_Q^j)` of the covector length constant is at most
+`covectorLengthConst W A C j * Sz`, whenever `Sz ≥ 0` and `(ζ_hi⁻¹ + ζ_lo) Sz ≥ 1`. -/
+private theorem le_covectorLengthConst_mul {W : StageWindows} {A : Letters} {C : ℕ → ℝ} {j : ℕ}
+    {Sz : ℝ} (hC0 : 0 ≤ C j) (hcU : 0 ≤ A.cUnit) (hcQ0 : 0 ≤ A.cQ)
+    (hzHi : 0 < W.zetaHi) (hzLo : 0 < W.zetaLo) (hSz : 0 ≤ Sz)
+    (h1 : 1 ≤ (W.zetaHi⁻¹ + W.zetaLo) * Sz) :
+    C j * (A.cUnit + A.cQ ^ j) ≤ covectorLengthConst W A C j * Sz := by
+  have h0 : 0 ≤ C j * (A.cUnit + A.cQ ^ j) := mul_nonneg hC0 (add_nonneg hcU (pow_nonneg hcQ0 _))
+  have h0' : 0 ≤ C j * (A.cUnit + A.cQ ^ j) * (W.zetaHi⁻¹ + W.zetaLo) :=
+    mul_nonneg h0 (add_nonneg (inv_nonneg.2 hzHi.le) hzLo.le)
+  have hF : C j * (A.cUnit + A.cQ ^ j) * (W.zetaHi⁻¹ + W.zetaLo) ≤ covectorLengthConst W A C j := by
+    unfold covectorLengthConst; linarith
+  calc C j * (A.cUnit + A.cQ ^ j) = C j * (A.cUnit + A.cQ ^ j) * 1 := (mul_one _).symm
+    _ ≤ C j * (A.cUnit + A.cQ ^ j) * ((W.zetaHi⁻¹ + W.zetaLo) * Sz) :=
+        mul_le_mul_of_nonneg_left h1 h0
+    _ = C j * (A.cUnit + A.cQ ^ j) * (W.zetaHi⁻¹ + W.zetaLo) * Sz := by ring
+    _ ≤ covectorLengthConst W A C j * Sz := mul_le_mul_of_nonneg_right hF hSz
+
+/-- If `c (1 + z⁻¹) ≤ c'` with `c ≥ 0` and `z > 0`, then `c ≤ z c'`. -/
+private theorem le_mul_of_mul_one_add_inv_le {c c' z : ℝ} (hc : 0 ≤ c) (hz : 0 < z)
+    (h : c * (1 + z⁻¹) ≤ c') : c ≤ z * c' := by
+  have h2 : z * (c * (1 + z⁻¹)) = c * z + c := by field_simp
+  calc c ≤ c * z + c := le_add_of_nonneg_left (mul_nonneg hc hz.le)
+    _ = z * (c * (1 + z⁻¹)) := h2.symm
+    _ ≤ z * c' := mul_le_mul_of_nonneg_left h hz.le
+
+/-- The two forms of the item 6 derivative bound from one ladder bound `a ≤ C_j (Γ S)`:
+`a ≤ c_ζ C'_j Γ S` and `a ≤ C'_j U`, given `C_j ≤ c_ζ C'_j`, `C_j ≤ C'_j` and `0 ≤ Γ S ≤ U`. -/
+private theorem covector_deriv_bounds {a Cj C'j cZ G cs U : ℝ} (h : a ≤ Cj * (G * cs))
+    (hCz : Cj ≤ cZ * C'j) (hCle : Cj ≤ C'j) (h0 : 0 ≤ G * cs) (hU : G * cs ≤ U)
+    (hC' : 0 ≤ C'j) : a ≤ cZ * C'j * G * cs ∧ a ≤ C'j * U := by
+  refine ⟨?_, h.trans (mul_le_mul hCle hU h0 hC')⟩
+  calc a ≤ Cj * (G * cs) := h
+    _ ≤ cZ * C'j * (G * cs) := mul_le_mul_of_nonneg_right hCz h0
+    _ = cZ * C'j * G * cs := by ring
+
 /-- Item 6 of Proposition 4.20: under the rows of Proposition 4.11, Lemma 4.18(b), the Lemma S facts
 and `Π_m`-control of `ê_m` and `perp ê_m`, every stage `m ≥ 1` satisfies `Pi6` with constants
 dominating `covectorItemConst`: the covector length window, the clock and `unitTwo` bounds on the
@@ -202,15 +248,8 @@ theorem covectorControl_of_ladderBounds (W : StageWindows) (A : Letters) (P : De
       ClockSummable S.sigma X (m - 1) (j - 1) ∧
         clockSum S.sigma X (m - 1) (j - 1) ≤ unitTwo A.cUnit A.cQ (gaugePi P N1) m (j - 1) :=
     fun j hj hjQ ↦ (h18b m hm).1 (j - 1) (by omega) (m - 1) (by omega)
-  have hS0 : ∀ j, 1 ≤ j → j ≤ Q P m → 0 ≤ clockSum S.sigma X (m - 1) (j - 1) := by
-    intro j _ _
-    unfold clockSum
-    refine tsum_nonneg fun i ↦ ?_
-    unfold clockTerm clockQuot
-    split_ifs with h
-    · exact mul_nonneg (div_nonneg (hS.sigma_pos _).le (hS.sigma_pos _).le)
-        (pow_nonneg (hXpos i (by omega)).le _)
-    · exact le_rfl
+  have hS0 : ∀ j, 1 ≤ j → j ≤ Q P m → 0 ≤ clockSum S.sigma X (m - 1) (j - 1) :=
+    fun _ _ _ ↦ clockSum_nonneg (fun i hi ↦ (hXpos i hi).le) hS.sigma_pos
   have hwin : ∀ (f : ℝ → ℝ) (Sz : ℝ), (∀ l, m ≤ l → 2 ≤ m →
       IsLaddered C (Q P m) (S.tIn l) (S.tB l) f Sz X
         (fun j ↦ if m ≤ j then S.Gam P N1 k m / X j * clockQuot S.sigma (m - 1) j else 0) l) →
@@ -265,42 +304,16 @@ theorem covectorControl_of_ladderBounds (W : StageWindows) (A : Letters) (P : De
   have hGS0 : ∀ j, 1 ≤ j → j ≤ Q P m → 0 ≤ S.Gam P N1 k m * clockSum S.sigma X (m - 1) (j - 1) :=
     fun j hj hjQ ↦ mul_nonneg hGam0 (hS0 j hj hjQ)
   have hcZne : A.cZetaDer ≠ 0 := hcZ.ne'
-  have hCz : ∀ j, C j ≤ A.cZetaDer * C' j := by
-    intro j
-    have h1 : C j * (1 + A.cZetaDer⁻¹) ≤ C' j := by linarith [hF6 j, hFz0 j, hcv1 j, hcv2 j]
-    have h2 : A.cZetaDer * (C j * (1 + A.cZetaDer⁻¹)) = C j * A.cZetaDer + C j := by
-      field_simp
-    calc C j ≤ C j * A.cZetaDer + C j := le_add_of_nonneg_left (mul_nonneg (hC0 j) hcZ.le)
-      _ = A.cZetaDer * (C j * (1 + A.cZetaDer⁻¹)) := h2.symm
-      _ ≤ A.cZetaDer * C' j := mul_le_mul_of_nonneg_left h1 hcZ.le
-  have hcoreHi : ∀ j, C j * (A.cUnit + A.cQ ^ j) ≤ Fz j * W.zetaHi := by
-    intro j
-    have h1 : 1 ≤ (W.zetaHi⁻¹ + W.zetaLo) * W.zetaHi := by
+  have hCz : ∀ j, C j ≤ A.cZetaDer * C' j := fun j ↦
+    le_mul_of_mul_one_add_inv_le (hC0 j) hcZ (by linarith [hF6 j, hFz0 j, hcv1 j, hcv2 j])
+  have hcoreHi : ∀ j, C j * (A.cUnit + A.cQ ^ j) ≤ Fz j * W.zetaHi := fun j ↦
+    le_covectorLengthConst_mul (hC0 j) hcU hcQ0 hzHi hzLo hzHi.le (by
       rw [add_mul, inv_mul_cancel₀ hzHi.ne']
-      nlinarith [hzLo, hzHi]
-    have h0 : 0 ≤ C j * (A.cUnit + A.cQ ^ j) :=
-      mul_nonneg (hC0 j) (add_nonneg hcU (pow_nonneg hcQ0 _))
-    have hF : C j * (A.cUnit + A.cQ ^ j) * (W.zetaHi⁻¹ + W.zetaLo) ≤ Fz j := by
-      simp only [hFz_def, covectorLengthConst]; linarith
-    calc C j * (A.cUnit + A.cQ ^ j) = C j * (A.cUnit + A.cQ ^ j) * 1 := (mul_one _).symm
-      _ ≤ C j * (A.cUnit + A.cQ ^ j) * ((W.zetaHi⁻¹ + W.zetaLo) * W.zetaHi) :=
-          mul_le_mul_of_nonneg_left h1 h0
-      _ = C j * (A.cUnit + A.cQ ^ j) * (W.zetaHi⁻¹ + W.zetaLo) * W.zetaHi := by ring
-      _ ≤ Fz j * W.zetaHi := mul_le_mul_of_nonneg_right hF hzHi.le
-  have hcoreLo : ∀ j, C j * (A.cUnit + A.cQ ^ j) ≤ Fz j * W.zetaLo⁻¹ := by
-    intro j
-    have h1 : 1 ≤ (W.zetaHi⁻¹ + W.zetaLo) * W.zetaLo⁻¹ := by
+      nlinarith [hzLo, hzHi])
+  have hcoreLo : ∀ j, C j * (A.cUnit + A.cQ ^ j) ≤ Fz j * W.zetaLo⁻¹ := fun j ↦
+    le_covectorLengthConst_mul (hC0 j) hcU hcQ0 hzHi hzLo (inv_nonneg.2 hzLo.le) (by
       rw [add_mul, mul_inv_cancel₀ hzLo.ne']
-      nlinarith [inv_pos.2 hzLo, inv_pos.2 hzHi]
-    have h0 : 0 ≤ C j * (A.cUnit + A.cQ ^ j) :=
-      mul_nonneg (hC0 j) (add_nonneg hcU (pow_nonneg hcQ0 _))
-    have hF : C j * (A.cUnit + A.cQ ^ j) * (W.zetaHi⁻¹ + W.zetaLo) ≤ Fz j := by
-      simp only [hFz_def, covectorLengthConst]; linarith
-    calc C j * (A.cUnit + A.cQ ^ j) = C j * (A.cUnit + A.cQ ^ j) * 1 := (mul_one _).symm
-      _ ≤ C j * (A.cUnit + A.cQ ^ j) * ((W.zetaHi⁻¹ + W.zetaLo) * W.zetaLo⁻¹) :=
-          mul_le_mul_of_nonneg_left h1 h0
-      _ = C j * (A.cUnit + A.cQ ^ j) * (W.zetaHi⁻¹ + W.zetaLo) * W.zetaLo⁻¹ := by ring
-      _ ≤ Fz j * W.zetaLo⁻¹ := mul_le_mul_of_nonneg_right hF (inv_nonneg.2 hzLo.le)
+      nlinarith [inv_pos.2 hzLo, inv_pos.2 hzHi])
   have hMz : ∀ {Sz : ℝ}, (∀ j, C j * (A.cUnit + A.cQ ^ j) ≤ Fz j * Sz) →
       ∀ l : ℕ, m ≤ l → ∀ j : ℕ, 1 ≤ j → j ≤ Q P m →
         C j * (S.Gam P N1 k m * clockSum S.sigma X (m - 1) (j - 1)) ≤
@@ -363,22 +376,9 @@ theorem covectorControl_of_ladderBounds (W : StageWindows) (A : Letters) (P : De
   refine ⟨fun t ht ↦ hwinz t ht, fun j hj hjQ ↦ ⟨(hclock j hj hjQ).1, fun t ht ↦ ?_⟩,
       hζPi, hperp, hκ, hκi⟩
   obtain ⟨h1, h2⟩ := hder j hj hjQ t ht
-  have hGS' := hGS j hj hjQ
-  have hGS0' := hGS0 j hj hjQ
-  have hC'j := hC'0 j
-  refine ⟨?_, ?_, ?_, ?_⟩
-  · calc _ ≤ C j * (S.Gam P N1 k m * clockSum S.sigma X (m - 1) (j - 1)) := h1
-      _ ≤ A.cZetaDer * C' j * (S.Gam P N1 k m * clockSum S.sigma X (m - 1) (j - 1)) :=
-          mul_le_mul_of_nonneg_right (hCz j) hGS0'
-      _ = A.cZetaDer * C' j * S.Gam P N1 k m * clockSum S.sigma X (m - 1) (j - 1) := by ring
-  · calc _ ≤ C j * (S.Gam P N1 k m * clockSum S.sigma X (m - 1) (j - 1)) := h2
-      _ ≤ A.cZetaDer * C' j * (S.Gam P N1 k m * clockSum S.sigma X (m - 1) (j - 1)) :=
-          mul_le_mul_of_nonneg_right (hCz j) hGS0'
-      _ = A.cZetaDer * C' j * S.Gam P N1 k m * clockSum S.sigma X (m - 1) (j - 1) := by ring
-  · calc _ ≤ C j * (S.Gam P N1 k m * clockSum S.sigma X (m - 1) (j - 1)) := h1
-      _ ≤ C' j * unitTwo A.cUnit A.cQ (gaugePi P N1) m j := mul_le_mul (hCle j) hGS' hGS0' hC'j
-  · calc _ ≤ C j * (S.Gam P N1 k m * clockSum S.sigma X (m - 1) (j - 1)) := h2
-      _ ≤ C' j * unitTwo A.cUnit A.cQ (gaugePi P N1) m j := mul_le_mul (hCle j) hGS' hGS0' hC'j
+  have b1 := covector_deriv_bounds h1 (hCz j) (hCle j) (hGS0 j hj hjQ) (hGS j hj hjQ) (hC'0 j)
+  have b2 := covector_deriv_bounds h2 (hCz j) (hCle j) (hGS0 j hj hjQ) (hGS j hj hjQ) (hC'0 j)
+  exact ⟨b1.1, b2.1, b1.2, b2.2⟩
 
 end TransferAux
 

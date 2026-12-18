@@ -156,7 +156,7 @@ theorem tendsto_cut_val {f' : Space → Space} (hf' : MemLp f' 2 volume) (Θ : �
     (fun n => ?_) ?_ (fun n => ?_) ?_
   · exact ((WeakProfile.Internal.GradientFreqTr.contDiff_cutoff (Θ.smooth ⊤) _).continuous).aestronglyMeasurable.smul
       hm.aestronglyMeasurable
-  · exact (SchwartzMap.memLp Θ 2 volume).norm.integrable_mul hm.norm
+  · exact (SchwartzMap.memLp Θ 2 two_ne_zero volume).norm.integrable_mul hm.norm
   · refine ae_of_all _ fun y => ?_
     rw [norm_smul]
     gcongr

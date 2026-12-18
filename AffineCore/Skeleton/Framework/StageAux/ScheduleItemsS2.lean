@@ -355,6 +355,56 @@ private theorem sched_S14_sum_of {W : StageWindows} (hW : W.Valid) {P : DesignPa
       _ = εs * (logGain P N1 k m / 2) := by ring
       _ ≤ εs * rateAlong P N1 k sig m := mul_le_mul_of_nonneg_left hΓ hε.le
 
+/-- Under the clock law, `sig (i + 1) s (i + 2) ^ 2 ≤ εs sig i s (i + 1) ^ 2` along the scales. -/
+private theorem sched_S14_v_tail {W : StageWindows} {P : DesignParams} {εs N1 : ℝ} {k : ℕ → ℕ}
+    {sig : ℕ → ℝ} {m : ℕ} (hW : W.Valid) (hP : P.Admissible) (hε : 0 < εs) (hε2 : εs ≤ 1 / 2)
+    (hk : KAdmissible P k) (h1 : 1 ≤ N1) (hyM : masterThreshold W P εs ≤ Real.log N1)
+    (hclk : SchedClockLaw W P N1 sig (m - 1)) :
+    ∀ i : ℕ, 1 ≤ i → i + 2 ≤ m →
+      sig (i + 1) * tiltAlong P N1 k sig (i + 2) ^ 2 ≤
+        εs * (sig i * tiltAlong P N1 k sig (i + 1) ^ 2) := by
+  have hσ1 : ∀ q : ℕ, q + 1 ≤ m → 1 ≤ sig q := clock_ge_one hW hP h1 hyM hclk
+  have hL1 : ∀ j : ℕ, 1 ≤ j → 1 ≤ εs * logGain P N1 k j ∧ 1 ≤ logGain P N1 k j :=
+    fun j hj ↦ logGain_ge (W := W) hP hε hε2 h1 hyM k j hj
+  have hE : ∀ j : ℕ, 2 ≤ j → j ≤ m →
+      tiltAlong P N1 k sig j * sig (j - 1) = logGain P N1 k j * sig (j - 2) :=
+    fun j hj hjm ↦ tilt_mul_clock hclk j hj hjm
+  intro i hi him
+  have hcc := cross_carrier hW hP hε hk h1 hyM hclk i hi him
+  have hEa := hE (i + 1) (by omega) (by omega)
+  rw [Nat.add_sub_cancel, show i + 1 - 2 = i - 1 by omega] at hEa
+  have hEb := hE (i + 2) (by omega) him
+  rw [show i + 2 - 1 = i + 1 by omega, show i + 2 - 2 = i by omega] at hEb
+  have hσm : 1 ≤ sig (i - 1) := hσ1 (i - 1) (by omega)
+  have hσi : 0 < sig i := one_pos.trans_le (hσ1 i (by omega))
+  have hσp : 0 < sig (i + 1) := one_pos.trans_le (hσ1 (i + 1) (by omega))
+  obtain ⟨-, hLa⟩ := hL1 (i + 1) (by omega)
+  obtain ⟨-, hLb⟩ := hL1 (i + 2) (by omega)
+  have key : logGain P N1 k (i + 2) ^ 2 * sig i ^ 3 ≤
+      εs * (logGain P N1 k (i + 1) ^ 2 * sig (i - 1) ^ 2) * sig (i + 1) := by
+    have hsq : logGain P N1 k (i + 2) ^ 2 ≤ logGain P N1 k (i + 2) ^ 4 := by
+      calc logGain P N1 k (i + 2) ^ 2 = logGain P N1 k (i + 2) ^ 2 * 1 := (mul_one _).symm
+        _ ≤ logGain P N1 k (i + 2) ^ 2 * logGain P N1 k (i + 2) ^ 2 := by
+            apply mul_le_mul_of_nonneg_left _ (by positivity)
+            nlinarith
+        _ = logGain P N1 k (i + 2) ^ 4 := by ring
+    have hone : 1 ≤ logGain P N1 k (i + 1) ^ 2 * sig (i - 1) ^ 2 := by
+      have h1' : 1 ≤ logGain P N1 k (i + 1) ^ 2 := by nlinarith
+      have h2' : 1 ≤ sig (i - 1) ^ 2 := by nlinarith
+      nlinarith
+    calc logGain P N1 k (i + 2) ^ 2 * sig i ^ 3 ≤ logGain P N1 k (i + 2) ^ 4 * sig i ^ 3 := by cas
+      _ ≤ εs / 2 * sig (i + 1) := hcc
+      _ ≤ εs * 1 * sig (i + 1) := by linarith [mul_pos hε hσp]
+      _ ≤ εs * (logGain P N1 k (i + 1) ^ 2 * sig (i - 1) ^ 2) * sig (i + 1) := by cas
+  refine le_of_mul_le_mul_right ?_ (mul_pos hσp hσi)
+  calc sig (i + 1) * tiltAlong P N1 k sig (i + 2) ^ 2 * (sig (i + 1) * sig i)
+      = (tiltAlong P N1 k sig (i + 2) * sig (i + 1)) ^ 2 * sig i := by ring
+    _ = logGain P N1 k (i + 2) ^ 2 * sig i ^ 3 := by rw [hEb]; ring
+    _ ≤ εs * (logGain P N1 k (i + 1) ^ 2 * sig (i - 1) ^ 2) * sig (i + 1) := key
+    _ = εs * (logGain P N1 k (i + 1) * sig (i - 1)) ^ 2 * sig (i + 1) := by ring
+    _ = εs * (tiltAlong P N1 k sig (i + 1) * sig i) ^ 2 * sig (i + 1) := by rw [hEa]
+    _ = εs * (sig i * tiltAlong P N1 k sig (i + 1) ^ 2) * (sig (i + 1) * sig i) := by ring
+
 /-- Beyond some `Nstar`, the clock law with S3 implies the schedule fact S14. -/
 theorem sched_S14_of (W : StageWindows) (hW : W.Valid) (P : DesignParams) (hP : P.Admissible)
     (εs : ℝ) (hε : 0 < εs) (hε2 : εs ≤ 1 / 2) :
@@ -421,44 +471,7 @@ theorem sched_S14_of (W : StageWindows) (hW : W.Valid) (P : DesignParams) (hP : 
       _ ≤ (εs * logGain P N1 k (i + 1)) * sig (i - 1) := by nlinarith
       _ = εs * (tiltAlong P N1 k sig (i + 1) * sig i) := by rw [hEi]; ring
       _ = εs * (sig i * tiltAlong P N1 k sig (i + 1)) := by ring
-  have hv_tail : ∀ i : ℕ, 1 ≤ i → i + 2 ≤ m →
-      sig (i + 1) * tiltAlong P N1 k sig (i + 2) ^ 2 ≤
-        εs * (sig i * tiltAlong P N1 k sig (i + 1) ^ 2) := by
-    intro i hi him
-    have hcc := cross_carrier hW hP hε hk h1 hyM hclk i hi him
-    have hEa := hE (i + 1) (by omega) (by omega)
-    rw [Nat.add_sub_cancel, show i + 1 - 2 = i - 1 by omega] at hEa
-    have hEb := hE (i + 2) (by omega) him
-    rw [show i + 2 - 1 = i + 1 by omega, show i + 2 - 2 = i by omega] at hEb
-    have hσm : 1 ≤ sig (i - 1) := hσ1 (i - 1) (by omega)
-    have hσi : 0 < sig i := one_pos.trans_le (hσ1 i (by omega))
-    have hσp : 0 < sig (i + 1) := one_pos.trans_le (hσ1 (i + 1) (by omega))
-    obtain ⟨-, hLa⟩ := hL1 (i + 1) (by omega)
-    obtain ⟨-, hLb⟩ := hL1 (i + 2) (by omega)
-    have key : logGain P N1 k (i + 2) ^ 2 * sig i ^ 3 ≤
-        εs * (logGain P N1 k (i + 1) ^ 2 * sig (i - 1) ^ 2) * sig (i + 1) := by
-      have hsq : logGain P N1 k (i + 2) ^ 2 ≤ logGain P N1 k (i + 2) ^ 4 := by
-        calc logGain P N1 k (i + 2) ^ 2 = logGain P N1 k (i + 2) ^ 2 * 1 := (mul_one _).symm
-          _ ≤ logGain P N1 k (i + 2) ^ 2 * logGain P N1 k (i + 2) ^ 2 := by
-              apply mul_le_mul_of_nonneg_left _ (by positivity)
-              nlinarith
-          _ = logGain P N1 k (i + 2) ^ 4 := by ring
-      have hone : 1 ≤ logGain P N1 k (i + 1) ^ 2 * sig (i - 1) ^ 2 := by
-        have h1' : 1 ≤ logGain P N1 k (i + 1) ^ 2 := by nlinarith
-        have h2' : 1 ≤ sig (i - 1) ^ 2 := by nlinarith
-        nlinarith
-      calc logGain P N1 k (i + 2) ^ 2 * sig i ^ 3 ≤ logGain P N1 k (i + 2) ^ 4 * sig i ^ 3 := by cas
-        _ ≤ εs / 2 * sig (i + 1) := hcc
-        _ ≤ εs * 1 * sig (i + 1) := by grind
-        _ ≤ εs * (logGain P N1 k (i + 1) ^ 2 * sig (i - 1) ^ 2) * sig (i + 1) := by cas
-    refine le_of_mul_le_mul_right ?_ (mul_pos hσp hσi)
-    calc sig (i + 1) * tiltAlong P N1 k sig (i + 2) ^ 2 * (sig (i + 1) * sig i)
-        = (tiltAlong P N1 k sig (i + 2) * sig (i + 1)) ^ 2 * sig i := by ring
-      _ = logGain P N1 k (i + 2) ^ 2 * sig i ^ 3 := by rw [hEb]; ring
-      _ ≤ εs * (logGain P N1 k (i + 1) ^ 2 * sig (i - 1) ^ 2) * sig (i + 1) := key
-      _ = εs * (logGain P N1 k (i + 1) * sig (i - 1)) ^ 2 * sig (i + 1) := by ring
-      _ = εs * (tiltAlong P N1 k sig (i + 1) * sig i) ^ 2 * sig (i + 1) := by rw [hEa]
-      _ = εs * (sig i * tiltAlong P N1 k sig (i + 1) ^ 2) * (sig (i + 1) * sig i) := by ring
+  have hv_tail := sched_S14_v_tail hW hP hε hε2 hk h1 hyM hclk
   refine ⟨?_, hii, ?_, ?_, ?_, ?_⟩
   · intro l hl hlm
     obtain ⟨n, rfl⟩ : ∃ n, l = n + 3 := ⟨l - 3, by omega⟩

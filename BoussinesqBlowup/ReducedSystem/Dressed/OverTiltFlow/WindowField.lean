@@ -248,6 +248,43 @@ private theorem flatOverTiltField_lipschitz_cont_aux {ψ₀ σv D sv : ℝ} {d :
         hden.continuousOn hden0).mul
         continuousOn_const)
 
+/-- The quotients of the dressed window field by its denominator, a step of
+`flatOverTiltField_lipschitzOn`: on states with denominator at least `m > 0` they are Lipschitz
+in `C` and at most `1`. -/
+private theorem flatOverTiltField_lipschitzOn_unit_aux {ψ₀ σv D sv s m τ : ℝ}
+    (hτ : τ = tan ψ₀ / ψ₀) (hψ : 0 < ψ₀) (hσ : 0 ≤ σv) (hD : 0 < D) (hτ0 : 0 ≤ τ)
+    (hu0 : 0 ≤ s - sv) (huD : s - sv ≤ D) (hm : 0 < m) {x y : St}
+    (hmx : m ≤ otDen ψ₀ (flatBeta ψ₀ σv D (s - sv) x.C - 1) x.C)
+    (hmy : m ≤ otDen ψ₀ (flatBeta ψ₀ σv D (s - sv) y.C - 1) y.C) :
+    |x.C / otDen ψ₀ (flatBeta ψ₀ σv D (s - sv) x.C - 1) x.C
+      - y.C / otDen ψ₀ (flatBeta ψ₀ σv D (s - sv) y.C - 1) y.C| ≤
+        2 / m * (1 + ψ₀ * τ) * |x.C - y.C| ∧
+    |(ψ₀ * flatBeta ψ₀ σv D (s - sv) x.C) / otDen ψ₀ (flatBeta ψ₀ σv D (s - sv) x.C - 1) x.C
+      - (ψ₀ * flatBeta ψ₀ σv D (s - sv) y.C) / otDen ψ₀ (flatBeta ψ₀ σv D (s - sv) y.C - 1) y.C|
+        ≤ 2 / m * (1 + ψ₀ * τ) * |x.C - y.C| ∧
+    |x.C / otDen ψ₀ (flatBeta ψ₀ σv D (s - sv) x.C - 1) x.C| ≤ 1 ∧
+    |(ψ₀ * flatBeta ψ₀ σv D (s - sv) x.C) /
+        otDen ψ₀ (flatBeta ψ₀ σv D (s - sv) x.C - 1) x.C| ≤ 1 := by
+  subst hτ
+  obtain ⟨ex, -, -⟩ := flatOverTiltField_lipschitz_den_aux ψ₀ (flatBeta ψ₀ σv D (s - sv) x.C) x.C
+  obtain ⟨ey, -, -⟩ := flatOverTiltField_lipschitz_den_aux ψ₀ (flatBeta ψ₀ σv D (s - sv) y.C) y.C
+  rw [ex] at hmx ⊢
+  rw [ey] at hmy ⊢
+  obtain ⟨u1, u2, u3, u4⟩ := flatOverTiltField_lipschitz_unit_aux hm hmx hmy
+  have hdβ : |ψ₀ * flatBeta ψ₀ σv D (s - sv) x.C - ψ₀ * flatBeta ψ₀ σv D (s - sv) y.C|
+      ≤ ψ₀ * (tan ψ₀ / ψ₀) * |x.C - y.C| := by
+    rw [← mul_sub, abs_mul, abs_of_pos hψ, mul_assoc]
+    exact mul_le_mul_of_nonneg_left
+      (flatOverTiltField_lipschitz_beta_aux hτ0 hσ hD hu0 huD x.C y.C).1 hψ.le
+  have hsum : |x.C - y.C| + |ψ₀ * flatBeta ψ₀ σv D (s - sv) x.C -
+      ψ₀ * flatBeta ψ₀ σv D (s - sv) y.C|
+      ≤ (1 + ψ₀ * (tan ψ₀ / ψ₀)) * |x.C - y.C| := by linarith
+  have hm2 : 0 ≤ 2 / m := by positivity
+  refine ⟨u1.trans ?_, u2.trans ?_, u3, u4⟩ <;>
+  · calc 2 / m * _ ≤ 2 / m * ((1 + ψ₀ * (tan ψ₀ / ψ₀)) * |x.C - y.C|) :=
+        mul_le_mul_of_nonneg_left hsum hm2
+      _ = _ := by ring
+
 /-- The dressed window field is Lipschitz and bounded on a set of states. At a time `s` of the
 window, take a set `S` of states with norm at most `M` and denominator at least `m > 0`, and bounds
 `E` on `|1 + εᵢ|`, `Λb` on `|Λ|` and `ηb` on `|ηadd|`. On `S` the field is Lipschitz with an
@@ -282,36 +319,9 @@ private theorem flatOverTiltField_lipschitzOn (ψ₀ σv D sv : ℝ) (d : Dressi
     have hC : |x.C| ≤ M := (norm_le_pi_norm x 0).trans (hS x hx).1
     nlinarith
   have h1β : ∀ x ∈ S, |1 - flatBeta ψ₀ σv D (s - sv) x.C| ≤ B := by grind
-  have hunit : ∀ x ∈ S, ∀ y ∈ S,
-      |x.C / otDen ψ₀ (flatBeta ψ₀ σv D (s - sv) x.C - 1) x.C
-        - y.C / otDen ψ₀ (flatBeta ψ₀ σv D (s - sv) y.C - 1) y.C| ≤
-          2 / m * (1 + ψ₀ * τ) * |x.C - y.C| ∧
-      |(ψ₀ * flatBeta ψ₀ σv D (s - sv) x.C) / otDen ψ₀ (flatBeta ψ₀ σv D (s - sv) x.C - 1) x.C
-        - (ψ₀ * flatBeta ψ₀ σv D (s - sv) y.C) / otDen ψ₀ (flatBeta ψ₀ σv D (s - sv) y.C - 1) y.C|
-          ≤ 2 / m * (1 + ψ₀ * τ) * |x.C - y.C| ∧
-      |x.C / otDen ψ₀ (flatBeta ψ₀ σv D (s - sv) x.C - 1) x.C| ≤ 1 ∧
-      |(ψ₀ * flatBeta ψ₀ σv D (s - sv) x.C) /
-          otDen ψ₀ (flatBeta ψ₀ σv D (s - sv) x.C - 1) x.C| ≤ 1 := by
-    intro x hx y hy
-    obtain ⟨ex, -, -⟩ := flatOverTiltField_lipschitz_den_aux ψ₀ (flatBeta ψ₀ σv D (s - sv) x.C) x.C
-    obtain ⟨ey, -, -⟩ := flatOverTiltField_lipschitz_den_aux ψ₀ (flatBeta ψ₀ σv D (s - sv) y.C) y.C
-    have hmx := (hS x hx).2
-    have hmy := (hS y hy).2
-    rw [ex] at hmx ⊢
-    rw [ey] at hmy ⊢
-    obtain ⟨u1, u2, u3, u4⟩ := flatOverTiltField_lipschitz_unit_aux hm hmx hmy
-    have hdβ : |ψ₀ * flatBeta ψ₀ σv D (s - sv) x.C - ψ₀ * flatBeta ψ₀ σv D (s - sv) y.C|
-        ≤ ψ₀ * τ * |x.C - y.C| := by
-      rw [← mul_sub, abs_mul, abs_of_pos hψ, mul_assoc]
-      exact mul_le_mul_of_nonneg_left
-        (flatOverTiltField_lipschitz_beta_aux hτ0 hσ hD hu0 huD x.C y.C).1 hψ.le
-    have hsum : |x.C - y.C| + |ψ₀ * flatBeta ψ₀ σv D (s - sv) x.C -
-        ψ₀ * flatBeta ψ₀ σv D (s - sv) y.C|
-        ≤ (1 + ψ₀ * τ) * |x.C - y.C| := by linarith
-    have hm2 : 0 ≤ 2 / m := by positivity
-    refine ⟨u1.trans ?_, u2.trans ?_, u3, u4⟩ <;>
-    · calc 2 / m * _ ≤ 2 / m * ((1 + ψ₀ * τ) * |x.C - y.C|) := mul_le_mul_of_nonneg_left hsum hm2
-        _ = _ := by ring
+  have hunit := fun x (hx : x ∈ S) y (hy : y ∈ S) ↦
+    flatOverTiltField_lipschitzOn_unit_aux (τ := τ) rfl hψ hσ hD hτ0 hu0 huD hm (hS x hx).2
+      (hS y hy).2
   constructor
   · set Kr := (1 + Λb) + E * (2 / (m * ψ₀) * (1 + ψ₀ * τ)) + E * (1 / ψ₀ ^ 2 + 2 * M ^ 2 / ψ₀ ^ 4)
       + E * (2 / m * (1 + ψ₀ * τ) * B * M + τ * M + B) with hKr
@@ -563,6 +573,73 @@ private theorem flatOverTilt_endState_continuous_ptw_aux {ψ₀ σv D u : ℝ} (
           mul_le_mul hCden h1β (abs_nonneg _) hden0
       _ = _ := by ring
 
+/-- The coefficient of the energy of a dressed window solution, a step of
+`flatOverTilt_endState_continuous_apriori_aux`. -/
+private theorem flatOverTilt_endState_continuous_coef_aux {ψ₀ σv D Dhi E CB C ε₂ ε₃ u : ℝ}
+    (hψ : 0 < ψ₀) (hτ0 : 0 ≤ tan ψ₀ / ψ₀) (hσ : 0 ≤ σv) (hD : 0 < D) (hDhi : D ≤ Dhi)
+    (hE0 : 0 ≤ E) (hu0 : 0 ≤ u) (huD : u ≤ D) (hε₂ : |1 + ε₂| ≤ E) (hε₃ : |1 + ε₃| ≤ E)
+    (hC : |C| ≤ CB) :
+    |(1 + ε₂) * (1 / feedDen ψ₀ C) + (1 + ε₃) * (C * (1 - flatBeta ψ₀ σv D u C) /
+        otDen ψ₀ (flatBeta ψ₀ σv D u C - 1) C)| ≤
+      E * (1 / ψ₀ ^ 2 + (2 + tan ψ₀ / ψ₀ * CB + 4 * σv * Dhi / 27)) := by
+  have hm : ψ₀ ^ 2 ≤ feedDen ψ₀ C := by unfold feedDen; nlinarith
+  have hmpos : 0 < feedDen ψ₀ C := lt_of_lt_of_le (pow_pos hψ 2) hm
+  have t1 : |(1 + ε₂) * (1 / feedDen ψ₀ C)| ≤ E * (1 / ψ₀ ^ 2) := by
+    rw [abs_mul, abs_of_pos (div_pos one_pos hmpos)]
+    exact mul_le_mul hε₂ (one_div_le_one_div_of_le (pow_pos hψ 2) hm) (by positivity) hE0
+  have t2 : |(1 + ε₃) * (C * (1 - flatBeta ψ₀ σv D u C) / otDen ψ₀ (flatBeta ψ₀ σv D u C - 1) C)|
+      ≤ E * (2 + tan ψ₀ / ψ₀ * CB + 4 * σv * Dhi / 27) := by
+    rw [abs_mul]
+    have h := (flatOverTilt_endState_continuous_ptw_aux hψ hτ0 hσ hD hu0 huD C).2
+    refine mul_le_mul hε₃ (h.trans ?_) (abs_nonneg _) hE0
+    have : tan ψ₀ / ψ₀ * |C| ≤ tan ψ₀ / ψ₀ * CB := mul_le_mul_of_nonneg_left hC hτ0
+    have : 4 * σv * D / 27 ≤ 4 * σv * Dhi / 27 := by nlinarith
+    linarith
+  calc _ ≤ |(1 + ε₂) * (1 / feedDen ψ₀ C)| + |(1 + ε₃) * (C * (1 - flatBeta ψ₀ σv D u C) /
+        otDen ψ₀ (flatBeta ψ₀ σv D u C - 1) C)| := abs_add_le _ _
+    _ ≤ E * (1 / ψ₀ ^ 2) + E * (2 + tan ψ₀ / ψ₀ * CB + 4 * σv * Dhi / 27) := add_le_add t1 t2
+    _ = _ := by ring
+
+/-- A Grönwall bound for a rotation-like system, a step of
+`flatOverTilt_endState_continuous_apriori_aux`: if `Θ' = p V` and `V' = q Θ` on `(a, c)` with
+`|p + q| ≤ κ`, then `Θ² + V²` grows at most like `exp (κ (t - a))`. -/
+private theorem sq_add_sq_le_mul_exp_of_hasDerivAt {a c κ : ℝ} {Θ V p q : ℝ → ℝ}
+    (hac : a ≤ c) (hΘc : ContinuousOn Θ (Icc a c)) (hVc : ContinuousOn V (Icc a c))
+    (hΘd : ∀ t ∈ Ioo a c, HasDerivAt Θ (p t * V t) t)
+    (hVd : ∀ t ∈ Ioo a c, HasDerivAt V (q t * Θ t) t) (hpq : ∀ t ∈ Ioo a c, |p t + q t| ≤ κ) :
+    ∀ t ∈ Icc a c, Θ t ^ 2 + V t ^ 2 ≤ (Θ a ^ 2 + V a ^ 2) * Real.exp (κ * (t - a)) := by
+  have hEd : ∀ t ∈ Ioo a c, HasDerivAt (fun s ↦ (Θ s ^ 2 + V s ^ 2) * Real.exp (-κ * (s - a)))
+      ((2 * Θ t * V t * (p t + q t) - κ * (Θ t ^ 2 + V t ^ 2)) * Real.exp (-κ * (t - a))) t := by
+    intro t ht
+    have h := (((hΘd t ht).pow 2).add ((hVd t ht).pow 2)).mul
+      ((((hasDerivAt_id t).sub_const a).const_mul (-κ)).exp)
+    refine h.congr_deriv ?_
+    norm_num [id]
+    ring
+  have hEm : MonotoneOn (fun s ↦ -((Θ s ^ 2 + V s ^ 2) * Real.exp (-κ * (s - a)))) (Icc a c) := by
+    refine monotoneOn_of_hasDerivAt_nonneg (((hΘc.pow 2).add (hVc.pow 2)).mul (by fun_prop)).neg
+      (fun s hs ↦ (hEd s hs).neg) ?_
+    intro s hs
+    have hexp : 0 < Real.exp (-κ * (s - a)) := Real.exp_pos _
+    have key : 2 * Θ s * V s * (p s + q s) ≤ κ * (Θ s ^ 2 + V s ^ 2) := by
+      have h2 : |2 * Θ s * V s| ≤ Θ s ^ 2 + V s ^ 2 := by
+        rw [abs_le]; constructor <;> nlinarith [sq_nonneg (Θ s + V s), sq_nonneg (Θ s - V s)]
+      calc _ ≤ |2 * Θ s * V s * (p s + q s)| := le_abs_self _
+        _ = |2 * Θ s * V s| * |p s + q s| := abs_mul _ _
+        _ ≤ (Θ s ^ 2 + V s ^ 2) * κ := mul_le_mul h2 (hpq s hs) (abs_nonneg _) (by positivity)
+        _ = _ := by ring
+    have := mul_le_mul_of_nonneg_right (sub_nonpos.mpr key) hexp.le
+    rw [zero_mul] at this
+    linarith
+  intro t ht
+  have h := hEm (left_mem_Icc.mpr hac) ht ht.1
+  simp only [sub_self, mul_zero, Real.exp_zero, mul_one, neg_le_neg_iff] at h
+  have hexp : Real.exp (-κ * (t - a)) * Real.exp (κ * (t - a)) = 1 := by
+    rw [← Real.exp_add, show -κ * (t - a) + κ * (t - a) = 0 by ring, Real.exp_zero]
+  have := mul_le_mul_of_nonneg_right h (Real.exp_pos (κ * (t - a))).le
+  rw [mul_assoc, hexp, mul_one] at this
+  exact this
+
 /-- A priori bounds for a dressed window solution on `[a, c]` with `sv ≤ a`, `c ≤ sv + D` and
 `D ≤ Dhi`, started from `x₀` with `‖x₀‖ ≤ N`. The dressing is bounded on `[sv, sv + Dhi]` by `E`,
 `Λb` and `ηb`. Along the solution `|Φ| ≤ ΦB`, `|C| ≤ CB` and `Θ ^ 2 + V ^ 2 ≤ EB`, with explicit
@@ -717,75 +794,17 @@ theorem flatOverTilt_endState_continuous_apriori_aux {ψ₀ σv D sv a c E Λb �
     positivity
   have hcoef : ∀ t ∈ Ioo a c, |(1 + d.ε₂ t) * (1 / feedDen ψ₀ (y t).C)
       + (1 + d.ε₃ t) * ((y t).C * (1 - flatBeta ψ₀ σv D (t - sv) (y t).C) /
-        otDen ψ₀ (flatBeta ψ₀ σv D (t - sv) (y t).C - 1) (y t).C)| ≤ κ := by
-    intro t ht
-    obtain ⟨htI, hu0, huD⟩ := hIoo t ht
-    have hm : ψ₀ ^ 2 ≤ feedDen ψ₀ (y t).C := by unfold feedDen; nlinarith
-    have hmpos : 0 < feedDen ψ₀ (y t).C := lt_of_lt_of_le (pow_pos hψ 2) hm
-    have t1 : |(1 + d.ε₂ t) * (1 / feedDen ψ₀ (y t).C)| ≤ E * (1 / ψ₀ ^ 2) := by
-      rw [abs_mul, abs_of_pos (div_pos one_pos hmpos)]
-      exact mul_le_mul (hE t htI).2.1 (one_div_le_one_div_of_le (pow_pos hψ 2) hm)
-          (by positivity) hE0
-    have t2 : |(1 + d.ε₃ t) * ((y t).C * (1 - flatBeta ψ₀ σv D (t - sv) (y t).C) /
-        otDen ψ₀ (flatBeta ψ₀ σv D (t - sv) (y t).C - 1) (y t).C)|
-        ≤ E * (2 + tan ψ₀ / ψ₀ * CB + 4 * σv * Dhi / 27) := by
-      rw [abs_mul]
-      have h := (flatOverTilt_endState_continuous_ptw_aux hψ hτ0 hσ hD hu0 huD (y t).C).2
-      have hC := hCB t ⟨ht.1.le, ht.2.le⟩
-      refine mul_le_mul (hE t htI).2.2.1 (h.trans ?_) (abs_nonneg _) hE0
-      have : tan ψ₀ / ψ₀ * |(y t).C| ≤ tan ψ₀ / ψ₀ * CB := mul_le_mul_of_nonneg_left hC hτ0
-      have : 4 * σv * D / 27 ≤ 4 * σv * Dhi / 27 := by nlinarith
-      linarith
-    calc _ ≤ |(1 + d.ε₂ t) * (1 / feedDen ψ₀ (y t).C)| + |(1 + d.ε₃ t) * ((y t).C *
-          (1 - flatBeta ψ₀ σv D (t - sv) (y t).C) /
-          otDen ψ₀ (flatBeta ψ₀ σv D (t - sv) (y t).C - 1) (y t).C)| := abs_add_le _ _
-      _ ≤ E * (1 / ψ₀ ^ 2) + E * (2 + tan ψ₀ / ψ₀ * CB + 4 * σv * Dhi / 27) := add_le_add t1 t2
-      _ = κ := by change _ = E * (1 / ψ₀ ^ 2 + (2 + tan ψ₀ / ψ₀ * CB + 4 * σv * Dhi / 27)); ring
-  have hEd : ∀ t ∈ Ioo a c,
-      HasDerivAt (fun s ↦ ((y s).Θ ^ 2 + (y s).V ^ 2) * Real.exp (-κ * (s - a)))
-      ((2 * (y t).Θ * (y t).V * ((1 + d.ε₂ t) * (1 / feedDen ψ₀ (y t).C)
-        + (1 + d.ε₃ t) * ((y t).C * (1 - flatBeta ψ₀ σv D (t - sv) (y t).C) /
-          otDen ψ₀ (flatBeta ψ₀ σv D (t - sv) (y t).C - 1) (y t).C))
-        - κ * ((y t).Θ ^ 2 + (y t).V ^ 2)) * Real.exp (-κ * (t - a))) t := by
-    intro t ht
-    have h := (((hΘd t ht).pow 2).add ((hVd t ht).pow 2)).mul
-      ((((hasDerivAt_id t).sub_const a).const_mul (-κ)).exp)
-    refine h.congr_deriv ?_
-    norm_num [id]
-    ring
-  have hEm : MonotoneOn (fun s ↦ -(((y s).Θ ^ 2 + (y s).V ^ 2) * Real.exp (-κ * (s - a))))
-      (Icc a c) := by
-    refine monotoneOn_of_hasDerivAt_nonneg (((hΘc.pow 2).add (hVc.pow 2)).mul (by fun_prop)).neg
-      (fun s hs ↦ (hEd s hs).neg) ?_
-    intro s hs
-    have hc' := hcoef s hs
-    have hexp : 0 < Real.exp (-κ * (s - a)) := Real.exp_pos _
-    have key : 2 * (y s).Θ * (y s).V * ((1 + d.ε₂ s) * (1 / feedDen ψ₀ (y s).C)
-        + (1 + d.ε₃ s) * ((y s).C * (1 - flatBeta ψ₀ σv D (s - sv) (y s).C) /
-          otDen ψ₀ (flatBeta ψ₀ σv D (s - sv) (y s).C - 1) (y s).C))
-        ≤ κ * ((y s).Θ ^ 2 + (y s).V ^ 2) := by
-      have h2 : |2 * (y s).Θ * (y s).V| ≤ (y s).Θ ^ 2 + (y s).V ^ 2 := by
-        rw [abs_le]; constructor <;>
-            nlinarith [sq_nonneg ((y s).Θ + (y s).V), sq_nonneg ((y s).Θ - (y s).V)]
-      calc _ ≤ |2 * (y s).Θ * (y s).V * ((1 + d.ε₂ s) * (1 / feedDen ψ₀ (y s).C)
-            + (1 + d.ε₃ s) * ((y s).C * (1 - flatBeta ψ₀ σv D (s - sv) (y s).C) /
-              otDen ψ₀ (flatBeta ψ₀ σv D (s - sv) (y s).C - 1) (y s).C))| := le_abs_self _
-        _ = |2 * (y s).Θ * (y s).V| * _ := abs_mul _ _
-        _ ≤ ((y s).Θ ^ 2 + (y s).V ^ 2) * κ := mul_le_mul h2 hc' (abs_nonneg _) (by positivity)
-        _ = _ := by ring
-    have := mul_le_mul_of_nonneg_right (sub_nonpos.mpr key) hexp.le
-    rw [zero_mul] at this
-    linarith
+        otDen ψ₀ (flatBeta ψ₀ σv D (t - sv) (y t).C - 1) (y t).C)| ≤ κ := fun t ht ↦
+    flatOverTilt_endState_continuous_coef_aux hψ hτ0 hσ hD hDhi hE0 (hIoo t ht).2.1
+      (hIoo t ht).2.2 (hE t (hIoo t ht).1).2.1 (hE t (hIoo t ht).1).2.2.1 (hCB t ⟨ht.1.le, ht.2.le⟩)
   have hEB : ∀ t ∈ Icc a c, (y t).Θ ^ 2 + (y t).V ^ 2 ≤ EB := by
     intro t ht
-    have h := hEm (left_mem_Icc.mpr hac) ht ht.1
+    have h2 := sq_add_sq_le_mul_exp_of_hasDerivAt (Θ := fun s ↦ (y s).Θ) (V := fun s ↦ (y s).V)
+      hac hΘc hVc (fun t ht ↦ (hΘd t ht).congr_deriv (by ring))
+      (fun t ht ↦ (hVd t ht).congr_deriv (by ring)) hcoef t ht
     have h0Θ : (y a).Θ = x₀.Θ := hyS 2
     have h0V : (y a).V = x₀.V := hyS 3
-    simp only [sub_self, mul_zero, Real.exp_zero, mul_one, h0Θ, h0V, neg_le_neg_iff] at h
-    have hexp : Real.exp (-κ * (t - a)) * Real.exp (κ * (t - a)) = 1 := by cas
-    have h2 : (y t).Θ ^ 2 + (y t).V ^ 2 ≤ (x₀.Θ ^ 2 + x₀.V ^ 2) * Real.exp (κ * (t - a)) := by
-      have := mul_le_mul_of_nonneg_right h (Real.exp_pos (κ * (t - a))).le
-      rw [mul_assoc, hexp, mul_one] at this; exact this
+    simp only [h0Θ, h0V] at h2
     have h3 : Real.exp (κ * (t - a)) ≤ Real.exp (κ * Dhi) :=
       Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left (by linarith [ht.2]) hκ0)
     have hE0' : x₀.Θ ^ 2 + x₀.V ^ 2 ≤ 2 * N ^ 2 := by

@@ -94,6 +94,7 @@ private theorem ribPoly_coeff (d : ℕ) (f : Fin (d + 1) → Fin (d + 1) → ℝ
     (ribPoly d f).coeff i = ∑ j : Fin (d + 1), ∑ l : Fin (d + 1),
       if (j : ℕ) = i then monomial (l : ℕ) (f j l) else 0 := by
   simp only [ribPoly, Polynomial.finsetSum_coeff, Polynomial.coeff_monomial, Finsupp.single_apply]
+  simp_rw [@eq_comm ℕ i]
 
 private theorem ribPoly_coeff_natDegree (d : ℕ) (f : Fin (d + 1) → Fin (d + 1) → ℝ) (i : ℕ) :
     ((ribPoly d f).coeff i).natDegree ≤ d := by

@@ -45,7 +45,7 @@ The Lean package on the Navier–Stokes equations without a force, in NavierStok
 ComparatorChallenges/NavierStokesUnforced/, is the package of Levent Alpöge and Tristan Buckmaster for their paper
 "Finite-time blow-up for the Navier–Stokes equations" (https://github.com/tristanbuckmaster/navier-stokes, folder
 lean/, commit ad53419). That repository has no license file; the package is included with the permission of the
-authors (20 November 2026). Its modules were ported here from Lean v4.33.1 to Lean v4.36.0 and renamed from
+authors (20 November 2026). Its modules were ported here from Lean v4.33.1 to Lean v4.37.0 and renamed from
 Breakdown.* to NavierStokes.Unforced.*; the declarations keep their names. The lemmas of the package whose statements
 name no object of its construction are in PDEAtlas (https://github.com/lean-dojo/PDEAtlas), in 42 modules of
 PDE/Analysis/ that its NOTICE lists, with the proofs of the authors; there the lemmas that were proved next to one

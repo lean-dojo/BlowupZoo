@@ -303,6 +303,39 @@ theorem piece_jointSmooth_auxTqE (R : RecipeKin κ M B) (hwf : B.WellFormed) (N 
     simp only [requad, Fin.isValue, ↓reduceIte, one_ne_zero]
     ring
 
+/-- Partial sums `Def46.sumTo Z n` of presentations with jointly smooth coefficients on `A ×ˢ univ`
+that vanish off `closedBall 0 r` again have jointly smooth coefficients vanishing off that ball. -/
+private theorem piece_jointSmooth_auxSumTo {A : Set ℝ} {r : ℝ} {Z : ℕ → Pres2}
+    (hZ : ∀ i,
+      ((∀ (l : ℕ) (sl : Fin 2), ContDiffOn ℝ ∞ (Function.uncurry ((Z i).th.g l sl)) (A ×ˢ univ)) ∧
+      (∀ (l : ℕ) (sl : Fin 2), ContDiffOn ℝ ∞ (Function.uncurry ((Z i).om.g l sl)) (A ×ˢ univ))))
+    (hZs : ∀ i, (∀ t ∈ A, ∀ (l : ℕ) (sl : Fin 2), ∀ x ∉ Metric.closedBall (0 : R2) r,
+      ((Z i).th).g l sl t x = 0) ∧
+      (∀ t ∈ A, ∀ (l : ℕ) (sl : Fin 2), ∀ x ∉ Metric.closedBall (0 : R2) r,
+        ((Z i).om).g l sl t x = 0)) :
+    ∀ n,
+      ((∀ (l : ℕ) (sl : Fin 2),
+        (ContDiffOn ℝ ∞ (Function.uncurry (((Def46.sumTo Z n).th).g l sl)) (A ×ˢ univ))) ∧
+      (∀ (l : ℕ) (sl : Fin 2),
+        (ContDiffOn ℝ ∞ (Function.uncurry (((Def46.sumTo Z n).om).g l sl)) (A ×ˢ univ)))) ∧
+      ((∀ t ∈ A, ∀ (l : ℕ) (sl : Fin 2), ∀ x ∉ Metric.closedBall (0 : R2) r,
+        ((Def46.sumTo Z n).th).g l sl t x = 0) ∧
+        (∀ t ∈ A, ∀ (l : ℕ) (sl : Fin 2), ∀ x ∉ Metric.closedBall (0 : R2) r,
+          ((Def46.sumTo Z n).om).g l sl t x = 0)) := by
+  intro n
+  induction n with
+  | zero =>
+      exact ⟨⟨fun _ _ ↦ piece_jointSmooth_auxJ_zero2 _, fun _ _ ↦ piece_jointSmooth_auxJ_zero2 _⟩,
+        fun t _ l sl x _ ↦ rfl, fun t _ l sl x _ ↦ rfl⟩
+  | succ n ih =>
+      refine ⟨⟨piece_jointSmooth_auxJ_P_add ih.1.1 (hZ (n + 1)).1,
+          piece_jointSmooth_auxJ_P_add ih.1.2 (hZ (n + 1)).2⟩,
+        fun t ht ↦ ?_, fun t ht ↦ ?_⟩
+      · exact pres_add_eq_zero_off (fun l sl x hx ↦ ih.2.1 t ht l sl x hx) (fun l sl x hx ↦
+            (hZs (n + 1)).1 t ht l sl x hx)
+      · exact pres_add_eq_zero_off (fun l sl x hx ↦ ih.2.2 t ht l sl x hx) (fun l sl x hx ↦
+            (hZs (n + 1)).2 t ht l sl x hx)
+
 /-- The forcing pieces stay jointly smooth when both quadratic terms pass through a map that
 preserves joint smoothness. -/
 theorem piece_jointSmooth_of_quad_map (R : RecipeKin κ M B) (N : ℝ) (hN : N ≠ 0)
@@ -348,30 +381,7 @@ theorem piece_jointSmooth_of_quad_map (R : RecipeKin κ M B) (N : ℝ) (hN : N �
       (Def46.FtOm_torqueEnv R N Z j))⟩ : Pres2)).om.g l sl)) (Icc B.tIn B.τ ×ˢ univ))) := by
   have hAU : UniqueDiffOn ℝ (Icc B.tIn B.τ) := uniqueDiffOn_Icc hwf.tIn_lt
   obtain ⟨-, -, -, hPMTh, hPMU, hPMOm, hG⟩ := piece_jointSmooth_auxBg hwf
-  have hS :
-      ∀ n,
-      ((∀ (l : ℕ) (sl : Fin 2),
-        (ContDiffOn ℝ ∞ (Function.uncurry (((Def46.sumTo Z n).th).g l sl))
-          (Icc B.tIn B.τ ×ˢ univ))) ∧
-      (∀ (l : ℕ) (sl : Fin 2), (ContDiffOn ℝ ∞ (Function.uncurry (((Def46.sumTo Z n).om).g l sl))
-        (Icc B.tIn B.τ ×ˢ univ)))) ∧
-      ((∀ t ∈ Icc B.tIn B.τ, ∀ (l : ℕ) (sl : Fin 2), ∀ x ∉ Metric.closedBall (0 : R2) r,
-        ((Def46.sumTo Z n).th).g l sl t x = 0) ∧
-        (∀ t ∈ Icc B.tIn B.τ, ∀ (l : ℕ) (sl : Fin 2), ∀ x ∉ Metric.closedBall (0 : R2) r,
-          ((Def46.sumTo Z n).om).g l sl t x = 0)) := by
-    intro n
-    induction n with
-    | zero =>
-        exact ⟨⟨fun _ _ ↦ piece_jointSmooth_auxJ_zero2 _, fun _ _ ↦ piece_jointSmooth_auxJ_zero2 _⟩,
-          fun t _ l sl x _ ↦ rfl, fun t _ l sl x _ ↦ rfl⟩
-    | succ n ih =>
-        refine ⟨⟨piece_jointSmooth_auxJ_P_add ih.1.1 (hZ (n + 1)).1,
-            piece_jointSmooth_auxJ_P_add ih.1.2 (hZ (n + 1)).2⟩,
-          fun t ht ↦ ?_, fun t ht ↦ ?_⟩
-        · exact pres_add_eq_zero_off (fun l sl x hx ↦ ih.2.1 t ht l sl x hx) (fun l sl x hx ↦
-              (hZs (n + 1)).1 t ht l sl x hx)
-        · exact pres_add_eq_zero_off (fun l sl x hx ↦ ih.2.2 t ht l sl x hx) (fun l sl x hx ↦
-              (hZs (n + 1)).2 t ht l sl x hx)
+  have hS := piece_jointSmooth_auxSumTo hZ hZs
   have hUMj : ∀ m, (∀ (l : ℕ) (sl : Fin 2),
       (ContDiffOn ℝ ∞ (Function.uncurry ((uMpres M R.X N (Z j).om m).g l sl))
         (Icc B.tIn B.τ ×ˢ univ))) := fun m ↦
@@ -931,34 +941,7 @@ theorem Fgood_jointSmooth (Pr : Profiles) (β Cg : ℝ) :
     have hZ := hFam j
     have hZs := hFs j
     generalize pieceFam Pr p R Nprev j = Z at hZ hZs ⊢
-    have hS :
-        ∀ n,
-        ((∀ (l : ℕ) (sl : Fin 2),
-          (ContDiffOn ℝ ∞ (Function.uncurry ((((Def46.sumTo Z n).th).g l sl)))
-            (Icc B.tIn B.τ ×ˢ univ))) ∧
-        (∀ (l : ℕ) (sl : Fin 2),
-          (ContDiffOn ℝ ∞ (Function.uncurry ((((Def46.sumTo Z n).om).g l sl)))
-            (Icc B.tIn B.τ ×ˢ univ)))) ∧
-        ((∀ t ∈ Icc B.tIn B.τ, ∀ (l : ℕ) (sl : Fin 2),
-          ∀ x ∉ Metric.closedBall (0 : R2) (p.gammaStar * p.ell),
-          ((Def46.sumTo Z n).th).g l sl t x = 0) ∧
-          (∀ t ∈ Icc B.tIn B.τ, ∀ (l : ℕ) (sl : Fin 2),
-            ∀ x ∉ Metric.closedBall (0 : R2) (p.gammaStar * p.ell),
-            ((Def46.sumTo Z n).om).g l sl t x = 0)) := by
-      intro n
-      induction n with
-      | zero =>
-          exact ⟨⟨fun _ _ ↦ piece_jointSmooth_auxJ_zero2 _, fun _ _ ↦
-              piece_jointSmooth_auxJ_zero2 _⟩,
-            fun t _ l sl x _ ↦ rfl, fun t _ l sl x _ ↦ rfl⟩
-      | succ n ih =>
-          refine ⟨⟨piece_jointSmooth_auxJ_P_add ih.1.1 (hZ (n + 1)).1,
-              piece_jointSmooth_auxJ_P_add ih.1.2 (hZ (n + 1)).2⟩,
-            fun t ht ↦ ?_, fun t ht ↦ ?_⟩
-          · exact pres_add_eq_zero_off (fun l sl x hx ↦ ih.2.1 t ht l sl x hx) (fun l sl x hx ↦
-                (hZs (n + 1)).1 t ht l sl x hx)
-          · exact pres_add_eq_zero_off (fun l sl x hx ↦ ih.2.2 t ht l sl x hx) (fun l sl x hx ↦
-                (hZs (n + 1)).2 t ht l sl x hx)
+    have hS := piece_jointSmooth_auxSumTo hZ hZs
     have hUEj := Fgood_jointSmooth_auxUEx R hwf p.N (hZ j).1 (hZ j).2 (hZs j)
     have hUEs := Fgood_jointSmooth_auxUEx R hwf p.N (hS (j - 1)).1.1 (hS (j - 1)).1.2 (hS (j - 1)).2
     have hUMj := Fgood_jointSmooth_auxUMf R hwf p.N hN hr hpos (hZ j).2 (hZs j).2

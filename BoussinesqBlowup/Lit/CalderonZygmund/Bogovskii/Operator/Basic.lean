@@ -568,7 +568,7 @@ theorem hasFDerivAt_bogOp {η g : En n → ℝ} (hη : ContDiff ℝ ∞ η) (hη
       simp only [bogKer]
       exact add_comm _ _
   have hsmR : Continuous (Function.uncurry fun (c : En n →L[ℝ] ℝ) (f : En n) ↦ c.smulRight f) :=
-    (ContinuousLinearMap.smulRightL ℝ (En n) (En n)).continuous₂
+    (ContinuousLinearMap.smulRightL ℝ ℝ ℝ (En n) (En n)).continuous₂
   have hKer_meas : ∀ x' : En n, AEStronglyMeasurable (fun z ↦ bogKer η x' z) volume := by
     intro x'
     have h := (stronglyMeasurable_bogPhi hη).comp_measurable

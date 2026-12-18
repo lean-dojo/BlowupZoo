@@ -259,7 +259,7 @@ theorem linearODE_inhom_exists_Icc {A : ℝ → E →L[ℝ] E} {g : ℝ → E} {
       (ContinuousLinearMap.snd ℝ E ℝ).smulRight (g t))
   have hB : ContinuousOn B (Icc a b) :=
     continuousOn_const.clm_comp ((hA.clm_comp continuousOn_const).add
-      ((ContinuousLinearMap.smulRightL ℝ (E × ℝ) E (ContinuousLinearMap.snd ℝ E ℝ)).continuous
+      ((ContinuousLinearMap.smulRightL ℝ ℝ ℝ (E × ℝ) E (ContinuousLinearMap.snd ℝ E ℝ)).continuous
         |>.comp_continuousOn hg))
   obtain ⟨z, hz₀, hz⟩ := linearODE_exists_Icc_of_mem ht₀ hB (x₀, 1)
   have hz₂ (t : ℝ) (ht : t ∈ Icc a b) :

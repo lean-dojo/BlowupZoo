@@ -824,8 +824,9 @@ theorem base_built_ring (g : RingGeom) (Pr : Profiles)
     have h :=
       (thr4RingOf_spec g K hK Pr Cr χ₀ hχ (1 / 80) (T.pl.N 1) ((hthr4 (1 / 80)).trans hthr4N)).2
     have key : ∀ (x y : {x : ℝ // 0 ≤ x}), x = y →
-        Classical.choose (Layer.cnorm_good_forces_le_ring g K hK Pr (1 / 80) x.1 x.2) =
-          Classical.choose (Layer.cnorm_good_forces_le_ring g K hK Pr (1 / 80) y.1 y.2) := by
+        Classical.choose (Layer.cnorm_good_forces_le_ring g K hK Pr (1 / 80) x.val x.property) =
+          Classical.choose (Layer.cnorm_good_forces_le_ring g K hK Pr (1 / 80) y.val
+              y.property) := by
       intro x y hxy; subst hxy; rfl
     have e := key ⟨max (Cr (1 / 80)) 0, le_max_right _ _⟩ ⟨Cr (1 / 80), h0⟩
         (Subtype.ext (max_eq_left h0))

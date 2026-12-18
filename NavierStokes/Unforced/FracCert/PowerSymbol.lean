@@ -264,12 +264,12 @@ theorem PowerSymbolInternal.bandPair : BandPairStatement := by
   rw [L2.inner_def, L2.inner_def] at key
   have e1 : ∫ y, inner ℝ (F y) (Freq.niceField m y) = ∫ y, inner ℝ ((hF.toLp F) y) ((φ.toLp 2) y) := by
     refine integral_congr_ae ?_
-    filter_upwards [hF.coeFn_toLp, φ.coeFn_toLp 2 volume] with y h1 h2
+    filter_upwards [hF.coeFn_toLp, φ.coeFn_toLp (p := 2) two_ne_zero volume] with y h1 h2
     rw [h1, h2, hφf]
   have e2 : ∫ ξ, inner ℝ ((fieldSymbol F : Space → Coef) ξ) ((Mc.toLp 2) ξ) =
       ∫ ξ, inner ℝ ((fieldSymbol F : Space → Coef) ξ) (m ξ) := by
     refine integral_congr_ae ?_
-    filter_upwards [Mc.coeFn_toLp 2 volume] with ξ h
+    filter_upwards [Mc.coeFn_toLp (p := 2) two_ne_zero volume] with ξ h
     rw [h, hMf]
   rw [e1, key, e2]
 
