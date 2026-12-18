@@ -2,7 +2,7 @@
   "id": "ch1:inequality-5.83",
   "kind": "proof_step",
   "relation": "closeMatch",
-  "note": "Fields of the scalar inequalities: μ₈ μ₆ E*² + |∂_xy F̄₁(0)| < γ₀ E* and μ₇ μ₆ E*² + |∂_xy F̄₂(0)| < γ₁ E*, with budgets γ_k at most the printed 5 μ₆ and 10 μ₆. The term μ₈ μ₆ E*² is the product of the bounds of |c_ω| and |ω_xy(0)|, where the paper prints the larger μ₈ μ₆ E*.",
+  "note": "Fields of the scalar inequalities for the two nonlinear modes, the second the combined mode of the two temperature-gradient directions (Appendix C.2.1): μ₈ μ₆ E*² + |∂_xy F̄₁(0)| < γ₀ E* and μ₇ μ₆ E*² + |∂_xy F̄₂(0)| < γ₁ E*, with free coefficients γ_k. The term μ₈ μ₆ E*² is the product of the bounds of |c_ω| and |ω_xy(0)|, where the paper prints the larger μ₈ μ₆ E*, so (5.83) as printed gives the rows with the coefficients 5 μ₆ and 10 μ₆ of (5.82). The revision of 9 December 2026 bounds the middle terms by 400 E*² and 800 E*², and nonlinearModes_of_printed derives the rows from these bounds for every γ₀ ≥ 400 E* and γ₁ ≥ 800 E*.",
   "subject": [
     {
       "type": "pdf",
@@ -61,7 +61,7 @@
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.ScalarInequalities",
         "module": "BoussinesqBlowup.Boundary.Interfaces.Certificates",
-        "lines": [176, 183]
+        "lines": [182, 183]
       },
       "role": "key",
       "extensions": {
@@ -71,13 +71,13 @@
             "kind": "structure"
           },
           "snippet": {
-            "text": "  nonlinearMode_omega : scalarScale 5 * scalarScale 2 * (energyThreshold : ℝ) ^ 2 +\n    |n.residualOmega| < b.nonlinearMode 0 * energyThreshold\n  /-- The coefficient `a_{nl,2} = c_ω η_xy(0) + ∂_xy F̄₂(0)` of the second nonlinear mode is below\n  `γ₁ E_*` under `E₄ ≤ E_*`, with `|η_xy(0)| = |θ_xxy(0)| ≤ μ₇ E_*`:\n  `μ₇ μ₆ E_*² + |∂_xy F̄₂(0)| < γ₁ E_*`. Part I (5.83), second line, in a sharper form: the paper\n  prints `μ₇ μ₆ E_* + |∂_xy F̄₂(0)| < 10 μ₆ E_*`. -/\n  nonlinearMode_theta : scalarScale 4 * scalarScale 2 * (energyThreshold : ℝ) ^ 2 +\n    |n.residualEta| < b.nonlinearMode 1 * energyThreshold",
-            "line": 176
+            "text": "  nonlinearMode_omega : scalarScale 5 * scalarScale 2 * (energyThreshold : ℝ) ^ 2 +\n    |n.residualOmega| < b.nonlinearMode 0 * energyThreshold",
+            "line": 182
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Interfaces/Certificates.lean",
-            "fragment": "L176-L183"
+            "fragment": "L182-L183"
           }
         }
       }
@@ -89,7 +89,7 @@
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.ScalarInequalities",
         "module": "BoussinesqBlowup.Boundary.Interfaces.Certificates",
-        "lines": [195, 195]
+        "lines": [190, 191]
       },
       "role": "key",
       "extensions": {
@@ -99,13 +99,40 @@
             "kind": "structure"
           },
           "snippet": {
-            "text": "  nonlinearMode_le : ∀ k, b.nonlinearMode k ≤ ![5, 10, 10] k * scalarScale 2",
-            "line": 195
+            "text": "  nonlinearMode_theta : scalarScale 4 * scalarScale 2 * (energyThreshold : ℝ) ^ 2 +\n    |n.residualEta| < b.nonlinearMode 1 * energyThreshold",
+            "line": 190
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Interfaces/Certificates.lean",
-            "fragment": "L195"
+            "fragment": "L190-L191"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.nonlinearModes_iff_printed",
+        "module": "BoussinesqBlowup.Boundary.Interfaces.ScalarConsistency"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.nonlinearModes_iff_printed",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem nonlinearModes_iff_printed {n : ScalarData} {b : ScalarBudget}\n    (hb : ∀ k, b.nonlinearMode k = ![400, 800] k * energyThreshold) :\n    ((scalarScale 5 * scalarScale 2 * (energyThreshold : ℝ) ^ 2 + |n.residualOmega| <\n        b.nonlinearMode 0 * energyThreshold) ∧\n      (scalarScale 4 * scalarScale 2 * (energyThreshold : ℝ) ^ 2 + |n.residualEta| <\n        b.nonlinearMode 1 * energyThreshold)) ↔\n    (scalarScale 5 * scalarScale 2 * (energyThreshold : ℝ) ^ 2 + |n.residualOmega| <\n        400 * (energyThreshold : ℝ) ^ 2) ∧\n      (scalarScale 4 * scalarScale 2 * (energyThreshold : ℝ) ^ 2 + |n.residualEta| <\n        800 * (energyThreshold : ℝ) ^ 2) := by",
+            "line": 153
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Interfaces/ScalarConsistency.lean",
+            "fragment": "L153"
           }
         }
       }

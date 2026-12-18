@@ -73,12 +73,12 @@
           },
           "snippet": {
             "text": "def IsSupportSmall (ν₂ δ t : ℝ) : Prop :=\n  S.scale t * (1 + S.support t) < min δ (min ν₂ (1 / 4 ^ 6))",
-            "line": 243
+            "line": 250
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Boundary/Stability/SplitHistory.lean",
-            "fragment": "L243"
+            "fragment": "L250"
           }
         }
       }

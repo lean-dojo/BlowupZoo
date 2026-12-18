@@ -72,12 +72,12 @@
           },
           "snippet": {
             "text": "def IsOutgoing (t : ℝ) : Prop :=\n  ∀ x : ℝ^2, 0 ≤ x 1 → ‖x‖ = ν / 2 →\n    0 < (S.cl t * x 0 + rescaledVelocity (S.scale t) (fun q ↦ S.sol.streamFunction q t) x 0) *\n        x 0 +\n      (S.cl t * x 1 + rescaledVelocity (S.scale t) (fun q ↦ S.sol.streamFunction q t) x 1) * x 1",
-            "line": 248
+            "line": 255
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Boundary/Stability/SplitHistory.lean",
-            "fragment": "L248"
+            "fragment": "L255"
           }
         }
       }

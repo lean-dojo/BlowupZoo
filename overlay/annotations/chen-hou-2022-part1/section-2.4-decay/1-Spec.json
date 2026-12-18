@@ -61,7 +61,7 @@
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.FrozenProfile.Spec",
         "module": "BoussinesqBlowup.Boundary.Interfaces.ProfileSpec",
-        "lines": [125, 137]
+        "lines": [122, 134]
       },
       "role": "key",
       "extensions": {
@@ -72,12 +72,12 @@
           },
           "snippet": {
             "text": "  farFieldExponent_mem : P.farFieldExponent ∈ Set.Ioo (-1) (-(1 / 3))\n  /-- The derivatives of `ω̄` up to order three decay at infinity: `|∇ⁱ ω̄(x)| ≤ C ⟨x⟩^{ᾱ₁ - i}` for\n  `i ≤ 3`, with `1 + |x|` in place of `⟨x⟩`. Part I (Decay) and (4.48b). -/\n  vorticity_decay : ∃ C, ∀ i ≤ 3, ∀ x ∈ upperHalfPlane,\n    ‖iteratedFDeriv ℝ i P.vorticity x‖ ≤ C * (1 + ‖x‖) ^ (P.farFieldExponent - i)\n  /-- The derivatives of `θ̄` up to order three satisfy `|∇ⁱ θ̄(x)| ≤ C ⟨x⟩^{1 + 2ᾱ₁ - i}` for\n  `i ≤ 3`, with `1 + |x|` in place of `⟨x⟩`. Part I (Decay) and (4.48b). -/\n  temperature_decay : ∃ C, ∀ i ≤ 3, ∀ x ∈ upperHalfPlane,\n    ‖iteratedFDeriv ℝ i P.temperature x‖ ≤ C * (1 + ‖x‖) ^ (1 + 2 * P.farFieldExponent - i)\n  /-- The derivatives of `φ̄^N` up to order three satisfy `|∇ⁱ φ̄^N(x)| ≤ C ⟨x⟩^{2 + ᾱ₁ - i}` for\n  `i ≤ 3`, with `1 + |x|` in place of `⟨x⟩`. Part I (Decay). -/\n  numericalStream_decay : ∃ C, ∀ i ≤ 3, ∀ x ∈ upperHalfPlane,\n    ‖iteratedFDeriv ℝ i P.numericalStream x‖ ≤ C * (1 + ‖x‖) ^ (2 + P.farFieldExponent - i)",
-            "line": 125
+            "line": 122
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Interfaces/ProfileSpec.lean",
-            "fragment": "L125-L137"
+            "fragment": "L122-L134"
           }
         }
       }

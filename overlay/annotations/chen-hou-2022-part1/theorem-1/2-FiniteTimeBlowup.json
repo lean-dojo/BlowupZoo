@@ -2,7 +2,7 @@
   "id": "ch1:theorem-1",
   "kind": "theorem",
   "relation": "hasPart",
-  "note": "Boussinesq.BoundaryBlowup.blowupFromBounds, Boussinesq.BoundaryBlowup.BlowupFromBounds (narrower): The blowup of Theorem 1 as an implication: for every profile, finite-rank data and budgets with the four hypotheses P.Spec, D.Spec P B, VelocityEstimates P D B and NumericalBounds P D B, blowupFromBounds proves the proposition FiniteTimeBlowup. The hypotheses state, in the form the Lean proof uses, the properties of the profile, the velocity estimates of Part II, Lemma 2.3, and the inequalities of Part I, Appendix D and of Part II, which the papers establish with computer assistance for their profile. Lean proves them for no profile, so it does not prove Theorem 1. The sentences on near self-similarity and stability are Theorems 3 and 4, stabilityFromBounds and finiteRankStabilityFromBounds. Boussinesq.BoundaryBlowup.FiniteTimeBlowup (in part): The first sentence of Theorem 1 as a proposition: smooth, compactly supported data with the symmetry (Sym), a time T > 0 and a classical solution on [0, T) whose velocity is in L² of the half-plane, whose vorticity is bounded and whose fields are smooth up to the boundary at every t < T, and the supremum of |ω(t)| over the half-plane tends to infinity as t → T⁻. One datum stands for the family of data, and the singularity is read as the unbounded vorticity. Lean proves the proposition only under the hypotheses of blowupFromBounds.",
+  "note": "Boussinesq.BoundaryBlowup.blowupFromBounds, Boussinesq.BoundaryBlowup.BlowupFromBounds (narrower): The blowup of Theorem 1 as an implication: for every profile, finite-rank data and budgets with the four hypotheses P.Spec, D.Spec P B, VelocityEstimates P D B and NumericalBounds P D B, for the budgets raised for the stopped responses, blowupFromBounds proves StableBlowup P: there is δ > 0 such that the smooth, compactly supported data with the symmetry (Sym) within δ of the profile in the weighted C^{1/2} norm E₃ form a nonempty family, and each of them has a classical solution, the only one of its class, whose vorticity is unbounded at a finite time and which is nearly self-similar with the bounds of Theorem 3. The hypotheses state, in the form the Lean proof uses, the properties of the profile, the velocity estimates of Part II, Lemma 2.3, and the inequalities of Part I, Appendix D and of Part II, which the papers establish with computer assistance for their profile. Lean proves them for no profile, so it does not prove Theorem 1. The threshold δ is not computed. The sentences on near self-similarity and stability are Theorems 3 and 4, stabilityFromBounds and finiteRankStabilityFromBounds. Boussinesq.BoundaryBlowup.FiniteTimeBlowup (in part): The first sentence of Theorem 1 in its existence form: smooth, compactly supported data with the symmetry (Sym), a time T > 0 and a classical solution on [0, T) whose velocity is in L² of the half-plane, whose vorticity is bounded and whose fields are smooth up to the boundary at every t < T, and the supremum of |ω(t)| over the half-plane tends to infinity as t → T⁻. It says nothing of closeness to the profile, uniqueness or near self-similarity; StableBlowup implies it. The singularity is read as the unbounded vorticity. Lean proves the proposition only under the hypotheses of blowupFromBounds.",
   "subject": [
     {
       "type": "pdf",
@@ -76,12 +76,12 @@
           },
           "snippet": {
             "text": "def FiniteTimeBlowup : Prop :=\n  ∃ ω₀ θ₀ : ℝ^2 → ℝ, ContDiff ℝ ∞ ω₀ ∧ ContDiff ℝ ∞ θ₀ ∧ HasCompactSupport ω₀ ∧\n    HasCompactSupport θ₀ ∧ IsSymmetricData ω₀ θ₀ ∧\n    ∃ T : ℝ, 0 < T ∧ ∃ sol : VorticityStreamFields,\n      IsClassicalVorticityStreamSolutionOn sol (Ico 0 T) ∧ HasInitialData sol ω₀ θ₀ ∧\n      (∀ t ∈ Ico 0 T,\n        MemLp (fun x ↦ vorticityStreamVelocity sol x t) 2 (volume.restrict upperHalfPlane) ∧\n        supNormOn upperHalfPlane (fun x ↦ sol.vorticity x t) < ⊤ ∧\n        ContDiffOn ℝ ∞ (fun x ↦ sol.vorticity x t) {x | 0 ≤ x 1} ∧\n        ContDiffOn ℝ ∞ (fun x ↦ sol.temperature x t) {x | 0 ≤ x 1}) ∧\n      Tendsto (fun t ↦ supNormOn upperHalfPlane (fun x ↦ sol.vorticity x t)) (𝓝[<] T) (𝓝 ⊤)",
-            "line": 217
+            "line": 293
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Interfaces/Statements.lean",
-            "fragment": "L217"
+            "fragment": "L293"
           }
         }
       }

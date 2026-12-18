@@ -67,12 +67,12 @@
           },
           "snippet": {
             "text": "structure IsSymmetricData (ω θ : ℝ^2 → ℝ) : Prop where\n  /-- The vorticity is odd in `x₁` on the closed upper half-plane: `ω(-x₁, x₂) = -ω(x₁, x₂)`. Part I\n  (Sym), first condition. -/\n  vorticity_odd : IsTangentiallyOdd ω\n  /-- The temperature is even in `x₁` on the closed upper half-plane: `θ(-x₁, x₂) = θ(x₁, x₂)`.\n  Part I (Sym), second condition. -/\n  temperature_even : IsTangentiallyEven θ\n  /-- The temperature vanishes on the vertical axis: `θ(0, x₂) = 0` for `x₂ ≥ 0`. Part I (Sym),\n  third condition. -/\n  temperature_axis : ∀ x : ℝ^2, x 0 = 0 → 0 ≤ x 1 → θ x = 0",
-            "line": 68
+            "line": 72
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Interfaces/ProfileSpec.lean",
-            "fragment": "L68"
+            "fragment": "L72"
           }
         }
       }

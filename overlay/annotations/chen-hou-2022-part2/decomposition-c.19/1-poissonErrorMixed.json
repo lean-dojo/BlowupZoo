@@ -67,12 +67,12 @@
           },
           "snippet": {
             "text": "def poissonErrorMixed (x : ℝ^2) : ℝ :=\n  mixedDerivAtOrigin P.poissonError * laplacian poissonCorrector x",
-            "line": 205
+            "line": 274
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Interfaces/Profile.lean",
-            "fragment": "L205"
+            "fragment": "L274"
           }
         }
       }
@@ -94,12 +94,12 @@
           },
           "snippet": {
             "text": "def poissonErrorRemainder (x : ℝ^2) : ℝ :=\n  P.poissonError x - P.poissonErrorMixed x",
-            "line": 210
+            "line": 279
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Interfaces/Profile.lean",
-            "fragment": "L210"
+            "fragment": "L279"
           }
         }
       }

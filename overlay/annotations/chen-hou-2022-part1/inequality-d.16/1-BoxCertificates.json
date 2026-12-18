@@ -2,7 +2,7 @@
   "id": "ch1:inequality-d.16",
   "kind": "proof_step",
   "relation": "closeMatch",
-  "note": "Three hypotheses, fields of NumericalBounds, for the ordered pairs x₁ ≤ z₁: over tables on the pairs of the box closer than the separation ρ; on the pairs at distance at least ρ with one point in the inner box, with the forms (D.15) for points far apart; and with far-field numbers on the pairs outside the inner box. The change of the gap rate by the perturbation velocity is part of the nonlinear table.",
+  "note": "Three hypotheses, fields of NumericalBounds, for the ordered pairs x₁ ≤ z₁: on the pairs of the box closer than the separation ρ, the damping at the selected base pays the linear and the retained nonlinear price together; on the pairs at distance at least ρ with one point in the inner box, the same at the first base, with the forms (D.15) for points far apart; and on the pairs outside the inner box, with far-field numbers. The change of the gap rate by the perturbation velocity is part of the nonlinear price.",
   "subject": [
     {
       "type": "pdf",
@@ -57,7 +57,7 @@
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.BoxCertificates",
         "module": "BoussinesqBlowup.Boundary.Interfaces.BoxCertificates",
-        "lines": [142, 144]
+        "lines": [150, 151]
       },
       "role": "key",
       "extensions": {
@@ -67,13 +67,13 @@
             "kind": "structure"
           },
           "snippet": {
-            "text": "  holder : ∀ i x z, IsBoxPair Y ρ x z → x 0 ≤ z 0 → x ≠ z →\n    rate * energyThreshold ≤\n      -b.dampHolder i x z * energyThreshold - b.linearHolder i x z - b.nonlinearHolder i x z",
-            "line": 142
+            "text": "  holder : ∀ i x z, IsBoxPair Y ρ x z → x 0 ≤ z 0 → x ≠ z →\n    (b.pairObservation P A v i x z).Paid energyThreshold 1 rate",
+            "line": 150
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Interfaces/BoxCertificates.lean",
-            "fragment": "L142-L144"
+            "fragment": "L150-L151"
           }
         }
       }
@@ -85,7 +85,7 @@
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.SeparatedPairCertificates",
         "module": "BoussinesqBlowup.Boundary.Interfaces.HolderFarFieldCertificates",
-        "lines": [298, 302]
+        "lines": [393, 396]
       },
       "role": "key",
       "extensions": {
@@ -95,13 +95,13 @@
             "kind": "structure"
           },
           "snippet": {
-            "text": "  boxCondition : ∀ j, ∀ p ∈ boxRegion Y, b.BoxCondition P A v rate Y Y₂ j p\n  /-- The same inequality for a base point beyond the box, whose partner then lies in the inner box:\n  one inequality per component between the far-field numbers, with the factor `Y/(Y - √2 Y₂)` of\n  Supplementary material I (8.67). The paper prints no values. -/\n  farCondition : ∀ j, b.FarCondition P rate Y Y₂ j",
-            "line": 298
+            "text": "  holder : ∀ j x z, IsSeparatedPair b.separation Y₂ x z → x 0 ≤ z 0 → x ≠ z →\n    rate * energyThreshold ≤ -P.holderDampingCoefficient j x x z * energyThreshold\n      - P.linearHolderBound A v j true x z energyThreshold -\n      b.nonlinear j x z",
+            "line": 393
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Interfaces/HolderFarFieldCertificates.lean",
-            "fragment": "L298-L302"
+            "fragment": "L393-L396"
           }
         }
       }
@@ -113,7 +113,7 @@
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.FarPairCertificates",
         "module": "BoussinesqBlowup.Boundary.Interfaces.HolderFarFieldCertificates",
-        "lines": [370, 371]
+        "lines": [472, 472]
       },
       "role": "key",
       "extensions": {
@@ -123,13 +123,13 @@
             "kind": "structure"
           },
           "snippet": {
-            "text": "  holder : ∀ j, rate * energyThreshold ≤ -(b.damping P j + b.gapDamping P j) * energyThreshold -\n    b.linear j - b.nonlinear j",
-            "line": 370
+            "text": "  holder : P.ExteriorPairMargin A v b rate Y₂",
+            "line": 472
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Interfaces/HolderFarFieldCertificates.lean",
-            "fragment": "L370-L371"
+            "fragment": "L472"
           }
         }
       }

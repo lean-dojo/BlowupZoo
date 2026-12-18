@@ -2,7 +2,7 @@
   "id": "ch1:theorem-3",
   "kind": "theorem",
   "relation": "hasPart",
-  "note": "Boussinesq.BoundaryBlowup.stabilityFromBounds, Boussinesq.BoundaryBlowup.StabilityFromBounds (narrower): Theorem 3 for every profile P, finite-rank data D and budgets B with the four hypotheses, in place of the profile constructed in Section 7. The data are also compactly supported, and close in the energy is read as E₄(W₀, W₀) < E* = 5 · 10⁻⁶ for W₀ = (ω₀ − ω̄, θ₀,x − θ̄_x, θ₀,y − θ̄_y), which is E_in(W₀) < E* of Theorem 4. Lean proves the hypotheses for no profile. The last sentence, the blowup, is blowupFromBounds. Boussinesq.BoundaryBlowup.NonlinearStability (in part): The stability claim of Theorem 3 as a property of a profile P: for k ≥ 5, 0 < α < 1 and data with ω₀ ∈ C^{k,α}, θ₀ ∈ C^{k+1,α}, the symmetry (Sym), compact support and E₄(W₀, W₀) < E*, the normalized rescaled equations have a classical solution on [0, ∞) from the data that stays in the class of the data, has c_l(t) = c̄_l and satisfies the five bounds of the theorem at every t ≥ 0.",
+  "note": "Boussinesq.BoundaryBlowup.stabilityFromBounds, Boussinesq.BoundaryBlowup.StabilityFromBounds (narrower): Theorem 3 for every profile P, finite-rank data D and budgets B with the four hypotheses, in place of the profile constructed in Section 7. The data are also compactly supported, and close in the energy is read as E₄(W₀, W₀) < E* = 5 · 10⁻⁶ for W₀ = (ω₀ − ω̄, θ₀,x − θ̄_x, θ₀,y − θ̄_y), which is E_in(W₀) < E* of Theorem 4. The solution is the only one of its class. Lean proves the hypotheses for no profile. The last sentence, the blowup, is the conjunct StableBlowup P, which blowupFromBounds also proves alone. Boussinesq.BoundaryBlowup.NonlinearStability (in part): The stability claim of Theorem 3 as a property of a profile P: for k ≥ 5, 0 < α < 1 and data with ω₀ ∈ C^{k,α}, θ₀ ∈ C^{k+1,α}, the symmetry (Sym), compact support and E₄(W₀, W₀) < E*, the normalized rescaled equations have a classical solution on [0, ∞) from the data that stays in the class of the data, has c_l(t) = c̄_l and satisfies the five bounds of the theorem at every t ≥ 0.",
   "subject": [
     {
       "type": "pdf",
@@ -78,13 +78,13 @@
             "kind": "def"
           },
           "snippet": {
-            "text": "def NonlinearStability (P : FrozenProfile) : Prop :=\n  ∀ (k : ℕ) (α : ℝ≥0) (ω₀ θ₀ : ℝ^2 → ℝ), 5 ≤ k → 0 < α → α < 1 →\n    IsAdmissibleData k α ω₀ θ₀ →\n    energy₄ (initialPerturbation P ω₀ θ₀) (initialPerturbation P ω₀ θ₀) <\n      ENNReal.ofReal energyThreshold →\n    ∃ (sol : VorticityStreamFields) (cl cω cθ : ℝ → ℝ),\n      IsNormalizedRescaledSolutionOn sol cl cω cθ (Ici 0) ∧ HasInitialData sol ω₀ θ₀ ∧\n        ∀ t, 0 ≤ t → IsAdmissibleAt k α sol t ∧ cl t = P.spatialRate ∧\n          StaysNearProfile P sol cω t",
-            "line": 184
+            "text": "def NonlinearStability (P : FrozenProfile) : Prop :=\n  ∀ (k : ℕ) (α : ℝ≥0) (ω₀ θ₀ : ℝ^2 → ℝ), 5 ≤ k → 0 < α → α < 1 →\n    IsAdmissibleData k α ω₀ θ₀ →\n    energy₄ (initialPerturbation P ω₀ θ₀) (initialPerturbation P ω₀ θ₀) <\n      ENNReal.ofReal energyThreshold →\n    ∃ (sol : VorticityStreamFields) (cl cω cθ : ℝ → ℝ),\n      IsNormalizedRescaledSolutionOn sol cl cω cθ (Ici 0) ∧ HasInitialData sol ω₀ θ₀ ∧\n        IsUniqueRescaledSolution sol ω₀ θ₀ ∧\n        ∀ t, 0 ≤ t → IsAdmissibleAt k α sol t ∧ cl t = P.spatialRate ∧\n          StaysNearProfile P sol cω t",
+            "line": 248
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Interfaces/Statements.lean",
-            "fragment": "L184"
+            "fragment": "L248"
           }
         }
       }

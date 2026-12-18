@@ -81,13 +81,13 @@
           },
           "snippet": {
             "text": "theorem exists_hessian_localizedStream_sub_le {α β : ℝ} (hα : 0 < α) (hβ : 0 < β)\n    (hβ1 : β < 1) :\n    ∃ ν C : ℝ, 0 < ν ∧ ν < 1 / 32 ∧ 0 ≤ C ∧\n      ∀ ⦃c S M : ℝ⦄ ⦃ω φ : ℝ^2 → ℝ⦄, IsSupportedRescaledStream c S ω φ → c * (1 + S) < ν →\n        (∀ y : ℝ^2, 0 < y 1 → |weightedVorticity c ω y| * (‖y‖ ^ (-α) + ‖y‖ ^ β) ≤ M) →\n        (∀ x : ℝ^2, 0 < x 1 → ‖x‖ ≤ cutoffRadius c 2 / 2 →\n          ContDiffAt ℝ 2 (halfSpaceGreenPotential (weightedVorticity c ω)) x ∧\n          ∀ i j : Fin 2,\n            |(∂[i] (∂[j] (fun y ↦ weightedStream c φ y * localCutoff c 2 y))) x -\n              (∂[i] (∂[j] (halfSpaceGreenPotential (weightedVorticity c ω)))) x| ≤\n              C * c ^ β * M) ∧\n        (∂[(0 : Fin 2)] (∂[(1 : Fin 2)] (weightedStream c φ))) 0 =\n          (∂[(0 : Fin 2)] (∂[(1 : Fin 2)] φ)) 0 ∧\n        |(∂[(0 : Fin 2)] (∂[(1 : Fin 2)] (weightedStream c φ))) 0 -\n  …",
-            "line": 1433,
+            "line": 1446,
             "truncated": true
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Boundary/Localized/Hessian.lean",
-            "fragment": "L1433"
+            "fragment": "L1446"
           }
         }
       }

@@ -2,7 +2,7 @@
   "id": "ch2:lemma-2.3:estimate-2.18",
   "kind": "proof_step",
   "relation": "closeMatch",
-  "note": "The two lines of (2.18) as fields of the hypothesis: for every ω odd in x₁ with a half-plane stream function and finite control, the weighted sup bound and the directional Hölder bound for pairs with x_{3−i} = z_{3−i}, with the weights φ₁, φ_{g,1} and φ_elli and with tables of the budget as the constants.",
+  "note": "The two lines of (2.18) as fields of the hypothesis: for every ω odd in x₁ with a half-plane stream function and finite control, the weighted sup bound and the directional Hölder bound for pairs with x_{3−i} = z_{3−i}, with the weights φ₁, φ_{g,1} and φ_elli, a directional parameter of the control for each weight of the sup bound, and tables of the budget as the constants.",
   "subject": [
     {
       "type": "pdf",
@@ -57,7 +57,7 @@
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.VelocityCertificates",
         "module": "BoussinesqBlowup.Boundary.Interfaces.Certificates",
-        "lines": [369, 386]
+        "lines": [405, 424]
       },
       "role": "key",
       "extensions": {
@@ -67,13 +67,13 @@
             "kind": "structure"
           },
           "snippet": {
-            "text": "  sup : ∀ (f : VelocityComponent) (k : Fin 3) (ω ψ : ℝ^2 → ℝ),\n    IsTangentiallyOdd ω → IsHalfPlaneStream ω ψ →\n    velocityControl b.gamma f.holderSwitch (velocityNormWeight k) ω quadrant upperHalfPlane < ⊤ →\n    ∀ x ∈ quadrant, ENNReal.ofReal |f.supWeight x * A.remainder ω ψ f x| ≤\n      ENNReal.ofReal (b.sup f k x) *\n        velocityControl b.gamma f.holderSwitch (velocityNormWeight k) ω quadrant upperHalfPlane\n  /-- The weighted directional Hölder bound of the remainder, for every `ω` odd in `x₁` with finite\n  control and every pair of the quadrant with `x_{3-i} = z_{3-i}`:\n  `|δ(ψ_f f_A, x, z)| / |x - z|^{1/2} ≤ C_{f,i}(x, z, φ) max(…)`, with the control of `sup`. Part II\n  (2.18), second line. -/\n  holder : ∀ (f : VelocityComponent) (k : Fin 3) (i : Fin 2) (ω ψ : ℝ^2 → ℝ),\n    IsTangentiallyOdd ω → IsHalfPlaneStream ω ψ →\n    velocityControl b.gamma f.holderSwitch (velocityNormWeight k) ω quadrant upperHalfPlane < ⊤ →\n    ∀ x ∈ quadrant, ∀ z ∈ quadrant, x i.rev = z i.rev → x ≠ z →\n      ENNReal.ofReal (|f.seminormWeight x * A.remainder ω ψ f x -\n          f.seminormWeight z * A.remainder ω ψ f z| / ‖x - z‖ ^ (1 / 2 : ℝ)) ≤\n        ENNReal.ofReal (b.holder f k i x z) *\n          velocityControl b.gamma f.holderSwitch (velocityNormWeight k) ω quadrant upperHalfPlane",
-            "line": 369
+            "text": "  sup : ∀ (f : VelocityComponent) (k : Fin 3) (ω ψ : ℝ^2 → ℝ),\n    IsTangentiallyOdd ω → IsHalfPlaneStream ω ψ →\n    velocityControl (b.supGamma k) f.holderSwitch (velocityNormWeight k) ω quadrant\n      upperHalfPlane < ⊤ →\n    ∀ x ∈ quadrant, ENNReal.ofReal |f.supWeight x * A.remainder ω ψ f x| ≤\n      ENNReal.ofReal (b.sup f k x) *\n        velocityControl (b.supGamma k) f.holderSwitch (velocityNormWeight k) ω quadrant\n          upperHalfPlane\n  /-- The weighted directional Hölder bound of the remainder, for every `ω` odd in `x₁` with finite\n  control and every pair of the quadrant with `x_{3-i} = z_{3-i}`:\n  `|δ(ψ_f f_A, x, z)| / |x - z|^{1/2} ≤ C_{f,i}(x, z, φ) max(…)`, with the control of `sup`. Part II\n  (2.19), second line. -/\n  holder : ∀ (f : VelocityComponent) (k : Fin 3) (i : Fin 2) (ω ψ : ℝ^2 → ℝ),\n    IsTangentiallyOdd ω → IsHalfPlaneStream ω ψ →\n    velocityControl b.gamma f.holderSwitch (velocityNormWeight k) ω quadrant upperHalfPlane < ⊤ →\n    ∀ x ∈ quadrant, ∀ z ∈ quadrant, x i.rev = z i.rev → x ≠ z →\n      ENNReal.ofReal (|f.seminormWeight x * A.remainder ω ψ f x -\n          f.seminormWeight z * A.remainder ω ψ f z| / ‖x - z‖ ^ (1 / 2 : ℝ)) ≤\n        ENNReal.ofReal (b.holder f k i x z) *\n          velocityControl b.gamma f.holderSwitch (velocityNormWeight k) ω quadrant upperHalfPlane",
+            "line": 405
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Interfaces/Certificates.lean",
-            "fragment": "L369-L386"
+            "fragment": "L405-L424"
           }
         }
       }

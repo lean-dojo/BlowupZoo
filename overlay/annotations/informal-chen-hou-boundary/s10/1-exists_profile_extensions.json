@@ -6,25 +6,25 @@
     {
       "type": "pdf",
       "uri": "../../../literature/informal/chen-hou-boundary.pdf",
-      "sha256": "f585e1c0eafb21d4449b2d47a24e29ea156c3ab287037edeed5cb78a8cf42d79",
+      "sha256": "5541143e456ef0a59a33ef981deb3b1f56666dc6884fd409e1c93c4e9d1e5917",
       "citation": {
         "id": "informal-chen-hou-boundary",
         "type": "report",
         "title": "Finite-time blowup at a wall, conditional on profile bounds"
       },
       "location": {
-        "page": 9,
-        "rect": [0.116498, 0.643357, 0.445131, 0.060403]
+        "page": 11,
+        "rect": [0.116498, 0.433522, 0.445131, 0.060402]
       },
       "title": "Section 10: When the physical clock runs out",
       "extensions": {
         "org.mathlib-initiative.formal-companion.overlay": {
           "source_id": "informal-chen-hou-boundary",
-          "bytes": 263017,
-          "physical_page_count": 27,
+          "bytes": 312723,
+          "physical_page_count": 34,
           "quads": [
-            [0.166995, 0.643357, 0.561629, 0.643357, 0.561629, 0.674237, 0.166995, 0.674237],
-            [0.116498, 0.679191, 0.396002, 0.679191, 0.396002, 0.70376, 0.116498, 0.70376]
+            [0.166995, 0.433522, 0.561629, 0.433522, 0.561629, 0.464403, 0.166995, 0.464403],
+            [0.116498, 0.469355, 0.457772, 0.469355, 0.457772, 0.493924, 0.116498, 0.493924]
           ]
         }
       }
@@ -48,12 +48,12 @@
           },
           "snippet": {
             "text": "theorem exists_profile_extensions {P : FrozenProfile} (hP : P.Spec) :\n    ∃ F Fθ : ℝ^2 → ℝ, ContDiff ℝ 4 F ∧ ContDiff ℝ 4 Fθ ∧\n      IsOddUnderCoordinateReflection 0 F ∧ IsEvenUnderCoordinateReflection 0 Fθ ∧\n      (∀ x : ℝ^2, x 0 = 0 → Fθ x = 0) ∧\n      EqOn F P.vorticity {x | 0 ≤ x 1} ∧ EqOn Fθ P.temperature {x | 0 ≤ x 1} := by",
-            "line": 127
+            "line": 132
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Blowup/SmoothData.lean",
-            "fragment": "L127"
+            "fragment": "L132"
           }
         }
       }
@@ -75,12 +75,12 @@
           },
           "snippet": {
             "text": "theorem exists_odd_data {F : ℝ^2 → ℝ} (hF : ContDiff ℝ 4 F)\n    (hodd : IsOddUnderCoordinateReflection 0 F) {C α : ℝ} (hC : 0 ≤ C) (hα : α + 1 / 4 < 0)\n    (hdec : ∀ i ≤ 1, ∀ x ∈ upperHalfPlane,\n      ‖iteratedFDeriv ℝ i F x‖ ≤ C * (1 + ‖x‖) ^ (α - i))\n    {δ : ℝ} (hδ : 0 < δ) :\n    ∃ ω₀ : ℝ^2 → ℝ, ContDiff ℝ ∞ ω₀ ∧ HasCompactSupport ω₀ ∧\n      IsOddUnderCoordinateReflection 0 ω₀ ∧ (∂[0] ω₀) 0 = (∂[0] F) 0 ∧\n      IsSmallJet (1 / 4) δ (fun x ↦ ω₀ x - F x) ∧\n      (∂[0] (fun y ↦ (∂[1] (fun z ↦ ω₀ z - F z)) y)) 0 = 0 := by",
-            "line": 502
+            "line": 537
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Blowup/InitialData.lean",
-            "fragment": "L502"
+            "fragment": "L537"
           }
         }
       }
@@ -102,12 +102,12 @@
           },
           "snippet": {
             "text": "theorem exists_even_data {F : ℝ^2 → ℝ} (hF : ContDiff ℝ 4 F)\n    (heven : IsEvenUnderCoordinateReflection 0 F) (haxis : ∀ x : ℝ^2, x 0 = 0 → F x = 0)\n    {C α : ℝ} (hC : 0 ≤ C) (hα : α < 1 / 2)\n    (hdec : ∀ i ≤ 2, ∀ x ∈ upperHalfPlane,\n      ‖iteratedFDeriv ℝ i F x‖ ≤ C * (1 + ‖x‖) ^ (α - i))\n    {δ : ℝ} (hδ : 0 < δ) :\n    ∃ θ₀ : ℝ^2 → ℝ, ContDiff ℝ ∞ θ₀ ∧ HasCompactSupport θ₀ ∧\n      IsEvenUnderCoordinateReflection 0 θ₀ ∧ (∀ x : ℝ^2, x 0 = 0 → θ₀ x = 0) ∧\n      IsSmallJet (1 / 2) δ (fun x ↦ (∂[0] (fun z ↦ θ₀ z - F z)) x) ∧\n      IsSmallJet (1 / 2) δ (fun x ↦ (∂[1] (fun z ↦ θ₀ z - F z)) x) ∧\n      (∂[0] (fun y ↦ (∂[1] (fun w ↦ (∂[0] (fun z ↦ θ₀ z - F z)) w)) y)) 0 = 0 := by",
-            "line": 920
+            "line": 1184
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Blowup/InitialData.lean",
-            "fragment": "L920"
+            "fragment": "L1184"
           }
         }
       }
@@ -156,12 +156,12 @@
           },
           "snippet": {
             "text": "theorem isSmallJet_of_jets {b e e' : ℝ} (hb : 0 ≤ b) (he : 0 ≤ e) (he' : 0 ≤ e')\n    {f : ℝ^2 → ℝ} (hf : ContDiff ℝ 3 f) (haxis : ∀ x : ℝ^2, x 0 = 0 → 0 < x 1 → f x = 0)\n    (h0 : f 0 = 0) (h1 : ∀ i : Fin 2, (∂[i] f) 0 = 0)\n    (h2 : ∀ i j : Fin 2, (∂[i] (fun y ↦ (∂[j] f) y)) 0 = 0)\n    (h3 : ∀ i j k : Fin 2, ∀ y : ℝ^2, 0 ≤ y 1 → ‖y‖ ≤ 1 →\n      |(∂[i] (fun y ↦ (∂[j] (fun z ↦ (∂[k] f) z)) y)) y| ≤ e)\n    (hfar : ∀ x ∈ upperHalfPlane, 1 ≤ ‖x‖ →\n      jetWeight b x * (|f x| + ‖x‖ * ‖fderiv ℝ f x‖) ≤ e') :\n    IsSmallJet b (32 * e + e') f := by",
-            "line": 118
+            "line": 135
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Blowup/InitialData.lean",
-            "fragment": "L118"
+            "fragment": "L135"
           }
         }
       }
@@ -183,12 +183,12 @@
           },
           "snippet": {
             "text": "theorem exists_smooth_data {P : FrozenProfile} (hP : P.Spec) {ε : ℝ} (hε : 0 < ε) :\n    ∃ ω₀ θ₀ : ℝ^2 → ℝ, ContDiff ℝ ∞ ω₀ ∧ ContDiff ℝ ∞ θ₀ ∧ HasCompactSupport ω₀ ∧\n      HasCompactSupport θ₀ ∧ IsSymmetricData ω₀ θ₀ ∧\n      (∀ (k : ℕ) (α : ℝ≥0), α ≤ 1 → IsAdmissibleData k α ω₀ θ₀) ∧\n      xDerivAtOrigin ω₀ = xDerivAtOrigin P.vorticity ∧\n      IsHalfPlaneStream ω₀ (halfSpaceGreenPotential ω₀) ∧\n      MemLp (planarStreamVelocity (halfSpaceGreenPotential ω₀)) 2\n        (volume.restrict upperHalfPlane) ∧\n      energy₄ (initialPerturbation P ω₀ θ₀) (initialPerturbation P ω₀ θ₀) <\n        ENNReal.ofReal ε := by",
-            "line": 196
+            "line": 201
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Blowup/SmoothData.lean",
-            "fragment": "L196"
+            "fragment": "L201"
           }
         }
       }
@@ -210,12 +210,12 @@
           },
           "snippet": {
             "text": "theorem contDiffOn_slices_of_forall_admissible {k₀ : ℕ} {α₀ : ℝ≥0} {ω₀ θ₀ : ℝ^2 → ℝ}\n    {T : ℝ≥0∞} {sol : VorticityStreamFields} {cl cω cθ : ℝ → ℝ} (hk₀ : 2 ≤ k₀)\n    (hsol : IsNormalizedRescaledSolutionOn sol cl cω cθ (lifeSpan T))\n    (hd : HasInitialData sol ω₀ θ₀) (hadm : ∀ t ∈ lifeSpan T, IsAdmissibleAt k₀ α₀ sol t)\n    (hall : ∀ n : ℕ, ∃ (k : ℕ) (α : ℝ≥0) (T' : ℝ≥0∞) (sol' : VorticityStreamFields)\n      (cl' cω' cθ' : ℝ → ℝ), n ≤ k ∧ T ≤ T' ∧\n        IsNormalizedRescaledSolutionOn sol' cl' cω' cθ' (lifeSpan T') ∧\n        HasInitialData sol' ω₀ θ₀ ∧ ∀ t ∈ lifeSpan T', IsAdmissibleAt k α sol' t) :\n    ∀ t ∈ lifeSpan T, ContDiffOn ℝ ∞ (fun x ↦ sol.vorticity x t) {x | 0 ≤ x 1} ∧\n      ContDiffOn ℝ ∞ (fun x ↦ sol.temperature x t) {x | 0 ≤ x 1} := by",
-            "line": 593
+            "line": 568
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/WellPosedness/Uniqueness.lean",
-            "fragment": "L593"
+            "fragment": "L568"
           }
         }
       }
@@ -414,6 +414,60 @@
       "uri": "https://github.com/lean-dojo/BlowupZoo",
       "version": "main",
       "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.exists_isBlowupData",
+        "module": "BoussinesqBlowup.Boundary.Blowup.SmoothData"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.exists_isBlowupData",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_isBlowupData {P : FrozenProfile} (hP : P.Spec) :\n    ∃ ω₀ θ₀ : ℝ^2 → ℝ, IsBlowupData P ω₀ θ₀ := by",
+            "line": 301
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Blowup/SmoothData.lean",
+            "fragment": "L301"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.IsBlowupData.isAdmissibleData",
+        "module": "BoussinesqBlowup.Boundary.Blowup.SmoothData"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.IsBlowupData.isAdmissibleData",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem IsBlowupData.isAdmissibleData {P : FrozenProfile} {ω₀ θ₀ : ℝ^2 → ℝ}\n    (h : IsBlowupData P ω₀ θ₀) (k : ℕ) {α : ℝ≥0} (hα : α ≤ 1) : IsAdmissibleData k α ω₀ θ₀ :=",
+            "line": 294
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Blowup/SmoothData.lean",
+            "fragment": "L294"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
         "declaration": "Boussinesq.BoundaryBlowup.supNormOn_sub_le_of_staysNearProfile",
         "module": "BoussinesqBlowup.Boundary.Blowup.Physical"
       },
@@ -426,12 +480,12 @@
           },
           "snippet": {
             "text": "theorem supNormOn_sub_le_of_staysNearProfile {P : FrozenProfile} {sol : VorticityStreamFields}\n    {cω : ℝ → ℝ} {t : ℝ} (h : StaysNearProfile P sol cω t) :\n    supNormOn upperHalfPlane P.vorticity - ENNReal.ofReal (200 * energyThreshold) ≤\n      supNormOn upperHalfPlane (fun x ↦ sol.vorticity x t) := by",
-            "line": 91
+            "line": 112
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Blowup/Physical.lean",
-            "fragment": "L91"
+            "fragment": "L112"
           }
         }
       }
@@ -441,25 +495,132 @@
       "uri": "https://github.com/lean-dojo/BlowupZoo",
       "version": "main",
       "location": {
-        "declaration": "Boussinesq.BoundaryBlowup.blowup_of_rescaled_bounds",
+        "declaration": "Boussinesq.BoundaryBlowup.FrozenProfile.Spec.tendsto_diagonal_vorticity",
+        "module": "BoussinesqBlowup.Boundary.Blowup.TangentObservation"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.FrozenProfile.Spec.tendsto_diagonal_vorticity",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem FrozenProfile.Spec.tendsto_diagonal_vorticity {P : FrozenProfile} (hP : P.Spec) :\n    Tendsto (fun r : ℝ ↦ P.vorticity !₂[r, r] / r) (𝓝[>] 0) (𝓝 (xDerivAtOrigin P.vorticity)) := by",
+            "line": 40
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Blowup/TangentObservation.lean",
+            "fragment": "L40"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.IsFiniteRankSplit.exists_uniform_vorticity_collar",
+        "module": "BoussinesqBlowup.Boundary.FiniteRank.UniformObservation"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.IsFiniteRankSplit.exists_uniform_vorticity_collar",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem IsFiniteRankSplit.exists_uniform_vorticity_collar {P : FrozenProfile} {D : FiniteRankData}\n    {B : Budgets D} (cert : Certificates P D B) {W part : ℝ → PerturbationState}\n    (split : IsFiniteRankSplit P D W part) {bound : ℝ}\n    (observe : ∀ t ≥ 0, ∀ x ∈ quadrant, |(W t).omega x| ≤ bound)\n    (energy : ∀ t ≥ 0, energy₄ (part t) (W t) < ENNReal.ofReal energyThreshold) :\n    ∃ cost ≥ 0, ∀ᶠ x in 𝓝[quadrant] (0 : ℝ^2), ∀ t ≥ 0, |(W t).omega x| ≤ cost * ‖x‖ ^ 2 := by",
+            "line": 94
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/FiniteRank/UniformObservation.lean",
+            "fragment": "L94"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.FrozenProfile.Spec.exists_interior_vorticity_floor",
+        "module": "BoussinesqBlowup.Boundary.Blowup.TangentObservation"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.FrozenProfile.Spec.exists_interior_vorticity_floor",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem FrozenProfile.Spec.exists_interior_vorticity_floor {P : FrozenProfile} (spec : P.Spec)\n    {ι : Type*} {fields : ι → ℝ^2 → ℝ} {cost radius : ℝ} (positive : 0 < radius)\n    (collar : ∀ᶠ x in 𝓝[quadrant] (0 : ℝ^2), ∀ idx,\n      |fields idx x - P.vorticity x| ≤ cost * ‖x‖ ^ 2) :\n    ∃ x ∈ upperHalfPlane, ‖x‖ < radius ∧ ∃ lower > 0, ∀ idx, lower ≤ |fields idx x| := by",
+            "line": 81
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Blowup/TangentObservation.lean",
+            "fragment": "L81"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.IsFiniteRankSplit.hasVorticityFloor",
+        "module": "BoussinesqBlowup.Boundary.Blowup.InteriorFloor"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.IsFiniteRankSplit.hasVorticityFloor",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem IsFiniteRankSplit.hasVorticityFloor {P : FrozenProfile} {D : FiniteRankData}\n    {B : Budgets D} (spec : P.Spec) (cert : Certificates P D B) {sol : VorticityStreamFields}\n    {part : ℝ → PerturbationState} (split : IsFiniteRankSplit P D (perturbation P sol) part)\n    {rate : ℝ → ℝ} (near : ∀ t ≥ 0, StaysNearProfile P sol rate t)\n    (energy : ∀ t ≥ 0, energy₄ (part t) (perturbation P sol t) < ENNReal.ofReal energyThreshold) :\n    HasVorticityFloor sol := by",
+            "line": 38
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Blowup/InteriorFloor.lean",
+            "fragment": "L38"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.HasVorticityFloor",
         "module": "BoussinesqBlowup.Boundary.Blowup.Physical"
       },
       "role": "key",
       "extensions": {
         "org.mathlib-initiative.formal-companion.overlay": {
           "declaration": {
-            "id": "Boussinesq.BoundaryBlowup.blowup_of_rescaled_bounds",
-            "kind": "theorem"
+            "id": "Boussinesq.BoundaryBlowup.HasVorticityFloor",
+            "kind": "def"
           },
           "snippet": {
-            "text": "theorem blowup_of_rescaled_bounds (hsol : IsNormalizedRescaledSolutionOn sol cl cω cθ (Ici 0))\n    (hcl : ∀ t, 0 ≤ t → cl t = P.spatialRate)\n    (hnear : ∀ t, 0 ≤ t → StaysNearProfile P sol cω t)\n    (hrate : P.vorticityRate + 100 * (energyThreshold : ℝ) < 0)\n    (hprofile : ENNReal.ofReal (200 * energyThreshold) < supNormOn upperHalfPlane P.vorticity) :\n    0 < (blowupRescaling P cω).lifetime ∧\n      IsClassicalVorticityStreamSolutionOn\n        (reconstructedFields (blowupRescaling P cω) sol.reflectTimeZero)\n        (Ico 0 (blowupRescaling P cω).lifetime) ∧\n      (∀ x, (reconstructedFields (blowupRescaling P cω) sol.reflectTimeZero).vorticity x 0 =\n          sol.vorticity x 0 ∧\n        (reconstructedFields (blowupRescaling P cω) sol.reflectTimeZero).temperature x 0 =\n          sol.temperature x 0) ∧\n      (∀ t ∈ Ico 0 (blowupRescaling P cω).lifetime,\n  …",
-            "line": 161,
-            "truncated": true
+            "text": "def HasVorticityFloor (sol : VorticityStreamFields) : Prop :=\n  ∃ height : ℝ≥0∞, height ≠ 0 ∧ ∀ t, 0 ≤ t →\n    height ≤ supNormOn upperHalfPlane (fun x ↦ sol.vorticity x t)",
+            "line": 190
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Blowup/Physical.lean",
-            "fragment": "L161"
+            "fragment": "L190"
           }
         }
       }
@@ -469,24 +630,24 @@
       "uri": "https://github.com/lean-dojo/BlowupZoo",
       "version": "main",
       "location": {
-        "declaration": "Boussinesq.BoundaryBlowup.finiteTimeBlowup_of_rescaled",
+        "declaration": "Boussinesq.BoundaryBlowup.blowup_of_vorticityFloor",
         "module": "BoussinesqBlowup.Boundary.Blowup.Physical"
       },
       "role": "key",
       "extensions": {
         "org.mathlib-initiative.formal-companion.overlay": {
           "declaration": {
-            "id": "Boussinesq.BoundaryBlowup.finiteTimeBlowup_of_rescaled",
+            "id": "Boussinesq.BoundaryBlowup.blowup_of_vorticityFloor",
             "kind": "theorem"
           },
           "snippet": {
-            "text": "theorem finiteTimeBlowup_of_rescaled {ω₀ θ₀ : ℝ^2 → ℝ} (hω₀ : ContDiff ℝ ∞ ω₀)\n    (hθ₀ : ContDiff ℝ ∞ θ₀) (hω₀c : HasCompactSupport ω₀) (hθ₀c : HasCompactSupport θ₀)\n    (hsym : IsSymmetricData ω₀ θ₀)\n    (hsol : IsNormalizedRescaledSolutionOn sol cl cω cθ (Ici 0)) (hinit : HasInitialData sol ω₀ θ₀)\n    (hcl : ∀ t, 0 ≤ t → cl t = P.spatialRate)\n    (hnear : ∀ t, 0 ≤ t → StaysNearProfile P sol cω t)\n    (hsmooth : ∀ t, 0 ≤ t → ContDiffOn ℝ ∞ (fun x ↦ sol.vorticity x t) {x | 0 ≤ x 1} ∧\n      ContDiffOn ℝ ∞ (fun x ↦ sol.temperature x t) {x | 0 ≤ x 1})\n    (henergy : ∀ t, 0 ≤ t →\n      MemLp (fun x ↦ vorticityStreamVelocity sol x t) 2 (volume.restrict upperHalfPlane))\n    (hrate : P.vorticityRate + 100 * (energyThreshold : ℝ) < 0)\n    (hprofile : ENNReal.ofReal (200 * energyThreshold) < supNormOn upperHalfPlane P.vorticity) :\n    FiniteTimeBlowup := by",
-            "line": 255
+            "text": "theorem blowup_of_vorticityFloor (hsol : IsNormalizedRescaledSolutionOn sol cl cω cθ (Ici 0))\n    (hcl : ∀ t, 0 ≤ t → cl t = P.spatialRate)\n    (hnear : ∀ t, 0 ≤ t → StaysNearProfile P sol cω t)\n    (hrate : P.vorticityRate + 100 * (energyThreshold : ℝ) < 0)\n    (floor : HasVorticityFloor sol) : HasPhysicalBlowupBounds P sol cω := by",
+            "line": 233
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Blowup/Physical.lean",
-            "fragment": "L255"
+            "fragment": "L233"
           }
         }
       }
@@ -496,24 +657,186 @@
       "uri": "https://github.com/lean-dojo/BlowupZoo",
       "version": "main",
       "location": {
-        "declaration": "Boussinesq.BoundaryBlowup.finiteTimeBlowup_of_certificates",
+        "declaration": "Boussinesq.BoundaryBlowup.isSolutionOn_reconstructedFields",
+        "module": "BoussinesqBlowup.Boundary.WellPosedness.Reconstruction"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.isSolutionOn_reconstructedFields",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem isSolutionOn_reconstructedFields {l₀ : ℝ} (hl₀ : 0 < l₀) {cl cω : ℝ → ℝ}\n    (hcl : Continuous cl) (hcω : Continuous cω) {R : VorticityStreamFields} {J : Set ℝ}\n    (hclass : IsClassicalVorticityStreamSolutionOn (reconstructedFields (ofRates l₀ cl cω) R)\n      ((ofRates l₀ cl cω).physicalTime '' J))\n    (hstream : ∀ σ ∈ J, ∀ x : ℝ^2, 0 ≤ x 1 → R.streamFunction x σ =\n      GreenFunction.halfSpaceGreenPotential (fun y ↦ R.vorticity y σ) x)\n    (hsupport : HalfPlane.HasBoundedSupportOn R J) :\n    HalfPlane.IsSolutionOn (reconstructedFields (ofRates l₀ cl cω) R)\n      ((ofRates l₀ cl cω).physicalTime '' J) := by",
+            "line": 96
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/WellPosedness/Reconstruction.lean",
+            "fragment": "L96"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.isUniqueSolution_of_isSolutionOn",
+        "module": "BoussinesqBlowup.Boundary.Blowup.Physical"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.isUniqueSolution_of_isSolutionOn",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem isUniqueSolution_of_isSolutionOn {sol : VorticityStreamFields} {T : ℝ}\n    {ω₀ θ₀ : ℝ^2 → ℝ} (hsol : HalfPlane.IsSolutionOn sol (Ico 0 T))\n    (hinit : HasInitialData sol ω₀ θ₀) : IsUniqueSolution sol T ω₀ θ₀ := by",
+            "line": 150
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Blowup/Physical.lean",
+            "fragment": "L150"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.BlowsUpNearProfile",
+        "module": "BoussinesqBlowup.Boundary.Interfaces.Statements"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.BlowsUpNearProfile",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def BlowsUpNearProfile (P : FrozenProfile) (ω₀ θ₀ : ℝ^2 → ℝ) : Prop :=\n  ∃ T : ℝ, 0 < T ∧ ∃ sol : VorticityStreamFields,\n    HalfPlane.IsSolutionOn sol (Ico 0 T) ∧ HasInitialData sol ω₀ θ₀ ∧\n    IsUniqueSolution sol T ω₀ θ₀ ∧\n    (∀ t ∈ Ico 0 T,\n      MemLp (fun x ↦ vorticityStreamVelocity sol x t) 2 (volume.restrict upperHalfPlane) ∧\n      supNormOn upperHalfPlane (fun x ↦ sol.vorticity x t) < ⊤ ∧\n      ContDiffOn ℝ ∞ (fun x ↦ sol.vorticity x t) {x | 0 ≤ x 1} ∧\n      ContDiffOn ℝ ∞ (fun x ↦ sol.temperature x t) {x | 0 ≤ x 1}) ∧\n    Tendsto (fun t ↦ supNormOn upperHalfPlane (fun x ↦ sol.vorticity x t)) (𝓝[<] T) (𝓝 ⊤) ∧\n    ∃ data : DynamicRescalingData, data.physicalTime '' Ici 0 = Ico 0 T ∧\n      ∀ τ, 0 ≤ τ → SatisfiesDynamicRescalingLawsAt data τ ∧\n        SatisfiesRescalingNormalizationAt (dynamicallyRescaledFields data sol) data.spatialRate\n          data.vorticityRate data.temperatureRate τ ∧\n        data.spatialRate τ = P.spatialRate ∧\n        StaysNearProfile P (dynamicallyRescaledFields data sol) data.vorticityRate τ",
+            "line": 351
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Interfaces/Statements.lean",
+            "fragment": "L351"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.blowsUpNearProfile_of_floor",
+        "module": "BoussinesqBlowup.Boundary.Blowup.Physical"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.blowsUpNearProfile_of_floor",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem blowsUpNearProfile_of_floor {ω₀ θ₀ : ℝ^2 → ℝ} (hω₀ : Continuous ω₀)\n    (hω₀c : HasCompactSupport ω₀)\n    (hsol : IsNormalizedRescaledSolutionOn sol cl cω cθ (Ici 0)) (hinit : HasInitialData sol ω₀ θ₀)\n    (hcl : ∀ t, 0 ≤ t → cl t = P.spatialRate)\n    (hnear : ∀ t, 0 ≤ t → StaysNearProfile P sol cω t)\n    (hsmooth : ∀ t, 0 ≤ t → ContDiffOn ℝ ∞ (fun x ↦ sol.vorticity x t) {x | 0 ≤ x 1} ∧\n      ContDiffOn ℝ ∞ (fun x ↦ sol.temperature x t) {x | 0 ≤ x 1})\n    (henergy : ∀ t, 0 ≤ t →\n      MemLp (fun x ↦ vorticityStreamVelocity sol x t) 2 (volume.restrict upperHalfPlane))\n    (hgreen : ∀ t, 0 ≤ t → ∀ x : ℝ^2, 0 ≤ x 1 → sol.streamFunction x t =\n      GreenFunction.halfSpaceGreenPotential (fun y ↦ sol.vorticity y t) x)\n    (hrate : P.vorticityRate + 100 * (energyThreshold : ℝ) < 0)\n    (floor : HasVorticityFloor sol) :\n    BlowsUpNearProfile P ω₀ θ₀ := by",
+            "line": 432
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Blowup/Physical.lean",
+            "fragment": "L432"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.stableBlowupInEnergy_of_certificates",
         "module": "BoussinesqBlowup.Boundary.Blowup.FiniteTime"
       },
       "role": "key",
       "extensions": {
         "org.mathlib-initiative.formal-companion.overlay": {
           "declaration": {
-            "id": "Boussinesq.BoundaryBlowup.finiteTimeBlowup_of_certificates",
+            "id": "Boussinesq.BoundaryBlowup.stableBlowupInEnergy_of_certificates",
             "kind": "theorem"
           },
           "snippet": {
-            "text": "theorem finiteTimeBlowup_of_certificates (hP : P.Spec) (C : Certificates P D B) :\n    FiniteTimeBlowup := by",
-            "line": 85
+            "text": "theorem stableBlowupInEnergy_of_certificates (hP : P.Spec) (C : Certificates P D B) :\n    StableBlowupInEnergy P := by",
+            "line": 112
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Blowup/FiniteTime.lean",
-            "fragment": "L85"
+            "fragment": "L112"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.StableBlowupInEnergy.stableBlowup",
+        "module": "BoussinesqBlowup.Boundary.Blowup.FiniteTime"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.StableBlowupInEnergy.stableBlowup",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem StableBlowupInEnergy.stableBlowup (hP : P.Spec) (h : StableBlowupInEnergy P) :\n    StableBlowup P := by",
+            "line": 154
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Blowup/FiniteTime.lean",
+            "fragment": "L154"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.stableBlowup_of_certificates",
+        "module": "BoussinesqBlowup.Boundary.Blowup.FiniteTime"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.stableBlowup_of_certificates",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem stableBlowup_of_certificates (hP : P.Spec) (C : Certificates P D B) : StableBlowup P :=",
+            "line": 167
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Blowup/FiniteTime.lean",
+            "fragment": "L167"
           }
         }
       }

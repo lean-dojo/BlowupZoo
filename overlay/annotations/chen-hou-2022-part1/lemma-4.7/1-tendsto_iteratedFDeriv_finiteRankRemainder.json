@@ -85,14 +85,14 @@
             "kind": "theorem"
           },
           "snippet": {
-            "text": "theorem tendsto_iteratedFDeriv_finiteRankRemainder (hP : P.Spec) (R : D.SeparatedSolution)\n    (hfield : ∀ m k j, ContDiff ℝ 3 ((R.field m k).component j))\n    (hR : R.HasCoefficientDerivatives)\n    (hstrain : ∀ m k, IntegrableOn (fun y ↦ strainKernel y * (R.field m k).omega y) quadrant)\n    {sd : ℝ} {b : SpaceTimeBudget D} (hb : SpaceTimeCertificates P D sd b)\n    (hrange : ∀ i j, VanishesToOrder 3 ((P.modeRange D.approx i).component j))\n    {cl cw cθ : ℝ → ℝ} {T : ℝ≥0∞} {t₀ ρ : ℝ}\n    (hsol : IsNormalizedRescaledSolutionOn sol cl cw cθ (lifeSpan T)) (ht₀ : t₀ ∈ lifeSpan T)\n    (hω : ∀ t ∈ Icc 0 t₀, ContDiff ℝ 3 fun y ↦ sol.vorticity y t)\n    (hθ : ∀ t ∈ Icc 0 t₀, ContDiff ℝ 4 fun y ↦ sol.temperature y t)\n    (hjets : HasContinuousSpatialJetsOn sol (Icc 0 t₀))\n    (horig : ∀ t ∈ Ioo 0 t₀, Boussinesq.HasOriginJetEvolutionAt sol cl cw cθ t)\n    (hsym : ∀ t ∈ Icc 0 t₀,\n      IsSymmetricData (fun y ↦ sol.vorticity y t) (fun y ↦ sol.temperature y t))\n  …",
-            "line": 993,
+            "text": "theorem tendsto_iteratedFDeriv_finiteRankRemainder (hP : P.Spec) (R : D.SeparatedSolution)\n    (hfield : ∀ m k j, ContDiff ℝ 3 ((R.field m k).component j))\n    (hR : R.HasCoefficientDerivatives)\n    (hstrain : ∀ m k, IntegrableOn (fun y ↦ strainKernel y * (R.field m k).omega y) quadrant)\n    (hs : ∀ m k, IsHalfPlaneStream (R.field m k).omega (R.stream m k))\n    {sd : ℝ} {b : SpaceTimeBudget D} (hb : SpaceTimeCertificates P D sd b)\n    (hrange : ∀ i, (P.modeRange D.approx i).originJet = 0)\n    {cl cw cθ : ℝ → ℝ} {T : ℝ≥0∞} {t₀ ρ : ℝ}\n    (hsol : IsNormalizedRescaledSolutionOn sol cl cw cθ (lifeSpan T)) (ht₀ : t₀ ∈ lifeSpan T)\n    (hω : ∀ t ∈ Icc 0 t₀, ContDiff ℝ 3 fun y ↦ sol.vorticity y t)\n    (hθ : ∀ t ∈ Icc 0 t₀, ContDiff ℝ 4 fun y ↦ sol.temperature y t)\n    (hjets : HasContinuousSpatialJetsOn sol (Icc 0 t₀))\n    (horig : ∀ t ∈ Ioo 0 t₀, Boussinesq.HasOriginJetEvolutionAt sol cl cw cθ t)\n    (hsym : ∀ t ∈ Icc 0 t₀,\n  …",
+            "line": 1096,
             "truncated": true
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/FiniteRank/JetEvolution.lean",
-            "fragment": "L993"
+            "fragment": "L1096"
           }
         }
       }
@@ -113,14 +113,13 @@
             "kind": "theorem"
           },
           "snippet": {
-            "text": "theorem exists_abs_finiteRankRemainder_le_of_normalizedSolution (hP : P.Spec)\n    (R : D.SeparatedSolution) (hfield : ∀ m k j, ContDiff ℝ 3 ((R.field m k).component j))\n    (hR : R.HasCoefficientDerivatives)\n    (hstrain : ∀ m k, IntegrableOn (fun y ↦ strainKernel y * (R.field m k).omega y) quadrant)\n    {sd : ℝ} {b : SpaceTimeBudget D} (hb : SpaceTimeCertificates P D sd b)\n    (hrange : ∀ i j, VanishesToOrder 3 ((P.modeRange D.approx i).component j))\n    {cl cw cθ : ℝ → ℝ} {T : ℝ≥0∞} {t₀ ρ : ℝ}\n    (hsol : IsNormalizedRescaledSolutionOn sol cl cw cθ (lifeSpan T)) (ht₀ : t₀ ∈ lifeSpan T)\n    (hω : ∀ t ∈ Icc 0 t₀, ContDiff ℝ 3 fun y ↦ sol.vorticity y t)\n    (hθ : ∀ t ∈ Icc 0 t₀, ContDiff ℝ 4 fun y ↦ sol.temperature y t)\n    (hjets : HasContinuousSpatialJetsOn sol (Icc 0 t₀))\n    (horig : ∀ t ∈ Ioo 0 t₀, Boussinesq.HasOriginJetEvolutionAt sol cl cw cθ t)\n    (hsym : ∀ t ∈ Icc 0 t₀,\n      IsSymmetricData (fun y ↦ sol.vorticity y t) (fun y ↦ sol.temperature y t))\n  …",
-            "line": 1293,
-            "truncated": true
+            "text": "theorem exists_abs_finiteRankRemainder_le_of_normalizedSolution :\n    ∃ C, ∀ t ∈ Icc 0 t₀, ∀ i, ∀ x ∈ quadrant,\n      |(W₁ t).component i x| ≤ C * min (x 0 * ‖x‖ ^ 2) 1 :=",
+            "line": 1357
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/FiniteRank/JetEvolution.lean",
-            "fragment": "L1293"
+            "fragment": "L1357"
           }
         }
       }

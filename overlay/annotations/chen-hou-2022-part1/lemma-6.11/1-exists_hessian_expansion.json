@@ -67,12 +67,12 @@
           },
           "snippet": {
             "text": "theorem exists_hessian_expansion : ∃ C : ℝ, 0 ≤ C ∧ ∀ ⦃Ω : ℝ^2 → ℝ⦄ ⦃M : ℝ⦄, IsSource Ω M →\n    (∀ x : ℝ^2, 0 < x 1 → ‖x‖ ≤ 1 → ∀ k l : Fin 2,\n      |(∂[l] (∂[k] (quadrantPotential Ω))) x -\n          (mixedCoefficient Ω * (if k = l then 0 else 1) +\n            quarticCoefficient Ω * quarticHessian k l x)| ≤ C * M * ‖x‖ ^ (5 / 2 : ℝ)) ∧\n    ∀ x : ℝ^2, 0 < x 1 → ∀ k l : Fin 2,\n      |(∂[l] (∂[k] (quadrantPotential Ω))) x - mixedCoefficient Ω * (if k = l then 0 else 1)| ≤\n        C * M * min (‖x‖ ^ 2) 1 := by",
-            "line": 143
+            "line": 145
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Boundary/Velocity/HessianExpansion.lean",
-            "fragment": "L143"
+            "fragment": "L145"
           }
         }
       }
@@ -94,12 +94,12 @@
           },
           "snippet": {
             "text": "theorem abs_coefficients_le (hM : 0 ≤ M) (hc : ContinuousOn Ω {y | 0 ≤ y 1})\n    (hodd : ∀ y, 0 ≤ y 1 → Ω (𝐑 0 y) = -Ω y)\n    (h : weightedNorm Ω (growWeight 0) ≤ ENNReal.ofReal M) :\n    |mixedCoefficient Ω| ≤ 66 * M ∧ |quarticCoefficient Ω| ≤ 77 * M := by",
-            "line": 185
+            "line": 187
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Boundary/Velocity/HessianExpansion.lean",
-            "fragment": "L185"
+            "fragment": "L187"
           }
         }
       }

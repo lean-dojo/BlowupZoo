@@ -1,8 +1,8 @@
 {
   "id": "ch1:inequality-5.73a",
   "kind": "proof_step",
-  "relation": "closeMatch",
-  "note": "The two conditions between numbers, a field of the scalar inequalities in NumericalBounds. The constants μ₅₁,₁ and μ₅₂,₁ of (5.72), which the paper does not print, are numbers of the budget.",
+  "relation": "relatedMatch",
+  "note": "Not a hypothesis. The two linear conditions guide the choice of μ₅₁ and μ₅₂ with the constants μ₅₁,₁ and μ₅₂,₁ of (5.72), which the paper does not print; Appendix D.1 does not list them, and the Lean proof does not use them. The scales are the printed values, with μ₅₁ = 61.6.",
   "subject": [
     {
       "type": "pdf",
@@ -55,25 +55,24 @@
       "uri": "https://github.com/lean-dojo/BlowupZoo",
       "version": "main",
       "location": {
-        "declaration": "Boussinesq.BoundaryBlowup.ScalarInequalities",
-        "module": "BoussinesqBlowup.Boundary.Interfaces.Certificates",
-        "lines": [223, 224]
+        "declaration": "Boussinesq.BoundaryBlowup.ScalarBudget",
+        "module": "BoussinesqBlowup.Boundary.Interfaces.Certificates"
       },
-      "role": "key",
+      "role": "support",
       "extensions": {
         "org.mathlib-initiative.formal-companion.overlay": {
           "declaration": {
-            "id": "Boussinesq.BoundaryBlowup.ScalarInequalities",
+            "id": "Boussinesq.BoundaryBlowup.ScalarBudget",
             "kind": "structure"
           },
           "snippet": {
-            "text": "  coupling : b.strainCoupling 1 / scalarScale 1 < 2 * |n.vorticityRate| ∧\n    (b.strainCoupling 0 + scalarScale 1) / scalarScale 0 < |n.vorticityRate|",
-            "line": 223
+            "text": "structure ScalarBudget where\n  /-- The linear bounds `Γ_k`. -/\n  strainLinear : Fin 4 → ℝ\n  /-- The nonlinear bounds `N_k`. -/\n  strainNonlinear : Fin 4 → ℝ\n  /-- The finite-rank bound `N_{Ŵ₂,ode}`. -/\n  strainFiniteRank : ℝ\n  /-- The coefficients `γ_k` of the two nonlinear modes in units of `E_*`: the bounds\n  `|a_{nl,k}(W)| < γ_k E_*` under `E₄ < E_*`, the second for the combined mode of Part I,\n  Appendix C.2.1. The bootstrap bound (5.83) of Part I, and (6.91), prints `γ = (5 μ₆, 10 μ₆)`;\n  the estimate (5.84) gives the smaller `γ = (400 E_*, 800 E_*)`, which is what (5.89) then\n  takes for the nonlinear modes. The analysis holds for every choice that meets the hypotheses;\n  the numbers enter only through the conditions `ScalarInequalities.nonlinearMode_omega`,\n  `nonlinearMode_theta` and `γ_k ≤ c_{nl,k}` for the coefficient budgets of the space-time family\n  (`NumericalBounds.coefficient_ge`). -/\n  nonlinearMode : Fin 2 → ℝ",
+            "line": 96
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Interfaces/Certificates.lean",
-            "fragment": "L223-L224"
+            "fragment": "L96"
           }
         }
       }

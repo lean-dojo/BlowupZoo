@@ -2,7 +2,7 @@
   "id": "ch1:inequality-d.18",
   "kind": "proof_step",
   "relation": "closeMatch",
-  "note": "A field of NumericalBounds: ∑_m c_m ∫₀^∞ |F̂_{m,j}(t, x)| dt < 100 at every point of the quadrant, for the budgets c_m of |a_m| ≤ c_m E* (5.88). With E₄ < E* it gives |Ŵ₂ⱼ| < 100 E*.",
+  "note": "A field of NumericalBounds: at every time t ≥ 0 and every point of the quadrant, ∑_m c_m ∫₀ᵗ |F̂_{m,j}(s, x)| ds < 100, for the budgets c_m of |a_m| ≤ c_m E* (5.88). Strict at each time, this is exactly the bound for every history of coefficients within their budgets (FiniteRankData.orderZero_lt_iff). With E₄ < E* it gives |Ŵ₂ⱼ| < 100 E*.",
   "subject": [
     {
       "type": "pdf",
@@ -57,7 +57,7 @@
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.SpaceTimeBounds",
         "module": "BoussinesqBlowup.Boundary.Interfaces.Certificates",
-        "lines": [576, 576]
+        "lines": [624, 625]
       },
       "role": "key",
       "extensions": {
@@ -67,13 +67,40 @@
             "kind": "structure"
           },
           "snippet": {
-            "text": "  finiteRankPart_lt : ∀ j, ∀ x ∈ quadrant, ∑ m, b.coefficient m * b.derivative m j 0 x < 100",
-            "line": 576
+            "text": "  orderZero_lt : (∀ m, 0 ≤ b.coefficient m) → ∀ t : ℝ, 0 ≤ t → ∀ j, ∀ x ∈ quadrant,\n    ∑ m, b.coefficient m * (∫ s in 0..t, |(D.solution m s).component j x|) < 100",
+            "line": 624
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Interfaces/Certificates.lean",
-            "fragment": "L576"
+            "fragment": "L624-L625"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.FiniteRankData.orderZero_lt_iff",
+        "module": "BoussinesqBlowup.Boundary.FiniteRank.Bounds"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.FiniteRankData.orderZero_lt_iff",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem FiniteRankData.orderZero_lt_iff {P : FrozenProfile} {D : FiniteRankData}\n    {b : SpaceTimeBudget D} (hs : SpaceTimeSpec P D b) {t K : ℝ} (ht : 0 ≤ t)\n    {c : D.Mode → ℝ} (hc : ∀ m, 0 ≤ c m) (j : Fin 3) (x : ℝ^2) :\n    (∀ a : D.Mode → ℝ → ℝ, (∀ m, ∀ s ∈ Icc 0 t, |a m s| ≤ c m) →\n      |(D.duhamelSum a t).component j x| < K) ↔\n    ∑ m, c m * (∫ s in 0..t, |(D.solution m s).component j x|) < K := by",
+            "line": 202
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/FiniteRank/Bounds.lean",
+            "fragment": "L202"
           }
         }
       }

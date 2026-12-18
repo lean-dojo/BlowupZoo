@@ -61,7 +61,7 @@
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.ScalarInequalities",
         "module": "BoussinesqBlowup.Boundary.Interfaces.Certificates",
-        "lines": [216, 218]
+        "lines": [212, 214]
       },
       "role": "key",
       "extensions": {
@@ -72,12 +72,12 @@
           },
           "snippet": {
             "text": "  strain_omega : rate * energyThreshold < -strainDamping * energyThreshold -\n    (b.strainLinear 3 + b.strainNonlinear 3 + scalarScale 3 * energyThreshold +\n      b.strainFiniteRank) / scalarScale 2",
-            "line": 216
+            "line": 212
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Interfaces/Certificates.lean",
-            "fragment": "L216-L218"
+            "fragment": "L212-L214"
           }
         }
       }

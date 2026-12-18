@@ -61,7 +61,7 @@
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.ScalarInequalities",
         "module": "BoussinesqBlowup.Boundary.Interfaces.Certificates",
-        "lines": [158, 170]
+        "lines": [162, 174]
       },
       "role": "key",
       "extensions": {
@@ -71,13 +71,13 @@
             "kind": "structure"
           },
           "snippet": {
-            "text": "  taylor_omega : rate * energyThreshold <\n    (2 * n.spatialRate - n.vorticityRate) * energyThreshold -\n      ((scalarScale 4 + scalarScale 2 * |n.vorticityMixed|) * energyThreshold +\n        scalarScale 2 * scalarScale 5 * (energyThreshold : ℝ) ^ 2 +\n        |n.residualOmega|) / scalarScale 5\n  /-- In the ODE for the Taylor coefficient `θ_xxy(0)`, Part I (5.79), the damping exceeds the\n  forcing by the margin `λ E_*`: `(3 c̄_l / 2 - c̄_ω) E_* - μ₇⁻¹(μ₆ |θ̄_xxy(0)| E_* + μ₆ μ₇ E_*² +\n  |∂_xy F̄₂(0)|) > λ E_*`. Part I, Appendix D.1.3, unnumbered display after (D.17), second line. -/\n  taylor_theta : rate * energyThreshold <\n    (3 * n.spatialRate / 2 - n.vorticityRate) * energyThreshold -\n      (scalarScale 2 * |n.etaMixed| * energyThreshold +\n        scalarScale 2 * scalarScale 4 * (energyThreshold : ℝ) ^ 2 +\n        |n.residualEta|) / scalarScale 4",
-            "line": 158
+            "text": "  taylor_omega : rate * energyThreshold <\n    (2 * n.spatialRate - n.vorticityRate) * energyThreshold -\n      ((scalarScale 4 + scalarScale 2 * |n.vorticityMixed|) * energyThreshold +\n        scalarScale 2 * scalarScale 5 * (energyThreshold : ℝ) ^ 2 +\n        |n.residualOmega|) / scalarScale 5\n  /-- In the ODE for the Taylor coefficient `θ_xxy(0)`, Part I (5.80), the damping exceeds the\n  forcing by the margin `λ E_*`: `(3 c̄_l / 2 - c̄_ω) E_* - μ₇⁻¹(μ₆ |θ̄_xxy(0)| E_* + μ₆ μ₇ E_*² +\n  |∂_xy F̄₂(0)|) > λ E_*`. Part I, Appendix D.1.3, unnumbered display after (D.17), second line. -/\n  taylor_theta : rate * energyThreshold <\n    (3 * n.spatialRate / 2 - n.vorticityRate) * energyThreshold -\n      (scalarScale 2 * |n.etaMixed| * energyThreshold +\n        scalarScale 2 * scalarScale 4 * (energyThreshold : ℝ) ^ 2 +\n        |n.residualEta|) / scalarScale 4",
+            "line": 162
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Interfaces/Certificates.lean",
-            "fragment": "L158-L170"
+            "fragment": "L162-L174"
           }
         }
       }

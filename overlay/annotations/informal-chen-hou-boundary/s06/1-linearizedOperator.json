@@ -6,25 +6,25 @@
     {
       "type": "pdf",
       "uri": "../../../literature/informal/chen-hou-boundary.pdf",
-      "sha256": "f585e1c0eafb21d4449b2d47a24e29ea156c3ab287037edeed5cb78a8cf42d79",
+      "sha256": "5541143e456ef0a59a33ef981deb3b1f56666dc6884fd409e1c93c4e9d1e5917",
       "citation": {
         "id": "informal-chen-hou-boundary",
         "type": "report",
         "title": "Finite-time blowup at a wall, conditional on profile bounds"
       },
       "location": {
-        "page": 7,
-        "rect": [0.116498, 0.083773, 0.424877, 0.060402]
+        "page": 8,
+        "rect": [0.116498, 0.276291, 0.424877, 0.060402]
       },
       "title": "Section 6: Separating the nonlocal response",
       "extensions": {
         "org.mathlib-initiative.formal-companion.overlay": {
           "source_id": "informal-chen-hou-boundary",
-          "bytes": 263017,
-          "physical_page_count": 27,
+          "bytes": 312723,
+          "physical_page_count": 34,
           "quads": [
-            [0.153798, 0.083773, 0.541375, 0.083773, 0.541375, 0.114654, 0.153798, 0.114654],
-            [0.116498, 0.119607, 0.415088, 0.119607, 0.415088, 0.144175, 0.116498, 0.144175]
+            [0.153798, 0.276291, 0.541375, 0.276291, 0.541375, 0.307172, 0.153798, 0.307172],
+            [0.116498, 0.312124, 0.46611, 0.312124, 0.46611, 0.336693, 0.116498, 0.336693]
           ]
         }
       }
@@ -48,12 +48,12 @@
           },
           "snippet": {
             "text": "def linearizedOperator (W : PerturbationState) (ψ : ℝ^2 → ℝ) : PerturbationState where\n  omega x :=\n    -advectiveDerivativeWithin P.transport W.omega {y | 0 ≤ y 1} x +\n        P.vorticityRate * W.omega x + W.eta x -\n      transportTerm (strainFreeVelocity ψ .u) (strainFreeVelocity ψ .v) P.vorticity x +\n      streamStrain ψ * P.strainRange.omega x\n  eta x :=\n    -advectiveDerivativeWithin P.transport W.eta {y | 0 ≤ y 1} x +\n        (2 * P.vorticityRate - P.velocityDeriv 0 0 x) * W.eta x -\n      P.velocityDeriv 0 1 x * W.xi x -\n      (strainFreeVelocity ψ .ux x * P.state.eta x + strainFreeVelocity ψ .vx x * P.state.xi x) -\n      transportTerm (strainFreeVelocity ψ .u) (strainFreeVelocity ψ .v) P.state.eta x +\n      streamStrain ψ * P.strainRange.eta x\n  xi x :=\n    -advectiveDerivativeWithin P.transport W.xi {y | 0 ≤ y 1} x +\n        (2 * P.vorticityRate + P.velocityDeriv 0 0 x) * W.xi x -\n      P.velocityDeriv 1 0 x * W.eta x -\n      (strainFreeVelocity ψ .uy x * P.state.eta x - strainFreeVelocity ψ .ux x * P.state.xi x) -\n      transportTerm (strainFreeVelocity ψ .u) (strainFreeVelocity ψ .v) P.state.xi x +\n      streamStrain ψ * P.strainRange.xi x",
-            "line": 144
+            "line": 171
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Interfaces/FiniteRank.lean",
-            "fragment": "L144"
+            "fragment": "L171"
           }
         }
       }
@@ -75,12 +75,12 @@
           },
           "snippet": {
             "text": "theorem linearizedOperator_sub_eq (A : VelocityApproximation) (W : PerturbationState)\n    (ψ : ℝ^2 → ℝ) (hs : streamStrain ψ = strainAtOrigin W.omega) :\n    P.linearizedOperator W ψ - strainAtOrigin W.omega • P.strainRange -\n        ∑ i, A.functional i W.omega • P.modeRange A i =\n      P.localOperator W - P.coupling W + P.badTerm A W ψ := by",
-            "line": 260
+            "line": 263
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Stability/ModifiedSystem.lean",
-            "fragment": "L260"
+            "fragment": "L263"
           }
         }
       }
@@ -102,12 +102,12 @@
           },
           "snippet": {
             "text": "def strainRange : PerturbationState where\n  omega x := P.vorticity x - x 0 * partialDerivWithin 0 P.vorticity {y | 0 ≤ y 1} x +\n    x 1 * partialDerivWithin 1 P.vorticity {y | 0 ≤ y 1} x\n  eta x := P.state.eta x - x 0 * partialDerivWithin 0 P.state.eta {y | 0 ≤ y 1} x +\n    x 1 * partialDerivWithin 1 P.state.eta {y | 0 ≤ y 1} x\n  xi x := 3 * P.state.xi x - x 0 * partialDerivWithin 0 P.state.xi {y | 0 ≤ y 1} x +\n    x 1 * partialDerivWithin 1 P.state.xi {y | 0 ≤ y 1} x",
-            "line": 118
+            "line": 143
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Interfaces/FiniteRank.lean",
-            "fragment": "L118"
+            "fragment": "L143"
           }
         }
       }
@@ -129,12 +129,12 @@
           },
           "snippet": {
             "text": "def modeRange (A : VelocityApproximation) (i : Fin A.rank) : PerturbationState where\n  omega x := -transportTerm (A.mode i .u) (A.mode i .v) P.vorticity x\n  eta x := -(A.mode i .ux x * P.state.eta x + A.mode i .vx x * P.state.xi x) -\n    transportTerm (A.mode i .u) (A.mode i .v) P.state.eta x\n  xi x := -(A.mode i .uy x * P.state.eta x - A.mode i .ux x * P.state.xi x) -\n    transportTerm (A.mode i .u) (A.mode i .v) P.state.xi x",
-            "line": 129
+            "line": 156
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Interfaces/FiniteRank.lean",
-            "fragment": "L129"
+            "fragment": "L156"
           }
         }
       }
@@ -156,12 +156,120 @@
           },
           "snippet": {
             "text": "def nonlinearRange : Fin 3 → PerturbationState :=\n  ![⟨laplacian (fun x ↦ x 0 * x 1 ^ 3 / 6 * nonlinearCutoff x), 0, 0⟩,\n    ⟨0, fun x ↦ x 0 * x 1 * nonlinearCutoff x, 0⟩,\n    ⟨0, 0, fun x ↦ x 0 ^ 2 / 2 * nonlinearCutoff x⟩]",
-            "line": 291
+            "line": 321
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Interfaces/FiniteRank.lean",
-            "fragment": "L291"
+            "fragment": "L321"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.FiniteRankData.Mode",
+        "module": "BoussinesqBlowup.Boundary.Interfaces.FiniteRank"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.FiniteRankData.Mode",
+            "kind": "abbrev"
+          },
+          "snippet": {
+            "text": "abbrev Mode : Type :=\n  Option (Fin D.approx.rank) ⊕ Fin 2",
+            "line": 450
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Interfaces/FiniteRank.lean",
+            "fragment": "L450"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.nonlinearGroup",
+        "module": "BoussinesqBlowup.Boundary.Interfaces.FiniteRank"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.nonlinearGroup",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def nonlinearGroup : Fin 3 → Fin 2 :=\n  ![0, 1, 1]",
+            "line": 328
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Interfaces/FiniteRank.lean",
+            "fragment": "L328"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.nonlinearModeRange",
+        "module": "BoussinesqBlowup.Boundary.Interfaces.FiniteRank"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.nonlinearModeRange",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def nonlinearModeRange (k : Fin 2) : PerturbationState :=\n  ⟨if nonlinearGroup 0 = k then (nonlinearRange 0).omega else 0,\n    if nonlinearGroup 1 = k then (nonlinearRange 1).eta else 0,\n    if nonlinearGroup 2 = k then (nonlinearRange 2).xi else 0⟩",
+            "line": 335
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Interfaces/FiniteRank.lean",
+            "fragment": "L335"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.IsFiniteRankSplit",
+        "module": "BoussinesqBlowup.Boundary.Interfaces.FiniteRank"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.IsFiniteRankSplit",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure IsFiniteRankSplit (P : FrozenProfile) (D : FiniteRankData)\n    (W W₁ : ℝ → PerturbationState) : Prop where\n  /-- The coefficients of the modes are continuous on `[0, ∞)`. -/\n  continuousOn_coefficient : ∀ m : D.Mode,\n    ContinuousOn (fun s ↦ D.coefficient P (W₁ s) (W s) m) (Set.Ici 0)\n  /-- The decomposition `W = W₁ + Ŵ₂` of the states. -/\n  eq_add : ∀ t, 0 ≤ t → W t = W₁ t + finiteRankPart P D W₁ W t",
+            "line": 581
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Interfaces/FiniteRank.lean",
+            "fragment": "L581"
           }
         }
       }
@@ -183,12 +291,12 @@
           },
           "snippet": {
             "text": "def nonlinearFunctional (W : PerturbationState) : Fin 3 → ℝ :=\n  ![strainAtOrigin W.omega * mixedDerivAtOrigin W.omega + mixedDerivAtOrigin P.residual.omega,\n    strainAtOrigin W.omega * mixedDerivAtOrigin W.eta + mixedDerivAtOrigin P.residual.eta,\n    strainAtOrigin W.omega * xxDerivAtOrigin W.xi + xxDerivAtOrigin P.residual.xi]",
-            "line": 252
+            "line": 279
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Interfaces/FiniteRank.lean",
-            "fragment": "L252"
+            "fragment": "L279"
           }
         }
       }
@@ -209,13 +317,13 @@
             "kind": "def"
           },
           "snippet": {
-            "text": "def coefficient (P : FrozenProfile) (W₁ W : PerturbationState) : D.Mode → ℝ\n  | .inl m => D.linearFunctional m W₁.omega\n  | .inr k => P.nonlinearFunctional W k",
-            "line": 356
+            "text": "def coefficient (P : FrozenProfile) (W₁ W : PerturbationState) : D.Mode → ℝ\n  | .inl m => D.linearFunctional m W₁.omega\n  | .inr k => P.nonlinearFunctional W k.castSucc",
+            "line": 539
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Interfaces/FiniteRank.lean",
-            "fragment": "L356"
+            "fragment": "L539"
           }
         }
       }
@@ -236,13 +344,13 @@
             "kind": "structure"
           },
           "snippet": {
-            "text": "structure HasSeparatedModes : Prop where\n  /-- There is a separated representation `F̂_m(τ) = ∑_k φ_{mk}(τ) G_{mk}` of the approximate\n  solutions and of their stream functions such that: the spatial states `G_{mk}` are `C³`; the\n  coefficients `φ_{mk}` are integrals of their derivatives with one jump at the stopping time and\n  are differentiable at positive times off a countable set; the vorticity states are integrable\n  against the strain kernel on the quadrant; and each `Ψ_{mk}` is the half-plane stream function of\n  the vorticity state. The papers do not state it. It is the form of the construction of Part II,\n  Sections 3.2-3.5, with the formulas (3.33)-(3.34). -/\n  exists_separated : ∃ R : D.SeparatedSolution,\n    (∀ m k j, ContDiff ℝ 3 ((R.field m k).component j)) ∧ R.HasCoefficientDerivatives ∧\n      (∀ m k, IntegrableOn (fun y ↦ strainKernel y * (R.field m k).omega y) quadrant) ∧\n      ∀ m k, IsHalfPlaneStream (R.field m k).omega (R.stream m k)",
-            "line": 123
+            "text": "structure HasSeparatedModes : Prop where\n  /-- There is a separated representation `F̂_m(τ) = ∑_k φ_{mk}(τ) G_{mk}` of the approximate\n  solutions, of their stream functions and of their numerical stream functions such that: the\n  spatial states `G_{mk}` are `C³`; the coefficients `φ_{mk}` are integrals of their derivatives\n  with one jump at the stopping time and are differentiable at positive times off a countable\n  set; the vorticity states are integrable against the strain kernel on the quadrant; each\n  `Ψ_{mk}` is the half-plane stream function of the vorticity state; and each numerical stream\n  `Φ_{mk}` is `C⁴` and the half-plane stream function of `-ΔΦ_{mk}` (it vanishes on the boundary,\n  is odd in `x₁` and is `o(|x|²)`), so that `Ψ_{mk} - Φ_{mk}` is the half-plane stream function of\n  the Poisson error `ω(G_{mk}) + ΔΦ_{mk}` of Part I (5.85). The papers do not state it. It is the\n  form of the construction of Part II, Sections 3.2-3.5, with the formulas (3.33)-(3.34). -/\n  exists_numericalSeparated : ∃ R : D.SeparatedSolution,\n    (∀ m k j, ContDiff ℝ 3 ((R.field m k).component j)) ∧ R.HasCoefficientDerivatives ∧\n      (∀ m k, IntegrableOn (fun y ↦ strainKernel y * (R.field m k).omega y) quadrant) ∧\n      (∀ m k, IsHalfPlaneStream (R.field m k).omega (R.stream m k)) ∧\n      (∀ m k, ContDiff ℝ 4 (R.numericalStream m k)) ∧\n      ∀ m k, IsHalfPlaneStream (fun x ↦ -PDE.laplacian (R.numericalStream m k) x)\n        (R.numericalStream m k)",
+            "line": 136
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Interfaces/SeparatedModes.lean",
-            "fragment": "L123"
+            "fragment": "L136"
           }
         }
       }
@@ -264,12 +372,12 @@
           },
           "snippet": {
             "text": "def kernel (l : Option (Fin D.approx.rank)) (m : D.Mode) (τ : ℝ) : ℝ :=\n  D.linearFunctional l (D.solution m τ).omega",
-            "line": 187
+            "line": 196
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/FiniteRank/Split.lean",
-            "fragment": "L187"
+            "fragment": "L196"
           }
         }
       }
@@ -291,12 +399,12 @@
           },
           "snippet": {
             "text": "theorem exists_finiteRank_split {P : FrozenProfile} {D : FiniteRankData}\n    {W : ℝ → PerturbationState} (hD : D.HasVolterraKernel) (hW : D.AdmitsSplitOn P W (Ici 0)) :\n    ∃ W₁ : ℝ → PerturbationState, IsFiniteRankSplit P D W W₁ ∧\n      ∀ t, 0 ≤ t → W₁ t = W t - finiteRankPart P D W₁ W t := by",
-            "line": 396
+            "line": 432
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/FiniteRank/Split.lean",
-            "fragment": "L396"
+            "fragment": "L432"
           }
         }
       }
@@ -318,12 +426,39 @@
           },
           "snippet": {
             "text": "theorem exists_finiteRank_split_Icc {P : FrozenProfile} {D : FiniteRankData}\n    {W : ℝ → PerturbationState} {T₀ : ℝ} (hD : D.HasVolterraKernel)\n    (hW : D.AdmitsSplitOn P W (Icc 0 T₀)) :\n    ∃ W₁ : ℝ → PerturbationState,\n      (∀ m, ContinuousOn (fun s ↦ D.coefficient P (W₁ s) (W s) m) (Icc 0 T₀)) ∧\n      ∀ t ∈ Icc 0 T₀, W₁ t = W t - finiteRankPart P D W₁ W t := by",
-            "line": 420
+            "line": 489
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/FiniteRank/Split.lean",
-            "fragment": "L420"
+            "fragment": "L489"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.IsFiniteRankSplit.unique",
+        "module": "BoussinesqBlowup.Boundary.FiniteRank.Split"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.IsFiniteRankSplit.unique",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem IsFiniteRankSplit.unique {P : FrozenProfile} {D : FiniteRankData}\n    {W W₁ W₁' : ℝ → PerturbationState} (hD : D.HasVolterraKernel)\n    (hW : D.AdmitsSplitOn P W (Ici 0)) (h : IsFiniteRankSplit P D W W₁)\n    (h' : IsFiniteRankSplit P D W W₁') : EqOn W₁ W₁' (Ici 0) := by",
+            "line": 456
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/FiniteRank/Split.lean",
+            "fragment": "L456"
           }
         }
       }
@@ -345,12 +480,12 @@
           },
           "snippet": {
             "text": "theorem admitsSplitOn_perturbation_of_jets {P : FrozenProfile} (hP : P.Spec)\n    {D : FiniteRankData} (R : D.SeparatedVorticity) {sol : VorticityStreamFields} {T : ℝ≥0∞}\n    {t₀ ρ : ℝ} (hreg : HasClassicalVorticityStreamRegularityOn sol (lifeSpan T))\n    (ht₀ : t₀ ∈ lifeSpan T) (hω : ∀ t ∈ Icc 0 t₀, ContDiff ℝ 3 fun y ↦ sol.vorticity y t)\n    (hθ : ∀ t ∈ Icc 0 t₀, ContDiff ℝ 4 fun y ↦ sol.temperature y t)\n    (hjets : HasContinuousSpatialJetsOn sol (Icc 0 t₀))\n    (hodd : ∀ t ∈ Icc 0 t₀, IsTangentiallyOdd fun x ↦ sol.vorticity x t)\n    (hsupp : ∀ t ∈ Icc 0 t₀, ∀ x : ℝ^2, 0 ≤ x 1 → ρ < ‖x‖ → sol.vorticity x t = 0)\n    (hvel : ∀ i, ContinuousOn (fun t ↦ D.approx.functional i (perturbation P sol t).omega)\n      (Icc 0 t₀)) :\n    D.AdmitsSplitOn P (perturbation P sol) (Icc 0 t₀) :=",
-            "line": 1082
+            "line": 1083
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/FiniteRank/NearField.lean",
-            "fragment": "L1082"
+            "fragment": "L1083"
           }
         }
       }
@@ -372,12 +507,12 @@
           },
           "snippet": {
             "text": "theorem IsAdmissibleHistory.continuousOn_functional {P : FrozenProfile} {D : FiniteRankData}\n    {B : Budgets D} {k : ℕ} {α : ℝ≥0} {ω₀ θ₀ : ℝ^2 → ℝ} {T : ℝ≥0∞}\n    {sol : VorticityStreamFields} {cl cω cθ : ℝ → ℝ} (C : Certificates P D B)\n    (h : IsAdmissibleHistory P k α ω₀ θ₀ T sol cl cω cθ) {T₀ : ℝ} (hT₀ : T₀ ∈ lifeSpan T)\n    (i : Fin D.approx.rank) :\n    ContinuousOn (fun t ↦ D.approx.functional i (perturbation P sol t).omega) (Icc 0 T₀) := by",
-            "line": 495
+            "line": 506
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Stability/VelocityFunctionals.lean",
-            "fragment": "L495"
+            "fragment": "L506"
           }
         }
       }
@@ -426,12 +561,12 @@
           },
           "snippet": {
             "text": "theorem FiniteRankData.HasWeakEvolution.hasDerivWithinAt_finiteRankPart {P : FrozenProfile}\n    {D : FiniteRankData} (hE : D.HasWeakEvolution P) {W₁ W : ℝ → PerturbationState} {u : ℝ}\n    (hc : ∀ m, ContinuousOn (fun s ↦ D.coefficient P (W₁ s) (W s) m) (Icc 0 u)) {t : ℝ}\n    (ht : 0 ≤ t) (htu : t < u) (j : Fin 3) (x : ℝ^2) :\n    HasDerivWithinAt (fun τ ↦ (finiteRankPart P D W₁ W τ).component j x)\n      ((D.rangeForcing P (fun m s ↦ D.coefficient P (W₁ s) (W s) m) t +\n          D.linearPart P (fun m s ↦ D.coefficient P (W₁ s) (W s) m) t +\n          residualOperator P D (fun m s ↦ D.coefficient P (W₁ s) (W s) m) t).component j x)\n      (Ici t) t :=",
-            "line": 332
+            "line": 333
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/FiniteRank/Evolution.lean",
-            "fragment": "L332"
+            "fragment": "L333"
           }
         }
       }
@@ -453,12 +588,12 @@
           },
           "snippet": {
             "text": "theorem FiniteRankData.HasWeakEvolution.hasDerivWithinAt_sub_finiteRankPart {P : FrozenProfile}\n    {D : FiniteRankData} (hE : D.HasWeakEvolution P) {W₁ W : ℝ → PerturbationState} {u : ℝ}\n    (hc : ∀ m, ContinuousOn (fun s ↦ D.coefficient P (W₁ s) (W s) m) (Icc 0 u)) {t : ℝ}\n    (ht : 0 ≤ t) (htu : t < u)\n    (heq : ∀ᶠ τ in 𝓝[≥] t, W₁ τ = W τ - finiteRankPart P D W₁ W τ) (j : Fin 3) (x : ℝ^2)\n    {w' : ℝ} (hW : HasDerivWithinAt (fun τ ↦ (W τ).component j x) w' (Ici t) t) :\n    HasDerivWithinAt (fun τ ↦ (W₁ τ).component j x)\n      (w' - (D.rangeForcing P (fun m s ↦ D.coefficient P (W₁ s) (W s) m) t +\n          D.linearPart P (fun m s ↦ D.coefficient P (W₁ s) (W s) m) t +\n          residualOperator P D (fun m s ↦ D.coefficient P (W₁ s) (W s) m) t).component j x)\n      (Ici t) t := by",
-            "line": 349
+            "line": 350
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/FiniteRank/Evolution.lean",
-            "fragment": "L349"
+            "fragment": "L350"
           }
         }
       }
@@ -479,13 +614,13 @@
             "kind": "theorem"
           },
           "snippet": {
-            "text": "theorem rangeForcing_coefficient (P : FrozenProfile) (D : FiniteRankData)\n    (W₁ W : ℝ → PerturbationState) (t : ℝ) :\n    D.rangeForcing P (fun m s ↦ D.coefficient P (W₁ s) (W s) m) t =\n      strainAtOrigin (W₁ t).omega • P.strainRange +\n        (∑ i, D.approx.functional i (W₁ t).omega • P.modeRange D.approx i) +\n        ∑ k, P.nonlinearFunctional (W t) k • nonlinearRange k := by",
-            "line": 214
+            "text": "theorem rangeForcing_coefficient (P : FrozenProfile) (D : FiniteRankData)\n    (W₁ W : ℝ → PerturbationState) (t : ℝ) :\n    D.rangeForcing P (fun m s ↦ D.coefficient P (W₁ s) (W s) m) t =\n      strainAtOrigin (W₁ t).omega • P.strainRange +\n        (∑ i, D.approx.functional i (W₁ t).omega • P.modeRange D.approx i) +\n        ∑ k : Fin 2, P.nonlinearFunctional (W t) k.castSucc • nonlinearModeRange k := by",
+            "line": 215
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/FiniteRank/Evolution.lean",
-            "fragment": "L214"
+            "fragment": "L215"
           }
         }
       }
@@ -561,12 +696,12 @@
           },
           "snippet": {
             "text": "theorem tendsto_jets_perturbation_zero (hP : P.Spec)\n    (hω0 : ContDiff ℝ 3 fun y ↦ sol.vorticity y 0) (hθ0 : ContDiff ℝ 4 fun y ↦ sol.temperature y 0)\n    (hE : energy₁ (perturbation P sol 0) < ⊤) (i : Fin 3) :\n    Tendsto ((perturbation P sol 0).component i) (𝓝[upperHalfPlane] 0) (𝓝 0) ∧\n      (∀ a, Tendsto (∂[a] ((perturbation P sol 0).component i)) (𝓝[upperHalfPlane] 0) (𝓝 0)) ∧\n      ∀ a b, Tendsto (∂[b] (∂[a] ((perturbation P sol 0).component i))) (𝓝[upperHalfPlane] 0)\n        (𝓝 0) := by",
-            "line": 945
+            "line": 963
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/FiniteRank/JetEvolution.lean",
-            "fragment": "L945"
+            "fragment": "L963"
           }
         }
       }
@@ -588,13 +723,13 @@
           },
           "snippet": {
             "text": "theorem hasDerivAt_perturbationJets (hP : P.Spec) {cl cw cθ : ℝ → ℝ} {T : ℝ≥0∞} {t₀ ρ : ℝ}\n    (hsol : IsNormalizedRescaledSolutionOn sol cl cw cθ (lifeSpan T)) (ht₀ : t₀ ∈ lifeSpan T)\n    (hω : ∀ t ∈ Icc 0 t₀, ContDiff ℝ 3 fun y ↦ sol.vorticity y t)\n    (hθ : ∀ t ∈ Icc 0 t₀, ContDiff ℝ 4 fun y ↦ sol.temperature y t)\n    (horig : ∀ t ∈ Ioo 0 t₀, Boussinesq.HasOriginJetEvolutionAt sol cl cw cθ t)\n    (hsym : ∀ t ∈ Icc 0 t₀,\n      IsSymmetricData (fun y ↦ sol.vorticity y t) (fun y ↦ sol.temperature y t))\n    (hsupp : ∀ t ∈ Icc 0 t₀, ∀ x : ℝ^2, 0 ≤ x 1 → ρ < ‖x‖ →\n      sol.vorticity x t = 0 ∧ sol.temperature x t = 0)\n    (htr : ∀ t ∈ Icc 0 t₀, vorticityXAtOrigin sol t = xDerivAtOrigin P.vorticity ∧\n      temperatureXXAtOrigin sol t = xxDerivAtOrigin P.temperature)\n    {t : ℝ} (ht : t ∈ Ioo 0 t₀) :\n    HasDerivAt (fun s ↦ mixedDerivAtOrigin (perturbation P sol s).omega)\n        (P.jetRateOmega * mixedDerivAtOrigin (perturbation P sol t).omega +\n  …",
-            "line": 687,
+            "line": 705,
             "truncated": true
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/FiniteRank/JetEvolution.lean",
-            "fragment": "L687"
+            "fragment": "L705"
           }
         }
       }
@@ -615,14 +750,68 @@
             "kind": "theorem"
           },
           "snippet": {
-            "text": "theorem hasDerivAt_remainderJet (hP : P.Spec) {sd : ℝ} {b : SpaceTimeBudget D}\n    (hb : SpaceTimeCertificates P D sd b) (hR : R.HasCoefficientDerivatives)\n    (hfield : ∀ m k j, ContDiff ℝ 3 ((R.field m k).component j))\n    (hstrain : ∀ m k, IntegrableOn (fun y ↦ strainKernel y * (R.field m k).omega y) quadrant)\n    (hrange : ∀ i j, VanishesToOrder 3 ((P.modeRange D.approx i).component j))\n    {a : D.Mode → ℝ → ℝ} {t₀ : ℝ} (hc : ∀ m, ContinuousOn (a m) (Icc 0 t₀)) {t : ℝ}\n    (ht : t ∈ Ioo 0 t₀) (htT : ∀ m, t ≠ D.stoppingTime m) :\n    HasDerivAt (R.remainderJet a 0)\n        (a (.inl none) t * mixedDerivAtOrigin P.vorticity + a (.inr 0) t +\n          (P.jetRateOmega * R.remainderJet a 0 t + R.remainderJet a 1 t +\n            strainAtOrigin (D.duhamelSum a t).omega * mixedDerivAtOrigin P.vorticity)) t ∧\n      HasDerivAt (R.remainderJet a 1)\n        (a (.inl none) t * mixedDerivAtOrigin P.state.eta + a (.inr 1) t +\n          (P.jetRateTheta * R.remainderJet a 1 t +\n  …",
-            "line": 447,
+            "text": "theorem hasDerivAt_remainderJet (hP : P.Spec) {sd : ℝ} {b : SpaceTimeBudget D}\n    (hb : SpaceTimeCertificates P D sd b) (hR : R.HasCoefficientDerivatives)\n    (hfield : ∀ m k j, ContDiff ℝ 3 ((R.field m k).component j))\n    (hstrain : ∀ m k, IntegrableOn (fun y ↦ strainKernel y * (R.field m k).omega y) quadrant)\n    (hs : ∀ m k, IsHalfPlaneStream (R.field m k).omega (R.stream m k))\n    (hrange : ∀ i, (P.modeRange D.approx i).originJet = 0)\n    {a : D.Mode → ℝ → ℝ} {t₀ : ℝ} (hc : ∀ m, ContinuousOn (a m) (Icc 0 t₀)) {t : ℝ}\n    (ht : t ∈ Ioo 0 t₀) (htT : ∀ m, t ≠ D.stoppingTime m) :\n    HasDerivAt (R.remainderJet a 0)\n        (a (.inl none) t * mixedDerivAtOrigin P.vorticity + a (.inr (nonlinearGroup 0)) t +\n          (P.jetRateOmega * R.remainderJet a 0 t + R.remainderJet a 1 t +\n            strainAtOrigin (D.duhamelSum a t).omega * mixedDerivAtOrigin P.vorticity)) t ∧\n      HasDerivAt (R.remainderJet a 1)\n        (a (.inl none) t * mixedDerivAtOrigin P.state.eta + a (.inr (nonlinearGroup 1)) t +\n  …",
+            "line": 450,
             "truncated": true
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/FiniteRank/JetEvolution.lean",
-            "fragment": "L447"
+            "fragment": "L450"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.FrozenProfile.Spec.nonlinearFunctional_perturbation_group",
+        "module": "BoussinesqBlowup.Boundary.FiniteRank.JetEvolution"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.FrozenProfile.Spec.nonlinearFunctional_perturbation_group",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem nonlinearFunctional_perturbation_group (j : Fin 3) :\n    P.nonlinearFunctional (perturbation P sol s) (nonlinearGroup j).castSucc =\n      P.nonlinearFunctional (perturbation P sol s) j := by",
+            "line": 616
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/FiniteRank/JetEvolution.lean",
+            "fragment": "L616"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.FiniteRankData.SeparatedSolution.jetKernel_zero_nonlinear",
+        "module": "BoussinesqBlowup.Boundary.FiniteRank.KernelJets"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.FiniteRankData.SeparatedSolution.jetKernel_zero_nonlinear",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem jetKernel_zero_nonlinear {P : FrozenProfile} {sd : ℝ} {b : SpaceTimeBudget D}\n    (hb : SpaceTimeCertificates P D sd b)\n    (hfield : ∀ m k j, ContDiff ℝ 3 ((R.field m k).component j)) (k : Fin 2) (j : Fin 3) :\n    R.jetKernel (.inr k) j 0 = if nonlinearGroup j = k then 1 else 0 := by",
+            "line": 648
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/FiniteRank/KernelJets.lean",
+            "fragment": "L648"
           }
         }
       }
@@ -644,13 +833,13 @@
           },
           "snippet": {
             "text": "theorem jets_of_linearizedOperator {G g : PerturbationState} {ψ : ℝ^2 → ℝ}\n    (hG : ∀ j, ContDiff ℝ 3 (G.component j))\n    (hoddω : IsTangentiallyOdd G.omega) (hoddη : IsTangentiallyOdd G.eta)\n    (hevenξ : IsTangentiallyEven G.xi) (haxis : ∀ x : ℝ^2, x 0 = 0 → 0 ≤ x 1 → G.xi x = 0)\n    (h2 : ∀ j, VanishesToOrder 2 (G.component j))\n    {C β : ℝ} (hβ : 0 < β) (hdecay : ∀ x : ℝ^2, 0 < x 1 → |G.omega x| ≤ C * (1 + ‖x‖) ^ (-β))\n    (hψ : IsHalfPlaneStream G.omega ψ) (hg : ∀ j, ContDiff ℝ 2 (g.component j))\n    (hres : ∀ j, VanishesToOrder 3\n      (fun x ↦ g.component j x - (P.linearizedOperator G ψ).component j x)) :\n    (∂[0] (∂[1] g.omega)) 0 = P.jetRateOmega * (∂[0] (∂[1] G.omega)) 0 +\n        (∂[0] (∂[1] G.eta)) 0 + streamStrain ψ * mixedDerivAtOrigin P.vorticity ∧\n      (∂[0] (∂[1] g.eta)) 0 = P.jetRateTheta * (∂[0] (∂[1] G.eta)) 0 +\n        streamStrain ψ * mixedDerivAtOrigin P.state.eta ∧\n      (∂[0] (∂[0] g.xi)) 0 = P.jetRateTheta * (∂[0] (∂[0] G.xi)) 0 +\n  …",
-            "line": 327,
+            "line": 339,
             "truncated": true
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/FiniteRank/ModeJets.lean",
-            "fragment": "L327"
+            "fragment": "L339"
           }
         }
       }
@@ -671,13 +860,13 @@
             "kind": "theorem"
           },
           "snippet": {
-            "text": "theorem exists_jetKernelDeriv_eq {P : FrozenProfile} (hP : P.Spec) {sd : ℝ}\n    {b : SpaceTimeBudget D} (hb : SpaceTimeCertificates P D sd b)\n    (hR : R.HasCoefficientDerivatives)\n    (hfield : ∀ m k j, ContDiff ℝ 3 ((R.field m k).component j)) :\n    ∃ S : Set ℝ, S.Countable ∧ ∀ m τ, 0 < τ → τ ∉ S →\n      R.jetKernelDeriv m 0 τ = P.jetRateOmega * R.jetKernel m 0 τ + R.jetKernel m 1 τ +\n          D.kernel none m τ * mixedDerivAtOrigin P.vorticity ∧\n        R.jetKernelDeriv m 1 τ = P.jetRateTheta * R.jetKernel m 1 τ +\n          D.kernel none m τ * mixedDerivAtOrigin P.state.eta ∧\n        R.jetKernelDeriv m 2 τ = P.jetRateTheta * R.jetKernel m 2 τ +\n          D.kernel none m τ * mixedDerivAtOrigin P.state.eta := by",
-            "line": 523
+            "text": "theorem exists_jetKernelDeriv_eq {P : FrozenProfile} {sd : ℝ}\n    {b : SpaceTimeBudget D} (hb : SpaceTimeCertificates P D sd b)\n    (hR : R.HasCoefficientDerivatives)\n    (hfield : ∀ m k j, ContDiff ℝ 3 ((R.field m k).component j))\n    (hs : ∀ m k, IsHalfPlaneStream (R.field m k).omega (R.stream m k)) :\n    ∃ S : Set ℝ, S.Countable ∧ ∀ m τ, 0 < τ → τ ∉ S →\n      R.jetKernelDeriv m 0 τ = P.jetRateOmega * R.jetKernel m 0 τ + R.jetKernel m 1 τ +\n          D.kernel none m τ * mixedDerivAtOrigin P.vorticity ∧\n        R.jetKernelDeriv m 1 τ = P.jetRateTheta * R.jetKernel m 1 τ +\n          D.kernel none m τ * mixedDerivAtOrigin P.state.eta ∧\n        R.jetKernelDeriv m 2 τ = P.jetRateTheta * R.jetKernel m 2 τ +\n          D.kernel none m τ * mixedDerivAtOrigin P.state.eta := by",
+            "line": 531
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/FiniteRank/KernelJets.lean",
-            "fragment": "L523"
+            "fragment": "L531"
           }
         }
       }
@@ -699,12 +888,12 @@
           },
           "snippet": {
             "text": "theorem nonlinearRange_jets (k : Fin 3) :\n    (∂[0] (∂[1] (nonlinearRange k).omega)) 0 = (if k = 0 then 1 else 0) ∧\n      (∂[0] (∂[1] (nonlinearRange k).eta)) 0 = (if k = 1 then 1 else 0) ∧\n      (∂[0] (∂[0] (nonlinearRange k).xi)) 0 = (if k = 2 then 1 else 0) := by",
-            "line": 380
+            "line": 381
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/FiniteRank/RangeJets.lean",
-            "fragment": "L380"
+            "fragment": "L381"
           }
         }
       }
@@ -725,14 +914,14 @@
             "kind": "theorem"
           },
           "snippet": {
-            "text": "theorem tendsto_iteratedFDeriv_finiteRankRemainder (hP : P.Spec) (R : D.SeparatedSolution)\n    (hfield : ∀ m k j, ContDiff ℝ 3 ((R.field m k).component j))\n    (hR : R.HasCoefficientDerivatives)\n    (hstrain : ∀ m k, IntegrableOn (fun y ↦ strainKernel y * (R.field m k).omega y) quadrant)\n    {sd : ℝ} {b : SpaceTimeBudget D} (hb : SpaceTimeCertificates P D sd b)\n    (hrange : ∀ i j, VanishesToOrder 3 ((P.modeRange D.approx i).component j))\n    {cl cw cθ : ℝ → ℝ} {T : ℝ≥0∞} {t₀ ρ : ℝ}\n    (hsol : IsNormalizedRescaledSolutionOn sol cl cw cθ (lifeSpan T)) (ht₀ : t₀ ∈ lifeSpan T)\n    (hω : ∀ t ∈ Icc 0 t₀, ContDiff ℝ 3 fun y ↦ sol.vorticity y t)\n    (hθ : ∀ t ∈ Icc 0 t₀, ContDiff ℝ 4 fun y ↦ sol.temperature y t)\n    (hjets : HasContinuousSpatialJetsOn sol (Icc 0 t₀))\n    (horig : ∀ t ∈ Ioo 0 t₀, Boussinesq.HasOriginJetEvolutionAt sol cl cw cθ t)\n    (hsym : ∀ t ∈ Icc 0 t₀,\n      IsSymmetricData (fun y ↦ sol.vorticity y t) (fun y ↦ sol.temperature y t))\n  …",
-            "line": 993,
+            "text": "theorem tendsto_iteratedFDeriv_finiteRankRemainder (hP : P.Spec) (R : D.SeparatedSolution)\n    (hfield : ∀ m k j, ContDiff ℝ 3 ((R.field m k).component j))\n    (hR : R.HasCoefficientDerivatives)\n    (hstrain : ∀ m k, IntegrableOn (fun y ↦ strainKernel y * (R.field m k).omega y) quadrant)\n    (hs : ∀ m k, IsHalfPlaneStream (R.field m k).omega (R.stream m k))\n    {sd : ℝ} {b : SpaceTimeBudget D} (hb : SpaceTimeCertificates P D sd b)\n    (hrange : ∀ i, (P.modeRange D.approx i).originJet = 0)\n    {cl cw cθ : ℝ → ℝ} {T : ℝ≥0∞} {t₀ ρ : ℝ}\n    (hsol : IsNormalizedRescaledSolutionOn sol cl cw cθ (lifeSpan T)) (ht₀ : t₀ ∈ lifeSpan T)\n    (hω : ∀ t ∈ Icc 0 t₀, ContDiff ℝ 3 fun y ↦ sol.vorticity y t)\n    (hθ : ∀ t ∈ Icc 0 t₀, ContDiff ℝ 4 fun y ↦ sol.temperature y t)\n    (hjets : HasContinuousSpatialJetsOn sol (Icc 0 t₀))\n    (horig : ∀ t ∈ Ioo 0 t₀, Boussinesq.HasOriginJetEvolutionAt sol cl cw cθ t)\n    (hsym : ∀ t ∈ Icc 0 t₀,\n  …",
+            "line": 1096,
             "truncated": true
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/FiniteRank/JetEvolution.lean",
-            "fragment": "L993"
+            "fragment": "L1096"
           }
         }
       }
@@ -753,14 +942,13 @@
             "kind": "theorem"
           },
           "snippet": {
-            "text": "theorem exists_abs_finiteRankRemainder_le_of_normalizedSolution (hP : P.Spec)\n    (R : D.SeparatedSolution) (hfield : ∀ m k j, ContDiff ℝ 3 ((R.field m k).component j))\n    (hR : R.HasCoefficientDerivatives)\n    (hstrain : ∀ m k, IntegrableOn (fun y ↦ strainKernel y * (R.field m k).omega y) quadrant)\n    {sd : ℝ} {b : SpaceTimeBudget D} (hb : SpaceTimeCertificates P D sd b)\n    (hrange : ∀ i j, VanishesToOrder 3 ((P.modeRange D.approx i).component j))\n    {cl cw cθ : ℝ → ℝ} {T : ℝ≥0∞} {t₀ ρ : ℝ}\n    (hsol : IsNormalizedRescaledSolutionOn sol cl cw cθ (lifeSpan T)) (ht₀ : t₀ ∈ lifeSpan T)\n    (hω : ∀ t ∈ Icc 0 t₀, ContDiff ℝ 3 fun y ↦ sol.vorticity y t)\n    (hθ : ∀ t ∈ Icc 0 t₀, ContDiff ℝ 4 fun y ↦ sol.temperature y t)\n    (hjets : HasContinuousSpatialJetsOn sol (Icc 0 t₀))\n    (horig : ∀ t ∈ Ioo 0 t₀, Boussinesq.HasOriginJetEvolutionAt sol cl cw cθ t)\n    (hsym : ∀ t ∈ Icc 0 t₀,\n      IsSymmetricData (fun y ↦ sol.vorticity y t) (fun y ↦ sol.temperature y t))\n  …",
-            "line": 1293,
-            "truncated": true
+            "text": "theorem exists_abs_finiteRankRemainder_le_of_normalizedSolution :\n    ∃ C, ∀ t ∈ Icc 0 t₀, ∀ i, ∀ x ∈ quadrant,\n      |(W₁ t).component i x| ≤ C * min (x 0 * ‖x‖ ^ 2) 1 :=",
+            "line": 1357
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/FiniteRank/JetEvolution.lean",
-            "fragment": "L1293"
+            "fragment": "L1357"
           }
         }
       }
@@ -781,13 +969,13 @@
             "kind": "theorem"
           },
           "snippet": {
-            "text": "theorem abs_coefficient_le (C : Certificates P D B) {W₁ W : PerturbationState} {E : ℝ}\n    (hE : 0 ≤ E)\n    (hlin : ∀ i, |D.approx.functional i W₁.omega| ≤ B.velocity.functional i * E)\n    (hstrain : |strainAtOrigin W₁.omega| ≤ (vorticityStrainScale : ℝ) * E)\n    (hnl : ∀ k, |P.nonlinearFunctional W k| ≤ B.scalar.nonlinearMode k * E)\n    (m : D.Mode) : |D.coefficient P W₁ W m| ≤ B.spaceTime.coefficient m * E :=",
-            "line": 195
+            "text": "theorem abs_coefficient_le (C : Certificates P D B) {W₁ W : PerturbationState} {E : ℝ}\n    (hE : 0 ≤ E)\n    (hlin : ∀ i, |D.approx.functional i W₁.omega| ≤ B.velocity.functional i * E)\n    (hstrain : |strainAtOrigin W₁.omega| ≤ (vorticityStrainScale : ℝ) * E)\n    (hnl : ∀ k, |P.nonlinearFunctional W k.castSucc| ≤ B.scalar.nonlinearMode k * E)\n    (m : D.Mode) : |D.coefficient P W₁ W m| ≤ B.spaceTime.coefficient m * E :=",
+            "line": 190
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/FiniteRank/CoefficientBounds.lean",
-            "fragment": "L195"
+            "fragment": "L190"
           }
         }
       }

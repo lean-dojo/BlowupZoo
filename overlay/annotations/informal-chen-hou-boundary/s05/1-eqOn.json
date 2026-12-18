@@ -6,25 +6,25 @@
     {
       "type": "pdf",
       "uri": "../../../literature/informal/chen-hou-boundary.pdf",
-      "sha256": "f585e1c0eafb21d4449b2d47a24e29ea156c3ab287037edeed5cb78a8cf42d79",
+      "sha256": "5541143e456ef0a59a33ef981deb3b1f56666dc6884fd409e1c93c4e9d1e5917",
       "citation": {
         "id": "informal-chen-hou-boundary",
         "type": "report",
         "title": "Finite-time blowup at a wall, conditional on profile bounds"
       },
       "location": {
-        "page": 6,
-        "rect": [0.11625, 0.441591, 0.360708, 0.060402]
+        "page": 7,
+        "rect": [0.11625, 0.583387, 0.360708, 0.060403]
       },
       "title": "Section 5: Starting the half-plane flow",
       "extensions": {
         "org.mathlib-initiative.formal-companion.overlay": {
           "source_id": "informal-chen-hou-boundary",
-          "bytes": 263017,
-          "physical_page_count": 27,
+          "bytes": 312723,
+          "physical_page_count": 34,
           "quads": [
-            [0.153798, 0.441591, 0.476958, 0.441591, 0.476958, 0.472472, 0.153798, 0.472472],
-            [0.11625, 0.477425, 0.353855, 0.477425, 0.353855, 0.501993, 0.11625, 0.501993]
+            [0.153798, 0.583387, 0.476958, 0.583387, 0.476958, 0.614268, 0.153798, 0.614268],
+            [0.11625, 0.619222, 0.368718, 0.619222, 0.368718, 0.64379, 0.11625, 0.64379]
           ]
         }
       }
@@ -237,12 +237,12 @@
           },
           "snippet": {
             "text": "theorem wellPosedness : WellPosedness where",
-            "line": 581
+            "line": 556
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/WellPosedness/Uniqueness.lean",
-            "fragment": "L581"
+            "fragment": "L556"
           }
         }
       }
@@ -372,12 +372,12 @@
           },
           "snippet": {
             "text": "theorem continuationIntegral_normalizedSolution_eq_top\n    (hsym : ∀ t ∈ J, 0 ≤ t →\n      IsReflectionSymmetric (fun x ↦ Q.vorticity x t) (fun x ↦ Q.temperature x t))\n    {Tp tEnd : ℝ≥0∞} (hJ₀p : ∀ t, 0 ≤ t → (t ∈ J₀ ↔ ENNReal.ofReal t < Tp))\n    (hJp : ∀ t, 0 ≤ t → (t ∈ J ↔ ENNReal.ofReal t < tEnd)) (hle : tEnd ≤ Tp)\n    (hend : tEnd < Tp → vorticityXAtOrigin (canonicalOf k Q) tEnd.toReal = 0)\n    (hcont : Tp ≠ ⊤ → continuationIntegral (canonicalOf k Q) Tp = ⊤)\n    (hT : normalizedLifeSpan k Q J ≠ ⊤) :\n    continuationIntegral (normalizedSolution k Q J) (normalizedLifeSpan k Q J) = ⊤ := by",
-            "line": 244
+            "line": 278
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Fluid/Boussinesq/HalfPlane/NormalizedContinuation.lean",
-            "fragment": "L244"
+            "fragment": "L278"
           }
         }
       }
@@ -480,12 +480,12 @@
           },
           "snippet": {
             "text": "theorem IsSolutionOn.eq_of_hasDataAt (h : IsSolutionOn sol I) (h' : IsSolutionOn sol' I)\n    (hI : I.OrdConnected) (h0 : (0 : ℝ) ∈ I)\n    (hdata : ∀ x : ℝ^2, 0 ≤ x 1 →\n      sol.vorticity x 0 = sol'.vorticity x 0 ∧ sol.temperature x 0 = sol'.temperature x 0)\n    {t : ℝ} (ht : t ∈ I) (ht0 : 0 ≤ t) {x : ℝ^2} (hx : 0 ≤ x 1) :\n    sol.vorticity x t = sol'.vorticity x t ∧ sol.temperature x t = sol'.temperature x t := by",
-            "line": 448
+            "line": 520
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/PDEAtlas/blob/main/PDE/Fluid/Boussinesq/HalfPlane/Uniqueness.lean",
-            "fragment": "L448"
+            "fragment": "L520"
           }
         }
       }
@@ -562,12 +562,12 @@
           },
           "snippet": {
             "text": "theorem isSolutionOn_reconstruction (hk : 2 ≤ k)\n    (hadm : ∀ t ∈ lifeSpan T, IsAdmissibleAt k α sol t) :\n    HalfPlane.IsSolutionOn (reconstruction sol cl cω q)\n      (Ico 0 ((clampedRescaling cl cω q).physicalTime q)) := by",
-            "line": 258
+            "line": 261
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/WellPosedness/Uniqueness.lean",
-            "fragment": "L258"
+            "fragment": "L261"
           }
         }
       }
@@ -589,12 +589,12 @@
           },
           "snippet": {
             "text": "theorem rates_reconstruction (hk : 2 ≤ k) (hadm : ∀ t ∈ lifeSpan T, IsAdmissibleAt k α sol t)\n    {σ : ℝ} (hσ : σ ∈ Icc 0 q) :\n    cl σ = (clampedRescaling cl cω q).vorticityScale σ *\n        physicalSpatialRate (reconstruction sol cl cω q)\n          ((clampedRescaling cl cω q).physicalTime σ) ∧\n      cω σ = (clampedRescaling cl cω q).vorticityScale σ *\n        physicalVorticityRate (reconstruction sol cl cω q)\n          ((clampedRescaling cl cω q).physicalTime σ) := by",
-            "line": 370
+            "line": 329
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/WellPosedness/Uniqueness.lean",
-            "fragment": "L370"
+            "fragment": "L329"
           }
         }
       }
@@ -616,12 +616,93 @@
           },
           "snippet": {
             "text": "theorem eq_of_normalizedRescaledSolutionOn {k k' : ℕ} {α α' : ℝ≥0} {ω₀ θ₀ : ℝ^2 → ℝ}\n    {T T' : ℝ≥0∞} {sol sol' : VorticityStreamFields} {cl cω cθ cl' cω' cθ' : ℝ → ℝ}\n    (hk : 2 ≤ k) (hk' : 2 ≤ k') (hsol : IsNormalizedRescaledSolutionOn sol cl cω cθ (lifeSpan T))\n    (hd : HasInitialData sol ω₀ θ₀) (hadm : ∀ t ∈ lifeSpan T, IsAdmissibleAt k α sol t)\n    (hsol' : IsNormalizedRescaledSolutionOn sol' cl' cω' cθ' (lifeSpan T'))\n    (hd' : HasInitialData sol' ω₀ θ₀) (hadm' : ∀ t ∈ lifeSpan T', IsAdmissibleAt k' α' sol' t) :\n    ∀ t ∈ lifeSpan (min T T'), ∀ x : ℝ^2, 0 ≤ x 1 →\n      sol.vorticity x t = sol'.vorticity x t ∧ sol.temperature x t = sol'.temperature x t := by",
-            "line": 455
+            "line": 414
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/WellPosedness/Uniqueness.lean",
-            "fragment": "L455"
+            "fragment": "L414"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.IsNormalizedRescaledSolutionOn",
+        "module": "BoussinesqBlowup.Boundary.Interfaces.Statements"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.IsNormalizedRescaledSolutionOn",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure IsNormalizedRescaledSolutionOn (sol : VorticityStreamFields)\n    (spatialRate vorticityRate temperatureRate : ℝ → ℝ) (times : Set ℝ) : Prop where\n  /-- Classical regularity of the fields. -/\n  regularity : HasClassicalVorticityStreamRegularityOn sol times\n  /-- The rescaled vorticity and temperature equations on the upper half-plane. -/\n  equations : SatisfiesRescaledScalarEquationsOn sol spatialRate vorticityRate temperatureRate\n    upperHalfPlane times\n  /-- The stream function is the half-plane stream function of the vorticity. -/\n  stream : ∀ t ∈ times,\n    IsHalfPlaneStream (fun x ↦ sol.vorticity x t) (fun x ↦ sol.streamFunction x t)\n  /-- The normalization (2.9). -/\n  normalization : ∀ t ∈ times,\n    SatisfiesRescalingNormalizationAt sol spatialRate vorticityRate temperatureRate t\n  /-- The dilation rate is continuous in time. -/\n  spatialRate_continuousOn : ContinuousOn spatialRate times\n  /-- The vorticity rate is continuous in time. -/\n  vorticityRate_continuousOn : ContinuousOn vorticityRate times\n  /-- The supports are bounded uniformly on compact intervals of times. -/\n  support : HalfPlane.HasBoundedSupportOn sol times",
+            "line": 165
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Interfaces/Statements.lean",
+            "fragment": "L165"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.IsUniqueRescaledSolution",
+        "module": "BoussinesqBlowup.Boundary.Interfaces.Statements"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.IsUniqueRescaledSolution",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def IsUniqueRescaledSolution (sol : VorticityStreamFields) (ω₀ θ₀ : ℝ^2 → ℝ) : Prop :=\n  ∀ (k : ℕ) (α : ℝ≥0) (T : ℝ≥0∞) (sol' : VorticityStreamFields) (cl cω cθ : ℝ → ℝ), 2 ≤ k →\n    IsNormalizedRescaledSolutionOn sol' cl cω cθ (HalfPlane.lifeSpan T) →\n    HasInitialData sol' ω₀ θ₀ → (∀ t ∈ HalfPlane.lifeSpan T, IsAdmissibleAt k α sol' t) →\n    ∀ t ∈ HalfPlane.lifeSpan T, ∀ x : ℝ^2, 0 ≤ x 1 →\n      sol'.vorticity x t = sol.vorticity x t ∧ sol'.temperature x t = sol.temperature x t",
+            "line": 229
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Interfaces/Statements.lean",
+            "fragment": "L229"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.isUniqueRescaledSolution",
+        "module": "BoussinesqBlowup.Boundary.WellPosedness.Uniqueness"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.isUniqueRescaledSolution",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem isUniqueRescaledSolution {k : ℕ} {α : ℝ≥0} {ω₀ θ₀ : ℝ^2 → ℝ}\n    {sol : VorticityStreamFields} {cl cω cθ : ℝ → ℝ} (hk : 2 ≤ k)\n    (hsol : IsNormalizedRescaledSolutionOn sol cl cω cθ (Ici 0)) (hd : HasInitialData sol ω₀ θ₀)\n    (hadm : ∀ t, 0 ≤ t → IsAdmissibleAt k α sol t) : IsUniqueRescaledSolution sol ω₀ θ₀ := by",
+            "line": 542
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/WellPosedness/Uniqueness.lean",
+            "fragment": "L542"
           }
         }
       }
@@ -643,12 +724,12 @@
           },
           "snippet": {
             "text": "theorem traces_eq_profile (hP : P.Spec) {t : ℝ} (ht : t ∈ lifeSpan T) :\n    vorticityXAtOrigin sol t = xDerivAtOrigin P.vorticity ∧\n      temperatureXXAtOrigin sol t = xxDerivAtOrigin P.temperature := by",
-            "line": 211
+            "line": 207
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Stability/SplitState.lean",
-            "fragment": "L211"
+            "fragment": "L207"
           }
         }
       }

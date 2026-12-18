@@ -77,12 +77,12 @@
           },
           "snippet": {
             "text": "theorem exists_smooth_admissibleData (hP : P.Spec) (hcl : 0 < P.spatialRate)\n    (hχ : IsTruncationCutoff χ) (hν : 1 ≤ ν) :\n    ∃ ω₀ θ₀ a₀ : ℝ^2 → ℝ, ContDiff ℝ ∞ ω₀ ∧ ContDiff ℝ ∞ θ₀ ∧ ContDiff ℝ ∞ a₀ ∧\n      (∀ x, ω₀ (coordinateReflection 0 x) = -ω₀ x) ∧\n      (∀ x, θ₀ (coordinateReflection 0 x) = θ₀ x) ∧\n      (∀ x, a₀ (coordinateReflection 0 x) = a₀ x) ∧\n      (∀ x : ℝ^2, 2 * ν ≤ ‖x‖ → ω₀ x = 0 ∧ θ₀ x = 0 ∧ a₀ x = 0) ∧\n      (∀ x : ℝ^2, θ₀ x = a₀ x ^ 2) ∧\n      (∀ (k : ℕ) (α : ℝ≥0), α ≤ 1 → IsAdmissibleData ν (2 * ν) k α ω₀ θ₀) ∧\n      (∀ r, 0 ≤ r → r < ν → ∃ x : ℝ^2, 0 ≤ x 1 ∧ r < ‖x‖ ∧ (ω₀ x ≠ 0 ∨ θ₀ x ≠ 0)) ∧\n      modifiedEnergy ν (PerturbationState.ofScalars\n          (fun x ↦ ω₀ x - (truncatedProfile P χ ν).1 x)\n          (fun x ↦ θ₀ x - (truncatedProfile P χ ν).2 x)) <\n        ENNReal.ofReal energyThreshold := by",
-            "line": 698
+            "line": 699
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Boundary/Blowup/InitialData.lean",
-            "fragment": "L698"
+            "fragment": "L699"
           }
         }
       }

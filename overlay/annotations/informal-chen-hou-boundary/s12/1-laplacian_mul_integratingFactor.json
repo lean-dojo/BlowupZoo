@@ -6,25 +6,25 @@
     {
       "type": "pdf",
       "uri": "../../../literature/informal/chen-hou-boundary.pdf",
-      "sha256": "f585e1c0eafb21d4449b2d47a24e29ea156c3ab287037edeed5cb78a8cf42d79",
+      "sha256": "5541143e456ef0a59a33ef981deb3b1f56666dc6884fd409e1c93c4e9d1e5917",
       "citation": {
         "id": "informal-chen-hou-boundary",
         "type": "report",
         "title": "Finite-time blowup at a wall, conditional on profile bounds"
       },
       "location": {
-        "page": 11,
-        "rect": [0.117158, 0.417944, 0.377897, 0.060401]
+        "page": 13,
+        "rect": [0.117158, 0.452158, 0.377897, 0.060403]
       },
       "title": "Section 12: The velocity felt at the wall",
       "extensions": {
         "org.mathlib-initiative.formal-companion.overlay": {
           "source_id": "informal-chen-hou-boundary",
-          "bytes": 263017,
-          "physical_page_count": 27,
+          "bytes": 312723,
+          "physical_page_count": 34,
           "quads": [
-            [0.166995, 0.417944, 0.495055, 0.417944, 0.495055, 0.448825, 0.166995, 0.448825],
-            [0.117158, 0.453777, 0.372778, 0.453777, 0.372778, 0.478345, 0.117158, 0.478345]
+            [0.166995, 0.452158, 0.495055, 0.452158, 0.495055, 0.483039, 0.166995, 0.483039],
+            [0.117158, 0.487993, 0.393377, 0.487993, 0.393377, 0.512561, 0.117158, 0.512561]
           ]
         }
       }
@@ -102,12 +102,12 @@
           },
           "snippet": {
             "text": "theorem neg_laplacian_localizedStream (hc : 0 < c) (hi : 1 ≤ i) {ω φ : ℝ^2 → ℝ}\n    (hφ : IsRescaledStream c ω φ) {x : ℝ^2} (hx : 0 < x 1) :\n    -laplacian (fun y ↦ weightedStream c φ y * localCutoff c i y) x =\n      localCutoff c i x * weightedVorticity c ω x - commutatorSource c i φ x -\n        potentialSource c i φ x := by",
-            "line": 450
+            "line": 463
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Boundary/Localized/Setting.lean",
-            "fragment": "L450"
+            "fragment": "L463"
           }
         }
       }
@@ -129,12 +129,12 @@
           },
           "snippet": {
             "text": "theorem localizedStream_eqOn_greenPotential (hc : 0 < c) (hi : 1 ≤ i) {ω φ : ℝ^2 → ℝ}\n    (hφ : IsRescaledStream c ω φ) :\n    EqOn (fun x ↦ weightedStream c φ x * localCutoff c i x)\n      (halfSpaceGreenPotential fun y ↦\n        localCutoff c i y * weightedVorticity c ω y - commutatorSource c i φ y -\n          potentialSource c i φ y)\n      (closure (HalfSpace.upper 2)) := by",
-            "line": 503
+            "line": 516
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Boundary/Localized/Setting.lean",
-            "fragment": "L503"
+            "fragment": "L516"
           }
         }
       }
@@ -237,13 +237,13 @@
           },
           "snippet": {
             "text": "theorem exists_hessian_localizedStream_sub_le {α β : ℝ} (hα : 0 < α) (hβ : 0 < β)\n    (hβ1 : β < 1) :\n    ∃ ν C : ℝ, 0 < ν ∧ ν < 1 / 32 ∧ 0 ≤ C ∧\n      ∀ ⦃c S M : ℝ⦄ ⦃ω φ : ℝ^2 → ℝ⦄, IsSupportedRescaledStream c S ω φ → c * (1 + S) < ν →\n        (∀ y : ℝ^2, 0 < y 1 → |weightedVorticity c ω y| * (‖y‖ ^ (-α) + ‖y‖ ^ β) ≤ M) →\n        (∀ x : ℝ^2, 0 < x 1 → ‖x‖ ≤ cutoffRadius c 2 / 2 →\n          ContDiffAt ℝ 2 (halfSpaceGreenPotential (weightedVorticity c ω)) x ∧\n          ∀ i j : Fin 2,\n            |(∂[i] (∂[j] (fun y ↦ weightedStream c φ y * localCutoff c 2 y))) x -\n              (∂[i] (∂[j] (halfSpaceGreenPotential (weightedVorticity c ω)))) x| ≤\n              C * c ^ β * M) ∧\n        (∂[(0 : Fin 2)] (∂[(1 : Fin 2)] (weightedStream c φ))) 0 =\n          (∂[(0 : Fin 2)] (∂[(1 : Fin 2)] φ)) 0 ∧\n        |(∂[(0 : Fin 2)] (∂[(1 : Fin 2)] (weightedStream c φ))) 0 -\n  …",
-            "line": 1433,
+            "line": 1446,
             "truncated": true
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Boundary/Localized/Hessian.lean",
-            "fragment": "L1433"
+            "fragment": "L1446"
           }
         }
       }
@@ -292,12 +292,12 @@
           },
           "snippet": {
             "text": "theorem exists_weightedStream_sub_mixed_le {α β : ℝ} (hα : 0 < α) (hα2 : α < 2) (hβ : 0 < β) :\n    ∃ ν C : ℝ, 0 < ν ∧ ν < 1 / 32 ∧ 0 ≤ C ∧\n      ∀ ⦃c S M : ℝ⦄ ⦃ω φ : ℝ^2 → ℝ⦄, IsSupportedRescaledStream c S ω φ → c * (1 + S) < ν →\n        (∀ y : ℝ^2, 0 < y 1 → |weightedVorticity c ω y| * (‖y‖ ^ (-α) + ‖y‖ ^ β) ≤ M) →\n        ∀ x : ℝ^2, 0 ≤ x 1 → ‖x‖ ≤ 2 →\n          ‖fderiv ℝ (fun y ↦ weightedStream c φ y -\n              (∂[(0 : Fin 2)] (∂[(1 : Fin 2)] (weightedStream c φ))) 0 * (y 0 * y 1)) x‖ ≤\n            C * M * ‖x‖ ^ (1 + α) ∧\n          |weightedStream c φ x -\n              (∂[(0 : Fin 2)] (∂[(1 : Fin 2)] (weightedStream c φ))) 0 * (x 0 * x 1)| ≤\n            C * M * ‖x‖ ^ (2 + α) := by",
-            "line": 526
+            "line": 532
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Boundary/Localized/Expansion.lean",
-            "fragment": "L526"
+            "fragment": "L532"
           }
         }
       }
@@ -319,12 +319,12 @@
           },
           "snippet": {
             "text": "def correctedSource (c : ℝ) (φ : ℝ^2 → ℝ) (x : ℝ^2) : ℝ :=\n  commutatorSource c 4 φ x + potentialSource c 4 φ x -\n    (∂[(0 : Fin 2)] (∂[(1 : Fin 2)] (potentialSource c 4 φ))) 0 * -laplacian correctionProfile x",
-            "line": 100
+            "line": 102
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Boundary/Localized/CorrectionProfile.lean",
-            "fragment": "L100"
+            "fragment": "L102"
           }
         }
       }
@@ -374,12 +374,12 @@
           },
           "snippet": {
             "text": "theorem weightedNorms_le_of_pointwise {Z : ℝ^2 → ℝ} {D E K : ℝ} (hK : 0 ≤ K) (hE : 0 ≤ E)\n    (hED : E ≤ D) (hZd : ∀ x ∈ quadrant, DifferentiableAt ℝ Z x)\n    (h1 : ∀ x ∈ quadrant, ‖x‖ ≤ 1 → |Z x| ≤ K * D * x 0 * ‖x‖ ^ 2)\n    (h2 : ∀ x ∈ quadrant, ‖x‖ ≤ 1 → ‖fderiv ℝ Z x‖ ≤ K * D * ‖x‖ ^ 2)\n    (h3 : ∀ x ∈ quadrant, 1 ≤ ‖x‖ → |Z x| * ‖x‖ ^ (1 / 16 : ℝ) ≤ K * D)\n    (h4 : ∀ x ∈ quadrant, |Z x| ≤ K * E * x 0)\n    (h5 : ∀ x ∈ quadrant, ‖fderiv ℝ Z x‖ ≤ K * E) :\n    weightedNorm Z (decayWeight 0) ≤ ENNReal.ofReal (27 * K * D) ∧\n      weightedNorm Z (growWeight 0) ≤ ENNReal.ofReal (27 * K * D) ∧\n      weightedHolder 0 Z ≤ ENNReal.ofReal (27 * K * D) := by",
-            "line": 464
+            "line": 471
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Boundary/Localized/SourceNorm.lean",
-            "fragment": "L464"
+            "fragment": "L471"
           }
         }
       }
@@ -455,12 +455,12 @@
           },
           "snippet": {
             "text": "theorem exists_sourceNorm_mainSource_sub_le :\n    ∃ ν C : ℝ, 0 < ν ∧ ν < 1 / 32 ∧ 0 ≤ C ∧\n      ∀ ⦃c S M : ℝ⦄ ⦃ω φ : ℝ^2 → ℝ⦄, IsSupportedRescaledStream c S ω φ → c * (1 + S) < ν →\n        sourceNorm ω ≤ ENNReal.ofReal M → (∀ y : ℝ^2, 0 < y 1 → |ω y| ≤ M * ‖y‖) →\n        sourceNorm (fun x ↦ mainSource c ω φ x - ω x) ≤ ENNReal.ofReal (C * c * S * M) ∧\n          sourceNorm (mainSource c ω φ) ≤ ENNReal.ofReal (C * M) := by",
-            "line": 471
+            "line": 479
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Boundary/Velocity/MainTermsNorm.lean",
-            "fragment": "L471"
+            "fragment": "L479"
           }
         }
       }
@@ -536,12 +536,12 @@
           },
           "snippet": {
             "text": "theorem exists_hessian_expansion : ∃ C : ℝ, 0 ≤ C ∧ ∀ ⦃Ω : ℝ^2 → ℝ⦄ ⦃M : ℝ⦄, IsSource Ω M →\n    (∀ x : ℝ^2, 0 < x 1 → ‖x‖ ≤ 1 → ∀ k l : Fin 2,\n      |(∂[l] (∂[k] (quadrantPotential Ω))) x -\n          (mixedCoefficient Ω * (if k = l then 0 else 1) +\n            quarticCoefficient Ω * quarticHessian k l x)| ≤ C * M * ‖x‖ ^ (5 / 2 : ℝ)) ∧\n    ∀ x : ℝ^2, 0 < x 1 → ∀ k l : Fin 2,\n      |(∂[l] (∂[k] (quadrantPotential Ω))) x - mixedCoefficient Ω * (if k = l then 0 else 1)| ≤\n        C * M * min (‖x‖ ^ 2) 1 := by",
-            "line": 143
+            "line": 145
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Boundary/Velocity/HessianExpansion.lean",
-            "fragment": "L143"
+            "fragment": "L145"
           }
         }
       }
@@ -563,12 +563,12 @@
           },
           "snippet": {
             "text": "theorem abs_coefficients_le (hM : 0 ≤ M) (hc : ContinuousOn Ω {y | 0 ≤ y 1})\n    (hodd : ∀ y, 0 ≤ y 1 → Ω (𝐑 0 y) = -Ω y)\n    (h : weightedNorm Ω (growWeight 0) ≤ ENNReal.ofReal M) :\n    |mixedCoefficient Ω| ≤ 66 * M ∧ |quarticCoefficient Ω| ≤ 77 * M := by",
-            "line": 185
+            "line": 187
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Boundary/Velocity/HessianExpansion.lean",
-            "fragment": "L185"
+            "fragment": "L187"
           }
         }
       }
@@ -590,12 +590,12 @@
           },
           "snippet": {
             "text": "theorem exists_abs_correctedHessian_sub_le (hχ : ContDiff ℝ 1 χ₀) (hρ₀ : 0 < ρ₀)\n    (h₁ : ∀ x : ℝ^2, ‖x‖ ≤ ρ₀ → χ₀ x = 1) (h₀ : ∀ x : ℝ^2, ρ₁ ≤ ‖x‖ → χ₀ x = 0) :\n    ∃ C : ℝ, 0 ≤ C ∧ ∀ ⦃Ω : ℝ^2 → ℝ⦄ ⦃M : ℝ⦄, IsSource Ω M → ∀ k l : Fin 2,\n      (∀ x : ℝ^2, 0 < x 1 → holderWeight 0 x * |correctedHessian χ₀ Ω k l x| ≤ C * M) ∧\n      ∀ x z : ℝ^2, 0 < x 1 → 0 < z 1 →\n        |holderWeight 0 x * correctedHessian χ₀ Ω k l x -\n            holderWeight 0 z * correctedHessian χ₀ Ω k l z| ≤\n          C * M * ‖x - z‖ ^ (1 / 2 : ℝ) := by",
-            "line": 513
+            "line": 648
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Boundary/Velocity/HessianHolder.lean",
-            "fragment": "L513"
+            "fragment": "L648"
           }
         }
       }

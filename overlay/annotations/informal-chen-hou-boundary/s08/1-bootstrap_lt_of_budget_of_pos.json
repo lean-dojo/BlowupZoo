@@ -6,25 +6,25 @@
     {
       "type": "pdf",
       "uri": "../../../literature/informal/chen-hou-boundary.pdf",
-      "sha256": "f585e1c0eafb21d4449b2d47a24e29ea156c3ab287037edeed5cb78a8cf42d79",
+      "sha256": "5541143e456ef0a59a33ef981deb3b1f56666dc6884fd409e1c93c4e9d1e5917",
       "citation": {
         "id": "informal-chen-hou-boundary",
         "type": "report",
         "title": "Finite-time blowup at a wall, conditional on profile bounds"
       },
       "location": {
-        "page": 8,
-        "rect": [0.117158, 0.505697, 0.479797, 0.060402]
+        "page": 10,
+        "rect": [0.117158, 0.083773, 0.479797, 0.060402]
       },
       "title": "Section 8: Why the threshold cannot be reached",
       "extensions": {
         "org.mathlib-initiative.formal-companion.overlay": {
           "source_id": "informal-chen-hou-boundary",
-          "bytes": 263017,
-          "physical_page_count": 27,
+          "bytes": 312723,
+          "physical_page_count": 34,
           "quads": [
-            [0.153798, 0.505697, 0.596955, 0.505697, 0.596955, 0.536578, 0.153798, 0.536578],
-            [0.117158, 0.541531, 0.39064, 0.541531, 0.39064, 0.566099, 0.117158, 0.566099]
+            [0.153798, 0.083773, 0.596955, 0.083773, 0.596955, 0.114654, 0.153798, 0.114654],
+            [0.117158, 0.119607, 0.449094, 0.119607, 0.449094, 0.144175, 0.117158, 0.144175]
           ]
         }
       }
@@ -102,12 +102,12 @@
           },
           "snippet": {
             "text": "theorem jetDefect_eq_zero_of_jets (A : VelocityApproximation) {W W₂ : PerturbationState}\n    {ψ : ℝ^2 → ℝ} (hs : streamStrain ψ = strainAtOrigin W.omega)\n    (hJ : W.originJet = W₂.originJet)\n    (hW₂ : ∀ j, Boussinesq.IsSmoothToBoundary 3 (W₂.component j))\n    (h₂ : ∀ j, VanishesToOrder 2 (W₂.component j))\n    (hA : A.IsRegular P) :\n    P.jetDefect A W W₂ ψ = 0 := by",
-            "line": 690
+            "line": 727
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Stability/JetDefect.lean",
-            "fragment": "L690"
+            "fragment": "L727"
           }
         }
       }
@@ -129,12 +129,12 @@
           },
           "snippet": {
             "text": "theorem hasDerivWithinAt_mul_weight (A : VelocityApproximation) {W₁ : ℝ → PerturbationState}\n    {W W₂ R : PerturbationState} {ψ₁ ψ ρ : ℝ^2 → ℝ} {i : Fin 3} {x : ℝ^2} {s : Set ℝ} {t : ℝ}\n    (hx : x ∈ upperHalfPlane)\n    (h : HasDerivWithinAt (fun τ ↦ (W₁ τ).component i x)\n      (-advectiveDerivativeWithin P.numericalTransport ((W₁ t).component i) {y | 0 ≤ y 1} x +\n        P.numericalRate i x * (W₁ t).component i x + P.modifiedForcing A (W₁ t) W W₂ R ψ₁ ψ i x)\n      s t)\n    (hf : DifferentiableAt ℝ ((W₁ t).component i) x) (hρ : DifferentiableAt ℝ ρ x)\n    (hρ0 : ρ x ≠ 0) :\n    HasDerivWithinAt (fun τ ↦ (W₁ τ).component i x * ρ x)\n      (-advectiveDerivative (P.modifiedTransport ψ) (fun y ↦ (W₁ t).component i y * ρ y) x +\n        P.dampingCoefficient i ρ x * ((W₁ t).component i x * ρ x) +\n        P.weightedForcing A (W₁ t) W W₂ R ψ₁ ψ ρ i x) s t := by",
-            "line": 183
+            "line": 182
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Stability/WeightedForcing.lean",
-            "fragment": "L183"
+            "fragment": "L182"
           }
         }
       }
@@ -156,12 +156,12 @@
           },
           "snippet": {
             "text": "theorem FrozenProfile.abs_weightedForcing_le (P : FrozenProfile) (A : VelocityApproximation)\n    {W₁ W W₂ R : PerturbationState} {ψ₁ ψ ρ : ℝ^2 → ℝ} (hW : W = W₁ + W₂) (hx : 0 ≤ x 1)\n    (hW₁ : ∀ j, DifferentiableWithinAt ℝ (W₁.component j) {y | 0 ≤ y 1} x)\n    (hW₂ : ∀ j, DifferentiableWithinAt ℝ (W₂.component j) {y | 0 ≤ y 1} x) (hρ : 0 ≤ ρ x)\n    {i : Fin 3} (hκ : P.jetDefect A W W₂ ψ i = 0) (hJ : W.originJet i = W₂.originJet i) :\n    |P.weightedForcing A W₁ W W₂ R ψ₁ ψ ρ i x| ≤\n      |(P.modifiedBadTerm A W₁ ψ₁).component i x| * ρ x +\n        |(stretchTerm (P.modifiedVelocity ψ) (P.modifiedStrain ψ) W₁).component i x| * ρ x +\n        |(P.modifiedNonlinearTerm W₂ ψ).component i x| * ρ x +\n        |(P.localResidual A).component i x| * ρ x +\n        |(P.localResidualOperator R W₂).component i x| * ρ x +\n        |(P.modifiedVelocity ψ .u x * (∂[(0 : Fin 2)] ρ) x +\n            P.modifiedVelocity ψ .v x * (∂[(1 : Fin 2)] ρ) x) / ρ x| *\n          |W₁.component i x * ρ x| := by",
-            "line": 550
+            "line": 546
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Stability/WeightedForcing.lean",
-            "fragment": "L550"
+            "fragment": "L546"
           }
         }
       }
@@ -183,12 +183,12 @@
           },
           "snippet": {
             "text": "theorem exists_isTangentLipschitzField (hP : P.Spec) {t₀ : ℝ} (ht₀ : t₀ ∈ lifeSpan T)\n    (h0 : 0 < t₀) {a b : ℝ} (ha : 0 ≤ a) (hb : b ≤ t₀) :\n    ∃ K : ℝ≥0, IsTangentLipschitzField univ\n      (fun t ↦ P.modifiedTransport (perturbationStream P sol t)) a b K := by",
-            "line": 223
+            "line": 224
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Stability/SolutionTransport.lean",
-            "fragment": "L223"
+            "fragment": "L224"
           }
         }
       }
@@ -210,13 +210,13 @@
           },
           "snippet": {
             "text": "theorem solvesAlongPaths_holder_table (b : StabilityTables) (A : VelocityApproximation)\n    {W₁ W : ℝ → PerturbationState} {ψ₁ : ℝ → ℝ^2 → ℝ} {j : Fin 3} {U : ℝ → ℝ^2 → ℝ^2}\n    {T : ℝ} {K : ℝ≥0}\n    (hb : IsTangentLipschitzField univ (fun t x ↦ P.numericalTransport x + U t x) 0 T K)\n    {R : ℝ^2 → ℝ → ℝ} {f' : ℝ^2 → ℝ → ℝ^2 × ℝ →L[ℝ] ℝ}\n    (hcont : ContinuousOn (Function.uncurry fun x t ↦ (W₁ t).component j x)\n      (quadrant ×ˢ Icc 0 T))\n    (hf : ∀ t ∈ Ico 0 T, ∀ x ∈ quadrant, HasFDerivWithinAt\n      (Function.uncurry fun x t ↦ (W₁ t).component j x) (f' x t) (quadrant ×ˢ Ici t) (x, t))\n    (heq : ∀ t ∈ Ico 0 T, ∀ x ∈ quadrant,\n      f' x t (P.numericalTransport x + U t x, 1) =\n        P.numericalRate j x * (W₁ t).component j x + R x t) :\n    SolvesAlongPaths (EnergyComponent.holder j).domain\n      (fun q _ ↦ -P.holderDampingCoefficient j (if b.holderBase j q.1 q.2 then q.1 else q.2)\n  …",
-            "line": 424,
+            "line": 407,
             "truncated": true
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Stability/HolderEstimate.lean",
-            "fragment": "L424"
+            "fragment": "L407"
           }
         }
       }
@@ -265,12 +265,12 @@
           },
           "snippet": {
             "text": "theorem isStrainRegular {t : ℝ} (ht : t ∈ Icc 0 S.horizon) {q : ℝ^2 → ℝ}\n    (hq : IsStrainWeight q) (j : Fin 2) :\n    P.IsStrainRegular D.approx (S.remainder t) (S.perturbation t) (S.finiteRankPart t)\n      (S.residual t) (S.remainderStream t) (S.stream t) q j := by",
-            "line": 814
+            "line": 793
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Stability/StrainRegularity.lean",
-            "fragment": "L814"
+            "fragment": "L793"
           }
         }
       }
@@ -292,12 +292,12 @@
           },
           "snippet": {
             "text": "theorem FrozenProfile.abs_modifiedStrain_le (P : FrozenProfile) {W : PerturbationState}\n    {ψ : ℝ^2 → ℝ} (hs : streamStrain ψ = strainAtOrigin W.omega)\n    (hε : streamStrain P.poissonErrorStream = P.poissonStrain)\n    (hE : energy₄ W₁ W ≤ ENNReal.ofReal E) (hE0 : 0 ≤ E) :\n    |P.modifiedStrain ψ| ≤ scalarScale 2 * E + |P.poissonStrain| :=",
-            "line": 271
+            "line": 270
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Stability/GrowingWeights.lean",
-            "fragment": "L271"
+            "fragment": "L270"
           }
         }
       }
@@ -318,13 +318,13 @@
             "kind": "theorem"
           },
           "snippet": {
-            "text": "theorem IsSplit.coefficientBounds (hS : S.IsSplit) (hP : P.Spec) (C : Certificates P D B)\n    (h : IsAdmissibleHistory P k α ω₀ θ₀ T S.sol cl cω cθ)\n    (hT₀ : S.horizon ∈ lifeSpan T) {t : ℝ} (ht : t ∈ Icc 0 S.horizon)\n    (hmax : runningMax S.energy t < ENNReal.ofReal energyThreshold) :\n    ∀ s ∈ Icc 0 t, (∀ i, |D.approx.functional i (S.remainder s).omega| ≤\n        B.velocity.functional i * energyThreshold) ∧\n      |strainAtOrigin (S.remainder s).omega| ≤ (vorticityStrainScale : ℝ) * energyThreshold ∧\n      ∀ k, |P.nonlinearFunctional (S.perturbation s) k| ≤\n        B.scalar.nonlinearMode k * energyThreshold := by",
-            "line": 307
+            "text": "theorem IsSplit.coefficientBounds (hS : S.IsSplit) (hP : P.Spec) (C : Certificates P D B)\n    (h : IsAdmissibleHistory P k α ω₀ θ₀ T S.sol cl cω cθ)\n    (hT₀ : S.horizon ∈ lifeSpan T) {t : ℝ} (ht : t ∈ Icc 0 S.horizon)\n    (hmax : runningMax S.energy t < ENNReal.ofReal energyThreshold) :\n    ∀ s ∈ Icc 0 t, (∀ i, |D.approx.functional i (S.remainder s).omega| ≤\n        B.velocity.functional i * energyThreshold) ∧\n      |strainAtOrigin (S.remainder s).omega| ≤ (vorticityStrainScale : ℝ) * energyThreshold ∧\n      ∀ k, |P.nonlinearFunctional (S.perturbation s) k.castSucc| ≤\n        B.scalar.nonlinearMode k * energyThreshold := by",
+            "line": 311
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Stability/FiniteRankStability.lean",
-            "fragment": "L307"
+            "fragment": "L311"
           }
         }
       }
@@ -346,12 +346,12 @@
           },
           "snippet": {
             "text": "theorem IsSplit.dominates (hS : S.IsSplit) (hP : P.Spec) (C : Certificates P D B)\n    (h : IsAdmissibleHistory P k α ω₀ θ₀ T S.sol cl cω cθ)\n    (hT₀ : S.horizon ∈ lifeSpan T) {t : ℝ} (ht : t ∈ Icc 0 S.horizon)\n    (hmax : runningMax S.energy t < ENNReal.ofReal energyThreshold) {x : ℝ^2}\n    (hx : x ∈ quadrant) :\n    B.forcing.Dominates P D.approx (S.finiteRankPart t) (S.residual t) (S.stream t) x := by",
-            "line": 340
+            "line": 364
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Stability/FiniteRankStability.lean",
-            "fragment": "L340"
+            "fragment": "L364"
           }
         }
       }
@@ -373,12 +373,12 @@
           },
           "snippet": {
             "text": "theorem IsSplit.nonlinearBounded (hS : S.IsSplit) (hP : P.Spec) (C : Certificates P D B)\n    (h : IsAdmissibleHistory P k α ω₀ θ₀ T S.sol cl cω cθ) (hT₀ : S.horizon ∈ lifeSpan T)\n    {t : ℝ} (ht : t ∈ Icc 0 S.horizon)\n    (hmax : runningMax S.energy t < ENNReal.ofReal energyThreshold) :\n    S.IsNonlinearBounded B t :=",
-            "line": 354
+            "line": 384
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Stability/SplitNonlinearBounds.lean",
-            "fragment": "L354"
+            "fragment": "L384"
           }
         }
       }
@@ -400,12 +400,120 @@
           },
           "snippet": {
             "text": "theorem IsSplit.holderNonlinear (hS : S.IsSplit) (hP : P.Spec) (C : Certificates P D B)\n    (h : IsAdmissibleHistory P k α ω₀ θ₀ T S.sol cl cω cθ)\n    (hT₀ : S.horizon ∈ lifeSpan T) {t : ℝ} (ht : t ∈ Icc 0 S.horizon)\n    (hmax : runningMax S.energy t < ENNReal.ofReal energyThreshold) (j : Fin 3) {x z : ℝ^2}\n    (hx : x ∈ quadrant) (hz : z ∈ quadrant) (hxz : x 0 ≤ z 0) (hne : x ≠ z) :\n    (holderScale j : ℝ) * |P.holderNonlinearForcing j (S.velocity t)\n      (fun y ↦ (S.remainder t).component j y * holderWeight j y)\n      (fun y ↦ S.holderForcing j y t -\n        (P.modifiedBadTerm D.approx (S.remainder t) (S.remainderStream t)).component j y) x z| ≤\n        B.stability.nonlinearHolder j x z := by",
-            "line": 435
+            "line": 462
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Stability/FiniteRankStability.lean",
-            "fragment": "L435"
+            "fragment": "L462"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.FiniteRankData.SeparatedSolution.abs_offset_sub_residual_edge_le",
+        "module": "BoussinesqBlowup.Boundary.FiniteRank.ResidualPaths.Formal.Edge"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.FiniteRankData.SeparatedSolution.abs_offset_sub_residual_edge_le",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem abs_offset_sub_residual_edge_le {P : FrozenProfile} {D : FiniteRankData}\n    (hP : P.Spec) (R : D.SeparatedSolution)\n    (hreg : ∀ m k j, ContDiffOn ℝ 3 ((R.field m k).component j) {y | 0 ≤ y 1})\n    (hE : D.HasWeakEvolution P) {a : D.Mode → ℝ → ℝ} {t : ℝ} (ht : 0 ≤ t)\n    (ha : ∀ m, ContinuousOn (a m) (Icc 0 t)) {c : D.Mode → ℝ}\n    (hc : ∀ m, ∀ s ∈ Icc 0 t, |a m s| ≤ c m) (j : Fin 3) (x z : ℝ^2) (wx wz offset : ℝ) :\n    let edge := fun H : PerturbationState ↦ H.component j x * wx - H.component j z * wz\n    let atom := fun m ↦ a m t * edge (D.solution m 0 - D.range P m) +\n      if D.stoppingTime m ≤ t then a m (t - D.stoppingTime m) * edge (D.jump m) else 0\n    let G := fun m ↦ P.localEvolutionResidual (D.solution m) (D.solutionStream m)\n    |offset - edge (P.localResidualOperator (residualOperator P D a t)\n      (∑ m, duhamel (a m) (D.solution m) t))| ≤\n      |offset - ∑ m, atom m| +\n        ∑ m, c m * ∫ s in 0..t, |edge (G m s)| := by",
+            "line": 170
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/FiniteRank/ResidualPaths/Formal/Edge.lean",
+            "fragment": "L170"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.FiniteRankData.SeparatedSolution.enorm_residual_edge_le_prefix",
+        "module": "BoussinesqBlowup.Boundary.FiniteRank.ResidualPaths.Formal.Observed"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.FiniteRankData.SeparatedSolution.enorm_residual_edge_le_prefix",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem enorm_residual_edge_le_prefix {P : FrozenProfile} {D : FiniteRankData}\n    (hP : P.Spec) (R : D.SeparatedSolution)\n    (hreg : ∀ m k j, ContDiffOn ℝ 3 ((R.field m k).component j) {y | 0 ≤ y 1})\n    (hE : D.HasWeakEvolution P)\n    {a : D.Mode → ℝ → ℝ} {t q : ℝ} (ht : 0 ≤ t) (hq : 0 ≤ q)\n    (ha : ∀ m, ContinuousOn (a m) (Icc 0 t)) {c : D.Mode → ℝ}\n    (hc : ∀ m, ∀ s ∈ Icc 0 t, |a m s| ≤ q * c m) (j : Fin 3) (x z : ℝ^2) :\n    let F := (P.localResidualOperator (residualOperator P D a t) (D.duhamelSum a t)).component j\n    ‖F x * holderWeight j x - F z * holderWeight j z‖ₑ ≤\n      ENNReal.ofReal q * ENNReal.ofReal (D.prefixEdgePrice P c t j x z) := by",
+            "line": 44
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/FiniteRank/ResidualPaths/Formal/Observed.lean",
+            "fragment": "L44"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.SpaceTimeCertificates.endpointAtom_components",
+        "module": "BoussinesqBlowup.Boundary.FiniteRank.ResidualPaths.Formal.EndpointAtoms"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.SpaceTimeCertificates.endpointAtom_components",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem SpaceTimeCertificates.endpointAtom_components {P : FrozenProfile} {D : FiniteRankData}\n    {sd : ℝ} {b : SpaceTimeBudget D} (hs : SpaceTimeCertificates P D sd b)\n    (m : D.Mode) (j : Fin 3) (x : ℝ^2) :\n    let T := D.stoppingTime m\n    let χ := (secondCorrection (fun _ ↦ 1)).component j x\n    let field := fun t ↦ (D.raw m t).component j x\n    let jet := fun t ↦ (D.raw m t).originJet j\n    ((D.solution m 0 - D.range P m).component j x = field 0 - (D.range P m).component j x -\n      (jet 0 - (D.range P m).originJet j) * χ) ∧\n    (Tendsto field (𝓝[<] T) (𝓝 (field T)) → (D.jump m).component j x = -(field T - jet T * χ)) := by",
+            "line": 79
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/FiniteRank/ResidualPaths/Formal/EndpointAtoms.lean",
+            "fragment": "L79"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.FiniteRankData.SeparatedSolution.residualPair_le_of_certificates",
+        "module": "BoussinesqBlowup.Boundary.FiniteRank.ResidualPaths.Formal.Applications"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.FiniteRankData.SeparatedSolution.residualPair_le_of_certificates",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem residualPair_le_of_certificates {P : FrozenProfile} {D : FiniteRankData} {B : Budgets D}\n    (hP : P.Spec) (R : D.SeparatedSolution) (C : Certificates P D B)\n    (hreg : ∀ m k j, ContDiffOn ℝ 3 ((R.field m k).component j) {y | 0 ≤ y 1})\n    {a : D.Mode → ℝ → ℝ} {t q : ℝ} (ht : 0 ≤ t) (hq : 1 ≤ q)\n    (ha : ∀ m, ContinuousOn (a m) (Icc 0 t))\n    (hc : ∀ m, ∀ s ∈ Icc 0 t, |a m s| ≤ q * (B.spaceTime.coefficient m * energyThreshold))\n    (j : Fin 3) {x z : ℝ^2} (hx : x ∈ quadrant) (hz : z ∈ quadrant) (hxz : x 0 ≤ z 0)\n    (hne : x ≠ z) :\n    let edge := fun H : PerturbationState ↦ H.component j x * holderWeight j x -\n      H.component j z * holderWeight j z\n    let value := edge (P.localResidualOperator (residualOperator P D a t) (D.duhamelSum a t))\n    let w := (holderScale j : ℝ) * holderGap j (x - z)\n    w * |edge (P.localResidual D.approx)| + w * |value| ≤\n      q * B.holderResidualPair j x z := by",
+            "line": 68
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/FiniteRank/ResidualPaths/Formal/Applications.lean",
+            "fragment": "L68"
           }
         }
       }
@@ -426,14 +534,14 @@
             "kind": "theorem"
           },
           "snippet": {
-            "text": "theorem decayBudget {rate : ℝ} (hI : InequalityCertificates P rate bs)\n    (hR : ResidualCertificates P A br) (hL : DecayingWeightLinks P br bf bs)\n    (hc : A.IsRemainderBound bf.vorticityVelocity) (hU : P.IsNonlocalBound A bf.vorticityNonlocal)\n    (hε : streamStrain P.poissonErrorStream = P.poissonStrain)\n    {W₁ W W₂ R : ℝ → PerturbationState} {ψ₁ ψ : ℝ → ℝ^2 → ℝ} {T : ℝ}\n    (hstate : ∀ t ∈ Icc 0 T,\n      runningMax (fun s ↦ energy₄ (W₁ s) (W s)) t < ENNReal.ofReal energyThreshold →\n        IsSplitState P A (W₁ t) (W t) (W₂ t) (ψ₁ t) (ψ t) ∧\n          ∀ x ∈ quadrant, bf.Dominates P A (W₂ t) (R t) (ψ t) x) :\n    ∀ t ∈ Icc 0 T,\n      runningMax (fun s ↦ energy₄ (W₁ s) (W s)) t < ENNReal.ofReal energyThreshold →\n        ∀ (i : Fin 3), ∀ x ∈ (EnergyComponent.decay i).domain,\n          (EnergyComponent.decay i).scale *\n              |P.weightedForcing A (W₁ t) (W t) (W₂ t) (R t) (ψ₁ t) (ψ t) (decayWeight i) i x| ≤\n  …",
-            "line": 517,
+            "text": "theorem decayBudget {rate : ℝ} (hI : InequalityCertificates P rate bs)\n    (hR : ResidualCertificates P A br) (hL : DecayingWeightLinks P br bf bs)\n    (hc : A.IsRemainderBound bf.vorticityVelocity)\n    (hε : streamStrain P.poissonErrorStream = P.poissonStrain)\n    {W₁ W W₂ R : ℝ → PerturbationState} {ψ₁ ψ : ℝ → ℝ^2 → ℝ} {T : ℝ}\n    (hstate : ∀ t ∈ Icc 0 T,\n      runningMax (fun s ↦ energy₄ (W₁ s) (W s)) t < ENNReal.ofReal energyThreshold →\n        IsSplitState P A (W₁ t) (W t) (W₂ t) (ψ₁ t) (ψ t) ∧\n          ∀ x ∈ quadrant, bf.Dominates P A (W₂ t) (R t) (ψ t) x) :\n    ∀ t ∈ Icc 0 T,\n      runningMax (fun s ↦ energy₄ (W₁ s) (W s)) t < ENNReal.ofReal energyThreshold →\n        ∀ (i : Fin 3), ∀ x ∈ (EnergyComponent.decay i).domain,\n          (EnergyComponent.decay i).scale *\n              |P.weightedForcing A (W₁ t) (W t) (W₂ t) (R t) (ψ₁ t) (ψ t) (decayWeight i) i x| ≤\n  …",
+            "line": 506,
             "truncated": true
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Stability/DecayingWeights.lean",
-            "fragment": "L517"
+            "fragment": "L506"
           }
         }
       }
@@ -455,13 +563,13 @@
           },
           "snippet": {
             "text": "theorem axisBudget {rate : ℝ} (hI : InequalityCertificates P rate bs)\n    (hR : ResidualCertificates P A br) (hL : DecayingWeightLinks P br bf bs)\n    (hc : A.IsRemainderBound bf.vorticityVelocity)\n    (hε : streamStrain P.poissonErrorStream = P.poissonStrain)\n    {W₁ W W₂ R : ℝ → PerturbationState} {ψ₁ ψ : ℝ → ℝ^2 → ℝ} {T : ℝ}\n    (hstate : ∀ t ∈ Icc 0 T,\n      runningMax (fun s ↦ energy₄ (W₁ s) (W s)) t < ENNReal.ofReal energyThreshold →\n        IsSplitState P A (W₁ t) (W t) (W₂ t) (ψ₁ t) (ψ t) ∧\n          ∀ x ∈ quadrant, bf.Dominates P A (W₂ t) (R t) (ψ t) x) :\n    ∀ t ∈ Icc 0 T,\n      runningMax (fun s ↦ energy₄ (W₁ s) (W s)) t < ENNReal.ofReal energyThreshold →\n        ∀ x ∈ EnergyComponent.axis.domain,\n          EnergyComponent.axis.scale *\n              |P.weightedForcing A (W₁ t) (W t) (W₂ t) (R t) (ψ₁ t) (ψ t) axisWeight 0 x| ≤\n  …",
-            "line": 551,
+            "line": 540,
             "truncated": true
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Stability/DecayingWeights.lean",
-            "fragment": "L551"
+            "fragment": "L540"
           }
         }
       }
@@ -483,13 +591,13 @@
           },
           "snippet": {
             "text": "theorem growBudget {rate : ℝ} (hI : InequalityCertificates P rate bs)\n    (hR : ResidualCertificates P A br) (hL : GrowingWeightLinks P br bf bs)\n    (hc : A.IsRemainderBound bf.vorticityVelocity)\n    (hε : streamStrain P.poissonErrorStream = P.poissonStrain)\n    {W₁ W W₂ R : ℝ → PerturbationState} {ψ₁ ψ : ℝ → ℝ^2 → ℝ} {T : ℝ}\n    (hstate : ∀ t ∈ Icc 0 T,\n      runningMax (fun s ↦ energy₄ (W₁ s) (W s)) t < ENNReal.ofReal energyThreshold →\n        IsSplitState P A (W₁ t) (W t) (W₂ t) (ψ₁ t) (ψ t) ∧\n          ∀ x ∈ quadrant, bf.Dominates P A (W₂ t) (R t) (ψ t) x) :\n    ∀ t ∈ Icc 0 T,\n      runningMax (fun s ↦ energy₄ (W₁ s) (W s)) t < ENNReal.ofReal energyThreshold →\n        ∀ (i : Fin 3), ∀ x ∈ (EnergyComponent.grow i).domain,\n          (EnergyComponent.grow i).scale *\n              |P.weightedForcing A (W₁ t) (W t) (W₂ t) (R t) (ψ₁ t) (ψ t) (growWeight i) i x| ≤\n  …",
-            "line": 469,
+            "line": 468,
             "truncated": true
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Stability/GrowingWeights.lean",
-            "fragment": "L469"
+            "fragment": "L468"
           }
         }
       }
@@ -511,13 +619,13 @@
           },
           "snippet": {
             "text": "theorem holder_budget {A : VelocityApproximation} {v : VelocityBudget A} {rate : ℝ}\n    {b : StabilityTables} (hineq : InequalityCertificates P rate b)\n    (hlin : HolderLinearCertificates P A v b) (hv : VelocityCertificates A v)\n    {W₁ W : ℝ → PerturbationState} {ψ₁ : ℝ → ℝ^2 → ℝ} {j : Fin 3} {U : ℝ → ℝ^2 → ℝ^2}\n    {R : ℝ^2 → ℝ → ℝ} {T : ℝ}\n    (hodd : ∀ t ∈ Icc 0 T, IsTangentiallyOdd (W₁ t).omega)\n    (hψ₁ : ∀ t ∈ Icc 0 T, IsHalfPlaneStream (W₁ t).omega (ψ₁ t))\n    (hNF : ∀ t ∈ Icc 0 T, runningMax (fun t ↦ energy₄ (W₁ t) (W t)) t <\n        ENNReal.ofReal energyThreshold →\n      ∀ x ∈ quadrant, ∀ z ∈ quadrant, x 0 ≤ z 0 → x ≠ z →\n        (holderScale j : ℝ) * |P.holderNonlinearForcing j (U t)\n          (fun y ↦ (W₁ t).component j y * holderWeight j y)\n          (fun y ↦ R y t - (P.modifiedBadTerm A (W₁ t) (ψ₁ t)).component j y) x z| ≤\n            b.nonlinearHolder j x z) :\n  …",
-            "line": 574,
+            "line": 557,
             "truncated": true
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Stability/HolderEstimate.lean",
-            "fragment": "L574"
+            "fragment": "L557"
           }
         }
       }
@@ -565,13 +673,13 @@
             "kind": "theorem"
           },
           "snippet": {
-            "text": "theorem Certificates.componentBudget_le (C : Certificates P D B) (c : EnergyComponent)\n    {p : c.Point} (hp : p ∈ c.domain) (t : ℝ) :\n    P.componentBudget D B c p t ≤ P.budgetBound D B ∧\n      P.componentBudget D B c p t ≤\n        P.componentDamping D B c p t * energyThreshold - B.stabilityMargin := by",
-            "line": 180
+            "text": "theorem Certificates.componentBudget_le (hP : P.Spec) (C : Certificates P D B)\n    (c : EnergyComponent) {p : c.Point} (hp : p ∈ c.domain) (t : ℝ) :\n    P.componentBudget D B c p t ≤ P.budgetBound D B ∧\n      P.componentBudget D B c p t ≤\n        P.componentDamping D B c p t * energyThreshold - B.stabilityMargin := by",
+            "line": 183
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Stability/Margins.lean",
-            "fragment": "L180"
+            "fragment": "L183"
           }
         }
       }
@@ -592,13 +700,13 @@
             "kind": "theorem"
           },
           "snippet": {
-            "text": "theorem inequalityCertificates_glue (hB : BoxCertificates P br bf A v rate b Y bS.separation)\n    (hF : FarFieldCertificates P br bf bF rate Y)\n    (hS : SeparatedPairCertificates P A v bS rate Y Y₂)\n    (hP : FarPairCertificates P A v bP rate Y₂) (hbf : bf.Nonneg) :\n    InequalityCertificates P rate (b.glue P br bf A v Y Y₂ bF bS bP) := by",
-            "line": 199
+            "text": "theorem inequalityCertificates_glue (spec : P.Spec)\n    (hB : BoxCertificates P br bf A v rate b Y bS.separation)\n    (hF : FarFieldCertificates P br bf bF rate Y)\n    (hS : SeparatedPairCertificates P A v bS rate Y Y₂)\n    (hP : FarPairCertificates P A v bP rate Y₂) (hvF : bF.IsVelocityBound P Y)\n    (hbf : bf.Nonneg) :\n    InequalityCertificates P rate (b.glue P br bf A v rate Y Y₂ bS bP) := by",
+            "line": 560
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Stability/FarFieldGlue.lean",
-            "fragment": "L199"
+            "fragment": "L560"
           }
         }
       }
@@ -619,13 +727,13 @@
             "kind": "theorem"
           },
           "snippet": {
-            "text": "theorem inequality (C : Certificates P D B) : InequalityCertificates P B.rate B.stability := by",
-            "line": 404
+            "text": "theorem inequality (hP : P.Spec) (C : Certificates P D B) :\n    InequalityCertificates P B.rate B.stability := by",
+            "line": 787
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Stability/FarFieldGlue.lean",
-            "fragment": "L404"
+            "fragment": "L787"
           }
         }
       }
@@ -646,13 +754,13 @@
             "kind": "theorem"
           },
           "snippet": {
-            "text": "theorem decayingWeight (C : Certificates P D B) :\n    DecayingWeightLinks P B.residual B.forcing B.stability := by",
-            "line": 413
+            "text": "theorem decayingWeight (C : Certificates P D B) :\n    DecayingWeightLinks P (B.residual P) B.forcing B.stability := by",
+            "line": 799
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Stability/FarFieldGlue.lean",
-            "fragment": "L413"
+            "fragment": "L799"
           }
         }
       }
@@ -673,13 +781,13 @@
             "kind": "theorem"
           },
           "snippet": {
-            "text": "theorem growingWeight (C : Certificates P D B) :\n    GrowingWeightLinks P B.residual B.forcing B.stability := by",
-            "line": 423
+            "text": "theorem growingWeight (C : Certificates P D B) :\n    GrowingWeightLinks P (B.residual P) B.forcing B.stability := by",
+            "line": 809
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Stability/FarFieldGlue.lean",
-            "fragment": "L423"
+            "fragment": "L809"
           }
         }
       }
@@ -701,12 +809,12 @@
           },
           "snippet": {
             "text": "theorem holderLinear (C : Certificates P D B) :\n    HolderLinearCertificates P D.approx B.velocity B.stability := by",
-            "line": 433
+            "line": 819
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Stability/FarFieldGlue.lean",
-            "fragment": "L433"
+            "fragment": "L819"
           }
         }
       }
@@ -727,13 +835,13 @@
             "kind": "theorem"
           },
           "snippet": {
-            "text": "theorem nonlinearHolder (C : Certificates P D B) :\n    NonlinearHolderCertificates B.nonlinearHolder B.stability := by",
-            "line": 444
+            "text": "theorem nonlinearHolder (C : Certificates P D B) :\n    NonlinearHolderCertificates (B.nonlinearHolder P) B.stability := by",
+            "line": 830
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Stability/FarFieldGlue.lean",
-            "fragment": "L444"
+            "fragment": "L830"
           }
         }
       }
@@ -754,13 +862,13 @@
             "kind": "theorem"
           },
           "snippet": {
-            "text": "theorem farField_grow (hF : FarFieldCertificates P br bf b rate Y) (hbf : bf.Nonneg)\n    (hres : ∀ x ∈ quadrant, 0 ≤ br.grow 2 x) :\n    rate ≤ -(P.spatialRate * growExponent + 2 * P.numericalVorticityRate) -\n      3 * (scalarScale 2 * energyThreshold + |P.poissonStrain|) := by",
-            "line": 564
+            "text": "theorem farField_grow (hF : FarFieldCertificates P br bf b rate Y) (hv : b.IsVelocityBound P Y)\n    (hbf : bf.Nonneg) (hres : ∀ x ∈ quadrant, 0 ≤ br.grow 2 x) :\n    rate ≤ -(P.spatialRate * growExponent + 2 * P.numericalVorticityRate) -\n      3 * (scalarScale 2 * energyThreshold + |P.poissonStrain|) := by",
+            "line": 719
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Stability/FarFieldInequalities.lean",
-            "fragment": "L564"
+            "fragment": "L719"
           }
         }
       }
@@ -782,12 +890,12 @@
           },
           "snippet": {
             "text": "theorem IsSplit.continuousOn_energy (hS : S.IsSplit) (hP : P.Spec) (C : Certificates P D B)\n    (h : IsAdmissibleHistory P k α ω₀ θ₀ T S.sol cl cω cθ) (hT₀ : S.horizon ∈ lifeSpan T) :\n    ContinuousOn S.energy (Icc 0 S.horizon) := by",
-            "line": 270
+            "line": 275
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Stability/FiniteRankStability.lean",
-            "fragment": "L270"
+            "fragment": "L275"
           }
         }
       }
@@ -809,12 +917,12 @@
           },
           "snippet": {
             "text": "theorem IsSplit.energy_lt (hS : S.IsSplit) (hP : P.Spec) (C : Certificates P D B)\n    (h : IsAdmissibleHistory P k α ω₀ θ₀ T S.sol cl cω cθ)\n    (hT₀ : S.horizon ∈ lifeSpan T) :\n    ∀ t ∈ Icc 0 S.horizon, S.energy t < ENNReal.ofReal energyThreshold := by",
-            "line": 498
+            "line": 508
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Stability/FiniteRankStability.lean",
-            "fragment": "L498"
+            "fragment": "L508"
           }
         }
       }

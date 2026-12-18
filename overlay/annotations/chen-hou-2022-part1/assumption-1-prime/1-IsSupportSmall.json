@@ -72,12 +72,12 @@
           },
           "snippet": {
             "text": "def IsSupportSmall (ν₂ δ t : ℝ) : Prop :=\n  S.scale t * (1 + S.support t) < min δ (min ν₂ (1 / 4 ^ 6))",
-            "line": 243
+            "line": 250
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Boundary/Stability/SplitHistory.lean",
-            "fragment": "L243"
+            "fragment": "L250"
           }
         }
       }
@@ -89,7 +89,7 @@
       "location": {
         "declaration": "Euler.BoundaryBlowup.SplitHistory.IsSupportedHistory",
         "module": "EulerBlowup.Boundary.Stability.SplitHistory",
-        "lines": [265, 267]
+        "lines": [272, 274]
       },
       "role": "key",
       "extensions": {
@@ -100,12 +100,12 @@
           },
           "snippet": {
             "text": "  support_ge : ν ≤ S.support 0\n  /-- Assumption 1' on the horizon. -/\n  support : ∀ t ∈ Icc 0 S.horizon, S.IsSupportSmall ν₂ δ t",
-            "line": 265
+            "line": 272
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Boundary/Stability/SplitHistory.lean",
-            "fragment": "L265-L267"
+            "fragment": "L272-L274"
           }
         }
       }

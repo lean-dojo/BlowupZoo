@@ -71,12 +71,12 @@
           },
           "snippet": {
             "text": "def vorticityResidual (x : ℝ^2) : ℝ :=\n  -advectiveDerivativeWithin P.transport P.vorticity {y | 0 ≤ y 1} x +\n    partialDerivWithin 0 P.temperature {y | 0 ≤ y 1} x + P.vorticityRate * P.vorticity x",
-            "line": 179
+            "line": 230
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Interfaces/Profile.lean",
-            "fragment": "L179"
+            "fragment": "L230"
           }
         }
       }
@@ -98,12 +98,12 @@
           },
           "snippet": {
             "text": "def temperatureResidual (x : ℝ^2) : ℝ :=\n  -advectiveDerivativeWithin P.transport P.temperature {y | 0 ≤ y 1} x +\n    P.temperatureRate * P.temperature x",
-            "line": 184
+            "line": 235
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Interfaces/Profile.lean",
-            "fragment": "L184"
+            "fragment": "L235"
           }
         }
       }
@@ -125,12 +125,12 @@
           },
           "snippet": {
             "text": "def residual : PerturbationState where\n  omega := P.vorticityResidual\n  eta := partialDerivWithin 0 P.temperatureResidual {y | 0 ≤ y 1}\n  xi := partialDerivWithin 1 P.temperatureResidual {y | 0 ≤ y 1}",
-            "line": 190
+            "line": 241
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Interfaces/Profile.lean",
-            "fragment": "L190"
+            "fragment": "L241"
           }
         }
       }

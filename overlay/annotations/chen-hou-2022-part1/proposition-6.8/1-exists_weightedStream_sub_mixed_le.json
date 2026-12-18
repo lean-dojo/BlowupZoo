@@ -73,12 +73,12 @@
           },
           "snippet": {
             "text": "theorem exists_weightedStream_sub_mixed_le {α β : ℝ} (hα : 0 < α) (hα2 : α < 2) (hβ : 0 < β) :\n    ∃ ν C : ℝ, 0 < ν ∧ ν < 1 / 32 ∧ 0 ≤ C ∧\n      ∀ ⦃c S M : ℝ⦄ ⦃ω φ : ℝ^2 → ℝ⦄, IsSupportedRescaledStream c S ω φ → c * (1 + S) < ν →\n        (∀ y : ℝ^2, 0 < y 1 → |weightedVorticity c ω y| * (‖y‖ ^ (-α) + ‖y‖ ^ β) ≤ M) →\n        ∀ x : ℝ^2, 0 ≤ x 1 → ‖x‖ ≤ 2 →\n          ‖fderiv ℝ (fun y ↦ weightedStream c φ y -\n              (∂[(0 : Fin 2)] (∂[(1 : Fin 2)] (weightedStream c φ))) 0 * (y 0 * y 1)) x‖ ≤\n            C * M * ‖x‖ ^ (1 + α) ∧\n          |weightedStream c φ x -\n              (∂[(0 : Fin 2)] (∂[(1 : Fin 2)] (weightedStream c φ))) 0 * (x 0 * x 1)| ≤\n            C * M * ‖x‖ ^ (2 + α) := by",
-            "line": 526
+            "line": 532
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Boundary/Localized/Expansion.lean",
-            "fragment": "L526"
+            "fragment": "L532"
           }
         }
       }

@@ -2,7 +2,7 @@
   "id": "ch2:theorem-3",
   "kind": "theorem",
   "relation": "narrowMatch",
-  "note": "Narrower: Theorem 3 for every profile, finite-rank data and budgets with the four hypotheses, which Lean proves for no profile. The data are also of class C^{k,α} and C^{k+1,α} with k ≥ 5, compactly supported and zero on the axis in θ, and the energy E is E₄. The last sentence, the blowup, is blowupFromBounds.",
+  "note": "Narrower: Theorem 3 for every profile, finite-rank data and budgets with the four hypotheses, which Lean proves for no profile. The data are also of class C^{k,α} and C^{k+1,α} with k ≥ 5, compactly supported and zero on the axis in θ, and the energy E is E₄. The last sentence, the blowup, is the conjunct StableBlowup P, which blowupFromBounds also proves alone.",
   "subject": [
     {
       "type": "pdf",
@@ -77,12 +77,12 @@
           },
           "snippet": {
             "text": "theorem stabilityFromBounds : StabilityFromBounds :=",
-            "line": 105
+            "line": 135
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Outline.lean",
-            "fragment": "L105"
+            "fragment": "L135"
           }
         }
       }
@@ -103,13 +103,13 @@
             "kind": "def"
           },
           "snippet": {
-            "text": "def StabilityFromBounds : Prop :=\n  ∀ (P : FrozenProfile) (D : FiniteRankData) (B : Budgets D),\n    P.Spec → D.Spec P B → VelocityEstimates P D B → NumericalBounds P D B → NonlinearStability P",
-            "line": 95
+            "text": "def StabilityFromBounds : Prop :=\n  ∀ (P : FrozenProfile) (D : FiniteRankData) (raw : Budgets D),\n    let B := raw.forStoppedProfile P\n    P.Spec → D.Spec P B → VelocityEstimates P D B → NumericalBounds P D B →\n      NonlinearStability P ∧ StableBlowup P",
+            "line": 123
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Statement.lean",
-            "fragment": "L95"
+            "fragment": "L123"
           }
         }
       }

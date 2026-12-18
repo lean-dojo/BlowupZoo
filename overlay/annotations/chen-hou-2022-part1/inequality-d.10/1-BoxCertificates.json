@@ -2,7 +2,7 @@
   "id": "ch1:inequality-d.10",
   "kind": "proof_step",
   "relation": "closeMatch",
-  "note": "Two hypotheses, fields of NumericalBounds: on the box, λE* ≤ −dampGrow E* − μ_{g,i}(linearGrow + nonlinearGrow) over tables for the terms of (D.7) and (D.9); beyond the box, the same inequality with far-field numbers, whose limit is (D.11).",
+  "note": "Two hypotheses, fields of NumericalBounds: at each point of the box, the signed margin λE* ≤ −d E* − μ_{g,i}(L + N) for the growing weights, with the damping and the bounds of the terms of (D.7) and (D.9) read at the same point; beyond the box, the same inequality with far-field numbers, whose limit is (D.11).",
   "subject": [
     {
       "type": "pdf",
@@ -67,7 +67,7 @@
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.BoxCertificates",
         "module": "BoussinesqBlowup.Boundary.Interfaces.BoxCertificates",
-        "lines": [135, 136]
+        "lines": [146, 147]
       },
       "role": "key",
       "extensions": {
@@ -77,13 +77,13 @@
             "kind": "structure"
           },
           "snippet": {
-            "text": "  grow : ∀ i, ∀ x ∈ boxRegion Y, rate * energyThreshold ≤\n    -b.dampGrow i x * energyThreshold - growScale i * (b.linearGrow i x + b.nonlinearGrow i x)",
-            "line": 135
+            "text": "  grow : ∀ i, ∀ x ∈ boxRegion Y,\n    (SupWeight.grow i).margin P br bf rate x",
+            "line": 146
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Interfaces/BoxCertificates.lean",
-            "fragment": "L135-L136"
+            "fragment": "L146-L147"
           }
         }
       }
@@ -95,7 +95,7 @@
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.FarFieldCertificates",
         "module": "BoussinesqBlowup.Boundary.Interfaces.FarFieldCertificates",
-        "lines": [323, 324]
+        "lines": [322, 326]
       },
       "role": "key",
       "extensions": {
@@ -105,13 +105,13 @@
             "kind": "structure"
           },
           "snippet": {
-            "text": "  grow : ∀ i, rate * energyThreshold ≤ -b.growDamping P i * energyThreshold -\n    growScale i * b.linearGrow energyThreshold i - b.nonlinearGrow P.strainBound energyThreshold i",
-            "line": 323
+            "text": "  grow : ∀ i, ∀ x ∈ farRegion Y, rate * energyThreshold ≤\n    -b.growDamping P i x * energyThreshold - growScale i *\n      b.angularLinear P (growWeight i) (fun j ↦ growRatio j i x * energyThreshold)\n        (bf.remainderBound energyThreshold x) i x -\n      br.nonlinearGrow bf x P.strainBound energyThreshold i",
+            "line": 322
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Interfaces/FarFieldCertificates.lean",
-            "fragment": "L323-L324"
+            "fragment": "L322-L326"
           }
         }
       }

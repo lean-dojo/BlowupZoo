@@ -67,12 +67,12 @@
           },
           "snippet": {
             "text": "theorem IsAdmissibleHistory.staysNearProfile (hP : P.Spec) (C : Certificates P D B)\n    (h : IsAdmissibleHistory P k α ω₀ θ₀ T sol cl cω cθ)\n    {W₁ : ℝ → PerturbationState} {t : ℝ} (ht : t ∈ lifeSpan T)\n    (hS : (⟨sol, W₁, t⟩ : SplitHistory P D).IsSplit) : StaysNearProfile P sol cω t := by",
-            "line": 813
+            "line": 822
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Stability/FiniteRankStability.lean",
-            "fragment": "L813"
+            "fragment": "L822"
           }
         }
       }

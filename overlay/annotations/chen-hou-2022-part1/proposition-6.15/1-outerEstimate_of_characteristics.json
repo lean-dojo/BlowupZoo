@@ -77,13 +77,13 @@
             "kind": "theorem"
           },
           "snippet": {
-            "text": "theorem outerEstimate_of_characteristics (hP : P.Spec) {sd : ℝ} {b : SpaceTimeBudget D}\n    (hb : SpaceTimeCertificates P D sd b) {ν₂ CV C₂ ν₁ γ : ℝ} (hν₁ : 1 ≤ ν₁) (hγ : 0 < γ)\n    (hC : OuterCharacteristics P D χ ν₂ ν₁) (hV : FiniteRankVorticityBound P D χ ν₂ CV ν₁)\n    (hR : RateEstimate P D χ ν₂ C₂ ν₁ γ) (hmargin : 0 < farDampingMargin P)\n    (hcl : 0 ≤ P.spatialRate) :\n    ∃ CG ν₁', 0 ≤ CG ∧ ν₁ ≤ ν₁' ∧ OuterEstimate P D χ ν₂ CG (farDampingMargin P / 2) ν₁' := by",
-            "line": 514
+            "text": "theorem outerEstimate_of_characteristics (hP : P.Spec) {sd : ℝ} {b : SpaceTimeBudget D}\n    (hb : SpaceTimeCertificates P D sd b) {ν₂ CV C₂ ν₁ γ : ℝ} (hν₁ : 1 ≤ ν₁) (hγ : 0 < γ)\n    (hC : OuterCharacteristics P D χ ν₂ ν₁) (hV : FiniteRankVorticityBound P D B χ ν₂ CV ν₁)\n    (hR : RateEstimate P D B χ ν₂ C₂ ν₁ γ) (hmargin : 0 < farDampingMargin P)\n    (hcl : 0 ≤ P.spatialRate) :\n    ∃ CG ν₁', 0 ≤ CG ∧ ν₁ ≤ ν₁' ∧ OuterEstimate P D B χ ν₂ CG (farDampingMargin P / 2) ν₁' := by",
+            "line": 513
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Boundary/Stability/FarFieldCharacteristics.lean",
-            "fragment": "L514"
+            "fragment": "L513"
           }
         }
       }

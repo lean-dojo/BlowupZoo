@@ -2,7 +2,7 @@
   "id": "ch1:inequality-d.4",
   "kind": "proof_step",
   "relation": "closeMatch",
-  "note": "Two hypotheses, fields of NumericalBounds: on the box [0, Y]², λE* ≤ −dampDecay E* − linearDecay − nonlinearDecay over tables that bound the damping (5.105), the linear terms (D.2) and the nonlinear terms (D.3) at each point; beyond the box, the same inequality with finitely many far-field numbers. Lean proves them for no profile.",
+  "note": "Two hypotheses, fields of NumericalBounds: at each point of the box [0, Y]², the signed margin λE* ≤ −d E* − (L + N) with the damping coefficient d of the profile (5.105) and the bounds L of the linear terms (D.2) and N of the nonlinear terms (D.3), all read at the same point; beyond the box, the same inequality with finitely many far-field numbers. Lean proves them for no profile.",
   "subject": [
     {
       "type": "pdf",
@@ -67,7 +67,7 @@
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.BoxCertificates",
         "module": "BoussinesqBlowup.Boundary.Interfaces.BoxCertificates",
-        "lines": [123, 124]
+        "lines": [140, 141]
       },
       "role": "key",
       "extensions": {
@@ -77,13 +77,13 @@
             "kind": "structure"
           },
           "snippet": {
-            "text": "  decay : ∀ i, ∀ x ∈ boxRegion Y, rate * energyThreshold ≤\n    -b.dampDecay i x * energyThreshold - b.linearDecay i x - b.nonlinearDecay i x",
-            "line": 123
+            "text": "  decay : ∀ i, ∀ x ∈ boxRegion Y,\n    (SupWeight.decay i).margin P br bf rate x",
+            "line": 140
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Interfaces/BoxCertificates.lean",
-            "fragment": "L123-L124"
+            "fragment": "L140-L141"
           }
         }
       }
@@ -95,7 +95,7 @@
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.FarFieldCertificates",
         "module": "BoussinesqBlowup.Boundary.Interfaces.FarFieldCertificates",
-        "lines": [313, 314]
+        "lines": [308, 312]
       },
       "role": "key",
       "extensions": {
@@ -105,13 +105,13 @@
             "kind": "structure"
           },
           "snippet": {
-            "text": "  decay : ∀ i, rate * energyThreshold ≤ -b.decayDamping P i * energyThreshold -\n    b.linearDecay energyThreshold i - b.nonlinearDecay P.strainBound energyThreshold i",
-            "line": 313
+            "text": "  decay : ∀ i, ∀ x ∈ farRegion Y, rate * energyThreshold ≤\n    -b.decayDamping P i x * energyThreshold -\n      b.angularLinear P (decayWeight i) (decayCoupling i energyThreshold x)\n        (bf.remainderBound energyThreshold x) i x -\n      br.nonlinearDecay bf x P.strainBound energyThreshold i",
+            "line": 308
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Interfaces/FarFieldCertificates.lean",
-            "fragment": "L313-L314"
+            "fragment": "L308-L312"
           }
         }
       }

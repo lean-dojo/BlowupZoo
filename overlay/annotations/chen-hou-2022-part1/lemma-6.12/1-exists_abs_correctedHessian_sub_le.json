@@ -67,12 +67,12 @@
           },
           "snippet": {
             "text": "theorem exists_abs_correctedHessian_sub_le (hχ : ContDiff ℝ 1 χ₀) (hρ₀ : 0 < ρ₀)\n    (h₁ : ∀ x : ℝ^2, ‖x‖ ≤ ρ₀ → χ₀ x = 1) (h₀ : ∀ x : ℝ^2, ρ₁ ≤ ‖x‖ → χ₀ x = 0) :\n    ∃ C : ℝ, 0 ≤ C ∧ ∀ ⦃Ω : ℝ^2 → ℝ⦄ ⦃M : ℝ⦄, IsSource Ω M → ∀ k l : Fin 2,\n      (∀ x : ℝ^2, 0 < x 1 → holderWeight 0 x * |correctedHessian χ₀ Ω k l x| ≤ C * M) ∧\n      ∀ x z : ℝ^2, 0 < x 1 → 0 < z 1 →\n        |holderWeight 0 x * correctedHessian χ₀ Ω k l x -\n            holderWeight 0 z * correctedHessian χ₀ Ω k l z| ≤\n          C * M * ‖x - z‖ ^ (1 / 2 : ℝ) := by",
-            "line": 513
+            "line": 648
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Boundary/Velocity/HessianHolder.lean",
-            "fragment": "L513"
+            "fragment": "L648"
           }
         }
       }

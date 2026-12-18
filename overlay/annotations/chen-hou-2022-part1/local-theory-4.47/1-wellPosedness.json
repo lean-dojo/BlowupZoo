@@ -67,12 +67,12 @@
           },
           "snippet": {
             "text": "theorem wellPosedness : WellPosedness where",
-            "line": 581
+            "line": 556
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/WellPosedness/Uniqueness.lean",
-            "fragment": "L581"
+            "fragment": "L556"
           }
         }
       }

@@ -1,8 +1,8 @@
 {
   "id": "ch2:correction-3.16",
   "kind": "proof_step",
-  "relation": "closeMatch",
-  "note": "A field of SpaceTimeSpec: (∂_t − L)F̂_m = O(|x|³) at every positive time other than the stopping time and finitely many times; at the knots of the interpolation in time the time derivative need not exist.",
+  "relation": "relatedMatch",
+  "note": "In Lean the second correction is given by its amplitudes: a field of SpaceTimeSpec states that they are Duhamel's formula (3.33) with the initial amplitudes of Section 3.5. From it Lean proves that, off countably many times, the jets of F̂_m at the origin obey the jet equations of the linearized operator, which is what the vanishing (3.16) is used for (FiniteRankData.SeparatedSolution.exists_jetKernelDeriv_eq).",
   "subject": [
     {
       "type": "pdf",
@@ -65,9 +65,9 @@
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.SpaceTimeSpec",
         "module": "BoussinesqBlowup.Boundary.Interfaces.Certificates",
-        "lines": [496, 498]
+        "lines": [548, 548]
       },
-      "role": "key",
+      "role": "support",
       "extensions": {
         "org.mathlib-initiative.formal-companion.overlay": {
           "declaration": {
@@ -75,13 +75,40 @@
             "kind": "structure"
           },
           "snippet": {
-            "text": "  residual_vanishes : ∃ K : Finset ℝ, ∀ m t j, 0 < t → t ≠ D.stoppingTime m → t ∉ K →\n    VanishesToOrder 3\n      ((P.evolutionResidual (D.solution m) (D.solutionStream m) t).component j)",
-            "line": 496
+            "text": "  amplitude_eq : ∀ m t, 0 ≤ t → D.amplitude m t = D.duhamelAmplitude P m t",
+            "line": 548
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Interfaces/Certificates.lean",
-            "fragment": "L496-L498"
+            "fragment": "L548"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.FiniteRankData.SeparatedSolution.exists_jetKernelDeriv_eq",
+        "module": "BoussinesqBlowup.Boundary.FiniteRank.KernelJets"
+      },
+      "role": "support",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.FiniteRankData.SeparatedSolution.exists_jetKernelDeriv_eq",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem exists_jetKernelDeriv_eq {P : FrozenProfile} {sd : ℝ}\n    {b : SpaceTimeBudget D} (hb : SpaceTimeCertificates P D sd b)\n    (hR : R.HasCoefficientDerivatives)\n    (hfield : ∀ m k j, ContDiff ℝ 3 ((R.field m k).component j))\n    (hs : ∀ m k, IsHalfPlaneStream (R.field m k).omega (R.stream m k)) :\n    ∃ S : Set ℝ, S.Countable ∧ ∀ m τ, 0 < τ → τ ∉ S →\n      R.jetKernelDeriv m 0 τ = P.jetRateOmega * R.jetKernel m 0 τ + R.jetKernel m 1 τ +\n          D.kernel none m τ * mixedDerivAtOrigin P.vorticity ∧\n        R.jetKernelDeriv m 1 τ = P.jetRateTheta * R.jetKernel m 1 τ +\n          D.kernel none m τ * mixedDerivAtOrigin P.state.eta ∧\n        R.jetKernelDeriv m 2 τ = P.jetRateTheta * R.jetKernel m 2 τ +\n          D.kernel none m τ * mixedDerivAtOrigin P.state.eta := by",
+            "line": 531
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/FiniteRank/KernelJets.lean",
+            "fragment": "L531"
           }
         }
       }

@@ -2,7 +2,7 @@
   "id": "ch1:theorem-2",
   "kind": "theorem",
   "relation": "hasPart",
-  "note": "Euler.BoundaryBlowup.blowupFromBounds, Euler.BoundaryBlowup.BlowupFromBounds (narrower): The blowup of Theorem 2 as an implication, with the four hypotheses of the Boussinesq theorems and a fifth, CylinderCertificates P D bV: the rate c̄_l of the profile is positive, and the vorticities of the approximate space-time solutions have time integrals of weighted norms at most the numbers bV. Lean proves none of the hypotheses for a profile, so it does not prove Theorem 2. The sentence on stability is Theorem 5, Euler.BoundaryBlowup.stabilityFromBounds. Euler.BoundaryBlowup.FiniteTimeBlowup (in part): The blowup of Theorem 2 as a proposition, in the coordinates (r, z) of a meridian plane: smooth data of period 2 in z, with u^θ₀ even and ω^θ₀ odd in z, that vanish in the period |z| ≤ 1 outside the half-disk (r − 1)² + z² < 1/4 at the wall, and a classical solution of (6.2) to (6.4) on [0, T) whose angular vorticity has a supremum over 0 < r < 1 that tends to infinity as t → T⁻. The finite energy of the data and the near self-similarity are not stated. Lean proves the proposition only under the hypotheses of Euler.BoundaryBlowup.blowupFromBounds.",
+  "note": "Euler.BoundaryBlowup.blowupFromBounds, Euler.BoundaryBlowup.BlowupFromBounds (narrower): The blowup of Theorem 2 as an implication, with the four hypotheses of the Boussinesq theorems and a fifth, CylinderCertificates P: the rate c̄_l of the profile is positive. The weighted bound of the vorticity of Ŵ₂ that Part I takes from (6.92) follows from the four (finiteRankVorticityBound_of_certificates). blowupFromBounds proves StableCylinderBlowup P: for every truncation cutoff there is ν > 1 such that the smooth data of Theorem 2 supported within S₀ ≥ ν form a nonempty class, and each of them blows up in the cylinder at every initial scale C_l(0) below a threshold that depends on S₀. Lean proves none of the hypotheses for a profile, so it does not prove Theorem 2. The sentence on stability is Theorem 5, Euler.BoundaryBlowup.stabilityFromBounds. Euler.BoundaryBlowup.FiniteTimeBlowup (in part): The blowup of Theorem 2 in its existence form, in the coordinates (r, z) of a meridian plane: smooth data of period 2 in z, with u^θ₀ even and ω^θ₀ odd in z, that vanish in the period |z| ≤ 1 outside the half-disk (r − 1)² + z² < 1/4 at the wall, and a classical solution of (6.2) to (6.4) on [0, T) whose angular vorticity has a supremum over 0 < r < 1 that tends to infinity as t → T⁻. StableCylinderBlowup implies it. Lean proves the proposition only under the hypotheses of Euler.BoundaryBlowup.blowupFromBounds.",
   "subject": [
     {
       "type": "pdf",
@@ -75,13 +75,13 @@
             "kind": "def"
           },
           "snippet": {
-            "text": "def FiniteTimeBlowup : Prop :=\n  ∃ u₀ ω₀ : ℝ^2 → ℝ, ContDiff ℝ ∞ u₀ ∧ ContDiff ℝ ∞ ω₀ ∧\n    IsEvenUnderCoordinateReflection (1 : Fin 2) u₀ ∧\n    IsOddUnderCoordinateReflection (1 : Fin 2) ω₀ ∧\n    (∀ p : ℝ^2, u₀ (p + EuclideanSpace.single 1 2) = u₀ p ∧\n      ω₀ (p + EuclideanSpace.single 1 2) = ω₀ p) ∧\n    (∀ p : ℝ^2, |p 1| ≤ 1 → 1 / 4 ≤ (p 0 - 1) ^ 2 + p 1 ^ 2 → u₀ p = 0 ∧ ω₀ p = 0) ∧\n    ∃ T : ℝ, 0 < T ∧ ∃ F : AxisymmetricFields,\n      IsClassicalAxisymmetricSolutionOn F (Ico 0 T) ∧\n      (∀ p : ℝ^2, 0 ≤ p 0 → p 0 ≤ 1 → F.swirl p 0 = u₀ p ∧ F.vorticity p 0 = ω₀ p) ∧\n      Tendsto (fun t ↦ supNormOn meridian (fun p ↦ F.vorticity p t)) (𝓝[<] T) (𝓝 ⊤)",
-            "line": 201
+            "text": "def FiniteTimeBlowup : Prop :=\n  ∃ u₀ ω₀ : ℝ^2 → ℝ, ContDiff ℝ ∞ u₀ ∧ ContDiff ℝ ∞ ω₀ ∧\n    IsEvenUnderCoordinateReflection (1 : Fin 2) u₀ ∧\n    IsOddUnderCoordinateReflection (1 : Fin 2) ω₀ ∧\n    (∀ p : ℝ^2, u₀ (p + EuclideanSpace.single 1 2) = u₀ p ∧\n      ω₀ (p + EuclideanSpace.single 1 2) = ω₀ p) ∧\n    (∀ p : ℝ^2, |p 1| ≤ 1 → 1 / 4 ≤ (p 0 - 1) ^ 2 + p 1 ^ 2 → u₀ p = 0 ∧ ω₀ p = 0) ∧\n    ∃ T : ℝ, 0 < T ∧ ∃ F : AxisymmetricFields,\n      IsClassicalAxisymmetricSolutionOn F (Ico 0 T) ∧\n      (∀ p : ℝ^2, 0 ≤ p 0 → p 0 ≤ 1 → F.swirl p 0 = u₀ p ∧ F.vorticity p 0 = ω₀ p) ∧\n      Tendsto (fun t ↦ supNormOn meridian (fun p ↦ F.vorticity p t)) (𝓝[<] T) (𝓝 ⊤) ∧\n      HasCylinderSupportsOn F (Ico 0 T) ∧ IsAxiallyOddOn F (Ico 0 T) ∧\n      IsUniqueCylinderSolution F T u₀ ω₀",
+            "line": 309
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Boundary/Interfaces/Statements.lean",
-            "fragment": "L201"
+            "fragment": "L309"
           }
         }
       }

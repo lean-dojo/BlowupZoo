@@ -2,7 +2,7 @@
   "id": "ch1:theorem-2",
   "kind": "theorem",
   "relation": "narrowMatch",
-  "note": "Euler.BoundaryBlowup.blowupFromBounds, Euler.BoundaryBlowup.BlowupFromBounds (narrower): The blowup of Theorem 2 as an implication, with the four hypotheses of the Boussinesq theorems and a fifth, CylinderCertificates P D bV: the rate c̄_l of the profile is positive, and the vorticities of the approximate space-time solutions have time integrals of weighted norms at most the numbers bV. Lean proves none of the hypotheses for a profile, so it does not prove Theorem 2. The sentence on stability is Theorem 5, Euler.BoundaryBlowup.stabilityFromBounds. Euler.BoundaryBlowup.FiniteTimeBlowup (in part): The blowup of Theorem 2 as a proposition, in the coordinates (r, z) of a meridian plane: smooth data of period 2 in z, with u^θ₀ even and ω^θ₀ odd in z, that vanish in the period |z| ≤ 1 outside the half-disk (r − 1)² + z² < 1/4 at the wall, and a classical solution of (6.2) to (6.4) on [0, T) whose angular vorticity has a supremum over 0 < r < 1 that tends to infinity as t → T⁻. The finite energy of the data and the near self-similarity are not stated. Lean proves the proposition only under the hypotheses of Euler.BoundaryBlowup.blowupFromBounds.",
+  "note": "Euler.BoundaryBlowup.blowupFromBounds, Euler.BoundaryBlowup.BlowupFromBounds (narrower): The blowup of Theorem 2 as an implication, with the four hypotheses of the Boussinesq theorems and a fifth, CylinderCertificates P: the rate c̄_l of the profile is positive. The weighted bound of the vorticity of Ŵ₂ that Part I takes from (6.92) follows from the four (finiteRankVorticityBound_of_certificates). blowupFromBounds proves StableCylinderBlowup P: for every truncation cutoff there is ν > 1 such that the smooth data of Theorem 2 supported within S₀ ≥ ν form a nonempty class, and each of them blows up in the cylinder at every initial scale C_l(0) below a threshold that depends on S₀. Lean proves none of the hypotheses for a profile, so it does not prove Theorem 2. The sentence on stability is Theorem 5, Euler.BoundaryBlowup.stabilityFromBounds. Euler.BoundaryBlowup.FiniteTimeBlowup (in part): The blowup of Theorem 2 in its existence form, in the coordinates (r, z) of a meridian plane: smooth data of period 2 in z, with u^θ₀ even and ω^θ₀ odd in z, that vanish in the period |z| ≤ 1 outside the half-disk (r − 1)² + z² < 1/4 at the wall, and a classical solution of (6.2) to (6.4) on [0, T) whose angular vorticity has a supremum over 0 < r < 1 that tends to infinity as t → T⁻. StableCylinderBlowup implies it. Lean proves the proposition only under the hypotheses of Euler.BoundaryBlowup.blowupFromBounds.",
   "subject": [
     {
       "type": "pdf",
@@ -76,12 +76,12 @@
           },
           "snippet": {
             "text": "theorem blowupFromBounds : BlowupFromBounds :=",
-            "line": 107
+            "line": 131
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Boundary/Outline.lean",
-            "fragment": "L107"
+            "fragment": "L131"
           }
         }
       }
@@ -102,13 +102,13 @@
             "kind": "def"
           },
           "snippet": {
-            "text": "def BlowupFromBounds : Prop :=\n  ∀ (P : FrozenProfile) (D : FiniteRankData) (B : Budgets D) (bV : D.Mode → ℝ),\n    P.Spec → D.Spec P B → VelocityEstimates P D B → NumericalBounds P D B →\n      CylinderCertificates P D bV → FiniteTimeBlowup",
-            "line": 92
+            "text": "def BlowupFromBounds : Prop :=\n  ∀ (P : FrozenProfile) (D : FiniteRankData) (raw : Budgets D),\n    let B := raw.forStoppedProfile P\n    P.Spec → D.Spec P B → VelocityEstimates P D B → NumericalBounds P D B →\n      CylinderCertificates P → StableCylinderBlowup P",
+            "line": 119
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Boundary/Statement.lean",
-            "fragment": "L92"
+            "fragment": "L119"
           }
         }
       }

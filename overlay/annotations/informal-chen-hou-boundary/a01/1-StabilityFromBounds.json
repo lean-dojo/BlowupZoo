@@ -6,25 +6,25 @@
     {
       "type": "pdf",
       "uri": "../../../literature/informal/chen-hou-boundary.pdf",
-      "sha256": "f585e1c0eafb21d4449b2d47a24e29ea156c3ab287037edeed5cb78a8cf42d79",
+      "sha256": "5541143e456ef0a59a33ef981deb3b1f56666dc6884fd409e1c93c4e9d1e5917",
       "citation": {
         "id": "informal-chen-hou-boundary",
         "type": "report",
         "title": "Finite-time blowup at a wall, conditional on profile bounds"
       },
       "location": {
-        "page": 16,
-        "rect": [0.117158, 0.447862, 0.554247, 0.026576]
+        "page": 19,
+        "rect": [0.117158, 0.777938, 0.554247, 0.026576]
       },
       "title": "Statement A.1: Theorem 3: stability of the profile in the half-plane",
       "extensions": {
         "org.mathlib-initiative.formal-companion.overlay": {
           "source_id": "informal-chen-hou-boundary",
-          "bytes": 263017,
-          "physical_page_count": 27,
+          "bytes": 312723,
+          "physical_page_count": 34,
           "quads": [
-            [0.117158, 0.447862, 0.157411, 0.447862, 0.157411, 0.474438, 0.117158, 0.474438],
-            [0.17041, 0.447862, 0.671405, 0.447862, 0.671405, 0.474438, 0.17041, 0.474438]
+            [0.117158, 0.777938, 0.157411, 0.777938, 0.157411, 0.804514, 0.117158, 0.804514],
+            [0.17041, 0.777938, 0.671405, 0.777938, 0.671405, 0.804514, 0.17041, 0.804514]
           ]
         }
       }
@@ -47,13 +47,13 @@
             "kind": "def"
           },
           "snippet": {
-            "text": "def StabilityFromBounds : Prop :=\n  ∀ (P : FrozenProfile) (D : FiniteRankData) (B : Budgets D),\n    P.Spec → D.Spec P B → VelocityEstimates P D B → NumericalBounds P D B → NonlinearStability P",
-            "line": 95
+            "text": "def StabilityFromBounds : Prop :=\n  ∀ (P : FrozenProfile) (D : FiniteRankData) (raw : Budgets D),\n    let B := raw.forStoppedProfile P\n    P.Spec → D.Spec P B → VelocityEstimates P D B → NumericalBounds P D B →\n      NonlinearStability P ∧ StableBlowup P",
+            "line": 123
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Statement.lean",
-            "fragment": "L95"
+            "fragment": "L123"
           }
         }
       }
@@ -74,13 +74,13 @@
             "kind": "def"
           },
           "snippet": {
-            "text": "def NonlinearStability (P : FrozenProfile) : Prop :=\n  ∀ (k : ℕ) (α : ℝ≥0) (ω₀ θ₀ : ℝ^2 → ℝ), 5 ≤ k → 0 < α → α < 1 →\n    IsAdmissibleData k α ω₀ θ₀ →\n    energy₄ (initialPerturbation P ω₀ θ₀) (initialPerturbation P ω₀ θ₀) <\n      ENNReal.ofReal energyThreshold →\n    ∃ (sol : VorticityStreamFields) (cl cω cθ : ℝ → ℝ),\n      IsNormalizedRescaledSolutionOn sol cl cω cθ (Ici 0) ∧ HasInitialData sol ω₀ θ₀ ∧\n        ∀ t, 0 ≤ t → IsAdmissibleAt k α sol t ∧ cl t = P.spatialRate ∧\n          StaysNearProfile P sol cω t",
-            "line": 184
+            "text": "def NonlinearStability (P : FrozenProfile) : Prop :=\n  ∀ (k : ℕ) (α : ℝ≥0) (ω₀ θ₀ : ℝ^2 → ℝ), 5 ≤ k → 0 < α → α < 1 →\n    IsAdmissibleData k α ω₀ θ₀ →\n    energy₄ (initialPerturbation P ω₀ θ₀) (initialPerturbation P ω₀ θ₀) <\n      ENNReal.ofReal energyThreshold →\n    ∃ (sol : VorticityStreamFields) (cl cω cθ : ℝ → ℝ),\n      IsNormalizedRescaledSolutionOn sol cl cω cθ (Ici 0) ∧ HasInitialData sol ω₀ θ₀ ∧\n        IsUniqueRescaledSolution sol ω₀ θ₀ ∧\n        ∀ t, 0 ≤ t → IsAdmissibleAt k α sol t ∧ cl t = P.spatialRate ∧\n          StaysNearProfile P sol cω t",
+            "line": 248
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Interfaces/Statements.lean",
-            "fragment": "L184"
+            "fragment": "L248"
           }
         }
       }
@@ -102,12 +102,12 @@
           },
           "snippet": {
             "text": "structure IsAdmissibleData (k : ℕ) (α : ℝ≥0) (ω₀ θ₀ : ℝ^2 → ℝ) : Prop where\n  /-- `ω₀ ∈ C^{k,α}`. -/\n  vorticity_holder : IsHolderClass k α ω₀\n  /-- `θ₀ ∈ C^{k+1,α}`. -/\n  temperature_holder : IsHolderClass (k + 1) α θ₀\n  /-- The symmetry (Sym). -/\n  symmetric : IsSymmetricData ω₀ θ₀\n  /-- The vorticity has compact support. -/\n  vorticity_compact : HasCompactSupport ω₀\n  /-- The temperature has compact support. -/\n  temperature_compact : HasCompactSupport θ₀",
-            "line": 102
+            "line": 147
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Interfaces/Statements.lean",
-            "fragment": "L102"
+            "fragment": "L147"
           }
         }
       }
@@ -129,12 +129,39 @@
           },
           "snippet": {
             "text": "structure StaysNearProfile (P : FrozenProfile) (sol : VorticityStreamFields)\n    (vorticityRate : ℝ → ℝ) (t : ℝ) : Prop where\n  /-- The vorticity stays within `200 E_*`. -/\n  vorticity_lt : supNormOn upperHalfPlane (perturbation P sol t).omega <\n    ENNReal.ofReal (200 * energyThreshold)\n  /-- The horizontal temperature gradient stays within `200 E_*`. -/\n  eta_lt : supNormOn upperHalfPlane (perturbation P sol t).eta <\n    ENNReal.ofReal (200 * energyThreshold)\n  /-- The vertical temperature gradient stays within `200 E_*`. -/\n  xi_lt : supNormOn upperHalfPlane (perturbation P sol t).xi <\n    ENNReal.ofReal (200 * energyThreshold)\n  /-- The strain at the origin stays within `100 E_*`. -/\n  strain_lt : |tangentialVelocityXAtOrigin sol t - originLimit (P.velocityDeriv 0 0)| <\n    100 * (energyThreshold : ℝ)\n  /-- The vorticity rate stays within `100 E_*`. -/\n  vorticityRate_lt : |P.vorticityRate - vorticityRate t| < 100 * (energyThreshold : ℝ)",
-            "line": 158
+            "line": 203
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Interfaces/Statements.lean",
-            "fragment": "L158"
+            "fragment": "L203"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.IsUniqueRescaledSolution",
+        "module": "BoussinesqBlowup.Boundary.Interfaces.Statements"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.IsUniqueRescaledSolution",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def IsUniqueRescaledSolution (sol : VorticityStreamFields) (ω₀ θ₀ : ℝ^2 → ℝ) : Prop :=\n  ∀ (k : ℕ) (α : ℝ≥0) (T : ℝ≥0∞) (sol' : VorticityStreamFields) (cl cω cθ : ℝ → ℝ), 2 ≤ k →\n    IsNormalizedRescaledSolutionOn sol' cl cω cθ (HalfPlane.lifeSpan T) →\n    HasInitialData sol' ω₀ θ₀ → (∀ t ∈ HalfPlane.lifeSpan T, IsAdmissibleAt k α sol' t) →\n    ∀ t ∈ HalfPlane.lifeSpan T, ∀ x : ℝ^2, 0 ≤ x 1 →\n      sol'.vorticity x t = sol.vorticity x t ∧ sol'.temperature x t = sol.temperature x t",
+            "line": 229
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Interfaces/Statements.lean",
+            "fragment": "L229"
           }
         }
       }

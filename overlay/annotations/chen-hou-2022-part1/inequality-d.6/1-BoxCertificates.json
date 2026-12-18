@@ -2,7 +2,7 @@
   "id": "ch1:inequality-d.6",
   "kind": "proof_step",
   "relation": "closeMatch",
-  "note": "Two hypotheses, fields of NumericalBounds: on the box, λE* ≤ −dampAxis E* − (√2/τ₁)(linearAxis + nonlinearAxis) over tables for the terms of (D.5); beyond the box, the same inequality with far-field numbers.",
+  "note": "Two hypotheses, fields of NumericalBounds: at each point of the box, the signed margin λE* ≤ −d E* − (√2/τ₁)(L + N) for the axis weight φ₄, with the damping and the bounds of the terms of (D.5) read at the same point; beyond the box, the same inequality with far-field numbers.",
   "subject": [
     {
       "type": "pdf",
@@ -57,7 +57,7 @@
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.BoxCertificates",
         "module": "BoussinesqBlowup.Boundary.Interfaces.BoxCertificates",
-        "lines": [129, 131]
+        "lines": [143, 144]
       },
       "role": "key",
       "extensions": {
@@ -67,13 +67,13 @@
             "kind": "structure"
           },
           "snippet": {
-            "text": "  axis : ∀ x ∈ boxRegion Y, rate * energyThreshold ≤\n    -b.dampAxis x * energyThreshold -\n      √2 / holderCoupling * (b.linearAxis x + b.nonlinearAxis x)",
-            "line": 129
+            "text": "  axis : ∀ x ∈ boxRegion Y,\n    SupWeight.axis.margin P br bf rate x",
+            "line": 143
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Interfaces/BoxCertificates.lean",
-            "fragment": "L129-L131"
+            "fragment": "L143-L144"
           }
         }
       }
@@ -85,7 +85,7 @@
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.FarFieldCertificates",
         "module": "BoussinesqBlowup.Boundary.Interfaces.FarFieldCertificates",
-        "lines": [317, 319]
+        "lines": [315, 318]
       },
       "role": "key",
       "extensions": {
@@ -95,13 +95,13 @@
             "kind": "structure"
           },
           "snippet": {
-            "text": "  axis : rate * energyThreshold ≤ -b.axisDamping P * energyThreshold -\n    √2 / holderCoupling * (b.linearAxis energyThreshold +\n      b.nonlinearAxis P.strainBound energyThreshold)",
-            "line": 317
+            "text": "  axis : ∀ x ∈ farRegion Y, rate * energyThreshold ≤ -b.axisDamping P x * energyThreshold -\n    √2 / holderCoupling * (b.angularLinear P axisWeight (axisCoupling energyThreshold x)\n      (bf.remainderBound energyThreshold x) 0 x +\n      br.nonlinearAxis bf x P.strainBound energyThreshold)",
+            "line": 315
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Interfaces/FarFieldCertificates.lean",
-            "fragment": "L317-L319"
+            "fragment": "L315-L318"
           }
         }
       }

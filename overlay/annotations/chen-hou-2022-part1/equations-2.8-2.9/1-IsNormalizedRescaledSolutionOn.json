@@ -74,12 +74,12 @@
           },
           "snippet": {
             "text": "structure IsNormalizedRescaledSolutionOn (sol : VorticityStreamFields)\n    (spatialRate vorticityRate temperatureRate : ℝ → ℝ) (times : Set ℝ) : Prop where\n  /-- Classical regularity of the fields. -/\n  regularity : HasClassicalVorticityStreamRegularityOn sol times\n  /-- The rescaled vorticity and temperature equations on the upper half-plane. -/\n  equations : SatisfiesRescaledScalarEquationsOn sol spatialRate vorticityRate temperatureRate\n    upperHalfPlane times\n  /-- The stream function is the half-plane stream function of the vorticity. -/\n  stream : ∀ t ∈ times,\n    IsHalfPlaneStream (fun x ↦ sol.vorticity x t) (fun x ↦ sol.streamFunction x t)\n  /-- The normalization (2.9). -/\n  normalization : ∀ t ∈ times,\n    SatisfiesRescalingNormalizationAt sol spatialRate vorticityRate temperatureRate t\n  /-- The dilation rate is continuous in time. -/\n  spatialRate_continuousOn : ContinuousOn spatialRate times\n  /-- The vorticity rate is continuous in time. -/\n  vorticityRate_continuousOn : ContinuousOn vorticityRate times\n  /-- The supports are bounded uniformly on compact intervals of times. -/\n  support : HalfPlane.HasBoundedSupportOn sol times",
-            "line": 120
+            "line": 165
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Interfaces/Statements.lean",
-            "fragment": "L120"
+            "fragment": "L165"
           }
         }
       }

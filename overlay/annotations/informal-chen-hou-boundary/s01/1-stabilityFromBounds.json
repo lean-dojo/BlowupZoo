@@ -6,7 +6,7 @@
     {
       "type": "pdf",
       "uri": "../../../literature/informal/chen-hou-boundary.pdf",
-      "sha256": "f585e1c0eafb21d4449b2d47a24e29ea156c3ab287037edeed5cb78a8cf42d79",
+      "sha256": "5541143e456ef0a59a33ef981deb3b1f56666dc6884fd409e1c93c4e9d1e5917",
       "citation": {
         "id": "informal-chen-hou-boundary",
         "type": "report",
@@ -14,17 +14,17 @@
       },
       "location": {
         "page": 2,
-        "rect": [0.116516, 0.083773, 0.214837, 0.060402]
+        "rect": [0.116516, 0.083773, 0.242609, 0.060402]
       },
       "title": "Section 1: The theorems",
       "extensions": {
         "org.mathlib-initiative.formal-companion.overlay": {
           "source_id": "informal-chen-hou-boundary",
-          "bytes": 263017,
-          "physical_page_count": 27,
+          "bytes": 312723,
+          "physical_page_count": 34,
           "quads": [
             [0.153798, 0.083773, 0.319478, 0.083773, 0.319478, 0.114654, 0.153798, 0.114654],
-            [0.116516, 0.119607, 0.331353, 0.119607, 0.331353, 0.144175, 0.116516, 0.144175]
+            [0.116516, 0.119607, 0.359125, 0.119607, 0.359125, 0.144175, 0.116516, 0.144175]
           ]
         }
       }
@@ -48,12 +48,12 @@
           },
           "snippet": {
             "text": "theorem stabilityFromBounds : StabilityFromBounds :=",
-            "line": 105
+            "line": 135
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Outline.lean",
-            "fragment": "L105"
+            "fragment": "L135"
           }
         }
       }
@@ -75,12 +75,12 @@
           },
           "snippet": {
             "text": "theorem finiteRankStabilityFromBounds : FiniteRankStabilityFromBounds :=",
-            "line": 112
+            "line": 147
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Outline.lean",
-            "fragment": "L112"
+            "fragment": "L147"
           }
         }
       }
@@ -102,12 +102,12 @@
           },
           "snippet": {
             "text": "theorem blowupFromBounds : BlowupFromBounds :=",
-            "line": 123
+            "line": 165
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Outline.lean",
-            "fragment": "L123"
+            "fragment": "L165"
           }
         }
       }
@@ -129,12 +129,12 @@
           },
           "snippet": {
             "text": "theorem stabilityFromBounds : StabilityFromBounds :=",
-            "line": 97
+            "line": 116
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Boundary/Outline.lean",
-            "fragment": "L97"
+            "fragment": "L116"
           }
         }
       }
@@ -156,12 +156,12 @@
           },
           "snippet": {
             "text": "theorem blowupFromBounds : BlowupFromBounds :=",
-            "line": 107
+            "line": 131
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Boundary/Outline.lean",
-            "fragment": "L107"
+            "fragment": "L131"
           }
         }
       }

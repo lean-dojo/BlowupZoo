@@ -71,12 +71,12 @@
           },
           "snippet": {
             "text": "theorem finiteTimeBlowup_of_isGlobalWallSolution (h : IsGlobalWallSolution P χ ν C₀ ω₀ θ₀ Q v Tp J)\n    (hχ : IsTruncationCutoff χ) (hcl : 0 ≤ P.spatialRate) (hC₀ν : C₀ * ν ≤ 1 / 16)\n    (hrate : P.vorticityRate + 100 * (energyThreshold : ℝ) < 0) {x : ℝ^2} (hx : 0 < x 1)\n    (hxν : ‖x‖ < ν) (hxp : 200 * (energyThreshold : ℝ) < |P.vorticity x|)\n    {k : ℕ} {α : ℝ≥0} (hk : 9 ≤ k) (hslices : HasWallSlicesOn k α Q Tp)\n    {ωp ap : ℝ^2 → ℝ} (hωp : ContDiff ℝ ∞ ωp) (hap : ContDiff ℝ ∞ ap)\n    (hωpodd : ∀ y, ωp (PDE.Common.coordinateReflection 0 y) = -ωp y)\n    (hapeven : ∀ y, ap (PDE.Common.coordinateReflection 0 y) = ap y)\n    (hsupp : ∀ y : ℝ^2, 1 / 16 ≤ ‖y‖ → ωp y = 0 ∧ ap y = 0)\n    (hinit : ∀ y : ℝ^2, 0 ≤ y 1 → Q.vorticity y 0 = ωp y ∧ Q.temperature y 0 = ap y ^ 2) :\n    FiniteTimeBlowup := by",
-            "line": 291
+            "line": 360
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Boundary/Blowup/Physical.lean",
-            "fragment": "L291"
+            "fragment": "L360"
           }
         }
       }

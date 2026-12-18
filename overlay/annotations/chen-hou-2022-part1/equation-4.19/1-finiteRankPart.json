@@ -71,12 +71,12 @@
           },
           "snippet": {
             "text": "def finiteRankPart (P : FrozenProfile) (D : FiniteRankData)\n    (W₁ W : ℝ → PerturbationState) (t : ℝ) : PerturbationState :=\n  D.duhamelSum (fun m s ↦ D.coefficient P (W₁ s) (W s) m) t",
-            "line": 386
+            "line": 569
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Interfaces/FiniteRank.lean",
-            "fragment": "L386"
+            "fragment": "L569"
           }
         }
       }

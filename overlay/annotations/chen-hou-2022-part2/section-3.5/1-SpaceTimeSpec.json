@@ -2,7 +2,7 @@
   "id": "ch2:section-3.5",
   "kind": "proof_step",
   "relation": "closeMatch",
-  "note": "In Lean each approximate solution stops at a time T_m > 0 and jumps there: t ↦ F̂_m(t, x) is the integral of its time derivative plus the jump at T_m (SpaceTimeSpec), and the jump is within its budget in the norms of the energy (SpaceTimeBounds). Both are hypotheses.",
+  "note": "In Lean each approximate solution stops at a time T_m > 0 and jumps there: t ↦ F̂_m(t, x) is the integral of its time derivative plus the jump at T_m (SpaceTimeSpec), and each component of the jump vanishes at the origin to an order above two in the quadrant (SpaceTimeBounds). Both are hypotheses.",
   "subject": [
     {
       "type": "pdf",
@@ -63,7 +63,7 @@
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.SpaceTimeSpec",
         "module": "BoussinesqBlowup.Boundary.Interfaces.Certificates",
-        "lines": [517, 520]
+        "lines": [562, 565]
       },
       "role": "key",
       "extensions": {
@@ -74,12 +74,12 @@
           },
           "snippet": {
             "text": "  hasDerivWithJump : ∀ m j (x : ℝ^2), PDE.Analysis.Evolution.HasDerivWithJump\n    (fun t ↦ (D.solution m t).component j x)\n    (fun t ↦ deriv (fun s ↦ (D.solution m s).component j x) t) (D.stoppingTime m)\n    ((D.jump m).component j x)",
-            "line": 517
+            "line": 562
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Interfaces/Certificates.lean",
-            "fragment": "L517-L520"
+            "fragment": "L562-L565"
           }
         }
       }
@@ -91,7 +91,7 @@
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.SpaceTimeBounds",
         "module": "BoussinesqBlowup.Boundary.Interfaces.Certificates",
-        "lines": [535, 535]
+        "lines": [580, 580]
       },
       "role": "key",
       "extensions": {
@@ -102,12 +102,12 @@
           },
           "snippet": {
             "text": "  stoppingTime_pos : ∀ m, 0 < D.stoppingTime m",
-            "line": 535
+            "line": 580
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Interfaces/Certificates.lean",
-            "fragment": "L535"
+            "fragment": "L580"
           }
         }
       }
@@ -119,7 +119,7 @@
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.SpaceTimeBounds",
         "module": "BoussinesqBlowup.Boundary.Interfaces.Certificates",
-        "lines": [543, 543]
+        "lines": [589, 590]
       },
       "role": "key",
       "extensions": {
@@ -129,13 +129,13 @@
             "kind": "structure"
           },
           "snippet": {
-            "text": "  jump_le : ∀ m n j, modeNorm n j ((D.jump m).component j) ≤ ENNReal.ofReal (b.jump m n j)",
-            "line": 543
+            "text": "  jump_le : ∀ m j, ∃ order : ℝ, 2 < order ∧\n    (D.jump m).component j =O[𝓝[quadrant] 0] fun point ↦ ‖point‖ ^ order",
+            "line": 589
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Interfaces/Certificates.lean",
-            "fragment": "L543"
+            "fragment": "L589-L590"
           }
         }
       }

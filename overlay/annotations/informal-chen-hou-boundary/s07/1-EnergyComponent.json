@@ -6,25 +6,25 @@
     {
       "type": "pdf",
       "uri": "../../../literature/informal/chen-hou-boundary.pdf",
-      "sha256": "f585e1c0eafb21d4449b2d47a24e29ea156c3ab287037edeed5cb78a8cf42d79",
+      "sha256": "5541143e456ef0a59a33ef981deb3b1f56666dc6884fd409e1c93c4e9d1e5917",
       "citation": {
         "id": "informal-chen-hou-boundary",
         "type": "report",
         "title": "Finite-time blowup at a wall, conditional on profile bounds"
       },
       "location": {
-        "page": 7,
-        "rect": [0.116498, 0.690067, 0.353849, 0.060404]
+        "page": 9,
+        "rect": [0.116498, 0.16644, 0.353849, 0.060403]
       },
       "title": "Section 7: What the energy measures",
       "extensions": {
         "org.mathlib-initiative.formal-companion.overlay": {
           "source_id": "informal-chen-hou-boundary",
-          "bytes": 263017,
-          "physical_page_count": 27,
+          "bytes": 312723,
+          "physical_page_count": 34,
           "quads": [
-            [0.153798, 0.690067, 0.470347, 0.690067, 0.470347, 0.720948, 0.153798, 0.720948],
-            [0.116498, 0.725902, 0.423342, 0.725902, 0.423342, 0.750471, 0.116498, 0.750471]
+            [0.153798, 0.16644, 0.470347, 0.16644, 0.470347, 0.197321, 0.153798, 0.197321],
+            [0.116498, 0.202275, 0.453857, 0.202275, 0.453857, 0.226843, 0.116498, 0.226843]
           ]
         }
       }
@@ -185,12 +185,12 @@
           },
           "snippet": {
             "text": "theorem hasDerivWithinAt_holderGap {i : Fin 3} {h : ℝ → ℝ^2} {δ : ℝ^2} {s : ℝ}\n    (hh : HasDerivAt h δ s) (h0 : h s ≠ 0) :\n    HasDerivWithinAt (fun u ↦ holderGap i (h u))\n      (FrozenProfile.holderGapRate i (h s) δ * holderGap i (h s)) (Ici s) s := by",
-            "line": 176
+            "line": 179
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Analysis/HolderGapRate.lean",
-            "fragment": "L176"
+            "fragment": "L179"
           }
         }
       }
@@ -212,12 +212,12 @@
           },
           "snippet": {
             "text": "theorem abs_holderGapRate_add_sub_le (i : Fin 3) (h d e : ℝ^2) :\n    |FrozenProfile.holderGapRate i h (d + e) - FrozenProfile.holderGapRate i h d| ≤\n      holderGapRateModulus i h e := by",
-            "line": 217
+            "line": 220
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Analysis/HolderGapRate.lean",
-            "fragment": "L217"
+            "fragment": "L220"
           }
         }
       }
@@ -239,12 +239,12 @@
           },
           "snippet": {
             "text": "structure IsEnergyRegularOn (W₁ W : ℝ → PerturbationState) (I : Set ℝ) (R : ℝ) : Prop where\n  /-- The components of `W₁(t)` are differentiable on the quadrant. -/\n  differentiableOn : ∀ t ∈ I, ∀ i, DifferentiableOn ℝ ((W₁ t).component i) quadrant\n  /-- The vorticity of `W(t)` is continuous on the quadrant. -/\n  continuousOn_omega : ∀ t ∈ I, ContinuousOn (W t).omega quadrant\n  /-- Beyond the radius `R` the states do not change in time. -/\n  eq_of_le_norm : ∀ s ∈ I, ∀ t ∈ I, ∀ x ∈ quadrant, R ≤ ‖x‖ →\n    (∀ i, (W₁ s).component i x = (W₁ t).component i x) ∧ (W s).omega x = (W t).omega x\n  /-- The time differences of `W₁` are small with their gradients, vanishing to third order at\n  the origin and to first order on the axis. -/\n  sub_le : ∀ t ∈ I, ∀ ε > 0, ∀ᶠ s in 𝓝[I] t, ∀ i, ∀ x ∈ quadrant,\n    |(W₁ s).component i x - (W₁ t).component i x| ≤ ε * (x 0 * ‖x‖ ^ 2) ∧\n      ‖fderiv ℝ (fun y ↦ (W₁ s).component i y - (W₁ t).component i y) x‖ ≤ ε * ‖x‖ ^ 2\n  /-- The time differences of the vorticity of `W` are small, vanishing on the axis. -/\n  sub_omega_le : ∀ t ∈ I, ∀ ε > 0, ∀ᶠ s in 𝓝[I] t, ∀ x ∈ quadrant,\n    |(W s).omega x - (W t).omega x| ≤ ε * x 0\n  /-- The jet `θ_xxy(0) = η_xy(0)` of `W` is continuous in time. -/\n  continuousOn_mixedDerivAtOrigin_eta :\n    ContinuousOn (fun t ↦ mixedDerivAtOrigin (W t).eta) I\n  /-- The jet `ω_xy(0)` of `W` is continuous in time. -/\n  continuousOn_mixedDerivAtOrigin_omega :\n    ContinuousOn (fun t ↦ mixedDerivAtOrigin (W t).omega) I",
-            "line": 696
+            "line": 697
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Analysis/EnergyContinuity.lean",
-            "fragment": "L696"
+            "fragment": "L697"
           }
         }
       }
@@ -266,12 +266,12 @@
           },
           "snippet": {
             "text": "theorem abs_component_mul_decayWeight_le (hE : energy₁ W₁ ≤ ENNReal.ofReal E) (hE0 : 0 ≤ E)\n    {x : ℝ^2} (hx : x ∈ quadrant) (i : Fin 3) : |W₁.component i x * decayWeight i x| ≤ E := by",
-            "line": 173
+            "line": 185
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Analysis/EnergyControl.lean",
-            "fragment": "L173"
+            "fragment": "L185"
           }
         }
       }
@@ -320,12 +320,12 @@
           },
           "snippet": {
             "text": "theorem integrableOn_strainMajorant {a b : ℝ} (ha : 0 < a) (hb : 0 < b) :\n    IntegrableOn (fun y : ℝ^2 ↦ (‖y‖ ^ 2)⁻¹ * min (‖y‖ ^ a) (‖y‖ ^ (-b))) quadrant := by",
-            "line": 89
+            "line": 90
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Analysis/StrainBound.lean",
-            "fragment": "L89"
+            "fragment": "L90"
           }
         }
       }

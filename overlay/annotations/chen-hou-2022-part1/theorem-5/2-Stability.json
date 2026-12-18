@@ -2,7 +2,7 @@
   "id": "ch1:theorem-5",
   "kind": "theorem",
   "relation": "hasPart",
-  "note": "Euler.BoundaryBlowup.stabilityFromBounds, Euler.BoundaryBlowup.StabilityFromBounds (narrower): Theorem 5 for every profile, finite-rank data, budgets and numbers bV with the five hypotheses, in the form Stability P. Lean proves the hypotheses for no profile. The last sentence, the blowup, is Euler.BoundaryBlowup.blowupFromBounds. Euler.BoundaryBlowup.Stability (in part): Theorem 5 as Lean states it: a truncation cutoff and ν ≥ 1 such that for every bound S₀ ≥ ν of the support there is ε > 0, and data that vanish outside the radius S₀, whose support reaches the radius ν, with ∂_y θ₀(0, y) = 0 for y < ν/2, θ₀ the square of an even function of the same class and E_in,m < E*, have for every initial scale C_l(0) in (0, ε) a solution for all rescaled times with c_l = c̄_l, the three differences from the truncated profile below 200 E* on the rescaled domain, and |c_ω(t) − c̄_ω| < 100 E* with the rate c̄_ω of the two-dimensional profile. The bound of |u_x(t, 0) − ū_x(0)| is not stated.",
+  "note": "Euler.BoundaryBlowup.stabilityFromBounds, Euler.BoundaryBlowup.StabilityFromBounds (narrower): Theorem 5 for every profile, finite-rank data and budgets with the five hypotheses, in the form Stability P, for every truncation cutoff. Lean proves the hypotheses for no profile. The last sentence, the blowup, is Euler.BoundaryBlowup.blowupFromBounds. Euler.BoundaryBlowup.Stability (in part): Theorem 5 as Lean states it: for every truncation cutoff there is ν > 1 such that for every bound S₀ ≥ ν of the support there is ε > 0, and admissible data (ω₀ ∈ C^{k,α} odd and θ₀ ∈ C^{k+1,α} even in x, k ≥ 5, vanishing outside the radius S₀, with ∂_y θ₀(0, y) = 0 for 0 ≤ y < ν/2) whose support reaches the radius ν and with E_in,m < E* have, for every initial scale C_l(0) in (0, ε), a solution for all rescaled times with c_l = c̄_l, the only one of its class, with the three differences from the truncated profile below 200 E* on the rescaled domain and |c_ω(t) − c̄_ω| < 100 E* for the rate c̄_ω of the two-dimensional profile; with the velocity ū of the truncated profile at the initial scale, also |u_x(t, 0) − ū_x(0)| < 100 E* and |c̄_ω − c_ω(t)| < 100 E* for c̄_ω = c̄_l/2 + ū_x(0).",
   "subject": [
     {
       "type": "pdf",
@@ -80,13 +80,13 @@
             "kind": "def"
           },
           "snippet": {
-            "text": "def Stability (P : FrozenProfile) : Prop :=\n  ∃ (χ : ℝ → ℝ) (ν : ℝ), IsTruncationCutoff χ ∧ 1 ≤ ν ∧\n    ∀ S₀ : ℝ, ν ≤ S₀ → ∃ ε : ℝ, 0 < ε ∧\n      ∀ (k : ℕ) (α : ℝ≥0) (ω₀ θ₀ : ℝ^2 → ℝ), 5 ≤ k → 0 < α → α < 1 →\n        IsAdmissibleData ν S₀ k α ω₀ θ₀ →\n        (∀ r, 0 ≤ r → r < ν → ∃ x : ℝ^2, 0 ≤ x 1 ∧ r < ‖x‖ ∧ (ω₀ x ≠ 0 ∨ θ₀ x ≠ 0)) →\n        modifiedEnergy ν (PerturbationState.ofScalars\n            (fun x ↦ ω₀ x - (truncatedProfile P χ ν).1 x)\n            (fun x ↦ θ₀ x - (truncatedProfile P χ ν).2 x)) <\n          ENNReal.ofReal energyThreshold →\n        ∀ C₀ : ℝ, 0 < C₀ → C₀ < ε →\n          ∃ (sol : VorticityStreamFields) (scale cl cω cθ : ℝ → ℝ),\n            IsRescaledSolutionOn sol scale cl cω cθ (Ici 0) ∧ scale 0 = C₀ ∧\n            HasInitialData sol ω₀ θ₀ ∧\n            ∀ t, 0 ≤ t → cl t = P.spatialRate ∧\n              supNormOn (rescaledDomain (scale t))\n                  (fun x ↦ sol.vorticity x t - (truncatedProfile P χ ν).1 x) <\n                ENNReal.ofReal (200 * energyThreshold) ∧\n              supNormOn (rescaledDomain (scale t))\n                  (fun x ↦ (∂[(0 : Fin 2)] (fun y ↦ sol.temperature y t)) x -\n                    (∂[(0 : Fin 2)] (truncatedProfile P χ ν).2) x) <\n                ENNReal.ofReal (200 * energyThreshold) ∧\n              supNormOn (rescaledDomain (scale t))\n                  (fun x ↦ (∂[(1 : Fin 2)] (fun y ↦ sol.temperature y t)) x -\n                    (∂[(1 : Fin 2)] (truncatedProfile P χ ν).2) x) <\n                ENNReal.ofReal (200 * energyThreshold) ∧\n              |cω t - P.vorticityRate| < 100 * (energyThreshold : ℝ)",
-            "line": 398
+            "text": "def Stability (P : FrozenProfile) : Prop :=\n  ∀ χ : ℝ → ℝ, IsTruncationCutoff χ → ∃ ν : ℝ, 1 < ν ∧ StabilityAt P χ ν ∧\n    ∃ (S₀ : ℝ) (ω₀ a₀ : ℝ^2 → ℝ), IsCylinderBlowupData P χ ν S₀ ω₀ a₀ ∧\n      ∃ ε : ℝ, 0 < ε ∧ ∀ C₀ : ℝ, 0 < C₀ → C₀ < ε → BlowsUpInCylinder P χ ν C₀ ω₀ a₀",
+            "line": 721
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Boundary/Interfaces/Statements.lean",
-            "fragment": "L398"
+            "fragment": "L721"
           }
         }
       }

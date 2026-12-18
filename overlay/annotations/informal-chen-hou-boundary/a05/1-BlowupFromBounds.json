@@ -6,25 +6,25 @@
     {
       "type": "pdf",
       "uri": "../../../literature/informal/chen-hou-boundary.pdf",
-      "sha256": "f585e1c0eafb21d4449b2d47a24e29ea156c3ab287037edeed5cb78a8cf42d79",
+      "sha256": "5541143e456ef0a59a33ef981deb3b1f56666dc6884fd409e1c93c4e9d1e5917",
       "citation": {
         "id": "informal-chen-hou-boundary",
         "type": "report",
         "title": "Finite-time blowup at a wall, conditional on profile bounds"
       },
       "location": {
-        "page": 25,
-        "rect": [0.117158, 0.545398, 0.396955, 0.026576]
+        "page": 30,
+        "rect": [0.117158, 0.702824, 0.396955, 0.026576]
       },
       "title": "Statement A.5: Theorem 2: blowup in the cylinder",
       "extensions": {
         "org.mathlib-initiative.formal-companion.overlay": {
           "source_id": "informal-chen-hou-boundary",
-          "bytes": 263017,
-          "physical_page_count": 27,
+          "bytes": 312723,
+          "physical_page_count": 34,
           "quads": [
-            [0.117158, 0.545398, 0.157411, 0.545398, 0.157411, 0.571974, 0.117158, 0.571974],
-            [0.17041, 0.545398, 0.514113, 0.545398, 0.514113, 0.571974, 0.17041, 0.571974]
+            [0.117158, 0.702824, 0.157411, 0.702824, 0.157411, 0.7294, 0.117158, 0.7294],
+            [0.17041, 0.702824, 0.514113, 0.702824, 0.514113, 0.7294, 0.17041, 0.7294]
           ]
         }
       }
@@ -47,13 +47,13 @@
             "kind": "def"
           },
           "snippet": {
-            "text": "def BlowupFromBounds : Prop :=\n  ∀ (P : FrozenProfile) (D : FiniteRankData) (B : Budgets D) (bV : D.Mode → ℝ),\n    P.Spec → D.Spec P B → VelocityEstimates P D B → NumericalBounds P D B →\n      CylinderCertificates P D bV → FiniteTimeBlowup",
-            "line": 92
+            "text": "def BlowupFromBounds : Prop :=\n  ∀ (P : FrozenProfile) (D : FiniteRankData) (raw : Budgets D),\n    let B := raw.forStoppedProfile P\n    P.Spec → D.Spec P B → VelocityEstimates P D B → NumericalBounds P D B →\n      CylinderCertificates P → StableCylinderBlowup P",
+            "line": 119
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Boundary/Statement.lean",
-            "fragment": "L92"
+            "fragment": "L119"
           }
         }
       }
@@ -63,24 +63,105 @@
       "uri": "https://github.com/lean-dojo/BlowupZoo",
       "version": "main",
       "location": {
-        "declaration": "Euler.BoundaryBlowup.FiniteTimeBlowup",
+        "declaration": "Euler.BoundaryBlowup.StableCylinderBlowup",
         "module": "EulerBlowup.Boundary.Interfaces.Statements"
       },
       "role": "key",
       "extensions": {
         "org.mathlib-initiative.formal-companion.overlay": {
           "declaration": {
-            "id": "Euler.BoundaryBlowup.FiniteTimeBlowup",
+            "id": "Euler.BoundaryBlowup.StableCylinderBlowup",
             "kind": "def"
           },
           "snippet": {
-            "text": "def FiniteTimeBlowup : Prop :=\n  ∃ u₀ ω₀ : ℝ^2 → ℝ, ContDiff ℝ ∞ u₀ ∧ ContDiff ℝ ∞ ω₀ ∧\n    IsEvenUnderCoordinateReflection (1 : Fin 2) u₀ ∧\n    IsOddUnderCoordinateReflection (1 : Fin 2) ω₀ ∧\n    (∀ p : ℝ^2, u₀ (p + EuclideanSpace.single 1 2) = u₀ p ∧\n      ω₀ (p + EuclideanSpace.single 1 2) = ω₀ p) ∧\n    (∀ p : ℝ^2, |p 1| ≤ 1 → 1 / 4 ≤ (p 0 - 1) ^ 2 + p 1 ^ 2 → u₀ p = 0 ∧ ω₀ p = 0) ∧\n    ∃ T : ℝ, 0 < T ∧ ∃ F : AxisymmetricFields,\n      IsClassicalAxisymmetricSolutionOn F (Ico 0 T) ∧\n      (∀ p : ℝ^2, 0 ≤ p 0 → p 0 ≤ 1 → F.swirl p 0 = u₀ p ∧ F.vorticity p 0 = ω₀ p) ∧\n      Tendsto (fun t ↦ supNormOn meridian (fun p ↦ F.vorticity p t)) (𝓝[<] T) (𝓝 ⊤)",
-            "line": 201
+            "text": "def StableCylinderBlowup (P : FrozenProfile) : Prop :=\n  ∀ χ : ℝ → ℝ, IsTruncationCutoff χ → ∃ ν : ℝ, 1 < ν ∧\n    (∃ (S₀ : ℝ) (ω₀ a₀ : ℝ^2 → ℝ), IsCylinderBlowupData P χ ν S₀ ω₀ a₀) ∧\n    ∀ S₀ : ℝ, ν ≤ S₀ → ∃ ε : ℝ, 0 < ε ∧\n      ∀ ω₀ a₀ : ℝ^2 → ℝ, IsCylinderBlowupData P χ ν S₀ ω₀ a₀ → ∀ C₀ : ℝ, 0 < C₀ → C₀ < ε →\n        BlowsUpInCylinder P χ ν C₀ ω₀ a₀",
+            "line": 734
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Boundary/Interfaces/Statements.lean",
-            "fragment": "L201"
+            "fragment": "L734"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.IsCylinderBlowupData",
+        "module": "EulerBlowup.Boundary.Interfaces.Statements"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.IsCylinderBlowupData",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure IsCylinderBlowupData (P : FrozenProfile) (χ : ℝ → ℝ) (ν S₀ : ℝ) (ω₀ a₀ : ℝ^2 → ℝ) :\n    Prop where\n  /-- `ω₀` is smooth. -/\n  vorticity_smooth : ContDiff ℝ ∞ ω₀\n  /-- `a₀` is smooth. -/\n  momentum_smooth : ContDiff ℝ ∞ a₀\n  /-- `ω₀` is odd in `x`. -/\n  vorticity_odd : ∀ x, ω₀ (coordinateReflection 0 x) = -ω₀ x\n  /-- `a₀` is even in `x`. -/\n  momentum_even : ∀ x, a₀ (coordinateReflection 0 x) = a₀ x\n  /-- `ν ≤ S₀`, and the data vanish outside the ball of radius `S₀`. -/\n  support : ν ≤ S₀ ∧ ∀ x : ℝ^2, S₀ ≤ ‖x‖ → ω₀ x = 0 ∧ a₀ x = 0\n  /-- `∂_y θ₀(0, y) = 0` for `0 ≤ y < ν/2`. -/\n  temperature_axis : ∀ x : ℝ^2, x 0 = 0 → 0 ≤ x 1 → x 1 < ν / 2 →\n    (∂[(1 : Fin 2)] (fun y ↦ a₀ y ^ 2)) x = 0\n  /-- The support reaches the radius `ν`. -/\n  reach : ∀ r, 0 ≤ r → r < ν → ∃ x : ℝ^2, 0 ≤ x 1 ∧ r < ‖x‖ ∧ (ω₀ x ≠ 0 ∨ a₀ x ≠ 0)\n  /-- `E_in,m(ω₀ - ω̄₀, θ₀ₓ - θ̄₀ₓ, θ₀ᵧ - θ̄₀ᵧ) < E_*`. -/\n  energy_lt : modifiedEnergy ν (PerturbationState.ofScalars\n      (fun x ↦ ω₀ x - (truncatedProfile P χ ν).1 x)\n      (fun x ↦ a₀ x ^ 2 - (truncatedProfile P χ ν).2 x)) < ENNReal.ofReal energyThreshold",
+            "line": 615
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Boundary/Interfaces/Statements.lean",
+            "fragment": "L615"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.BlowsUpInCylinder",
+        "module": "EulerBlowup.Boundary.Interfaces.Statements"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.BlowsUpInCylinder",
+            "kind": "def"
+          },
+          "snippet": {
+            "text": "def BlowsUpInCylinder (P : FrozenProfile) (χ : ℝ → ℝ) (ν C₀ : ℝ) (ω₀ a₀ : ℝ^2 → ℝ) : Prop :=\n  ∃ u₀ ω₀' : ℝ^2 → ℝ, ContDiff ℝ ∞ u₀ ∧ ContDiff ℝ ∞ ω₀' ∧\n    IsEvenUnderCoordinateReflection (1 : Fin 2) u₀ ∧\n    IsOddUnderCoordinateReflection (1 : Fin 2) ω₀' ∧\n    (∀ p : ℝ^2, u₀ (p + EuclideanSpace.single 1 2) = u₀ p ∧\n      ω₀' (p + EuclideanSpace.single 1 2) = ω₀' p) ∧\n    (∀ p : ℝ^2, |p 1| ≤ 1 → 1 / 64 ≤ (p 0 - 1) ^ 2 + p 1 ^ 2 → u₀ p = 0 ∧ ω₀' p = 0) ∧\n    (∀ x : ℝ^2, |x 0| ≤ 1 / C₀ → 0 ≤ x 1 → x 1 ≤ 1 / C₀ →\n      radius C₀ x * u₀ (WithLp.toLp 2 ![radius C₀ x, C₀ * x 0]) = √C₀ * a₀ x ∧\n      ω₀' (WithLp.toLp 2 ![radius C₀ x, C₀ * x 0]) = radius C₀ x * ω₀ x) ∧\n    ∃ T : ℝ, 0 < T ∧ ∃ F : AxisymmetricFields,\n      IsClassicalAxisymmetricSolutionOn F (Ico 0 T) ∧\n      (∀ p : ℝ^2, 0 ≤ p 0 → p 0 ≤ 1 → F.swirl p 0 = u₀ p ∧ F.vorticity p 0 = ω₀' p) ∧\n      (∀ t ∈ Ico 0 T, F.HasFiniteEnergy t) ∧\n      Tendsto (fun t ↦ supNormOn meridian (fun p ↦ F.vorticity p t)) (𝓝[<] T) (𝓝 ⊤) ∧\n      HasCylinderSupportsOn F (Ico 0 T) ∧ IsAxiallyOddOn F (Ico 0 T) ∧\n      IsUniqueCylinderSolution F T u₀ ω₀' ∧\n      ∃ (data : DynamicRescalingData) (sol : VorticityStreamFields),\n        data.physicalTime '' Ici 0 = Ico 0 T ∧\n        IsRescaledSolutionOn sol data.spatialScale data.spatialRate data.vorticityRate\n          data.temperatureRate (Ici 0) ∧\n        HasWallControlOn sol data.spatialScale data.spatialRate data.vorticityRate ⊤ ∧\n        IsUniqueWallRescaledSolution sol data.spatialScale data.spatialRate data.vorticityRate\n          data.temperatureRate ω₀ (fun x ↦ a₀ x ^ 2) ∧\n        data.spatialScale 0 = C₀ ∧ HasInitialData sol ω₀ (fun x ↦ a₀ x ^ 2) ∧\n        (∃ Ψ : ℝ^2 → ℝ, IsRescaledStream C₀ (truncatedProfile P χ ν).1 Ψ) ∧\n        ∀ τ, 0 ≤ τ → SatisfiesDynamicRescalingLawsAt data τ ∧\n          (∀ x : ℝ^2, |x 0| ≤ 1 / data.spatialScale τ → 0 ≤ x 1 →\n            x 1 ≤ 1 / data.spatialScale τ →\n            F.vorticity (WithLp.toLp 2 ![radius (data.spatialScale τ) x,\n                data.spatialScale τ * x 0]) (data.physicalTime τ) =\n              radius (data.spatialScale τ) x * (data.vorticityScale τ)⁻¹ * sol.vorticity x τ) ∧\n          (∀ x : ℝ^2, |x 0| ≤ 1 / data.spatialScale τ → 0 ≤ x 1 →\n            x 1 ≤ 1 / data.spatialScale τ →\n            sol.temperature x τ = data.temperatureScale τ *\n              F.angularMomentum (data.physicalTime τ) (WithLp.toLp 2\n                ![radius (data.spatialScale τ) x, data.spatialScale τ * x 0]) ^ 2) ∧\n          (∀ x : ℝ^2, |x 0| ≤ 1 / data.spatialScale τ → 0 ≤ x 1 →\n            x 1 ≤ 1 / data.spatialScale τ →\n            sol.streamFunction x τ = data.vorticityScale τ / data.spatialScale τ ^ 2 *\n              F.stream (WithLp.toLp 2 ![radius (data.spatialScale τ) x,\n                data.spatialScale τ * x 0]) (data.physicalTime τ)) ∧\n          StaysNearTruncatedProfile P χ ν C₀ sol data.spatialScale data.spatialRate\n            data.vorticityRate τ",
+            "line": 662
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Boundary/Interfaces/Statements.lean",
+            "fragment": "L662"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Euler.BoundaryBlowup.IsClassicalAxisymmetricSolutionOn",
+        "module": "EulerBlowup.Boundary.Interfaces.Statements"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Euler.BoundaryBlowup.IsClassicalAxisymmetricSolutionOn",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure IsClassicalAxisymmetricSolutionOn (F : AxisymmetricFields) (times : Set ℝ) :\n    Prop where\n  /-- The swirl and the vorticity are jointly `C¹` and the stream function is `C³` in space. -/\n  regularity : ContDiffOn ℝ 1 (fun pt : ℝ^2 × ℝ ↦ F.swirl pt.1 pt.2) (univ ×ˢ times) ∧\n    ContDiffOn ℝ 1 (fun pt : ℝ^2 × ℝ ↦ F.vorticity pt.1 pt.2) (univ ×ˢ times) ∧\n    ∀ t ∈ times, ContDiff ℝ 3 (fun p ↦ F.stream p t)\n  /-- The swirl and the vorticity are differentiable in time at the admitted times. -/\n  differentiableAt_time : ∀ (p : ℝ^2), ∀ t ∈ times,\n    DifferentiableAt ℝ (fun s ↦ F.swirl p s) t ∧ DifferentiableAt ℝ (fun s ↦ F.vorticity p s) t\n  /-- The regular axis: the swirl, the vorticity and the stream function are odd in `r`. -/\n  odd_radius : ∀ t ∈ times,\n    IsOddUnderCoordinateReflection (0 : Fin 2) (fun p ↦ F.swirl p t) ∧\n    IsOddUnderCoordinateReflection (0 : Fin 2) (fun p ↦ F.vorticity p t) ∧\n    IsOddUnderCoordinateReflection (0 : Fin 2) (fun p ↦ F.stream p t)\n  /-- The angular momentum is transported. -/\n  swirl_equation : ∀ p ∈ meridian, ∀ t ∈ times,\n    deriv (fun s ↦ F.angularMomentum s p) t +\n      advectiveDerivative (F.meridionalVelocity t) (F.angularMomentum t) p = 0\n  /-- The scaled vorticity equation with the swirl source `r⁻⁴ ∂_z((r u^θ)²)`. -/\n  vorticity_equation : ∀ p ∈ meridian, ∀ t ∈ times,\n    deriv (fun s ↦ F.scaledVorticity s p) t +\n        advectiveDerivative (F.meridionalVelocity t) (F.scaledVorticity t) p =\n      (∂[(1 : Fin 2)] (fun q ↦ F.angularMomentum t q ^ 2)) p / p 0 ^ 4\n  /-- The elliptic equation `-(∂_rr + r⁻¹ ∂_r + ∂_zz) φ̃ + r⁻² φ̃ = ω^θ`. -/\n  stream_equation : ∀ p ∈ meridian, ∀ t ∈ times,\n    -(laplacian (fun q ↦ F.stream q t) p +\n        (∂[(0 : Fin 2)] (fun q ↦ F.stream q t)) p / p 0) + F.stream p t / p 0 ^ 2 =\n      F.vorticity p t\n  /-- No flow through the wall and a regular axis: `φ̃(1, z) = φ̃(0, z) = 0`. -/\n  stream_boundary : ∀ p : ℝ^2, ∀ t ∈ times, (p 0 = 1 ∨ p 0 = 0) → F.stream p t = 0\n  /-- Period `2` in `z`. -/\n  periodic : ∀ p : ℝ^2, ∀ t ∈ times,\n    F.swirl (p + EuclideanSpace.single 1 2) t = F.swirl p t ∧\n    F.vorticity (p + EuclideanSpace.single 1 2) t = F.vorticity p t ∧\n    F.stream (p + EuclideanSpace.single 1 2) t = F.stream p t",
+            "line": 225
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Boundary/Interfaces/Statements.lean",
+            "fragment": "L225"
           }
         }
       }

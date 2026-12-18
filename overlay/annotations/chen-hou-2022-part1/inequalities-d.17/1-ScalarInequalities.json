@@ -57,7 +57,7 @@
       "location": {
         "declaration": "Boussinesq.BoundaryBlowup.ScalarInequalities",
         "module": "BoussinesqBlowup.Boundary.Interfaces.Certificates",
-        "lines": [200, 211]
+        "lines": [196, 207]
       },
       "role": "key",
       "extensions": {
@@ -68,12 +68,12 @@
           },
           "snippet": {
             "text": "  strain_omega_cutoff : rate * energyThreshold < -n.numericalVorticityRate * energyThreshold -\n    (b.strainLinear 0 + b.strainNonlinear 0 + scalarScale 1 * energyThreshold) / scalarScale 0\n  /-- In the ODE for `c_ω(η₁ χ_ode)` the damping exceeds the forcing by the margin `λ E_*`:\n  `-2 c̄_ω^N E_* - μ₅₂⁻¹(Γ₁ + N₁) > λ E_*`, where `Γ₁` and `N₁` are the budgets of\n  `(4/π) |⟨Γ_{2,M}, χ_ode f_*⟩|` and of `N(c_ω(η₁ χ_ode))`. Part I (D.17), second line. -/\n  strain_eta_cutoff : rate * energyThreshold < -2 * n.numericalVorticityRate * energyThreshold -\n    (b.strainLinear 1 + b.strainNonlinear 1) / scalarScale 1\n  /-- In the ODE for `c_ω(η₁)` the damping exceeds the forcing by the margin `λ E_*`:\n  `-2 c̄_ω^N E_* - μ₆₂⁻¹(Γ₂ + N₂) > λ E_*`, where `Γ₂` and `N₂` are the budgets of\n  `(4/π) |⟨Γ_{2,M}, f_*⟩|` and of `N(c_ω(η₁))`. Part I (D.17), third line. -/\n  strain_eta : rate * energyThreshold < -2 * n.numericalVorticityRate * energyThreshold -\n    (b.strainLinear 2 + b.strainNonlinear 2) / scalarScale 3",
-            "line": 200
+            "line": 196
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Interfaces/Certificates.lean",
-            "fragment": "L200-L211"
+            "fragment": "L196-L207"
           }
         }
       }

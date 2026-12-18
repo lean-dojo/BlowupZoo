@@ -76,12 +76,12 @@
           },
           "snippet": {
             "text": "theorem blowupFromBounds : BlowupFromBounds :=",
-            "line": 123
+            "line": 165
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Outline.lean",
-            "fragment": "L123"
+            "fragment": "L165"
           }
         }
       }
@@ -102,13 +102,13 @@
             "kind": "def"
           },
           "snippet": {
-            "text": "def BlowupFromBounds : Prop :=\n  ∀ (P : FrozenProfile) (D : FiniteRankData) (B : Budgets D),\n    P.Spec → D.Spec P B → VelocityEstimates P D B → NumericalBounds P D B → FiniteTimeBlowup",
-            "line": 112
+            "text": "def BlowupFromBounds : Prop :=\n  ∀ (P : FrozenProfile) (D : FiniteRankData) (raw : Budgets D),\n    let B := raw.forStoppedProfile P\n    P.Spec → D.Spec P B → VelocityEstimates P D B → NumericalBounds P D B → StableBlowup P",
+            "line": 153
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Statement.lean",
-            "fragment": "L112"
+            "fragment": "L153"
           }
         }
       }

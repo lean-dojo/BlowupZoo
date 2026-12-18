@@ -2,7 +2,7 @@
   "id": "ch2:lemma-2.2",
   "kind": "lemma",
   "relation": "hasPart",
-  "note": "Boussinesq.BoundaryBlowup.FrozenProfile, Boussinesq.BoundaryBlowup.FrozenProfile.Spec (in part): Lean does not construct the profile. A profile is any FrozenProfile, and the first hypothesis P.Spec states its qualitative properties, the C^{4,1} regularity of ω̄ and θ̄ among them. Boussinesq.BoundaryBlowup.ResidualCertificates (in part): The smallness of the residual as tables: weighted bounds of the local residual F̄_loc,i and of the Poisson error ε̄₁, a field of NumericalBounds. Lean proves them for no profile.",
+  "note": "Boussinesq.BoundaryBlowup.FrozenProfile, Boussinesq.BoundaryBlowup.FrozenProfile.Spec (in part): Lean does not construct the profile. A profile is any FrozenProfile, and the first hypothesis P.Spec states its qualitative properties, the C^{4,1} regularity of ω̄ and θ̄ among them. Boussinesq.BoundaryBlowup.ResidualCertificates, Boussinesq.BoundaryBlowup.FrozenResidualChecks, Boussinesq.BoundaryBlowup.Certificates.residual (in part): The smallness of the residual. The weighted bounds of the local residual F̄_loc,i in the decaying and growing weights are its own weighted values, so ResidualCertificates holds with them (Certificates.residual). The hypotheses, the field residualInputs of NumericalBounds, are the axis comparison with the weight φ₄ and the bound of ‖ε̄₁φ_elli‖ for the Poisson error. Lean proves them for no profile.",
   "subject": [
     {
       "type": "pdf",
@@ -70,13 +70,67 @@
             "kind": "structure"
           },
           "snippet": {
-            "text": "structure ResidualCertificates (P : FrozenProfile) (A : VelocityApproximation)\n    (b : ResidualBudget) : Prop where\n  /-- At every point of the quadrant the local residual times the decaying weight is within the\n  table: `|F̄_loc,i φᵢ| ≤ bᵢ`. The residual `F̄_loc,i` is that of Part I (5.100), and the bound\n  enters the nonlinear terms of (D.3). -/\n  decay : ∀ i, ∀ x ∈ quadrant,\n    |(P.localResidual A).component i x| * decayWeight i x ≤ b.decay i x\n  /-- At every point of the quadrant the local residual times the growing weight is within the\n  table: `|F̄_loc,i φ_{g,i}| ≤ bᵢ`. It enters the nonlinear terms of Part I (D.9), where the paper\n  writes it as `(φ_{g,i}/φᵢ) |F̄_loc,i φᵢ|`. -/\n  grow : ∀ i, ∀ x ∈ quadrant,\n    |(P.localResidual A).component i x| * growWeight i x ≤ b.grow i x\n  /-- At every point of the quadrant the vorticity component of the local residual times the axis\n  weight is within the table: `|F̄_loc,1 φ₄| ≤ b`. It enters the nonlinear term of Part I (D.5),\n  where the paper writes it as `(φ₄/φ₁) |F̄_loc,1 φ₁|`. -/\n  axis : ∀ x ∈ quadrant, |(P.localResidual A).omega x| * axisWeight x ≤ b.axis x\n  /-- The weighted Hölder seminorm of the local residual over the quadrant is within the budget:\n  `[F̄_loc,i ψᵢ]_{C^{1/2}_{gᵢ}} ≤ bᵢ`. It enters the last term of Part I (D.14a). -/\n  holder : ∀ i, weightedHolder i ((P.localResidual A).component i) ≤ ENNReal.ofReal (b.holder i)\n  /-- The weighted sup norm of `ε̄₁` over the quadrant is within the budget: `‖ε̄₁ φ_elli‖ ≤ b`. Its\n  finiteness makes the velocity estimates of Part II, Lemma 2.3 with the weight `φ_elli` applicable\n  to `ε̄₁`, Part I, Section 5.8. -/\n  poissonNorm : weightedNorm P.poissonErrorRemainder ellipticWeight ≤ ENNReal.ofReal b.poissonNorm",
-            "line": 260
+            "text": "structure ResidualCertificates (P : FrozenProfile) (A : VelocityApproximation)\n    (b : ResidualBudget) : Prop where\n  /-- The undivided axis comparison and the Poisson norm of the frozen profile. -/\n  toFrozenResidualChecks : FrozenResidualChecks P A b\n  /-- At every point of the quadrant the local residual times the decaying weight is within the\n  table: `|F̄_loc,i φᵢ| ≤ bᵢ`. The residual `F̄_loc,i` is that of Part I (5.101), and the bound\n  enters the nonlinear terms of (D.3). -/\n  decay : ∀ i, ∀ x ∈ quadrant,\n    |(P.localResidual A).component i x| * decayWeight i x ≤ b.decay i x\n  /-- At every point of the quadrant the local residual times the growing weight is within the\n  table: `|F̄_loc,i φ_{g,i}| ≤ bᵢ`. It enters the nonlinear terms of Part I (D.9), where the paper\n  writes it as `(φ_{g,i}/φᵢ) |F̄_loc,i φᵢ|`. -/\n  grow : ∀ i, ∀ x ∈ quadrant,\n    |(P.localResidual A).component i x| * growWeight i x ≤ b.grow i x",
+            "line": 268
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Interfaces/Certificates.lean",
-            "fragment": "L260"
+            "fragment": "L268"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.FrozenResidualChecks",
+        "module": "BoussinesqBlowup.Boundary.Interfaces.Certificates"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.FrozenResidualChecks",
+            "kind": "structure"
+          },
+          "snippet": {
+            "text": "structure FrozenResidualChecks (P : FrozenProfile) (A : VelocityApproximation)\n    (b : ResidualBudget) : Prop where\n  /-- Undivided frozen vorticity row of (D.5). The exterior price must cover the weighted\n  first component at the same radius and in the same subtraction as the other charges. -/\n  axis : ∀ x ∈ quadrant,\n    |(P.localResidual A).omega x| * holderWeight 0 x ≤ b.axis x * √(x 0)\n  /-- The weighted sup norm of `ε̄₁` over the quadrant is within the budget: `‖ε̄₁ φ_elli‖ ≤ b`. Its\n  finiteness makes the velocity estimates of Part II, Lemma 2.3 with the weight `φ_elli` applicable\n  to `ε̄₁`, Part I, Section 5.8. -/\n  poissonNorm : weightedNorm P.poissonErrorRemainder ellipticWeight ≤ ENNReal.ofReal b.poissonNorm",
+            "line": 254
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Interfaces/Certificates.lean",
+            "fragment": "L254"
+          }
+        }
+      }
+    },
+    {
+      "type": "lean",
+      "uri": "https://github.com/lean-dojo/BlowupZoo",
+      "version": "main",
+      "location": {
+        "declaration": "Boussinesq.BoundaryBlowup.Certificates.residual",
+        "module": "BoussinesqBlowup.Boundary.Interfaces.Bundle"
+      },
+      "role": "key",
+      "extensions": {
+        "org.mathlib-initiative.formal-companion.overlay": {
+          "declaration": {
+            "id": "Boussinesq.BoundaryBlowup.Certificates.residual",
+            "kind": "theorem"
+          },
+          "snippet": {
+            "text": "theorem Certificates.residual (C : Certificates P D B) :\n    ResidualCertificates P D.approx (B.residual P) where",
+            "line": 720
+          },
+          "destination": {
+            "resolution": "exact",
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Interfaces/Bundle.lean",
+            "fragment": "L720"
           }
         }
       }

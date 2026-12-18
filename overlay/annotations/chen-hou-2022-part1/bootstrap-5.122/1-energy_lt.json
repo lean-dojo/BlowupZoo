@@ -67,12 +67,12 @@
           },
           "snippet": {
             "text": "theorem IsSplit.energy_lt (hS : S.IsSplit) (hP : P.Spec) (C : Certificates P D B)\n    (h : IsAdmissibleHistory P k α ω₀ θ₀ T S.sol cl cω cθ)\n    (hT₀ : S.horizon ∈ lifeSpan T) :\n    ∀ t ∈ Icc 0 S.horizon, S.energy t < ENNReal.ofReal energyThreshold := by",
-            "line": 498
+            "line": 508
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Stability/FiniteRankStability.lean",
-            "fragment": "L498"
+            "fragment": "L508"
           }
         }
       }

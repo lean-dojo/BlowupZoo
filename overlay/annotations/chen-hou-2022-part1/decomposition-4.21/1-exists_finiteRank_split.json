@@ -67,12 +67,12 @@
           },
           "snippet": {
             "text": "theorem exists_finiteRank_split {P : FrozenProfile} {D : FiniteRankData}\n    {W : ℝ → PerturbationState} (hD : D.HasVolterraKernel) (hW : D.AdmitsSplitOn P W (Ici 0)) :\n    ∃ W₁ : ℝ → PerturbationState, IsFiniteRankSplit P D W W₁ ∧\n      ∀ t, 0 ≤ t → W₁ t = W t - finiteRankPart P D W₁ W t := by",
-            "line": 396
+            "line": 432
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/FiniteRank/Split.lean",
-            "fragment": "L396"
+            "fragment": "L432"
           }
         }
       }
@@ -93,13 +93,13 @@
             "kind": "structure"
           },
           "snippet": {
-            "text": "structure IsFiniteRankSplit (P : FrozenProfile) (D : FiniteRankData)\n    (W W₁ : ℝ → PerturbationState) : Prop where\n  /-- The coefficients of the modes are continuous on `[0, ∞)`. -/\n  continuousOn_coefficient : ∀ m : D.Mode,\n    ContinuousOn (fun s ↦ D.coefficient P (W₁ s) (W s) m) (Set.Ici 0)\n  /-- The decomposition `W = W₁ + Ŵ₂` on the closed upper half-plane. -/\n  eq_add : ∀ t, 0 ≤ t → ∀ (j : Fin 3) (x : ℝ^2), 0 ≤ x 1 →\n    (W t).component j x = (W₁ t).component j x + (finiteRankPart P D W₁ W t).component j x",
-            "line": 395
+            "text": "structure IsFiniteRankSplit (P : FrozenProfile) (D : FiniteRankData)\n    (W W₁ : ℝ → PerturbationState) : Prop where\n  /-- The coefficients of the modes are continuous on `[0, ∞)`. -/\n  continuousOn_coefficient : ∀ m : D.Mode,\n    ContinuousOn (fun s ↦ D.coefficient P (W₁ s) (W s) m) (Set.Ici 0)\n  /-- The decomposition `W = W₁ + Ŵ₂` of the states. -/\n  eq_add : ∀ t, 0 ≤ t → W t = W₁ t + finiteRankPart P D W₁ W t",
+            "line": 581
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Interfaces/FiniteRank.lean",
-            "fragment": "L395"
+            "fragment": "L581"
           }
         }
       }

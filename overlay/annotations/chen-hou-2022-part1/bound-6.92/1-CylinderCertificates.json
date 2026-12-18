@@ -2,7 +2,7 @@
   "id": "ch1:bound-6.92",
   "kind": "proof_step",
   "relation": "relatedMatch",
-  "note": "The bound of Ŵ₂ enters the cylinder argument through its vorticity. The fifth hypothesis takes the time-integrated weighted norms of the vorticities of the approximate space-time solutions below the numbers bV, which the paper does not print, and finiteRankVorticityBound_of_certificates derives the weighted bound of the vorticity of Ŵ₂ under the bootstrap assumption.",
+  "note": "The bound of Ŵ₂ enters the cylinder argument through its vorticity. It is not a hypothesis: under the bootstrap assumption the first derivatives of ω̂₂ are bounded, ω̂₂ is odd and compactly supported, and finiteRankVorticityBound_of_certificates derives the weighted bound of the vorticity of Ŵ₂ from P.Spec and the four hypotheses of the Boussinesq theorems. The fifth hypothesis, CylinderCertificates P, asks only c̄_l > 0.",
   "subject": [
     {
       "type": "pdf",
@@ -65,7 +65,7 @@
       "location": {
         "declaration": "Euler.BoundaryBlowup.CylinderCertificates",
         "module": "EulerBlowup.Boundary.Stability.NonlinearStability",
-        "lines": [204, 204]
+        "lines": [203, 203]
       },
       "role": "support",
       "extensions": {
@@ -75,13 +75,13 @@
             "kind": "structure"
           },
           "snippet": {
-            "text": "  modeVorticity : ModeVorticityCertificates D b",
-            "line": 204
+            "text": "  spatialRate_pos : 0 < P.spatialRate",
+            "line": 203
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Boundary/Stability/NonlinearStability.lean",
-            "fragment": "L204"
+            "fragment": "L203"
           }
         }
       }
@@ -92,7 +92,7 @@
       "version": "main",
       "location": {
         "declaration": "Euler.BoundaryBlowup.finiteRankVorticityBound_of_certificates",
-        "module": "EulerBlowup.Boundary.Stability.FiniteRankVorticity"
+        "module": "EulerBlowup.Boundary.Stability.FiniteRankVorticityBound"
       },
       "role": "support",
       "extensions": {
@@ -102,13 +102,13 @@
             "kind": "theorem"
           },
           "snippet": {
-            "text": "theorem finiteRankVorticityBound_of_certificates {P : FrozenProfile} {D : FiniteRankData}\n    {B : Budgets D} (hP : P.Spec) (C : Certificates P D B) {b : D.Mode → ℝ}\n    (hV : ModeVorticityCertificates D b) {χ : ℝ → ℝ} {ν₂ ν₁ : ℝ} (hν₁ : 1 ≤ ν₁) :\n    ∃ CV ν₁', ν₁ ≤ ν₁' ∧ FiniteRankVorticityBound P D χ ν₂ CV ν₁' := by",
-            "line": 635
+            "text": "theorem finiteRankVorticityBound_of_certificates {P : FrozenProfile} {D : FiniteRankData}\n    {B : Budgets D} (hP : P.Spec) (C : Certificates P D B) {χ : ℝ → ℝ} {ν₂ ν₁ : ℝ}\n    (hν₁ : 1 ≤ ν₁) :\n    ∃ CV ν₁', ν₁ ≤ ν₁' ∧ FiniteRankVorticityBound P D B χ ν₂ CV ν₁' := by",
+            "line": 88
           },
           "destination": {
             "resolution": "exact",
-            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Boundary/Stability/FiniteRankVorticity.lean",
-            "fragment": "L635"
+            "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Boundary/Stability/FiniteRankVorticityBound.lean",
+            "fragment": "L88"
           }
         }
       }

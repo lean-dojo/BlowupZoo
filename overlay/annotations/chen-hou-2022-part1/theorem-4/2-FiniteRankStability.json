@@ -2,7 +2,7 @@
   "id": "ch1:theorem-4",
   "kind": "theorem",
   "relation": "hasPart",
-  "note": "Boussinesq.BoundaryBlowup.finiteRankStabilityFromBounds, Boussinesq.BoundaryBlowup.FiniteRankStabilityFromBounds (narrower): Theorem 4 for every profile P, finite-rank data D and budgets B with the four hypotheses, for compactly supported data. The part Ŵ₂ is built from the approximate space-time solutions of D, the split W = W₁ + Ŵ₂ holds for all t ≥ 0, and E₄(W₁(t), W(t)) < E*. Lean proves the hypotheses for no profile. The last sentence, the blowup, is blowupFromBounds. Boussinesq.BoundaryBlowup.FiniteRankStability (in part): The claims of Theorem 4 on the solution as a property of P and D: the solution of NonlinearStability P together with states W₁(t) such that the perturbation is W₁ + Ŵ₂ on the closed half-plane (IsFiniteRankSplit) and E₄(W₁(t), W(t)) < E* for every t ≥ 0.",
+  "note": "Boussinesq.BoundaryBlowup.finiteRankStabilityFromBounds, Boussinesq.BoundaryBlowup.FiniteRankStabilityFromBounds (narrower): Theorem 4 for every profile P, finite-rank data D and budgets B with the four hypotheses, for compactly supported data. The part Ŵ₂ is built from the approximate space-time solutions of D, the split W = W₁ + Ŵ₂ holds for all t ≥ 0 and is unique, and E₄(W₁(t), W(t)) < E*. Lean proves the hypotheses for no profile. The last sentence, the blowup, is the conjunct StableBlowup P, which blowupFromBounds also proves alone. Boussinesq.BoundaryBlowup.FiniteRankStability (in part): The claims of Theorem 4 on the solution as a property of P and D: the solution of NonlinearStability P together with states W₁(t) such that the perturbation is W₁ + Ŵ₂ on the closed half-plane (IsFiniteRankSplit), every other such split agrees with it, and E₄(W₁(t), W(t)) < E* for every t ≥ 0.",
   "subject": [
     {
       "type": "pdf",
@@ -79,13 +79,13 @@
             "kind": "def"
           },
           "snippet": {
-            "text": "def FiniteRankStability (P : FrozenProfile) (D : FiniteRankData) : Prop :=\n  ∀ (k : ℕ) (α : ℝ≥0) (ω₀ θ₀ : ℝ^2 → ℝ), 5 ≤ k → 0 < α → α < 1 →\n    IsAdmissibleData k α ω₀ θ₀ →\n    energy₄ (initialPerturbation P ω₀ θ₀) (initialPerturbation P ω₀ θ₀) <\n      ENNReal.ofReal energyThreshold →\n    ∃ (sol : VorticityStreamFields) (cl cω cθ : ℝ → ℝ),\n      IsNormalizedRescaledSolutionOn sol cl cω cθ (Ici 0) ∧ HasInitialData sol ω₀ θ₀ ∧\n        (∀ t, 0 ≤ t → IsAdmissibleAt k α sol t ∧ cl t = P.spatialRate ∧\n          StaysNearProfile P sol cω t) ∧\n        ∃ W₁ : ℝ → PerturbationState, IsFiniteRankSplit P D (perturbation P sol) W₁ ∧\n          ∀ t, 0 ≤ t → energy₄ (W₁ t) (perturbation P sol t) < ENNReal.ofReal energyThreshold",
-            "line": 197
+            "text": "def FiniteRankStability (P : FrozenProfile) (D : FiniteRankData) : Prop :=\n  ∀ (k : ℕ) (α : ℝ≥0) (ω₀ θ₀ : ℝ^2 → ℝ), 5 ≤ k → 0 < α → α < 1 →\n    IsAdmissibleData k α ω₀ θ₀ →\n    energy₄ (initialPerturbation P ω₀ θ₀) (initialPerturbation P ω₀ θ₀) <\n      ENNReal.ofReal energyThreshold →\n    ∃ (sol : VorticityStreamFields) (cl cω cθ : ℝ → ℝ),\n      IsNormalizedRescaledSolutionOn sol cl cω cθ (Ici 0) ∧ HasInitialData sol ω₀ θ₀ ∧\n        IsUniqueRescaledSolution sol ω₀ θ₀ ∧\n        (∀ t, 0 ≤ t → IsAdmissibleAt k α sol t ∧ cl t = P.spatialRate ∧\n          StaysNearProfile P sol cω t) ∧\n        ∃ W₁ : ℝ → PerturbationState, IsFiniteRankSplit P D (perturbation P sol) W₁ ∧\n          (∀ W₁' : ℝ → PerturbationState, IsFiniteRankSplit P D (perturbation P sol) W₁' →\n            EqOn W₁' W₁ (Ici 0)) ∧\n          ∀ t, 0 ≤ t → energy₄ (W₁ t) (perturbation P sol t) < ENNReal.ofReal energyThreshold",
+            "line": 267
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Interfaces/Statements.lean",
-            "fragment": "L197"
+            "fragment": "L267"
           }
         }
       }

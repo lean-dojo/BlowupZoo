@@ -70,14 +70,14 @@
             "kind": "theorem"
           },
           "snippet": {
-            "text": "theorem exists_closing_of_certificates {P : FrozenProfile} {D : FiniteRankData} {B : Budgets D}\n    (C : Certificates P D B) (hP : P.Spec) {bV : D.Mode → ℝ}\n    (CC : CylinderCertificates P D bV) {χ : ℝ → ℝ}\n    (hχ : IsTruncationCutoff χ) {ν₂ C₁ ν₁ γ : ℝ} (hν₂ : 0 < ν₂) (hν₁ : 1 ≤ ν₁)\n    (hγ : 0 < γ) (hγ3 : γ ≤ 1 / 3) (H : BootstrapEstimates P D B χ ν₂ C₁ ν₁ γ)\n    (E : ClosingEstimates P D χ ν₂ ν₁) :\n    ∃ ν₀ : ℝ, 2 ≤ ν₀ ∧ ∀ ν, ν₀ ≤ ν → ∀ S₀ : ℝ, ν ≤ S₀ → ∃ ε : ℝ, 0 < ε ∧ 32 * ε * S₀ ≤ 1 ∧\n      ∀ (k : ℕ) (α : ℝ≥0) (ω₀ θ₀ : ℝ^2 → ℝ), 5 ≤ k → 0 < α → α < 1 →\n        IsAdmissibleData ν S₀ k α ω₀ θ₀ →\n        (∀ r, 0 ≤ r → r < ν → ∃ x : ℝ^2, 0 ≤ x 1 ∧ r < ‖x‖ ∧ (ω₀ x ≠ 0 ∨ θ₀ x ≠ 0)) →\n        modifiedEnergy ν (PerturbationState.ofScalars\n            (fun x ↦ ω₀ x - (truncatedProfile P χ ν).1 x)\n            (fun x ↦ θ₀ x - (truncatedProfile P χ ν).2 x)) <\n          ENNReal.ofReal energyThreshold →\n  …",
-            "line": 558,
+            "text": "theorem exists_closing_of_certificates {P : FrozenProfile} {D : FiniteRankData} {B : Budgets D}\n    (C : Certificates P D B) (hP : P.Spec) (CC : CylinderCertificates P) {χ : ℝ → ℝ}\n    (hχ : IsTruncationCutoff χ) {ν₂ C₁ ν₁ γ : ℝ} (hν₂ : 0 < ν₂) (hν₁ : 1 ≤ ν₁)\n    (hγ : 0 < γ) (hγ3 : γ ≤ 1 / 3) (H : BootstrapEstimates P D B χ ν₂ C₁ ν₁ γ)\n    (E : ClosingEstimates P D χ ν₂ ν₁) :\n    ∃ ν₀ : ℝ, 2 ≤ ν₀ ∧ ∀ ν, ν₀ ≤ ν → ∀ S₀ : ℝ, ν ≤ S₀ → ∃ ε : ℝ, 0 < ε ∧ 32 * ε * S₀ ≤ 1 ∧\n      ∀ (k : ℕ) (α : ℝ≥0) (ω₀ θ₀ : ℝ^2 → ℝ), 5 ≤ k → 0 < α → α < 1 →\n        IsAdmissibleData ν S₀ k α ω₀ θ₀ →\n        (∀ r, 0 ≤ r → r < ν → ∃ x : ℝ^2, 0 ≤ x 1 ∧ r < ‖x‖ ∧ (ω₀ x ≠ 0 ∨ θ₀ x ≠ 0)) →\n        modifiedEnergy ν (PerturbationState.ofScalars\n            (fun x ↦ ω₀ x - (truncatedProfile P χ ν).1 x)\n            (fun x ↦ θ₀ x - (truncatedProfile P χ ν).2 x)) <\n          ENNReal.ofReal energyThreshold →\n        ∀ C₀ : ℝ, 0 < C₀ → C₀ < ε →\n  …",
+            "line": 669,
             "truncated": true
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Boundary/Stability/Closing.lean",
-            "fragment": "L558"
+            "fragment": "L669"
           }
         }
       }

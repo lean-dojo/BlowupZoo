@@ -2,7 +2,7 @@
   "id": "ch2:lemma-2.4",
   "kind": "lemma",
   "relation": "hasPart",
-  "note": "Boussinesq.BoundaryBlowup.FiniteRankData, Boussinesq.BoundaryBlowup.SpaceTimeSpec, Boussinesq.BoundaryBlowup.SpaceTimeBounds (in part): Lean takes the approximate solutions as data of FiniteRankData and their properties as hypotheses: the form (4.22) of Part I (SpaceTimeSpec, part of D.Spec P B) and the budgets of their initial mismatches, residuals and jumps (SpaceTimeBounds, part of NumericalBounds). It asks for no bound on their number and proves no instance. Boussinesq.BoundaryBlowup.exists_finiteRank_split (in part): The decomposition W = W₁ + Ŵ₂ with Ŵ₂ built from the approximate solutions, which Lean proves, Part I (4.19) to (4.21).",
+  "note": "Boussinesq.BoundaryBlowup.FiniteRankData, Boussinesq.BoundaryBlowup.SpaceTimeSpec, Boussinesq.BoundaryBlowup.SpaceTimeBounds (in part): Lean takes the approximate solutions as data of FiniteRankData and their properties as hypotheses: the form (4.22) of Part I (SpaceTimeSpec, part of D.Spec P B) and the budgets of their initial mismatches, derivatives and strain functionals, the order of their jumps at the origin and the order-zero integrals of (D.18) (SpaceTimeBounds, part of NumericalBounds). It asks for no bound on their number and proves no instance. Boussinesq.BoundaryBlowup.exists_finiteRank_split (in part): The decomposition W = W₁ + Ŵ₂ with Ŵ₂ built from the approximate solutions, which Lean proves, Part I (4.19) to (4.21).",
   "subject": [
     {
       "type": "pdf",
@@ -85,12 +85,12 @@
           },
           "snippet": {
             "text": "theorem exists_finiteRank_split {P : FrozenProfile} {D : FiniteRankData}\n    {W : ℝ → PerturbationState} (hD : D.HasVolterraKernel) (hW : D.AdmitsSplitOn P W (Ici 0)) :\n    ∃ W₁ : ℝ → PerturbationState, IsFiniteRankSplit P D W W₁ ∧\n      ∀ t, 0 ≤ t → W₁ t = W t - finiteRankPart P D W₁ W t := by",
-            "line": 396
+            "line": 432
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/FiniteRank/Split.lean",
-            "fragment": "L396"
+            "fragment": "L432"
           }
         }
       }

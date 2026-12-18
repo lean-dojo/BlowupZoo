@@ -65,13 +65,13 @@
             "kind": "structure"
           },
           "snippet": {
-            "text": "structure VelocityEstimates (P : FrozenProfile) (D : FiniteRankData) (B : Budgets D) : Prop where\n  /-- The velocity remainder bounds of Part II, Lemma 2.3, with the bounds of the functionals,\n  Part I (5.65)-(5.66). -/\n  velocity : VelocityCertificates D.approx B.velocity\n  /-- For every vorticity `ω₁` with `E₃ ≤ E`, odd in `x₁` and with a half-plane stream function, the\n  weighted remainder of the finite-rank velocity approximation is at most the coefficient table of\n  the forcing budget times `E`: `|ρ_f u_A(ω₁)_f| ≤ c_f E` at every point of the quadrant, for the\n  five velocity quantities. Part I (5.60)-(5.61), from Part II, Lemma 2.3. The paper prints no\n  table. -/\n  velocityRemainder : D.approx.IsRemainderBound B.forcing.vorticityVelocity\n  /-- For every vorticity `ω₁` with `E₃ ≤ E`, odd in `x₁` and with a half-plane stream function, the\n  action of its velocity remainder on the profile in the `i`-th bad term, times the decaying weight,\n  is at most the table of the forcing budget times `E`: `|B_op(u_A(ω₁), W̄)ᵢ| φᵢ ≤ Uᵢ E` at every\n  point of the quadrant. These are the nonlocal terms of Part I (5.102) and (D.2), bounded as one\n  linear functional of `ω₁` for each component. The link (D.2) takes the smaller of the per-term\n  bound and the bound with this table at each point (`FrozenProfile.decayLinearBound`), so the table\n  matters only where it is the smaller one. The paper prints no table. -/\n  nonlocalBound : P.IsNonlocalBound D.approx B.forcing.vorticityNonlocal",
-            "line": 232
+            "text": "structure VelocityEstimates (P : FrozenProfile) (D : FiniteRankData) (B : Budgets D) : Prop where\n  /-- The velocity remainder bounds of Part II, Lemma 2.3, with the bounds of the functionals,\n  Part I (5.65)-(5.66). -/\n  velocity : VelocityCertificates D.approx B.velocity",
+            "line": 540
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Interfaces/Bundle.lean",
-            "fragment": "L232"
+            "fragment": "L540"
           }
         }
       }

@@ -6,25 +6,25 @@
     {
       "type": "pdf",
       "uri": "../../../literature/informal/chen-hou-boundary.pdf",
-      "sha256": "f585e1c0eafb21d4449b2d47a24e29ea156c3ab287037edeed5cb78a8cf42d79",
+      "sha256": "5541143e456ef0a59a33ef981deb3b1f56666dc6884fd409e1c93c4e9d1e5917",
       "citation": {
         "id": "informal-chen-hou-boundary",
         "type": "report",
         "title": "Finite-time blowup at a wall, conditional on profile bounds"
       },
       "location": {
-        "page": 12,
+        "page": 14,
         "rect": [0.116516, 0.291225, 0.604913, 0.060402]
       },
       "title": "Section 13: Cutting off the profile without losing the strain",
       "extensions": {
         "org.mathlib-initiative.formal-companion.overlay": {
           "source_id": "informal-chen-hou-boundary",
-          "bytes": 263017,
-          "physical_page_count": 27,
+          "bytes": 312723,
+          "physical_page_count": 34,
           "quads": [
             [0.166995, 0.291225, 0.721429, 0.291225, 0.721429, 0.322106, 0.166995, 0.322106],
-            [0.116516, 0.327059, 0.368333, 0.327059, 0.368333, 0.351627, 0.116516, 0.351627]
+            [0.116516, 0.327059, 0.437143, 0.327059, 0.437143, 0.351627, 0.116516, 0.351627]
           ]
         }
       }
@@ -48,12 +48,12 @@
           },
           "snippet": {
             "text": "structure IsTruncationCutoff (χ : ℝ → ℝ) : Prop where\n  /-- Smoothness. -/\n  contDiff : ContDiff ℝ ∞ χ\n  /-- Evenness. -/\n  even : ∀ z, χ (-z) = χ z\n  /-- Monotonicity in `|z|`. -/\n  antitoneOn : AntitoneOn χ (Ici 0)\n  /-- `χ̃ = 1` on `[-1, 1]`. -/\n  eq_one : ∀ z, |z| ≤ 1 → χ z = 1\n  /-- `χ̃ = 0` for `|z| ≥ 2`. -/\n  eq_zero : ∀ z, 2 ≤ |z| → χ z = 0\n  /-- Values in `[0, 1]`. -/\n  mem_Icc : ∀ z, χ z ∈ Icc 0 1",
-            "line": 318
+            "line": 474
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Boundary/Interfaces/Statements.lean",
-            "fragment": "L318"
+            "fragment": "L474"
           }
         }
       }
@@ -75,12 +75,12 @@
           },
           "snippet": {
             "text": "def stepCutoff (z : ℝ) : ℝ :=\n  Real.smoothTransition (2 - z) * Real.smoothTransition (2 + z)",
-            "line": 55
+            "line": 56
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Boundary/Interfaces/TruncationCutoff.lean",
-            "fragment": "L55"
+            "fragment": "L56"
           }
         }
       }
@@ -102,12 +102,12 @@
           },
           "snippet": {
             "text": "theorem isTruncationCutoff_stepCutoff : IsTruncationCutoff stepCutoff where",
-            "line": 67
+            "line": 68
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Boundary/Interfaces/TruncationCutoff.lean",
-            "fragment": "L67"
+            "fragment": "L68"
           }
         }
       }
@@ -129,12 +129,12 @@
           },
           "snippet": {
             "text": "def truncatedProfile (P : FrozenProfile) (χ : ℝ → ℝ) (ν : ℝ) : (ℝ^2 → ℝ) × (ℝ^2 → ℝ) :=\n  let cutoff : ℝ^2 → ℝ := fun x ↦ χ (‖x‖ / ν) ^ 2\n  let m : ℝ := 2 * ⨆ x ∈ Metric.closedBall (0 : ℝ^2) (2 * ν) ∩ {x | 0 ≤ x 1}, |P.temperature x|\n  (fun x ↦ cutoff x * P.vorticity x, fun x ↦ cutoff x * (m + P.temperature x))",
-            "line": 336
+            "line": 492
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Boundary/Interfaces/Statements.lean",
-            "fragment": "L336"
+            "fragment": "L492"
           }
         }
       }
@@ -480,12 +480,12 @@
           },
           "snippet": {
             "text": "def rescaledResidual (P : FrozenProfile) (Q : (ℝ^2 → ℝ) × (ℝ^2 → ℝ)) (c : ℝ) (Ψ : ℝ^2 → ℝ) :\n    PerturbationState where\n  omega x :=\n    -advectiveDerivative (profileTransport P c Ψ) Q.1 x +\n        (∂[(0 : Fin 2)] Q.2) x / radius c x ^ 4 + profileVorticityRate P c Ψ * Q.1 x\n  eta := ∂[(0 : Fin 2)] (profileTemperatureResidual P Q c Ψ)\n  xi := ∂[(1 : Fin 2)] (profileTemperatureResidual P Q c Ψ)",
-            "line": 141
+            "line": 136
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Boundary/Stability/Linearization.lean",
-            "fragment": "L141"
+            "fragment": "L136"
           }
         }
       }
@@ -561,12 +561,12 @@
           },
           "snippet": {
             "text": "theorem exists_isComponentBounded_residualTail (hP : P.Spec) (hχ : IsTruncationCutoff χ) :\n    ∃ K, 0 ≤ K ∧ ∀ ν, 2 ≤ ν → ∀ i, IsComponentBounded ν i ((residualTail P χ ν).component i)\n      (K * ν ^ (-(1 / 6) : ℝ)) := by",
-            "line": 959
+            "line": 960
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Boundary/Stability/ResidualTail.lean",
-            "fragment": "L959"
+            "fragment": "L960"
           }
         }
       }
@@ -588,12 +588,12 @@
           },
           "snippet": {
             "text": "theorem exists_isProfileVelocityExpansion (hP : P.Spec) {χ : ℝ → ℝ} {ν₂ : ℝ} :\n    ∃ K ν₁, 0 ≤ K ∧ 1 ≤ ν₁ ∧ ∀ ν, ν₁ ≤ ν → ∀ δ, δ ≤ ν₁⁻¹ → ∀ (S : SplitHistory) (t : ℝ),\n      S.IsComparisonTime P D χ ν ν₂ δ t →\n        IsProfileVelocityExpansion P (S.scale t) (S.profileStream t)\n          (K * (δ + ν ^ (-(1 / 4) : ℝ))) := by",
-            "line": 608
+            "line": 628
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Boundary/Stability/ProfileVelocityExpansion.lean",
-            "fragment": "L608"
+            "fragment": "L628"
           }
         }
       }
@@ -642,12 +642,12 @@
           },
           "snippet": {
             "text": "theorem exists_profileVelocityComparison (hP : P.Spec) {χ : ℝ → ℝ} {ν₂ γ : ℝ}\n    (hγ : γ ≤ 1 / 32) :\n    ∃ K ν₁, 0 ≤ K ∧ 1 ≤ ν₁ ∧ ∀ ν, ν₁ ≤ ν → ∀ δ, δ ≤ ν₁⁻¹ → ∀ (S : SplitHistory) (t : ℝ),\n      S.IsComparisonTime P D χ ν ν₂ δ t →\n        (∀ x ∈ quadrant, ‖x‖ < cutoffRadius (S.scale t) 4 →\n          IsVelocityClose (rescaledVelocity (S.scale t) (S.profileStream t)) P.velocity\n            (K * (δ + ν ^ (-γ))) x) ∧\n        |profileVorticityRate P (S.scale t) (S.profileStream t) - P.vorticityRate| ≤\n          K * (δ + ν ^ (-γ)) := by",
-            "line": 931
+            "line": 926
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/EulerBlowup/Boundary/Stability/InnerComparisons.lean",
-            "fragment": "L931"
+            "fragment": "L926"
           }
         }
       }

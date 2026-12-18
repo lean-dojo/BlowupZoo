@@ -71,12 +71,12 @@
           },
           "snippet": {
             "text": "theorem stabilityFromBounds : StabilityFromBounds :=",
-            "line": 105
+            "line": 135
           },
           "destination": {
             "resolution": "exact",
             "href": "https://github.com/lean-dojo/BlowupZoo/blob/main/BoussinesqBlowup/Boundary/Outline.lean",
-            "fragment": "L105"
+            "fragment": "L135"
           }
         }
       }
