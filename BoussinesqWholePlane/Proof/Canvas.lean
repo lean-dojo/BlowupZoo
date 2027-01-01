@@ -522,21 +522,22 @@ lemma step_prim {u : Field (P × ℝ) T} (a : Step ht u 0) (b : Continuous u) :
     exact sub_zero _
   rwa [y] at j
 
-/-- Existence of the slope profile. Let `T > 0`, `0 ∈ Γ`, `0 < h ≤ 1/4`, `4h ≤ L ≤ 1`,
-`8 C_b ≤ B` and `0 < r ≤ h/16`. Then there are fields `ψ, Ψ` on `P × ℝ` forming a
-`Profile Γ ht r B ψ Ψ` (so `ψ`, `∂_z ψ` and `Ψ` have Gevrey-2 size at most `B` at radius `r`,
-`∂_z Ψ = ψ`, both are time independent and invariant under `nextPeriods Γ`) such that
-`-L ≤ ∂_z ψ ≤ 1` everywhere and `∂_z ψ = 1` at the origin, at all times. Here `ψ` is the
-mean-zero primitive of `pulse h` and `Ψ` that of `ψ`, so `∂_z ψ = (w - w̄)/(1 - w̄)`. -/
-lemma profile (ht : 0<T) (i : (0:P)∈Γ) (a : 0<h) (b : h≤1/4) (v : 4*h≤L)
+/-- The explicit wave profile `ψ = prim (pulse h)`, the mean-zero primitive in the new angle of the
+normalized periodic bump of width `h`. Assume `0 ∈ Γ`, `0 < h ≤ 1/4`, `4h ≤ L ≤ 1`, `8 · cost ≤ B`
+and `0 < r ≤ h/16`. Then `ψ` with its primitive `prim ψ` is a `Profile` of radius `r` and size `B`,
+its slope `∂_z ψ` takes values in `[-L, 1]`, and the slope equals `1` at the origin at every time.
+The profile depends only on `h`, `P` and `T`, so it is known explicitly in later comparisons. -/
+lemma fixedProfile (ht : 0<T) (i : (0:P)∈Γ) (a : 0<h) (b : h≤1/4) (v : 4*h≤L)
     (u : L≤1) (n : 8*cost≤B) (j : 0<r) (y : r ≤ h/16) :
-    ∃ ψ Ψ : Field (P × ℝ) T, Profile Γ ht r B ψ Ψ ∧
+    let ψ := prim (pulse (P:=P) (T:=T) h)
+    Profile Γ ht r B ψ (prim ψ) ∧
       (∀ p t, Slope (dz ψ p t) L) ∧ (∀ t, dz ψ 0 t = 1) := by
+  dsimp only
   have c := (pulse_bound (P:=P) (T:=T) a b).shrink j y
   have d : Repeats (nextPeriods Γ) (pulse (T:=T) h) := ringlet_repeat.scale _
   have e := dz_prim c (d.vertical i)
   have k := step_prim (pulse_fixed ht) c.smooth.continuous
-  refine ⟨prim (pulse h),prim (prim (pulse h)),⟨c.prim.mono (by linarith [price.nn]),
+  refine ⟨⟨c.prim.mono (by linarith [price.nn]),
     ?_,c.prim.prim.mono (by linarith),dz_inverse c.prim (d.prim.vertical i) (mean_prim c),
     k,step_prim k c.prim.smooth.continuous,d.prim,d.prim.prim⟩,?_,?_⟩
   · rw [e]
@@ -547,6 +548,18 @@ lemma profile (ht : 0<T) (i : (0:P)∈Γ) (a : 0<h) (b : h≤1/4) (v : 4*h≤L)
   intro t
   rw [e,osc_pulse a b,Prod.snd_zero,wrap_zero,← mul_sub,gain,inv_mul_cancel₀
     (show 1-average h ≠ 0 by linarith [denom a b])]
+
+/-- Existence of the slope profile. Let `T > 0`, `0 ∈ Γ`, `0 < h ≤ 1/4`, `4h ≤ L ≤ 1`,
+`8 C_b ≤ B` and `0 < r ≤ h/16`. Then there are fields `ψ, Ψ` on `P × ℝ` forming a
+`Profile Γ ht r B ψ Ψ` (so `ψ`, `∂_z ψ` and `Ψ` have Gevrey-2 size at most `B` at radius `r`,
+`∂_z Ψ = ψ`, both are time independent and invariant under `nextPeriods Γ`) such that
+`-L ≤ ∂_z ψ ≤ 1` everywhere and `∂_z ψ = 1` at the origin, at all times. Here `ψ` is the
+mean-zero primitive of `pulse h` and `Ψ` that of `ψ`, so `∂_z ψ = (w - w̄)/(1 - w̄)`. -/
+lemma profile (ht : 0<T) (i : (0:P)∈Γ) (a : 0<h) (b : h≤1/4) (v : 4*h≤L)
+    (u : L≤1) (n : 8*cost≤B) (j : 0<r) (y : r ≤ h/16) :
+    ∃ ψ Ψ : Field (P × ℝ) T, Profile Γ ht r B ψ Ψ ∧
+      (∀ p t, Slope (dz ψ p t) L) ∧ (∀ t, dz ψ 0 t = 1) :=
+  ⟨prim (pulse h),prim (prim (pulse h)),fixedProfile ht i a b v u n j y⟩
 
 end Bump
 

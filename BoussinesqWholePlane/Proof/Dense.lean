@@ -21,10 +21,11 @@ prescribed rate `0 < δ ≤ 1/2` allowed by the size of the input.
   the companion; `Trial.dense` is one Newton step between the radii `radius r n > radius r (n+1)`
   with all losses counted by `rateCost r K M d * stride d ^ n`.
 * `Dense` packages the hypotheses of the iteration, `Dense.rounds` is the resulting sequence of
-  trial solutions with defects at most `debt e δ d n = e (δ / stride d)^n`, and `Dense.endpoint`
-  sums the corrections to an exact Lagrangian solution `X + Z` (`Dense.Output`) with the tail
-  bound `2 zCost K e δ^n` for `Z` minus the `n`-th partial correction.
-* `Dense.Output.sup`, `der`, `tail_sup`, `tail_der` convert the energy bounds on the limit and on
+  trial solutions with defects at most `debt e δ d n = e (δ / stride d)^n`. `Dense.converge` sums
+  the corrections of any such sequence of states to an exact Lagrangian solution `X + Z`
+  (`Dense.Limit`) with the tail bound `2 zCost K e δ^n` for `Z` minus the `n`-th partial
+  correction, and `Dense.endpoint` is the case of `Dense.rounds` (`Dense.Output`).
+* `Dense.Limit.sup`, `der`, `tail_sup`, `tail_der` convert the energy bounds on the limit and on
   its tails into uniform (multiplier) bounds on `Z` and on its plane derivatives.
 * `Stable`, `Resolves`, `TraceStep`, `Hop` record each Newton step as the solution of a projected
   Jacobi problem; `Stable.unicity`, `Stable.bound`, `Stable.cyclic`, `Stable.error` are uniqueness
@@ -581,9 +582,9 @@ theorem Trial.resolve (h : Trial ι Γ ht θ X U E) (d : Prepared ι r K B θ X)
     (k.flux.add bv).mono (le_of_eq (by unfold wCost;ring))
   have bz : BodyEnergy ι r (zCost K*e) Z :=
     (bw.act d.coeff).mono (le_of_eq (by unfold zCost;ring))
-  exact ⟨W,Z,⟨rfl,mw,mw.act (d.changes ht),pw',pw'.act (h.repeatX.frames ι),
-    h.fluxInit.add j.initial,fun e => e.add j.terminal,
-    div_solve ι k.flux.a.good l j.one,jac_solve j.pressure⟩,bw,bz,V,rfl,j,r,_,bv⟩
+  exact ⟨W,Z,⟨⟨rfl,mw,mw.act (d.changes ht),pw',pw'.act (h.repeatX.frames ι),
+    h.fluxInit.add j.initial,div_solve ι k.flux.a.good l j.one,jac_solve j.pressure⟩,
+    fun e => e.add j.terminal⟩,bw,bz,V,rfl,j,r,_,bv⟩
 
 
 /-- One Newton step with the derivative loss counted. Assume `Trial ι Γ ht θ X U E`, the
@@ -944,64 +945,68 @@ lemma speed_zero (A : ℝ) : Tendsto (fun n : ℕ => A*δ^n) atTop (𝓝 0) := b
 lemma at_limit (n : ℕ) : limitRadius r K ≤ sliceR r K n :=
   radius_half (entryRadius_pos a.base.rad a.base.one) n
 
-/-- Under `Dense`, the `n`-th increment `(a.rounds (n+1)).z - (a.rounds n).z` has `BodyEnergy`
-of size `zCost K * e * δⁿ` at the limit radius `limitRadius r K`. -/
-lemma close (n : ℕ) : BodyEnergy ι (limitRadius r K) (zCost K*e*δ^n)
-    ((a.rounds (n+1)).z-(a.rounds n).z) := by
-  have p := limitRadius_pos a.base.rad a.base.one
-  apply ((a.rounds_step n).shrink p (a.at_limit n)).mono
-  rw [mul_assoc]
-  exact mul_le_mul_of_nonneg_left (debt_le a.errors.nn a.speed.le d n)
-    (zero_le_one.trans (zCost_one a.base.one))
-
-/-- Convergence of the corrections. Under `Dense` there is a body `Z` such that the
-cumulative corrections `(a.rounds n).z` converge to `Z` in the sense of `Near` at radius
-`limitRadius r K`, with `BodyEnergy` of `Z - (a.rounds n).z` at most `2 (zCost K * e) δⁿ`, and
-`BodyEnergy ι (limitRadius r K) (2 (zCost K * e)) Z`. -/
-theorem completes :
-    ∃ Z, Near ι (limitRadius r K) (fun n : ℕ => 2*(zCost K*e)*δ^n)
-      (fun n => (a.rounds n).z) Z ∧
-      BodyEnergy ι (limitRadius r K) (2*(zCost K*e)) Z := by
-  have p := mul_nonneg (zero_le_one.trans (zCost_one a.base.one)) a.errors.nn
-  obtain ⟨Z,h⟩ := BodyEnergy.rapid (Y:=fun n => (a.rounds n).z) p a.speed.le a.fast a.close
-  have j := h 0
-  rw [a.rounds_zero,sub_zero,pow_zero,mul_one] at j
-  exact ⟨Z,⟨a.speed_zero _,h,_,j⟩,j⟩
-
-/-- `a.Output Z` says that `Z` is a limit of the Newton iteration `a.rounds`: `X + Z` is an
-exact Lagrangian solution, and `Z` and its distance to the partial corrections are controlled in
-energy at radius `limitRadius r K`. -/
-structure Output (a : Dense ι Γ ht r K M e δ d θ X U E) (Z : Body P T) : Prop where
+/-- `a.Limit R Z` says that `Z` is a limit of the sequence `R` of Newton states over the data `a`:
+`X + Z` is an exact Lagrangian solution, and `Z` and its distance to the partial corrections
+`(R n).z` are controlled in energy at radius `limitRadius r K`. The definition does not refer to the
+linear solve that produced the states. -/
+structure Limit (a : Dense ι Γ ht r K M e δ d θ X U E)
+    (R : ∀ n, FrameStep ι Γ ht r K M e δ d θ X n) (Z : Body P T) : Prop where
   /-- `X + Z` is an exact solution (`Exact`): a `Γ`-periodic motion whose first component
   vanishes at time `0`, with `area ι (X + Z).1 = 1` and with pulled-back momentum residual in
   `freeᗮ` on every plane. -/
   exactPath : Exact ι Γ ht θ (X+Z)
   /-- `Z` has `BodyEnergy` of size `2 (zCost K * e)` at radius `limitRadius r K`. -/
   energy : BodyEnergy ι (limitRadius r K) (2*(zCost K*e)) Z
-  /-- Tail bound: `Z - (a.rounds n).z` has `BodyEnergy` of size `2 (zCost K * e) δⁿ` at radius
+  /-- Tail bound: `Z - (R n).z` has `BodyEnergy` of size `2 (zCost K * e) δⁿ` at radius
   `limitRadius r K`, for every `n`. -/
-  tail : ∀ n : ℕ, BodyEnergy ι (limitRadius r K) (2*(zCost K*e)*δ^n) (Z-(a.rounds n).z)
+  tail : ∀ n : ℕ, BodyEnergy ι (limitRadius r K) (2*(zCost K*e)*δ^n) (Z-(R n).z)
+
+omit a in
+/-- The infinite correction for any sequence of Newton states. Let `R n` be states over the data
+`Dense` such that the cumulative correction `(R 0).z` is zero and the `n`-th increment
+`(R (n+1)).z - (R n).z` has `BodyEnergy` of size `zCost K * debt e δ d n` at radius `sliceR r K n`.
+Then there is a body `Z` with `a.Limit R Z`. The increments have size `zCost K * e * δⁿ` at the
+common radius `limitRadius r K`, so the corrections converge, and the exact equations follow from
+`Trial.limit`, the defects `debt e δ d n` tending to zero. -/
+theorem converge (a : Dense ι Γ ht r K M e δ d θ X U E)
+    (R : ∀ n, FrameStep ι Γ ht r K M e δ d θ X n) (zero : (R 0).z = 0)
+    (inc : ∀ n, BodyEnergy ι (sliceR r K n) (zCost K*debt e δ d n) ((R (n+1)).z-(R n).z)) :
+    ∃ Z, a.Limit R Z := by
+  have s := limitRadius_pos a.base.rad a.base.one
+  have i := limitRadius_le a.base.rad a.base.one
+  have c := zero_le_one.trans (zCost_one a.base.one)
+  have close (n : ℕ) : BodyEnergy ι (limitRadius r K) (zCost K*e*δ^n) ((R (n+1)).z-(R n).z) := by
+    apply ((inc n).shrink s (a.at_limit n)).mono
+    rw [mul_assoc]
+    exact mul_le_mul_of_nonneg_left (debt_le a.errors.nn a.speed.le d n) c
+  obtain ⟨Z,t⟩ := BodyEnergy.rapid (Y:=fun n => (R n).z) (mul_nonneg c a.errors.nn) a.speed.le
+    a.fast close
+  have h := t 0
+  rw [zero,sub_zero,pow_zero,mul_one] at h
+  obtain ⟨A,u⟩ := a.energy
+  obtain ⟨B,v⟩ := a.heat
+  have q : Near ι (limitRadius r K) (fun n : ℕ => 2*(zCost K*e)*δ^n)
+      (fun n => X+(R n).z) (X+Z) := by
+    refine ⟨a.speed_zero _,?_,_,(u.shrink s i).add h⟩
+    intro n
+    rw [add_sub_add_left_eq_sub]
+    exact t n
+  exact ⟨Z,Trial.limit (fun n => (R n).trial) q (v.shrink s i)
+    (debt_zero a.errors.nn a.speed.le a.fast d)
+    (fun n => (R n).errors.shrink s (a.at_limit n)),h,t⟩
+
+/-- `a.Output Z` says that `Z` is a limit, in the sense of `Dense.Limit`, of the Newton iteration
+`a.rounds`. -/
+abbrev Output (a : Dense ι Γ ht r K M e δ d θ X U E) (Z : Body P T) : Prop := a.Limit a.rounds Z
 
 /-- The infinite correction. Under the hypotheses `Dense` there is a body `Z` with
 `a.Output Z`: `X + Z` is an exact Lagrangian solution, `Z` has `BodyEnergy` at most
 `2 (zCost K * e)` at radius `limitRadius r K`, and `Z` differs from the correction after `n`
-Newton steps by at most `2 (zCost K * e) δⁿ` in the same norm. The exact equations are obtained
-from `Trial.limit`, the defects `debt e δ d n` tending to zero. -/
-theorem endpoint : ∃ Z, a.Output Z := by
-  obtain ⟨Z,b,h⟩ := a.completes
-  have s := limitRadius_pos a.base.rad a.base.one
-  have i := limitRadius_le a.base.rad a.base.one
-  obtain ⟨A,u⟩ := a.energy
-  obtain ⟨B,v⟩ := a.heat
-  have q : Near ι (limitRadius r K) (fun n : ℕ => 2*(zCost K*e)*δ^n)
-      (fun n => X+(a.rounds n).z) (X+Z) := by
-    refine ⟨b.decay,?_,_,(u.shrink s i).add h⟩
-    intro n
-    rw [add_sub_add_left_eq_sub]
-    exact b.diff n
-  refine ⟨Z,Trial.limit (fun n => (a.rounds n).trial) q (v.shrink s i)
-    (debt_zero a.errors.nn a.speed.le a.fast d)
-    (fun n => (a.rounds n).errors.shrink s (a.at_limit n)),h,b.diff⟩
+Newton steps by at most `2 (zCost K * e) δⁿ` in the same norm. This is `Dense.converge` for the
+states `a.rounds`. -/
+theorem endpoint : ∃ Z, a.Output Z :=
+  a.converge a.rounds a.rounds_zero a.rounds_step
+
 
 end Dense
 
@@ -1024,24 +1029,25 @@ variable {d n : ℕ}
 variable {δ : ℝ}
 
 /-- The constant `cover r K d = 3 * price (exitRadius r K) (d+1) * (2 * zCost K)`, with
-`exitRadius r K = limitRadius r K / 2`: the uniform bound of `Dense.Output.sup` per unit of the
+`exitRadius r K = limitRadius r K / 2`: the uniform bound of `Dense.Limit.sup` per unit of the
 initial defect `e`. -/
 def cover (r K : ℝ) (d : ℕ) := 3*price (exitRadius r K) (d+1) * (2*zCost K)
 /-- The constant `stretch r K M d = M * (tax ρ (ρ/2) * cover r K d)` with `ρ = exitRadius r K`:
-the uniform bound of `Dense.Output.der` on the plane derivatives per unit of the initial defect
+the uniform bound of `Dense.Limit.der` on the plane derivatives per unit of the initial defect
 `e`. It is linear in `M`. -/
 def stretch (r K M : ℝ) (d : ℕ) :=
   M * (tax (exitRadius r K) (exitRadius r K/2) * cover r K d)
 
-namespace Dense.Output
-variable {a : Dense ι Γ ht r K M e δ d θ X U E} (b : a.Output Z)
+namespace Dense.Limit
+variable {a : Dense ι Γ ht r K M e δ d θ X U E}
+  {R : ∀ n, FrameStep ι Γ ht r K M e δ d θ X n} (b : a.Limit R Z)
 include b
 
-/-- The limiting correction `Z` of a `Dense.Output` is `Γ`-periodic. -/
+/-- The limiting correction `Z` of a `Dense.Limit` is `Γ`-periodic. -/
 lemma cyclic : Cyclic Γ Z := by
   simpa only [add_sub_cancel_left] using b.exactPath.repeatX.sub a.trial.repeatX
 
-/-- Uniform bound on the limiting correction: if `a.Output Z` then
+/-- Uniform bound on the limiting correction: if `a.Limit R Z` then
 `BodySup ι (exitRadius r K) (cover r K d * e) Z`. -/
 lemma sup : BodySup ι (exitRadius r K) (cover r K d * e) Z := by
   have p := exitRadius_pos a.base.rad a.base.one
@@ -1049,34 +1055,34 @@ lemma sup : BodySup ι (exitRadius r K) (cover r K d * e) Z := by
   have l : 2*exitRadius r K ≤ limitRadius r K := by unfold exitRadius;linarith
   exact (b.energy.mesh a.mesh b.cyclic p i l).mono (le_of_eq (by unfold cover;ring))
 
-/-- Uniform bound on the plane derivatives of the limiting correction: if `a.Output Z` then
+/-- Uniform bound on the plane derivatives of the limiting correction: if `a.Limit R Z` then
 `TensorSup ι (exitRadius r K / 2) (stretch r K M d * e) (jetD ι Z)`. -/
 lemma der : TensorSup ι (exitRadius r K/2) (stretch r K M d * e) (jetD ι Z) := by
   have p := exitRadius_pos a.base.rad a.base.one
   exact (b.sup.jet (half_pos p) (half_lt_self p) a.size).mono
     (le_of_eq (by unfold stretch;ring))
 
-/-- Uniform tail bound: if `a.Output Z` then for every `n`,
-`BodySup ι (exitRadius r K) (cover r K d * e * δⁿ) (Z - (a.rounds n).z)`. -/
+/-- Uniform tail bound: if `a.Limit R Z` then for every `n`,
+`BodySup ι (exitRadius r K) (cover r K d * e * δⁿ) (Z - (R n).z)`. -/
 lemma tail_sup (n : ℕ) :
-    BodySup ι (exitRadius r K) (cover r K d * e * δ^n) (Z-(a.rounds n).z) := by
+    BodySup ι (exitRadius r K) (cover r K d * e * δ^n) (Z-(R n).z) := by
   have p := exitRadius_pos a.base.rad a.base.one
   have i := (exitRadius_le a.base.rad a.base.one).trans a.rad
   have l : 2*exitRadius r K ≤ limitRadius r K := by unfold exitRadius;linarith
-  have c := b.exactPath.repeatX.sub (a.rounds n).trial.repeatX
+  have c := b.exactPath.repeatX.sub (R n).trial.repeatX
   rw [add_sub_add_left_eq_sub] at c
   exact ((b.tail n).mesh a.mesh c p i l).mono (le_of_eq (by unfold cover;ring))
 
-/-- Uniform tail bound for the plane derivatives: if `a.Output Z` then for every `n`, the
-tensor `jetD ι (Z - (a.rounds n).z)` satisfies
+/-- Uniform tail bound for the plane derivatives: if `a.Limit R Z` then for every `n`, the
+tensor `jetD ι (Z - (R n).z)` satisfies
 `TensorSup ι (exitRadius r K / 2) (stretch r K M d * e * δⁿ)`. -/
 lemma tail_der (n : ℕ) :
-    TensorSup ι (exitRadius r K/2) (stretch r K M d * e * δ^n) (jetD ι (Z-(a.rounds n).z)) := by
+    TensorSup ι (exitRadius r K/2) (stretch r K M d * e * δ^n) (jetD ι (Z-(R n).z)) := by
   have p := exitRadius_pos a.base.rad a.base.one
   exact ((b.tail_sup n).jet (half_pos p) (half_lt_self p) a.size).mono
     (le_of_eq (by unfold stretch;ring))
 
-end Dense.Output
+end Dense.Limit
 
 end
 end BoussinesqWholePlane.Fiber

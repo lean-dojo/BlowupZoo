@@ -16,7 +16,9 @@ was contributed by aravindkarthigeyan. Its Lean proof and its proof companion we
 contributor's direction, as was the port to Lean v4.37.0. Claude then wrote the docstrings and the README, edited the code for
 style, replaced proofs and definitions that repeated Mathlib, PDEAtlas or another module by calls to them, removed
 a duplicate lemma, generated the second statement file from the library's definitions, and prepared a second-model review. The README says what was reviewed and by whom.
-The comparison by hand that the next paragraph describes has not been recorded for this library.
+The half-plane library ([`BoussinesqHalfPlane/`](BoussinesqHalfPlane/README.md)) has the same contributor. Codex wrote its Lean proof under the
+contributor's direction; Claude ported it, removed what repeated the whole-plane library, and wrote the docstrings, the README and the statement file.
+The comparison by hand that the next paragraph describes has not been recorded for these two libraries.
 
 **What this means for the results.** Lean's kernel checks every proof here, whoever or whatever wrote it, and `#print axioms` on the main theorems shows only `propext`,
 `Classical.choice` and `Quot.sound`. Where a model could still mislead is the statement itself, a correct proof of the wrong theorem. So we compared the

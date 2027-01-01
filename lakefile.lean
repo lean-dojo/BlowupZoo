@@ -309,11 +309,12 @@ and `Euler/Torus/Amplification/AmplitudeStrainError.lean` and
   globs := #[.submodules `Euler.Torus]
   leanOptions := torusOptions
 
-/-- The options of the library `BoussinesqWholePlane`: `standardOptions` with two style linters off and
-a larger default heartbeat limit. The modules are those of the original whole-plane development, so
-they keep its spacing around operators (`linter.style.whitespace`), and with the docstrings that
-were added here several of them are longer than 1,500 lines (`linter.style.longFile`). Many proofs of
-the construction need more than the default 200,000 heartbeats. -/
+/-- The options of the libraries `BoussinesqWholePlane` and `BoussinesqHalfPlane`:
+`standardOptions` with two style linters off and a larger default heartbeat limit. The modules come
+from the contributor's developments, so they keep their spacing around operators
+(`linter.style.whitespace`), and with the docstrings that were added here several of them are longer
+than 1,500 lines (`linter.style.longFile`). Many proofs of the constructions need more than the
+default 200,000 heartbeats. -/
 def wholePlaneOptions : Array LeanOption :=
   standardOptions ++ #[⟨`weak.linter.style.whitespace, false⟩, ⟨`weak.linter.style.longFile, .ofNat 0⟩,
     ⟨`maxHeartbeats, .ofNat 800000⟩]
@@ -327,6 +328,19 @@ the whole plane, in `BoussinesqWholePlane/`: the scalar theorem with uniqueness 
 @[default_target] lean_lib BoussinesqWholePlane where
   roots := #[]
   globs := #[.submodules `BoussinesqWholePlane]
+  allowNonModules := true
+  leanOptions := wholePlaneOptions
+
+-- Unforced inviscid Boussinesq in the upper half-plane, from one symmetric datum.
+/-- Blowup from one smooth, compactly supported, symmetric datum for the unforced, inviscid 2D
+Boussinesq equations in the upper half-plane, in `BoussinesqHalfPlane/`:
+`BoussinesqHalfPlane.finiteTimeBlowup`, a proof of the proposition
+`Boussinesq.BoundaryBlowup.FiniteTimeBlowup`, and `BoussinesqHalfPlane.unforced_blowup`, the same
+statement over Mathlib. The solution is the restriction of a reflected whole-plane solution. The
+library uses the constructions of `BoussinesqWholePlane` and has the same options. -/
+@[default_target] lean_lib BoussinesqHalfPlane where
+  roots := #[]
+  globs := #[.submodules `BoussinesqHalfPlane]
   allowNonModules := true
   leanOptions := wholePlaneOptions
 
@@ -1615,7 +1629,8 @@ Euler proof on `ℝ³`. The Navier–Stokes library without a force imports
 `ComparatorChallenges/NavierStokesUnforced/` is the library `NavierStokesUnforcedChallenges`,
 which has other options, so the library `ComparatorChallenges` lists its modules one by one. -/
 def challengeModules : Array Lean.Name := #[
-  `AffineCore, `BoussinesqBlowup, `BoussinesqWholePlane, `BoussinesqWholePlaneCauchy,
+  `AffineCore, `BoussinesqBlowup, `BoussinesqHalfPlane, `BoussinesqWholePlane,
+  `BoussinesqWholePlaneCauchy,
   `DeGiorgiCounterexample, `DeGregorioBlowup, `DeGregorioBlowupExtended, `Euler, `EulerBlowup,
   `EulerTorus, `NavierStokes, `NavierStokesNonuniqueness, `NavierStokesNonuniquenessExact,
   `NavierStokesNonuniquenessNovember]

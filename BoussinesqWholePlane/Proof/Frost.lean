@@ -130,8 +130,8 @@ most `q < 0` at index 19 along `s.horizon` (`Cost s.horizon q f`), then for ever
 lemma beats {f : ℕ → ℝ} {q : ℝ} (k : ℕ) (h : Cost s.horizon q f) (p : q<0) :
     ∀ᶠ i in atTop, f i ≤ fee (i+1+k) := by
   have d : Dimension s.horizon (fun i => i+1+k) := by
-    refine ⟨1+k,Eventually.of_forall fun i => ?_⟩
-    change i+1+k ≤ (s.run i).i+(1+k)
+    refine ⟨1,1+k,Eventually.of_forall fun i => ?_⟩
+    change i+1+k ≤ 1*(s.run i).i+(1+k)
     rw [s.indices]
     omega
   have j : Cost s.horizon 0 (fun i => (fee (i+1+k))⁻¹) :=

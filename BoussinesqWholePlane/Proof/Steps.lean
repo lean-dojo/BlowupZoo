@@ -56,8 +56,8 @@ open MeasureTheory Set Metric Filter Topology ContinuousLinearMap
 open scoped ContDiff RealInnerProductSpace
 
 open Scales
-/-- A threshold index for the whole construction: every `Slot` (an index `i`, a number of angles
-`d ≤ i` and a shear cycle with speed `g = scale 9 i`, inclination `(2/5)^i ≤ δ ≤ (3/5)^i` and end
+/-- A threshold index for the whole construction: every `Slot` (an index `i`, a number of angles `d
+≤ 2 i` and a shear cycle with speed `g = scale 9 i`, inclination `(2/5)^i ≤ δ ≤ (3/5)^i` and end
 time at most `1/8`) whose index is at least `least` satisfies the finite list of numerical
 requirements `Slot.Plan`. All stages of one sequence are built over one fixed `Start`. -/
 structure Start where
@@ -135,7 +135,7 @@ namespace State
 variable {s : Start} (a : State s)
 /-- The index `i` of the stage, which fixes all its scales. -/
 abbrev i := a.slot.i
-/-- The number of angles (phases) of the stage; it is at most the index. -/
+/-- The number of angles (phases) of the stage; it is at most twice the index. -/
 abbrev d := a.slot.d
 /-- The shear cycle of the stage: starting time `τ = c.t`, speed `g` (with `G = g²`),
 inclination `δ` and `ν = (δ, L)`. -/
@@ -351,7 +351,7 @@ namespace Insertion
 variable (z : Insertion a)
 /-- The scale data of the next stage: index `a.i + 1`, `a.d + 1` angles and the cycle `z.j`
 (`Slot.later`). -/
-def slot := a.slot.later z.j z.hi z.space
+def slot := a.slot.later 1 one_le_two z.j z.hi z.space
 /-- The localized wave of the insertion (`sound`), built over the restricted stage from the beam,
 the direction `a.dir`, the amplitude `z.e`, the cutoff `z.f` and the profiles `z.ψ`, `z.Ψ`. -/
 def signal := sound z.beam a.ι a.temp a.path a.dir z.entry.pos z.f z.ψ z.Ψ

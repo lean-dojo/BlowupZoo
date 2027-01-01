@@ -29,8 +29,8 @@ the increments like `2⁻ⁿ`, while the hypotheses of the Jacobi inverse persis
 * `Triple`, `Jet`, `Body`, `Tensor`: a quantity with two time derivatives, for scalars, plane
   vectors and 2×2 matrices; `Varies`, `Motion`, `Changes` say the slots are time derivatives.
 * `BodyEnergy`, `BodySup`, `TensorSup`, `Gain`: Gevrey energy and multiplier bounds on triples.
-* `Trial`, `Errors`, `Exact`, `Correction`: the approximate and exact material equations and the
-  output of one linear solve.
+* `Trial`, `Errors`, `Exact`, `Repair`, `Correction`: the approximate and exact material equations
+  and the output of one linear solve.
 * `Base`, `Prepared`: pointwise and coefficient conditions under which the Jacobi inverse
   `Ready.inverse` applies, with slack `margin K` (`Base`) or exactly (`Prepared`).
 * `Initial`, `Level`, `Initial.levels`: the starting data, the state after `n` corrections and
@@ -39,7 +39,7 @@ the increments like `2⁻ⁿ`, while the hypotheses of the Jacobi inverse persis
 ## Main results
 
 * `Trial.solve`: the linear correction `W`, `Z` with energy bounds `wCost K * e`, `zCost K * e`.
-* `Correction.update`: `X + Z` with `newFlux`, `newError` is again a `Trial`.
+* `Repair.update`: `X + Z` with `newFlux`, `newError` is again a `Trial`.
 * `Trial.advance`: one full step, with increment `fee * e` and new defects `fee * e ^ 2` at a
   smaller radius.
 * `point_margin`, `Base.prepare`: the Jacobi inverse stays available after a perturbation of
@@ -737,11 +737,11 @@ def newFlux (ι : Hom Plane P) (U W Z : Body P T) := jetBy (jetDiv ι U) W - jet
 `Z`. -/
 def newError (ι : Hom Plane P) (Z : Body P T) := times (turn (D ι Z.1)) Z.2.2
 
-/-- The output of one linear solve at the trial `(X, U, E)`: a vector triple `W` (the companion's `w
+/-- A repair of the trial `(X, U, E)`: a vector triple `W` (the companion's `w
 = U + v`) and the displacement increment `Z = F W` with its time derivatives. `W` keeps the
 divergence of `U`, vanishes at time `0`, and removes the momentum error to first order: `𝓛_{F,C} W +
-E ∈ 𝒱^⊥`. -/
-structure Correction (ι : Hom Plane P) (Γ : Set P) (ht : 0<T) (θ : Field P T)
+E ∈ 𝒱^⊥`. No condition is imposed at the final time. -/
+structure Repair (ι : Hom Plane P) (Γ : Set P) (ht : 0<T) (θ : Field P T)
     (X U : Body P T) (E : Vec P T) (W Z : Body P T) : Prop where
   /-- `Z` is `F W` with its two time derivatives by the Leibniz rule, `F = frames ι X`. -/
   change : Z = actOn (frames ι X) W
@@ -755,12 +755,17 @@ structure Correction (ι : Hom Plane P) (Γ : Set P) (ht : 0<T) (θ : Field P T)
   repeatZ : Cyclic Γ Z
   /-- `W` vanishes at time `0` for every `p`. -/
   init : Vanishes W.1 (start ht)
-  /-- If the old flux `U` vanishes at the final time `T`, so does `W`. -/
-  terminal : Vanishes U.1 (finish ht) → Vanishes W.1 (finish ht)
   /-- `W` has the same divergence as the old flux: `div W = div U`. -/
   div : Fiber.div ι W.1 = Fiber.div ι U.1
   /-- On every fiber and at every time, `𝓛_{F,C} W + E` represents an element of `𝒱^⊥`. -/
   mom : Located ι freeᗮ (jacobiForce ι θ X W + E)
+
+/-- The output of one linear solve at the trial `(X, U, E)` for two Dirichlet conditions in time: a
+`Repair` for which `W` also vanishes at the final time `T` whenever the old flux does. -/
+structure Correction (ι : Hom Plane P) (Γ : Set P) (ht : 0<T) (θ : Field P T)
+    (X U : Body P T) (E : Vec P T) (W Z : Body P T) : Prop extends Repair ι Γ ht θ X U E W Z where
+  /-- If the old flux `U` vanishes at the final time `T`, so does `W`. -/
+  terminal : Vanishes U.1 (finish ht) → Vanishes W.1 (finish ht)
 
 variable {E : Vec P T} {e M N : ℝ}
 
@@ -850,12 +855,12 @@ theorem Trial.solve (h : Trial ι Γ ht θ X U E) (d : Prepared ι r K B θ X)
     (k.flux.add bv).mono (le_of_eq (by unfold wCost;ring))
   have bz : BodyEnergy ι r (zCost K*e) Z :=
     (bw.act d.coeff).mono (le_of_eq (by unfold zCost;ring))
-  exact ⟨W,Z,⟨rfl,mw,mw.act (d.changes ht),pw',pw'.act (h.repeatX.frames ι),
-    h.fluxInit.add j.initial,fun e => e.add j.terminal,
-    div_solve ι k.flux.a.good l j.one,jac_solve j.pressure⟩,bw,bz⟩
+  exact ⟨W,Z,⟨⟨rfl,mw,mw.act (d.changes ht),pw',pw'.act (h.repeatX.frames ι),
+    h.fluxInit.add j.initial,div_solve ι k.flux.a.good l j.one,jac_solve j.pressure⟩,
+    fun e => e.add j.terminal⟩,bw,bz⟩
 
 /-- The displacement increment `Z` of a correction vanishes at time `0`. -/
-lemma Correction.initial (d : Correction ι Γ ht θ X U E W Z) : Vanishes Z.1 (start ht) := by
+lemma Repair.initial (d : Repair ι Γ ht θ X U E W Z) : Vanishes Z.1 (start ht) := by
   rw [d.change,actOn_first]
   exact d.init.times _
 
@@ -890,7 +895,7 @@ variable {E : Vec P T} {e M N : ℝ}
 /-- The area equation after a correction: for a trial `(X, U, E)` with correction `W`, `Z` and
 smooth `X`, `W`, the new flux satisfies `div ((div U) W - 𝒥(Z)) = 1 - det (1 + D (X + Z))`. This is
 the Piola identity in the form `repair_area`. -/
-lemma Correction.area (d : Correction ι Γ ht θ X U E W Z) (h : Trial ι Γ ht θ X U E)
+lemma Repair.area (d : Repair ι Γ ht θ X U E W Z) (h : Trial ι Γ ht θ X U E)
     (a : Nice X) (b : Nice W) :
     Fiber.div ι (newFlux ι U W Z).1 = 1 - Fiber.area ι (X+Z).1 := by
   change Fiber.div ι (byScalar (Fiber.div ι U.1) W.1 - flux ι Z.1) = 1 - Fiber.area ι (X.1+Z.1)
@@ -901,7 +906,7 @@ lemma Correction.area (d : Correction ι Γ ht θ X U E W Z) (h : Trial ι Γ ht
 energy bounds for `X`, `θ` and `Z` at a common radius `r`, the new pulled back force minus the new
 error, `Fᵀ H - (D Z)ᵀ Z_tt` formed with `X + Z`, lies in `𝒱^⊥` on every fiber
 (`repair_momentum`). -/
-lemma Correction.momentum (d : Correction ι Γ ht θ X U E W Z)
+lemma Repair.momentum (d : Repair ι Γ ht θ X U E W Z)
     (h : Trial ι Γ ht θ X U E) (a : BodyEnergy ι r A X)
     (b : Energy ι r B θ) (c : BodyEnergy ι r M Z) :
     Located ι freeᗮ (pull ι θ (X+Z) - newError ι Z) := by
@@ -914,7 +919,7 @@ lemma Correction.momentum (d : Correction ι Γ ht θ X U E W Z)
 /-- A correction turns a trial into a trial: if `(X, U, E)` is a `Trial` with correction `W`, `Z`,
 the triples `X`, `Z` and the temperature `θ` have energy bounds at a common radius `r`, and `U`, `W`
 are smooth, then `(X + Z, newFlux ι U W Z, newError ι Z)` is a `Trial` for the same `θ` and `Γ`. -/
-theorem Correction.update (d : Correction ι Γ ht θ X U E W Z)
+theorem Repair.update (d : Repair ι Γ ht θ X U E W Z)
     (h : Trial ι Γ ht θ X U E) (a : BodyEnergy ι r A X)
     (b : Energy ι r B θ) (c : Nice U) (l : Nice W) (j : BodyEnergy ι r M Z) :
     Trial ι Γ ht θ (X+Z) (newFlux ι U W Z) (newError ι Z) := by

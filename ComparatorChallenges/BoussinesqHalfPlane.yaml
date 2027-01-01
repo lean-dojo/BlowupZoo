@@ -1,0 +1,99 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Finite-time blowup for the unforced inviscid Boussinesq equations in the upper half-plane"
+  description: >-
+    One smooth, compactly supported, symmetric datum for the unforced inviscid Boussinesq
+    equations in the upper half-plane that has a classical solution of finite energy whose
+    vorticity has supremum tending to infinity in finite time. Uniqueness is not asserted.
+  authors: ["aravindkarthigeyan"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["aravindkarthigeyan"]
+
+classification:
+  arxiv: [math.AP]
+  msc2020: ["35Q35", "35B44", "76B03"]
+
+sources:
+  - title: "Finite-time blowup for the inviscid Boussinesq equations in the upper half-plane"
+    authors: ["aravindkarthigeyan"]
+    type: original-proof
+    relationship: other
+    note: >-
+      The Lean development in BoussinesqHalfPlane/ and the proof in words in its README. It has
+      not been peer reviewed.
+    author_endorsement: n/a
+  - title: "On finite-time blow-up of the 2D inviscid Boussinesq equations"
+    authors: ["Xi Chen", "Hedong Hou", "Haoling Xiang"]
+    type: article
+    relationship: builds-on
+    note: >-
+      hexagon:2611.00792v1, equation (B) and Theorem 1.1, pp. 1–2, on the torus. The source of
+      the mechanism of successive shears. Its theorem is not used and not formalized here.
+    author_endorsement: n/a
+  - title: "Stable nearly self-similar blowup of the 2D Boussinesq and 3D Euler equations with smooth data I: Analysis"
+    authors: ["Jiajie Chen", "Thomas Y. Hou"]
+    type: article
+    relationship: other
+    note: >-
+      arXiv:2210.07191v4, Theorem 1, p. 2, for the system (2.3), p. 5, with the symmetry (Sym), p. 6.
+      The zoo's statements follow the authors' version of 9 December 2026. The statement is an existence-only form of it, for compactly supported data as at the end of
+      Theorem 3, p. 6. The proof is different and does not use it.
+    author_endorsement: n/a
+
+related_formalizations: []
+
+status:
+  scope: >-
+    The proof library is BoussinesqHalfPlane, which uses BoussinesqWholePlane. The Comparator
+    statement file has the conventional placeholder and is outside the proof library.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: BoussinesqHalfPlane.unforced_blowup
+      file: ComparatorChallenges/BoussinesqHalfPlane.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: ComparatorChallenges/BoussinesqHalfPlane.json
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: autonomous
+      models: [Codex, Claude]
+  notes: >-
+    OpenAI Codex wrote the construction and the Lean proof under the direction of the author.
+    Anthropic's Claude ported it to Lean v4.37.0 and to the whole-plane library, removed what
+    repeated that library, wrote the docstrings, the README and the statement file, and prepared
+    a review by AI models.
+
+fidelity:
+  divergences: >-
+    The statement is equivalent to Boussinesq.BoundaryBlowup.FiniteTimeBlowup. That proposition is
+    an existence-only form, with compactly supported data, of Theorem 1 of Chen and Hou, Part I. It
+    asserts existence for one datum. It has no uniqueness, stability, profile, place or rate of the
+    blowup. The solution constructed has zero vorticity on the wall, which the statement does
+    not say.
+
+review:
+  status: unreviewed
+  notes: >-
+    No human mathematician has reviewed the argument. AI models read the statement, the
+    structure of the construction, the docstrings and the README. They did not read every proof line
+    by line, and their search for results that the zoo already has was not exhaustive. That is not
+    peer review.
+
+alignment:
+  namespace: "BoussinesqHalfPlane"
+  statements:
+    - source: >-
+        For one smooth, compactly supported, symmetric datum in the upper half-plane there is a
+        classical solution of finite energy whose vorticity has supremum tending to infinity in
+        finite time.
+      lean: unforced_blowup
+      module: ComparatorChallenges.BoussinesqHalfPlane
+      status: proved
+
+acknowledgements: "The accelerating-shear mechanism draws on Chen, Hou and Xiang, Theorem 1.1 on the torus."

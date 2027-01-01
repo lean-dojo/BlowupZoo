@@ -62,7 +62,12 @@ proves, on the ladder and beside it:
   [`BoussinesqWholePlane/`](BoussinesqWholePlane/README.md) constructs a smooth finite-energy solution on
   $\mathbb{R}^2$ without external forcing. The velocity and temperature gradient norms at the origin both tend
   to infinity in finite time. AI systems produced the proof and companion under human direction. The argument
-  has not been peer reviewed.
+  has not been peer reviewed. In the upper half-plane, [`BoussinesqHalfPlane/`](BoussinesqHalfPlane/README.md) proves
+  without hypotheses that one smooth, compactly supported, symmetric datum has a classical solution of finite energy
+  whose vorticity has supremum tending to infinity in finite time. Uniqueness is not stated. The solution is the
+  restriction of a reflected whole-plane solution, with zero vorticity on the wall, so this is not the boundary
+  scenario of Chen and Hou and it does not discharge the bounds of their theorems.
+  It was produced in the same way and has not been peer reviewed either.
 - **Classical examples and one-dimensional models.** The ODE $u' = u^p$ ([`PowerODE/`](PowerODE/README.md)), the inviscid
   Burgers equation ([`Burgers/`](Burgers/README.md)), the heat equation with source $u^2$ on an interval ([`Heat/`](Heat/README.md))
   and wave equations with a power source ([`Wave/`](Wave/README.md)), and four one-dimensional models of the Euler
@@ -401,7 +406,8 @@ Cite the original result and any Lean development you use. For the proof of leve
   e2a9024), written with OpenAI Codex and ported to Lean v4.37.0. It adapts to the plane the mechanism of successive
   shears of Xi Chen, Hedong Hou and Haoling Xiang,
   [*On finite-time blow-up of the 2D inviscid Boussinesq equations*](https://hexagonmath.org/abs/2611.00792)
-  (hexagon:2611.00792v1, 2026), whose domain is the torus.
+  (hexagon:2611.00792v1, 2026), whose domain is the torus. The unforced proof in the upper half-plane was contributed
+  by aravindkarthigeyan too, uses the whole-plane library and adapts the same mechanism.
 - The De Gregorio and nonuniqueness proofs come from PDEAtlas and start from data published by Chen, Hou and Huang and
   by Hou, Wang and Yang, and I'm glad they did; [NOTICE](NOTICE) and [provenance.json](DeGregorio/Profiles/provenance.json)
   record the data. The papers are

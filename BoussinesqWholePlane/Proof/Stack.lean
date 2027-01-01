@@ -157,10 +157,11 @@ index `u`. -/
 lemma scaleG {q u : ℕ} (h : q<u) :
     Growth m u 0 (fun i => Scales.scale q (b.idx i)) := (b.levelG q 1).up h
 
-/-- The numbers of angles of the stages satisfy `Dimension m`: they exceed the reference index by at
-most a constant, namely `(b.a i).d ≤ m.idx i + b.depth` for every `i`. -/
+/-- The numbers of angles of the stages satisfy `Dimension m`: they grow at most linearly in the
+reference index, namely `(b.a i).d ≤ 2 * m.idx i + 2 * b.depth` for every `i`. -/
 lemma dim : Dimension m (fun i => (b.a i).d) :=
-  ⟨b.depth,Eventually.of_forall fun i => (b.slot i).depth_le.trans (b.index i).le⟩
+  ⟨2,2*b.depth,Eventually.of_forall fun i => (b.slot i).depth_le.trans
+    ((congrArg (2*·) (b.index i)).trans (mul_add _ _ _)).le⟩
 
 /-- A choice of terminal time for every stage of the family: `time i` lies between the start `(b.a
 i).c.t` of the current shear cycle and the time `(b.a i).T` up to which the solution of stage `i` is

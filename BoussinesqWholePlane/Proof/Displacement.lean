@@ -517,7 +517,7 @@ lemma RegularMat.det (a : RegularMat F) : Reg (Fiber.det F) :=
 /-- Exact update of the area defect. Let `x` and `w` have smooth components, put `F = frame ι x`
 and assume `div ι w = 1 - area ι x`. Then the new flux `(div w) w - J(F w)`, with `J = flux ι`, has
 divergence `1 - area ι (x + F w)`: after the correction `x ↦ x + F w` the area defect is again a
-divergence, now of a quadratically small field. Used in `Correction.area` of `Proof.Newton`. -/
+divergence, now of a quadratically small field. Used in `Repair.area` of `Proof.Newton`. -/
 lemma repair_area (a : Good x) (b : Good w) (j : div ι w = 1-area ι x) :
     div ι (byScalar (div ι w) w - flux ι (times (frame ι x) w)) =
     1-area ι (x + times (frame ι x) w) := by
@@ -812,7 +812,7 @@ lemma momentum_identity {R : Type*} [CommRing R] (F C Z : Quad R) (H z a E : Duo
 bounds at a common radius `r`, and put `F = frame ι x`. If on every fiber and at every time both
 `Fᵀ H - E` and `Fᵀ a - (DH)ᵀ z + E` are represented by elements of `freeᗮ`, then so is
 `(frame ι (x + z))ᵀ (H + a) - (Dz)ᵀ a`. The vector field `a` is arbitrary. In
-`Correction.momentum` of `Proof.Newton` the lemma is applied with `H` the net force, `E` the old
+`Repair.momentum` of `Proof.Newton` the lemma is applied with `H` the net force, `E` the old
 momentum error and `a = z_tt` the change of `H` under the correction `x ↦ x + z`, so that the new
 momentum error is `(Dz)ᵀ z_tt`. -/
 lemma repair_momentum {a H E : Vec P T}

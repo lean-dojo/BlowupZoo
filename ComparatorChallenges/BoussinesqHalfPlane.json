@@ -1,0 +1,13 @@
+{
+  "challenge_module": "ComparatorChallenges.BoussinesqHalfPlane",
+  "solution_module": "BoussinesqHalfPlane.Solution",
+  "theorem_names": [
+    "BoussinesqHalfPlane.unforced_blowup"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

@@ -114,7 +114,7 @@ most `0` at index `q` along any horizon: it is eventually below every positive p
 lemma quota_growth (m : Horizon α) (k : 0<q) :
     Growth m q 0 (fun x => (quota (m.idx x))⁻¹) := by
   simp only [quota,← inv_pow]
-  exact geometric _ _ k ⟨5,Eventually.of_forall fun _ => le_rfl⟩
+  exact geometric _ _ k ⟨1,5,Eventually.of_forall fun _ => by omega⟩
 
 /-- The radius reduction factor `shrink i = H_16(i)^(-1)` is positive. -/
 lemma shrink_pos (i : ℕ) : 0<shrink i := level_pos _ _ _
@@ -204,8 +204,8 @@ structure Schedule (m : Horizon α) (q : ℕ) (r T R G W H e : α → ℝ) (d : 
   cost : Growth m 16 0 W
   /-- The amplitude bound `e` has rate at most `0` at index 16. -/
   amp : Growth m 16 0 e
-  /-- The number of angles exceeds the index by at most a fixed constant: `d ≤ i + N`
-  eventually, for some `N`. -/
+  /-- The number of angles grows at most linearly in the index: `d ≤ C * i + N`
+  eventually, for some `C`, `N`. -/
   dim : Dimension m d
 
 namespace Schedule
@@ -445,10 +445,11 @@ lemma Schedule.ticket (s : Schedule m q r T R G W H e d) (p : 1≤c)
   exact ⟨a,b,v,k,h,z⟩
 
 /-- On any horizon the index itself is an admissible number of angles: `Dimension m m.idx`
-holds (with constant `N = 0`). -/
-lemma dimensions (m : Horizon α) : Dimension m m.idx := ⟨0,Eventually.of_forall (fun _ => le_rfl)⟩
+holds (with slope `1` and constant `0`). -/
+lemma dimensions (m : Horizon α) : Dimension m m.idx :=
+  ⟨1,0,Eventually.of_forall (fun _ => by omega)⟩
 
-/-- The admissible data of a stage: an index `i`, a number of angles `d ≤ i` and a cycle `c`
+/-- The admissible data of a stage: an index `i`, a number of angles `d ≤ 2 i` and a cycle `c`
 (start time, speed `g`, inclination `δ`) whose speed is `g = H_9(i)`, whose inclination satisfies
 `(2/5)^i ≤ δ ≤ (3/5)^i` and whose end time `c.stop` is at most `1/8`. Statements "for all
 sufficiently large `i`" are uniform over all slots of that index. -/
@@ -460,8 +461,8 @@ structure Slot where
   /-- The cycle of the stage: start time `t`, speed `g`, inclination `δ` and the derived
   frequency `δ * ρ * g` and end time `stop = t + 3 / frequency`. -/
   c : Cycle
-  /-- The number of angles is at most the index. -/
-  depth_le : d ≤ i
+  /-- The number of angles is at most twice the index: a stage adds at most two angles. -/
+  depth_le : d ≤ 2*i
   /-- The speed is `g = H_9(i) = exp ((11/10)^i)`. -/
   speed : c.g = scale 9 i
   /-- Lower bound `(2/5)^i ≤ δ` on the inclination. -/
@@ -500,10 +501,10 @@ lemma inv_time (x : Slot) : x.c.stop⁻¹ ≤ x.c.g := by
   rw [Cycle.early] at h
   exact (div_le_iff₀ x.c.speed).mp (by linarith)
 
-/-- The number of angles `Slot.d` satisfies `Dimension` on `Slot.horizon` (with constant
-`N = 0`), since `d ≤ i`. -/
+/-- The number of angles `Slot.d` satisfies `Dimension` on `Slot.horizon` (with slope
+`2` and constant `0`), since `d ≤ 2 i`. -/
 lemma dim : Dimension horizon Slot.d :=
-  ⟨0,Eventually.of_forall fun x => x.depth_le⟩
+  ⟨2,0,Eventually.of_forall fun x => x.depth_le⟩
 
 /-- For `q > 9` the reciprocal `1 / c.stop` of the end time has rate at most `0` at index `q`
 along `Slot.horizon`, being at most `g = H_9(i)`. -/
@@ -523,7 +524,7 @@ lemma initial : Schedule horizon 10 (fun _ => 1) (fun x => x.c.stop) (fun _ => 1
     Eventually.of_forall fun x => ⟨x.c.positive,x.short⟩,timeG (by decide),
     Eventually.of_forall fun _ => zero_le_one,num _ _ _,(speedG.up (by decide : 9<10)).power 2,
     num _ _ _,(speedG.up (by decide : 9<16)).power 2,
-    0,Eventually.of_forall fun _ => Nat.zero_le _⟩
+    0,0,Eventually.of_forall fun _ => Nat.zero_le _⟩
 
 /-- The bound `12 * G'` on the central gain of a repeat insertion at stage `i`, where
 `G' = H_9(i+1)^2` is the temperature scale `Cycle.G` of the next cycle. -/
@@ -1003,14 +1004,15 @@ lemma seed (n : ℕ) : ∃ x : Slot, n ≤ x.i ∧ x.d=0 ∧ x.c.t=0 := by
   have l : (2/5:ℝ)^i≤c.δ := w.symm ▸ pow_le_pow_left₀ (by norm_num) (by norm_num) _
   exact ⟨⟨i,0,c,Nat.zero_le _,u,l,w.le,k⟩,hi,rfl,t⟩
 
-/-- The slot of the next stage: index `i + 1`, one more angle and the cycle `j`, given that
+/-- The slot of the next stage: index `i + 1`, `n ≤ 2` more angles and the cycle `j`, given that
 `j` has speed `H_9(i+1)` and is `Spaced` after the cycle of `x`. The inclination bounds follow
 from `2/5 * δ ≤ j.δ ≤ 3/5 * δ` and the end-time bound from `j.stop < x.c.stop ≤ 1/8`. -/
-def later (x : Slot) (j : Cycle) (k : j.g=scale 9 (x.i+1)) (s : Spaced x.c j) : Slot where
+def later (x : Slot) (n : ℕ) (hn : n ≤ 2) (j : Cycle) (k : j.g=scale 9 (x.i+1))
+    (s : Spaced x.c j) : Slot where
   i := x.i+1
-  d := x.d+1
+  d := x.d+n
   c := j
-  depth_le := Nat.succ_le_succ x.depth_le
+  depth_le := by have h := x.depth_le; omega
   speed := k
   lower := by
     rw [pow_succ']

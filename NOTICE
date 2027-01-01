@@ -7,8 +7,8 @@ LICENSE file). The exceptions are the torus Euler formalisation and the Lean pac
 without a force, which are included with the permission of their authors; their paragraphs below say what holds for
 them.
 
-The whole-plane Boussinesq formalisation, in BoussinesqWholePlane/, BoussinesqWholePlane.lean and
-ComparatorChallenges/BoussinesqWholePlane*, comes from boussinesq-whole-plane
+The whole-plane Boussinesq formalisation, in BoussinesqWholePlane/ and ComparatorChallenges/BoussinesqWholePlane*,
+comes from boussinesq-whole-plane
 (https://github.com/aravindkarthigeyan/boussinesq-whole-plane, commit e2a9024860140d24622c9a0598fb8f8f41c906dd), the
 project of aravindkarthigeyan. The contributor provides this formalisation, including the original material
 from that revision, under the Apache License, Version 2.0. Its modules were ported from Lean v4.34.1 to Lean v4.37.0 and
@@ -25,6 +25,15 @@ Problem.lean, and prepared a second-model review. The construction adapts to the
 successive shears of Xi Chen, Hedong Hou and Haoling Xiang, "On finite-time blow-up of the 2D inviscid Boussinesq
 equations" (hexagon:2611.00792v1, https://hexagonmath.org/abs/2611.00792), a paper on the torus; no text or code of
 that paper is included.
+
+The half-plane Boussinesq formalisation without a force, in BoussinesqHalfPlane/ and
+ComparatorChallenges/BoussinesqHalfPlane.*, was contributed by aravindkarthigeyan, who provides it under the Apache
+License, Version 2.0. It builds on BoussinesqWholePlane/, two bounds of which were widened and four parts of
+which were restated in a more general or explicit form for it, and adapts the same
+mechanism of Chen, Hou and Xiang. The Lean proof was written by OpenAI Codex under the direction of the contributor.
+Anthropic's Claude ported it to Lean v4.37.0 and to the whole-plane library, removed the parts that repeated that
+library, wrote the docstrings, the README, the statement file and the equivalence of the two forms of the statement,
+and prepared the review by AI models.
 
 The Boussinesq, Euler and affine-core formalisation, in BoussinesqBlowup/ and EulerBlowup/ (apart from the folder
 Boundary/ of each, which a paragraph below names), AffineCore/ and

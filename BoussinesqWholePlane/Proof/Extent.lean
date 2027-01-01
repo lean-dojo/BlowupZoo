@@ -407,9 +407,9 @@ into a multiplier bound. -/
 lemma fee {d : ℕ → ℕ} (h : Broad m r) (b : Dimension m d) :
     Cost m 0 (fun i => 3*price (r i) (d i+1)) := by
   obtain ⟨_,_,k⟩ := h
-  obtain ⟨N,q⟩ := b
+  obtain ⟨C,N,q⟩ := b
   exact (Growth.num _ _ _).mul (k.priceUp (by decide : 18 < 19)
-    ⟨N+1,q.mono fun _ w => by omega⟩)
+    ⟨C,N+1,q.mono fun _ w => by omega⟩)
 
 end Broad
 
@@ -520,7 +520,7 @@ structure Deck (m : Horizon ℕ) where
   Γ : ∀ i, Set (P i)
   /-- The exponent of the mesh at the index `i`; `push` increases it by one. -/
   d : ℕ → ℕ
-  /-- The exponents grow at most linearly: there is `N` with `d i ≤ m.idx i + N` eventually. -/
+  /-- The exponents grow at most linearly: `d i ≤ C * m.idx i + N` eventually for some `C`, `N`. -/
   dim : Dimension m d
   /-- The image of the plane under `ι i` is covered modulo the periods `Γ i` at polynomial cost of
   exponent `d i` (see `Mesh`). -/
@@ -563,8 +563,8 @@ def push (φ : ℕ → Hom Plane ℝ) : Deck m where
   Γ i := nextPeriods (D.Γ i)
   d i := D.d i+1
   dim := by
-    obtain ⟨n,e⟩ := D.dim
-    exact ⟨n+1,e.mono fun _ k => by dsimp; omega⟩
+    obtain ⟨c,n,e⟩ := D.dim
+    exact ⟨c,n+1,e.mono fun _ k => by dsimp; omega⟩
   mesh i := (D.mesh i).more (φ i)
   origin i := ⟨D.origin i,0,Int.cast_zero⟩
 

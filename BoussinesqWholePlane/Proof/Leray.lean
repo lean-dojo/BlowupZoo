@@ -834,22 +834,85 @@ noncomputable section
 open MeasureTheory Set Metric Filter Topology ContinuousLinearMap
 open scoped ContDiff RealInnerProductSpace
 
-/-- For a bounded continuous coefficient `b` and `u ∈ L²(ℝ²)`, the pointwise product
-`x ↦ b x * u x` is again in `L²(ℝ²)`. -/
-lemma act_mem (b : Coeff) (u : H) : MemLp (fun x => b x * u x) 2 volume :=
+section MulLp
+
+variable {q : ENNReal}
+
+/-- The product of a bounded continuous function `b` and a class `u ∈ L^q(ℝ²)` is in `L^q`. -/
+lemma mulLp_mem (b : Coeff) (u : Lp ℝ q (volume : Measure Plane)) :
+    MemLp (fun x => b x * u x) q volume :=
   (((Lp.memLp u).norm).const_mul ‖b‖).mono'
     (b.continuous.aestronglyMeasurable.mul (Lp.aestronglyMeasurable u))
     (Eventually.of_forall fun x => by
       rw [norm_mul]
       exact mul_le_mul_of_nonneg_right (b.norm_coe_le_norm _) (norm_nonneg _))
 
+/-- Multiplication of the class `u ∈ L^q(ℝ²)` by the bounded continuous function `b`: the `L^q`
+class of `x ↦ b x * u x`. -/
+def mulLp (b : Coeff) (u : Lp ℝ q (volume : Measure Plane)) : Lp ℝ q (volume : Measure Plane) :=
+  (mulLp_mem b u).toLp _
+
+/-- `mulLp b u` is almost everywhere equal to `x ↦ b x * u x`. -/
+lemma mulLp_ae (b : Coeff) (u : Lp ℝ q (volume : Measure Plane)) :
+    ⇑(mulLp b u) =ᵐ[volume] fun x => b x * u x :=
+  (mulLp_mem b u).coeFn_toLp
+
+/-- Multiplication by `b` is controlled by its supremum: `‖mulLp b u‖ ≤ ‖b‖ * ‖u‖`. -/
+lemma mulLp_norm (b : Coeff) (u : Lp ℝ q (volume : Measure Plane)) : ‖mulLp b u‖ ≤ ‖b‖*‖u‖ := by
+  apply Lp.norm_le_mul_norm_of_ae_le_mul
+  filter_upwards [mulLp_ae b u] with x hx
+  rw [hx,norm_mul]
+  exact mul_le_mul_of_nonneg_right (b.norm_coe_le_norm _) (norm_nonneg _)
+
+/-- The multiplication `(b, u) ↦ mulLp b u` as a bilinear map `Coeff → L^q → L^q`. -/
+def mulLpLinear :
+    Coeff →ₗ[ℝ] Lp ℝ q (volume : Measure Plane) →ₗ[ℝ] Lp ℝ q (volume : Measure Plane) :=
+  LinearMap.mk₂ ℝ mulLp
+  (by
+    intro b c u
+    apply Lp.ext
+    apply (mulLp_ae _ _).trans
+    apply EventuallyEq.trans _ (Lp.coeFn_add _ _).symm
+    filter_upwards [mulLp_ae b u,mulLp_ae c u] with x h k
+    simp [h,k,add_mul])
+  (by
+    intro r b u
+    apply Lp.ext
+    apply (mulLp_ae _ _).trans
+    apply EventuallyEq.trans _ (Lp.coeFn_smul _ _).symm
+    filter_upwards [mulLp_ae b u] with x h
+    simp [h,mul_assoc])
+  (by
+    intro b u v
+    apply Lp.ext
+    apply (mulLp_ae _ _).trans
+    apply EventuallyEq.trans _ (Lp.coeFn_add _ _).symm
+    filter_upwards [mulLp_ae b u,mulLp_ae b v,Lp.coeFn_add u v] with x h k l
+    rw [l]
+    simp [h,k,mul_add])
+  (by
+    intro r b u
+    apply Lp.ext
+    apply (mulLp_ae _ _).trans
+    apply EventuallyEq.trans _ (Lp.coeFn_smul _ _).symm
+    filter_upwards [mulLp_ae b u,Lp.coeFn_smul r u] with x h l
+    simp [h,l,mul_left_comm])
+
+/-- The multiplication `(b, u) ↦ b · u` as a continuous bilinear map from bounded continuous
+functions and `L^q(ℝ²)` to `L^q(ℝ²)`, for `1 ≤ q`. -/
+def mulLpCLM [Fact (1 ≤ q)] :
+    Hom Coeff (Hom (Lp ℝ q (volume : Measure Plane)) (Lp ℝ q (volume : Measure Plane))) :=
+  mulLpLinear.mkContinuous₂ 1 (fun b u => by rw [one_mul];exact mulLp_norm b u)
+
+end MulLp
+
 /-- Multiplication of the class `u ∈ L²(ℝ²)` by the bounded continuous coefficient `b`: the
 `L²` class of `x ↦ b x * u x`. -/
-def act (b : Coeff) (u : H) : H := (act_mem b u).toLp _
+def act (b : Coeff) (u : H) : H := mulLp b u
 
 /-- `act b u` is almost everywhere equal to `x ↦ b x * u x`. -/
 lemma act_ae (b : Coeff) (u : H) : ⇑(act b u) =ᵐ[volume] fun x => b x * u x :=
-  (act_mem b u).coeFn_toLp
+  mulLp_ae b u
 
 /-- If `u` is almost everywhere equal to `f`, then `act b u` is almost everywhere equal to
 `x ↦ b x * f x`. -/
@@ -861,53 +924,19 @@ lemma act_of_eq (b : Coeff) {u : H} {f : Plane → ℝ} (e : ⇑u =ᵐ[volume] f
 
 /-- Multiplication by a coefficient is controlled by its supremum:
 `‖act b u‖ ≤ ‖b‖ * ‖u‖`. -/
-lemma act_norm (b : Coeff) (u : H) : ‖act b u‖ ≤ ‖b‖*‖u‖ := by
-  apply Lp.norm_le_mul_norm_of_ae_le_mul
-  filter_upwards [act_ae b u] with x hx
-  rw [hx,norm_mul]
-  exact mul_le_mul_of_nonneg_right (b.norm_coe_le_norm _) (norm_nonneg _)
-
-/-- The multiplication `(b, u) ↦ act b u` as a bilinear map `Coeff → H → H`. -/
-def multiplyLinear : Coeff →ₗ[ℝ] H →ₗ[ℝ] H := LinearMap.mk₂ ℝ act
-  (by
-    intro b c u
-    apply Lp.ext
-    apply (act_ae _ _).trans
-    apply EventuallyEq.trans _ (Lp.coeFn_add _ _).symm
-    filter_upwards [act_ae b u,act_ae c u] with x h k
-    simp [h,k,add_mul])
-  (by
-    intro r b u
-    apply Lp.ext
-    apply (act_ae _ _).trans
-    apply EventuallyEq.trans _ (Lp.coeFn_smul _ _).symm
-    filter_upwards [act_ae b u] with x h
-    simp [h,mul_assoc])
-  (by
-    intro b u v
-    apply Lp.ext
-    apply (act_ae _ _).trans
-    apply EventuallyEq.trans _ (Lp.coeFn_add _ _).symm
-    filter_upwards [act_ae b u,act_ae b v,Lp.coeFn_add u v] with x h k l
-    rw [l]
-    simp [h,k,mul_add])
-  (by
-    intro r b u
-    apply Lp.ext
-    apply (act_ae _ _).trans
-    apply EventuallyEq.trans _ (Lp.coeFn_smul _ _).symm
-    filter_upwards [act_ae b u,Lp.coeFn_smul r u] with x h l
-    simp [h,l,mul_left_comm])
+lemma act_norm (b : Coeff) (u : H) : ‖act b u‖ ≤ ‖b‖*‖u‖ :=
+  mulLp_norm b u
 
 /-- The multiplication `(b, u) ↦ b · u` as a continuous bilinear map from coefficients and
 `L²(ℝ²)` to `L²(ℝ²)`. -/
 def multiply : Hom Coeff (Hom H H) :=
-  multiplyLinear.mkContinuous₂ 1 (fun b u => by rw [one_mul];exact act_norm b u)
+  mulLpCLM
 
 /-- The multiplication map `multiply : Coeff → H → H` has operator norm at most `1`. -/
 lemma multiply_norm : ‖multiply‖ ≤ 1 :=
-  multiplyLinear.mkContinuous₂_norm_le zero_le_one
-    (fun b u => by rw [one_mul];exact act_norm b u)
+  opNorm_le_bound _ zero_le_one fun b => by
+    rw [one_mul]
+    exact opNorm_le_bound _ (norm_nonneg b) (act_norm b)
 
 /-- Multiplication by a real coefficient is symmetric on `L²(ℝ²)`:
 `⟪b · u, v⟫ = ⟪u, b · v⟫`. -/

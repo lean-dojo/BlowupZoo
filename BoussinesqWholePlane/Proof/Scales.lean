@@ -15,7 +15,7 @@ most `a` at index `q`* if for every `b > a` one has `|f x| ≤ H_q(i x) ^ b` eve
 filter on `α` on which the integer index `i x` tends to infinity. Sums take the maximum of the
 rates, products add them, constants have rate zero, a negative rate gives convergence to zero, and
 any rate at index `q` becomes rate zero at every larger index, even after raising to a power
-`d x ≤ i x + N`. These rules are then applied to the explicit constants of the Newton iteration
+`d x ≤ C * i x + N`. These rules are then applied to the explicit constants of the Newton iteration
 and of the insertion of one wave, to show that the smallness conditions of the insertion theorem
 hold eventually for the choice of wavelength `H_19 ^ (-c)`.
 
@@ -25,7 +25,7 @@ hold eventually for the choice of wavelength `H_19 ^ (-c)`.
   `H_q(i) ^ a` and `H_q(i)`.
 * `Scales.Horizon`: a filter on `α` with an index map tending to infinity along it.
 * `Scales.Growth`: the relation "`f` has rate at most `a` at index `q`".
-* `Scales.Dimension`: an exponent `d x` bounded by `i x + N` eventually.
+* `Scales.Dimension`: an exponent `d x` bounded by `C * i x + N` eventually, for some `C`, `N`.
 * `Scales.wavelength`, `Scales.incoming`, `Scales.outgoing`, `Scales.tolerance`,
   `Scales.allowance`: the powers of `H_19` used as wavelength, old and new bound for the embedding,
   error target and stored bound for the embedding (formula (11.4) of the companion).
@@ -294,27 +294,28 @@ lemma Horizon.thin (m : Horizon α) {r : ℝ} (p : 0<r) (j : r<1)
 namespace Growth
 variable {d : α → ℕ}
 /-- Passing to a larger index absorbs powers growing linearly in the index: if `f` has rate at most
-`a` at index `q`, `q < u`, and the exponents satisfy `d x ≤ m.idx x + N` eventually for some `N`,
-then `x ↦ f x ^ d x` has rate at most `0` at index `u`. The proof uses `(i + N) (λ_q / λ_u) ^ i →
-0`. -/
+`a` at index `q`, `q < u`, and the exponents satisfy `d x ≤ C * m.idx x + N` eventually for some
+`C`, `N`, then `x ↦ f x ^ d x` has rate at most `0` at index `u`. The proof uses
+`(i + N) (λ_q / λ_u) ^ i → 0`. -/
 lemma pow_up (i : Growth m q a f) (k : q<u)
-    (y : ∃ N : ℕ, ∀ᶠ x in m.along, d x ≤ m.idx x+N) :
+    (y : ∃ C N : ℕ, ∀ᶠ x in m.along, d x ≤ C*m.idx x+N) :
     Growth m u 0 (fun x => f x ^ d x) := by
   intro c p
-  obtain ⟨N,z⟩ := y
+  obtain ⟨C,N,z⟩ := y
   let b := |a|+1
   have hb : 0<b := by unfold b;positivity
   have hq : 0<ratio q := zero_lt_one.trans (ratio_gt q)
   have hu : 0<ratio u := zero_lt_one.trans (ratio_gt u)
-  have r := m.thin (div_pos hq hu) ((div_lt_one hu).mpr (ratio_lt k)) b N
+  have r := m.thin (div_pos hq hu) ((div_lt_one hu).mpr (ratio_lt k)) ((C+1:ℕ)*b) N
   filter_upwards [i b (by unfold b; linarith [le_abs_self a]),z,
     r.eventually_le_const p] with x h l w
   rw [abs_pow]
   apply (pow_le_pow_left₀ (abs_nonneg _) h _).trans
   unfold level
   rw [← Real.exp_natCast_mul,Real.exp_le_exp]
-  have n := Nat.cast_le (α:=ℝ) |>.mpr l
-  rw [Nat.cast_add] at n
+  have l' : d x ≤ (C+1)*(m.idx x+N) := l.trans (by nlinarith only [Nat.zero_le (C*N)])
+  have n := Nat.cast_le (α:=ℝ) |>.mpr l'
+  push_cast at n w
   rw [div_pow,← mul_div_assoc,div_mul_eq_mul_div,div_le_iff₀ (pow_pos hu (m.idx x))] at w
   have o := yard_pos q (m.idx x)
   apply (mul_le_mul_of_nonneg_right n (mul_nonneg hb.le o.le)).trans
@@ -325,7 +326,7 @@ lemma pow_up (i : Growth m q a f) (k : q<u)
 index `q` and `q < u`, then `f` has rate at most `0` at index `u`. -/
 lemma up (i : Growth m q a f) (k : q<u) : Growth m u 0 f := by
   simpa only [pow_one] using i.pow_up (d:=fun _ => 1) k
-    ⟨1,Eventually.of_forall fun _ => by omega⟩
+    ⟨0,1,Eventually.of_forall fun _ => by omega⟩
 
 /-- For `q < u` and any real `a`, the function `level q a (m.idx x) = H_q(i) ^ a` has rate at most
 `0` at index `u`. -/
@@ -343,21 +344,21 @@ lemma index (m : Horizon α) (q : ℕ) :
   rw [Nat.abs_cast,level]
   exact (y.trans (le_add_of_nonneg_right zero_le_one)).trans (Real.add_one_le_exp _)
 
-/-- If `d x ≤ m.idx x + N` eventually for some `N`, then `x ↦ (d x : ℝ)` has rate at most `0` at
-every index `q`. -/
+/-- If `d x ≤ C * m.idx x + N` eventually for some `C`, `N`, then `x ↦ (d x : ℝ)` has rate at most
+`0` at every index `q`. -/
 lemma dimension (m : Horizon α) (q : ℕ)
-    (y : ∃ N : ℕ, ∀ᶠ x in m.along, d x ≤ m.idx x + N) :
+    (y : ∃ C N : ℕ, ∀ᶠ x in m.along, d x ≤ C*m.idx x+N) :
     Growth m q 0 (fun x => (d x:ℝ)) := by
-  obtain ⟨N,z⟩ := y
-  apply ((index m q).plus (num m q N)).upto
+  obtain ⟨C,N,z⟩ := y
+  apply (((num m q C).mul (index m q)).plus (num m q N)).upto
   filter_upwards [z] with x h
   rw [Nat.abs_cast,abs_of_nonneg (by positivity)]
   exact_mod_cast h
 
-/-- For a real constant `a`, an index `u > 0` and exponents with `d x ≤ m.idx x + N` eventually for
-some `N`, the exponential `x ↦ a ^ d x` has rate at most `0` at index `u`. -/
+/-- For a real constant `a`, an index `u > 0` and exponents with `d x ≤ C * m.idx x + N` eventually
+for some `C`, `N`, the exponential `x ↦ a ^ d x` has rate at most `0` at index `u`. -/
 lemma geometric (m : Horizon α) (a : ℝ) {u : ℕ} (k : 0<u)
-    (y : ∃ N : ℕ, ∀ᶠ x in m.along, d x ≤ m.idx x+N) :
+    (y : ∃ C N : ℕ, ∀ᶠ x in m.along, d x ≤ C*m.idx x+N) :
     Growth m u 0 (fun x => a ^ d x) := (num m 0 a).pow_up k y
 
 end Growth
@@ -649,31 +650,31 @@ lemma wG (k : Growth m q 0 f) : Growth m q 0 (fun x => wCost (f x)) := by
   unfold wCost factor
   gpoly
 
-/-- For an index `q > 0` and exponents with `d x ≤ m.idx x + N` eventually for some `N`, the
-constant `stride (d x) = 4 ^ (d x + 2)` has rate at most `0` at index `q`. -/
+/-- For an index `q > 0` and exponents with `d x ≤ C * m.idx x + N` eventually for some `C`, `N`,
+the constant `stride (d x) = 4 ^ (d x + 2)` has rate at most `0` at index `q`. -/
 lemma strideG (m : Horizon α) {d : α → ℕ} (H : 0<q)
-    (j : ∃ N : ℕ, ∀ᶠ x in m.along, d x ≤ m.idx x+N) :
+    (j : ∃ C N : ℕ, ∀ᶠ x in m.along, d x ≤ C*m.idx x+N) :
     Growth m q 0 (fun x => stride (d x)) := by
-  obtain ⟨N,i⟩ := j
+  obtain ⟨C,N,i⟩ := j
   apply geometric _ _ H
-  exact ⟨N+2,i.mono fun _ h => by omega⟩
+  exact ⟨C,N+2,i.mono fun _ h => by omega⟩
 
-/-- If `1/f` has rate at most `b` at index `q`, `q < u`, and `d x ≤ m.idx x + N` eventually for some
-`N`, then `coarse (f x) (d x) = 3 (8192 (d x + 1)² / f x) ^ (d x + 1)` has rate at most `0` at index
-`u`. -/
+/-- If `1/f` has rate at most `b` at index `q`, `q < u`, and `d x ≤ C * m.idx x + N` eventually for
+some `C`, `N`, then `coarse (f x) (d x) = 3 (8192 (d x + 1)² / f x) ^ (d x + 1)` has rate at
+most `0` at index `u`. -/
 lemma coarseG {d : α → ℕ} (r : Growth m q b (fun x => (f x)⁻¹)) (k : q<u)
-    (j : ∃ N : ℕ, ∀ᶠ x in m.along, d x ≤ m.idx x+N) :
+    (j : ∃ C N : ℕ, ∀ᶠ x in m.along, d x ≤ C*m.idx x+N) :
     Growth m u 0 (fun x => coarse (f x) (d x)) := by
   have a := (dimension m q j).plus (num m q 1)
   have b := ((num m q 8192).mul (a.power 2)).mdiv r
-  obtain ⟨N,i⟩ := j
-  exact (num m u 3).mul (b.pow_up k ⟨N+1,i.mono fun _ h => by omega⟩)
+  obtain ⟨C,N,i⟩ := j
+  exact (num m u 3).mul (b.pow_up k ⟨C,N+1,i.mono fun _ h => by omega⟩)
 
-/-- If `1/f` has rate at most `b` at index `q`, `q < u`, and `d x ≤ m.idx x + N` eventually for some
-`N`, then the mesh constant `price (f x) (d x) = (64 (d x)² / f x) ^ (d x)` has rate at most `0` at
-index `u`. -/
+/-- If `1/f` has rate at most `b` at index `q`, `q < u`, and `d x ≤ C * m.idx x + N` eventually for
+some `C`, `N`, then the mesh constant `price (f x) (d x) = (64 (d x)² / f x) ^ (d x)` has rate at
+most `0` at index `u`. -/
 lemma priceUp {d : α → ℕ} (r : Growth m q b (fun x => (f x)⁻¹)) (k : q<u)
-    (j : ∃ N : ℕ, ∀ᶠ x in m.along, d x ≤ m.idx x+N) :
+    (j : ∃ C N : ℕ, ∀ᶠ x in m.along, d x ≤ C*m.idx x+N) :
     Growth m u 0 (fun x => price (f x) (d x)) :=
   (((num m q 64).mul ((dimension m q j).power 2)).mdiv r).pow_up k j
 
@@ -693,16 +694,18 @@ variable {α : Type*} {m : Horizon α} {q u v : ℕ} {a b c : ℝ}
   {f g h : α → ℝ}
 
 /-- `Dimension m d` says that the natural number `d x` (a number of angles, used as an exponent)
-grows at most like the index: there is `N` with `d x ≤ m.idx x + N` eventually along the horizon. -/
+grows at most linearly in the index: there are `C`, `N` with `d x ≤ C * m.idx x + N` eventually
+along the horizon. The whole-plane construction adds one angle per stage; the slope `C` leaves room
+for constructions that add more. -/
 def Dimension (m : Horizon α) (d : α → ℕ) :=
-  ∃ N : ℕ, ∀ᶠ x in m.along, d x ≤ m.idx x+N
+  ∃ C N : ℕ, ∀ᶠ x in m.along, d x ≤ C*m.idx x+N
 
 variable {d : α → ℕ}
 
 /-- Adding a fixed natural number `n` to `d` preserves `Dimension m d`. -/
 lemma Dimension.add (j : Dimension m d) (n : ℕ) : Dimension m (fun x => d x+n) := by
-  obtain ⟨N,i⟩ := j
-  exact ⟨N+n,i.mono fun _ h => by dsimp;omega⟩
+  obtain ⟨C,N,i⟩ := j
+  exact ⟨C,N+n,i.mono fun _ h => by dsimp;omega⟩
 
 namespace Growth
 
@@ -835,7 +838,7 @@ structure TrackSize (m : Horizon α) (r B K : α → ℝ) (d : α → ℕ) : Pro
   data : Growth m 17 0 B
   /-- Eventually the constant `K` equals `scale 17 (m.idx x) = H_17(i)`. -/
   cap : ∀ᶠ x in m.along, K x = scale 17 (m.idx x)
-  /-- The number of angles is at most the index plus a constant. -/
+  /-- The number of angles grows at most linearly in the index (`Dimension`). -/
   count : Dimension m d
 
 namespace TrackSize
